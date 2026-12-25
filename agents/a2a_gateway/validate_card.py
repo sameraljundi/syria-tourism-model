@@ -27,7 +27,7 @@ DEFAULT_AGENT_CARD_PATH = Path(__file__).resolve().parent / "agent_card.json"
 
 REQUIRED_LANGUAGES: frozenset[str] = frozenset({"ar", "ar-SY", "en", "fr", "tr"})
 REQUIRED_DIALECT_CLUSTERS: frozenset[str] = frozenset(
-    {"damascene", "aleppian", "coastal", "central", "southern", "eastern"}
+    {"damascene", "aleppine", "coastal", "central", "southern", "eastern"}
 )
 EXPECTED_MCP_SKILLS: tuple[str, ...] = (
     "syria_search_places",

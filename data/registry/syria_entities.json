@@ -86,7 +86,7 @@
       ],
       "name_en": "Aleppo",
       "region": "شمال سوريا",
-      "dialect_cluster": "aleppian",
+      "dialect_cluster": "aleppine",
       "capital_ar": "حلب",
       "capital_en": "Aleppo",
       "sub_areas_ar": [
@@ -234,7 +234,7 @@
       ],
       "name_en": "Idlib",
       "region": "شمال غرب سوريا",
-      "dialect_cluster": "aleppian",
+      "dialect_cluster": "aleppine",
       "capital_ar": "إدلب",
       "capital_en": "Idlib",
       "sub_areas_ar": [

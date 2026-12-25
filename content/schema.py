@@ -26,6 +26,14 @@ CANONICAL_GOVERNORATES: tuple[str, ...] = (
 )
 
 VALID_DAYS: tuple[str, ...] = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+CANONICAL_DIALECT_CLUSTERS: tuple[str, ...] = (
+    "damascene",
+    "aleppine",
+    "coastal",
+    "central",
+    "southern",
+    "eastern",
+)
 
 
 class TrustTier(str, Enum):
@@ -92,6 +100,15 @@ class OpeningHours(BaseModel):
 
     @model_validator(mode="after")
     def _check_dates(self) -> "OpeningHours":
+        if self.verification_status in (
+            VerificationStatus.SOURCE_VERIFIED,
+            VerificationStatus.FIELD_VERIFIED,
+        ):
+            if not self.verified_at or not self.expires_at:
+                raise ValueError(
+                    "opening_hours requires both verified_at and expires_at when "
+                    f"verification_status is '{self.verification_status.value}'"
+                )
         if self.verified_at and self.expires_at and self.expires_at < self.verified_at:
             raise ValueError("opening_hours.expires_at must be on or after verified_at")
         return self
@@ -146,6 +163,7 @@ class RichPlaceContent(BaseModel):
     category: str = Field(..., min_length=2)
     trust_tier: TrustTier = TrustTier.VERIFIED_T2
     unesco_status: str = Field(default="none")
+    unesco_id: Optional[str] = Field(default=None, pattern=r"^unesco_[a-z0-9_]+$")
     recommended_dwell_minutes: int = Field(default=60, ge=15, le=480)
     etiquette_ar: str = ""
     etiquette_en: str = ""
@@ -166,6 +184,15 @@ class RichPlaceContent(BaseModel):
                 f"Unknown governorate '{value}'; expected one of {CANONICAL_GOVERNORATES}"
             )
         return value
+
+    @model_validator(mode="after")
+    def _check_tier1_sources(self) -> "RichPlaceContent":
+        if self.trust_tier == TrustTier.CANONICAL_T1 and not self.source_urls:
+            raise ValueError("canonical_t1 records must include at least one URL in source_urls")
+        for url in self.source_urls:
+            if not url.startswith(("https://", "http://")):
+                raise ValueError(f"source_urls entry must start with http(s)://, got '{url}'")
+        return self
 
 
 class TourStop(BaseModel):

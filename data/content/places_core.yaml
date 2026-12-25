@@ -8,6 +8,7 @@ places:
     category: heritage_mosque
     trust_tier: canonical_t1
     unesco_status: inscribed_old_city_of_damascus
+    unesco_id: unesco_damascus
     recommended_dwell_minutes: 90
     etiquette_ar: يُرجى الالتزام باللباس المحتشم؛ تتوفر عباءات مجانية للزائرات عند المدخل الغربي، ويُفضّل تجنّب الزيارة وقت صلاة الجمعة.
     etiquette_en: Modest dress is required; complimentary hooded cloaks are available at the western entrance. Avoid tourist visits during Friday noon prayers.
@@ -42,6 +43,8 @@ places:
         source_url: "https://whc.unesco.org/en/list/21/"
         source_note: curated_field_check
     tags: [unesco, old_damascus, architecture, mosaics]
+    source_urls:
+      - "https://whc.unesco.org/en/list/20/"
 
   - id: citadel_of_aleppo
     name_ar: قلعة حلب
@@ -52,6 +55,7 @@ places:
     category: fortress_citadel
     trust_tier: canonical_t1
     unesco_status: inscribed_ancient_city_of_aleppo
+    unesco_id: unesco_aleppo
     recommended_dwell_minutes: 120
     etiquette_ar: ارتدِ حذاءً مريحاً لصعود الدرج الحجري الطويل عند المدخل المحصّن.
     etiquette_en: Wear sturdy walking shoes for the steep stone ramp and fortified gatehouse steps.
@@ -86,6 +90,8 @@ places:
         source_url: "https://whc.unesco.org/en/list/21/"
         source_note: curated_field_check
     tags: [unesco, aleppo, citadel, ayyubid]
+    source_urls:
+      - "https://whc.unesco.org/en/list/21/"
 
   - id: bosra_roman_theatre
     name_ar: مسرح بصرى الشام الروماني
@@ -96,6 +102,7 @@ places:
     category: archaeological_site
     trust_tier: canonical_t1
     unesco_status: inscribed_ancient_city_of_bosra
+    unesco_id: unesco_bosra
     recommended_dwell_minutes: 90
     etiquette_ar: احمل ماءً وقبعة شمسية؛ حجارة البازلت الأسود تعكس الحرارة ظهراً.
     etiquette_en: Carry water and sun protection; black basalt stones retain heat around midday.
@@ -115,6 +122,8 @@ places:
       msa: يُعدّ مسرح بصرى الشام المبني من حجر البازلت الأسود في القرن الثاني الميلادي أحد أفضل المسارح الرومانية المحفوظة في العالم بفضل التحصينات الأيوبية التي أحاطت به لاحقاً.
       english: Built from local black basalt in the 2nd century CE, the Roman Theatre of Bosra survived remarkably intact because Ayyubid rulers encased it inside a defensive fortress in the 12th–13th centuries.
     tags: [unesco, bosra, roman, basalt, houran]
+    source_urls:
+      - "https://whc.unesco.org/en/list/22/"
 
   - id: palmyra_tadmur
     name_ar: تدمر الأثرية
@@ -125,6 +134,7 @@ places:
     category: archaeological_site
     trust_tier: canonical_t1
     unesco_status: inscribed_site_of_palmyra
+    unesco_id: unesco_palmyra
     recommended_dwell_minutes: 150
     etiquette_ar: يُنصح بالانطلاق باكراً من دمشق أو حمص ومرافقة دليل محلي مرخّص مع التنسيق المسبق لحركة الطرق الصحراوية.
     etiquette_en: Depart early from Damascus or Homs and travel with a licensed local guide; confirm desert road conditions before departure.
@@ -144,6 +154,8 @@ places:
       msa: كانت تدمر واحة القوافل الكبرى بين الفرات والبحر المتوسط، وما زالت أعمدة شارعها المستقيم والمسرح وقلعة فخر الدين المعني شاهداً على ازدهارها التاريخي الفريد.
       english: Once the caravan oasis linking Mesopotamia to the Mediterranean, Palmyra's colonnaded street, theatre, and hilltop Fakhr al-Din castle overlook the palm gardens of Tadmur oasis.
     tags: [unesco, desert, oasis, guided_recommended]
+    source_urls:
+      - "https://whc.unesco.org/en/list/23/"
 
   - id: ugarit_ras_shamra
     name_ar: أوغاريت (رأس شمرا)
@@ -174,3 +186,5 @@ places:
       english: Just north of Latakia, the Bronze Age port kingdom of Ugarit gave humanity one of the earliest known alphabets, preserved on clay cuneiform tablets unearthed at Ras Shamra.
       coastal: هون بأوغاريت بتشم هوا البحر وبنفس الوقت واقف بأرض طلعت منها أول أبجدية بالتاريخ؛ مشوار خفيف ولطيف جنب اللاذقية.
     tags: [tentative_unesco, latakia, bronze_age, alphabet, coast]
+    source_urls:
+      - "https://whc.unesco.org/en/tentativelists/1294/"

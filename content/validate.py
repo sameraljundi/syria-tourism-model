@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+import struct
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import yaml
 from pydantic import ValidationError
 
 from content.schema import RichPlaceContent, WalkingTour
+
+DEFAULT_REGISTRY_PATH = Path(__file__).resolve().parents[1] / "data" / "registry" / "syria_entities.json"
+_FORBIDDEN_LEGACY_KEYS = ("aleppian",)
+_FORBIDDEN_WEBP_CHUNKS = (b"EXIF", b"XMP ")
 
 # Tight Syria geographic bounding box for sanity checks
 SYRIA_LAT_BOUNDS = (32.3, 37.4)
@@ -44,6 +51,44 @@ class ValidationReport:
         return len(self.errors) == 0
 
 
+def _load_canonical_unesco_ids(registry_path: Path = DEFAULT_REGISTRY_PATH) -> Set[str]:
+    if not registry_path.exists():
+        return set()
+    data = json.loads(registry_path.read_text(encoding="utf-8"))
+    ids = {str(item["id"]) for item in data.get("unesco_inscribed", []) if item.get("id")}
+    ids.update(
+        str(item["id"]) for item in data.get("unesco_tentative_not_inscribed", []) if item.get("id")
+    )
+    return ids
+
+
+def inspect_webp_bytes(data: bytes) -> List[str]:
+    """Pure-Python WebP RIFF container inspector (no Pillow dependency).
+
+    Validates:
+    - RIFF....WEBP magic header
+    - Byte size <= 40 KB offline thumbnail budget
+    - Absence of privacy-leaking EXIF or XMP metadata chunks
+    """
+    issues: List[str] = []
+    if len(data) > _MAX_WEBP_BYTES:
+        issues.append(f"exceeds 40 KB offline budget ({len(data)} bytes)")
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        issues.append("invalid WebP RIFF header")
+        return issues
+
+    offset = 12
+    total_len = len(data)
+    while offset + 8 <= total_len:
+        fourcc = data[offset : offset + 4]
+        chunk_size = struct.unpack("<I", data[offset + 4 : offset + 8])[0]
+        if fourcc in _FORBIDDEN_WEBP_CHUNKS:
+            issues.append(f"contains forbidden metadata chunk '{fourcc.decode('ascii', errors='replace').strip()}'")
+        # Chunks are padded to even byte lengths per RIFF spec
+        offset += 8 + chunk_size + (chunk_size & 1)
+    return issues
+
+
 def _scan_text_safety(text: str, context: str, errors: List[str]) -> None:
     if _SYRIAN_MOBILE_RE.search(text):
         errors.append(f"{context}: personal Syrian mobile number pattern detected in editorial text")
@@ -65,10 +110,17 @@ def load_content_dir(
 
     for path in sorted(list(root.glob("*.yaml")) + list(root.glob("*.yml"))):
         try:
-            raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            raw_text = path.read_text(encoding="utf-8")
+            raw = yaml.safe_load(raw_text) or {}
         except yaml.YAMLError as exc:
             errors.append(f"{path.name}: YAML parse error: {exc}")
             continue
+
+        for legacy_key in _FORBIDDEN_LEGACY_KEYS:
+            if legacy_key in raw_text:
+                errors.append(
+                    f"{path.name}: legacy dialect key '{legacy_key}' is forbidden; use 'aleppine'"
+                )
 
         if not isinstance(raw, dict):
             errors.append(f"{path.name}: top-level YAML must be a mapping")
@@ -92,9 +144,11 @@ def load_content_dir(
 def validate_content_dir(
     content_dir: Path | str,
     reference_date: Optional[date] = None,
+    registry_path: Optional[Path] = None,
 ) -> ValidationReport:
-    """Validate schemas, coordinate bounds, duplicate IDs, PII leaks, and volatile TTLs."""
+    """Validate schemas, coordinate bounds, duplicate IDs, UNESCO IDs, WebP/SHA-256, PII leaks, and volatile TTLs."""
     ref_date = reference_date or date.today()
+    valid_unesco_ids = _load_canonical_unesco_ids(registry_path or DEFAULT_REGISTRY_PATH)
     places, tours, load_errors = load_content_dir(content_dir)
     report = ValidationReport(
         places_loaded=len(places),
@@ -139,13 +193,24 @@ def validate_content_dir(
                     f"{place.id}.volatile_facts[{fact.fact_id}]: expired on {fact.expires_at.isoformat()}"
                 )
 
-        # Offline WebP thumbnail budget check when local asset exists
+        if place.unesco_id and valid_unesco_ids and place.unesco_id not in valid_unesco_ids:
+            report.errors.append(
+                f"{place.id}: unknown unesco_id '{place.unesco_id}' (not in syria_entities.json)"
+            )
+
+        # Offline WebP RIFF, EXIF/XMP, <=40 KB budget, and SHA-256 integrity checks
         for img in place.images:
             candidate = Path(content_dir) / img.path
-            if candidate.exists() and candidate.stat().st_size > _MAX_WEBP_BYTES:
-                report.errors.append(
-                    f"{place.id}.images[{img.path}]: exceeds 40 KB offline budget ({candidate.stat().st_size} bytes)"
-                )
+            if candidate.exists():
+                raw_bytes = candidate.read_bytes()
+                actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+                if actual_sha.lower() != img.sha256.lower():
+                    report.errors.append(
+                        f"{place.id}.images[{img.path}]: sha256 mismatch (expected {img.sha256}, got {actual_sha})"
+                    )
+                if candidate.suffix.lower() == ".webp":
+                    for issue in inspect_webp_bytes(raw_bytes):
+                        report.errors.append(f"{place.id}.images[{img.path}]: {issue}")
 
     # Near-duplicate description detection across places
     for i in range(len(places)):
