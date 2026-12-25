@@ -53,32 +53,86 @@ export function renderOfflineVectorMap(container, geojson, opts = {}) {
     typeof window.maplibregl !== "undefined" &&
     typeof window.pmtiles !== "undefined"
   ) {
-    container.innerHTML = `<div id="maplibreHost" style="width:100%;height:${height}px;border-radius:12px;"></div>`;
+    container.innerHTML = `<div id="maplibreHost" style="width:100%;height:${height}px;border-radius:12px;"></div><div class="map-legend" style="margin-top:8px;"><span><i class="dot" style="background:#c69a3b"></i> UNESCO Inscribed</span><span><i class="dot" style="background:#267c72"></i> UNESCO Tentative</span><span><i class="dot" style="background:#143d33"></i> Landmark</span><span class="badge">MapLibre + Offline PMTiles</span></div>`;
     try {
-      const protocol = new window.pmtiles.Protocol();
-      window.maplibregl.addProtocol("pmtiles", protocol.tile);
+      if (!window.__syriaPmtilesRegistered) {
+        const protocol = new window.pmtiles.Protocol();
+        window.maplibregl.addProtocol("pmtiles", protocol.tile);
+        window.__syriaPmtilesRegistered = true;
+      }
+      const toursGeoJson = {
+        type: "FeatureCollection",
+        features: (geojson.features || []).filter((f) => f.properties.kind === "walking_tour")
+      };
       const map = new window.maplibregl.Map({
         container: "maplibreHost",
+        attributionControl: true,
         style: {
           version: 8,
           sources: {
-            syria: { type: "vector", url: `pmtiles://${location.origin}${geojson.pmtiles_url}` }
+            syria: {
+              type: "vector",
+              url: `pmtiles://${location.origin}${geojson.pmtiles_url}`,
+              attribution: "© OpenStreetMap contributors · Protomaps"
+            },
+            tours: {
+              type: "geojson",
+              data: toursGeoJson
+            }
           },
-          layers: [{ id: "bg", type: "background", paint: { "background-color": "#efe7d8" } }]
+          layers: [
+            { id: "bg", type: "background", paint: { "background-color": "#c9dce4" } },
+            { id: "earth", type: "fill", source: "syria", "source-layer": "earth", paint: { "fill-color": "#f4efe4" } },
+            { id: "landcover", type: "fill", source: "syria", "source-layer": "landcover", paint: { "fill-color": "#e5e6d2", "fill-opacity": 0.55 } },
+            { id: "landuse", type: "fill", source: "syria", "source-layer": "landuse", paint: { "fill-color": "#e9e1cf", "fill-opacity": 0.65 } },
+            { id: "water", type: "fill", source: "syria", "source-layer": "water", paint: { "fill-color": "#9dc2d6" } },
+            {
+              id: "roads-minor",
+              type: "line",
+              source: "syria",
+              "source-layer": "roads",
+              filter: ["in", "kind", "minor_road", "other"],
+              paint: { "line-color": "#dfd7c7", "line-width": 0.8 }
+            },
+            {
+              id: "roads-major",
+              type: "line",
+              source: "syria",
+              "source-layer": "roads",
+              filter: ["in", "kind", "major_road", "highway"],
+              paint: { "line-color": "#c69a3b", "line-opacity": 0.72, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 12, 2.6] }
+            },
+            {
+              id: "boundaries",
+              type: "line",
+              source: "syria",
+              "source-layer": "boundaries",
+              paint: { "line-color": "#143d33", "line-width": 1.3, "line-dasharray": [4, 2] }
+            },
+            {
+              id: "walking-tours",
+              type: "line",
+              source: "tours",
+              paint: { "line-color": "#1f6f4a", "line-width": 3, "line-dasharray": [2, 1.5] }
+            }
+          ]
         },
         center: [38.3, 34.9],
         zoom: 6
       });
+      map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), "top-left");
       (geojson.features || [])
         .filter((f) => f.properties.kind === "place")
         .forEach((f) => {
-          new window.maplibregl.Marker({
-            color: f.properties.unesco_status === "inscribed" ? "#c69a3b" : "#143d33"
-          })
+          const st = f.properties.unesco_status || "none";
+          const color = st === "inscribed" ? "#c69a3b" : st === "tentative" ? "#267c72" : "#143d33";
+          const [lon, lat] = f.geometry.coordinates;
+          const omUri = `geo:${lat.toFixed(4)},${lon.toFixed(4)}?q=${lat.toFixed(4)},${lon.toFixed(4)}(${encodeURIComponent(f.properties.name_en || f.properties.name_ar)})`;
+          new window.maplibregl.Marker({ color, scale: st === "inscribed" ? 0.85 : 0.65 })
             .setLngLat(f.geometry.coordinates)
             .setPopup(
               new window.maplibregl.Popup().setHTML(
-                `<strong>${escapeAttr(f.properties.name_ar)}</strong><br/>${escapeAttr(f.properties.name_en)}`
+                `<strong>${escapeAttr(f.properties.name_ar)}</strong><br/>${escapeAttr(f.properties.name_en)}<br/><a href="${omUri}">Organic Maps ↗</a>`
               )
             )
             .addTo(map);

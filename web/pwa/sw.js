@@ -1,5 +1,5 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-2-shell";
-const API_CACHE = "syria-tourism-pwa-v2-2-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-4-shell";
+const API_CACHE = "syria-tourism-pwa-v2-4-api";
 
 const APP_SHELL = [
   "/",
@@ -44,12 +44,17 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
+  // Never intercept Range / PMTiles byte-range requests (Cache API rejects HTTP 206 Partial Content)
+  if (request.headers.get("range") || url.pathname === "/api/map/syria.pmtiles") {
+    return;
+  }
+
   // Network-first with cached fallback for read-only API calls
   if (url.pathname.startsWith("/api/")) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.status === 200) {
             const copy = response.clone();
             caches.open(API_CACHE).then((cache) => cache.put(request, copy));
           }
@@ -65,7 +70,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok) {
+        if (response.status === 200) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }

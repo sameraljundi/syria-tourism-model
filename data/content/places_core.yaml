@@ -43,6 +43,13 @@ places:
         source_url: "https://whc.unesco.org/en/list/21/"
         source_note: curated_field_check
     tags: [unesco, old_damascus, architecture, mosaics]
+    images:
+      - path: "media/umayyad_mosque_damascus.webp"
+        credit: "Vyacheslav Argenberg"
+        license: "CC BY 4.0"
+        sha256: "0ae6dcc595b36deb41eb404b1487573b0c80f7f6ce290f8a250ae0066dedf469"
+        caption_ar: "الجامع الأموي الكبير بدمشق"
+        caption_en: "Great Umayyad Mosque of Damascus"
     source_urls:
       - "https://whc.unesco.org/en/list/20/"
 
@@ -90,6 +97,13 @@ places:
         source_url: "https://whc.unesco.org/en/list/21/"
         source_note: curated_field_check
     tags: [unesco, aleppo, citadel, ayyubid]
+    images:
+      - path: "media/citadel_of_aleppo.webp"
+        credit: "James Gordon"
+        license: "CC BY 2.0/3.0 (check Commons license tag)"
+        sha256: "1bbdd2ecd2e1bf0b87f997d680791be53a1cc05ca4a66f13ee3eda7339231068"
+        caption_ar: "قلعة حلب"
+        caption_en: "Citadel of Aleppo"
     source_urls:
       - "https://whc.unesco.org/en/list/21/"
 
@@ -122,6 +136,13 @@ places:
       msa: يُعدّ مسرح بصرى الشام المبني من حجر البازلت الأسود في القرن الثاني الميلادي أحد أفضل المسارح الرومانية المحفوظة في العالم بفضل التحصينات الأيوبية التي أحاطت به لاحقاً.
       english: Built from local black basalt in the 2nd century CE, the Roman Theatre of Bosra survived remarkably intact because Ayyubid rulers encased it inside a defensive fortress in the 12th–13th centuries.
     tags: [unesco, bosra, roman, basalt, houran]
+    images:
+      - path: "media/bosra_roman_theatre.webp"
+        credit: "Wurzelgnohm"
+        license: "CC0 1.0"
+        sha256: "7bcd7ad95d724e7cd19cefc822dac2d221b8a91e453c640db5473384a81d0752"
+        caption_ar: "مسرح بصرى الشام الروماني"
+        caption_en: "Roman Theatre of Bosra"
     source_urls:
       - "https://whc.unesco.org/en/list/22/"
 
@@ -154,6 +175,13 @@ places:
       msa: كانت تدمر واحة القوافل الكبرى بين الفرات والبحر المتوسط، وما زالت أعمدة شارعها المستقيم والمسرح وقلعة فخر الدين المعني شاهداً على ازدهارها التاريخي الفريد.
       english: Once the caravan oasis linking Mesopotamia to the Mediterranean, Palmyra's colonnaded street, theatre, and hilltop Fakhr al-Din castle overlook the palm gardens of Tadmur oasis.
     tags: [unesco, desert, oasis, guided_recommended]
+    images:
+      - path: "media/palmyra_tadmur.webp"
+        credit: "Unverified uploader name (check Commons page before publish)"
+        license: "CC BY-SA 4.0"
+        sha256: "1f5213a31458f284aa246554e7f3804f73824deac34c96df676c4f9e9b5a939c"
+        caption_ar: "مسرح تدمر الأثري"
+        caption_en: "Roman Theatre of Palmyra"
     source_urls:
       - "https://whc.unesco.org/en/list/23/"
 
@@ -186,5 +214,12 @@ places:
       english: Just north of Latakia, the Bronze Age port kingdom of Ugarit gave humanity one of the earliest known alphabets, preserved on clay cuneiform tablets unearthed at Ras Shamra.
       coastal: هون بأوغاريت بتشم هوا البحر وبنفس الوقت واقف بأرض طلعت منها أول أبجدية بالتاريخ؛ مشوار خفيف ولطيف جنب اللاذقية.
     tags: [tentative_unesco, latakia, bronze_age, alphabet, coast]
+    images:
+      - path: "media/ugarit_ras_shamra.webp"
+        credit: "Loris Romito"
+        license: "CC BY-SA 3.0"
+        sha256: "68546f2003c8dcbb69d11b3e7211e077d9aaa0f0329fa42ce740be9e636b0929"
+        caption_ar: "أوغاريت (رأس شمرا)"
+        caption_en: "Ugarit (Ras Shamra)"
     source_urls:
       - "https://whc.unesco.org/en/tentativelists/1294/"

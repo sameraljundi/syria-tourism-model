@@ -1,0 +1,294 @@
+# Promoted & validated walking tours from SAWWAH staging Batches 1 & 2.
+# Schema: content/schema.py#WalkingTour (strictly validated; live hours/fees remain needs_field_check).
+walking_tours:
+- id: old_damascus_heart_expanded_loop
+  title_ar: جولة قلب دمشق القديمة
+  title_en: Old Damascus Heart Loop (4-Stop Expanded)
+  governorate: Damascus
+  duration_minutes: 150
+  distance_km: 1.4
+  difficulty: easy
+  best_time_of_day: morning
+  stops:
+  - place_id: souq_al_hamidiyah_damascus
+    order: 1
+    title_ar: سوق الحميدية
+    title_en: Al-Hamidiyah Souq
+    lat: 33.51094
+    lon: 36.30164
+    dwell_minutes: 35
+    audio_script_ar: نبدأ من مدخل سوق الحميدية التاريخي المسقوف بسقفه المعدني الذي
+      يعود إلى عام 1912، وصولاً إلى بقايا المعبد الروماني أمام الجامع الأموي الكبير.
+    audio_script_en: We begin at the western entrance of Al-Hamidiyah Souq beneath
+      its vaulted 1912 metal roof, leading east toward the Roman propylaeum and Umayyad
+      Mosque.
+    transition_note_ar: Enter from the west beneath the 1912 vaulted metal roof; optional
+      stop near Bakdash before exiting east at the Roman propylaeum.
+  - place_id: umayyad_mosque_damascus
+    order: 2
+    title_ar: الجامع الأموي الكبير
+    title_en: Umayyad Mosque (Great Mosque of Damascus)
+    lat: 33.51139
+    lon: 36.30667
+    dwell_minutes: 50
+    audio_script_ar: في قلب دمشق القديمة يشمخ الجامع الأموي الكبير الذي شُيّد بين
+      عامي 705 و715 م بفسيفسائه المذهّبة وقبة النسر. يُرجى مراعاة اللباس المحتشم والتحقق
+      من أوقات الصلاة.
+    audio_script_en: At the heart of Old Damascus stands the Great Umayyad Mosque,
+      built between 705 and 715 CE with golden mosaics and the Dome of the Eagle.
+      Modest dress applies.
+    transition_note_ar: Step into the courtyard and prayer hall; check Friday prayer
+      closure windows and dress rules.
+  - place_id: al_azm_palace_damascus
+    order: 3
+    title_ar: قصر العظم بدمشق
+    title_en: Al-Azm Palace
+    lat: 33.51
+    lon: 36.307
+    dwell_minutes: 35
+    audio_script_ar: نتجه جنوباً إلى قصر العظم في سوق البزورية، أحد أجمل نماذج العمارة
+      الدمشقية العثمانية بحجره الأبلق وبحراته المحاطة بالنارنج والياسمين.
+    audio_script_en: Walk south into Al-Buzuriyah to reach Al-Azm Palace, a masterpiece
+      of Ottoman-Damascene ablaq masonry and shaded courtyard fountains.
+    transition_note_ar: Walk south into Al-Buzuriyah Souq to inspect ablaq masonry
+      and traditional rooms (verify museum open status).
+  - place_id: khan_asad_pasha_damascus
+    order: 4
+    title_ar: خان أسعد باشا العظم
+    title_en: Khan As'ad Pasha
+    lat: 33.50917
+    lon: 36.30667
+    dwell_minutes: 20
+    audio_script_ar: نختم جولتنا في خان أسعد باشا العظم، أكبر خانات دمشق القديمة بقاعته
+      المهيبة المغطاة بثماني قباب وأقواس الحجر الأسود والأبيض.
+    audio_script_en: Conclude inside Khan As'ad Pasha, Old Damascus's grandest Ottoman
+      caravanserai capped by monumental domes and alternating ablaq stone arches.
+    transition_note_ar: Conclude inside Old Damascus's largest Ottoman caravanserai
+      with its eight-domed hall.
+- id: aleppo_citadel_souq_loop
+  title_ar: جولة قلعة حلب والأسواق القديمة
+  title_en: Aleppo Citadel & Old Souq Loop
+  governorate: Aleppo
+  duration_minutes: 165
+  distance_km: 1.8
+  difficulty: easy
+  best_time_of_day: morning
+  stops:
+  - place_id: citadel_of_aleppo
+    order: 1
+    title_ar: قلعة حلب
+    title_en: Citadel of Aleppo
+    lat: 36.19917
+    lon: 37.1625
+    dwell_minutes: 60
+    audio_script_ar: نبدأ من جسر ومدخل قلعة حلب المحصّن الصاعد فوق التل التاريخي،
+      مع إطلالة بانورامية على أسواق المدينة القديمة. يُنصح بالتحقق من القاعات المفتوحة
+      محلياً.
+    audio_script_en: Start at the monumental stone bridge and fortified gate of the
+      Citadel of Aleppo overlooking the historic Old City. Verify open interior zones
+      on site.
+    transition_note_ar: Ascend the monumental stone bridge and bent-axis gate to view
+      Old Aleppo from the ramparts (confirm open interior zones).
+  - place_id: al_sahibiyah_mosque_aleppo
+    order: 2
+    title_ar: جامع ومدرسة الصاحبية
+    title_en: Al-Sahibiyah Mosque & Madrasa
+    lat: 36.19972
+    lon: 37.15861
+    dwell_minutes: 20
+    audio_script_ar: نهبط غرباً نحو جامع ومدرسة الصاحبية بالقرب من خان الوزير العثماني،
+      لاستكشاف تفاصيل الحجر الحلبي المنحوت وأزقة حي الجلوم التاريخي.
+    audio_script_en: Descend west toward Al-Sahibiyah Mosque and Madrasa near Ottoman
+      Khan al-Wazir to explore carved limestone masonry and historic al-Jalloum alleys.
+    transition_note_ar: Descend west toward al-Jalloum district; note adjacent Ottoman
+      Khan al-Wazir (1682) along the same corridor.
+  - place_id: great_mosque_of_aleppo
+    order: 3
+    title_ar: الجامع الأموي الكبير بحلب
+    title_en: Great Mosque of Aleppo
+    lat: 36.19949
+    lon: 37.15691
+    dwell_minutes: 30
+    audio_script_ar: نقف عند الجامع الأموي الكبير في حلب، المعلم الديني والمعماري
+      الأبرز في المدينة القديمة والذي يشهد أعمال ترميم وتأهيل متواصلة.
+    audio_script_en: Pause at the Great Mosque of Aleppo, a cornerstone of the Old
+      City currently undergoing ongoing architectural restoration; confirm courtyard
+      access locally.
+    transition_note_ar: Inspect the ongoing restoration of the courtyard and shrine
+      of Zechariah (confirm courtyard access).
+  - place_id: al_madina_souq_aleppo
+    order: 4
+    title_ar: سوق المدينة بحلب
+    title_en: Al-Madina Souq
+    lat: 36.2
+    lon: 37.15
+    dwell_minutes: 37
+    audio_script_ar: نختم الجولة بالتنقل عبر الممرات المسقوفة لسوق المدينة التاريخي
+      في حلب، حيث تتجاور أسواق الصابون والتوابل والأقمشة التقليدية.
+    audio_script_en: Loop back through the vaulted alleys of Aleppo's Al-Madina Souq,
+      passing reopened soap, spice, and traditional textile market sections.
+    transition_note_ar: Loop back through the reopened vaulted market alleys (e.g.,
+      soap, spice, and textile sections) toward the Citadel plaza.
+- id: hama_norias_old_city_loop
+  title_ar: جولة نواعير حماة وقصر العظم
+  title_en: Hama Norias & Old City Loop
+  governorate: Hama
+  duration_minutes: 110
+  distance_km: 1.6
+  difficulty: easy
+  best_time_of_day: morning
+  stops:
+  - place_id: norias_of_hama
+    order: 1
+    title_ar: نواعير حماة على العاصي
+    title_en: Norias of Hama (Orontes Riverfront)
+    lat: 35.13528
+    lon: 36.75306
+    dwell_minutes: 45
+    audio_script_ar: مرحباً بكم على ضفة نهر العاصي في حماة. أمامكم تدور النواعير الخشبية
+      الضخمة—وعلى رأسها الناعورة المحمدية التي بُنيت عام 1361 بقطر 21 متراً—لرفع المياه
+      بقوة التيار دون مضخات لري بساتين المدينة.
+    audio_script_en: Welcome to the banks of the Orontes River in Hama. Ahead stand
+      the monumental wooden norias—led by the 21-meter-diameter Noria al-Muhammadiya
+      built in 1361—engineered to lift river water into stone aqueducts purely by
+      current.
+    transition_note_ar: ''
+  - place_id: azem_palace_hama
+    order: 2
+    title_ar: قصر العظم بحماة
+    title_en: Azem Palace of Hama
+    lat: 35.13389
+    lon: 36.75361
+    dwell_minutes: 50
+    audio_script_ar: على بُعد دقائق مشياً من النواعير يقف قصر العظم الذي شُيّد عام
+      1742 لوالي دمشق وحماة أسعد باشا العظم. تأملوا الحجر الأبلق المتناوب والقاعات
+      الخشبية المطلة على النهر.
+    audio_script_en: A short walk from the riverfront brings you to the Azem Palace
+      of Hama, completed in 1742 for governor As'ad Pasha al-Azm. Notice its alternating
+      ablaq stonework and painted wooden halls overlooking the Orontes.
+    transition_note_ar: ''
+- id: tartus_old_city_coastal_loop
+  title_ar: جولة طرطوس القديمة والساحل الفينيقي
+  title_en: Tartus Old City & Phoenician Coast Loop
+  governorate: Tartus
+  duration_minutes: 210
+  distance_km: 9.2
+  difficulty: easy
+  best_time_of_day: morning
+  stops:
+  - place_id: tartus_cathedral_museum
+    order: 1
+    title_ar: كاتدرائية سيدة طرطوس (متحف طرطوس)
+    title_en: Cathedral of Our Lady of Tartus (Tartus Museum)
+    lat: 34.89167
+    lon: 35.87778
+    dwell_minutes: 45
+    audio_script_ar: نبدأ من كاتدرائية سيدة طرطوس التي تعود إلى القرن الثاني عشر وتحتضن
+      اليوم متحف طرطوس الوطني. داخل هذه الأقواس الرومانسكية والقوطية المبكرة تشاهدون
+      مكتشفات فينيقية ويونانية ورومانية من عمريت وأرواد.
+    audio_script_en: We begin at the 12th-century Cathedral of Our Lady of Tortosa,
+      now serving as the Tartus National Museum. Inside its transitional Romanesque-Gothic
+      nave are Phoenician, Greek, and Roman finds from Amrit and Arwad.
+    transition_note_ar: ''
+  - place_id: arwad_island
+    order: 2
+    title_ar: جزيرة أرواد
+    title_en: Arwad Island (by boat from Tartus port)
+    lat: 34.85611
+    lon: 35.85889
+    dwell_minutes: 80
+    audio_script_ar: من مرفأ طرطوس نبحر غرباً إلى جزيرة أرواد، الجزيرة المأهولة الوحيدة
+      في سوريا. استكشفوا حاراتها الخالية من السيارات وبقايا سورها الفينيقي الضخم الذي
+      يصمد أمام أمواج المتوسط منذ آلاف السنين.
+    audio_script_en: From Tartus harbor, a short boat ride crosses to Arwad, Syria's
+      only inhabited island. Wander its car-free fishing alleys and inspect the massive
+      Phoenician sea wall still standing against Mediterranean waves.
+    transition_note_ar: ''
+  - place_id: amrit_archaeological_site
+    order: 3
+    title_ar: موقع عمريت الأثري
+    title_en: Amrit Archaeological Site (short drive south)
+    lat: 34.83528
+    lon: 35.9075
+    dwell_minutes: 45
+    audio_script_ar: جنوب طرطوس تقع مدينة عمريت الفينيقية. أمامكم المعبد المقدس المنحوت
+      في الصخر وسط حوضه المائي، وعلى مقربة منه الملعب الأثري وأنصاب المغازل الجنائزية.
+    audio_script_en: South of Tartus lies Phoenician Amrit. Before you rises the rock-cut
+      sanctuary centered inside its sunken sacred pool, flanked by an ancient stadium
+      and tall cylindrical tomb towers.
+    transition_note_ar: ''
+- id: damascus_museum_souq_loop
+  title_ar: جولة المتحف الوطني والتكية السليمانية إلى باب شرقي
+  title_en: Damascus Museum, Takiyya & Straight Street Loop
+  governorate: Damascus
+  duration_minutes: 210
+  distance_km: 3.4
+  difficulty: easy
+  best_time_of_day: morning
+  stops:
+  - place_id: national_museum_of_damascus
+    order: 1
+    title_ar: المتحف الوطني بدمشق
+    title_en: National Museum of Damascus
+    lat: 33.51257
+    lon: 36.29004
+    dwell_minutes: 60
+    audio_script_ar: نبدأ عند المتحف الوطني بدمشق أمام واجهة قصر الحير الغربي الأموي
+      المنقولة من البادية. تضم القاعات كنوزاً من إيبلا وأوغاريت وتدمر ودورا أوروبوس
+      تختصر آلاف السنين من تاريخ سوريا.
+    audio_script_en: Begin at the National Museum of Damascus beneath the reconstructed
+      Umayyad facade of Qasr al-Heir al-Gharbi. Its galleries trace millennia of Syrian
+      heritage from Ebla and Ugarit to Palmyra and Dura-Europos.
+    transition_note_ar: ''
+  - place_id: takiyya_sulaymaniyah_damascus
+    order: 2
+    title_ar: التكية السليمانية
+    title_en: Tekkiye Mosque (Sulaymaniyah Takiyya)
+    lat: 33.5125
+    lon: 36.29139
+    dwell_minutes: 25
+    audio_script_ar: على بُعد خطوات شرق المتحف تتألق التكية السليمانية التي صمّمها
+      المعماري معمار سنان في القرن السادس عشر بقبتها ومئذنتيها الرشيقتين وبحرتها الهادئة.
+    audio_script_en: Steps east of the museum stands the Sulaymaniyah Takiyya, designed
+      by Mimar Sinan in the 16th century with slender twin minarets, ablaq arches,
+      and a calm central reflecting pool.
+    transition_note_ar: ''
+  - place_id: souq_al_hamidiyah_damascus
+    order: 3
+    title_ar: سوق الحميدية
+    title_en: Al-Hamidiyah Souq
+    lat: 33.51094
+    lon: 36.30164
+    dwell_minutes: 30
+    audio_script_ar: نتجه شرقاً تحت السقف المعدني لسوق الحميدية الذي يعود إلى عام
+      1912، شريان دمشق القديمة التجاري الممتد نحو واجهة المعبد الروماني أمام الجامع
+      الأموي.
+    audio_script_en: Head east beneath the 1912 vaulted iron roof of Al-Hamidiyah
+      Souq, the bustling main artery leading straight toward the Roman propylaeum
+      and the Umayyad Mosque.
+    transition_note_ar: ''
+  - place_id: souq_al_buzuriyah_damascus
+    order: 4
+    title_ar: سوق البزورية
+    title_en: Souq al-Buzuriyah
+    lat: 33.50944
+    lon: 36.30625
+    dwell_minutes: 25
+    audio_script_ar: انعطفوا جنوباً نحو سوق البزورية العابق برائحة التوابل والهيل
+      والزهورات الشامية والحلويات المجففة على محاذاة قصر العظم وخان أسعد باشا.
+    audio_script_en: Turn south into Souq al-Buzuriyah, filled with aromas of cardamom,
+      spices, dried fruits, and herbal teas running past Al-Azm Palace and Khan As'ad
+      Pasha.
+    transition_note_ar: ''
+  - place_id: bab_sharqi_straight_street_damascus
+    order: 5
+    title_ar: باب شرقي والشارع المستقيم
+    title_en: Bab Sharqi & Street Called Straight
+    lat: 33.50944
+    lon: 36.31778
+    dwell_minutes: 30
+    audio_script_ar: نختم جولتنا عند باب شرقي، البوابة الرومانية الشرقية الوحيدة الباقية
+      من أبواب دمشق القديمة، على طرف الشارع المستقيم النابض بالحياة والذاكرة.
+    audio_script_en: Conclude at Bab Sharqi, Old Damascus's sole surviving monumental
+      Roman gate, anchoring the eastern end of the historic Street Called Straight.
+    transition_note_ar: ''

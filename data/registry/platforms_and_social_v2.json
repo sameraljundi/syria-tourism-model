@@ -1,0 +1,1078 @@
+{
+  "source": "SAWWAH-Syria-12-Platforms-Social-Handover",
+  "audited_at": "2026-12-25",
+  "platform_count": 28,
+  "social_seed_count": 34,
+  "currency_note": "Syria redenominated SYP in Jan 2026 (1 new SYP = 100 old SYP); verify price units on every quoted fare/fee.",
+  "platforms": [
+    {
+      "id": "sz_wasfatna",
+      "name": "Wasfatna (وصفاتنا — Syrian Zone Recipes)",
+      "url": "https://syrian.zone/recipes",
+      "alternate_urls": [
+        "https://food.syrian.zone/",
+        "https://github.com/hadealahmad/wasfatna"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "food_and_culinary_heritage",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Regional Syrian recipes (92+ entries), ingredients, preparation steps, city tags, meal plans",
+      "api_or_export": "Sanctum REST API under /api; LLM-friendly /llms.txt and Markdown recipe endpoints",
+      "license_or_tos": "MIT License (GitHub repo hadealahmad/wasfatna); user-uploaded photos require separate rights verification",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Highest-value structured culinary source discovered. Ingest structured text/ingredients with attribution; verify image licenses individually or link only."
+    },
+    {
+      "id": "sz_syofficial",
+      "name": "Syrian Zone Official Accounts Directory (الحسابات الرسمية السورية)",
+      "url": "https://syrian.zone/syofficial",
+      "alternate_urls": [
+        "https://github.com/syrianzone"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "official_directory",
+      "language": [
+        "ar",
+        "en",
+        "ku"
+      ],
+      "content_type": "Verified directory of official Syrian ministries, governorates, universities, syndicates, embassies, and public agencies",
+      "api_or_export": "Open-source GitHub repository (github.com/syrianzone)",
+      "license_or_tos": "MIT License",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Actively reused by third-party directories such as ChamTube with attribution. Ideal authoritative backbone for keeping official social seed handles updated."
+    },
+    {
+      "id": "sz_governorates",
+      "name": "Syrian Zone Governorates of Syria (محافظات سوريا الـ14)",
+      "url": "https://syrian.zone/governorates",
+      "alternate_urls": [
+        "https://github.com/syrianzone"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "geography_and_admin",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Administrative centers, national ID codes, area (km²), and IOM DTM Round 20 (Sep 2026) population estimates for all 14 governorates",
+      "api_or_export": "Open-source repository data",
+      "license_or_tos": "MIT License (platform code/structure); cite IOM DTM Round 20 for population figures",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Provides canonical governorate baseline metadata across all 14 Syrian governorates."
+    },
+    {
+      "id": "sz_atlas_vegetation",
+      "name": "Syrian Zone Atlas & Vegetation Map (أطلس سوريا والغطاء النباتي)",
+      "url": "https://syrian.zone/atlas",
+      "alternate_urls": [
+        "https://syrian.zone/atlas/vegetation"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "nature_climate_and_maps",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Demographics, displacement, rainfall vs average, 10m land cover (FAO 2024), forest loss, and drought monitoring (GIEWS/MODIS)",
+      "api_or_export": "Direct CSV download available on page; open-source repo",
+      "license_or_tos": "FAO 2024 land cover layer under CC BY 4.0; platform under MIT License; IOM DTM/GFW/World Bank cited upstream",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Strong seasonal/eco-tourism context dataset. Preserve upstream attributions (FAO CC BY 4.0, IOM DTM)."
+    },
+    {
+      "id": "sz_wild",
+      "name": "Syrian Zone Wildlife Atlas (الحياة البرية في سوريا)",
+      "url": "https://syrian.zone/wild",
+      "alternate_urls": [
+        "https://github.com/syrianzone"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "nature_and_wildlife",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Documented guide to Syrian fauna and birds",
+      "api_or_export": "Open-source repository data",
+      "license_or_tos": "MIT License (project); verify individual wildlife photography rights before reuse",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Useful for eco-tourism and nature hiking guides; ingest taxonomy/facts and keep photos link-only until per-asset rights are verified."
+    },
+    {
+      "id": "sz_ghars",
+      "name": "Syrian Zone Ghars (غرس — Flora & Reforestation Campaigns)",
+      "url": "https://syrian.zone/ghars/campaigns",
+      "alternate_urls": [
+        "https://github.com/syrianzone"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "eco_tourism_and_nature",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Native flora guide and tracker of 9 national/local reforestation campaigns (+3.1M target trees across 6 governorates)",
+      "api_or_export": "Open-source repository data",
+      "license_or_tos": "MIT License (platform); campaign news links upstream to SANA",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Good source for eco-volunteering and nature recovery stories; cite SANA for official campaign announcements."
+    },
+    {
+      "id": "sz_sites",
+      "name": "Syrian Zone Websites Directory (دليل المواقع السورية)",
+      "url": "https://syrian.zone/sites",
+      "alternate_urls": [
+        "https://github.com/syrianzone"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "meta_directory",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Curated directory of Syrian digital archives, encyclopedias (e.g. Damascene Encyclopedia), food associations, and community initiatives",
+      "api_or_export": "Open-source repository data",
+      "license_or_tos": "MIT License (directory index only; linked third-party sites govern their own licenses)",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Use as a discovery index; do NOT automatically ingest linked external sites without auditing each target's license."
+    },
+    {
+      "id": "sz_crossings",
+      "name": "Syrian Zone Border Crossings (المنافذ الحدودية في سوريا)",
+      "url": "https://syrian.zone/crossings",
+      "alternate_urls": [
+        "https://t.me/SyrGABC"
+      ],
+      "ecosystem": "syrian.zone",
+      "category": "transport_and_borders",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Indicative open/closed status and operating hours for land crossings (Turkey, Lebanon, Iraq, Jordan) and seaports (Latakia, Tartus, Baniyas)",
+      "api_or_export": "Web page; upstream data from General Authority for Land and Sea Ports Telegram",
+      "license_or_tos": "MIT License (UI code), but operational data is volatile upstream government notice marked indicative only",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Volatile travel info: always link directly to official upstream t.me/SyrGABC and apply strict TTL (<= 24 hours)."
+    },
+    {
+      "id": "hotosm_hdx_cultural",
+      "name": "HOT / HDX — Cultural Places & POIs of Syria",
+      "url": "https://data.humdata.org/dataset/hotosm_syr_cultural_places",
+      "alternate_urls": [
+        "https://data.humdata.org/dataset/hotosm_syr_points_of_interest"
+      ],
+      "ecosystem": "OpenStreetMap / HDX",
+      "category": "heritage_and_gis_pois",
+      "language": [
+        "en",
+        "ar"
+      ],
+      "content_type": "6,518+ cultural/heritage features plus general tourist POIs (id, name, name_en, name_ar, tourism, amenity, historic, heritage)",
+      "api_or_export": "Monthly bulk downloads: GeoPackage, GeoJSON, Shapefile, KML, GeoParquet, PMTiles, STAC",
+      "license_or_tos": "Open Database License (ODC-ODbL) — commercial use permitted with attribution and share-alike",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Core geospatial backbone for heritage POIs. Cross-check field status locally, as volunteer coverage varies outside urban cores."
+    },
+    {
+      "id": "wikivoyage_syria",
+      "name": "Wikivoyage — Syria Travel Guide",
+      "url": "https://en.wikivoyage.org/wiki/Syria",
+      "alternate_urls": [
+        "https://en.wikivoyage.org/wiki/Northwestern_Syria"
+      ],
+      "ecosystem": "Wikimedia",
+      "category": "travel_guide",
+      "language": [
+        "en"
+      ],
+      "content_type": "Regional geography, destination overviews, heritage summaries, and historical travel notes",
+      "api_or_export": "MediaWiki API & Wikimedia dumps",
+      "license_or_tos": "CC BY-SA (Wikimedia open license — verify exact revision license terms before redistribution)",
+      "verdict": "approved_open_ingest",
+      "recommended_action": "curate",
+      "verification_status": "verified",
+      "notes": "Open license allows reuse with attribution/share-alike, but many safety/logistics sections carry legacy conflict-era notes requiring field validation."
+    },
+    {
+      "id": "fly_sy",
+      "name": "fly.sy (Independent Syria Travel & Border Links Portal)",
+      "url": "https://fly.sy/en/links",
+      "alternate_urls": [],
+      "ecosystem": "Independent",
+      "category": "aviation_visas_and_borders",
+      "language": [
+        "en",
+        "ar"
+      ],
+      "content_type": "Hand-checked directory of official Syrian airports, airlines, civil aviation, consular apps, visa tools, and border crossings",
+      "api_or_export": "No public API or bulk export documented",
+      "license_or_tos": "Independent unofficial site; no open reuse license declared (contact info@fly.sy)",
+      "verdict": "partner_or_permission_required",
+      "recommended_action": "request permission",
+      "verification_status": "verified",
+      "notes": "Exceptionally well-maintained (checked Dec 19, 2026). Contact info@fly.sy for structured feed/partnership; cite/link officially in the interim."
+    },
+    {
+      "id": "simat_syrians_for_heritage",
+      "name": "Syrians for Heritage (SIMAT e.V.)",
+      "url": "https://syriansforheritage.org/",
+      "alternate_urls": [],
+      "ecosystem": "NGO (Berlin)",
+      "category": "cultural_heritage_ngo",
+      "language": [
+        "en",
+        "ar"
+      ],
+      "content_type": "Heritage preservation reports, Dead Cities (Al-Bara), Idlib Museum, Mosaic Workshop, Hekayya community heritage projects",
+      "api_or_export": "No public API documented",
+      "license_or_tos": "Copyright © Syrians for Heritage; no open bulk-ingest license stated",
+      "verdict": "partner_or_permission_required",
+      "recommended_action": "request permission",
+      "verification_status": "verified",
+      "notes": "High-credibility heritage partner. Reach out for structured collaboration, storytelling, and site-preservation status updates."
+    },
+    {
+      "id": "virtual_museum_syria",
+      "name": "Virtual Museum of Syria (Mirath for Cultural Heritage)",
+      "url": "https://virtual-museum-syria.org/damascus/",
+      "alternate_urls": [],
+      "ecosystem": "Heritage Initiative",
+      "category": "museums_and_digital_archive",
+      "language": [
+        "en"
+      ],
+      "content_type": "Digital gallery guides of the National Museum of Damascus (Prehistoric, Bronze/Iron Age, Greco-Roman, Byzantine, Islamic Art)",
+      "api_or_export": "No public API or open dataset export documented",
+      "license_or_tos": "Documentation project by Mirath for Cultural Heritage; reuse license needs_verification",
+      "verdict": "partner_or_permission_required",
+      "recommended_action": "request permission",
+      "verification_status": "verified",
+      "notes": "Valuable curated artifact context; contact Mirath before mirroring gallery descriptions or imagery."
+    },
+    {
+      "id": "damascus_encyclopedia",
+      "name": "Damascene Encyclopedia (الموسوعة الدمشقية)",
+      "url": "https://damascus-encyclopedia.org",
+      "alternate_urls": [],
+      "ecosystem": "Listed in syrian.zone/sites",
+      "category": "heritage_encyclopedia",
+      "language": [
+        "ar"
+      ],
+      "content_type": "Collaborative Arabic historical & cultural encyclopedia of Damascus",
+      "api_or_export": "Unknown / needs_verification",
+      "license_or_tos": "Unknown / needs_verification",
+      "verdict": "partner_or_permission_required",
+      "recommended_action": "request permission",
+      "verification_status": "needs_verification",
+      "notes": "Referenced via syrian.zone/sites and academic citations; confirm live domain uptime and license before ingestion."
+    },
+    {
+      "id": "mots_syria",
+      "name": "Syrian Ministry of Tourism (وزارة السياحة السورية)",
+      "url": "https://mots.gov.sy/en/",
+      "alternate_urls": [
+        "https://mots.gov.sy/"
+      ],
+      "ecosystem": "Government of Syria",
+      "category": "official_tourism_portal",
+      "language": [
+        "ar",
+        "en"
+      ],
+      "content_type": "Official site highlights, ministry news, tourism events, investment tenders, and training announcements",
+      "api_or_export": "None documented (public web & Telegram @SySMOfT)",
+      "license_or_tos": "© 2025-2026 Syrian Ministry of Tourism; no open-data bulk license published",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Primary official government tourism source. Cite and link official announcements; do not mirror copyrighted photography."
+    },
+    {
+      "id": "dgam_syria",
+      "name": "Directorate-General of Antiquities and Museums (DGAM)",
+      "url": "https://dgam.gov.sy/?page_id=10512&lang=en",
+      "alternate_urls": [],
+      "ecosystem": "Government of Syria",
+      "category": "museums_and_antiquities",
+      "language": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "content_type": "Official national museums, archaeological sites directory, and conservation news",
+      "api_or_export": "None documented",
+      "license_or_tos": "Official government copyright; no open bulk-ingest license published",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Authoritative primary source for official museum reopenings, hours, and archaeological notices."
+    },
+    {
+      "id": "unesco_whc_syria",
+      "name": "UNESCO World Heritage Centre — Syrian Arab Republic",
+      "url": "https://whc.unesco.org/en/statesparties/sy/",
+      "alternate_urls": [
+        "https://whc.unesco.org/en/list/1348/"
+      ],
+      "ecosystem": "UNESCO",
+      "category": "world_heritage_authority",
+      "language": [
+        "en",
+        "fr",
+        "ar"
+      ],
+      "content_type": "Official records for Syria's 6 World Heritage properties, Tentative List sites, and annual State of Conservation reports",
+      "api_or_export": "Public web pages; no unrestricted bulk image reuse",
+      "license_or_tos": "UNESCO Terms of Use; copyrighted third-party photos marked individually",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Gold-standard historical/conservation facts. Paraphrase/summarize with attribution and link to official UNESCO pages."
+    },
+    {
+      "id": "unesco_ich_syria",
+      "name": "UNESCO Intangible Cultural Heritage — Syria",
+      "url": "https://ich.unesco.org/en-state/syrian-arab-republic-SY?info=periodic-reporting",
+      "alternate_urls": [],
+      "ecosystem": "UNESCO",
+      "category": "intangible_heritage",
+      "language": [
+        "en",
+        "fr"
+      ],
+      "content_type": "Intangible heritage elements (Al-Qudoud al-Halabiya, Damascene rose, oud, shadow play, falconry) and periodic reports",
+      "api_or_export": "Public web pages",
+      "license_or_tos": "UNESCO Terms of Use",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Excellent authoritative source for artisan, music, and cultural-tradition storytelling."
+    },
+    {
+      "id": "akdn_aktc_syria",
+      "name": "Aga Khan Trust for Culture (AKDN) — Syria",
+      "url": "https://the.akdn/en/where-we-work/middle-east/syria/cultural-development-syria",
+      "alternate_urls": [
+        "https://the.akdn/en/where-we-work/middle-east/syria"
+      ],
+      "ecosystem": "AKDN",
+      "category": "heritage_conservation",
+      "language": [
+        "en"
+      ],
+      "content_type": "Restoration documentation for Aleppo Souks (277 shops), Aleppo Citadel, Damascus Beits, and Salah al-Din Citadel",
+      "api_or_export": "Public web articles & RSS",
+      "license_or_tos": "AKDN / photographer copyrights; no open commercial redistribution license",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "High-trust architectural restoration updates; cite and link without rehosting images."
+    },
+    {
+      "id": "chamtube_official",
+      "name": "ChamTube Official Accounts Mirror",
+      "url": "https://chamtube.com/official?lang=en",
+      "alternate_urls": [],
+      "ecosystem": "Independent Media Aggregator",
+      "category": "official_accounts_and_video",
+      "language": [
+        "ar",
+        "en"
+      ],
+      "content_type": "Video aggregator & UI mirror of Syrian Zone's official accounts directory (updated Dec 23, 2026)",
+      "api_or_export": "No public API; upstream accounts come from Syrian Zone",
+      "license_or_tos": "ChamTube Terms & Copyright; external videos belong to their owners",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Pull official account records from MIT-licensed Syrian Zone upstream instead of scraping ChamTube."
+    },
+    {
+      "id": "sana_news",
+      "name": "SANA — Syrian Arab News Agency",
+      "url": "https://sana.sy/en/",
+      "alternate_urls": [
+        "https://t.me/sana_gov"
+      ],
+      "ecosystem": "State Media",
+      "category": "official_news_and_events",
+      "language": [
+        "ar",
+        "en"
+      ],
+      "content_type": "Official state news covering festivals, museum events, reforestation, aviation, and economic/policy announcements",
+      "api_or_export": "Public web & Telegram @sana_gov",
+      "license_or_tos": "Official agency copyright; cite/link without mirroring full articles",
+      "verdict": "link_or_reference_only",
+      "recommended_action": "link-only",
+      "verification_status": "verified",
+      "notes": "Use for cross-checking official announcements and festival dates; summarize neutrally and link back."
+    },
+    {
+      "id": "syrian_heritage_archive_shap",
+      "name": "Syrian Heritage Archive Project (SHAP / iDAI.objects)",
+      "url": "https://syrian-heritage.org/shap/",
+      "alternate_urls": [
+        "https://arachne.dainst.org/project/syrher",
+        "https://www.smb.museum/en/museums-institutions/museum-fuer-islamische-kunst/collection-research/research-cooperation/syrian-heritage-initiative/syrian-heritage-archive-project/"
+      ],
+      "ecosystem": "DAI / Museum für Islamische Kunst Berlin",
+      "category": "archaeological_archive",
+      "language": [
+        "en",
+        "de",
+        "ar"
+      ],
+      "content_type": "100,000+ digitized archaeological & architectural photos, drawings, and records",
+      "api_or_export": "iDAI.objects portal (3,500+ public items; registration for full archive)",
+      "license_or_tos": "Restrictive CC-BY-NC-ND / CC-BY-NC-SA licenses on archival media",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Non-commercial / No-Derivatives terms prohibit automated commercial ingestion or republishing. Link-only for scholarly reference unless written permission is obtained."
+    },
+    {
+      "id": "archnet",
+      "name": "Archnet (MIT / AKTC)",
+      "url": "https://archnet.org/collections/34",
+      "alternate_urls": [],
+      "ecosystem": "MIT / AKTC",
+      "category": "architectural_heritage_archive",
+      "language": [
+        "en"
+      ],
+      "content_type": "Scholarly Islamic architecture records, site surveys, and Archnet-IJAR publications",
+      "api_or_export": "Public web portal",
+      "license_or_tos": "CC-BY-NC-ND on Archnet-IJAR publications; site media subject to contributor rights",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Non-commercial and No-Derivatives restrictions block automated ingestion for commercial/public products."
+    },
+    {
+      "id": "syrian_guides",
+      "name": "Syrian Guides",
+      "url": "https://syrianguides.com/syria-travel-guide/",
+      "alternate_urls": [
+        "https://syrianguides.com/the-complete-list-of-syria-tourist-attractions-2025/"
+      ],
+      "ecosystem": "Commercial Tour Operator",
+      "category": "commercial_tour_operator",
+      "language": [
+        "en"
+      ],
+      "content_type": "2026 attraction lists, visa/entry tips, new SYP banknote notes, festival guides, and paid tour packages",
+      "api_or_export": "None",
+      "license_or_tos": "Commercial proprietary website copyright",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Do not scrape copyrighted guide copy or pricing. Good candidate for future B2B tour-partner outreach if desired."
+    },
+    {
+      "id": "simsem",
+      "name": "Simsem (Local Guided Tours in Syria)",
+      "url": "https://mysimsem.com/visit-syria/",
+      "alternate_urls": [
+        "https://mysimsem.com/country/syria/"
+      ],
+      "ecosystem": "Commercial Marketplace",
+      "category": "commercial_tours_and_eco",
+      "language": [
+        "en"
+      ],
+      "content_type": "Marketplace for 14+ local-guided Syria cultural, heritage, and eco-hiking/camping experiences",
+      "api_or_export": "None",
+      "license_or_tos": "Commercial proprietary marketplace copyright",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Do not scrape tour copy, pricing, or host bios. Optional affiliate/B2B partnership candidate."
+    },
+    {
+      "id": "come_to_syria",
+      "name": "Come to Syria",
+      "url": "https://www.cometosyria.com/",
+      "alternate_urls": [],
+      "ecosystem": "Commercial Directory",
+      "category": "legacy_travel_directory",
+      "language": [
+        "en"
+      ],
+      "content_type": "Legacy Syria travel info, region guides, and hotel listings",
+      "api_or_export": "None",
+      "license_or_tos": "Copyright © 2007 - 2026 Come to Syria. All rights reserved.",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Explicit All Rights Reserved notice; several listed hotels are outdated or temporarily closed."
+    },
+    {
+      "id": "syriabooking",
+      "name": "SyriaBooking.sy",
+      "url": "https://www.syriabooking.sy/hotels/shahrayar--H00046",
+      "alternate_urls": [],
+      "ecosystem": "Commercial OTA",
+      "category": "hotel_booking",
+      "language": [
+        "en",
+        "ar"
+      ],
+      "content_type": "Commercial hotel listings, room rates, amenities, and guest reviews",
+      "api_or_export": "None",
+      "license_or_tos": "Commercial proprietary OTA copyright",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Do not scrape rates, room photos, or user reviews."
+    },
+    {
+      "id": "yalla_syria",
+      "name": "Yalla-Syria",
+      "url": "https://yalla-syria.com/list-your-business",
+      "alternate_urls": [],
+      "ecosystem": "Commercial Directory",
+      "category": "commercial_tourism_directory",
+      "language": [
+        "en",
+        "ar"
+      ],
+      "content_type": "Digital tourism business directory and listing portal",
+      "api_or_export": "None documented",
+      "license_or_tos": "Commercial platform; no open data license published",
+      "verdict": "restricted_do_not_scrape",
+      "recommended_action": "skip",
+      "verification_status": "verified",
+      "notes": "Commercial listing service; skip automated scraping."
+    }
+  ],
+  "social_seed_accounts": [
+    {
+      "org_name": "Syrian Ministry of Tourism (وزارة السياحة السورية)",
+      "platform": "telegram",
+      "handle": "@SySMOfT",
+      "url": "https://t.me/s/SySMOfT/1047",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "tourism_announcements",
+        "events",
+        "hospitality_training",
+        "investments"
+      ],
+      "verification_source": "Live Telegram preview",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Ministry of Tourism (وزارة السياحة السورية)",
+      "platform": "youtube",
+      "handle": "@SySMOfT",
+      "url": "https://www.youtube.com/@SySMOfT",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "tourism_campaigns",
+        "destinations",
+        "official_video"
+      ],
+      "verification_source": "Live YouTube channel page",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Ministry of Culture (وزارة الثقافة السورية)",
+      "platform": "youtube",
+      "handle": "@MinistryofCultureSyria",
+      "url": "https://www.youtube.com/@MinistryofCultureSyria/videos",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "culture",
+        "festivals",
+        "heritage_events",
+        "literature"
+      ],
+      "verification_source": "Live YouTube channel page",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "platform": "telegram",
+      "handle": "@SyrGACA",
+      "url": "https://t.me/SyrGACA",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "airports",
+        "aviation_circulars",
+        "transport_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "platform": "x",
+      "handle": "@SyrGACA",
+      "url": "https://x.com/SyrGACA",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "airports",
+        "aviation_circulars",
+        "transport_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "platform": "instagram",
+      "handle": "@syrgaca",
+      "url": "https://instagram.com/syrgaca",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "airports",
+        "aviation_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "General Authority of Civil Aviation and Air Transport (GACA)",
+      "platform": "youtube",
+      "handle": "@SyGACA",
+      "url": "https://youtube.com/@SyGACA",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "airports",
+        "aviation_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "General Authority for Ports and Customs (الهيئة العامة للمنافذ البرية والبحرية)",
+      "platform": "telegram",
+      "handle": "@SyrGABC",
+      "url": "https://t.me/SyrGABC",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "border_crossings",
+        "opening_hours",
+        "transport_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Air (الخطوط الجوية السورية)",
+      "platform": "telegram",
+      "handle": "@Syrian_Airlines",
+      "url": "https://t.me/Syrian_Airlines",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Air (الخطوط الجوية السورية)",
+      "platform": "x",
+      "handle": "@syrian_airlines",
+      "url": "https://x.com/syrian_airlines",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Air (الخطوط الجوية السورية)",
+      "platform": "instagram",
+      "handle": "@syrian.airlines",
+      "url": "https://instagram.com/syrian.airlines",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Air (الخطوط الجوية السورية)",
+      "platform": "facebook",
+      "handle": "SyrianAirlinesGo",
+      "url": "https://facebook.com/SyrianAirlinesGo",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Fly Cham (فلاي شام)",
+      "platform": "x",
+      "handle": "@fly_cham",
+      "url": "https://x.com/fly_cham",
+      "trust_tier": "tier_1_official",
+      "dialect": "en",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "Wikidata Q134875960 & fly.sy/en/links",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Fly Cham (فلاي شام)",
+      "platform": "instagram",
+      "handle": "@fly.cham",
+      "url": "https://instagram.com/fly.cham",
+      "trust_tier": "tier_1_official",
+      "dialect": "en",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "Wikidata Q134875960 & fly.sy/en/links",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Fly Cham (فلاي شام)",
+      "platform": "facebook",
+      "handle": "flychamofficial",
+      "url": "https://facebook.com/flychamofficial",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "flights",
+        "routes",
+        "travel_updates"
+      ],
+      "verification_source": "fly.sy/en/links",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Ministry of Foreign Affairs and Expatriates (MOFAEX)",
+      "platform": "telegram",
+      "handle": "@syrianmofaex1",
+      "url": "https://t.me/syrianmofaex1",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "visas",
+        "consular_services",
+        "travel_rules"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Ministry of Foreign Affairs and Expatriates (MOFAEX)",
+      "platform": "x",
+      "handle": "@syrian_mofaex",
+      "url": "https://x.com/syrian_mofaex",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "visas",
+        "consular_services",
+        "travel_rules"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Ministry of Foreign Affairs and Expatriates (MOFAEX)",
+      "platform": "instagram",
+      "handle": "@syrian_mofaex",
+      "url": "https://instagram.com/syrian_mofaex",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "visas",
+        "consular_services",
+        "travel_rules"
+      ],
+      "verification_source": "fly.sy/en/links (checked Oct–Dec 2026)",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Ministry of Transport (وزارة النقل السورية)",
+      "platform": "telegram",
+      "handle": "@SyrSMOT",
+      "url": "https://t.me/s/SyrSMOT/11911",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "transport_updates",
+        "roads",
+        "railways",
+        "exhibitions"
+      ],
+      "verification_source": "Live Telegram preview",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Arab News Agency (SANA)",
+      "platform": "telegram",
+      "handle": "@sana_gov",
+      "url": "https://t.me/s/sana_gov",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "official_news",
+        "festivals",
+        "museums",
+        "reforestation"
+      ],
+      "verification_source": "Live Telegram preview",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Arab News Agency (SANA)",
+      "platform": "x",
+      "handle": "@Sana__gov",
+      "url": "https://x.com/Sana__gov",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "official_news",
+        "culture",
+        "tourism_updates"
+      ],
+      "verification_source": "Official SANA YouTube description",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Arab News Agency (SANA)",
+      "platform": "youtube",
+      "handle": "@Syrianarabnewsagency-SANA",
+      "url": "https://www.youtube.com/@Syrianarabnewsagency-SANA/videos",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "official_video",
+        "festivals",
+        "regional_reports"
+      ],
+      "verification_source": "Live YouTube channel page",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Alekhbariah Syria (الإخبارية السورية)",
+      "platform": "x",
+      "handle": "@AlekhbariahSY",
+      "url": "https://x.com/AlekhbariahSY",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "official_news",
+        "tourism_events",
+        "aviation"
+      ],
+      "verification_source": "Official Alekhbariah YouTube channel descriptions",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Alekhbariah Syria (الإخبارية السورية)",
+      "platform": "telegram",
+      "handle": "@AlekhbariahSY",
+      "url": "https://t.me/AlekhbariahSY",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "official_news",
+        "tourism_events",
+        "transport"
+      ],
+      "verification_source": "Official Alekhbariah YouTube channel descriptions",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Alekhbariah Syria (الإخبارية السورية)",
+      "platform": "instagram",
+      "handle": "@alekhbariahsy",
+      "url": "https://www.instagram.com/alekhbariahsy",
+      "trust_tier": "tier_1_official",
+      "dialect": "msa",
+      "topics": [
+        "official_news",
+        "culture",
+        "tourism_events"
+      ],
+      "verification_source": "Official Alekhbariah YouTube channel descriptions",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "UNESCO",
+      "platform": "x",
+      "handle": "@UNESCO",
+      "url": "https://twitter.com/unesco",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "world_heritage",
+        "intangible_heritage",
+        "conservation"
+      ],
+      "verification_source": "UNESCO YouTube official links & Web Archive",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "UNESCO",
+      "platform": "instagram",
+      "handle": "@unesco",
+      "url": "https://www.instagram.com/unesco/",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "world_heritage",
+        "intangible_heritage",
+        "culture"
+      ],
+      "verification_source": "UNESCO YouTube official links & Wikidata Q7809",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "UNESCO",
+      "platform": "tiktok",
+      "handle": "@unesco",
+      "url": "https://www.tiktok.com/@unesco",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "world_heritage",
+        "culture_shorts"
+      ],
+      "verification_source": "UNESCO YouTube official links",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "UNESCO",
+      "platform": "facebook",
+      "handle": "unesco",
+      "url": "https://www.facebook.com/unesco",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "world_heritage",
+        "conservation"
+      ],
+      "verification_source": "UNESCO YouTube official links",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Aga Khan Foundation (AKDN)",
+      "platform": "x",
+      "handle": "@AKF_Global",
+      "url": "https://x.com/AKF_Global",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "heritage_restoration",
+        "aleppo_souks",
+        "damascus_beits",
+        "resilience"
+      ],
+      "verification_source": "Wikidata Q389818",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Aga Khan Foundation (AKDN)",
+      "platform": "instagram",
+      "handle": "@agakhan.foundation",
+      "url": "https://www.instagram.com/agakhan.foundation/",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "heritage_restoration",
+        "community_development"
+      ],
+      "verification_source": "Wikidata Q389818",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Aga Khan Development Network (AKDN)",
+      "platform": "youtube",
+      "handle": "@akdn",
+      "url": "https://www.youtube.com/@akdn",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "cultural_development",
+        "aleppo_citadel",
+        "heritage_video"
+      ],
+      "verification_source": "Live YouTube channel page",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "UN-Habitat",
+      "platform": "x",
+      "handle": "@unhabitat",
+      "url": "https://x.com/unhabitat",
+      "trust_tier": "tier_1_international",
+      "dialect": "en",
+      "topics": [
+        "urban_heritage",
+        "reconstruction",
+        "sustainable_cities"
+      ],
+      "verification_source": "Wikidata Q487883",
+      "verification_status": "verified"
+    },
+    {
+      "org_name": "Syrian Guides",
+      "platform": "youtube",
+      "handle": "@SyrianGuides",
+      "url": "https://www.youtube.com/@SyrianGuides/videos",
+      "trust_tier": "tier_3_operator_reference",
+      "dialect": "en",
+      "topics": [
+        "travel_guides",
+        "destinations",
+        "local_experiences"
+      ],
+      "verification_source": "Live YouTube channel page",
+      "verification_status": "verified"
+    }
+  ]
+}

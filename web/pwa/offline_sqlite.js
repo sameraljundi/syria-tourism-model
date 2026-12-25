@@ -31,6 +31,7 @@ export class OfflinePackEngine {
     this.idbGet = idbGetFn;
     this.sqlDb = null;
     this.geojson = null;
+    this.transitData = null;
     this.mode = "unloaded";
   }
 
@@ -40,6 +41,10 @@ export class OfflinePackEngine {
       if (cachedGeo && cachedGeo.data && Array.isArray(cachedGeo.data.features)) {
         this.geojson = cachedGeo.data;
         this.mode = "indexeddb_geojson";
+      }
+      const cachedTransit = await this.idbGet("binary_packs", "city_transit");
+      if (cachedTransit && cachedTransit.data && Array.isArray(cachedTransit.data.cities)) {
+        this.transitData = cachedTransit.data;
       }
       const cachedSqlite = await this.idbGet("binary_packs", "syria_sqlite");
       if (cachedSqlite && cachedSqlite.bytes && typeof window.initSqlJs === "function") {
@@ -54,7 +59,7 @@ export class OfflinePackEngine {
   }
 
   async syncOfflinePack() {
-    // 1. Download GeoJSON POI + tour snapshot (~60 KB) for instant offline search & map
+    // 1. Download GeoJSON POI + tour snapshot for instant offline search & map
     const geoRes = await fetch("/api/map/geojson");
     if (geoRes.ok) {
       const geo = await geoRes.json();
@@ -69,7 +74,23 @@ export class OfflinePackEngine {
       }
     }
 
-    // 2. Download raw SQLite DB (608 KB) for sqlite-wasm serverless execution
+    // 2. Download syrian.zone city transit pack (14 cities, 138 routes, ~54 KB)
+    try {
+      const trRes = await fetch("/api/transit/all");
+      if (trRes.ok) {
+        const transit = await trRes.json();
+        this.transitData = transit;
+        await this.idbPut("binary_packs", {
+          id: "city_transit",
+          updatedAt: new Date().toISOString(),
+          data: transit
+        });
+      }
+    } catch {
+      // Keep existing cached transit pack if offline
+    }
+
+    // 3. Download raw SQLite DB for sqlite-wasm serverless execution
     const sqlRes = await fetch("/api/pack/sqlite");
     if (sqlRes.ok) {
       const buf = await sqlRes.arrayBuffer();

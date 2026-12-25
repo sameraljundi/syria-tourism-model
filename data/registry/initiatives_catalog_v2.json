@@ -1,0 +1,250 @@
+{
+  "source": "SAWWAH curated heritage, museum, artisan & eco-hiking initiatives",
+  "verification_status": "needs_field_check",
+  "count": 18,
+  "initiatives": [
+    {
+      "id": "init_dam_national_museum",
+      "name_ar": "المتحف الوطني بدمشق",
+      "name_en": "National Museum of Damascus",
+      "governorate": "Damascus",
+      "category": "museum",
+      "description_short": "Syria's oldest cultural heritage institution (founded 1919), housing prehistoric, ancient Syrian (Ebla, Mari, Ugarit), classical (Palmyra, Dura-Europos), Islamic, and contemporary art collections.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/National_Museum_of_Damascus",
+        "https://virtual-museum-syria.org/damascus/"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify current wing-by-wing opening status, entry fees, and hours directly with DGAM on-site."
+    },
+    {
+      "id": "init_dam_azm_palace",
+      "name_ar": "قصر العظم بدمشق (متحف التقاليد الشعبية)",
+      "name_en": "Al-Azm Palace Damascus (Museum of Arts and Popular Traditions)",
+      "governorate": "Damascus",
+      "category": "museum",
+      "description_short": "18th-century Ottoman governor's palace in Old Damascus showcasing ablaq masonry and traditional Syrian costumes, crafts, and domestic architecture (Aga Khan Award recipient, 1983).",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Al-Azm_Palace"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify active visiting hours and exhibition status in Old Damascus before scheduling itineraries."
+    },
+    {
+      "id": "init_dam_shadow_play",
+      "name_ar": "خيال الظل السوري (كراكوز وعيواظ)",
+      "name_en": "Syrian Shadow Play Safeguarding (UNESCO Urgent Safeguarding List)",
+      "governorate": "Damascus",
+      "category": "heritage",
+      "description_short": "Traditional handcrafted puppetry (Karakoz and Eiwaz) inscribed on UNESCO's Urgent Safeguarding List (2018), historically tied to Damascus coffeehouses and festival programming.",
+      "source_urls": [
+        "https://ich.unesco.org/doc/src/39072-EN.doc?v=1520616238",
+        "https://comesyria.com/en/guides/syria-unesco-intangible-cultural-heritage"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Live performances typically require seasonal festival or cultural-program verification."
+    },
+    {
+      "id": "init_dam_glassblowing",
+      "name_ar": "حرفة نفخ الزجاج التقليدي بدمشق",
+      "name_en": "Traditional Syrian Glassblowing (Damascus)",
+      "governorate": "Damascus",
+      "category": "artisan",
+      "description_short": "Traditional Damascus craft melting recycled glass in brick furnaces and shaping with metal blowpipes; inscribed on UNESCO's Urgent Safeguarding List (December 2023).",
+      "source_urls": [
+        "https://comesyria.com/en/guides/syria-unesco-intangible-cultural-heritage"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Identify active master workshops and visitor access rules in Old Damascus through field curation."
+    },
+    {
+      "id": "init_rd_damascene_rose_mrah",
+      "name_ar": "ممارسات وحرفية الوردة الشامية في قرية المراح",
+      "name_en": "Damascene Rose Heritage & Cooperative Practices (Al-Mrah)",
+      "governorate": "Rif Dimashq",
+      "category": "artisan",
+      "description_short": "UNESCO-inscribed (2019) community-led rose harvest, distillation (rose water), jam, and herbal craft tradition centered in the village of Al-Mrah.",
+      "source_urls": [
+        "https://ich.unesco.org/en/RL/practices-and-craftsmanship-associated-with-the-damascene-rose-in-al-mrah-01369",
+        "https://ich.unesco.org/en/Decisions/14.COM/10.b.35"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Harvest season is spring (May); confirm annual festival dates and village cooperative contacts locally."
+    },
+    {
+      "id": "init_alp_national_museum",
+      "name_ar": "متحف حلب الوطني",
+      "name_en": "National Museum of Aleppo",
+      "governorate": "Aleppo",
+      "category": "museum",
+      "description_short": "Major archaeological museum on Baron Street (founded 1926) featuring northern Syrian, Neo-Hittite (Tell Halaf gateway), Mari, Ugarit, Ebla, and Islamic collections.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/National_Museum_of_Aleppo"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Museum facade sustained damage in the 2023 earthquake; verify current restoration and reopening status."
+    },
+    {
+      "id": "init_alp_ghar_soap",
+      "name_ar": "حرفة صناعة صابون الغار الحلبي",
+      "name_en": "Craftsmanship of Aleppo Ghar Soap (UNESCO ICH)",
+      "governorate": "Aleppo",
+      "category": "artisan",
+      "description_short": "Centuries-old hot-process olive and laurel berry oil soap-making centered in Aleppo's historic soap houses; inscribed on UNESCO's Representative List (December 2024).",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Aleppo_soap",
+        "https://syrianguides.com/aleppo-soap-now-a-unesco-heritage-treasure/"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify which historic soap factories (e.g., Khan al-Saboun area) welcome visitors and their hours."
+    },
+    {
+      "id": "init_alp_qudoud_halabiya",
+      "name_ar": "القدود الحلبية",
+      "name_en": "Al-Qudoud al-Halabiya Musical Heritage",
+      "governorate": "Aleppo",
+      "category": "heritage",
+      "description_short": "Traditional Aleppan musical form inscribed on UNESCO's Representative List (2021), performed in devotional and celebratory contexts across Old Aleppo.",
+      "source_urls": [
+        "https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Confirm public performance schedules and respectful visitor norms locally."
+    },
+    {
+      "id": "init_alp_naqsh_ettijahat",
+      "name_ar": "نقش: تمكين الشباب لإحياء الصناعات الثقافية",
+      "name_en": "NAQSH Cultural Industries Youth Initiative (Ettijahat)",
+      "governorate": "Aleppo",
+      "category": "artisan",
+      "description_short": "Program supporting individual Syrian artisans and craft initiatives across textiles/jacquard weaving, handwoven carpets, mosaic, silver/copper jewelry, Aleppine Jali calligraphy, and leathercraft.",
+      "source_urls": [
+        "https://www.ettijahat.org/page/1674?_lang=1"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Cross-governorate/diaspora-supported initiative; verify which participating studios operate in-country and accept visits."
+    },
+    {
+      "id": "init_idb_maarat_mosaic_museum",
+      "name_ar": "متحف فسيفساء معرة النعمان",
+      "name_en": "Maarat al-Numan Mosaic Museum (Khan Murad Pasha)",
+      "governorate": "Idlib",
+      "category": "museum",
+      "description_short": "16th-century Ottoman caravanserai housing one of the region's largest Roman and Byzantine mosaic collections (~1,300 sq m) from the Dead Cities and central Syria.",
+      "source_urls": [
+        "https://comesyria.com/en/places/maarat-al-numan-mosaic-museum",
+        "https://sana.sy/en/culture-and-arts/2319376/"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Public sources disagree on current visitor status (listed as closed for restoration in Sept 2026 vs. revival coverage in May 2026); confirm directly with local antiquities directorate."
+    },
+    {
+      "id": "init_idb_tda_hpi",
+      "name_ar": "مبادرة حماية التراث - اليوم التالي (التنسيق مع مركز تراث إدلب)",
+      "name_en": "The Day After - Heritage Protection Initiative (TDA-HPI)",
+      "governorate": "Idlib",
+      "category": "heritage",
+      "description_short": "Syrian-led civil society initiative partnering with local archaeologists and museum staff on damage documentation, emergency stabilization, and antiquities monitoring.",
+      "source_urls": [
+        "https://hpi.tda-sy.org/en/content/660/about-us"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Documentation and preservation network rather than a walk-in tourist site; contact formally before listing any public programming."
+    },
+    {
+      "id": "init_hms_krak_des_chevaliers",
+      "name_ar": "قلعة الحصن",
+      "name_en": "Krak des Chevaliers (UNESCO World Heritage Site)",
+      "governorate": "Homs",
+      "category": "heritage",
+      "description_short": "Iconic 12th–13th century Crusader fortress overlooking the Homs Gap, inscribed alongside Qal'at Salah El-Din as a UNESCO World Heritage Site (2006).",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Krak_des_Chevaliers"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify restoration progress, guided-tour access, and entry fees in field."
+    },
+    {
+      "id": "init_hma_azm_palace_museum",
+      "name_ar": "قصر العظم بحماة (متحف حماة)",
+      "name_en": "Azm Palace & Hama Museum",
+      "governorate": "Hama",
+      "category": "museum",
+      "description_short": "1742 Ottoman governor's residence converted into a museum (1956), exhibiting regional archaeology including the 4th-century Roman Mosaic of the Musicians.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Azm_Palace_(Hama)",
+        "https://en.wikipedia.org/wiki/Hama"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify current museum hours and room accessibility."
+    },
+    {
+      "id": "init_hma_akdn_masyaf",
+      "name_ar": "مشاريع شبكة الآغا خان للثقافة (مصياف وحلب وطرطوس)",
+      "name_en": "Aga Khan Trust for Culture (AKTC) Historic Cities Programme in Syria",
+      "governorate": "Hama",
+      "category": "heritage",
+      "description_short": "Long-standing architectural conservation and urban revitalization work across historic sites in Masyaf (Souq al-Saghir), Aleppo Citadel/souqs, and coastal heritage.",
+      "source_urls": [
+        "https://the.akdn/en/news-release/culture-catalyst-development-syria",
+        "https://unhabitat.org/sites/default/files/2022/09/heritage_paper_2.pdf"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Covers multiple governorates (Hama, Aleppo, Tartus); confirm active project visitor access before publishing."
+    },
+    {
+      "id": "init_trt_qadmus_hiking",
+      "name_ar": "مسارات المشي والتخييم في القدموس ووادي الجماجم",
+      "name_en": "Al-Qadmus & Wadi al-Jamajem Hiking & Eco-Tourism Route",
+      "governorate": "Tartus",
+      "category": "eco_hiking",
+      "description_short": "Highland eco-tourism and camping corridor connecting Al-Qadmus and Wadi al-Jamajem in coastal Tartus, operated by local Syrian guide collectives.",
+      "source_urls": [
+        "https://mysimsem.com/hiking-camping-al-qadmus-wadi-al-jamajem-syria/",
+        "https://adventure.com/syria-hiking-seven-lakes-islands-me-the-syrian/"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Trail conditions, guide insurance, and seasonal permissions require direct local confirmation."
+    },
+    {
+      "id": "init_lat_coast_forest_hiking",
+      "name_ar": "مبادرات المشي الجبلي والساحلي في اللاذقية (مشقيتا ووادي قنديل)",
+      "name_en": "Latakia Coastal & Forested Highlands Hiking Corridor",
+      "governorate": "Latakia",
+      "category": "eco_hiking",
+      "description_short": "Mediterranean forest and coastal trail region encompassing Mashqita Lake, Ras al-Bassit, and Wadi Qandil cliffs, increasingly explored by domestic Syrian hiking groups.",
+      "source_urls": [
+        "https://www.syriatravel.org/coast/",
+        "https://adventure.com/syria-hiking-seven-lakes-islands-me-the-syrian/"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify local trail stewardship groups, Leave No Trace guidance, and fire-season closures."
+    },
+    {
+      "id": "init_swd_national_museum",
+      "name_ar": "متحف السويداء الوطني",
+      "name_en": "As-Suwayda National Museum",
+      "governorate": "As-Suwayda",
+      "category": "museum",
+      "description_short": "Regional museum preserving Nabataean, Hellenistic, Roman, and basalt-stone archaeological heritage from Jabal al-Arab / Hauran.",
+      "source_urls": [
+        "https://en.wikivoyage.org/wiki/As-Suwayda"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Verify current road access, opening status, and security conditions; regional guides noted road disruptions in 2026."
+    },
+    {
+      "id": "init_dez_museum",
+      "name_ar": "متحف دير الزور",
+      "name_en": "Deir ez-Zor Museum",
+      "governorate": "Deir ez-Zor",
+      "category": "museum",
+      "description_short": "Archaeological museum (founded 1974; new courtyard building 1996) historically holding ~25,000 artifacts including clay tablets from Mari and Euphrates/Jezireh sites.",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Deir_ez-Zor_Museum"
+      ],
+      "verification_status": "needs_field_check",
+      "notes": "Collections were evacuated in 2015; verify current building status, collection location, and whether open to visitors."
+    }
+  ]
+}

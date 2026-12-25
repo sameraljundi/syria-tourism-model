@@ -474,6 +474,105 @@ def create_app(
             "routes": routes,
         }
 
+    @app.get("/api/transit/all")
+    def get_all_city_transit() -> Dict[str, Any]:
+        transit_path = ROOT_DIR / "data" / "registry" / "syrian_zone_city_transit.json"
+        if not transit_path.exists():
+            return {"source": "syrian.zone", "city_count": 0, "route_count": 0, "cities": [], "routes": []}
+        return json.loads(transit_path.read_text(encoding="utf-8"))
+
+    @app.get("/api/dishes")
+    def list_dishes(
+        region: Optional[str] = Query(default=None),
+        q: Optional[str] = Query(default=None),
+        include_wasfatna: bool = Query(default=True),
+        limit: int = Query(default=40, ge=1, le=150),
+    ) -> Dict[str, Any]:
+        dishes_path = ROOT_DIR / "data" / "registry" / "syrian_dishes_catalog_v2.json"
+        if not dishes_path.exists():
+            return {"count": 0, "dishes": [], "sources": []}
+        data = json.loads(dishes_path.read_text(encoding="utf-8"))
+        items: List[Dict[str, Any]] = []
+        for d in data.get("dishes", []):
+            items.append({**d, "kind": "curated_dish"})
+        if include_wasfatna:
+            for r in data.get("wasfatna_recipes", []):
+                items.append(
+                    {
+                        "id": f"wasfatna_{r.get('slug', '')}",
+                        "name_ar": r.get("title_ar", ""),
+                        "name_en": r.get("title_en") or "",
+                        "region_cluster": r.get("dialect_key") or "national",
+                        "category": "recipe_wasfatna",
+                        "author_credit": r.get("author_credit") or "",
+                        "source": r.get("source", "syrian.zone / وصفاتنا"),
+                        "source_url": r.get("source_url", "https://syrian.zone/recipes"),
+                        "license": r.get("license", "MIT"),
+                        "kind": "wasfatna_recipe",
+                    }
+                )
+        if region:
+            reg_l = region.strip().lower()
+            items = [x for x in items if str(x.get("region_cluster", "")).lower() == reg_l]
+        if q:
+            ql = q.strip().lower()
+            items = [
+                x
+                for x in items
+                if ql in str(x.get("name_ar", "")).lower() or ql in str(x.get("name_en", "")).lower()
+            ]
+        return {
+            "sources": data.get("sources", []),
+            "license_note": data.get("license_note", ""),
+            "count": min(len(items), limit),
+            "total_available": len(items),
+            "dishes": items[:limit],
+        }
+
+    @app.get("/api/official-accounts")
+    def list_official_accounts(
+        category: Optional[str] = Query(default=None),
+        q: Optional[str] = Query(default=None),
+        limit: int = Query(default=40, ge=1, le=300),
+    ) -> Dict[str, Any]:
+        syoff_path = ROOT_DIR / "data" / "registry" / "syofficial_directory_v2.json"
+        if not syoff_path.exists():
+            return {"count": 0, "entities": [], "source": "syrian.zone/syofficial"}
+        data = json.loads(syoff_path.read_text(encoding="utf-8"))
+        ents = list(data.get("entities", []))
+        if category:
+            cl = category.strip().lower()
+            ents = [e for e in ents if str(e.get("category_id", "")).lower() == cl]
+        if q:
+            ql = q.strip().lower()
+            ents = [
+                e
+                for e in ents
+                if ql in str(e.get("name_ar", "")).lower() or ql in str(e.get("name_en", "")).lower()
+            ]
+        return {
+            "source": data.get("source", "syrian.zone/syofficial"),
+            "source_url": data.get("source_url", "https://syrian.zone/syofficial"),
+            "license": data.get("license", "MIT"),
+            "count": min(len(ents), limit),
+            "total_available": len(ents),
+            "entities": ents[:limit],
+        }
+
+    @app.get("/api/media/{filename}")
+    def serve_place_media(filename: str) -> FileResponse:
+        safe_name = Path(filename).name
+        if safe_name != filename or not safe_name.endswith(".webp"):
+            raise HTTPException(status_code=400, detail="Invalid media filename")
+        target = resolved_content / "media" / safe_name
+        if not target.exists():
+            raise HTTPException(status_code=404, detail="Media thumbnail not found")
+        return FileResponse(
+            path=target,
+            media_type="image/webp",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+
     @app.get("/api/heritage/verify")
     def verify_heritage(entity: str = Query(..., min_length=1)) -> Dict[str, Any]:
         return bridge.verify_heritage_fact(entity_name=entity)

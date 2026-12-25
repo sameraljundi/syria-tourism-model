@@ -441,3 +441,61 @@ pre.mono-box {
   color: #fff;
   border-color: var(--danger);
 }
+
+/* v2.3: Verified WebP thumbnails + mobile viewport polish (390px iOS / 412px Android) */
+.place-thumb {
+  margin: 0 0 8px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.place-thumb img {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+}
+
+.place-thumb figcaption {
+  padding: 4px 8px;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 12px;
+  }
+  .brand h1 {
+    font-size: 1.05rem;
+  }
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 12px 6px;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  .container {
+    padding: 0 12px;
+  }
+  .chat-bubble {
+    max-width: 94%;
+  }
+  .chat-input-row {
+    flex-wrap: wrap;
+  }
+  .chat-input-row input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  #maplibreHost,
+  .syria-map-svg {
+    height: 300px !important;
+  }
+}

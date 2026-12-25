@@ -1,0 +1,457 @@
+{
+  "source": "SAWWAH curated open web references (zero private phones/prices)",
+  "verification_status": "needs_field_check",
+  "count": 23,
+  "stays": [
+    {
+      "id": "stay_dam_001",
+      "name_ar": "بيت الوالي",
+      "name_en": "Beit Al Wali Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Bab Touma, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://scenetraveller.com/Stays/This-Boutique-Hotel-Revives-18th-Century-Grandeur-in-Damascus",
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "Four interconnected 18th-century Damascene merchant courtyard houses restored as a boutique hotel near Bab Touma."
+    },
+    {
+      "id": "stay_dam_002",
+      "name_ar": "بيت زعفران",
+      "name_en": "Beit Zafran Hotel de Charme",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Bab Touma / Boulad, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "Restored 1836 Ottoman mansion featuring two inner courtyards with marble fountains and citrus trees."
+    },
+    {
+      "id": "stay_dam_003",
+      "name_ar": "فندق تاليسمان",
+      "name_en": "Talisman Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Historic Jewish Quarter / Old City, Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.ahleenbooking.com/en/hotels/talisman-hotel",
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "300-year-old former palace in Old Damascus with courtyard pool; note separate 'Talisman Bab Al Salam' listing appears permanently closed, so confirm active branch before booking."
+    },
+    {
+      "id": "stay_dam_004",
+      "name_ar": "بيت المملوكة",
+      "name_en": "Beit Al Mamlouka",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Bab Touma, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "Boutique heritage house in Bab Touma known for restored Islamic calligraphy and traditional Damascene architecture."
+    },
+    {
+      "id": "stay_dam_005",
+      "name_ar": "بيت زمان",
+      "name_en": "Beit Zaman Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Harat al-Misk, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "One of the largest converted traditional courtyard residences in Old Damascus."
+    },
+    {
+      "id": "stay_dam_006",
+      "name_ar": "دار الياسمين",
+      "name_en": "Dar Al Yasmin Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Al-Dayr St, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.ahleenbooking.com/en/hotels/talisman-hotel",
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "Traditional courtyard house featuring Damascene ablaq masonry and shaded iwan seating alcoves."
+    },
+    {
+      "id": "stay_dam_007",
+      "name_ar": "بيت عقبيق",
+      "name_en": "Beit Akbik Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Bab Kisan, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "Preserved 18th-century house with central fountain courtyard near Bab Kisan."
+    },
+    {
+      "id": "stay_dam_008",
+      "name_ar": "فندق أولد فاين",
+      "name_en": "Old Vine Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "heritage_boutique_house",
+      "approx_area": "Al-Sawaf Avenue, Old Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.ahleenbooking.com/en/hotels/talisman-hotel"
+      ],
+      "notes": "Boutique heritage hotel in Old Damascus listed across regional booking platforms."
+    },
+    {
+      "id": "stay_dam_009",
+      "name_ar": "فندق آرت هاوس",
+      "name_en": "Art House Hotel",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "boutique_hotel",
+      "approx_area": "Mezzeh, Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://yalla-syria.com/posts/the-10-best-boutique-hotels-in-old-damascus-staying-in-ancient-courtyard-palaces"
+      ],
+      "notes": "Art-focused boutique hotel outside the Old City walls in the Mezzeh district."
+    },
+    {
+      "id": "stay_dam_010",
+      "name_ar": "فندق الشام بالاس",
+      "name_en": "Cham Palace Hotel Damascus",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "classic_hotel",
+      "approx_area": "Maysaloon Square, Central Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.google.com/travel/hotels/entity/ChcIv8uy6vaX6MlkGgsvZy8xMjB2ejl4ZBAB"
+      ],
+      "notes": "Major central 5-star landmark hotel near the Damascus National Museum."
+    },
+    {
+      "id": "stay_dam_011",
+      "name_ar": "فندق فور سيزونز دمشق",
+      "name_en": "Four Seasons Hotel Damascus",
+      "governorate": "Damascus",
+      "dialect_cluster": "damascene",
+      "category": "landmark_hotel",
+      "approx_area": "Shukri al-Quwatli St, Central Damascus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Four_Seasons_Hotel_Damascus",
+        "https://www.syriabooking.sy/hotels/four-seasons-hotel-H00605"
+      ],
+      "notes": "Flagship tower opened 2005; Four Seasons Hotels severed management contract in June 2019. Reported under Syrian Ministry of Tourism ownership since 2025; verify current branding and security conditions."
+    },
+    {
+      "id": "stay_rdm_001",
+      "name_ar": "فندق سفير معلولا",
+      "name_en": "Safir Maaloula Hotel",
+      "governorate": "Rif Dimashq",
+      "dialect_cluster": "damascene",
+      "category": "heritage_area_hotel",
+      "approx_area": "Maaloula (near Saint Sarkis Church)",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "needs_field_check",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.zenhotels.com/hotel/en-gr/syria/maalula/mid10829681/safir_maaloula/",
+        "https://www.rebuilding-syria.com/investment-opportunities/hotel-maaloula"
+      ],
+      "notes": "Listed as an available 25-year BOT redevelopment/investment opportunity by the Syrian Investment Authority; verify operational status before routing travelers."
+    },
+    {
+      "id": "stay_alp_001",
+      "name_ar": "فندق بارون حلب",
+      "name_en": "Baron Hotel Aleppo",
+      "governorate": "Aleppo",
+      "dialect_cluster": "aleppine",
+      "category": "historic_hotel",
+      "approx_area": "Baron St, Aziziyeh district, Aleppo",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "needs_field_check",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Baron_Hotel",
+        "https://www.daftar.afikra.com/articles/the-baron-hotel"
+      ],
+      "notes": "Historic hotel opened 1909–1911 by the Mazloumian family; oldest surviving hotel in Syria, famous for hosting Agatha Christie and King Faisal. Sustained war damage; verify live room availability."
+    },
+    {
+      "id": "stay_alp_002",
+      "name_ar": "بيت وكيل",
+      "name_en": "Beit Wakil",
+      "governorate": "Aleppo",
+      "dialect_cluster": "aleppine",
+      "category": "heritage_boutique_house",
+      "approx_area": "Al-Jdaydeh / Sissi St, Aleppo",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "needs_field_check",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://reserving.com/hotels/asia/syria/halab/aleppo/beit-wakil",
+        "https://www.trivago.ca/en-CA/opr/hotels-near-ancient-city-of-aleppo?search=500-2936584"
+      ],
+      "notes": "16-room historic boutique house in Aleppo's Al-Jdaydeh quarter; Google Places currently marks it temporarily closed."
+    },
+    {
+      "id": "stay_alp_003",
+      "name_ar": "دار زماريا",
+      "name_en": "Dar Zamaria",
+      "governorate": "Aleppo",
+      "dialect_cluster": "aleppine",
+      "category": "heritage_boutique_house",
+      "approx_area": "Al-Jdaydeh, Old Aleppo",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "needs_field_check",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.trivago.ca/en-CA/opr/hotels-near-ancient-city-of-aleppo?search=500-2936584"
+      ],
+      "notes": "Well-known heritage courtyard hotel in Al-Jdaydeh adjacent to Beit Wakil; Google Places shows 'Martini Dar Zamaria' as temporarily closed."
+    },
+    {
+      "id": "stay_alp_004",
+      "name_ar": "فندق شيراتون حلب",
+      "name_en": "Sheraton Aleppo Hotel",
+      "governorate": "Aleppo",
+      "dialect_cluster": "aleppine",
+      "category": "classic_hotel",
+      "approx_area": "Near Aleppo Citadel, Central Aleppo",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://shamservices.com/en/product/sheraton-aleppo-hotel",
+        "https://www.trivago.ca/en-CA/opr/hotels-near-ancient-city-of-aleppo?search=500-2936584"
+      ],
+      "notes": "5-star hotel (199 rooms/suites reported) near the Aleppo Citadel and Great Mosque. Confirm current corporate branding and live operations."
+    },
+    {
+      "id": "stay_alp_005",
+      "name_ar": "فندق ريغا بالاس",
+      "name_en": "Riga Palace Hotel",
+      "governorate": "Aleppo",
+      "dialect_cluster": "aleppine",
+      "category": "classic_hotel",
+      "approx_area": "Zaki al-Arsouzi St, Central Aleppo",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.trivago.ca/en-CA/opr/hotels-near-ancient-city-of-aleppo?search=500-2936584",
+        "https://www.google.com/travel/hotels/entity/ChcI5InqheX7ocKLARoKL20vMDZ6dDB3MBAB"
+      ],
+      "notes": "4-star hotel situated near Baron Street and approximately 0.8 miles from Aleppo Citadel."
+    },
+    {
+      "id": "stay_ltk_001",
+      "name_ar": "منتجع أفاميا اللاذقية",
+      "name_en": "Afamia Hotel Resort Latakia",
+      "governorate": "Latakia",
+      "dialect_cluster": "coastal",
+      "category": "coastal_resort",
+      "approx_area": "Blue Beach Road, Latakia",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://halasyria.com/hotels/latakia/afamia-hotel-resort"
+      ],
+      "notes": "5-star Mediterranean beachfront resort on Blue Beach Road in Latakia. Volatile room rates omitted intentionally."
+    },
+    {
+      "id": "stay_trt_001",
+      "name_ar": "منتجع جونادة طرطوس",
+      "name_en": "Junada Resort Tartus",
+      "governorate": "Tartus",
+      "dialect_cluster": "coastal",
+      "category": "coastal_resort",
+      "approx_area": "Maritime Corniche, Tartus",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://junada-hotel.com/",
+        "https://www.syriabooking.sy/hotels/junada-resort-H00072"
+      ],
+      "notes": "Prominent coastal resort hotel on the Tartus Maritime Corniche."
+    },
+    {
+      "id": "stay_hms_001",
+      "name_ar": "فندق سفير حمص",
+      "name_en": "Safir Homs Hotel",
+      "governorate": "Homs",
+      "dialect_cluster": "central",
+      "category": "classic_hotel",
+      "approx_area": "Ragheb al-Jamali St, Homs",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.safirhotels.com/en/hotel/homs/accommodation"
+      ],
+      "notes": "92-room business and traveler hotel operated by Safir Hotels & Resorts; common base for Homs and Palmyra day trips."
+    },
+    {
+      "id": "stay_hms_002",
+      "name_ar": "فندق الوادي",
+      "name_en": "Al-Wadi Hotel",
+      "governorate": "Homs",
+      "dialect_cluster": "central",
+      "category": "mountain_hotel",
+      "approx_area": "Wadi al-Nasara / Al-Mishtaya (near Marmarita)",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.syriabooking.sy/hotels/al-wadi-hotel-H00144?type=Local",
+        "https://dalilsyria.net/cities/marmarita"
+      ],
+      "notes": "Established year-round hotel in Wadi al-Nasara near Krak des Chevaliers and Marmarita; seasonal village guesthouses also operate May–October."
+    },
+    {
+      "id": "stay_hma_001",
+      "name_ar": "فندق أفاميا الشام حماة",
+      "name_en": "Apamea Cham Palace Hotel",
+      "governorate": "Hama",
+      "dialect_cluster": "central",
+      "category": "classic_hotel",
+      "approx_area": "Abi Nawas St, Orontes Riverfront, Hama",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "verify_live_open",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://www.mudief.net/hub/en/hotels/hama/apamea-cham-palace-hotel",
+        "https://www.travelweekly.com/Hotels/Hama-Syria/Apamee-Cham-Palace-p3837625"
+      ],
+      "notes": "Riverfront 5-star hotel built in 1991 on the banks of the Orontes River in Hama."
+    },
+    {
+      "id": "stay_hms_003",
+      "name_ar": "فندق زنوبيا الشام بالاس - تدمر (توثيق تاريخي)",
+      "name_en": "Zenobia Cham Palace Hotel (Historic Note)",
+      "governorate": "Homs",
+      "dialect_cluster": "central",
+      "category": "historic_landmark_note",
+      "approx_area": "Palmyra Archaeological Site, Tadmur",
+      "nightly_rate_usd": null,
+      "phone": null,
+      "email": null,
+      "opening_hours": null,
+      "operational_status": "needs_field_check",
+      "verification_status": "needs_field_check",
+      "source_urls": [
+        "https://yalla-syria.com/posts/top-5-hotels-in-palmyra-syria-discover-history-97",
+        "https://comesyria.com/en/guides/where-to-stay-in-palmyra"
+      ],
+      "notes": "Historic 1930 hotel located inside the Palmyra archaeological site; documented as damaged/temporarily closed. Current travelers generally stay in Homs or arrange field-verified local Bedouin desert camps."
+    }
+  ]
+}

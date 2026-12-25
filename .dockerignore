@@ -1,0 +1,14 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+outputs/
+data/content/staging/
+*.gguf
+*.safetensors
+tests/
+training/
+eval/
+docs/
+notebooks/

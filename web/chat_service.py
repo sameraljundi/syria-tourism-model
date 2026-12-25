@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional
 
@@ -61,10 +62,16 @@ class SyriaChatService:
         system_prompt_path: Path | str = DEFAULT_SYSTEM_PROMPT,
         enable_llm: Optional[bool] = None,
         tier: str = "4b-gemma3",
+        llama_server_url: Optional[str] = None,
     ) -> None:
         self.db_path = Path(db_path)
         self.system_prompt_path = Path(system_prompt_path)
         self.tier = os.getenv("SYRIA_PWA_LLM_TIER", tier)
+        self.llama_server_url = (
+            llama_server_url
+            if llama_server_url is not None
+            else os.getenv("LLAMA_SERVER_URL", "")
+        ).strip().rstrip("/")
         if enable_llm is None:
             self.enable_llm = os.getenv("SYRIA_PWA_ENABLE_LLM", "0") == "1"
         else:
@@ -72,6 +79,37 @@ class SyriaChatService:
         self._model = None
         self._tokenizer = None
         self._llm_error: Optional[str] = None
+
+    def _generate_with_llama_server(self, message: str, dialect: str, rag_context: str) -> str:
+        """Call a cross-platform GGUF `llama-server` (OpenAI-compatible `/v1/chat/completions`)."""
+        sys_prompt = (
+            self.system_prompt_path.read_text(encoding="utf-8").strip()
+            if self.system_prompt_path.exists()
+            else "You are an offline Syria tourism assistant."
+        )
+        dialect_note = f"\nRespond naturally in: {DIALECT_LABELS.get(dialect, dialect)}."
+        user_content = f"{rag_context}\n\n{message}" if rag_context else message
+        payload = json.dumps(
+            {
+                "messages": [
+                    {"role": "system", "content": sys_prompt + dialect_note},
+                    {"role": "user", "content": user_content},
+                ],
+                "temperature": 0.15,
+                "top_p": 0.85,
+                "max_tokens": 420,
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.llama_server_url}/v1/chat/completions",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        content = data["choices"][0]["message"]["content"]
+        return _strip_meta_citations(str(content))
 
     def _ensure_llm(self) -> bool:
         """Lazily load MLX Gemma-3 only when explicitly enabled."""
@@ -235,10 +273,19 @@ class SyriaChatService:
         norm_dialect = dialect if dialect in DIALECT_LABELS else "msa"
         rag_ctx, hits = self._retrieve_structured(message, lat=lat, lon=lon, top_k=top_k)
         used_llm = False
-        if self._ensure_llm():
+        mode = "rag_deterministic"
+        if self.llama_server_url:
+            try:
+                answer = self._generate_with_llama_server(message, norm_dialect, rag_ctx)
+                used_llm = True
+                mode = "llm_gguf_server"
+            except Exception:
+                answer = self._compose_deterministic_reply(message, norm_dialect, rag_ctx, hits)
+        elif self._ensure_llm():
             try:
                 answer = self._generate_with_llm(message, norm_dialect, rag_ctx)
                 used_llm = True
+                mode = f"llm_{self.tier}"
             except Exception:
                 answer = self._compose_deterministic_reply(message, norm_dialect, rag_ctx, hits)
         else:
@@ -259,7 +306,7 @@ class SyriaChatService:
         return {
             "reply": answer,
             "dialect": norm_dialect,
-            "mode": f"llm_{self.tier}" if used_llm else "rag_deterministic",
+            "mode": mode if used_llm else "rag_deterministic",
             "sources": sources,
         }
 

@@ -1,0 +1,38 @@
+services:
+  syria-pwa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8765:8765"
+    environment:
+      - PORT=8765
+      # Set to http://llama-server:8080 when starting with `--profile llm`
+      - LLAMA_SERVER_URL=${LLAMA_SERVER_URL:-}
+      - SYRIA_PWA_ENABLE_LLM=0
+      - PIPER_MODEL_PATH=/app/audio/models/ar_JO-kareem-medium.onnx
+    volumes:
+      - ./data/offline_pack:/app/data/offline_pack:ro
+      - ./audio/models:/app/audio/models:ro
+    restart: unless-stopped
+
+  # Optional GGUF inference sidecar (place exported .gguf in outputs/gguf_build/)
+  llama-server:
+    profiles: ["llm"]
+    image: ghcr.io/ggml-org/llama.cpp:server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./outputs/gguf_build:/models:ro
+    command:
+      - -m
+      - /models/${GGUF_FILENAME:-syria-tourism-4b-gemma3-Q4_K_M.gguf}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - -c
+      - "4096"
+      - --threads
+      - "4"
+    restart: unless-stopped

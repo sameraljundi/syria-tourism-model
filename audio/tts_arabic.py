@@ -10,9 +10,11 @@ constrained Syrian 2G/3G/WhatsApp networks).
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -22,6 +24,7 @@ from audio.asr_whisper import find_ffmpeg
 from audio.gazetteer_hotwords import normalize_eastern_digits
 
 LOW_BANDWIDTH_MAX_BYTES = 50 * 1024  # 50 KB target from PLAN.md Section 3
+DEFAULT_PIPER_MODELS_DIR = Path(__file__).resolve().parent / "models"
 
 _AR_DIGIT_WORDS: dict[str, str] = {
     "0": "صفر",
@@ -132,6 +135,31 @@ def detect_arabic_macos_voice(preferred_voice: str = "Majed") -> str | None:
     return arabic_voices[0] if arabic_voices else None
 
 
+def resolve_piper_model_path(explicit_path: str | Path | None = None) -> Path | None:
+    """Resolve an available Piper Arabic `.onnx` model from arg, env var, or `audio/models/`."""
+    candidates: list[Path] = []
+    if explicit_path:
+        candidates.append(Path(explicit_path))
+    env_path = os.getenv("PIPER_MODEL_PATH")
+    if env_path:
+        candidates.append(Path(env_path))
+    if DEFAULT_PIPER_MODELS_DIR.exists():
+        candidates.extend(sorted(DEFAULT_PIPER_MODELS_DIR.glob("*.onnx")))
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _has_piper_python_module() -> bool:
+    try:
+        import importlib.util
+
+        return importlib.util.find_spec("piper") is not None
+    except Exception:
+        return False
+
+
 def build_linux_tts_fallback_command(
     spoken_text: str,
     raw_wav_path: Path,
@@ -142,21 +170,38 @@ def build_linux_tts_fallback_command(
 ) -> tuple[str, list[str], str | None]:
     """Build a cross-platform Linux offline TTS command (`piper` preferred, then `espeak-ng`).
 
+    Supports both standalone `piper` binary and `python -m piper` (`piper-tts` package).
     Returns `(backend_name, argv, stdin_text)`.
     """
+    resolved_model = resolve_piper_model_path(piper_model_path)
     resolved_piper = piper_bin or shutil.which("piper")
-    if resolved_piper and piper_model_path and Path(piper_model_path).is_file():
-        return (
-            "piper",
-            [
-                resolved_piper,
-                "--model",
-                str(piper_model_path),
-                "--output_file",
-                str(raw_wav_path),
-            ],
-            spoken_text,
-        )
+    if resolved_model is not None:
+        if resolved_piper:
+            return (
+                "piper",
+                [
+                    resolved_piper,
+                    "--model",
+                    str(resolved_model),
+                    "--output_file",
+                    str(raw_wav_path),
+                ],
+                spoken_text,
+            )
+        if _has_piper_python_module():
+            return (
+                "piper",
+                [
+                    sys.executable,
+                    "-m",
+                    "piper",
+                    "--model",
+                    str(resolved_model),
+                    "--output_file",
+                    str(raw_wav_path),
+                ],
+                spoken_text,
+            )
 
     resolved_espeak = espeak_bin or shutil.which("espeak-ng") or shutil.which("espeak")
     if resolved_espeak:
@@ -168,7 +213,7 @@ def build_linux_tts_fallback_command(
 
     raise RuntimeError(
         "No offline Arabic TTS engine available. Expected macOS `/usr/bin/say` (Majed), "
-        "Linux `piper` (with `--model <ar.onnx>`), or `espeak-ng`."
+        "Linux `piper` / `piper-tts` (with `PIPER_MODEL_PATH=<ar.onnx>`), or `espeak-ng`."
     )
 
 
@@ -249,7 +294,13 @@ def synthesize_arabic_speech(
         raise ValueError(f"Unsupported TTS output extension '{ext}'. Use '.ogg' or '.wav'.")
 
     ffmpeg_bin = find_ffmpeg()
-    macos_voice = None if force_linux_fallback else detect_arabic_macos_voice(preferred_voice)
+    prefer_piper = os.getenv("SYRIA_TTS_BACKEND", "").strip().lower() == "piper"
+    resolved_piper_model = resolve_piper_model_path(piper_model_path)
+    macos_voice = (
+        None
+        if (force_linux_fallback or prefer_piper)
+        else detect_arabic_macos_voice(preferred_voice)
+    )
 
     with tempfile.TemporaryDirectory(prefix="syria_tts_") as tmp_dir:
         tmp_dir_path = Path(tmp_dir)
@@ -275,9 +326,13 @@ def synthesize_arabic_speech(
             backend, cmd, stdin_payload = build_linux_tts_fallback_command(
                 spoken_text,
                 intermediate_path,
-                piper_model_path=piper_model_path,
+                piper_model_path=resolved_piper_model,
             )
-            voice_used = Path(piper_model_path).stem if (backend == "piper" and piper_model_path) else "ar"
+            voice_used = (
+                resolved_piper_model.stem
+                if (backend == "piper" and resolved_piper_model is not None)
+                else "ar"
+            )
             proc = subprocess.run(
                 cmd,
                 input=stdin_payload,

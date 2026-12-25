@@ -11,7 +11,11 @@ const I18N = {
     tabExplore: "استكشف والخريطة",
     tabTours: "جولات مشي",
     tabPlanner: "مخطط الرحلة",
+    tabTransit: "المواصلات",
     tabLocal: "إقامة ومبادرات",
+    transitHeading: "خطوط النقل والميكروباص داخل المدن (14 مدينة)",
+    transitHint: "138 خط نقل داخلي مخزّنة للعمل دون إنترنت. التعرفة تقريبية وبحاجة تحقق ميداني (needs_field_check).",
+    transitSearchLabel: "ابحث باسم الخط",
     tabSafety: "لبيك وتدقيق الفواتير",
     chatHeading: "المساعد السياحي الذكي (RAG + اللهجات السورية)",
     voiceBtn: "تسجيل صوتي",
@@ -59,7 +63,11 @@ const I18N = {
     tabExplore: "Explore & Map",
     tabTours: "Walking Tours",
     tabPlanner: "Trip Planner",
+    tabTransit: "City Transit",
     tabLocal: "Stays & Local",
+    transitHeading: "Intra-City Transit & Microbus Lines (14 Cities)",
+    transitHint: "138 city routes cached for offline use. Fares are approximate and flagged needs_field_check.",
+    transitSearchLabel: "Filter route name",
     tabSafety: "Labbaik & Audit",
     chatHeading: "AI Tourism Guide (Offline RAG + Syrian Dialects)",
     voiceBtn: "Voice Note",
@@ -477,8 +485,14 @@ async function loadRichPlaces() {
           )
           .join("");
         const firstText = dialects[0] ? dialects[0][1] : "";
+        const firstImg = Array.isArray(p.images) && p.images[0] ? p.images[0] : null;
+        const imgName = firstImg && firstImg.path ? firstImg.path.split("/").pop() : "";
+        const imgHtml = imgName
+          ? `<figure class="place-thumb"><img src="/api/media/${escapeHtml(imgName)}" alt="${escapeHtml(p.name_ar)}" loading="lazy" /><figcaption class="muted">${escapeHtml(firstImg.credit)} · ${escapeHtml(firstImg.license)}</figcaption></figure>`
+          : "";
         return `
           <div class="item-card">
+            ${imgHtml}
             <h3>${escapeHtml(p.name_ar)} — <span class="muted">${escapeHtml(p.name_en)}</span></h3>
             <div>
               <span class="badge">${escapeHtml(p.governorate)}</span>
@@ -685,6 +699,98 @@ async function renderSavedTrips() {
   });
 }
 
+// ---------------- City Transit (syrian.zone — 14 cities, 138 routes, offline cached) ----------------
+async function ensureTransitData() {
+  if (offlinePack.transitData && Array.isArray(offlinePack.transitData.cities)) {
+    return offlinePack.transitData;
+  }
+  try {
+    const data = await fetchJSON("/api/transit/all");
+    offlinePack.transitData = data;
+    await idbPut("binary_packs", {
+      id: "city_transit",
+      updatedAt: new Date().toISOString(),
+      data
+    });
+    return data;
+  } catch {
+    const cached = await idbGet("binary_packs", "city_transit");
+    if (cached && cached.data) {
+      offlinePack.transitData = cached.data;
+      return cached.data;
+    }
+    return { cities: [], routes: [], source: "syrian.zone" };
+  }
+}
+
+function renderTransitRoutes(data) {
+  const citySel = document.getElementById("transitCity");
+  const filterVal = (document.getElementById("transitFilter").value || "").trim().toLowerCase();
+  const stats = document.getElementById("transitStats");
+  const listEl = document.getElementById("transitRoutesList");
+  if (!citySel || !listEl) return;
+
+  const selectedCity = citySel.value || "";
+  const routes = (data.routes || []).filter((r) => {
+    if (selectedCity && r.city_id !== selectedCity) return false;
+    if (filterVal) {
+      const hay = `${r.name_ar || ""} ${r.name_en || ""}`.toLowerCase();
+      if (!hay.includes(filterVal)) return false;
+    }
+    return true;
+  });
+
+  if (stats) {
+    stats.textContent =
+      currentLang === "ar"
+        ? `النتائج: ${routes.length} خط من أصل ${(data.routes || []).length} · المصدر: syrian.zone / المساحة السورية`
+        : `Showing ${routes.length} of ${(data.routes || []).length} routes · Source: syrian.zone`;
+  }
+
+  if (!routes.length) {
+    listEl.innerHTML = `<p class="muted">${currentLang === "ar" ? "لا توجد خطوط مطابقة." : "No matching routes."}</p>`;
+    return;
+  }
+
+  listEl.innerHTML = routes
+    .map((r) => {
+      const fare =
+        r.fare_syp_note !== null && r.fare_syp_note !== undefined && String(r.fare_syp_note).trim() !== ""
+          ? `${escapeHtml(r.fare_syp_note)} SYP*`
+          : currentLang === "ar"
+            ? "تحقق ميدانياً"
+            : "Check on site";
+      return `
+        <div class="item-card">
+          <strong>${escapeHtml(r.name_ar || r.name_en)}</strong>
+          ${r.name_en && r.name_ar ? `<div class="muted">${escapeHtml(r.name_en)}</div>` : ""}
+          <div style="margin-top:4px;">
+            <span class="badge">${escapeHtml(r.city_id)}</span>
+            <span class="badge">${escapeHtml(r.stops_count || 0)} stops</span>
+            <span class="badge warn">${fare} (needs_field_check)</span>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+async function initTransitTab() {
+  const citySel = document.getElementById("transitCity");
+  if (!citySel) return;
+  const data = await ensureTransitData();
+  const cities = data.cities || [];
+  citySel.innerHTML =
+    `<option value="">${currentLang === "ar" ? "كل المدن (14)" : "All cities (14)"}</option>` +
+    cities
+      .map(
+        (c) =>
+          `<option value="${escapeHtml(c.city_id)}">${escapeHtml(c.name_ar)} — ${escapeHtml(c.name_en)} (${c.route_count})</option>`
+      )
+      .join("");
+  renderTransitRoutes(data);
+}
+
 async function loadStays() {
   const gov = document.getElementById("stayGov").value.trim();
   const solar = document.getElementById("staySolar").checked;
@@ -870,6 +976,15 @@ function boot() {
   });
   document.getElementById("voiceRecordBtn").addEventListener("click", toggleVoiceRecording);
   document.getElementById("syncOfflinePackBtn").addEventListener("click", syncOfflinePackUI);
+  document.getElementById("transitCity").addEventListener("change", async () => {
+    renderTransitRoutes(await ensureTransitData());
+  });
+  document.getElementById("transitRefreshBtn").addEventListener("click", async () => {
+    renderTransitRoutes(await ensureTransitData());
+  });
+  document.getElementById("transitFilter").addEventListener("input", async () => {
+    renderTransitRoutes(await ensureTransitData());
+  });
   document.getElementById("planTripBtn").addEventListener("click", buildPlan);
   document.getElementById("staySearchBtn").addEventListener("click", loadStays);
   document.getElementById("initSearchBtn").addEventListener("click", loadInitiatives);
@@ -887,6 +1002,7 @@ function boot() {
   applyLanguage("ar");
   offlinePack.hydrateFromCache().then(() => {
     loadOfflineMap();
+    initTransitTab();
   });
   loadPackInfo();
   runSearch();

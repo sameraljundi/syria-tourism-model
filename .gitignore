@@ -14,3 +14,8 @@ data/offline_pack/*.pmtiles
 # Raw multi-MB Google Drive curation staging downloads (keep README.md tracked)
 data/content/staging/*
 !data/content/staging/README.md
+
+# Local GGUF export build artifacts & downloaded interim Piper TTS voices
+outputs/gguf_build/
+audio/models/*.onnx
+audio/models/*.onnx.json

@@ -1,0 +1,51 @@
+{
+  "count": 5,
+  "images": [
+    {
+      "place_id": "umayyad_mosque_damascus",
+      "path": "media/umayyad_mosque_damascus.webp",
+      "size_bytes": 36538,
+      "sha256": "0ae6dcc595b36deb41eb404b1487573b0c80f7f6ce290f8a250ae0066dedf469",
+      "credit": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque,_the_Great_Mosque_of_Damascus,_Damascus,_Syria.jpg"
+    },
+    {
+      "place_id": "citadel_of_aleppo",
+      "path": "media/citadel_of_aleppo.webp",
+      "size_bytes": 22208,
+      "sha256": "1bbdd2ecd2e1bf0b87f997d680791be53a1cc05ca4a66f13ee3eda7339231068",
+      "credit": "James Gordon",
+      "license": "CC BY 2.0/3.0 (check Commons license tag)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Citadel_of_Aleppo,_Syria,_panoramic.jpg"
+    },
+    {
+      "place_id": "bosra_roman_theatre",
+      "path": "media/bosra_roman_theatre.webp",
+      "size_bytes": 40732,
+      "sha256": "7bcd7ad95d724e7cd19cefc822dac2d221b8a91e453c640db5473384a81d0752",
+      "credit": "Wurzelgnohm",
+      "license": "CC0 1.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roman_Theatre_in_Bosra.jpg"
+    },
+    {
+      "place_id": "palmyra_tadmur",
+      "path": "media/palmyra_tadmur.webp",
+      "size_bytes": 28806,
+      "sha256": "1f5213a31458f284aa246554e7f3804f73824deac34c96df676c4f9e9b5a939c",
+      "credit": "Unverified uploader name (check Commons page before publish)",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Palmyra_theatre_0121.jpg"
+    },
+    {
+      "place_id": "ugarit_ras_shamra",
+      "path": "media/ugarit_ras_shamra.webp",
+      "size_bytes": 32444,
+      "sha256": "68546f2003c8dcbb69d11b3e7211e077d9aaa0f0329fa42ce740be9e636b0929",
+      "credit": "Loris Romito",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ugarit_01.jpg"
+    }
+  ],
+  "errors": []
+}

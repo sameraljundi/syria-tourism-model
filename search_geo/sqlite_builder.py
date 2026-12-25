@@ -2345,6 +2345,57 @@ def build_offline_sqlite_db(
                 instructions_ar TEXT NOT NULL,
                 instructions_en TEXT NOT NULL
             );
+
+            CREATE TABLE dishes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                category TEXT NOT NULL,
+                vegetarian_friendly INTEGER,
+                description_ar TEXT NOT NULL,
+                description_en TEXT NOT NULL,
+                author_credit TEXT NOT NULL DEFAULT '',
+                source TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                license TEXT NOT NULL,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_dishes_region ON dishes(region_cluster);
+
+            CREATE TABLE official_accounts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                entity_id TEXT UNIQUE NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                category_id TEXT NOT NULL,
+                governorate_id TEXT NOT NULL,
+                platforms_json TEXT NOT NULL,
+                platforms_count INTEGER NOT NULL,
+                source TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                license TEXT NOT NULL,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_official_cat ON official_accounts(category_id);
+
+            CREATE TABLE city_transit_routes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                route_id TEXT UNIQUE NOT NULL,
+                city_id TEXT NOT NULL,
+                governorate_id TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                stops_count INTEGER NOT NULL,
+                fare_syp_note TEXT,
+                source TEXT NOT NULL,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_city_transit_city ON city_transit_routes(city_id);
             """
         )
 
@@ -2594,8 +2645,10 @@ def build_offline_sqlite_db(
                 (rowid, lat, lat, lon, lon),
             )
 
-        # 5. Insert stays_guide
+        # 5. Insert stays_guide (curated + promoted vetted leads without private phones/prices)
+        stays_slugs = set()
         for stay in CURATED_STAYS_GUIDE:
+            stays_slugs.add(stay["slug"])
             conn.execute(
                 """
                 INSERT INTO stays_guide (
@@ -2621,9 +2674,40 @@ def build_offline_sqlite_db(
                     stay["notes_ar"],
                 ),
             )
+        gov_en_to_id = {g["name_en"]: g["id"] for g in registry["governorates"]}
+        stays_v2_path = REPO_ROOT / "data" / "registry" / "stays_catalog_v2.json"
+        if stays_v2_path.exists():
+            for st in json.loads(stays_v2_path.read_text(encoding="utf-8")).get("stays", []):
+                slug = st.get("id", "")
+                if not slug or slug in stays_slugs:
+                    continue
+                gid = gov_en_to_id.get(st.get("governorate", ""), "damascus")
+                urls = st.get("source_urls") or []
+                conn.execute(
+                    """
+                    INSERT INTO stays_guide (
+                        slug, name_ar, name_en, governorate_id, locality_ar, stay_type,
+                        power_24h_solar, wifi_verified, pay_on_arrival, car_alley_access,
+                        booking_platform, booking_url, trust_tier, notes_ar
+                    ) VALUES (?, ?, ?, ?, ?, ?, 0, 0, 1, 'verify_on_site', 'reference_only', ?, 'T3_NEEDS_FIELD_CHECK', ?);
+                    """,
+                    (
+                        slug,
+                        st.get("name_ar", ""),
+                        st.get("name_en", ""),
+                        gid,
+                        st.get("approx_area") or st.get("governorate", ""),
+                        st.get("category", "heritage_hotel"),
+                        urls[0] if urls else "",
+                        f"[needs_field_check] {st.get('notes', '')}",
+                    ),
+                )
+                stays_slugs.add(slug)
 
-        # 6. Insert initiatives
+        # 6. Insert initiatives (curated + promoted heritage/artisan/eco initiatives)
+        init_slugs = set()
         for init_rec in CURATED_INITIATIVES:
+            init_slugs.add(init_rec["slug"])
             conn.execute(
                 """
                 INSERT INTO initiatives (
@@ -2650,6 +2734,35 @@ def build_offline_sqlite_db(
                     init_rec["summary_ar"],
                 ),
             )
+        inits_v2_path = REPO_ROOT / "data" / "registry" / "initiatives_catalog_v2.json"
+        if inits_v2_path.exists():
+            for it in json.loads(inits_v2_path.read_text(encoding="utf-8")).get("initiatives", []):
+                slug = it.get("id", "")
+                if not slug or slug in init_slugs:
+                    continue
+                gid = gov_en_to_id.get(it.get("governorate", ""), "damascus")
+                urls = it.get("source_urls") or []
+                conn.execute(
+                    """
+                    INSERT INTO initiatives (
+                        slug, name_ar, name_en, governorate_id, regions_ar, activity_type,
+                        difficulty, season_ar, guide_required, permit_required, trust_tier,
+                        reference_url, safety_notes_ar, leave_no_trace_ar, summary_ar
+                    ) VALUES (?, ?, ?, ?, ?, ?, 'moderate', 'تحقق موسمياً', 0, 0, 'T3_NEEDS_FIELD_CHECK', ?, ?, 'لا تترك أثراً', ?);
+                    """,
+                    (
+                        slug,
+                        it.get("name_ar", ""),
+                        it.get("name_en", ""),
+                        gid,
+                        it.get("governorate", ""),
+                        it.get("category", "heritage"),
+                        urls[0] if urls else "",
+                        it.get("notes", ""),
+                        it.get("description_short", ""),
+                    ),
+                )
+                init_slugs.add(slug)
 
         # 7. Insert transit_and_crossings
         for tr in CURATED_TRANSIT_AND_CROSSINGS:
@@ -2699,6 +2812,128 @@ def build_offline_sqlite_db(
                 ),
             )
 
+        # 9. Insert dishes & MIT Wasfatna recipes (syrian.zone / وصفاتنا)
+        dishes_path = REPO_ROOT / "data" / "registry" / "syrian_dishes_catalog_v2.json"
+        if dishes_path.exists():
+            ddata = json.loads(dishes_path.read_text(encoding="utf-8"))
+            seen_dish = set()
+            for d in ddata.get("dishes", []):
+                slug = d.get("id", "")
+                if not slug or slug in seen_dish:
+                    continue
+                urls = d.get("source_urls") or []
+                conn.execute(
+                    """
+                    INSERT INTO dishes (
+                        slug, name_ar, name_en, region_cluster, category, vegetarian_friendly,
+                        description_ar, description_en, author_credit, source, source_url,
+                        license, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?);
+                    """,
+                    (
+                        slug,
+                        d.get("name_ar", ""),
+                        d.get("name_en", ""),
+                        d.get("region_cluster") or "national",
+                        d.get("category", "dish"),
+                        1 if d.get("vegetarian_friendly") else 0,
+                        d.get("brief_description_ar", ""),
+                        d.get("brief_description_en", ""),
+                        d.get("source", "SAWWAH culinary catalog"),
+                        urls[0] if urls else "",
+                        d.get("license", "CC-BY-4.0-Curated"),
+                        d.get("verification_status", "needs_field_check"),
+                    ),
+                )
+                seen_dish.add(slug)
+            for r in ddata.get("wasfatna_recipes", []):
+                slug = f"wasfatna_{r.get('slug', '')}"
+                if not r.get("slug") or slug in seen_dish:
+                    continue
+                desc_ar = f"المنطقة: {r.get('region_ar') or 'غير محددة'} · الصعوبة: {r.get('difficulty_ar') or '—'} · الحصص: {r.get('servings') or '—'}"
+                conn.execute(
+                    """
+                    INSERT INTO dishes (
+                        slug, name_ar, name_en, region_cluster, category, vegetarian_friendly,
+                        description_ar, description_en, author_credit, source, source_url,
+                        license, verification_status
+                    ) VALUES (?, ?, ?, ?, 'recipe_wasfatna', NULL, ?, '', ?, ?, ?, ?, 'needs_field_check');
+                    """,
+                    (
+                        slug,
+                        r.get("title_ar", ""),
+                        r.get("title_en") or "",
+                        r.get("dialect_key") or "national",
+                        desc_ar,
+                        str(r.get("author_credit") or ""),
+                        "syrian.zone / وصفاتنا (wasfatna)",
+                        str(r.get("source_url") or "https://syrian.zone/recipes"),
+                        "MIT (github.com/hadealahmad/wasfatna)",
+                    ),
+                )
+                seen_dish.add(slug)
+
+        # 10. Insert SyOfficial verified official directory (syrian.zone/syofficial, MIT)
+        syoff_path = REPO_ROOT / "data" / "registry" / "syofficial_directory_v2.json"
+        if syoff_path.exists():
+            sdata = json.loads(syoff_path.read_text(encoding="utf-8"))
+            seen_ent = set()
+            for ent in sdata.get("entities", []):
+                eid = str(ent.get("id") or "")
+                if not eid or eid in seen_ent:
+                    continue
+                socials = ent.get("socials") or {}
+                conn.execute(
+                    """
+                    INSERT INTO official_accounts (
+                        entity_id, name_ar, name_en, category_id, governorate_id,
+                        platforms_json, platforms_count, source, source_url, license,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'needs_field_check');
+                    """,
+                    (
+                        eid,
+                        str(ent.get("name_ar") or ""),
+                        str(ent.get("name_en") or ""),
+                        str(ent.get("category_id") or ""),
+                        str(ent.get("governorate_id") or "national"),
+                        json.dumps(socials, ensure_ascii=False),
+                        int(ent.get("platforms_count") or len(socials)),
+                        "syrian.zone/syofficial (المساحة السورية)",
+                        str(ent.get("source_url") or "https://syrian.zone/syofficial"),
+                        "MIT (syrian.zone/syofficial)",
+                    ),
+                )
+                seen_ent.add(eid)
+
+        # 11. Insert city_transit_routes (syrian.zone/transit — 14 cities, 138 routes)
+        ct_path = REPO_ROOT / "data" / "registry" / "syrian_zone_city_transit.json"
+        if ct_path.exists():
+            tdata = json.loads(ct_path.read_text(encoding="utf-8"))
+            seen_rt = set()
+            for rt in tdata.get("routes", []):
+                rid = str(rt.get("route_id") or "")
+                if not rid or rid in seen_rt:
+                    continue
+                conn.execute(
+                    """
+                    INSERT INTO city_transit_routes (
+                        route_id, city_id, governorate_id, name_ar, name_en,
+                        stops_count, fare_syp_note, source, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'syrian.zone', 'needs_field_check');
+                    """,
+                    (
+                        rid,
+                        str(rt.get("city_id") or ""),
+                        str(rt.get("governorate_id") or ""),
+                        str(rt.get("name_ar") or ""),
+                        str(rt.get("name_en") or ""),
+                        int(rt.get("stops_count") or 0),
+                        None if rt.get("fare_syp_note") is None else str(rt.get("fare_syp_note")),
+                    ),
+                )
+                seen_rt.add(rid)
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.commit()
@@ -2715,6 +2950,9 @@ def build_offline_sqlite_db(
             "initiatives",
             "transit_and_crossings",
             "verified_contacts",
+            "dishes",
+            "official_accounts",
+            "city_transit_routes",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])

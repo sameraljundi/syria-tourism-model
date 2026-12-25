@@ -35,6 +35,7 @@
     <button class="tab-btn" data-tab="explore" data-i18n="tabExplore">استكشف والخريطة</button>
     <button class="tab-btn" data-tab="tours" data-i18n="tabTours">جولات مشي</button>
     <button class="tab-btn" data-tab="planner" data-i18n="tabPlanner">مخطط الرحلة</button>
+    <button class="tab-btn" data-tab="transit" data-i18n="tabTransit">المواصلات</button>
     <button class="tab-btn" data-tab="local" data-i18n="tabLocal">إقامة ومبادرات</button>
     <button class="tab-btn" data-tab="safety" data-i18n="tabSafety">لبيك وتدقيق الفواتير</button>
   </nav>
@@ -98,6 +99,10 @@
               <option value="Rif Dimashq">Rif Dimashq — ريف دمشق</option>
               <option value="Idlib">Idlib — إدلب</option>
               <option value="As-Suwayda">As-Suwayda — السويداء</option>
+              <option value="Quneitra">Quneitra — القنيطرة</option>
+              <option value="Deir ez-Zor">Deir ez-Zor — دير الزور</option>
+              <option value="Raqqa">Raqqa — الرقة</option>
+              <option value="Al-Hasakah">Al-Hasakah — الحسكة</option>
             </select>
           </div>
           <label class="checkbox-inline">
@@ -169,7 +174,31 @@
       </div>
     </section>
 
-    <!-- TAB 4: STAYS & LOCAL INITIATIVES -->
+    <!-- TAB 4: CITY TRANSIT (syrian.zone — 14 cities, 138 intra-city routes, offline cached) -->
+    <section id="tab-transit" class="panel">
+      <div class="card">
+        <div class="chat-header">
+          <h2 style="margin:0;" data-i18n="transitHeading">خطوط النقل والميكروباص داخل المدن (14 مدينة)</h2>
+          <span class="badge unesco">المصدر: syrian.zone / المساحة السورية</span>
+        </div>
+        <p class="muted" data-i18n="transitHint">138 خط نقل داخلي مخزّنة للعمل دون إنترنت. التعرفة تقريبية وبحاجة تحقق ميداني (needs_field_check).</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="transitCity" data-i18n="cityLabel">المدينة</label>
+            <select id="transitCity"></select>
+          </div>
+          <div class="field" style="flex:2;">
+            <label for="transitFilter" data-i18n="transitSearchLabel">ابحث باسم الخط</label>
+            <input id="transitFilter" type="text" placeholder="مثال: باب توما، الجامعة، الحميدية، باب جنين" />
+          </div>
+          <button id="transitRefreshBtn" class="btn" type="button" data-i18n="searchBtn">بحث</button>
+        </div>
+        <div id="transitStats" class="muted" style="margin-bottom:8px;"></div>
+        <div id="transitRoutesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STAYS & LOCAL INITIATIVES -->
     <section id="tab-local" class="panel">
       <div class="grid-2">
         <div class="card">
