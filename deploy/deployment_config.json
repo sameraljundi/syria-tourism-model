@@ -1,0 +1,71 @@
+{
+  "model_family": "syria-tourism-ai",
+  "flagship_release": {
+    "name": "syria-tourism-12b-gemma3",
+    "base_model": "mlx-community/gemma-3-12b-it-qat-4bit",
+    "adapter_path": "outputs/release/syria-tourism-12b-gemma3-adapter",
+    "adapter_license": "Apache-2.0",
+    "base_model_license": "Gemma Terms of Use",
+    "footprint_gb": 8.2,
+    "verified_syria_core_deployed": 88.33,
+    "verified_clean_prose": 100.0,
+    "verified_traps_abstention": 100.0,
+    "verified_arabic_mmlu_neutral": 69.17,
+    "verified_alghafa_deployed": 76.67
+  },
+  "ultralight_release": {
+    "name": "syria-tourism-4b-qwen3",
+    "standalone_8bit_path": "outputs/release/syria-tourism-4b-mlx-8bit",
+    "adapter_path": "outputs/release/syria-tourism-4b-adapter",
+    "base_model_4bit": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "license": "Apache-2.0",
+    "footprint_gb": 4.0,
+    "verified_syria_core_deployed": 83.33,
+    "verified_clean_prose": 94.17,
+    "verified_arabic_mmlu_deployed": 66.67,
+    "verified_alghafa_deployed": 74.17
+  },
+  "languages": [
+    "ar-MSA",
+    "ar-SY-Damascene",
+    "ar-SY-Aleppian",
+    "ar-SY-Coastal",
+    "ar-SY-Central",
+    "ar-SY-Southern",
+    "ar-SY-Eastern",
+    "en",
+    "fr",
+    "tr",
+    "de"
+  ],
+  "default_decoding": {
+    "temperature": 0.15,
+    "top_p": 0.85,
+    "top_k": 20,
+    "repeat_penalty": 1.08,
+    "max_tokens": 512,
+    "context_length": 8192
+  },
+  "official_verified_contacts": {
+    "labbaik_tourism_complaints_short_code": "011137",
+    "labbaik_whatsapp": "+963 934 137 137",
+    "labbaik_email": "137@mots.gov.sy",
+    "consumer_protection_complaints": "119",
+    "police": "112",
+    "ambulance": "110",
+    "fire": "113",
+    "traffic_highway_security": "115"
+  },
+  "ecosystem_integrations": {
+    "offline_maps": ["OpenStreetMap Syria (openstreetmap.sy)", "Organic Maps", "OsmAnd", "Masar"],
+    "civic_and_transit_hub": "Syrian Zone (syrian.zone — /mishwar, /transit, /atlas, /crossings, /phonebook)",
+    "local_stays": ["Ahleen (ahleenbooking.com)", "Syria Booking (syriabooking.sy)", "HalaSyria (halasyria.com)", "Rahal (rahalapp.com)"],
+    "heritage_archives": ["UNESCO World Heritage", "Syrian Heritage Archive Project (syrian-heritage.org)", "Manar al-Athar", "ArchNet"],
+    "local_eco_initiatives": ["Me the Syrian (Syrian Exploration & Documentation Society)", "SAMA", "SSCW"]
+  },
+  "offline_bundle": {
+    "poi_db": "sqlite+fts5+sqlite-vec+rtree",
+    "map_tiles": "syria_osm.pmtiles",
+    "delta_sync_compression": "zstd"
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "id": "syria-tourism-specialist-agent",
+  "name": "Syria Tourism AI Specialist Agent",
+  "description": "Sovereign, Arabic-first and multilingual Syrian tourism, heritage verification, offline geospatial search, grassroots eco-initiatives, and Ministry of Tourism Labbaik (011137) consumer-protection agent engineered for offline-first and hybrid cloud operation across all 14 Syrian governorates.",
+  "version": "1.0.0",
+  "protocolVersion": "1.0",
+  "wellKnownPath": "/.well-known/agent.json",
+  "url": "https://agent.syriatourism.local/a2a",
+  "documentationUrl": "https://github.com/syria-tourism-model/blob/main/PLAN.md",
+  "provider": {
+    "organization": "Syria Tourism AI Open Sovereign Platform",
+    "url": "https://github.com/syria-tourism-model"
+  },
+  "authentication": {
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "offlineZeroAuthSupported": true
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json",
+    "audio/ogg",
+    "image/jpeg"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json",
+    "audio/ogg"
+  ],
+  "supportedLanguages": [
+    "ar",
+    "ar-SY",
+    "en",
+    "fr",
+    "tr"
+  ],
+  "extendedTier2Languages": [
+    "de",
+    "ru",
+    "fa",
+    "kmr"
+  ],
+  "syrianDialectClusters": [
+    {
+      "id": "damascene",
+      "name_ar": "الشامي الدمشقي",
+      "name_en": "Damascene",
+      "governorates": [
+        "damascus",
+        "rif_dimashq"
+      ],
+      "sample_markers": [
+        "شو",
+        "هلق",
+        "بدّي",
+        "قديش",
+        "بيت عربي",
+        "سيران"
+      ]
+    },
+    {
+      "id": "aleppian",
+      "name_ar": "الحلبي والشمالي",
+      "name_en": "Aleppine & Northern",
+      "governorates": [
+        "aleppo",
+        "idlib"
+      ],
+      "sample_markers": [
+        "شقد",
+        "إيشو",
+        "خان",
+        "سوق مسقوف",
+        "فستق حلبي"
+      ]
+    },
+    {
+      "id": "coastal",
+      "name_ar": "الساحلي",
+      "name_en": "Coastal / Saheli",
+      "governorates": [
+        "latakia",
+        "tartus"
+      ],
+      "sample_markers": [
+        "صلنفة",
+        "كسب",
+        "مشتى الحلو",
+        "أرواد",
+        "ضيعة"
+      ]
+    },
+    {
+      "id": "central",
+      "name_ar": "الحمصي والحموي",
+      "name_en": "Central (Homs & Hama)",
+      "governorates": [
+        "homs",
+        "hama"
+      ],
+      "sample_markers": [
+        "نواعير",
+        "قلعة الحصن",
+        "وادي النضارى",
+        "سهل الغاب"
+      ]
+    },
+    {
+      "id": "southern",
+      "name_ar": "الحوراني والجبلي",
+      "name_en": "Southern (Hauran & Jabal al-Arab)",
+      "governorates": [
+        "daraa",
+        "as_suwayda",
+        "quneitra"
+      ],
+      "sample_markers": [
+        "بصرى",
+        "شهبا",
+        "قنوات",
+        "مضافة",
+        "كرم"
+      ]
+    },
+    {
+      "id": "eastern",
+      "name_ar": "الفراتي والجزراوي",
+      "name_en": "Eastern / Euphrates & Jazira",
+      "governorates": [
+        "deir_ez_zor",
+        "raqqa",
+        "al_hasakah"
+      ],
+      "sample_markers": [
+        "الفرات",
+        "البادية",
+        "الخابور",
+        "القامشلي",
+        "تدمر"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "stateTransitionHistory": true,
+    "offlineFirst": true,
+    "onlineHybrid": true,
+    "storeAndForwardOutbox": true,
+    "deltaSyncPacks": true,
+    "mcpServer": {
+      "name": "syria-tourism-mcp",
+      "version": "1.0.0",
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ]
+    },
+    "runtimeTiers": [
+      "tier1_mobile_offline_2b_sqlite_pmtiles",
+      "tier2_edge_offline_4b_qari_ocr_valhalla",
+      "tier3_online_hybrid_7b_32b_partner_apis"
+    ]
+  },
+  "groundingAndSafetyPolicies": {
+    "neverInventPhoneNumbers": true,
+    "neverInventPricesOrAvailability": true,
+    "strictUnescoVsTentativeSeparation": true,
+    "fakeLandmarkAbstention": true,
+    "antiAbuseComplaintEvidenceVerification": true,
+    "prohibitSoloOffTrailWildernessGuidance": true,
+    "preserveArabicPlaceNamesInForeignResponses": true,
+    "verifiedOfficialHotlines": {
+      "labbaik_tourism_complaints": "011137",
+      "labbaik_whatsapp": "+963 934 137 137",
+      "labbaik_email": "137@mots.gov.sy",
+      "consumer_protection": "119",
+      "ambulance": "110",
+      "police": "112",
+      "fire_civil_defense": "113",
+      "traffic_highway_security": "115"
+    }
+  },
+  "partnerEcosystemConnectors": [
+    {
+      "name": "Syrian Zone",
+      "domains": [
+        "https://syrian.zone/mishwar",
+        "https://syrian.zone/transit",
+        "https://syrian.zone/crossings",
+        "https://syrian.zone/phonebook"
+      ],
+      "role": "civic_maps_microbus_crossings_phonebook"
+    },
+    {
+      "name": "Ahleen & Syria Booking & HalaSyria & Rahal",
+      "domains": [
+        "https://ahleenbooking.com/",
+        "https://syriabooking.sy/",
+        "https://halasyria.com/",
+        "https://rahalapp.com/"
+      ],
+      "role": "local_stays_solar_24h_pay_on_arrival"
+    },
+    {
+      "name": "OpenStreetMap Syria, Organic Maps & Masar",
+      "domains": [
+        "https://openstreetmap.sy/",
+        "https://organicmaps.app/"
+      ],
+      "role": "offline_vector_maps_and_hiking_contours"
+    }
+  ],
+  "skills": [
+    {
+      "id": "syria_search_places",
+      "name": "Search Syrian Places & Heritage POIs",
+      "description": "Search verified Syrian places, UNESCO heritage sites, landmarks, and governorates with optional GPS radius.",
+      "tags": [
+        "search",
+        "heritage",
+        "geo",
+        "unesco",
+        "offline-capable"
+      ],
+      "examples": [
+        "ابحث عن معالم أثرية في دمشق القديمة ضمن نطاق 5 كم",
+        "List Syria's 6 inscribed UNESCO World Heritage Sites"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "governorate": {
+            "type": "string",
+            "default": ""
+          },
+          "unesco_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "radius_km": {
+            "type": "number",
+            "default": 25.0
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "id": "syria_search_stays",
+      "name": "Search Syrian Stays & Courtyard Houses",
+      "description": "Search Syrian courtyard houses (Beit Arabi), hotels, chalets, and furnished stays with 24/7 solar & Pay-on-Arrival filters.",
+      "tags": [
+        "stays",
+        "hotels",
+        "beit-arabi",
+        "solar-24h",
+        "pay-on-arrival"
+      ],
+      "examples": [
+        "بدي بيت عربي بدمشق القديمة فيه كهربا طاقة شمسية 24 ساعة ودفع عند الوصول",
+        "Find mountain chalets in Latakia with pay on arrival"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "governorate": {
+            "type": "string",
+            "default": ""
+          },
+          "stay_type": {
+            "type": "string",
+            "default": ""
+          },
+          "require_solar_24h": {
+            "type": "boolean",
+            "default": false
+          },
+          "pay_on_arrival": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "id": "syria_find_initiatives",
+      "name": "Find Local Eco-Tourism, Hiking, Camping & Craft Initiatives",
+      "description": "Discover vetted Syrian grassroots hiking, camping, horseback riding, eco-tourism, and heritage craft initiatives.",
+      "tags": [
+        "initiatives",
+        "hiking",
+        "camping",
+        "horseback",
+        "artisans",
+        "eco-tourism"
+      ],
+      "examples": [
+        "شو في مبادرات هايكنغ وتخييم باللاذقية ومشقيتا؟",
+        "Find horseback riding initiatives in Homs / Wadi al-Nadara"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "activity_type": {
+            "type": "string",
+            "default": ""
+          },
+          "governorate": {
+            "type": "string",
+            "default": ""
+          },
+          "difficulty": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "syria_get_verified_contacts",
+      "name": "Get Verified Official & Emergency Contacts",
+      "description": "Return verified official Syrian contacts (Labbaik 011137, +963 934 137 137, 137@mots.gov.sy, 119, 110/112/113/115) without ever inventing private phone numbers.",
+      "tags": [
+        "contacts",
+        "emergency",
+        "labbaik",
+        "zero-hallucination",
+        "offline-capable"
+      ],
+      "examples": [
+        "شو رقم شكاوى السياحة لبيك وأرقام الطوارئ بسوريا؟",
+        "Get verified Labbaik complaint WhatsApp and emergency numbers"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "default": "all"
+          }
+        }
+      }
+    },
+    {
+      "id": "syria_draft_complaint",
+      "name": "Draft Bilingual Labbaik (011137) Tourism Complaint",
+      "description": "Draft a bilingual (Arabic + English) official Labbaik (011137) tourism complaint packet with WhatsApp/mailto links and optional offline SQLite queueing.",
+      "tags": [
+        "complaints",
+        "labbaik",
+        "consumer-protection",
+        "store-and-forward",
+        "offline-capable"
+      ],
+      "examples": [
+        "بدي قدّم شكوى على مطعم حسب علينا ضيافة ومياه ما طلبناها وبدون فاتورة مفصلة",
+        "Draft an official Labbaik complaint for restaurant overcharging in Damascus"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "venue_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "issue_description": {
+            "type": "string"
+          },
+          "unrequested_items_charged": {
+            "type": "boolean",
+            "default": false
+          },
+          "receipt_summary": {
+            "type": "string",
+            "default": ""
+          },
+          "queue_offline": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "venue_name",
+          "city",
+          "issue_description"
+        ]
+      }
+    },
+    {
+      "id": "syria_verify_heritage_fact",
+      "name": "Verify Canonical Syrian Heritage & UNESCO Status",
+      "description": "Verify canonical Syrian heritage facts, separating Syria's 6 UNESCO inscribed sites from the 11 Tentative List sites, disambiguating Bosra/Basra, Palmyra/Petra, Saladin Latakia/Cairo, and flagging unknown/fake landmarks.",
+      "tags": [
+        "heritage",
+        "unesco",
+        "fact-check",
+        "disambiguation",
+        "anti-hallucination"
+      ],
+      "examples": [
+        "هل نواعير حماة وأوغاريت ضمن مواقع اليونسكو الستة المسجلة رسمياً في سوريا؟",
+        "Verify Bosra vs Basra and Qal'at Salah El-Din Latakia vs Cairo"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_name"
+        ]
+      }
+    },
+    {
+      "id": "syria_get_ecosystem_links",
+      "name": "Get Verified Syrian Tourism & Map Ecosystem Links",
+      "description": "Return verified Syrian digital tourism ecosystem links (syrian.zone /mishwar /transit /crossings /phonebook, openstreetmap.sy, Organic Maps, Masar, Ahleen, Syria Booking, HalaSyria, Rahal, YallaGo, SHAP, Manar al-Athar).",
+      "tags": [
+        "ecosystem",
+        "maps",
+        "transit",
+        "crossings",
+        "stays",
+        "archives"
+      ],
+      "examples": [
+        "اعطيني روابط خرائط السرافيس والمعابر وتطبيقات الخرائط بدون إنترنت بسوريا",
+        "Get verified Syrian map, stay booking, and archaeological archive links"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "default": "all"
+          }
+        }
+      }
+    }
+  ]
+}

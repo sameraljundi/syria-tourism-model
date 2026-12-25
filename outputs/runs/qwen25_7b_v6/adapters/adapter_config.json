@@ -1,0 +1,10 @@
+{
+  "fine_tune_type": "lora",
+  "num_layers": 28,
+  "lora_parameters": {
+    "rank": 16,
+    "scale": 2.0,
+    "dropout": 0.05
+  },
+  "model": "mlx-community/Qwen2.5-7B-Instruct-4bit"
+}

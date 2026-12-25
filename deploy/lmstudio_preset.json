@@ -1,0 +1,39 @@
+{
+  "name": "Syria-Tourism-4B (Arabic-First & Levantine Factual Preset)",
+  "inference_params": {
+    "temperature": 0.2,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.1,
+    "presence_penalty": 0.1,
+    "max_tokens": 1024,
+    "context_length": 8192,
+    "stop": ["<|im_start|>", "<|im_end|>"]
+  },
+  "load_params": {
+    "gpu_offload": "max",
+    "flash_attention": true,
+    "kv_cache_quantization": "q8_0"
+  },
+  "modes": {
+    "factual_qa_rag": {
+      "temperature": 0.2,
+      "top_p": 0.8,
+      "top_k": 20,
+      "repeat_penalty": 1.1
+    },
+    "conversational_itinerary": {
+      "temperature": 0.4,
+      "top_p": 0.85,
+      "top_k": 25,
+      "repeat_penalty": 1.1
+    },
+    "strict_json_or_mcq": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "top_k": 1,
+      "repeat_penalty": 1.0
+    }
+  }
+}

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAWWAH-4B vs. Leading Specialized SLMs &amp; Verticals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+ color-scheme: light dark;
+ --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+ --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+ --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+ --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+ --ease: cubic-bezier(0.2, 0, 0, 1);
+ --surface: #faf9f9;
+ --surface-bright: #ffffff;
+ --surface-dim: #f2f0f0;
+ --surface-high: #e6e6e6;
+ --on-surface: #000000;
+ --on-surface-variant: rgba(0, 0, 0, 0.58);
+ --on-surface-low: rgba(0, 0, 0, 0.08);
+ --stroke: rgba(0, 0, 0, 0.12);
+ --accent: #3186ff;     --accent-bg: #f0f5fa;
+ --positive: #008052;   --positive-bg: #eef6f0;
+ --warning: #7a5200;    --warning-bg: #f8f5ec;
+ --error: #c52824;      --error-bg: #faf1f1;
+ --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.62); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+ margin: 0; background: var(--surface); color: var(--on-surface);
+ font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+ --page-px: 16px;
+ width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+ display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+ container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+ main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 470; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+ color: inherit;
+ text-decoration-line: underline;
+ text-decoration-style: dotted;
+ text-decoration-color: currentColor;
+ text-decoration-thickness: 0.08em;
+ text-decoration-skip-ink: none;
+ text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lumi-card {
+ width: 100%; margin: 0;
+ background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+ display: flex; flex-direction: column; gap: var(--sp-xl);
+}
+@container lumi (max-width: 420px) {
+ .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; }
+}
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+ .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) {
+ .fact { border-radius: 18px; padding: 12px 14px; }
+ .fact b { font-size: 20px; line-height: 26px; }
+}
+.callout {
+ width: 100%; margin: 0;
+ background: var(--warning-bg); border-radius: var(--r-well); padding: 14px 16px;
+ font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--warning); }
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 420px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 8px; }
+.tag {
+ display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+ font-size: 13px; line-height: 17px; font-weight: 540;
+ padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+.tag--err { background: var(--error-bg); color: var(--error); }
+.pan-container {
+ overflow-x: auto; -webkit-overflow-scrolling: touch;
+ margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+ width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container lumi (max-width: 460px) {
+ th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; line-height: 18px; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+.bar-fill--pos { background: var(--positive); }
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-child { border-top: 0; }
+details.lumi-fold > summary {
+ list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+ gap: 8px; min-height: 44px; padding: 10px 0; font-size: 15px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; font-size: 14px; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-body { padding: 0 0 14px; font-size: 14px; line-height: 20px; color: var(--on-surface); }
+.fold-body p { margin: 0 0 7px; }
+.fold-body p:last-child { margin-bottom: 0; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 4px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header>
+    <h1>SAWWAH-4B vs. Leading Specialized SLMs &amp; Verticals</h1>
+    <p class="intro">Expanded benchmark across Arabic, medical, security, edge coding, agriculture, defence, tourism, 4 legal sub-specialties, government, and enterprise models (as of December 2026).</p>
+  </header>
+
+  <section class="facts" aria-label="SAWWAH-4B headline metrics">
+    <div class="fact"><b>2.6 GB</b><span>Q4_K_M GGUF footprint</span></div>
+    <div class="fact"><b>99.8%</b><span>Complete Tourism-250 answers</span></div>
+    <div class="fact"><b>97.3%</b><span>ArabicMMLU retention vs. base</span></div>
+    <div class="fact"><b>2.44×</b><span>Faster wall-clock eval vs. base</span></div>
+  </section>
+
+  <section>
+    <h2>Specialty gap summary: open SLMs vs. closed stacks</h2>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Vertical</th>
+            <th>Open Compact Maturity</th>
+            <th>Primary Reality (Dec 2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Arabic Agentic &amp; General</td><td><span class="tag tag--pos">Mature</span></td><td>Jais 3 (3.7B/7B), ALLaM-7B, Fanar 1/2, SILMA Kashif 2B, Qari OCR 2B</td></tr>
+          <tr><td>Medical &amp; Edge Coding</td><td><span class="tag tag--pos">Mature</span></td><td>MedGemma 1.5 4B, MedPsy-4B, MobileLLM-R2-2.5B, MiniCPM5-2B, LFM2-2.6B</td></tr>
+          <tr><td>Enterprise Ops &amp; RAG</td><td><span class="tag tag--pos">Mature</span></td><td>IBM Granite 3.3/4.0, Nemotron-3-Nano-4B, Command R7B AR + closed APIs</td></tr>
+          <tr><td>Tourism &amp; Hospitality</td><td><span class="tag tag--warn">Emerging</span></td><td>SAWWAH-4B (personal NC) is rare open SLM; Visit Saudi SARA closed</td></tr>
+          <tr><td>Legal: Case Law</td><td><span class="tag tag--warn">Emerging</span></td><td>SaulLM-7B/54B (Apache 2.0), LawLLM, Lawyer LLaMA (mostly 2023–24)</td></tr>
+          <tr><td>Agriculture</td><td><span class="tag tag--warn">RAG-first</span></td><td>FarmerChat &amp; Kisan e-Mitra deployed over BHASHINI; AgriGPT academic</td></tr>
+          <tr><td>Government (General)</td><td><span class="tag tag--warn">Hybrid</span></td><td>SEA-LION, K-EXAONE/A.X-K2 open; TAMM AI, Diia.AI closed platforms</td></tr>
+          <tr><td>Legal: Gov Workflow</td><td><span class="tag tag--err">Closed</span></td><td>Diia.AI, Najiz &amp; Agent.sa run proprietary sovereign workflows</td></tr>
+          <tr><td>Legal: Business / Contracts</td><td><span class="tag tag--err">Closed</span></td><td>Harvey, CoCounsel, HAQQ, Legora &amp; Spellbook dominate via SaaS</td></tr>
+          <tr><td>Legal: Labour / Employment</td><td><span class="tag tag--err">Underserved</span></td><td>No verified public open-weight labour-law SLM; TzamunAI ILM commercial</td></tr>
+          <tr><td>Defence &amp; Aerospace</td><td><span class="tag tag--err">Closed</span></td><td>Palantir AIP, Anduril &amp; C3 AI closed; dual-use relies on Foundation-Sec-8B</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <figure class="lumi-card">
+      <h3>SAWWAH-4B vs. Qwen3.5-4B base (Apple Silicon Q4_K_M)</h3>
+      <div class="bars">
+        <div class="bar-item">
+          <div class="bar-head"><span>Tourism-250 complete answers (SAWWAH-4B)</span><span class="tnum">99.8%</span></div>
+          <div class="bar-fill bar-fill--pos" style="width: 99.8%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Tourism-250 complete answers (Base)</span><span class="tnum">57.6%</span></div>
+          <div class="bar-fill" style="width: 57.6%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>ArabicMMLU Language group (SAWWAH-4B)</span><span class="tnum">65.0%</span></div>
+          <div class="bar-fill bar-fill--pos" style="width: 65%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>ArabicMMLU Language group (Base)</span><span class="tnum">51.7%</span></div>
+          <div class="bar-fill" style="width: 51.7%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>ArabicMMLU Overall 21 subjects (SAWWAH-4B)</span><span class="tnum">61.2%</span></div>
+          <div class="bar-fill" style="width: 61.2%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>AlGhafa Macro retention (SAWWAH-4B)</span><span class="tnum">69.7%</span></div>
+          <div class="bar-fill" style="width: 69.7%;"></div>
+        </div>
+      </div>
+      <figcaption>1,889 head-to-head evaluations from the SAWWAH-4B card. Green marks domain/language gains; monochrome shows general Arabic retention.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="callout">
+      <span class="callout-title">Core licensing &amp; provenance split</span>
+      <span><strong>SAWWAH-4B</strong> restricts use to personal non-commercial deployments and omits training code/token counts. Commercial vertical builders typically pair an <strong>Apache 2.0</strong> backbone (Jais 3, ALLaM, Granite, Nemotron, SaulLM-7B, MedPsy-4B) with governed RAG.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core Arabic &amp; non-Arabic SLM benchmarks</h2>
+    <div class="lumi-card">
+      <details class="lumi-fold">
+        <summary><span>Arabic SLMs (7 models incl. SAWWAH-4B)</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>SAWWAH-4B</strong> (<code>yousefrol/SAWWAH-4B</code>): Saudi tourism &amp; culture (AR/EN); Qwen3.5-4B dense; 8K default (262K native); Q4_K_M 2.6–2.7 GB. Training/data: <em>Not publicly disclosed</em>. License: Strict Personal NC. Eval: Tourism-250 99.8% complete (vs. 57.6%), 12-Prompt Smoke 9/9, AlGhafa SoQAL 90.67% grounded, ArabicMMLU 61.19% (-1.67 pts).</p>
+          <p><strong>SILMA Kashif 2B</strong> (<code>silma-ai/SILMA-Kashif-2B-Instruct-v1.0</code>): AR/EN RAG QA; Google Gemma dense; 12K ctx, 5.27 GB BF16 (8 GB min VRAM). Training/data: <em>Not publicly disclosed</em>. License: Gemma Open. Eval: SILMA RAG QA v1.0 0.3478 (4-bit -2.6%). RAG-only; weak on general chat.</p>
+          <p><strong>Qari OCR v0.3 VL 2B</strong> (<code>NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct</code>): Arabic layout/HTML OCR &amp; tashkeel; Qwen2-VL-2B; 4-bit LoRA (r=16) on 10K synthetic HTML docs (12 fonts, 11h on A6000). License: <em>Not publicly disclosed</em>. Eval: CER 0.300 (layout-first vs. v0.2 raw CER 0.061).</p>
+          <p><strong>ALLaM-7B-Instruct-preview</strong> (<code>humain-ai/ALLaM-7B-Instruct-preview</code>): Saudi national AR/EN; 7B from scratch, 4K ctx; 4T EN + 1.2T AR/EN tokens. License: <strong>Apache 2.0</strong>. Eval: Published on OALL (ArabicMMLU, AlGhafa, MT-Bench). Trade-off: shorter 4K ctx.</p>
+          <p><strong>Jais 3 (3.7B &amp; 7B)</strong> (<code>inception42/Jais-3-3.7B</code>): Arabic agentic tool-use (MSA/dialects/EN, Oct 2026); CPT on K2 Horizon (22T base, GQA/RoPE/SwiGLU); <strong>512K ctx</strong>; open stage checkpoints &amp; logs. License: <strong>Apache 2.0</strong>. Eval: +9 to +35 pts AR average vs. K2 Horizon.</p>
+          <p><strong>Fanar 1 (9B) &amp; Fanar 2 (27B)</strong> (<code>QCRI/Fanar-1-9B</code> / <code>Fanar-2-27B-Instruct</code>): Qatari civic &amp; native AR reasoning; 8.7B scratch (1T tokens, 4K ctx) &amp; 27B CPT (16K ctx, 5-stage post-train incl. ~250K native <code>&lt;think&gt;</code> traces &amp; 280K DPO). License: <strong>Apache 2.0</strong>.</p>
+          <p><strong>Cohere Command R7B Arabic</strong>: Enterprise AR/EN RAG; ~8B (7B + 1B embed), 128K ctx. Training/tokens: <em>Not publicly disclosed</em>. License: <strong>CC-BY-NC</strong> + AUP. Eval: Strong AlGhafa-Native, ArabicMMLU, IFEval AR, TyDi QA AR &amp; FaithEval AR.</p>
+        </div>
+      </details>
+
+      <details class="lumi-fold">
+        <summary><span>Non-Arabic SLMs (9 models incl. SiamGPT-32B)</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>MedGemma 1.5 4B</strong> (<code>google/medgemma-1.5-4b-it</code>): Clinical text+vision (X-ray/derm/path/oph); Gemma 3 + MedSigLIP, 128K in / 8K out, 8.6 GB BF16. License: <strong>HAI-DEF</strong> (gated). Not for standalone clinical diagnosis.</p>
+          <p><strong>PathJev-P</strong> (<code>Cristiandieti/PathJev-P</code>, Oct 2026): Histopathology LoRA + decision head on MedGemma-1.5-4B (40K patch states from SICAPv2/HiESD). License: HAI-DEF NC research. Calibrated abstention; not clinical.</p>
+          <p><strong>MedPsy-4B</strong> (<code>qvac/MedPsy-4B</code>, NeurIPS 2026): English text-only medical reasoning; Qwen3-4B-Thinking-2507. License: <strong>Apache 2.0</strong>. Eval: Beats MedGemma on HealthBench-Hard with <strong>3.2× shorter</strong> replies.</p>
+          <p><strong>Foundation-Sec-8B-Instruct</strong> (<code>fdtn-ai/Foundation-Sec-8B-Instruct</code>): Cybersecurity (EN); Llama-3.1-8B, ~5 GB Q4, public+proprietary security QA (cutoff Apr 2025). License: <strong>Apache 2.0</strong>. Eval: +3 to +11 pts over base on security benchmarks.</p>
+          <p><strong>MobileLLM-R2-2.5B</strong> (<code>facebook/MobileLLM-R2-2.5B</code>, Nov 2026): On-device coding/agents; 2.49B custom dense, 32K ctx, <strong>3.0 GiB RAM</strong> (Q4_K_M + 8-bit KV), 1.2T pre-train + on-policy distillation. License: <strong>FAIR NC v1</strong> (gated). Eval: SWE-Bench Verified 30.9%, AIME'24 59.4%, LiveCodeBench 47.3%, BFCL V4 50.6%.</p>
+          <p><strong>MiniCPM5-2B</strong> (<code>openbmb/MiniCPM5-2B</code>): On-device code/tools; 2.52B Llama arch (42 layers), 131K ctx, RL + OPD, GGUF/MLX/GPTQ/LiteRT. License: <strong>Apache 2.0</strong>. 2B open SOTA rivaling 4B models.</p>
+          <p><strong>LFM2-2.6B / LFM2.5-2.6B</strong> (<code>LiquidAI/LFM2-2.6B</code>): Edge hybrid (short conv + GQA), 8 langs incl. <strong>Arabic</strong>; 10T/34T tokens, 32K/128K ctx, 220 tok/s M5 Max. License: <strong>LFM Open v1.0</strong>. Eval: GSM8K 82.41%, IFEval 79.56%. Weak for code/heavy knowledge.</p>
+          <p><strong>LawLLM</strong> (<code>AdaptLLM/law-LLM</code>, <code>DISC-LawLLM</code>): EN/ZH legal QA; LLaMA-1/2 or Qwen2 (7–13B, 2–4K ctx). Older 2023–24 legal baselines; license varies / <em>Not publicly disclosed</em> per variant.</p>
+          <p><strong>SiamGPT-32B</strong> (<code>siamaids/SiamGPT-32B</code>): Thai RAG synthesizer; Qwen3-32B, 8K ctx. License: <strong>Apache 2.0</strong>. Eval: #1 <strong>SEA-HELM Thai</strong> (30–32B); MT-Bench +17.87, IF-Eval +7.53, Stability +2.70 vs. base.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>New verticals: agri, defence, tourism, legal, gov &amp; enterprise</h2>
+    <div class="lumi-card">
+      <details class="lumi-fold" open>
+        <summary><span>Agriculture · RAG assistants vs. open Agri-LLMs</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>AgriGPT / AgriLLM / AgriBERT</strong> (academic): Open research ecosystems targeting agronomy &amp; farmer QA (<code>arXiv:2508.08632</code>). Exact unified Q4_K_M footprints and standardized HELM scores: <em>Not publicly disclosed</em>.</p>
+          <p><strong>FarmerChat (Digital Green)</strong>: Deployed multilingual farming assistant (Hindi, Telugu, Kannada, South Asia &amp; Africa) focused on crop advisory. <strong>Closed / No public weights.</strong></p>
+          <p><strong>Kisan e-Mitra (India MoA / BHASHINI)</strong>: Scheme &amp; grievance-redress chatbot (2.69M+ farmer queries answered; distinct from crop advisory). <strong>Closed / Public-sector RAG stack</strong> powered by BHASHINI speech/language infrastructure.</p>
+        </div>
+      </details>
+
+      <details class="lumi-fold">
+        <summary><span>Defence, Aerospace &amp; Dual-Use</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>Open-weight dual-use option — Foundation-Sec-8B-Instruct</strong> (Cisco, Apache 2.0): Closest verifiable open SLM for air-gapped cyber defense, SOC triage &amp; threat intel (8B, Llama-3.1-8B base, ~5 GB Q4). No verified open-weight defense-doctrine/aerospace SLM exists on Hugging Face.</p>
+          <p><strong>Palantir AIP / Anduril Industries / C3 AI</strong>: Leading defense &amp; autonomy AI platforms connecting models to classified/operational workflows. <strong>Closed / Proprietary / No public weights</strong>; model sizes, token counts &amp; benchmarks are <em>Not publicly disclosed</em>.</p>
+        </div>
+      </details>
+
+      <details class="lumi-fold">
+        <summary><span>Tourism &amp; Hospitality (beyond SAWWAH-4B)</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>SAWWAH-4B</strong> remains the only verified open-weight compact SLM built specifically for Saudi heritage &amp; tourism (Q4_K_M 2.6 GB, Personal NC).</p>
+          <p><strong>Visit Saudi SARA</strong> (Saudi Tourism Authority): Flagship AI digital travel companion launched at WTM London (Nov 2024, active 2026) for personalized trip planning &amp; intent capture. <strong>Closed / No public weights</strong>; underlying base model &amp; benchmarks <em>Not publicly disclosed</em>.</p>
+          <p><strong>Nusuk AI &amp; Almosafer</strong>: Pilgrimage/regional travel ecosystems. Public technical model cards, open weights &amp; architecture details: <strong>Closed / Not publicly disclosed.</strong></p>
+        </div>
+      </details>
+
+      <details class="lumi-fold">
+        <summary><span>Legal — 4 Sub-Specialties (Case, Gov, Commercial, Labour)</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>1. Case Law (Open pioneers):</strong> <strong>SaulLM-7B</strong> (<code>Equall/Saul-7B-Instruct-v1</code>, Mistral base, 4.37 GB Q4 / 14.5 GB FP16, <strong>Apache 2.0</strong>) &amp; <strong>SaulLM-54B / 141B</strong> (Mistral Non-Production License). <strong>Lawyer LLaMA 13B</strong> (<code>pkupie/lawyer-llama-13b-v2</code>, Chinese legal exams, expert data beat distilled ChatGPT). <strong>LawLLM</strong> (<code>AdaptLLM</code> EN, <code>DISC-LawLLM</code> ZH). Strongest open-weight legal slice, though skewed toward 2023–24 backbones.</p>
+          <p><strong>2. Government Workflow (Closed / Sovereign):</strong> <strong>Diia.AI</strong> (Ukraine, launched late 2025): 170+ government services in one AI agent. <strong>Najiz</strong> (Saudi MoJ) &amp; <strong>Agent.sa</strong> (regional public-sector workflows). <strong>Closed / No public weights</strong>; architecture &amp; benchmarks <em>Not publicly disclosed</em>.</p>
+          <p><strong>3. Business / Commercial / Contracts (SaaS-led):</strong> <strong>Harvey</strong> (1,500+ customers, 80% Am Law 100; model-agnostic), <strong>CoCounsel</strong> (Thomson Reuters, Westlaw/KeyCite-verified agents), <strong>HAQQ</strong> (MENA RTL Arabic civil/Sharia law; scored 46.8/50 on self-published MENA benchmark vs. Harvey 37.9, CoCounsel 36.6, Legora 35.9), and <strong>Spellbook</strong> (Word contract drafting). All <strong>Closed / Commercial SaaS</strong>—no open compact contract SLM dominates yet.</p>
+          <p><strong>4. Labour / Employment Law (Major gap):</strong> <strong>No verified public open-weight labour-law SLM</strong> exists on Hugging Face as of Dec 2026. <strong>TzamunAI</strong> (Jeddah, Saudi Arabia) offers commercial/on-prem sovereign models (<code>ILM:Flash</code> 10B Arabic, <code>ILM:Coder</code> 32B, <code>ILM:Pro</code> 70B) targeting Saudi regulatory compliance, but public HF weights and dedicated labour-law benchmark scores are <em>Not publicly disclosed</em>.</p>
+        </div>
+      </details>
+
+      <details class="lumi-fold">
+        <summary><span>Government (General Public Sector)</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>SEA-LION</strong> (AI Singapore, e.g., <code>Llama-SEA-LION-v3.5-8B-R</code>): Open-weight regional Southeast Asian sovereign suite with cultural alignment (8B compact tier). Base/eval: Llama/regional benchmarks.</p>
+          <p><strong>K-EXAONE-2.0</strong> (LG AI Research, Aug 2026): 750B total / 37B active MoE, 262K ctx, <strong>Apache 2.0</strong> (commercial EXAONE line is non-commercial). <strong>A.X-K2</strong> (SK Telecom consortium, 2026): 688B / 33B active MoE, 262K ctx, 8.2T tokens, native FP8, <strong>Apache 2.0</strong>. Sovereign heavyweights, not compact edge SLMs.</p>
+          <p><strong>OpenLLM-France / Lucie</strong>: French-English open public-domain corpus (<code>ETALAB-Licence-Ouverte-v2.0</code>) supporting sovereign public-sector AI (Albert ecosystem). <strong>Estonia Bürokratt</strong>: Public-sector virtual assistant architecture; specific LLM weights <em>Not publicly disclosed</em>.</p>
+          <p><strong>TAMM AI</strong> (Abu Dhabi DGE, TAMM 3.0): Unites 950+ services across 30+ entities (2.8M users, 90+ languages, ~100K work-hours saved/month). Built on Azure OpenAI + G42 Compass 2.0 / JAIS. <strong>Closed platform / No standalone weights.</strong></p>
+        </div>
+      </details>
+
+      <details class="lumi-fold">
+        <summary><span>Enterprise (General, RAG &amp; Operations)</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p><strong>IBM Granite 3.3 (2B/8B) &amp; 4.0-tiny-preview</strong>: Dense enterprise models engineered for GRC data clearance, RAG, FIM code &amp; tool-use. Synthetic data from Mistral/Gemma + cleared enterprise corpora. License: <strong>Apache 2.0</strong>.</p>
+          <p><strong>NVIDIA Nemotron-3-Nano-4B-BF16</strong> (Mar 2026): Hybrid <strong>Mamba-2 + MLP + 4 Attention layers</strong>; English/code, edge/voice/IoT; NeMo/vLLM compatible. Permissive <strong>NVIDIA Nemotron Open Model License</strong> (commercial OK).</p>
+          <p><strong>Cohere Command A</strong> (111B, Mar 2025): Enterprise RAG &amp; tool-calling flagship; 256K ctx (128K HF default), 222 GB BF16 / 62.5 GB 4-bit MLX / ~56 GB AWQ INT4. License: <strong>CC BY-NC 4.0</strong> (gated; internal enterprise permitted per docs, no resale).</p>
+          <p><strong>Arabic.AI (LLM-X / LLM-S / LLM-T)</strong> (Tarjama Group, Jun 2026): Proprietary Arabic-first enterprise suite (on-prem AKS / Azure). Ranked <strong>#1 on Stanford CRFM HELM Arabic Enterprise v1.1.0</strong> (0.155 macro score; LLM-S 0.135) covering content, finance &amp; UAE legal QA. <strong>Closed / Commercial.</strong></p>
+          <p><strong>Writer Palmyra X5</strong> (deprecated Dec 2026 → X6): 1M ctx enterprise agent model ($0.60/$6 per 1M tokens). <strong>Closed API / No public weights.</strong></p>
+          <p><strong>Amazon Nova</strong>: Enterprise cloud foundation family on AWS Bedrock. <strong>Closed API / No public weights.</strong></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evaluation playbook for sovereign SLMs</h2>
+    <div class="dual">
+      <div>
+        <span class="tag">General Criteria</span>
+        <ul style="padding-left: 18px; margin-top: 6px;">
+          <li><strong>Knowledge &amp; Retention:</strong> ArabicMMLU, AlGhafa, Global-MMLU, MMLU, SEA-HELM vs. base model delta (target &lt; 3 pt drop).</li>
+          <li><strong>Enterprise Harnesses:</strong> Stanford HELM / HELM Arabic Enterprise, OALL, IFEval / IFBench.</li>
+          <li><strong>Reasoning &amp; Code:</strong> AIME, GPQA-Diamond, SWE-Bench Verified, LiveCodeBench.</li>
+          <li><strong>Safety &amp; Governance:</strong> MLCommons AILuminate safety, NIST AI Agent standards, code-switch stability.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="tag tag--pos">Domain Criteria</span>
+        <ul style="padding-left: 18px; margin-top: 6px;">
+          <li><strong>Task Accuracy &amp; Grounding:</strong> Vertical golden sets (Tourism-250, MedQA, HealthBench-Hard, FaithEval AR, Arabic clause extraction).</li>
+          <li><strong>Structural Integrity:</strong> Non-truncation, zero loops, valid JSON/HTML/tool calls (BFCL V4) &amp; RTL statute citation accuracy.</li>
+          <li><strong>Local Economics:</strong> Q4_K_M RAM/VRAM, median tokens/reply, tok/s &amp; air-gapped deployability.</li>
+          <li><strong>Commercial Readiness:</strong> License viability (Apache 2.0 vs. NC/gated), provenance logs &amp; human-in-the-loop gates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://huggingface.co/yousefrol/SAWWAH-4B" target="_blank" rel="noopener noreferrer">SAWWAH-4B (HF)</a> &amp; <a href="https://modelscope.ai/models/yousefrol/SAWWAH-4B" target="_blank" rel="noopener noreferrer">ModelScope card</a> · <a href="https://arxiv.org/pdf/2611.10224" target="_blank" rel="noopener noreferrer">Jais 3 (arXiv:2611.10224)</a> · <a href="https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview" target="_blank" rel="noopener noreferrer">ALLaM-7B</a> · <a href="https://huggingface.co/QCRI/Fanar-2-27B-Instruct" target="_blank" rel="noopener noreferrer">Fanar-2-27B</a></li>
+      <li><a href="https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0" target="_blank" rel="noopener noreferrer">SILMA Kashif 2B</a> · <a href="https://huggingface.co/NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct" target="_blank" rel="noopener noreferrer">Qari OCR v0.3</a> · <a href="https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025" target="_blank" rel="noopener noreferrer">Command R7B Arabic</a></li>
+      <li><a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener noreferrer">MedGemma 1.5 4B</a> · <a href="https://arxiv.org/abs/2610.32478" target="_blank" rel="noopener noreferrer">PathJev-P (arXiv:2610.32478)</a> · <a href="https://huggingface.co/qvac/MedPsy-4B" target="_blank" rel="noopener noreferrer">MedPsy-4B</a> · <a href="https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Instruct" target="_blank" rel="noopener noreferrer">Foundation-Sec-8B</a></li>
+      <li><a href="https://huggingface.co/facebook/MobileLLM-R2-2.5B" target="_blank" rel="noopener noreferrer">MobileLLM-R2-2.5B</a> · <a href="https://huggingface.co/openbmb/MiniCPM5-2B" target="_blank" rel="noopener noreferrer">MiniCPM5-2B</a> · <a href="https://huggingface.co/LiquidAI/LFM2-2.6B" target="_blank" rel="noopener noreferrer">LFM2-2.6B</a> · <a href="https://huggingface.co/siamaids/SiamGPT-32B" target="_blank" rel="noopener noreferrer">SiamGPT-32B</a></li>
+      <li>Agriculture: <a href="https://arxiv.org/html/2508.08632v1" target="_blank" rel="noopener noreferrer">AgriGPT (arXiv:2508.08632)</a> · <a href="https://amchamindia.com/wp-content/uploads/2026/11/From-CSR-Projects-to-Impact-at-Scale.pdf" target="_blank" rel="noopener noreferrer">Kisan e-Mitra / BHASHINI / FarmerChat</a></li>
+      <li>Tourism &amp; Legal: <a href="https://campaignme.com/the-kingdoms-new-marketing-stack/" target="_blank" rel="noopener noreferrer">Visit Saudi SARA</a> · <a href="https://huggingface.co/papers/2305.15062" target="_blank" rel="noopener noreferrer">Lawyer LLaMA</a> · <a href="https://aclanthology.org/2026.nllp-1.pdf" target="_blank" rel="noopener noreferrer">SaulLM-7B/54B (NLLP 2026)</a> · <a href="https://www.haqq.ai/blog/best-legal-ai-mena-law-firms-2026" target="_blank" rel="noopener noreferrer">HAQQ MENA Legal 2026</a> · <a href="https://legalai.guru/harvey-vs-cocounsel/" target="_blank" rel="noopener noreferrer">Harvey vs. CoCounsel</a> · <a href="https://huggingface.co/TzamunAI" target="_blank" rel="noopener noreferrer">TzamunAI</a></li>
+      <li>Government &amp; Enterprise: <a href="https://www.investwithabudhabi.com/en/tamm" target="_blank" rel="noopener noreferrer">TAMM AI</a> · <a href="https://enlargement.ec.europa.eu/document/download/c817ca8c-4ddf-405d-896a-40becd42924a_en?filename=ukraine-report-2026.pdf" target="_blank" rel="noopener noreferrer">Diia.AI (EU Report 2026)</a> · <a href="https://github.com/rioyokotalab/awesome-open-llms" target="_blank" rel="noopener noreferrer">K-EXAONE / A.X-K2 / SEA-LION</a> · <a href="https://github.com/ibm-granite/granite-3.3-language-models" target="_blank" rel="noopener noreferrer">IBM Granite 3.3</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16" target="_blank" rel="noopener noreferrer">Nemotron-3-Nano-4B</a> · <a href="https://www.developersdigest.tech/local-models/command-a-03-2025" target="_blank" rel="noopener noreferrer">Command A</a> · <a href="https://arabic.ai/platform/models/" target="_blank" rel="noopener noreferrer">Arabic.AI LLM-X/S</a> · <a href="https://www.gradually.ai/en/ai-models/palmyra-x5/" target="_blank" rel="noopener noreferrer">Palmyra X5</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

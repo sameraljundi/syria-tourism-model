@@ -1,0 +1,39 @@
+[
+  {
+    "step": 0,
+    "val_loss": 3.2342
+  },
+  {
+    "step": 100,
+    "opt": 12,
+    "train_loss": 2.6516
+  },
+  {
+    "step": 200,
+    "opt": 25,
+    "train_loss": 1.9978
+  },
+  {
+    "step": 250,
+    "val_loss": 2.0509
+  },
+  {
+    "step": 300,
+    "opt": 37,
+    "train_loss": 1.9176
+  },
+  {
+    "step": 400,
+    "opt": 50,
+    "train_loss": 1.8235
+  },
+  {
+    "step": 500,
+    "opt": 63,
+    "train_loss": 1.664
+  },
+  {
+    "step": 500,
+    "val_loss": 1.8805
+  }
+]

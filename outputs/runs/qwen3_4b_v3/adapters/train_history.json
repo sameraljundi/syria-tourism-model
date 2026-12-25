@@ -1,0 +1,165 @@
+[
+  {
+    "step": 0,
+    "val_loss": 3.3508
+  },
+  {
+    "step": 200,
+    "opt": 25,
+    "train_loss": 2.651
+  },
+  {
+    "step": 400,
+    "opt": 50,
+    "train_loss": 1.7697
+  },
+  {
+    "step": 600,
+    "opt": 75,
+    "train_loss": 1.4815
+  },
+  {
+    "step": 800,
+    "opt": 100,
+    "train_loss": 1.3899
+  },
+  {
+    "step": 1000,
+    "opt": 125,
+    "train_loss": 1.2503
+  },
+  {
+    "step": 1000,
+    "val_loss": 1.5109
+  },
+  {
+    "step": 1200,
+    "opt": 150,
+    "train_loss": 1.1669
+  },
+  {
+    "step": 1400,
+    "opt": 175,
+    "train_loss": 1.1153
+  },
+  {
+    "step": 1600,
+    "opt": 200,
+    "train_loss": 0.9963
+  },
+  {
+    "step": 1800,
+    "opt": 225,
+    "train_loss": 0.9801
+  },
+  {
+    "step": 2000,
+    "opt": 250,
+    "train_loss": 0.9869
+  },
+  {
+    "step": 2000,
+    "val_loss": 1.2409
+  },
+  {
+    "step": 2200,
+    "opt": 275,
+    "train_loss": 0.7975
+  },
+  {
+    "step": 2400,
+    "opt": 300,
+    "train_loss": 0.5767
+  },
+  {
+    "step": 2600,
+    "opt": 325,
+    "train_loss": 0.5368
+  },
+  {
+    "step": 2800,
+    "opt": 350,
+    "train_loss": 0.4742
+  },
+  {
+    "step": 3000,
+    "opt": 375,
+    "train_loss": 0.5756
+  },
+  {
+    "step": 3000,
+    "val_loss": 1.155
+  },
+  {
+    "step": 3200,
+    "opt": 400,
+    "train_loss": 0.5192
+  },
+  {
+    "step": 3400,
+    "opt": 425,
+    "train_loss": 0.4273
+  },
+  {
+    "step": 3600,
+    "opt": 450,
+    "train_loss": 0.4572
+  },
+  {
+    "step": 3800,
+    "opt": 475,
+    "train_loss": 0.492
+  },
+  {
+    "step": 4000,
+    "opt": 500,
+    "train_loss": 0.4586
+  },
+  {
+    "step": 4000,
+    "val_loss": 1.1195
+  },
+  {
+    "step": 4200,
+    "opt": 525,
+    "train_loss": 0.4124
+  },
+  {
+    "step": 4400,
+    "opt": 550,
+    "train_loss": 0.2557
+  },
+  {
+    "step": 4600,
+    "opt": 575,
+    "train_loss": 0.3507
+  },
+  {
+    "step": 4800,
+    "opt": 600,
+    "train_loss": 0.3774
+  },
+  {
+    "step": 5000,
+    "opt": 625,
+    "train_loss": 0.2685
+  },
+  {
+    "step": 5000,
+    "val_loss": 1.1411
+  },
+  {
+    "step": 5200,
+    "opt": 650,
+    "train_loss": 0.3002
+  },
+  {
+    "step": 5277,
+    "opt": 660,
+    "train_loss": 0.3154
+  },
+  {
+    "step": 5277,
+    "val_loss": 1.1358
+  }
+]

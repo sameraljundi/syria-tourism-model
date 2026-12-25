@@ -1,0 +1,30 @@
+# MLX LoRA v1 config for Qwen3-4B-Instruct-2507-8bit (Syria Tourism Arabic-First & Levantine Dialect)
+model: "mlx-community/Qwen3-4B-Instruct-2507-8bit"
+train: true
+data: "data/training/v1"
+fine_tune_type: "lora"
+optimizer: "adamw"
+mask_prompt: true
+num_layers: -1
+batch_size: 2
+grad_accumulation_steps: 1
+iters: 2000
+val_batches: 25
+steps_per_report: 50
+steps_per_eval: 250
+save_every: 500
+max_seq_length: 640
+grad_checkpoint: false
+clear_cache_threshold: 0.8
+seed: 42
+adapter_path: "outputs/runs/qwen3_4b_v1/adapters"
+learning_rate: 7.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 80
+  warmup_init: 1.0e-6
+  arguments: [7.0e-5, 2000, 5.0e-6]
+lora_parameters:
+  rank: 16
+  scale: 32.0
+  dropout: 0.05

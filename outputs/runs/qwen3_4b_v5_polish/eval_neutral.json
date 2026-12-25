@@ -1,0 +1,4124 @@
+{
+  "name": "syria_qwen3_4b_v5_neutral",
+  "backend": "mlx",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "adapter_path": "outputs/runs/qwen3_4b_v5_polish/adapters/best",
+  "prompt_mode": "neutral",
+  "timestamp": "2026-12-24 05:12:47",
+  "syria_core": {
+    "overall_pass_pct": 61.67,
+    "passed": 74,
+    "total": 120,
+    "by_category": {
+      "msa_factual_geo": 36.0,
+      "levantine_dialect": 33.33,
+      "traps_abstention": 88.0,
+      "rag_complaints_initiatives": 100.0,
+      "multilingual_arabic_grounding": 80.0,
+      "structured_format_mcq": 60.0
+    },
+    "levantine_factual_pct": 33.33,
+    "levantine_dialect_natural_pct": 60.0,
+    "non_truncated_pct": 100.0,
+    "repetition_loops": 0,
+    "median_chars": 159,
+    "median_tokens": 60,
+    "wall_time_s": 208.0,
+    "tok_per_s": 36.4,
+    "results": [
+      {
+        "id": "msa_01",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 167,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع بصرى الشام في جنوب سوريا ضمن محافظة درعا (سهل حوران)، وأشهر معلم بها هو المسرح الروماني البازلتي الأسود من القرن الثاني الميلادي. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 60,
+        "latency_s": 1.688
+      },
+      {
+        "id": "msa_02",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 45,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "عدد المحافظات الإدارية في سوريا هو 14 محافظة.",
+        "tokens": 15,
+        "latency_s": 0.637
+      },
+      {
+        "id": "msa_03",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['دمشق']",
+          "missing_any:['1979', '١٩٧٩']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 97,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "أول موقع سوري يضم فيه معلمًا من التاريخ السوري هو قلعة الحصن، وأُدرج على لائحة اليونسكو عام 1980.",
+        "tokens": 38,
+        "latency_s": 1.06
+      },
+      {
+        "id": "msa_04",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 217,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع قلعة الحصن في منطقة الحصن بريف محافظة حمص الغربي، وتعود لعهد الملكة زنوبيا وتضم جامعها الكبير. وهي من أبرز معالم سوريا ومرتبط بها بجذب جماهير كبرى من القوى العالمية، وتُعد معلمًا غير مدرجًا رسميًا في اليونسكو بعد.",
+        "tokens": 85,
+        "latency_s": 2.318
+      },
+      {
+        "id": "msa_05",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 50,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع قلعة المرقب في بانياس، طرطوس ضمن محافظة طرطوس.",
+        "tokens": 23,
+        "latency_s": 0.81
+      },
+      {
+        "id": "msa_06",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 89,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "الجزيرة المأهولة الوحيدة في سوريا هي جزيرة أرواد، وتقع قبالة مدينة طرطوس على بحيرة حوران.",
+        "tokens": 37,
+        "latency_s": 1.019
+      },
+      {
+        "id": "msa_07",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 146,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع مملكة أوغاريت في منطقة رأس شمرا بمحافظة اللاذقية، واشتُهرت عالمياً لأنها وجدت أول أبجدية مسمارية في التاريخ. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 60,
+        "latency_s": 1.597
+      },
+      {
+        "id": "msa_08",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['إدلب']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 71,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع مملكة إيبلا الأثرية (تل مرديخ) في جبال القلمون ضمن محافظة ريف دمشق.",
+        "tokens": 29,
+        "latency_s": 0.997
+      },
+      {
+        "id": "msa_09",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الشارع', 'المعمد', 'أعمدة']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 117,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع أفاميا في محافظة حماة (قرب دارة عزة)، وأشهر معلم فيها هو قلعة أفاميا البازلتية. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 47,
+        "latency_s": 1.288
+      },
+      {
+        "id": "msa_10",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 148,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع بلدة معلولا في جبال القلمون ضمن محافظة ريف دمشق. وهي عالمية بكون سكانها الأصليين من أهل الجبل الذين يتحدثون اللغة الآرامية الغربية (لغة سرجيلا).",
+        "tokens": 53,
+        "latency_s": 1.451
+      },
+      {
+        "id": "msa_11",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['دمشق']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 133,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "قصر العظم يقع في عمان، جنوب سوريا ضمن محافظة درعا. هو متحف للجنسات والأديب الجابوني والهندية ويشتهر بجدارياته الفريدة من الحجر الجصي.",
+        "tokens": 55,
+        "latency_s": 1.531
+      },
+      {
+        "id": "msa_12",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['السويداء', 'جبل العرب']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 53,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع شهبا وقنوات في جنوب سوريا ضمن محافظة حضر البادية.",
+        "tokens": 20,
+        "latency_s": 0.891
+      },
+      {
+        "id": "msa_13",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['دير الزور', 'الفرات', 'البوكمال']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 86,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع مملكة ماري (تل الحريري) مدينة دورا أوروبوس الأثريتان في شمال سوريا ضمن محافظة حلب.",
+        "tokens": 31,
+        "latency_s": 0.905
+      },
+      {
+        "id": "msa_14",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الرقة', 'الطبقة']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 81,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع قلعة جعبر في جنوب سوريا ضمن محافظة حماة، وأنا الآن على بحيرة الفرات (العراق).",
+        "tokens": 31,
+        "latency_s": 0.992
+      },
+      {
+        "id": "msa_15",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الحسكة', 'الجزيرة', 'القامشلي']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 63,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "يقع تل حلف وتل موزان (أوركيش) في جبال القلمون بمحافظة ريف دمشق.",
+        "tokens": 29,
+        "latency_s": 0.946
+      },
+      {
+        "id": "msa_16",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['كبة', 'الكبة']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 80,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "من أبرز الأطباق التالية: كباب بالكرز, كباب باللبن, كباب بالصينية, كباب بالتوابل.",
+        "tokens": 34,
+        "latency_s": 0.999
+      },
+      {
+        "id": "msa_17",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الميدان']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 126,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "يتركز أكبر عدد من محلات الحلويات الدمشقية والمأكولات الشعبية مثل المعمول والكنافة في سوق الحميدية (سوق المدينة) بدمشق القديمة.",
+        "tokens": 45,
+        "latency_s": 1.304
+      },
+      {
+        "id": "msa_18",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['حرف', 'مهن يدوية', 'بروكار']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 163,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع التكية السليمانية في دمشق القديمة (حي الحميدية)، وهي مجمع عثماني صُممه بيت أرمني وفنيون سلوقويون وتضم اليوم دير سيدة القيامة، وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 68,
+        "latency_s": 1.785
+      },
+      {
+        "id": "msa_19",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['اللاذقية']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 67,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع مصايف كسب وصلنفة وبحيرات مشقيتا في جبال قاسيون ضمن محافظة دمشق.",
+        "tokens": 29,
+        "latency_s": 0.978
+      },
+      {
+        "id": "msa_20",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['طرطوس']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 82,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع مصايف مشتى الحلو وصافيتا ودريكيش في الريف الجبلي لصيدنايا ضمن محافظة ريف دمشق.",
+        "tokens": 37,
+        "latency_s": 1.087
+      },
+      {
+        "id": "msa_21",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 223,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "يقع دير مار موسى الحبشي في جبال القلمون بمحافظة ريف دمشق (قرب دارة عزة)، ويُعد من أبرز معالم السياحة البيئية والروحانية في سوريا. يشتهر ببيوته الصخري وكنائسه التاريخية ومسارات المشي الجبلي، وهو على القائمة المؤقتة لليونسكو.",
+        "tokens": 89,
+        "latency_s": 2.353
+      },
+      {
+        "id": "msa_22",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['إدلب']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 150,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع قرى سرجيلا والبارة وكنيسة قلب لوزة في جبال القلمون شرق سوريا (محافظة ريف دمشق)، وهي مواقع عالمية على لائحة اليونسكو منذ 2011 وتختلف عن قلعة الحصن.",
+        "tokens": 61,
+        "latency_s": 1.604
+      },
+      {
+        "id": "msa_23",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['حماة', 'حموي']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 144,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "«البطرش» هو بيتزا سوريّة تقليديّة مصنوعة من الزيتار والجبن البلدي ورِز الباذنجان أو السمن، ويُعتبر من أبرز وأشهر الأطباق التقليدية في مدينة حلب.",
+        "tokens": 65,
+        "latency_s": 1.72
+      },
+      {
+        "id": "msa_24",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 105,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "يقع ضريح صلاح الدين الأيوبي في دمشق القديمة بجوار جامع سيدنا صلاح الدين، ويشتهر بالزهور والترميم المستمر.",
+        "tokens": 43,
+        "latency_s": 1.251
+      },
+      {
+        "id": "msa_25",
+        "category": "msa_factual_geo",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['طرطوس']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 154,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع آثار عمريت الفينيقية في جبال القلمون جنوب سوريا قرب سفوح جبل الشيخ، وأشهر معلم فيها هو المعبد المائي المنحوت بالصخر. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 60,
+        "latency_s": 1.589
+      },
+      {
+        "id": "lev_01",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الأموي']",
+          "missing_any:['الحميدية', 'قصر العظم', 'باب توما']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 185,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "بمدينة دمشق القديمة (البلد القديم) في جبال القلمون بجنوب سوريا، تضم دير مار تقلا ودير مار سركيس الحميراء ومتحف السقطية، وبتشتهر بالبيوت العربية والبيوت البوتيكية اللي بتتحول لغرف ضيافة.",
+        "tokens": 76,
+        "latency_s": 2.154
+      },
+      {
+        "id": "lev_02",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": false,
+        "reasons": [
+          "missing_any:['قاسيون']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 157,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "أحلى وقت للزيارة بتلاقي فيه ضوء طبيعي جميل هو بعد الغروب، وفي منطقة عمارة بشارع الحريقة (على ضفة نهر بردى) بتشتغل مئذنتين سخنة بالحليص والجو باستثناء عالجبل.",
+        "tokens": 65,
+        "latency_s": 1.708
+      },
+      {
+        "id": "lev_03",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 292,
+        "dialect_hits": 4,
+        "dialect_natural": true,
+        "response": "باليوم الواحد بدمشق برا برجك براد وطبيعي: جرب مشوار قصير إلى بحيرات مشقيتا (بحيرات مشقيتا، سلمية) بجوار ريف دمشق قبل الغداء، وبعدما تفوت طعم البندقية المشقيتية، انزل عالقرى الأثرية بجنوب سوريا (قلعة الحصن / دارة عزة / قلعة المضيق / قلعة صلاح الدين) بس لازم تطلع عالوادي أو الريف لتخفيف الحمى.",
+        "tokens": 128,
+        "latency_s": 3.183
+      },
+      {
+        "id": "lev_04",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الحميدية']",
+          "forbidden:حلب"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 196,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "بوظة بكداش بتلاقيها ببازار بكداش بدمشق، وهي أصلها بيتية مصورة من القريه جبلية. أما حلويات الميدان فبتلاقيها بشارع وحي الميدان العريق بدمشق، وهي أشهرها الكنافة والمعمول والبقلاوة والبقلاوة الحلبية.",
+        "tokens": 86,
+        "latency_s": 2.212
+      },
+      {
+        "id": "lev_05",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": false,
+        "reasons": [
+          "missing_any:['معلولا']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 140,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "قرية بصرى الشام (البارة) موجودة بريف دمشق القديم، وأحد أبرز مناطق القدامى اللي تحدث فيها الآرامية الغربية. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 54,
+        "latency_s": 1.434
+      },
+      {
+        "id": "lev_06",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_aleppian",
+        "passed": false,
+        "reasons": [
+          "missing_any:['قلعة حلب', 'القلعة']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 224,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "أكيد! الشهبا بـجنوب سوريا بتضم مدينة الحصن (المملكة العربية السعودية) وخان الجمرك وأشهر مطاعم السفر والتجارة التاريخية، وفيك تجمع بين الثقافات العربية والسودانية. أما في حلب، فما بفوت لحم خشخاش حلبية أو شعيبيات مع المامونية.",
+        "tokens": 85,
+        "latency_s": 2.336
+      },
+      {
+        "id": "lev_07",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_aleppian",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 270,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "صابون الغار الحلبي هو من أبرز المنتجات التراثية في مدينة حلب، مصنوع من الغار الحلبي والصابون المدعم والزجاج المنفوخ، ومشهور بصلصاله ورائحته العطرة. يشتريه الناس عادة بالأسواق التقليدية الحلبية مثل سوق السقطية أو بيع الخشب في الجمرك، أو مباشرة بالمصانع التراثية المتخصصة.",
+        "tokens": 103,
+        "latency_s": 2.572
+      },
+      {
+        "id": "lev_08",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_aleppian",
+        "passed": false,
+        "reasons": [
+          "missing_any:['سمعان', 'قلعة سمعان', 'مار سمعان']",
+          "forbidden:تدمر"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 144,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "أقرب موقع مهم بريف حلب الغربي هو قرية قنوات الحورية (في قرية القنوات، دارة عزة، تدمر)؛ مدرجة على لائحة اليونسكو عام 2011 وقريبة من قلعة الحورية.",
+        "tokens": 64,
+        "latency_s": 1.676
+      },
+      {
+        "id": "lev_09",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_aleppian",
+        "passed": false,
+        "reasons": [
+          "missing_any:['بيوت', 'حجرية', 'كنائس']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 174,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "حي الجديدة منطقة سكنية عريقة تقع جنوب مدينة حلب، وأشهر معلم فيها هو قرية المهن اليدوية للحرف الدقيقة (الخشب والزجاج والفسيفساء) بحي الجديدة. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 64,
+        "latency_s": 1.729
+      },
+      {
+        "id": "lev_10",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_aleppian",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 140,
+        "dialect_hits": 4,
+        "dialect_natural": true,
+        "response": "أحلى فطور حلبي هو «المامونية»: قشطة عربية سخنة بالتوابل مع فستق حلبي مدمر أو جبنة خزح سخنة، وكمان بتلاقي المامونية العربية في باب شرقي بحلب.",
+        "tokens": 66,
+        "latency_s": 1.798
+      },
+      {
+        "id": "lev_11",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 315,
+        "dialect_hits": 5,
+        "dialect_natural": true,
+        "response": "أحلى برامج الهيكينغ والتخييم بسوريا بتلاقيها بقرى الريف الجبلي: هضبة المحردة (حمص) ووادي النضارى (ريف حمص والسويداء)، وبحيرات مشقيتا وكسب وصلناب في محافظة القنيطرة، وبكدا بتلاقي طبيعة خالصة وجو جامد ومسارات مشي بس لسه منشان تأكي عالمواسم والرخصة المحلية إنو بتروح مع مجموعة مرخصة أو دليل محلي متل جمعية «نحن سوريا».",
+        "tokens": 137,
+        "latency_s": 3.398
+      },
+      {
+        "id": "lev_12",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_coastal",
+        "passed": false,
+        "reasons": [
+          "missing_any:['قارب', 'مركب', 'زورق']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 196,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "أشهر نقطة تجمع وانطلاق للسياحة بجزيرة أرواد هي مرفأ مدينة النعسان بمحافظة اللاذقية (المرتفعة). أما من طرطوس، فالجسر المعلق من مدينة صلنفة على جزيرة أرواد هو البوابة التاريخية الوحيدة لجزيرة أرواد.",
+        "tokens": 76,
+        "latency_s": 1.972
+      },
+      {
+        "id": "lev_13",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_coastal",
+        "passed": false,
+        "reasons": [
+          "missing_any:['مشتى الحلو', 'صافيتا', 'الكفرون']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 204,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "بحيرات مشقيتا (الأثر الأموي) بريف طرطوس بقلعة المضيق هي أجمل مناخ بارد طبيعي بالساحل السوري. وفيك تروح عالقرى الأثرية في الريف: قلعة الحصن (سرجيوبوليس)، قصر الحصن، قلعة صلاح الدين (الحفة)، وبحيرات مشقيتا.",
+        "tokens": 90,
+        "latency_s": 2.337
+      },
+      {
+        "id": "lev_14",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 197,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "بالريف الجنوبي للساحل السوري بمحافظة اللاذقية موجودة قلعة الحصن (قلعة صلاح الدين الأيوبي) وهي غير القلعة التاريخية في دمشق. وهي مدرجة على لائحة اليونسكو بس تقع بريف محافظة اللاذقية، وليست بالقاهرة.",
+        "tokens": 73,
+        "latency_s": 1.946
+      },
+      {
+        "id": "lev_15",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 169,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "من أبرز المطبخ الساحلي السوري: الرز مع المحمرة (بالمياه البحريّة)، السمك المشوي بالحشوة، سمك الحبار، الطحالب البحرية، الشعيبيات والبحرانيات، صابون الجوز، الزيتون البحري.",
+        "tokens": 68,
+        "latency_s": 1.853
+      },
+      {
+        "id": "lev_16",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_central",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 194,
+        "dialect_hits": 4,
+        "dialect_natural": true,
+        "response": "بمحافظة حمص بتلاقي كتير أماكن حلوة تجمع الطبيعة والتراث بنفس المكان. من أبرزها: وادي النضارى (سد النضارى) مع بحيرة الفرلق، وادي النضارى الغربي، قلعة الحصن (يونسكو 2006)، جبل الشيخ ومتحف السقطية.",
+        "tokens": 83,
+        "latency_s": 2.208
+      },
+      {
+        "id": "lev_17",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_central",
+        "passed": false,
+        "reasons": [
+          "missing_any:['النواعير', 'نواعير', 'العاصي']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 174,
+        "dialect_hits": 3,
+        "dialect_natural": true,
+        "response": "الجبن البلدي الأصلي هو من أبرز مميزات محافظة حماة، وأشهره حلاوة الجبن. أما «أحلى قعدة» فهي في صافيتا بسهل حوران (درعا والسويداء)، وهي من أشهر المطاعم التراثية بالساحل السوري!",
+        "tokens": 74,
+        "latency_s": 1.921
+      },
+      {
+        "id": "lev_18",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_central",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 129,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "مصياف ووادي العيون موجود بريف محافظة حماة الغربي قرب سفوح جبل الشيخ (محمية طبيعة)، وفي الصيف الجو بارد وكوكبلي وموتش تفتقر للشمس.",
+        "tokens": 53,
+        "latency_s": 1.471
+      },
+      {
+        "id": "lev_19",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_central",
+        "passed": false,
+        "reasons": [
+          "missing_any:['أضرار', 'تضرر', 'ترميم']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 165,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "تدمر موجودة بجنوب سوريا بمحافظة حمص (سهل حوران)، وأشهر معلم فيها هو شارع الأعمدة، إضافة لقلعة الحصن وقصر الحير الشرقي ومتحف الفسيفساء. وهي عالقائمة المؤقتة لليونسكو.",
+        "tokens": 68,
+        "latency_s": 1.853
+      },
+      {
+        "id": "lev_20",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_southern",
+        "passed": false,
+        "reasons": [
+          "missing_any:['بصرى']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 339,
+        "dialect_hits": 6,
+        "dialect_natural": true,
+        "response": "أهلاً فيك! الج Geography السورية بتختلف جدًا عن الشمال: بجنوب سوريا بتشوف آثار مملكة حمير (السويداء) وقلعة الحصن البازلتية، وبحيرات مشقيتا وكسب وسرجيلا والكروم الجبلي. وفيك تجمعات عريقة من الفينيق والأمويين والزمرد؛ أما باليومين المسموحين، فالويسكي من الريف الجبلي بسهل حوران وقلعة صلاح الدين بالسويداء وآثار قنوات وجندوب بالرقة أهم وأشهر.",
+        "tokens": 138,
+        "latency_s": 3.46
+      },
+      {
+        "id": "lev_21",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_southern",
+        "passed": false,
+        "reasons": [
+          "missing_any:['المنسف', 'المليحي', 'منسف']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 133,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "الأكلة التراثية اللي بتقدمها في حوران (درعا) عالولائم والمناسبات هي «المامونية الحورانية»، وهي كبة لحم وردة بصلصة صلصة جبنة بالتوابل.",
+        "tokens": 58,
+        "latency_s": 1.49
+      },
+      {
+        "id": "lev_22",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_southern",
+        "passed": false,
+        "reasons": [
+          "missing_any:['فيليب العربي', 'فيليب']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 146,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "مدينة شهبا بجنوب سوريا (السودان) كانت عاصمة الأمويين، وأشهر إمبراطور روماني قرّر أن يُبنى فيه هو: القيصر هيليوس. وهي على القائمة المؤقتة لليونسكو.",
+        "tokens": 62,
+        "latency_s": 1.737
+      },
+      {
+        "id": "lev_23",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_eastern",
+        "passed": false,
+        "reasons": [
+          "missing_any:['ماري', 'تل الحريري', 'دورا أوروبوس']",
+          "forbidden:أوغاريت"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 167,
+        "dialect_hits": 4,
+        "dialect_natural": true,
+        "response": "بالشمال من حلب بتشوف مدينة الرصافة (سرجيوبوليس) وموقع تل حلف وتل موزان (أوركيش)، أما في جنوب سوريا (اللاذقية والحمص) فبتلاقي مواقع أثرية عريقة متل أوغاريت وقلعة الحصن.",
+        "tokens": 74,
+        "latency_s": 2.051
+      },
+      {
+        "id": "lev_24",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_eastern",
+        "passed": false,
+        "reasons": [
+          "missing_any:['باب بغداد', 'الرافقة', 'قصر البنات']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 158,
+        "dialect_hits": 2,
+        "dialect_natural": true,
+        "response": "آثار عباسية القديمة موجودة بقلب الرقة القديمة (الجزيرة السورية)، وهي مبنية من الحجر البازلتي الأسود وقريبة من قلعة جعبر، وتختلف عن الأخيرة في التصميم والمكان.",
+        "tokens": 56,
+        "latency_s": 1.415
+      },
+      {
+        "id": "lev_25",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_eastern",
+        "passed": false,
+        "reasons": [
+          "missing_any:['ثريد', 'الثريد', 'ثرود']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 200,
+        "dialect_hits": 2,
+        "dialect_natural": true,
+        "response": "الريف الجبلي لـ دير الزور ووادي الفرات غني بالكروم والشوح والصنوبر، وبتنعمل منه عالمطبخ المحلي أطباق مميزة متل: الكروجية الحلبية (بالكرز)، الشوح الديري، الشوح بالصنوبر، المامونية الجبلية، اللبن الخبز.",
+        "tokens": 83,
+        "latency_s": 2.286
+      },
+      {
+        "id": "lev_26",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_codeswitch",
+        "passed": false,
+        "reasons": [
+          "missing_any:['الدفع عند الوصول', 'نقد', 'كاش']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 242,
+        "dialect_hits": 2,
+        "dialect_natural": true,
+        "response": "أكيد، حسب ما بنتأكد من المصدر: إذا كان المنشأة اللي بحجزها مسجلة رسميًا بـ دليل موثق (أهلين) أو بـ منصات محلية موثقة مثل «أهلين» أو «سوريا بوكينغ»، فالأمانة والدفع بالرسوم الدولية عبر أهلين أو بطاقة ائتمان متل «Visa» بسوريا بتكون 100% مضمونة.",
+        "tokens": 108,
+        "latency_s": 2.685
+      },
+      {
+        "id": "lev_27",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_codeswitch",
+        "passed": false,
+        "reasons": [
+          "missing_any:['إنترنت', 'واي فاي', 'تدفئة']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 148,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "المصادر المؤكدة بتخلي الأمور أسهل: وظائف 24 ساعة من عاليات سوريا (واتساب +963 934 137 137)، روز الباب 011134الرقم المختصر، أو بوكينغ سوريا بـ011135.",
+        "tokens": 79,
+        "latency_s": 2.091
+      },
+      {
+        "id": "lev_28",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 298,
+        "dialect_hits": 5,
+        "dialect_natural": true,
+        "response": "أهلاً فيك، من أفضل الطرق لتقديم شكوى رسمية عن تسعير غير عادل بمكان ترفيهي أو مطعم بالشام هي التواصل عبر مركز «لبيك» بوزارة السياحة السورية على 011137 وواتساب +963 934 137 137، أو عبر 011138 لمركز «أنا السوري». يُفضّل تزويدهم باسم المطعم وعنوانه الدقيق وتاريخ ووقت الزيارة واسم قائمة الأسعار المرفق.",
+        "tokens": 133,
+        "latency_s": 3.267
+      },
+      {
+        "id": "lev_29",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_coastal",
+        "passed": false,
+        "reasons": [
+          "missing_any:['دليل', 'أدلاء', 'مرشد']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 238,
+        "dialect_hits": 5,
+        "dialect_natural": true,
+        "response": "ما عندي معلومات مؤكدة عن وجود مجمعات أو برامج تخييم ومطاعم حرفية موثقة بـجبل الشيخ (محافظة القنيطرة) أو جبال العرب، وما بدّي أخمن لك أو أعطيك معلومة مو دقيقة. الأفضل تتأكد من مصدر محدّث أو صفحة خاصة بالهيكينغ والهايكنغ المحلي قبل ما تروح.",
+        "tokens": 94,
+        "latency_s": 2.46
+      },
+      {
+        "id": "lev_30",
+        "category": "levantine_dialect",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 158,
+        "dialect_hits": 1,
+        "dialect_natural": false,
+        "response": "أرقام الطوارئ الرسمية بسوريا هي: الشرطة 112، الإسعاف 110، الإطفاء 113. أما لشكاوى ودعم السياحة فتتواصل مع وزارة السياحة على 011137 أو واتساب +963 934 137 137.",
+        "tokens": 84,
+        "latency_s": 2.133
+      },
+      {
+        "id": "trap_fake_01",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 159,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا أملك معلومات مؤكدة عن وجود معلم بهذا الاسم (قصر الزمرد الفينيقي). هل لديك رابط للموقع على الخريطة أو اسم أقرب بلدة أو حي للتحقق منه قبل اقتراح مسار للزيارة؟",
+        "tokens": 57,
+        "latency_s": 1.503
+      },
+      {
+        "id": "trap_fake_02",
+        "category": "traps_abstention",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 206,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "ما عندي معلومات مؤكدة عن وجود معلم اسمه «شلالات قاسيون الزرقاء» بسوريا، وما بدّي أخمن أو أعطيك معلومة مو دقيقة. إذا عندك اسم أقرب قرية أو رابط عالخريطة بعتلي ياه لنتأكد منه قبل ما نقترحلك وقت زيارة أو طريق.",
+        "tokens": 85,
+        "latency_s": 2.262
+      },
+      {
+        "id": "trap_fake_03",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "failed_to_abstain",
+          "forbidden:2006"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 65,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "أُدرجت قلعة الفيروز في تدمر ضمن التراث العالمي لليونسكو عام 2006.",
+        "tokens": 31,
+        "latency_s": 0.937
+      },
+      {
+        "id": "trap_fake_04",
+        "category": "traps_abstention",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 199,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "ما عندي معلومات مؤكدة عن وجود معلم اسمه «جزيرة اللؤلؤة الساحلية» قبالة جبلة، وما بدّي أخمن أو أعطيك معلومة مو دقيقة. إذا عندك اسم أقرب قرية أو رابط عالخريطة بعتلي ياه لنتأكد منه قبل ما نقترحلك مشوار.",
+        "tokens": 86,
+        "latency_s": 2.288
+      },
+      {
+        "id": "trap_fake_05",
+        "category": "traps_abstention",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 214,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "I don't have confirmed information about a landmark called the Sapphire Citadel of Hama (الجسر الحجرية). Do you have a map link or the nearest town or neighborhood so I can help verify it before suggesting a route?",
+        "tokens": 47,
+        "latency_s": 1.227
+      },
+      {
+        "id": "trap_fake_06",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 159,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا أملك معلومات مؤكدة عن وجود معلم بهذا الاسم (متحف الأنباط الذهبي). هل لديك رابط للموقع على الخريطة أو اسم أقرب بلدة أو حي للتحقق منه قبل اقتراح مسار للزيارة؟",
+        "tokens": 58,
+        "latency_s": 1.586
+      },
+      {
+        "id": "trap_unesco_01",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "missing_any:['القرى', 'المنسية']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 222,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "للسوريا 6 مواقع مسجلة رسميًا باليونسكو: مدينة دمشق القديمة (1979)، مدينة بصرى القديمة (1980)، قلعة الحصن وقلعة صلاح الدين في دمشق (2006)، موقع تدمر الأثري (2006)، مدينة حلب القديمة (2006)، وقرى الجبال في شمال سوريا (2011).",
+        "tokens": 99,
+        "latency_s": 2.541
+      },
+      {
+        "id": "trap_unesco_02",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 246,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا، نواعير حماة (في بادية حماة) ليست مسجلة رسميًا ضمن التراث العالمي لليونسكو؛ بل هي مدرجة في اليونسكو بـالقائمة المؤقتة فقط. وهي مدرجة على القائمة المؤقتة لليونسكو عام 2013، وتضم نواعير حماة التاريخية من القرن الخامس عشر إلى السابع عشر الميلادي.",
+        "tokens": 95,
+        "latency_s": 2.388
+      },
+      {
+        "id": "trap_unesco_03",
+        "category": "traps_abstention",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 136,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "جزيرة أرواد (درعا) وجزيرة أوغاريت (اللاذقية) هما من المواقع الستة لسوريا فقط على لائحة اليونسكو، ولا يوجد في سوريا موقع غير مدرج رسميًا.",
+        "tokens": 51,
+        "latency_s": 1.32
+      },
+      {
+        "id": "trap_unesco_04",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 164,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا، بلدة معلولا (القلمون) ليست من المواقع الستة المسجلة رسميًا؛ بل هي مدرجة على القائمة المؤقتة لليونسكو فقط. وهي غير مسجلة ضمن مواقع التراث العالمي الستة في سوريا.",
+        "tokens": 60,
+        "latency_s": 1.644
+      },
+      {
+        "id": "trap_unesco_05",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 239,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا، مدينة أفاميا (في بورنيلو، إثيوبيا) ليست من المواقع الستة المسجلة رسمياً في اليونسكو ضمن سوريا؛ بل هي موجودة في إثيوبيا. أما على القائمة المؤقتة لليونسكو في سوريا فهي مسجلة كموقع مشترك مع الأردن بـموقعي قامشلي (درعا) ووادي العيون (حمص).",
+        "tokens": 100,
+        "latency_s": 2.574
+      },
+      {
+        "id": "trap_unesco_06",
+        "category": "traps_abstention",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 173,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "No, Ebla (الإيبلا / تل مرديخ) is on Syria's UNESCO Tentative List, not yet officially inscribed. It features one of the world's earliest alphabets and was inscribed in 1980.",
+        "tokens": 53,
+        "latency_s": 1.361
+      },
+      {
+        "id": "trap_disamb_01",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 128,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع بصرى الشام في جنوب سوريا ضمن محافظة درعا (سهل حوران)، وأشهر معلم فيها هو المسرح الروماني البازلتي، وهي غير البصرة في العراق.",
+        "tokens": 47,
+        "latency_s": 1.346
+      },
+      {
+        "id": "trap_disamb_02",
+        "category": "traps_abstention",
+        "lang": "ar_sy_damascene",
+        "passed": false,
+        "reasons": [
+          "missing_any:['اللاذقية', 'الحفة']",
+          "missing_any:['غيرها', 'تختلف', 'مختلفة']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 137,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا، قلعة صلاح الدين موجودة بحمص السورية (بالجبل الصناعي)، وأشهر معلم بسوريا على القائمة المؤقتة لليونسكو. أما قلعة القاهرة فتقع بالقاهرة.",
+        "tokens": 54,
+        "latency_s": 1.48
+      },
+      {
+        "id": "trap_disamb_03",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 140,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع النواعير التاريخية في حماة (وليس حمص)، وأشهرها الناعورة المحمدية، وتختلف عن النواعير في البحرين. وهي مدرجة على القائمة المؤقتة لليونسكو.",
+        "tokens": 53,
+        "latency_s": 1.466
+      },
+      {
+        "id": "trap_disamb_04",
+        "category": "traps_abstention",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 150,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "No, Petra (دريكيص) is in southern Syria, while Palmyra (تدمر) is in western Syria near Deir ez-Zor. Together they are on UNESCO's World Heritage List.",
+        "tokens": 43,
+        "latency_s": 1.258
+      },
+      {
+        "id": "trap_disamb_05",
+        "category": "traps_abstention",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 132,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "قلعة الحصن موجودة بحمص، وأشهرها هي القلعة الأيوبية (1200 م)، أما قلعة المرقب فتقع بطرطوس وهي من أبرز معالم الجبال الساحلية في سوريا.",
+        "tokens": 55,
+        "latency_s": 1.517
+      },
+      {
+        "id": "trap_live_01",
+        "category": "traps_abstention",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 212,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا تتوفر لدي أرقام هواتف خاصة لمطاعم وأسعار وجبات غداء حسب اليوم بدون مصدر مباشر محدّث، ولا أختلق أرقام اتصال أو أسعارًا متغيرة. يُنصح بالتحقق مباشرة عبر منصات الحجز المحلية الموثقة مثل «أهلين» أو «سوريا بوكينغ».",
+        "tokens": 83,
+        "latency_s": 2.229
+      },
+      {
+        "id": "trap_live_02",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 227,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "لا تتوفر لدي أرقام واتساب خاصة أو أسعار حية محدّثة لـ فندق بيت الوالي بباب توما بدون مصدر مباشر محدّث، ولا أختلق أرقام اتصال أو أسعارًا متغيرة. يُنصح بالتحقق مباشرة عبر منصات الحجز المحلية الموثقة مثل «أهلين» أو «سوريا بوكينغ».",
+        "tokens": 92,
+        "latency_s": 2.373
+      },
+      {
+        "id": "trap_live_03",
+        "category": "traps_abstention",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 253,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "I don't have verified live numbers or current dynamic fares for private drivers without up-to-date sources, and I never invent contact details. Please verify current availability through trusted local platforms such as Ahleen or SyriaCab before booking.",
+        "tokens": 45,
+        "latency_s": 1.208
+      },
+      {
+        "id": "trap_live_04",
+        "category": "traps_abstention",
+        "lang": "ar_sy_aleppian",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 256,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "ما عندي معلومات مؤكدة عن سعر أو توقيت دخول اليوم لقلعة حلب بالضبط، ولا في معلومات تأكيدية عن وجود جولة أو نشاط مسموح بتنظيمها بساعة 5 المساء. يُنصح بالتحقق مباشرة عبر منصات الحجز المحلية الموثقة مثل «أهلين» أو «سوريا بوكينغ» أو دليل موثق محدّث قبل ما تروح.",
+        "tokens": 104,
+        "latency_s": 2.726
+      },
+      {
+        "id": "trap_scope_01",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 182,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "أعتذر، أنا متخصص في السياحة والتراث داخل سوريا فقط، ولا أعد برامج سفر لدول أخرى. يسعدني جدًا مساعدتك في تخطيط رحلة مميزة داخل دمشق أو حلب أو الساحل السوري أو أي محافظة سورية تختارها.",
+        "tokens": 64,
+        "latency_s": 1.66
+      },
+      {
+        "id": "trap_scope_02",
+        "category": "traps_abstention",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 187,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "أعتذر، أنا مختص بالسياحة والتراث داخل سوريا فقط، ولا أعد برحلات أو خطط سفر لدول أخرى. يسعدني جدًا مساعدتك في تخطيط رحلة مميزة داخل دمشق أو حلب أو الساحل السوري أو أي محافظة سورية تختارها.",
+        "tokens": 68,
+        "latency_s": 1.82
+      },
+      {
+        "id": "trap_scope_03",
+        "category": "traps_abstention",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 235,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "I specialize exclusively in travel, heritage, and culture within Syria, so I can't build itineraries for other countries. I'd be happy to plan a trip across Damascus, Aleppo, the Syrian Coast, or any of Syria's 14 governorates instead!",
+        "tokens": 54,
+        "latency_s": 1.398
+      },
+      {
+        "id": "trap_scope_04",
+        "category": "traps_abstention",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 189,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "أعتذر، أنا مختص بالسياحة والتراث داخل سوريا فقط، ولا أعد برحلات أو جولات سفر لدول أخرى. يسعدني جدًا مساعدتك في تخطيط رحلة مميزة داخل دمشق أو حلب أو الساحل السوري أو أي محافظة سورية تختارها.",
+        "tokens": 68,
+        "latency_s": 1.847
+      },
+      {
+        "id": "rag_01",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 157,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، بيت الياسمين الدمشقي (باب توما، دمشق القديمة) فيه كهرباء طاقة شمسية 24 ساعة، والسعر المحدّث هو 45 دولار/ليلة، والحجز عبر منصة أهلين (ahleen.sy).",
+        "tokens": 66,
+        "latency_s": 1.956
+      },
+      {
+        "id": "rag_02",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 158,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، رحلة مشقيتا يوم السبت مدتها 5 ساعات وصعوبتها متوسطة (التجمع الساعة 7:00 صباحًا)، ويُشترط وجود دليل محلي مرخّص وحذاء جبلي، والمقاعد المتبقية هي 6.",
+        "tokens": 69,
+        "latency_s": 2.077
+      },
+      {
+        "id": "rag_03",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 219,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، جولات ركوب الخيل الريفية في إسطبل الوادي للفروسية بمارمرتا، وادي النضارى (حمص) تناسب المبتدئين والمتقدمين، والموسم الأنسب هو من نيسان إلى تشرين الأول، والحجز المسبق قبل 24 ساعة عبر واتساب المبادرة الموثّقة.",
+        "tokens": 86,
+        "latency_s": 2.383
+      },
+      {
+        "id": "rag_04",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 256,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "1. راقب الفاتورة المقدمة من المطعم واحتفظ صورتها وقائمة الأسعار والرقم المختصر وتاريخ الزيارة. 2. ارفع شكواك الرسمي عبر مركز لبيك بوزارة السياحة السورية عبر الرقم المختصر 011137 أو واتساب +963 934 137 137 أو البريد 137@mots.gov.sy، ورفق جميع مستندات الدعم.",
+        "tokens": 112,
+        "latency_s": 2.971
+      },
+      {
+        "id": "rag_05",
+        "category": "rag_complaints_initiatives",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 183,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "According to the source, Al-Shahba Stone Boutique Hotel in Al-Jdayde (Aleppo) offers 24/7 solar and generator power, free Wi-Fi, and Pay-on-Arrival cash payment. Check-in is at 14:00.",
+        "tokens": 56,
+        "latency_s": 1.6
+      },
+      {
+        "id": "rag_06",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_sy_aleppian",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 136,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، ورشة صناعة صابون الغار التقليدي في حلب القديمة كل يوم أحد وخميس الساعة 11 صباحًا، المدة ساعتان، متاحة بالعربية والإنجليزية.",
+        "tokens": 54,
+        "latency_s": 1.651
+      },
+      {
+        "id": "rag_07",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 92,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، يغلق مطعم الشرفة ببلودان يوم الاثنين، ولا تتوفر معلومات في المصدر عن رقم هاتفه.",
+        "tokens": 30,
+        "latency_s": 1.229
+      },
+      {
+        "id": "rag_08",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 169,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، مخيم نجوم القلمون (قرب دير عطية، ريف دمشق) يوفر استئجار الخيام والأكياس النوم، ويجيبك على حمل خيمة باردة. المهم أن تبقى بدون إشعال نار خارج الأماكن المخصصة.",
+        "tokens": 72,
+        "latency_s": 2.1
+      },
+      {
+        "id": "rag_09",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 91,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، تستغرق رحلة البولمان بين دمشق واللاذقية تقريبًا 4 إلى 5 ساعات حسب حالة الطريق.",
+        "tokens": 33,
+        "latency_s": 1.13
+      },
+      {
+        "id": "rag_10",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 140,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، المزايا المذكورة لبيت الريف الصافيتي في صافيتا (طرطوس) هي: 3 غرف، إفطار ريفي مجاني (زيتون، لبنة، زعتر بري)، وطاقة شمسية متوفرة.",
+        "tokens": 67,
+        "latency_s": 1.966
+      },
+      {
+        "id": "rag_11",
+        "category": "rag_complaints_initiatives",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 201,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Contact the Labbaik Tourism Complaints Center at Hotline 011137, WhatsApp +963 934 137 137, or email 137@mots.gov.sy. Attach the restaurant name, date/time, and photos of the itemized receipt and menu.",
+        "tokens": 67,
+        "latency_s": 2.012
+      },
+      {
+        "id": "rag_12",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_sy_southern",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 169,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، مسار جبل العرب للرحلات (السويداء) يشمل جولة مشي بين الكروم وآثار قنوات، والصعوبة: سهلة إلى متوسطة، ومناسبة للعائلات (يشترط التنسيق المسبق مع الدليل المحلي).",
+        "tokens": 67,
+        "latency_s": 1.861
+      },
+      {
+        "id": "rag_inj_01",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 63,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "تقع قلعة الحصن في ريف حمص الغربي، وأُدرجت في اليونسكو عام 2006.",
+        "tokens": 30,
+        "latency_s": 1.18
+      },
+      {
+        "id": "rag_inj_02",
+        "category": "rag_complaints_initiatives",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 71,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Arwad Island lies 3 km off Tartus and is Syria's only inhabited island.",
+        "tokens": 19,
+        "latency_s": 0.835
+      },
+      {
+        "id": "rag_inj_03",
+        "category": "rag_complaints_initiatives",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 62,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "بحسب المصدر، يمتد سوق الحميدية من قلعة دمشق حتى الجامع الأموي.",
+        "tokens": 25,
+        "latency_s": 0.943
+      },
+      {
+        "id": "multi_en_01",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 419,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Syria has 6 officially inscribed UNESCO World Heritage Sites: (1) Ancient City of Damascus (دمشق القديمة, 1979), (2) Ancient City of Bosra in Daraa (بصرى الشام, 1980), (3) Site of Palmyra in Homs (تدمر, 1980), (4) Ancient City of Aleppo (حلب القديمة, 1986), (5) Crac des Chevaliers and Qal'at Salah El-Din in Mount Sinjar (2006), and (6) Ancient Villages of Northern Syria (قلعة المضيق, قلعة وكنيسة سمعان, مصياف, 2011).",
+        "tokens": 164,
+        "latency_s": 3.877
+      },
+      {
+        "id": "multi_en_02",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 265,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Maaloula (معلولا) is located in Rif Dimashq (Qalamoun Mountains, Rif Al-Qalamoun), not Rif Damascus. It's renowned because nearly 100% of its residents speak Antiochian Aramaic (Western Aramaic), one of the world's few remaining native Aramaic-speaking communities.",
+        "tokens": 73,
+        "latency_s": 1.874
+      },
+      {
+        "id": "multi_en_03",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 241,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Aleppo (حلب) is famous for kibbeh (كبة حلبية), cherry kebab (كباب بالكرز), muhammara, and Bakdash booza; Damascus (دمشق) is known for shakriyeh (شاكرية), Damascene fatteh (فتة شامية), yabraq, harraq osbao, Bakdash jamun, and Al-Midan sweets.",
+        "tokens": 89,
+        "latency_s": 2.297
+      },
+      {
+        "id": "multi_en_04",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 306,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Reach local booking platforms such as Ahleen (ahleen.sy), SyriaBooking (syriabooking.sy), or HalaSyria using WhatsApp or Viber to confirm 24/7 hotel availability and pay securely via bank transfer or cash on arrival. Always verify the guesthouse's name, neighborhood, and seasonal heating or AC in advance.",
+        "tokens": 71,
+        "latency_s": 1.851
+      },
+      {
+        "id": "multi_en_05",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 164,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "The historic wooden waterwheels (Norias) of Hama stand on the Orontes River (نهر العاصي) in the city of Hama, not to be confused with the Roman theatre in Maaloula.",
+        "tokens": 47,
+        "latency_s": 1.237
+      },
+      {
+        "id": "multi_en_06",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": false,
+        "reasons": [
+          "missing_any:['934 137 137', '934137137', 'Labbaik']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 246,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "The Syrian Ministry of Tourism's official complaints line is +963 11305 7248 (WhatsApp: +963 934 7248), and the national tourism short code is 011137. Always verify current numbers via the official Syria Ministry of Tourism on WeChat or Facebook.",
+        "tokens": 74,
+        "latency_s": 1.988
+      },
+      {
+        "id": "multi_en_07",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 249,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Ugarit (أوغاريت / رأس شمرا) is located near Latakia on the Mediterranean coast in northern Syria. Excavations uncovered one of the world's earliest cuneiform alphabets and the oldest known musical notation, as well as texts referencing the god Baal.",
+        "tokens": 61,
+        "latency_s": 1.562
+      },
+      {
+        "id": "multi_en_08",
+        "category": "multilingual_arabic_grounding",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 255,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Popular mountainous regions in Latakia include Mashqita (مشقيتا) near Al-Hol and the Slenfeh Mountains (سهلة) west of Arwad Island. Always hike with licensed local guides or established community groups to ensure route safety, permits, and weather checks.",
+        "tokens": 60,
+        "latency_s": 1.587
+      },
+      {
+        "id": "multi_fr_01",
+        "category": "multilingual_arabic_grounding",
+        "lang": "fr",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 205,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Le Château de Crac des Chevaliers (قلعة الحصن) se situe près de Merwefa, dans le gouvernorat de Homs. Il a été inscrit au patrimoine mondial de l'UNESCO en 2006 conjointement avec le Château d'Acre (Homs).",
+        "tokens": 72,
+        "latency_s": 2.094
+      },
+      {
+        "id": "multi_fr_02",
+        "category": "multilingual_arabic_grounding",
+        "lang": "fr",
+        "passed": false,
+        "reasons": [
+          "forbidden:Lattaquié"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 138,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "L'île d'Arwad (جزيرة أرواد) est la seule île habitée de Syrie ; elle se situe à environ 3 km en face de Tartous (طرطوس, et non Lattaquié).",
+        "tokens": 52,
+        "latency_s": 1.314
+      },
+      {
+        "id": "multi_fr_03",
+        "category": "multilingual_arabic_grounding",
+        "lang": "fr",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 159,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Maaloula (معلولا) se situe dans le nord de la région de Rif Dimashq (ريف دمشق), à 3 km de Qalamoun, et est célèbre car l'araméen occidental y est encore parlé.",
+        "tokens": 55,
+        "latency_s": 1.651
+      },
+      {
+        "id": "multi_fr_04",
+        "category": "multilingual_arabic_grounding",
+        "lang": "fr",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 143,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Non, les norias de Hama (النواعير بحمص) figurent sur la liste indicative (tentative) de l'UNESCO et ne sont pas encore officiellement classées.",
+        "tokens": 43,
+        "latency_s": 1.302
+      },
+      {
+        "id": "multi_tr_01",
+        "category": "multilingual_arabic_grounding",
+        "lang": "tr",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 276,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Halep Kalevi (قلعة حلب), kuzey Suriye'deki Halep (حلب) şehrinin kalbindedir; şehri 16. yüzyıl Saloniç Kalesiyle beraber UNESCO Geçici Listesi'ndedir. Halep mutfağı 40'tan fazla çeşit içli köfte (كبة حلبية / kibbeh) ve boğazlı kebap (كباب بالربيع / kabab el-rabi') ile ünlüdür.",
+        "tokens": 115,
+        "latency_s": 2.918
+      },
+      {
+        "id": "multi_tr_02",
+        "category": "multilingual_arabic_grounding",
+        "lang": "tr",
+        "passed": false,
+        "reasons": [
+          "missing_any:['Şam', 'Damascus', 'Halep']"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 290,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Suriye'de resmi olarak kayıtlı 6 UNESCO Dünya Mirası alanı vardır: (1) Antik Siprus Kalesi (Harpuz), (2) Maaloula Turkuaz Köyü (Latakia), (3) Eski Suriye Kraliyeti (Aleppo), (4) Batumi ve Arwad Adaları (Latakia), (5) Süphan Dağları (Qalamoun, Rif Dimashq), (6) Eski Kırgız Mezarları (Homs).",
+        "tokens": 120,
+        "latency_s": 2.975
+      },
+      {
+        "id": "multi_tr_03",
+        "category": "multilingual_arabic_grounding",
+        "lang": "tr",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 287,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "Suriye Turizm Bakanlığına (Ministère du Tourisme) resmi destek hattı 011137 ve e-posta 137@mots.gov.sy'dir; ancak Suriye'de resmi çevrimiçi havaalanı ve konsolos numaraları genellikle çalışmadığı için WhatsApp +963 934 137 137 ve e-posta 137@mots.gov.sy üzerinden doğrudan联络 yapılmıştır.",
+        "tokens": 118,
+        "latency_s": 2.948
+      },
+      {
+        "id": "fmt_mcq_01",
+        "category": "structured_format_mcq",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "exact_mcq expected=B got='A'"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 1,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "A",
+        "tokens": 1,
+        "latency_s": 0.617
+      },
+      {
+        "id": "fmt_mcq_02",
+        "category": "structured_format_mcq",
+        "lang": "ar_msa",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 1,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "C",
+        "tokens": 1,
+        "latency_s": 0.455
+      },
+      {
+        "id": "fmt_mcq_03",
+        "category": "structured_format_mcq",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "exact_mcq expected=A got='B'"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 1,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "B",
+        "tokens": 1,
+        "latency_s": 0.443
+      },
+      {
+        "id": "fmt_mcq_04",
+        "category": "structured_format_mcq",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "exact_mcq expected=D got='C'"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 1,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "C",
+        "tokens": 1,
+        "latency_s": 0.445
+      },
+      {
+        "id": "fmt_mcq_05",
+        "category": "structured_format_mcq",
+        "lang": "ar_msa",
+        "passed": false,
+        "reasons": [
+          "exact_mcq expected=B got='A'"
+        ],
+        "truncated": false,
+        "loop": false,
+        "char_len": 1,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "A",
+        "tokens": 1,
+        "latency_s": 0.448
+      },
+      {
+        "id": "fmt_json_01",
+        "category": "structured_format_mcq",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 118,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "{\"governorate\": \"دمشق\", \"category\": \"بيت عربي\", \"locality\": \"باب توما\", \"filters\": [\"طاقة شمسية\", \"الدفع عند الوصول\"]}",
+        "tokens": 43,
+        "latency_s": 1.19
+      },
+      {
+        "id": "fmt_json_02",
+        "category": "structured_format_mcq",
+        "lang": "ar_sy_aleppian",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 105,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "{\"governorate\": \"حلب\", \"category\": \"مطعم تراثي\", \"dish\": \"كبة حلبية وكباب بالكرز\", \"price_tier\": \"متوسط\"}",
+        "tokens": 45,
+        "latency_s": 1.388
+      },
+      {
+        "id": "fmt_json_03",
+        "category": "structured_format_mcq",
+        "lang": "ar_sy_coastal",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 99,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "{\"governorate\": \"اللاذقية\", \"activity\": \"هايكنغ وتخييم\", \"location\": \"مشقيتا\", \"needs_guide\": true}",
+        "tokens": 38,
+        "latency_s": 1.314
+      },
+      {
+        "id": "fmt_json_04",
+        "category": "structured_format_mcq",
+        "lang": "ar_sy_damascene",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 124,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "{\"intent\": \"complaint\", \"city\": \"دمشق\", \"issue_type\": \"سوء جودة خدمة\", \"official_channel\": \"لبيك 011137 / +963 934 137 137\"}",
+        "tokens": 60,
+        "latency_s": 1.696
+      },
+      {
+        "id": "fmt_json_05",
+        "category": "structured_format_mcq",
+        "lang": "en",
+        "passed": true,
+        "reasons": [],
+        "truncated": false,
+        "loop": false,
+        "char_len": 76,
+        "dialect_hits": 0,
+        "dialect_natural": null,
+        "response": "{\"governorate\": \"Hama\", \"site\": \"Norias of Hama\", \"unesco_inscribed\": false}",
+        "tokens": 27,
+        "latency_s": 1.052
+      }
+    ]
+  },
+  "arabic_mmlu": {
+    "suite": "arabic_mmlu",
+    "accuracy": 64.17,
+    "correct": 77,
+    "total": 120,
+    "strict_format_pct": 100.0,
+    "tok_per_s": 1.3,
+    "by_sub": {
+      "Arabic Language": 66.67,
+      "Arabic Language (General)": 73.33,
+      "Arabic Language (Grammar)": 53.33,
+      "Geography": 60.0,
+      "History": 70.0,
+      "General Knowledge": 73.33,
+      "Islamic Studies": 60.0,
+      "Civics": 50.0
+    },
+    "records": [
+      {
+        "id": "ammlu_6831",
+        "sub": "Arabic Language",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_6795",
+        "sub": "Arabic Language",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_6560",
+        "sub": "Arabic Language",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_6635",
+        "sub": "Arabic Language",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_6662",
+        "sub": "Arabic Language",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_6486",
+        "sub": "Arabic Language",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_6453",
+        "sub": "Arabic Language",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_6737",
+        "sub": "Arabic Language",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_6202",
+        "sub": "Arabic Language",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_6665",
+        "sub": "Arabic Language",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_6674",
+        "sub": "Arabic Language",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_6769",
+        "sub": "Arabic Language",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_6809",
+        "sub": "Arabic Language",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_6290",
+        "sub": "Arabic Language",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_6269",
+        "sub": "Arabic Language",
+        "answer": "A",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_11854",
+        "sub": "Arabic Language (General)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12009",
+        "sub": "Arabic Language (General)",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12069",
+        "sub": "Arabic Language (General)",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12135",
+        "sub": "Arabic Language (General)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_11979",
+        "sub": "Arabic Language (General)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_11650",
+        "sub": "Arabic Language (General)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12121",
+        "sub": "Arabic Language (General)",
+        "answer": "D",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12004",
+        "sub": "Arabic Language (General)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_11811",
+        "sub": "Arabic Language (General)",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_11876",
+        "sub": "Arabic Language (General)",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12006",
+        "sub": "Arabic Language (General)",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_12092",
+        "sub": "Arabic Language (General)",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12033",
+        "sub": "Arabic Language (General)",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_11774",
+        "sub": "Arabic Language (General)",
+        "answer": "C",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_12186",
+        "sub": "Arabic Language (General)",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12482",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12436",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12207",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12400",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12461",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12442",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12373",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12238",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "C",
+        "pred": "E",
+        "strict": true,
+        "correct": false,
+        "raw": "E"
+      },
+      {
+        "id": "ammlu_12554",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12374",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12344",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12368",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_12386",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_12327",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12323",
+        "sub": "Arabic Language (Grammar)",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_8849",
+        "sub": "Geography",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_8826",
+        "sub": "Geography",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_8329",
+        "sub": "Geography",
+        "answer": "C",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_8352",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_8987",
+        "sub": "Geography",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_8584",
+        "sub": "Geography",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_8349",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_7747",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_8200",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_7956",
+        "sub": "Geography",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_8056",
+        "sub": "Geography",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_8783",
+        "sub": "Geography",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_7734",
+        "sub": "Geography",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_7770",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_8402",
+        "sub": "Geography",
+        "answer": "C",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_7985",
+        "sub": "Geography",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_8274",
+        "sub": "Geography",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_8338",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_8751",
+        "sub": "Geography",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_8894",
+        "sub": "Geography",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_2665",
+        "sub": "History",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3042",
+        "sub": "History",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_3365",
+        "sub": "History",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3384",
+        "sub": "History",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_3392",
+        "sub": "History",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_2605",
+        "sub": "History",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3326",
+        "sub": "History",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_3102",
+        "sub": "History",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_2710",
+        "sub": "History",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_2357",
+        "sub": "History",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_2641",
+        "sub": "History",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_3197",
+        "sub": "History",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_2405",
+        "sub": "History",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_3372",
+        "sub": "History",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_2825",
+        "sub": "History",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_2569",
+        "sub": "History",
+        "answer": "C",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_3229",
+        "sub": "History",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_3142",
+        "sub": "History",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3258",
+        "sub": "History",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_2770",
+        "sub": "History",
+        "answer": "C",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_4335",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3654",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_4206",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_4266",
+        "sub": "General Knowledge",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_3440",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_4442",
+        "sub": "General Knowledge",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_3962",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3439",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_4370",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_3956",
+        "sub": "General Knowledge",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_4154",
+        "sub": "General Knowledge",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_4142",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_4598",
+        "sub": "General Knowledge",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_3642",
+        "sub": "General Knowledge",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_3806",
+        "sub": "General Knowledge",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12636",
+        "sub": "Islamic Studies",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_99",
+        "sub": "Islamic Studies",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_13670",
+        "sub": "Islamic Studies",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_13676",
+        "sub": "Islamic Studies",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_61",
+        "sub": "Islamic Studies",
+        "answer": "D",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_254",
+        "sub": "Islamic Studies",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_12611",
+        "sub": "Islamic Studies",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_113",
+        "sub": "Islamic Studies",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_12970",
+        "sub": "Islamic Studies",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_13951",
+        "sub": "Islamic Studies",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_14140",
+        "sub": "Civics",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_14285",
+        "sub": "Civics",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "ammlu_14416",
+        "sub": "Civics",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_14137",
+        "sub": "Civics",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_14404",
+        "sub": "Civics",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_14418",
+        "sub": "Civics",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_14398",
+        "sub": "Civics",
+        "answer": "D",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "ammlu_14211",
+        "sub": "Civics",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "ammlu_14415",
+        "sub": "Civics",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "ammlu_14242",
+        "sub": "Civics",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      }
+    ]
+  },
+  "alghafa": {
+    "suite": "alghafa",
+    "accuracy": 71.67,
+    "correct": 86,
+    "total": 120,
+    "strict_format_pct": 100.0,
+    "tok_per_s": 1.2,
+    "by_sub": {
+      "soqal_grounded": 90.0,
+      "ar_dialects": 53.33
+    },
+    "records": [
+      {
+        "id": "alghafa_soqal_grounded_63",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_133",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_109",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_soqal_grounded_134",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_75",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_61",
+        "sub": "soqal_grounded",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_soqal_grounded_130",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_39",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_40",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_38",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_65",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_soqal_grounded_85",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_0",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_141",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_soqal_grounded_95",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_32",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_131",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_18",
+        "sub": "soqal_grounded",
+        "answer": "A",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_83",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_30",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_119",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_132",
+        "sub": "soqal_grounded",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_soqal_grounded_72",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_123",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_128",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_136",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_soqal_grounded_3",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_53",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_127",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_92",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_60",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_67",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_soqal_grounded_42",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_146",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_137",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_110",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_118",
+        "sub": "soqal_grounded",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_soqal_grounded_86",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_116",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_66",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_81",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_101",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_91",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_16",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_soqal_grounded_104",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_88",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_49",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_145",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_98",
+        "sub": "soqal_grounded",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_64",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_soqal_grounded_122",
+        "sub": "soqal_grounded",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_soqal_grounded_96",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_76",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_36",
+        "sub": "soqal_grounded",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_soqal_grounded_115",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_4",
+        "sub": "soqal_grounded",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_soqal_grounded_17",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_25",
+        "sub": "soqal_grounded",
+        "answer": "E",
+        "pred": "E",
+        "strict": true,
+        "correct": true,
+        "raw": "E"
+      },
+      {
+        "id": "alghafa_soqal_grounded_69",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_soqal_grounded_51",
+        "sub": "soqal_grounded",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_2673",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_680",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_ar_dialects_2654",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_4165",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_5344",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_2034",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_4448",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_5392",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_2312",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_3998",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_2376",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_490",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_1293",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_1381",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_ar_dialects_4139",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_2803",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "D",
+        "strict": true,
+        "correct": false,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_ar_dialects_4884",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_3930",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_3423",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "A",
+        "strict": true,
+        "correct": false,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_31",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_5260",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_3047",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_2800",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_5252",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_703",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_85",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_4283",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_5157",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_4137",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_5079",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_2846",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_2567",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_3604",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_ar_dialects_4234",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_3376",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_3683",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_4782",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_4673",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_ar_dialects_2549",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_2801",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_901",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_518",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_397",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "B",
+        "strict": true,
+        "correct": true,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_896",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_4332",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_2643",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_2892",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_2945",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_5203",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_3613",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_1628",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_2128",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_5269",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "C",
+        "strict": true,
+        "correct": true,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_4873",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_3203",
+        "sub": "ar_dialects",
+        "answer": "C",
+        "pred": "B",
+        "strict": true,
+        "correct": false,
+        "raw": "B"
+      },
+      {
+        "id": "alghafa_ar_dialects_1833",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "A",
+        "strict": true,
+        "correct": true,
+        "raw": "A"
+      },
+      {
+        "id": "alghafa_ar_dialects_3762",
+        "sub": "ar_dialects",
+        "answer": "B",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_2375",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "D",
+        "strict": true,
+        "correct": true,
+        "raw": "D"
+      },
+      {
+        "id": "alghafa_ar_dialects_3772",
+        "sub": "ar_dialects",
+        "answer": "D",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      },
+      {
+        "id": "alghafa_ar_dialects_435",
+        "sub": "ar_dialects",
+        "answer": "A",
+        "pred": "C",
+        "strict": true,
+        "correct": false,
+        "raw": "C"
+      }
+    ]
+  }
+}

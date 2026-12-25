@@ -1,0 +1,12 @@
+{
+  "train_examples": 1262,
+  "valid_examples": 127,
+  "train_sys_mode_counts": {
+    "neutral": 1054,
+    "deployed": 208
+  },
+  "dropped_leakage_collisions": 23,
+  "dropped_prose_glitches": 3,
+  "dropped_over_cap": 0,
+  "heldout_eval_prompts_checked": 360
+}

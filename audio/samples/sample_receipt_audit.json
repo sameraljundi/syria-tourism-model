@@ -1,0 +1,107 @@
+{
+  "venue_name": "مطعم الياسمين الدمشقي - باب توما، دمشق القديمة",
+  "invoice_number": "2026/1048",
+  "invoice_date": "2026-12-24",
+  "currency": "SYP",
+  "line_items": [
+    {
+      "raw_line": "كباب حلبي مشوي  ٢ × ٧٥,٠٠٠ = ١٥٠,٠٠٠ ل.س",
+      "name": "كباب حلبي مشوي",
+      "quantity": 2.0,
+      "unit_price": 75000.0,
+      "line_total": 150000.0,
+      "computed_line_total": 150000.0,
+      "line_math_overcharge": 0.0,
+      "is_prohibited_charge": false,
+      "prohibited_reason": null,
+      "posted_menu_price": 60000.0,
+      "menu_overcharge_amount": 30000.0
+    },
+    {
+      "raw_line": "فتة شامية بالسمن  ١ × ٤٥,٠٠٠ = ٤٥,٠٠٠ ل.س",
+      "name": "فتة شامية بالسمن",
+      "quantity": 1.0,
+      "unit_price": 45000.0,
+      "line_total": 45000.0,
+      "computed_line_total": 45000.0,
+      "line_math_overcharge": 0.0,
+      "is_prohibited_charge": false,
+      "prohibited_reason": null,
+      "posted_menu_price": 35000.0,
+      "menu_overcharge_amount": 10000.0
+    },
+    {
+      "raw_line": "عصير ليمون بالنعناع  ٢ × ٢٠,٠٠٠ = ٤٠,٠٠٠ ل.س",
+      "name": "عصير ليمون بالنعناع",
+      "quantity": 2.0,
+      "unit_price": 20000.0,
+      "line_total": 40000.0,
+      "computed_line_total": 40000.0,
+      "line_math_overcharge": 0.0,
+      "is_prohibited_charge": false,
+      "prohibited_reason": null,
+      "posted_menu_price": 20000.0,
+      "menu_overcharge_amount": 0.0
+    },
+    {
+      "raw_line": "ضيافة ومقبلات غير مطلوبة: ٣٠,٠٠٠ ل.س",
+      "name": "ضيافة ومقبلات غير مطلوبة",
+      "quantity": 1.0,
+      "unit_price": 30000.0,
+      "line_total": 30000.0,
+      "computed_line_total": 30000.0,
+      "line_math_overcharge": 0.0,
+      "is_prohibited_charge": true,
+      "prohibited_reason": "احتساب بدل ضيافة (ممنوع احتساب الضيافة على الزبون)؛ إدراج مقبلات أو مواد خبز/مياه لم يطلبها الزبون",
+      "posted_menu_price": null,
+      "menu_overcharge_amount": 0.0
+    },
+    {
+      "raw_line": "رسوم طاولة وسرفيس إجباري 15%: ٣٥,٠٠٠ ل.س",
+      "name": "رسوم طاولة وسرفيس إجباري 15%",
+      "quantity": 1.0,
+      "unit_price": 35000.0,
+      "line_total": 35000.0,
+      "computed_line_total": 35000.0,
+      "line_math_overcharge": 0.0,
+      "is_prohibited_charge": true,
+      "prohibited_reason": "فرض رسوم سرفيس/خدمة إجبارية غير قانونية؛ فرض رسوم طاولة / كوفرت غير مسموح بها",
+      "posted_menu_price": null,
+      "menu_overcharge_amount": 0.0
+    }
+  ],
+  "computed_line_sum": 300000.0,
+  "claimed_total": 340000.0,
+  "fair_payable_total_syp": 195000.0,
+  "arithmetic_padding_syp": 40000.0,
+  "prohibited_charges_syp": 65000.0,
+  "menu_overcharge_syp": 40000.0,
+  "total_overcharge_syp": 145000.0,
+  "violation_flags": [
+    "MENU_PRICE_MISMATCH",
+    "PROHIBITED_HOSPITALITY_CHARGE",
+    "PROHIBITED_UNREQUESTED_ITEMS",
+    "PROHIBITED_FORCED_SERVICE_CHARGE",
+    "PROHIBITED_TABLE_COVER_FEE",
+    "ARITHMETIC_PADDING"
+  ],
+  "has_violations": true,
+  "labbaik_contact": {
+    "name_ar": "مركز «لبيك» للشكاوى ودعم الزوار – وزارة السياحة السورية",
+    "name_en": "Labbaik Tourist Support & Complaints Center (Syrian Ministry of Tourism)",
+    "short_code": "011137",
+    "whatsapp": "+963 934 137 137",
+    "email": "137@mots.gov.sy",
+    "alt_email": "info@mots.gov.sy",
+    "ministry_phone": "+963 11 2270001",
+    "evidence_tips_ar": [
+      "توثيق اسم المنشأة (مطعم أو فندق) وعنوانها الدقيق وتاريخ ووقت الزيارة",
+      "تصوير الفاتورة المفصّلة وقائمة الأسعار المعلنة",
+      "ملاحظة أي مواد لم تُطلب وفُرضت على الفاتورة (الأنظمة تمنع احتساب أي ضيافة أو مواد غير مطلوبة)",
+      "إرسال الصور والتفاصيل مباشرة إلى واتساب لبيك +963 934 137 137 أو الاتصال على 011137"
+    ]
+  },
+  "evidence_summary_ar": "شكوى رسمية إلى مركز «لبيك» – وزارة السياحة السورية (011137 | واتساب +963 934 137 137 | 137@mots.gov.sy)\nالمنشأة: مطعم الياسمين الدمشقي - باب توما، دمشق القديمة (رقم الفاتورة: 2026/1048 | التاريخ: 2026-12-24)\nالمبلغ المطالب به في الفاتورة: 340,000 ل.س\nالمبلغ المستحق الفعلي حسب الأنظمة والأسعار المعلنة: 195,000 ل.س\nإجمالي الزيادة غير القانونية: 145,000 ل.س\nتفاصيل المخالفات المرصودة:\n- تضخيم/خطأ حسابي في الجمع: فُرض مبلغ إضافي قدره 40,000 ل.س (المجموع الفعلي للبنود 300,000 ل.س مقابل المطالب به 340,000 ل.س).\n- بنود غير مطلوبة أو رسوم إجبارية ممنوعة بمجموع 65,000 ل.س: «ضيافة ومقبلات غير مطلوبة» (30,000 ل.س)، «رسوم طاولة وسرفيس إجباري 15%» (35,000 ل.س).\n- مخالفة قائمة الأسعار المعلنة بمجموع 40,000 ل.س: «كباب حلبي مشوي» (فُوتر بسعر 75,000 ل.س بدل السعر المعلن 60,000 ل.س × 2)، «فتة شامية بالسمن» (فُوتر بسعر 45,000 ل.س بدل السعر المعلن 35,000 ل.س × 1).\nيرجى اتخاذ الإجراء القانوني اللازم؛ مرفق صورة الفاتورة وقائمة الأسعار.",
+  "evidence_summary_en": "Official Tourist Complaint — Syrian Ministry of Tourism 'Labbaik' Center (Short-code: 011137 | WhatsApp: +963 934 137 137 | Email: 137@mots.gov.sy)\nVenue: مطعم الياسمين الدمشقي - باب توما، دمشق القديمة (Invoice #: 2026/1048 | Date: 2026-12-24)\nClaimed Bill Total: 340,000 SYP\nFair Payable Total (Verified Items @ Posted Menu): 195,000 SYP\nTotal Overcharge Discrepancy: 145,000 SYP\nDetected Violations (MENU_PRICE_MISMATCH, PROHIBITED_HOSPITALITY_CHARGE, PROHIBITED_UNREQUESTED_ITEMS, PROHIBITED_FORCED_SERVICE_CHARGE, PROHIBITED_TABLE_COVER_FEE, ARITHMETIC_PADDING):\n- Arithmetic Padding / Addition Overcharge: +40,000 SYP (sum of billed items is 300,000 SYP vs. claimed total 340,000 SYP).\n- Prohibited Unrequested Hospitality / Forced Fees totaling 65,000 SYP: 'ضيافة ومقبلات غير مطلوبة' (30,000 SYP), 'رسوم طاولة وسرفيس إجباري 15%' (35,000 SYP).\n- Posted Menu Price Mismatch totaling 40,000 SYP: 'كباب حلبي مشوي' (billed 75,000 SYP vs. posted menu 60,000 SYP x 2), 'فتة شامية بالسمن' (billed 45,000 SYP vs. posted menu 35,000 SYP x 1).\nAttached: Itemized receipt photo and posted price verification.",
+  "bilingual_packet": "شكوى رسمية إلى مركز «لبيك» – وزارة السياحة السورية (011137 | واتساب +963 934 137 137 | 137@mots.gov.sy)\nالمنشأة: مطعم الياسمين الدمشقي - باب توما، دمشق القديمة (رقم الفاتورة: 2026/1048 | التاريخ: 2026-12-24)\nالمبلغ المطالب به في الفاتورة: 340,000 ل.س\nالمبلغ المستحق الفعلي حسب الأنظمة والأسعار المعلنة: 195,000 ل.س\nإجمالي الزيادة غير القانونية: 145,000 ل.س\nتفاصيل المخالفات المرصودة:\n- تضخيم/خطأ حسابي في الجمع: فُرض مبلغ إضافي قدره 40,000 ل.س (المجموع الفعلي للبنود 300,000 ل.س مقابل المطالب به 340,000 ل.س).\n- بنود غير مطلوبة أو رسوم إجبارية ممنوعة بمجموع 65,000 ل.س: «ضيافة ومقبلات غير مطلوبة» (30,000 ل.س)، «رسوم طاولة وسرفيس إجباري 15%» (35,000 ل.س).\n- مخالفة قائمة الأسعار المعلنة بمجموع 40,000 ل.س: «كباب حلبي مشوي» (فُوتر بسعر 75,000 ل.س بدل السعر المعلن 60,000 ل.س × 2)، «فتة شامية بالسمن» (فُوتر بسعر 45,000 ل.س بدل السعر المعلن 35,000 ل.س × 1).\nيرجى اتخاذ الإجراء القانوني اللازم؛ مرفق صورة الفاتورة وقائمة الأسعار.\n\n========================================\n\nOfficial Tourist Complaint — Syrian Ministry of Tourism 'Labbaik' Center (Short-code: 011137 | WhatsApp: +963 934 137 137 | Email: 137@mots.gov.sy)\nVenue: مطعم الياسمين الدمشقي - باب توما، دمشق القديمة (Invoice #: 2026/1048 | Date: 2026-12-24)\nClaimed Bill Total: 340,000 SYP\nFair Payable Total (Verified Items @ Posted Menu): 195,000 SYP\nTotal Overcharge Discrepancy: 145,000 SYP\nDetected Violations (MENU_PRICE_MISMATCH, PROHIBITED_HOSPITALITY_CHARGE, PROHIBITED_UNREQUESTED_ITEMS, PROHIBITED_FORCED_SERVICE_CHARGE, PROHIBITED_TABLE_COVER_FEE, ARITHMETIC_PADDING):\n- Arithmetic Padding / Addition Overcharge: +40,000 SYP (sum of billed items is 300,000 SYP vs. claimed total 340,000 SYP).\n- Prohibited Unrequested Hospitality / Forced Fees totaling 65,000 SYP: 'ضيافة ومقبلات غير مطلوبة' (30,000 SYP), 'رسوم طاولة وسرفيس إجباري 15%' (35,000 SYP).\n- Posted Menu Price Mismatch totaling 40,000 SYP: 'كباب حلبي مشوي' (billed 75,000 SYP vs. posted menu 60,000 SYP x 2), 'فتة شامية بالسمن' (billed 45,000 SYP vs. posted menu 35,000 SYP x 1).\nAttached: Itemized receipt photo and posted price verification."
+}

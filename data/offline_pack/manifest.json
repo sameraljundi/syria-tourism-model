@@ -1,0 +1,30 @@
+{
+  "pack_id": "syria_pack_v1",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "compression": "zstd",
+  "compression_level": 19,
+  "sqlite_filename": "syria_tourism_offline.sqlite",
+  "compressed_filename": "syria_pack_v1.sqlite.zst",
+  "uncompressed_bytes": 622592,
+  "compressed_bytes": 117484,
+  "compression_ratio": 5.299,
+  "sha256_uncompressed": "76800e4ee4bab5059c6fd9082bb583cc549acb561d1fff4a96305b5d13efa177",
+  "sha256_compressed": "0ad9c67a7ef97be743b06cbf7086b6486ea7df083cea9eec76e332f18a5cf325",
+  "row_counts": {
+    "governorates": 14,
+    "unesco_registry": 17,
+    "places": 89,
+    "places_fts": 89,
+    "places_rtree": 89,
+    "stays_guide": 10,
+    "initiatives": 11,
+    "transit_and_crossings": 8,
+    "verified_contacts": 7
+  },
+  "coverage": {
+    "governorates": 14,
+    "unesco_inscribed_sites": 6,
+    "unesco_tentative_sites": 11
+  }
+}
