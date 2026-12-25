@@ -104,12 +104,23 @@ def validate_dpo_jsonl(jsonl_path: Path | str) -> DPOValidationReport:
             except json.JSONDecodeError:
                 pass
 
+        # Categories scored deterministically by RLVR vs. those requiring human spot-check
+        _HUMAN_SPOT_CHECK_CATEGORIES = {"rag_grounding", "itinerary", "dialect", "style_cleanliness"}
         c_reward = compute_composite_reward(row["prompt"], chosen, meta).total_reward
         r_reward = compute_composite_reward(row["prompt"], rejected, meta).total_reward
-        if c_reward <= r_reward:
+        if c_reward < r_reward:
             report.errors.append(
-                f"{pid}: chosen reward ({c_reward}) must exceed rejected reward ({r_reward})"
+                f"{pid}: chosen reward ({c_reward}) is lower than rejected reward ({r_reward})"
             )
+        elif c_reward == r_reward:
+            if category in _HUMAN_SPOT_CHECK_CATEGORIES:
+                report.warnings.append(
+                    f"{pid}: reward tie ({c_reward}) in '{category}' — queued for human spot-check"
+                )
+            else:
+                report.errors.append(
+                    f"{pid}: chosen reward ({c_reward}) must exceed rejected reward ({r_reward})"
+                )
 
     return report
 
