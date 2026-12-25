@@ -98,10 +98,18 @@ def test_pwa_v21_chat_voice_sqlite_and_geojson(tmp_path: Path) -> None:
     r_pm = client.get("/api/map/syria.pmtiles")
     assert r_pm.status_code == 404
 
-    # 7. New PWA static JS modules served cleanly
-    for path in ("/static/offline_sqlite.js", "/static/offline_map.js"):
+    # 7. New PWA static JS modules & vendored WASM/MapLibre assets served cleanly
+    for path in (
+        "/static/offline_sqlite.js",
+        "/static/offline_map.js",
+        "/static/vendor/sql-wasm.js",
+        "/static/vendor/sql-wasm.wasm",
+        "/static/vendor/pmtiles.js",
+        "/static/vendor/maplibre-gl.js",
+        "/static/vendor/maplibre-gl.css",
+    ):
         res = client.get(path)
-        assert res.status_code == 200
+        assert res.status_code == 200, f"Failed serving {path}"
 
     # 8. Zero mlx GPU imports leaked into Python runtime
     assert "mlx" not in sys.modules

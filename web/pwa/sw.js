@@ -1,5 +1,5 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-1-shell";
-const API_CACHE = "syria-tourism-pwa-v2-1-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-2-shell";
+const API_CACHE = "syria-tourism-pwa-v2-2-api";
 
 const APP_SHELL = [
   "/",
@@ -8,7 +8,12 @@ const APP_SHELL = [
   "/static/styles.css",
   "/static/app.js",
   "/static/offline_sqlite.js",
-  "/static/offline_map.js"
+  "/static/offline_map.js",
+  "/static/vendor/maplibre-gl.css",
+  "/static/vendor/maplibre-gl.js",
+  "/static/vendor/pmtiles.js",
+  "/static/vendor/sql-wasm.js",
+  "/static/vendor/sql-wasm.wasm"
 ];
 
 self.addEventListener("install", (event) => {
