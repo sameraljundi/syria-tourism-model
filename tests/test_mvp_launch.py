@@ -148,3 +148,24 @@ def test_dockerfile_and_compose_exist() -> None:
         if ln.strip() and not ln.strip().startswith("#")
     ]
     assert all("mlx" not in ln for ln in req_lines)
+
+
+def test_sprint2_social_curation_hygiene() -> None:
+    path = ROOT_DIR / "data" / "registry" / "platforms_and_social_v2.json"
+    raw = path.read_text(encoding="utf-8")
+    assert "aleppian" not in raw.lower()
+    data = json.loads(raw)
+    items = data.get("curated_creators_and_ngos", [])
+    assert len(items) == 81
+    valid_verdicts = {
+        "approved_open_ingest",
+        "link_or_reference_only",
+        "partner_or_permission_required",
+        "restricted_do_not_scrape",
+    }
+    trackers = ("vidiq.com", "reachmedia.network", "instastatistics.com", "zolotube.com", "tele.garden")
+    for r in items:
+        assert r.get("editorial_status") == "active"
+        assert r.get("verdict") in valid_verdicts
+        purl = (r.get("profile_url") or "").lower()
+        assert not any(t in purl for t in trackers)
