@@ -1,0 +1,211 @@
+# Promoted & validated regional tours from SAWWAH Batch 3 (Folder 19).
+# Schema: content/schema.py#WalkingTour (live hours/access/security remain needs_field_check).
+walking_tours:
+- id: coastal_latakia_jableh_loop
+  title_ar: 'جولة الساحل: اللاذقية وجبلة ورأس البسيط (مسار إقليمي ~92 كم)'
+  title_en: 'Coastal Loop: Latakia, Jableh & Ras al-Basit (Regional Route ~92 km)'
+  governorate: Latakia
+  duration_minutes: 300
+  distance_km: 25.0
+  difficulty: moderate
+  best_time_of_day: morning
+  stops:
+  - place_id: jableh_roman_theatre
+    order: 1
+    title_ar: مسرح جبلة الروماني
+    title_en: Roman Theatre of Jableh
+    lat: 35.36174
+    lon: 35.92434
+    dwell_minutes: 45
+    audio_script_ar: أهلاً بكم في قلب مدينة جبلة الساحلية، حيث ينتصب مدرج جبلة الروماني
+      الذي يعود إلى القرن الثاني الميلادي. يُعد هذا المدرج الأكبر من نوعه على الساحل
+      السوري، وتتيح لكم مدرجاته وأقواسه الحجرية تخيّل العروض العامة التي جمعت سكان
+      المدينة قبل قرابة ألفي عام.
+    audio_script_en: Welcome to central Jableh, home to the 2nd-century CE Roman Theatre—the
+      largest surviving Roman theatre along Syria's Mediterranean coast. Pause beneath
+      its limestone arches to picture the civic performances that once filled these
+      tiered seats nearly two millennia ago.
+    transition_note_ar: ''
+  - place_id: sultan_ibrahim_bin_adham_mosque_jableh
+    order: 2
+    title_ar: جامع السلطان إبراهيم بن أدهم بجبلة
+    title_en: Mosque of Sultan Ibrahim Ibn Adham
+    lat: 35.3629
+    lon: 35.92413
+    dwell_minutes: 30
+    audio_script_ar: على بُعد خطوات قصيرة شمال المدرج يقع جامع السلطان إبراهيم بن
+      أدهم، الذي يضم ضريح المتصوف المعروف إبراهيم بن أدهم. تأملوا مئذنته الحجرية وأجواءه
+      الهادئة وسط السوق القديم، مع مراعاة أوقات الصلاة واللباس المحتشم.
+    audio_script_en: A short walk north brings you to the Mosque of Sultan Ibrahim
+      ibn Adham, enclosing the tomb of the revered 8th-century Sufi ascetic. Take
+      in its medieval stonework and quiet courtyard atmosphere while observing modest
+      dress and prayer-time etiquette.
+    transition_note_ar: ''
+  - place_id: latakia_national_museum
+    order: 3
+    title_ar: متحف اللاذقية الوطني
+    title_en: National Museum of Latakia
+    lat: 35.51778
+    lon: 35.77472
+    dwell_minutes: 60
+    audio_script_ar: نتجه شمالاً إلى مدينة اللاذقية لزيارة المتحف الوطني القائم في
+      خان عثماني تاريخي قرب الكورنيش. يضم المتحف مقتنيات ثمينة من أوغاريت القريبة،
+      بينها لُقى تعود إلى بدايات الأبجدية المسمارية الأولى في العالم.
+    audio_script_en: Driving north to Latakia, we stop at the National Museum housed
+      inside a historic Ottoman khan near the seafront. Inside, explore artifacts
+      excavated from nearby Ugarit—including finds linked to one of humanity's earliest
+      alphabets.
+    transition_note_ar: ''
+  - place_id: ras_al_basit
+    order: 4
+    title_ar: رأس البسيط
+    title_en: Ras al-Basit
+    lat: 35.84778
+    lon: 35.82478
+    dwell_minutes: 75
+    audio_script_ar: نختتم الجولة الساحلية عند رأس البسيط في أقصى شمال محافظة اللاذقية،
+      حيث تنحدر غابات الصنوبر مباشرة نحو مياه البحر المتوسط. في العصور القديمة عُرف
+      هذا الرأس البحري باسم بوسيديون، واليوم يمنحكم استراحة هادئة مع غروب الشمس.
+    audio_script_en: Our coastal loop concludes at Ras al-Basit in northern Latakia,
+      where coastal pine forests sweep right down to Mediterranean coves. Known in
+      antiquity as Posideion, it offers an unhurried seaside stop to close the day.
+    transition_note_ar: ''
+- id: southern_bosra_qanawat_loop
+  title_ar: 'جولة الجنوب البازلتي: بصرى وصلخد وعتيل وقنوات (مسار إقليمي ~78 كم)'
+  title_en: 'Southern Basalt Heritage Loop: Bosra, Salkhad, Atil & Qanawat (Regional
+    Route ~78 km)'
+  governorate: As-Suwayda
+  duration_minutes: 300
+  distance_km: 25.0
+  difficulty: moderate
+  best_time_of_day: morning
+  stops:
+  - place_id: ancient_city_of_bosra
+    order: 1
+    title_ar: مدينة بصرى الشام القديمة
+    title_en: Roman Theatre of Bosra
+    lat: 32.51778
+    lon: 36.48139
+    dwell_minutes: 50
+    audio_script_ar: نبدأ رحلتنا في الجنوب السوري من المسرح الروماني في بصرى الشام،
+      المدرج الوحيد المبني بالكامل من البازلت الأسود والمحاط بأسوار القلعة الأيوبية
+      التي حافظت عليه عبر القرون.
+    audio_script_en: We begin in southern Syria at Bosra's monumental Roman Theatre—carved
+      and built in local black basalt and later encased inside Ayyubid fortress walls
+      that preserved its stage and seating tiers intact.
+    transition_note_ar: ''
+  - place_id: al_omari_mosque_bosra
+    order: 2
+    title_ar: الجامع العمري في بصرى الشام
+    title_en: Al-Omari Mosque (Bosra)
+    lat: 32.52153
+    lon: 36.48275
+    dwell_minutes: 25
+    audio_script_ar: داخل أسوار بصرى القديمة نصل إلى المسجد العمري، أحد أقدم المساجد
+      القائمة في العالم، والذي يبرز بمئذنته الحجرية المربعة وبساطة فناءه البازلتي.
+    audio_script_en: A short walk north inside the old quarter leads to the Al-Omari
+      Mosque, one of the oldest surviving mosques in the world, distinguished by its
+      square basalt minaret and open colonnaded courtyard.
+    transition_note_ar: ''
+  - place_id: salkhad_citadel_suwayda
+    order: 3
+    title_ar: قلعة صلخد
+    title_en: Salkhad Citadel
+    lat: 32.49167
+    lon: 36.71111
+    dwell_minutes: 45
+    audio_script_ar: نصعد شرقاً إلى قلعة صلخد المتربعة فوق فوهة بركان خامد في جبل
+      العرب، حيث تتكشف أمامكم إطلالة بانورامية على سهول حوران والقرى البازلتية المحيطة.
+    audio_script_en: Driving east into As-Suwayda Governorate, we reach Salkhad Citadel
+      crowning an extinct volcanic cone, rewarding visitors with wide views across
+      the basalt plains of the Hauran.
+    transition_note_ar: ''
+  - place_id: atil_roman_temples_suwayda
+    order: 4
+    title_ar: معبد عتيل الروماني
+    title_en: Atil Roman Temples
+    lat: 32.75913
+    lon: 36.5812
+    dwell_minutes: 25
+    audio_script_ar: في قرية عتيل شمال مدينة السويداء، نشاهد معبدين رومانيين من القرن
+      الثاني الميلادي يتميزان بزخارف البازلت الدقيقة وأعمدتهما الحجرية المتناسقة.
+    audio_script_en: North of As-Suwayda in the village of Atil, inspect two finely
+      sculpted 2nd-century CE Roman temples built entirely from local black basalt.
+    transition_note_ar: ''
+  - place_id: qanawat_canatha
+    order: 5
+    title_ar: قنوات الأثرية (كاناثا)
+    title_en: Qanawat (Ancient Canatha)
+    lat: 32.75694
+    lon: 36.62028
+    dwell_minutes: 45
+    audio_script_ar: نختم المسار في قنوات الأثرية، إحدى مدن الديكابوليس العشر القديمة،
+      حيث تصطف المعابد الرومانية والبقايا البيزنطية وسط البساتين المرتفعة.
+    audio_script_en: Our loop finishes in Qanawat—ancient Canatha of the Roman Decapolis—where
+      hillside basalt sanctuaries, porticoes, and early Christian ruins stand amid
+      orchards.
+    transition_note_ar: ''
+- id: central_homs_krak_loop
+  title_ar: 'جولة الوسط: حمص القديمة وقلعة الحصن ووادي النصارى (مسار إقليمي ~68 كم)'
+  title_en: 'Central Heritage Loop: Old Homs, Crac des Chevaliers & Wadi al-Nasara
+    (Regional Route ~68 km)'
+  governorate: Homs
+  duration_minutes: 300
+  distance_km: 25.0
+  difficulty: moderate
+  best_time_of_day: morning
+  stops:
+  - place_id: al_nouri_mosque_homs
+    order: 1
+    title_ar: الجامع النوري الكبير بحمص
+    title_en: Great Mosque of al-Nuri (Homs)
+    lat: 34.7309
+    lon: 36.7146
+    dwell_minutes: 30
+    audio_script_ar: تبدأ جولتنا من قلب حمص القديمة عند الجامع النوري الكبير، القائم
+      فوق موقع معبد الشمس الروماني القديم، والذي تعكس حجارته البازلتية وأروقته المعمارية
+      تاريخ المدينة المتعاقب.
+    audio_script_en: Our central Syria loop starts in Old Homs at the Great Mosque
+      of al-Nuri, standing atop the ancient Roman Temple of the Sun and reflecting
+      centuries of basalt masonry.
+    transition_note_ar: ''
+  - place_id: umm_al_zennar_church_homs
+    order: 2
+    title_ar: كنيسة أم الزنار بحمص
+    title_en: Church of Saint Mary of the Holy Belt (Um al-Zennar)
+    lat: 34.7293
+    lon: 36.72
+    dwell_minutes: 35
+    audio_script_ar: على بُعد دقائق مشياً داخل حمص القديمة نزور كنيسة أم الزنّار،
+      الكنيسة البازلتية العريقة المرتبطة بتقليد زنّار السيدة العذراء وأحد أبرز معالم
+      الحج المسيحي في وسط سوريا.
+    audio_script_en: A short walk east inside Old Homs leads to the basalt Church
+      of St. Mary of the Holy Belt (Um al-Zennar), a deeply revered Syriac Orthodox
+      pilgrimage landmark.
+    transition_note_ar: ''
+  - place_id: crac_des_chevaliers
+    order: 3
+    title_ar: قلعة الحصن
+    title_en: Crac des Chevaliers (Qal'at al-Hosn)
+    lat: 34.75694
+    lon: 36.29472
+    dwell_minutes: 90
+    audio_script_ar: نتجه غرباً نحو جبال فجوة حمص لنقف أمام قلعة الحصن المدرجة على
+      لائحة التراث العالمي، إحدى أعظم القلاع الصليبية والمملوكية المحفوظة في العالم.
+    audio_script_en: Heading west through the Homs Gap, we arrive at UNESCO-listed
+      Crac des Chevaliers (Qal'at al-Hosn)—one of the world's finest surviving medieval
+      concentric castles.
+    transition_note_ar: ''
+  - place_id: al_marmarita_wadi_al_nasara
+    order: 4
+    title_ar: مرمريتا (وادي النصارى)
+    title_en: Al-Mishtaya & Wadi al-Nasara (St. George Monastery)
+    lat: 34.7775
+    lon: 36.25972
+    dwell_minutes: 50
+    audio_script_ar: نختتم المسار في وادي النصارى الأخضر عند دير مار جرجس في المشتاية،
+      محطة هادئة تجمع بين التراث الرهباني والإطلالات الجبلية الخلابة.
+    audio_script_en: We close the loop in green Wadi al-Nasara near the historic Monastery
+      of Saint George in al-Mishtaya, combining living monastic heritage with sweeping
+      valley views.
+    transition_note_ar: ''

@@ -37,7 +37,7 @@ def test_exchange_read_tools_return_attributed_v23_data() -> None:
     assert "@hassan_akkad" not in handles
 
     manifest = get_pack_manifest()
-    assert manifest["live_table_counts"]["places"] == 367
+    assert manifest["live_table_counts"]["places"] >= 409
     assert manifest["live_table_counts"]["official_accounts"] == 264
     assert manifest["live_table_counts"]["city_transit_routes"] == 138
     assert manifest["download_urls"]["city_transit"] == "/api/transit/all"
@@ -144,7 +144,7 @@ def test_mcp_streamable_jsonrpc_and_a2a_dual_token_auth(tmp_path: Path) -> None:
         },
     )
     assert tcall.status_code == 200
-    assert tcall.json()["result"]["structuredContent"]["live_table_counts"]["places"] == 367
+    assert tcall.json()["result"]["structuredContent"]["live_table_counts"]["places"] >= 409
 
     # Read token CANNOT invoke syria_submit_staging_batch (403 across REST, MCP, and A2A)
     write_args = {

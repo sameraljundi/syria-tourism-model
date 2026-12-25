@@ -2570,6 +2570,39 @@ def build_offline_sqlite_db(
                 )
                 existing_slugs.add(slug)
 
+        # Merge Batch 3 regional places (coastal, southern, eastern, central, aleppine; needs_field_check)
+        b3_path = REPO_ROOT / "data" / "registry" / "places_batch03_v3.json"
+        if b3_path.exists():
+            b3_data = json.loads(b3_path.read_text(encoding="utf-8"))
+            for bp in b3_data.get("places", []):
+                slug = bp.get("slug", "")
+                gid = bp.get("governorate_id", "")
+                if not slug or slug in existing_slugs or gid not in gov_lookup:
+                    continue
+                all_places.append(
+                    {
+                        "slug": slug,
+                        "governorate_id": gid,
+                        "city_ar": bp.get("city_ar", gid),
+                        "category": bp.get("category", "landmark"),
+                        "unesco_status": bp.get("unesco_status", "none"),
+                        "unesco_year": None,
+                        "unesco_id": bp.get("unesco_id"),
+                        "name_ar": bp.get("name_ar", ""),
+                        "name_en": bp.get("name_en", ""),
+                        "name_fr": bp.get("name_en", ""),
+                        "name_tr": bp.get("name_en", ""),
+                        "aliases_ar": bp.get("dialect_key", ""),
+                        "lat": float(bp["lat"]),
+                        "lon": float(bp["lon"]),
+                        "trust_tier": "T3_NEEDS_FIELD_CHECK",
+                        "summary_ar": bp.get("summary_ar", ""),
+                        "summary_en": bp.get("summary_en", ""),
+                        "access_notes_ar": f"[needs_field_check] المصدر: {bp.get('source', 'curated_batch03')}",
+                    }
+                )
+                existing_slugs.add(slug)
+
         for place in all_places:
             lat = float(place["lat"])
             lon = float(place["lon"])
