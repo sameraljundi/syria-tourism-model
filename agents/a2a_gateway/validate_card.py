@@ -41,6 +41,12 @@ EXPECTED_MCP_SKILLS: tuple[str, ...] = (
     "syria_parse_organizer_event",
     "syria_plan_trip",
     "syria_validate_itinerary",
+    "syria_get_city_transit",
+    "syria_search_dishes",
+    "syria_search_official_and_social",
+    "syria_get_pack_manifest",
+    "syria_validate_staging_record",
+    "syria_submit_staging_batch",
 )
 
 

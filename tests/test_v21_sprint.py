@@ -143,7 +143,7 @@ def test_mcp_http_valid_bearer_token() -> None:
     client = TestClient(app)
     resp = client.get("/mcp/tools", headers={"Authorization": "Bearer valid-token"})
     assert resp.status_code == 200
-    assert resp.json()["count"] == 11
+    assert resp.json()["count"] == 17
 
 
 def test_receipt_benchmark_redaction_gate_and_scorer() -> None:

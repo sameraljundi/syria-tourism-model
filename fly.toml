@@ -1,0 +1,35 @@
+# Fly.io deployment config for Syria Tourism MCP & A2A Data Exchange Gateway
+# Secrets to set before deploy:
+#   fly secrets set MCP_API_KEY="$(openssl rand -hex 24)" MCP_CURATION_WRITE_KEY="$(openssl rand -hex 24)"
+app = "syria-tourism-exchange"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  app = "uvicorn agents.mcp_server.http_transport:app --host 0.0.0.0 --port 8080"
+
+[env]
+  PORT = "8080"
+  MCP_RATE_LIMIT_PER_MIN = "120"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/mcp/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -22,12 +22,13 @@ def test_mcp_http_gateway_endpoints() -> None:
 
     health = client.get("/mcp/health")
     assert health.status_code == 200
-    assert health.json()["tool_count"] == 11
-    assert health.json()["transport"] == "http+sse"
+    assert health.json()["tool_count"] == 17
+    assert "streamable-http" in health.json()["transport"]
+    assert "a2a" in health.json()["transport"]
 
     tools = client.get("/mcp/tools")
     assert tools.status_code == 200
-    assert tools.json()["count"] == 11
+    assert tools.json()["count"] == 17
 
     call = client.post(
         "/mcp/call",
@@ -45,7 +46,7 @@ def test_mcp_http_gateway_endpoints() -> None:
 
     card = client.get("/.well-known/agent.json")
     assert card.status_code == 200
-    assert len(card.json()["skills"]) == 11
+    assert len(card.json()["skills"]) == 17
 
 
 def test_offline_connector_adapters() -> None:

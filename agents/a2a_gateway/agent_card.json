@@ -155,14 +155,17 @@
       "version": "1.0.0",
       "transports": [
         "stdio",
-        "streamable-http"
+        "streamable-http",
+        "sse"
       ]
     },
     "runtimeTiers": [
       "tier1_mobile_offline_2b_sqlite_pmtiles",
       "tier2_edge_offline_4b_qari_ocr_valhalla",
       "tier3_online_hybrid_7b_32b_partner_apis"
-    ]
+    ],
+    "a2aJsonRpc": true,
+    "a2aEndpoint": "/a2a"
   },
   "groundingAndSafetyPolicies": {
     "neverInventPhoneNumbers": true,
@@ -683,6 +686,243 @@
         "required": [
           "plan_json"
         ]
+      }
+    },
+    {
+      "id": "syria_get_city_transit",
+      "name": "City Transit Routes (syrian.zone)",
+      "description": "Return attributed syrian.zone intra-city transit cities and microbus routes (14 cities, 138 routes; fares flagged needs_field_check).",
+      "tags": [
+        "transit",
+        "microbus",
+        "offline",
+        "syrian_zone"
+      ],
+      "examples": [
+        "Get Damascus intra-city transit routes attributed to syrian.zone"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "properties": {
+          "city_id": {
+            "default": "",
+            "type": "string"
+          },
+          "query": {
+            "default": "",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "id": "syria_search_dishes",
+      "name": "Syrian Dishes & Wasfatna Recipes",
+      "description": "Search 30 curated regional Syrian dishes and 92 MIT-licensed Wasfatna recipes (attributed to syrian.zone / وصفاتنا).",
+      "tags": [
+        "food",
+        "cuisine",
+        "recipes",
+        "wasfatna"
+      ],
+      "examples": [
+        "List Aleppine dishes and MIT-licensed Wasfatna recipes"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "properties": {
+          "region": {
+            "default": "",
+            "type": "string"
+          },
+          "query": {
+            "default": "",
+            "type": "string"
+          },
+          "include_wasfatna": {
+            "default": true,
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 40,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "id": "syria_search_official_and_social",
+      "name": "Official Accounts & Curated Creators",
+      "description": "Search 264 MIT SyOfficial verified entities and 81 active Sprint 2 creators/NGOs (link-only; held rows excluded).",
+      "tags": [
+        "official",
+        "syofficial",
+        "social",
+        "ngo",
+        "link_only"
+      ],
+      "examples": [
+        "Find verified coastal or southern accounts without held rows"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "properties": {
+          "kind": {
+            "default": "all",
+            "type": "string"
+          },
+          "category": {
+            "default": "",
+            "type": "string"
+          },
+          "region": {
+            "default": "",
+            "type": "string"
+          },
+          "query": {
+            "default": "",
+            "type": "string"
+          },
+          "limit": {
+            "default": 40,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "id": "syria_get_pack_manifest",
+      "name": "Offline Pack Manifest & Delta Metadata",
+      "description": "Return the offline SQLite pack SHA-256 manifest, live table row counts, PMTiles status, delta download URLs, and source attributions.",
+      "tags": [
+        "pack",
+        "manifest",
+        "sqlite",
+        "delta_sync"
+      ],
+      "examples": [
+        "Return current SQLite SHA-256, live table counts, and download URLs"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "id": "syria_validate_staging_record",
+      "name": "Dry-Run Curation Record Validator",
+      "description": "Dry-run validate a candidate curation record (`social`, `place`, `tour`, or `dpo`) against repo hygiene, PII, URL, and schema gates.",
+      "tags": [
+        "curation",
+        "validation",
+        "gate",
+        "pii_check"
+      ],
+      "examples": [
+        "Validate a candidate social, place, tour, or DPO record before staging"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "properties": {
+          "batch_type": {
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "batch_type",
+          "payload"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "syria_submit_staging_batch",
+      "name": "Quarantined Staging Batch Intake",
+      "description": "Validate and quarantine a curation batch inside `data/content/staging/inbox/<batch_id>.json` with forced `needs_field_check` status (never modifies production packs).",
+      "tags": [
+        "curation",
+        "staging",
+        "inbox",
+        "write_scoped"
+      ],
+      "examples": [
+        "Submit a validated batch into data/content/staging/inbox/ (requires write token)"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "properties": {
+          "batch_id": {
+            "type": "string"
+          },
+          "batch_type": {
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "submitter": {
+            "default": "curation_agent",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_id",
+          "batch_type",
+          "records"
+        ],
+        "type": "object"
       }
     }
   ]

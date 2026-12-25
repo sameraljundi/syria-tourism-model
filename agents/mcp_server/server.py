@@ -227,6 +227,82 @@ def syria_validate_itinerary(plan_json: str) -> dict[str, Any]:
     return validate_itinerary(plan, rich_map).model_dump()
 
 
+@mcp.tool()
+def syria_get_city_transit(
+    city_id: str = "",
+    query: str = "",
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Return attributed syrian.zone intra-city transit cities and microbus routes (14 cities, 138 routes; fares flagged needs_field_check)."""
+    from agents.mcp_server.exchange_tools import get_city_transit
+
+    return get_city_transit(city_id=city_id, query=query, limit=limit)
+
+
+@mcp.tool()
+def syria_search_dishes(
+    region: str = "",
+    query: str = "",
+    include_wasfatna: bool = True,
+    limit: int = 40,
+) -> dict[str, Any]:
+    """Search 30 curated regional Syrian dishes and 92 MIT-licensed Wasfatna recipes (attributed to syrian.zone / وصفاتنا)."""
+    from agents.mcp_server.exchange_tools import search_dishes
+
+    return search_dishes(region=region, query=query, include_wasfatna=include_wasfatna, limit=limit)
+
+
+@mcp.tool()
+def syria_search_official_and_social(
+    kind: str = "all",
+    category: str = "",
+    region: str = "",
+    query: str = "",
+    limit: int = 40,
+) -> dict[str, Any]:
+    """Search 264 MIT SyOfficial verified entities and 81 active Sprint 2 creators/NGOs (link-only; held rows excluded)."""
+    from agents.mcp_server.exchange_tools import search_official_and_social
+
+    return search_official_and_social(kind=kind, category=category, region=region, query=query, limit=limit)
+
+
+@mcp.tool()
+def syria_get_pack_manifest() -> dict[str, Any]:
+    """Return the offline SQLite pack SHA-256 manifest, live table row counts, PMTiles status, delta download URLs, and source attributions."""
+    from agents.mcp_server.exchange_tools import get_pack_manifest
+
+    return get_pack_manifest()
+
+
+@mcp.tool()
+def syria_validate_staging_record(
+    batch_type: str,
+    payload: dict[str, Any],
+) -> dict[str, Any]:
+    """Dry-run validate a candidate curation record (`social`, `place`, `tour`, or `dpo`) against repo hygiene, PII, URL, and schema gates."""
+    from agents.mcp_server.exchange_tools import validate_staging_record
+
+    return validate_staging_record(batch_type=batch_type, payload=payload)
+
+
+@mcp.tool()
+def syria_submit_staging_batch(
+    batch_id: str,
+    batch_type: str,
+    records: list[dict[str, Any]],
+    submitter: str = "curation_agent",
+) -> dict[str, Any]:
+    """Validate and quarantine a curation batch inside `data/content/staging/inbox/<batch_id>.json` with forced `needs_field_check` status (never modifies production packs)."""
+    from agents.mcp_server.exchange_tools import submit_staging_batch
+
+    return submit_staging_batch(
+        batch_id=batch_id,
+        batch_type=batch_type,
+        records=records,
+        submitter=submitter,
+    )
+
+
 async def _list_registered_tools_async() -> list[dict[str, Any]]:
     raw_tools = (
         await mcp.list_tools()
@@ -281,6 +357,12 @@ def run_self_test() -> dict[str, Any]:
             "syria_parse_organizer_event",
             "syria_plan_trip",
             "syria_validate_itinerary",
+            "syria_get_city_transit",
+            "syria_search_dishes",
+            "syria_search_official_and_social",
+            "syria_get_pack_manifest",
+            "syria_validate_staging_record",
+            "syria_submit_staging_batch",
         ]
         missing = [name for name in expected if name not in tool_names]
         if missing:

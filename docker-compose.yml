@@ -16,6 +16,32 @@ services:
       - ./audio/models:/app/audio/models:ro
     restart: unless-stopped
 
+  # Live MCP (Streamable-HTTP JSON-RPC /mcp + REST + SSE) & A2A JSON-RPC (/a2a) Data Exchange Gateway
+  exchange-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "uvicorn agents.mcp_server.http_transport:app --host 0.0.0.0 --port 8770"]
+    ports:
+      - "8770:8770"
+    environment:
+      - MCP_API_KEY=${MCP_API_KEY:-}
+      - MCP_CURATION_WRITE_KEY=${MCP_CURATION_WRITE_KEY:-}
+      - MCP_RATE_LIMIT_PER_MIN=${MCP_RATE_LIMIT_PER_MIN:-120}
+    volumes:
+      # Production data is mounted strictly READ-ONLY
+      - ./data/offline_pack:/app/data/offline_pack:ro
+      - ./data/registry:/app/data/registry:ro
+      - ./data/content:/app/data/content:ro
+      # Quarantined curation inbox is the ONLY writable mount
+      - ./data/content/staging/inbox:/app/data/content/staging/inbox:rw
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8770/mcp/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
   # Optional GGUF inference sidecar (place exported .gguf in outputs/gguf_build/)
   llama-server:
     profiles: ["llm"]
