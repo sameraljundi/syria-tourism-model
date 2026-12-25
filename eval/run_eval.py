@@ -334,15 +334,40 @@ def run_mcq_suite(backend, items: List[Dict[str, Any]], system_prompt: str, labe
     }
 
 
-def run_syria_suite(backend, items: List[Dict[str, Any]], system_prompt: str) -> Dict[str, Any]:
+def run_syria_suite(
+    backend,
+    items: List[Dict[str, Any]],
+    system_prompt: str,
+    use_offline_rag: bool = False,
+) -> Dict[str, Any]:
     results = []
     by_cat = {}
     total_toks = 0
     total_time = 0.0
+    rag_hits = 0
+    retriever = None
+    if use_offline_rag:
+        import sys
+        repo_root = str(Path(__file__).resolve().parent.parent)
+        if repo_root not in sys.path:
+            sys.path.insert(0, repo_root)
+        from search_geo.query_engine import retrieve_rag_sources
+        retriever = retrieve_rag_sources
 
     for idx, item in enumerate(items, 1):
         mt = 48 if "exact_match" in item else (220 if "json_required_keys" in item else 384)
-        text, toks, dt, truncated = backend.chat(system_prompt, item["prompt"], max_tokens=mt)
+        user_prompt = item["prompt"]
+        if (
+            retriever is not None
+            and "<sources>" not in user_prompt
+            and "exact_match" not in item
+            and "json_required_keys" not in item
+        ):
+            ctx = retriever(user_prompt, top_k=3)
+            if ctx:
+                user_prompt = f"{ctx}\n\n{user_prompt}"
+                rag_hits += 1
+        text, toks, dt, truncated = backend.chat(system_prompt, user_prompt, max_tokens=mt)
         total_toks += toks
         total_time += dt
         sc = score_syria_item(item, text, truncated)
@@ -372,6 +397,7 @@ def run_syria_suite(backend, items: List[Dict[str, Any]], system_prompt: str) ->
         "overall_pass_pct": round(100.0 * passed_total / n, 2),
         "passed": passed_total,
         "total": len(results),
+        "offline_rag_hits": rag_hits,
         "by_category": {k: round(100.0 * v["passed"] / max(1, v["total"]), 2) for k, v in by_cat.items()},
         "levantine_factual_pct": dialect_fact_pct,
         "levantine_dialect_natural_pct": dialect_nat_pct,
@@ -397,6 +423,7 @@ def main() -> None:
     ap.add_argument("--adapter-path", default=None)
     ap.add_argument("--name", required=True, help="Short run label")
     ap.add_argument("--prompt-mode", choices=["neutral", "deployed"], default="neutral")
+    ap.add_argument("--use-offline-rag", action="store_true", help="Ground Syria-Core queries via search_geo SQLite FTS5/R-Tree")
     ap.add_argument("--suites", nargs="+", default=["syria", "arabic_mmlu", "alghafa"])
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -406,7 +433,7 @@ def main() -> None:
     else:
         system_prompt = NEUTRAL_SYSTEM_PROMPT
 
-    print(f"[{args.name}] Loading backend={args.backend} model={args.model} adapter={args.adapter_path} mode={args.prompt_mode}")
+    print(f"[{args.name}] Loading backend={args.backend} model={args.model} adapter={args.adapter_path} mode={args.prompt_mode} offline_rag={args.use_offline_rag}")
     if args.backend == "mlx":
         backend = MLXBackend(args.model, adapter_path=args.adapter_path)
     else:
@@ -418,13 +445,14 @@ def main() -> None:
         "model": args.model,
         "adapter_path": args.adapter_path,
         "prompt_mode": args.prompt_mode,
+        "use_offline_rag": args.use_offline_rag,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
 
     if "syria" in args.suites:
         syria_items = load_jsonl(Path("eval/syria_core_eval.jsonl"))
-        print(f"  Running Syria-Core-Eval ({len(syria_items)} items)...")
-        report["syria_core"] = run_syria_suite(backend, syria_items, system_prompt)
+        print(f"  Running Syria-Core-Eval ({len(syria_items)} items, offline_rag={args.use_offline_rag})...")
+        report["syria_core"] = run_syria_suite(backend, syria_items, system_prompt, use_offline_rag=args.use_offline_rag)
         sc = report["syria_core"]
         print(
             f"  -> Syria-Core: {sc['overall_pass_pct']}% ({sc['passed']}/{sc['total']}) | "

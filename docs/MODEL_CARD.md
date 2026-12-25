@@ -6,10 +6,11 @@
 
 Two verified local MLX release tiers are packaged in [`outputs/release/`](../outputs/release/):
 
-| Release Tier | Artifact Path | Base Model | Footprint | Syria-Core (Deployed) | Clean Prose | Traps / Abstention | ArabicMMLU (Neutral) | License |
+| Release Tier | Artifact Path | Base Model | Footprint | Syria-Core (Deployed / +RAG) | Clean Prose | Traps / Abstention | ArabicMMLU (Neutral) | License |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| **Flagship 12B (Recommended)** | `outputs/release/syria-tourism-12b-gemma3-adapter` | `mlx-community/gemma-3-12b-it-qat-4bit` | 8.07 GB base + 167 MB adapter | **88.33%** | **100.00%** | **100.00%** | **69.17%** | Adapter: **Apache-2.0**; Base: Gemma Terms of Use |
-| **Ultra-Light 4B (Standalone)** | `outputs/release/syria-tourism-4b-mlx-8bit` *(or `syria-tourism-4b-adapter` + 4-bit base)* | `mlx-community/Qwen3-4B-Instruct-2507-8bit` | 4.0 GB standalone *(or 2.4 GB w/ 4-bit)* | 83.33% | 94.17% | 92.00% | 65.00% *(66.67% deployed)* | **Apache-2.0** (Fully permissive) |
+| **Flagship 12B (Recommended)** | `outputs/release/syria-tourism-12b-gemma3-adapter` | `mlx-community/gemma-3-12b-it-qat-4bit` | 8.07 GB base + 167 MB adapter | **88.33% / 90.83%** | **100.00%** | **100.00%** | **69.17%** | Adapter: **Apache-2.0**; Base: Gemma Terms of Use |
+| **Clean Mobile 4B (`Gemma-3-4B v9`)** | `outputs/release/syria-tourism-4b-gemma3-adapter` *(or `syria-tourism-4b-gemma3-mlx-8bit`)* | `mlx-community/gemma-3-4b-it-4bit` *(or 8-bit)* | 3.44 GB + 87 MB *(or ~5.7 GB standalone)* | 67.50% / **80.83%** | **100.00%** | 64.0% / **92.0%** | 57.50% | Adapter: **Apache-2.0**; Base: Gemma Terms of Use |
+| **Ultra-Light 4B (Standalone Apache 2.0)** | `outputs/release/syria-tourism-4b-mlx-8bit` *(or `syria-tourism-4b-adapter` + 4-bit base)* | `mlx-community/Qwen3-4B-Instruct-2507-8bit` | 4.0 GB standalone *(or 2.4 GB w/ 4-bit)* | 83.33% | 94.17% | 92.00% | 65.00% *(66.67% deployed)* | **Apache-2.0** (Fully permissive) |
 
 ---
 

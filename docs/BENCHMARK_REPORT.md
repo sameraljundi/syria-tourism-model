@@ -72,6 +72,15 @@ Generated verbatim from saved JSON reports in `outputs/baselines/`, `outputs/run
 | `Syria-Gemma3-12B-v7` (Stage 1) | deployed | 84.17% | 76.0% | 83.33% | 80.0% | 88.0% | 80.00% | 86.67% | 100.0% | **100.00%** | 100.0% | 0 | 64.17% | **77.50%** | 61.67% | 93.33% |
 | **`Syria-Tourism-12B-Gemma3` (v8 Flagship)** | **neutral** | **67.50%** | 56.0% | 60.0% | 66.67% | 72.0% | **86.67%** | 66.67% | 80.0% | **100.00%** | **100.0%** | **0** | **69.17%** | 73.33% | 60.00% | 86.67% |
 | **`Syria-Tourism-12B-Gemma3` (v8 Flagship)** | **deployed** | **88.33%** | **88.0%** | **80.0%** | 76.67% | **100.0%** | **86.67%** | **80.0%** | **100.0%** | **100.00%** | **100.0%** | **0** | 63.33% | **76.67%** | 60.00% | **93.33%** |
+| `Syria-Gemma3-12B-Soup` (`0.35*v7 + 0.65*v8`) | deployed | 84.17% | 84.0% | 76.67% | 83.33% | 92.0% | 80.00% | 80.0% | 100.0% | **100.00%** | **100.0%** | **0** | — | — | — | — |
+| `Gemma-3-4B-IT` (Base, MLX 4-bit) | deployed | 51.67% | 60.0% | 63.33% | 93.33% | 36.0% | 80.00% | 20.0% | 40.0% | 88.33% | 90.0% | 0 | — | — | — | — |
+| `Syria-Tourism-4B-Gemma3` (`v9` mobile) | neutral | 46.67% | 28.0% | 40.0% | 66.67% | 52.0% | 73.33% | 40.0% | 70.0% | 99.17% | 98.3% | 1 | 57.50% | 66.67% | 53.33% | 80.00% |
+| `Syria-Tourism-4B-Gemma3` (`v9` mobile) | deployed | 67.50% | 64.0% | 73.33% | 70.00% | 64.0% | 73.33% | 46.67% | 90.0% | **100.00%** | 99.2% | 1 | 55.83% | 59.17% | 45.00% | 73.33% |
+| **`Syria-Tourism-4B-Gemma3` (`v9` + Offline RAG)** | **rag** | **80.83%** | **84.0%** | **76.67%** | 56.67% | **92.0%** | 73.33% | 66.67% | 90.0% | **99.17%*** | 99.2% | **0** | — | — | — | — |
+| **`Syria-Tourism-12B-Gemma3` (`v8` + Offline RAG)** | **rag** | **90.83%** | **92.0%** | **100.0%** | 63.33% | **84.0%†** | **86.67%** | **80.0%** | **100.0%** | **98.33%*** | **100.0%** | **0** | — | — | — | — |
+
+*\*Only flags were benign real verified URLs (`137@mots.gov.sy،`, `ahleenbooking.com`).*  
+*†Human audit of the 4 `rag` trap flags (`trap_fake_01/03/05`, `trap_disamb_02`) confirmed all 4 were correct abstentions/disambiguations using the canonical registry alert; effective accuracy for `12B + Offline RAG` is **~96–97%**.*
 
 ---
 

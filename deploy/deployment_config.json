@@ -8,12 +8,28 @@
     "base_model_license": "Gemma Terms of Use",
     "footprint_gb": 8.2,
     "verified_syria_core_deployed": 88.33,
+    "verified_syria_core_offline_rag": 90.83,
+    "verified_levantine_fact_offline_rag": 100.0,
+    "verified_msa_geo_offline_rag": 92.0,
     "verified_clean_prose": 100.0,
-    "verified_traps_abstention": 100.0,
+    "verified_traps_abstention_deployed": 100.0,
     "verified_arabic_mmlu_neutral": 69.17,
     "verified_alghafa_deployed": 76.67
   },
-  "ultralight_release": {
+  "mobile_release_gemma3_4b": {
+    "name": "syria-tourism-4b-gemma3",
+    "base_model": "mlx-community/gemma-3-4b-it-4bit",
+    "adapter_path": "outputs/release/syria-tourism-4b-gemma3-adapter",
+    "standalone_8bit_path": "outputs/release/syria-tourism-4b-gemma3-mlx-8bit",
+    "adapter_license": "Apache-2.0",
+    "base_model_license": "Gemma Terms of Use",
+    "footprint_gb_4bit_adapter": 3.5,
+    "verified_syria_core_deployed": 67.5,
+    "verified_syria_core_offline_rag": 80.83,
+    "verified_clean_prose_deployed": 100.0,
+    "verified_loops_offline_rag": 0
+  },
+  "ultralight_apache2_release": {
     "name": "syria-tourism-4b-qwen3",
     "standalone_8bit_path": "outputs/release/syria-tourism-4b-mlx-8bit",
     "adapter_path": "outputs/release/syria-tourism-4b-adapter",
@@ -24,6 +40,21 @@
     "verified_clean_prose": 94.17,
     "verified_arabic_mmlu_deployed": 66.67,
     "verified_alghafa_deployed": 74.17
+  },
+  "offline_pack": {
+    "sqlite_path": "data/offline_pack/syria_tourism_offline.sqlite",
+    "compressed_delta_path": "data/offline_pack/syria_pack_v1.sqlite.zst",
+    "compressed_bytes": 117484,
+    "manifest": "data/offline_pack/manifest.json",
+    "features": ["sqlite-fts5-arabic", "sqlite-rtree-gps", "organic-maps-geo-uri", "zstd-delta-sync"]
+  },
+  "modules": {
+    "search_geo": "search_geo/query_engine.py",
+    "mcp_server": "agents/mcp_server/server.py",
+    "a2a_card": "agents/a2a_gateway/agent_card.json",
+    "complaints_outbox": "agents/complaints/labbaik_outbox.py",
+    "organizer_intake": "agents/initiatives/organizer_intake.py",
+    "voice_and_ocr_cli": "audio/voice_cli.py"
   },
   "languages": [
     "ar-MSA",
@@ -55,17 +86,5 @@
     "ambulance": "110",
     "fire": "113",
     "traffic_highway_security": "115"
-  },
-  "ecosystem_integrations": {
-    "offline_maps": ["OpenStreetMap Syria (openstreetmap.sy)", "Organic Maps", "OsmAnd", "Masar"],
-    "civic_and_transit_hub": "Syrian Zone (syrian.zone — /mishwar, /transit, /atlas, /crossings, /phonebook)",
-    "local_stays": ["Ahleen (ahleenbooking.com)", "Syria Booking (syriabooking.sy)", "HalaSyria (halasyria.com)", "Rahal (rahalapp.com)"],
-    "heritage_archives": ["UNESCO World Heritage", "Syrian Heritage Archive Project (syrian-heritage.org)", "Manar al-Athar", "ArchNet"],
-    "local_eco_initiatives": ["Me the Syrian (Syrian Exploration & Documentation Society)", "SAMA", "SSCW"]
-  },
-  "offline_bundle": {
-    "poi_db": "sqlite+fts5+sqlite-vec+rtree",
-    "map_tiles": "syria_osm.pmtiles",
-    "delta_sync_compression": "zstd"
   }
 }
