@@ -94,9 +94,14 @@ def test_pwa_v21_chat_voice_sqlite_and_geojson(tmp_path: Path) -> None:
     assert len(places) >= 80
     assert len(tours) >= 1
 
-    # 6. PMTiles endpoint returns 404 cleanly when extract not bundled
-    r_pm = client.get("/api/map/syria.pmtiles")
-    assert r_pm.status_code == 404
+    # 6. PMTiles endpoint returns 206 Range bytes when bundled, or 404 when absent
+    r_pm = client.get("/api/map/syria.pmtiles", headers={"Range": "bytes=0-127"})
+    if geo["pmtiles_available"]:
+        assert r_pm.status_code == 206
+        assert len(r_pm.content) == 128
+        assert r_pm.content[:7] == b"PMTiles"
+    else:
+        assert r_pm.status_code == 404
 
     # 7. New PWA static JS modules & vendored WASM/MapLibre assets served cleanly
     for path in (

@@ -7,3 +7,6 @@ outputs/release/
 outputs/manual_50q/
 *.gguf
 *.safetensors
+
+# Large offline map vector tile archives (regenerate via pmtiles extract)
+data/offline_pack/*.pmtiles
