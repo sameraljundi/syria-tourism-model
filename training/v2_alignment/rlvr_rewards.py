@@ -5,7 +5,10 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+DEFAULT_REGISTRY_PATH = Path(__file__).resolve().parents[2] / "data" / "registry" / "syria_entities.json"
 
 _META_CITATION_RE = re.compile(
     r"(<sources>|</sources>|\[source_[^\]]*\]|according to the provided context|based on the provided context)",
@@ -16,9 +19,46 @@ _ENGLISH_BOILERPLATE_RE = re.compile(
     re.IGNORECASE,
 )
 _PHONE_LIKE_RE = re.compile(r"(?:\+?\d[\d\s-]{6,14}\d)")
-_ALLOWED_PHONE_DIGITS = {"011137", "963934137137", "137"}
 
-_TENTATIVE_SITES = ("أوغاريت", "ugarit", "معلولا", "maaloula", "أفاميا", "apamea", "أرواد", "arwad", "ماري", "mari")
+
+def _load_registry_rules(registry_path: Path = DEFAULT_REGISTRY_PATH) -> Tuple[Tuple[str, ...], Set[str]]:
+    """Load all tentative UNESCO site terms (all 12 dossiers) and verified phone digits from syria_entities.json."""
+    fallback_tentative = (
+        "أوغاريت", "ugarit", "معلولا", "maaloula", "أفاميا", "apamea",
+        "أرواد", "arwad", "ماري", "mari", "دورا", "dura", "إيبلا", "ebla",
+        "نواعير حماة", "norias", "قصر الحير", "qasr al-hayr", "الرافقة", "raqqa-rafiqa",
+        "طرطوس", "tartus",
+    )
+    allowed_digits: Set[str] = {"011137", "963934137137", "137", "119", "112", "110", "113", "115", "963112270001"}
+    if not registry_path.exists():
+        return fallback_tentative, allowed_digits
+
+    data = json.loads(registry_path.read_text(encoding="utf-8"))
+    terms: List[str] = []
+    for item in data.get("unesco_tentative_not_inscribed", []):
+        for key in ("name_ar", "name_en"):
+            val = str(item.get(key, "")).strip().lower()
+            if val:
+                # Add primary token phrase before colon/parens for natural prompt matching
+                core = re.split(r"[:(–—]", val)[0].strip()
+                if len(core) >= 3:
+                    terms.append(core)
+                terms.append(val)
+    # Always include common short forms
+    for extra in ("أوغاريت", "ugarit", "معلولا", "maaloula", "أفاميا", "apamea", "أرواد", "arwad", "ماري", "mari", "إيبلا", "ebla", "دورا أوروبوس", "dura-europos"):
+        terms.append(extra)
+
+    # Pull any verified hotline digits from registry metadata if present
+    raw_contacts = json.dumps(data.get("verified_contacts", {}), ensure_ascii=False)
+    for m in _PHONE_LIKE_RE.finditer(raw_contacts):
+        digits = re.sub(r"\D", "", m.group(0))
+        if len(digits) >= 3:
+            allowed_digits.add(digits)
+
+    return tuple(dict.fromkeys(terms)), allowed_digits
+
+
+_TENTATIVE_SITES, _ALLOWED_PHONE_DIGITS = _load_registry_rules()
 
 
 @dataclass

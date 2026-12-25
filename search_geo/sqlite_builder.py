@@ -19,8 +19,9 @@ import json
 import re
 import sqlite3
 import urllib.parse
+from datetime import date
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from search_geo.arabic_normalizer import normalize_for_fts
 
@@ -2093,6 +2094,70 @@ def _assert_zero_fake_phones_or_prices(records: List[Dict[str, Any]], table_labe
             raise ValueError(f"Forbidden live price figure detected in {table_label}: {rec.get('slug')}")
 
 
+def load_accepted_content_places(
+    content_dir: Optional[Path | str] = None,
+    reference_date: Optional[date] = None,
+) -> List[Dict[str, Any]]:
+    """Stage 4 ('Use') gate: load only accepted, unexpired places from top-level data/content/*.yaml.
+
+    Strictly ignores `staging/` and skips any place whose `opening_hours.verification_status`
+    is `needs_field_check` or `expired`, or whose `opening_hours.expires_at` is in the past.
+    """
+    target_dir = Path(content_dir) if content_dir else (REPO_ROOT / "data" / "content")
+    if not target_dir.exists():
+        return []
+
+    ref = reference_date or date.today()
+    try:
+        from content.schema import VerificationStatus
+        from content.validate import load_content_dir
+    except Exception:
+        return []
+
+    places, _, errors = load_content_dir(target_dir)
+    if errors:
+        return []
+
+    accepted: List[Dict[str, Any]] = []
+    for p in places:
+        oh = p.opening_hours
+        if oh.verification_status in (
+            VerificationStatus.NEEDS_FIELD_CHECK,
+            VerificationStatus.EXPIRED,
+        ):
+            continue
+        if oh.expires_at and oh.expires_at < ref:
+            continue
+
+        gov_id = p.governorate.lower().replace("-", "_").replace(" ", "_")
+        unesco_status = "inscribed" if p.unesco_status.startswith("inscribed") else (
+            "tentative" if p.unesco_status.startswith("tentative") else "none"
+        )
+        accepted.append(
+            {
+                "slug": p.id,
+                "governorate_id": gov_id,
+                "city_ar": p.governorate,
+                "category": p.category,
+                "unesco_status": unesco_status,
+                "unesco_year": None,
+                "unesco_id": p.unesco_id,
+                "name_ar": p.name_ar,
+                "name_en": p.name_en,
+                "name_fr": p.name_en,
+                "name_tr": p.name_en,
+                "aliases_ar": " | ".join(p.tags),
+                "lat": float(p.lat),
+                "lon": float(p.lon),
+                "trust_tier": "T1_ACCEPTED_CONTENT" if p.trust_tier.value == "canonical_t1" else "T2_VERIFIED_CONTENT",
+                "summary_ar": p.stories.msa,
+                "summary_en": p.stories.english,
+                "access_notes_ar": p.etiquette_ar,
+            }
+        )
+    return accepted
+
+
 def build_offline_sqlite_db(
     db_path: Path | str = DEFAULT_DB_PATH,
     registry_path: Path | str = DEFAULT_REGISTRY_PATH,
@@ -2410,6 +2475,13 @@ def build_offline_sqlite_db(
                     "access_notes_ar": f"مركز المحافظة: {g['capital_ar']} ({g['region']}).",
                 }
             )
+
+        # Merge accepted, unexpired places from data/content/*.yaml (Stage 4: 'Use')
+        existing_slugs = {p["slug"] for p in all_places}
+        for accepted in load_accepted_content_places():
+            if accepted["slug"] not in existing_slugs and accepted["governorate_id"] in gov_lookup:
+                all_places.append(accepted)
+                existing_slugs.add(accepted["slug"])
 
         for place in all_places:
             lat = float(place["lat"])

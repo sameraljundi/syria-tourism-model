@@ -26,6 +26,9 @@ jobs:
         run: |
           python -c "from pathlib import Path; from content import validate_content_dir; r = validate_content_dir(Path('data/content')); assert r.ok, r.errors; print('Content OK:', r)"
 
+      - name: Validate DPO alignment batch (PR 2 gate)
+        run: python -m training.v2_alignment.validate_dpo data/training/dpo_v2_core.jsonl
+
       - name: Run full test suite
         run: python -m pytest tests/ -q
 
