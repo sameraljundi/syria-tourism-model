@@ -52,7 +52,7 @@ def test_mcp_server_registers_all_seven_tools() -> None:
     report = run_self_test()
     assert report["self_test_passed"] is True
     assert report["server"] == "syria-tourism-mcp"
-    assert report["tool_count"] == 7
+    assert report["tool_count"] == 11
     assert set(report["tools"]) == {
         "syria_search_places",
         "syria_search_stays",
@@ -61,6 +61,10 @@ def test_mcp_server_registers_all_seven_tools() -> None:
         "syria_draft_complaint",
         "syria_verify_heritage_fact",
         "syria_get_ecosystem_links",
+        "syria_audit_receipt_and_draft_complaint",
+        "syria_parse_organizer_event",
+        "syria_plan_trip",
+        "syria_validate_itinerary",
     }
 
 
@@ -466,7 +470,7 @@ def test_syrian_organizer_intake_flags_missing_mandatory_safety_fields_and_solo_
 def test_a2a_agent_card_validates_and_matches_live_mcp_schemas() -> None:
     result = validate_agent_card(verify_mcp_parity=True)
     assert result.valid is True, f"Agent card validation failed: {result.errors}"
-    assert result.skill_count == 7
+    assert result.skill_count == 11
     assert result.dialect_cluster_count == 6
 
     tampered = copy.deepcopy(load_agent_card())

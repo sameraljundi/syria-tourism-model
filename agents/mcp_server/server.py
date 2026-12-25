@@ -142,6 +142,91 @@ def syria_get_ecosystem_links(category: str = "all") -> dict[str, Any]:
     return _bridge().get_ecosystem_links(category=category)
 
 
+@mcp.tool()
+def syria_audit_receipt_and_draft_complaint(
+    receipt_input: str,
+    city: str,
+    venue_name: str = "",
+    posted_menu_json: str = "",
+    queue_offline: bool = True,
+) -> dict[str, Any]:
+    """Audit a Syrian restaurant bill image or raw Arabic receipt text for arithmetic padding, prohibited unrequested hospitality charges, and menu price mismatches, then draft/queue a bilingual Labbaik (011137) complaint packet."""
+    from audio.receipt_ocr import audit_receipt
+
+    menu_prices = json.loads(posted_menu_json) if posted_menu_json.strip() else None
+    report = audit_receipt(receipt_input, posted_menu_prices=menu_prices)
+    unrequested = any(
+        ("PROHIBITED" in f or "UNREQUESTED" in f or "HOSPITALITY" in f)
+        for f in report.violation_flags
+    )
+    resolved_venue = venue_name.strip() or report.venue_name or "غير محدد / Unspecified Venue"
+    complaint = _bridge().draft_complaint(
+        venue_name=resolved_venue,
+        city=city,
+        issue_description=report.evidence_summary_ar,
+        unrequested_items_charged=unrequested,
+        receipt_summary=report.evidence_summary_en,
+        queue_offline=queue_offline,
+    )
+    return {
+        "receipt_audit": report.to_dict(),
+        "complaint": complaint,
+    }
+
+
+@mcp.tool()
+def syria_parse_organizer_event(raw_message: str) -> dict[str, Any]:
+    """Parse a natural Arabic or Syrian Levantine WhatsApp/Telegram message from a local hiking, camping, horseback, or artisan organizer into a validated InitiativeEventDraft with mandatory safety and Leave-No-Trace checks."""
+    from agents.initiatives.organizer_intake import parse_organizer_message
+
+    draft = parse_organizer_message(raw_message)
+    return draft.model_dump() if hasattr(draft, "model_dump") else dict(draft)
+
+
+@mcp.tool()
+def syria_plan_trip(
+    governorate: str = "Damascus",
+    days: int = 2,
+    pace: str = "balanced",
+    interests: str = "",
+    require_solar_24h: bool = False,
+    start_date_iso: str = "",
+) -> dict[str, Any]:
+    """Build a deterministic, geo-feasible multi-day Syrian tourism itinerary with travel times, stays, and Organic Maps / GPX / ICS export summaries."""
+    from datetime import date
+    from planner import JourneyPlanner, TripRequest, export_organic_maps_links
+
+    gov_list = [g.strip() for g in governorate.split(",") if g.strip()] or ["Damascus"]
+    interest_list = [i.strip() for i in interests.split(",") if i.strip()]
+    req = TripRequest(
+        governorates=gov_list,
+        days=days,
+        pace=pace if pace in ("relaxed", "balanced", "packed") else "balanced",
+        interests=interest_list,
+        require_solar_24h=require_solar_24h,
+        start_date=date.fromisoformat(start_date_iso) if start_date_iso.strip() else None,
+    )
+    plan = JourneyPlanner().build_plan(req)
+    payload = plan.model_dump()
+    payload["organic_maps_links"] = export_organic_maps_links(plan)
+    return payload
+
+
+@mcp.tool()
+def syria_validate_itinerary(plan_json: str) -> dict[str, Any]:
+    """Validate a TripPlan JSON string for driving limits, closed-day violations, stop timing, and licensed-guide advisories."""
+    from content.validate import load_content_dir
+    from planner import TripPlan, validate_itinerary
+    from planner.engine import DEFAULT_CONTENT_DIR
+
+    plan = TripPlan.model_validate_json(plan_json)
+    rich_map = {}
+    if DEFAULT_CONTENT_DIR.exists():
+        places, _, _ = load_content_dir(DEFAULT_CONTENT_DIR)
+        rich_map = {p.id: p for p in places}
+    return validate_itinerary(plan, rich_map).model_dump()
+
+
 async def _list_registered_tools_async() -> list[dict[str, Any]]:
     raw_tools = (
         await mcp.list_tools()
@@ -192,6 +277,10 @@ def run_self_test() -> dict[str, Any]:
             "syria_draft_complaint",
             "syria_verify_heritage_fact",
             "syria_get_ecosystem_links",
+            "syria_audit_receipt_and_draft_complaint",
+            "syria_parse_organizer_event",
+            "syria_plan_trip",
+            "syria_validate_itinerary",
         ]
         missing = [name for name in expected if name not in tool_names]
         if missing:

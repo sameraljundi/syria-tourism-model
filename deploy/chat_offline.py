@@ -28,6 +28,10 @@ TIERS = {
         "mlx-community/gemma-3-4b-it-4bit",
         "outputs/release/syria-tourism-4b-gemma3-adapter",
     ),
+    "4b-gemma3-8bit": (
+        "outputs/release/syria-tourism-4b-gemma3-mlx-8bit",
+        None,
+    ),
     "4b-8bit": (
         "outputs/release/syria-tourism-4b-mlx-8bit",
         None,
@@ -56,6 +60,8 @@ def main() -> None:
     ap.add_argument("--temp", type=float, default=0.15)
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--prompt", default=None, help="Single-shot query (omits interactive loop)")
+    ap.add_argument("--audio-in", default=None, help="Transcribe spoken Arabic audio (.wav/.ogg/.m4a/.mp3) as the query")
+    ap.add_argument("--voice-out", default=None, help="Synthesize the reply offline to an Arabic .ogg Opus or .wav file")
     args = ap.parse_args()
 
     default_model, default_adapter = TIERS[args.tier]
@@ -63,12 +69,19 @@ def main() -> None:
     adapter_path = args.adapter_path if args.adapter_path is not None else default_adapter
     use_rag = not args.no_rag
 
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    import sys
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+
+    if args.audio_in:
+        from audio.asr_whisper import SyrianWhisperASR
+        asr_res = SyrianWhisperASR().transcribe(args.audio_in, live_asr=True)
+        args.prompt = asr_res.corrected_text
+        print(f"[ASR transcript] {args.prompt}", flush=True)
+
     retriever = None
     if use_rag:
-        import sys
-        repo_root = str(Path(__file__).resolve().parent.parent)
-        if repo_root not in sys.path:
-            sys.path.insert(0, repo_root)
         from search_geo.query_engine import retrieve_rag_sources
         retriever = retrieve_rag_sources
 
@@ -84,7 +97,7 @@ def main() -> None:
 
     def augment_prompt(user_text: str) -> str:
         if retriever is not None and "<sources>" not in user_text:
-            ctx = retriever(user_text, lat=args.lat, lon=args.lon, top_k=3)
+            ctx = retriever(user_text, lat=args.lat, lon=args.lon, top_k=5)
             if ctx:
                 return f"{ctx}\n\n{user_text}"
         return user_text
@@ -108,7 +121,12 @@ def main() -> None:
             {"role": "system", "content": sys_prompt},
             {"role": "user", "content": augment_prompt(args.prompt)},
         ]
-        print(reply(msgs))
+        answer = reply(msgs)
+        print(answer)
+        if args.voice_out:
+            from audio.tts_arabic import synthesize_arabic_speech
+            tts_res = synthesize_arabic_speech(answer, args.voice_out)
+            print(f"[TTS saved] {tts_res.output_path} ({tts_res.size_bytes} bytes)", flush=True)
         return
 
     print(f"Syria-Tourism-AI ({args.tier}, offline_rag={use_rag}) Ready! Type 'exit' or 'خروج' to quit.\n")

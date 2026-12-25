@@ -1,0 +1,176 @@
+places:
+  - id: umayyad_mosque_damascus
+    name_ar: الجامع الأموي الكبير
+    name_en: Umayyad Mosque of Damascus
+    governorate: Damascus
+    lat: 33.5119
+    lon: 36.3064
+    category: heritage_mosque
+    trust_tier: canonical_t1
+    unesco_status: inscribed_old_city_of_damascus
+    recommended_dwell_minutes: 90
+    etiquette_ar: يُرجى الالتزام باللباس المحتشم؛ تتوفر عباءات مجانية للزائرات عند المدخل الغربي، ويُفضّل تجنّب الزيارة وقت صلاة الجمعة.
+    etiquette_en: Modest dress is required; complimentary hooded cloaks are available at the western entrance. Avoid tourist visits during Friday noon prayers.
+    opening_hours:
+      days_open: [mon, tue, wed, thu, fri, sat, sun]
+      open_time: "08:30"
+      close_time: "18:00"
+      closed_days: []
+      verified_at: "2026-10-01"
+      expires_at: "2027-06-30"
+      verification_status: source_verified
+      source_url: "https://whc.unesco.org/en/list/20/"
+      notes_ar: تغلق الساحة للزيارات السياحية مؤقتاً أثناء أوقات الصلاة.
+      notes_en: Courtyard pauses tourist entry briefly during prayer times.
+    seasonal:
+      best_months: [3, 4, 5, 9, 10, 11]
+      avoid_months: []
+      festival_notes_ar: أجواء روحانية مميزة في ليالي رمضان وصباح العيد.
+      festival_notes_en: Vibrant evening atmosphere during Ramadan and Eid mornings.
+    stories:
+      msa: يُعدّ الجامع الأموي في قلب دمشق القديمة أحد أقدم المساجد الجامعة وأهمها معمارياً، إذ شُيّد بين عامي 705 و715 م في عهد الوليد بن عبد الملك على موقع معبد جوبيتر الدمشقي وكنيسة يوحنا المعمدان.
+      english: Standing at the heart of Old Damascus, the Umayyad Mosque was built between 705 and 715 CE under Caliph al-Walid I over the ancient Temple of Jupiter and Basilica of John the Baptist, famed for its golden Barada mosaics.
+      damascene: بالجامع الأموي بتحس حالك بنص تاريخ الشام كلها؛ من قبة النسر للصحن الرخام البارد، كل زاوية فيها حكاية من ألف ومية سنة.
+    volatile_facts:
+      - fact_id: umayyad_entry_2026
+        category: entry_fee
+        value_ar: الدخول مجاني للمصلّين، وقد تُفرض رسوم رمزية للزوار الأجانب عند البوابة السياحية.
+        value_en: Free for worshippers; a modest foreign visitor ticket may apply at the tourist gate.
+        verified_at: "2026-10-01"
+        expires_at: "2027-06-30"
+        verification_status: needs_field_check
+        source_url: "https://whc.unesco.org/en/list/21/"
+        source_note: curated_field_check
+    tags: [unesco, old_damascus, architecture, mosaics]
+
+  - id: citadel_of_aleppo
+    name_ar: قلعة حلب
+    name_en: Citadel of Aleppo
+    governorate: Aleppo
+    lat: 36.1992
+    lon: 37.1628
+    category: fortress_citadel
+    trust_tier: canonical_t1
+    unesco_status: inscribed_ancient_city_of_aleppo
+    recommended_dwell_minutes: 120
+    etiquette_ar: ارتدِ حذاءً مريحاً لصعود الدرج الحجري الطويل عند المدخل المحصّن.
+    etiquette_en: Wear sturdy walking shoes for the steep stone ramp and fortified gatehouse steps.
+    opening_hours:
+      days_open: [mon, wed, thu, fri, sat, sun]
+      open_time: "09:00"
+      close_time: "17:00"
+      closed_days: [tue]
+      verified_at: "2026-10-01"
+      expires_at: "2027-06-30"
+      verification_status: source_verified
+      source_url: "https://whc.unesco.org/en/list/21/"
+      notes_ar: يُغلق يوم الثلاثاء للصيانة الدورية.
+      notes_en: Closed on Tuesdays for routine maintenance.
+    seasonal:
+      best_months: [3, 4, 5, 10, 11]
+      avoid_months: [7, 8]
+      festival_notes_ar: إطلالة الغروب على المدينة القديمة مذهلة في الربيع والخريف.
+      festival_notes_en: Sunset views over the Old City stone domes are best in spring and autumn.
+    stories:
+      msa: تتربّع قلعة حلب على تلّ صناعي وسط المدينة القديمة بارتفاع يقارب خمسين متراً، وتعود طبقاتها الأثرية إلى الألفية الثالثة قبل الميلاد وصولاً إلى العصر الأيوبي والمملوكي.
+      english: Rising 50 meters above Aleppo's Old City on a tell inhabited since the 3rd millennium BCE, the Citadel showcases monumental Ayyubid and Mamluk fortifications, a grand entrance bridge, and a royal throne hall.
+      aleppine: يا خيو قلعة حلب هي تاج الشهباء؛ لما تطلع عالمدرج وتطل عالسوق القديم بتفهم ليش حلب أم المحاشي والطرب والتاريخ.
+    volatile_facts:
+      - fact_id: aleppo_citadel_hours_2026
+        category: access_status
+        value_ar: بعض القاعات الداخلية قيد الترميم؛ الساحة الرئيسية والمدرج والمسجد الأيوبي مفتوحة للزوار.
+        value_en: Select interior chambers remain under conservation; main courtyard, glacis, and Ayyubid mosque are open.
+        verified_at: "2026-10-01"
+        expires_at: "2027-06-30"
+        verification_status: needs_field_check
+        source_url: "https://whc.unesco.org/en/list/21/"
+        source_note: curated_field_check
+    tags: [unesco, aleppo, citadel, ayyubid]
+
+  - id: bosra_roman_theatre
+    name_ar: مسرح بصرى الشام الروماني
+    name_en: Roman Theatre of Bosra
+    governorate: Daraa
+    lat: 32.5178
+    lon: 36.4814
+    category: archaeological_site
+    trust_tier: canonical_t1
+    unesco_status: inscribed_ancient_city_of_bosra
+    recommended_dwell_minutes: 90
+    etiquette_ar: احمل ماءً وقبعة شمسية؛ حجارة البازلت الأسود تعكس الحرارة ظهراً.
+    etiquette_en: Carry water and sun protection; black basalt stones retain heat around midday.
+    opening_hours:
+      days_open: [mon, tue, wed, thu, fri, sat, sun]
+      open_time: "08:30"
+      close_time: "17:00"
+      closed_days: []
+      verified_at: "2026-10-01"
+      expires_at: "2027-06-30"
+      verification_status: needs_field_check
+      source_url: "https://whc.unesco.org/en/list/22/"
+    seasonal:
+      best_months: [3, 4, 5, 10, 11]
+      avoid_months: [7, 8]
+    stories:
+      msa: يُعدّ مسرح بصرى الشام المبني من حجر البازلت الأسود في القرن الثاني الميلادي أحد أفضل المسارح الرومانية المحفوظة في العالم بفضل التحصينات الأيوبية التي أحاطت به لاحقاً.
+      english: Built from local black basalt in the 2nd century CE, the Roman Theatre of Bosra survived remarkably intact because Ayyubid rulers encased it inside a defensive fortress in the 12th–13th centuries.
+    tags: [unesco, bosra, roman, basalt, houran]
+
+  - id: palmyra_tadmur
+    name_ar: تدمر الأثرية
+    name_en: Archaeological Site of Palmyra (Tadmur)
+    governorate: Homs
+    lat: 34.5506
+    lon: 38.2689
+    category: archaeological_site
+    trust_tier: canonical_t1
+    unesco_status: inscribed_site_of_palmyra
+    recommended_dwell_minutes: 150
+    etiquette_ar: يُنصح بالانطلاق باكراً من دمشق أو حمص ومرافقة دليل محلي مرخّص مع التنسيق المسبق لحركة الطرق الصحراوية.
+    etiquette_en: Depart early from Damascus or Homs and travel with a licensed local guide; confirm desert road conditions before departure.
+    opening_hours:
+      days_open: [mon, tue, wed, thu, fri, sat, sun]
+      open_time: "08:00"
+      close_time: "16:30"
+      closed_days: []
+      verified_at: "2026-10-01"
+      expires_at: "2027-06-30"
+      verification_status: needs_field_check
+      source_url: "https://whc.unesco.org/en/list/23/"
+    seasonal:
+      best_months: [3, 4, 5, 10, 11]
+      avoid_months: [6, 7, 8]
+    stories:
+      msa: كانت تدمر واحة القوافل الكبرى بين الفرات والبحر المتوسط، وما زالت أعمدة شارعها المستقيم والمسرح وقلعة فخر الدين المعني شاهداً على ازدهارها التاريخي الفريد.
+      english: Once the caravan oasis linking Mesopotamia to the Mediterranean, Palmyra's colonnaded street, theatre, and hilltop Fakhr al-Din castle overlook the palm gardens of Tadmur oasis.
+    tags: [unesco, desert, oasis, guided_recommended]
+
+  - id: ugarit_ras_shamra
+    name_ar: أوغاريت (رأس شمرا)
+    name_en: Ugarit (Ras Shamra)
+    governorate: Latakia
+    lat: 35.6019
+    lon: 35.7853
+    category: archaeological_site
+    trust_tier: canonical_t1
+    unesco_status: tentative_ugarit
+    recommended_dwell_minutes: 75
+    etiquette_ar: الموقع مكشوف وقريب من البحر؛ يُنصح بزيارته صباحاً أو قبيل الغروب مع الجمع بينه وبين شاطئ ابن هانئ أو أم الطيور.
+    etiquette_en: Open coastal tell; best visited in the morning or late afternoon, easily paired with Ibn Hani or Umm al-Tuyour beaches.
+    opening_hours:
+      days_open: [mon, wed, thu, fri, sat, sun]
+      open_time: "09:00"
+      close_time: "16:30"
+      closed_days: [tue]
+      verified_at: "2026-10-01"
+      expires_at: "2027-06-30"
+      verification_status: needs_field_check
+      source_url: "https://whc.unesco.org/en/tentativelists/1294/"
+    seasonal:
+      best_months: [4, 5, 6, 9, 10]
+      avoid_months: []
+    stories:
+      msa: على بُعد كيلومترات شمال اللاذقية، احتضنت مملكة أوغاريت البرونزية أول أبجدية مسمارية معروفة في التاريخ البشري ومرفأً تجارياً نشطاً على المتوسط.
+      english: Just north of Latakia, the Bronze Age port kingdom of Ugarit gave humanity one of the earliest known alphabets, preserved on clay cuneiform tablets unearthed at Ras Shamra.
+      coastal: هون بأوغاريت بتشم هوا البحر وبنفس الوقت واقف بأرض طلعت منها أول أبجدية بالتاريخ؛ مشوار خفيف ولطيف جنب اللاذقية.
+    tags: [tentative_unesco, latakia, bronze_age, alphabet, coast]

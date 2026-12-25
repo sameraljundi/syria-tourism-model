@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#143d33" />
+  <title>دليل سوريا السياحي الذكي — Syria Tourism AI</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/icon.svg" alt="Syria Tourism AI" />
+        <div>
+          <h1 data-i18n="appTitle">دليل سوريا السياحي الذكي</h1>
+          <p data-i18n="appSubtitle">يعمل دون إنترنت · لهجات سورية · تخطيط رحلات · لبيك 011137</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="netStatus" class="pill online">متصل</span>
+        <span id="packStatus" class="pill">الحزمة: ...</span>
+        <span id="outboxBadge" class="pill">صندوق لبيك: 0</span>
+        <button id="langToggle" class="btn-ghost" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Main navigation">
+    <button class="tab-btn active" data-tab="explore" data-i18n="tabExplore">استكشف</button>
+    <button class="tab-btn" data-tab="tours" data-i18n="tabTours">جولات مشي</button>
+    <button class="tab-btn" data-tab="planner" data-i18n="tabPlanner">مخطط الرحلة</button>
+    <button class="tab-btn" data-tab="local" data-i18n="tabLocal">إقامة ومبادرات</button>
+    <button class="tab-btn" data-tab="safety" data-i18n="tabSafety">لبيك وتدقيق الفواتير</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: EXPLORE -->
+    <section id="tab-explore" class="panel active">
+      <div class="card">
+        <h2 data-i18n="searchHeading">ابحث في المعالم السورية (عربي / لهجة / English)</h2>
+        <div class="form-row">
+          <div class="field" style="flex:2;">
+            <label for="searchQuery" data-i18n="searchLabel">كلمة البحث</label>
+            <input id="searchQuery" type="text" placeholder="مثال: بصرى، معلولا، قصر العظم، Palmyra" />
+          </div>
+          <div class="field">
+            <label for="searchGov" data-i18n="govLabel">المحافظة</label>
+            <select id="searchGov">
+              <option value="">الكل / All</option>
+              <option value="Damascus">Damascus — دمشق</option>
+              <option value="Aleppo">Aleppo — حلب</option>
+              <option value="Homs">Homs — حمص</option>
+              <option value="Hama">Hama — حماة</option>
+              <option value="Latakia">Latakia — اللاذقية</option>
+              <option value="Tartus">Tartus — طرطوس</option>
+              <option value="Daraa">Daraa — درعا</option>
+              <option value="Rif Dimashq">Rif Dimashq — ريف دمشق</option>
+              <option value="Idlib">Idlib — إدلب</option>
+              <option value="As-Suwayda">As-Suwayda — السويداء</option>
+            </select>
+          </div>
+          <label class="checkbox-inline">
+            <input id="unescoOnly" type="checkbox" />
+            <span data-i18n="unescoOnly">يونسكو فقط</span>
+          </label>
+          <button id="searchBtn" class="btn" type="button" data-i18n="searchBtn">بحث</button>
+        </div>
+        <div id="searchResults"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="richStoriesHeading">قصص المواقع باللهجات السورية</h2>
+        <div id="richPlacesList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WALKING TOURS -->
+    <section id="tab-tours" class="panel">
+      <div class="card">
+        <h2 data-i18n="toursHeading">جولات مشي منظمة مع نصوص صوتية جاهزة</h2>
+        <p class="muted" data-i18n="toursHint">مصممة للعمل دون إنترنت مع نصوص الجولات الصوتية (المرحلة 4: أصوات سورية موثقة).</p>
+        <div id="toursList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRIP PLANNER -->
+    <section id="tab-planner" class="panel">
+      <div class="card">
+        <h2 data-i18n="plannerHeading">مخطط رحلات جغرافي قابل للتنفيذ</h2>
+        <div class="form-row">
+          <div class="field" style="flex:2;">
+            <label for="tripGovs" data-i18n="tripGovsLabel">المحافظات (مفصولة بفاصلة)</label>
+            <input id="tripGovs" type="text" value="Damascus,Aleppo" />
+          </div>
+          <div class="field">
+            <label for="tripDays" data-i18n="tripDaysLabel">عدد الأيام</label>
+            <input id="tripDays" type="number" min="1" max="14" value="2" />
+          </div>
+          <div class="field">
+            <label for="tripPace" data-i18n="tripPaceLabel">الوتيرة</label>
+            <select id="tripPace">
+              <option value="relaxed">مريحة / Relaxed</option>
+              <option value="balanced" selected>متوازنة / Balanced</option>
+              <option value="packed">مكثفة / Packed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tripStart" data-i18n="tripStartLabel">تاريخ البدء</label>
+            <input id="tripStart" type="date" />
+          </div>
+          <label class="checkbox-inline">
+            <input id="tripSolar" type="checkbox" />
+            <span data-i18n="solarOnly">طاقة شمسية 24/7</span>
+          </label>
+          <button id="planTripBtn" class="btn" type="button" data-i18n="buildPlanBtn">أنشئ الخطة</button>
+        </div>
+        <div id="tripOutput"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="savedTripsHeading">الرحلات المحفوظة دون إنترنت (IndexedDB)</h2>
+        <div id="savedTripsList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STAYS & LOCAL INITIATIVES -->
+    <section id="tab-local" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="staysHeading">أماكن الإقامة الموصى بها</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="stayGov" data-i18n="govLabel">المحافظة</label>
+              <input id="stayGov" type="text" placeholder="Damascus / Aleppo" />
+            </div>
+            <label class="checkbox-inline">
+              <input id="staySolar" type="checkbox" />
+              <span data-i18n="solarOnly">طاقة شمسية 24/7</span>
+            </label>
+            <button id="staySearchBtn" class="btn" type="button" data-i18n="searchBtn">بحث</button>
+          </div>
+          <div id="staysResults"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="initiativesHeading">المبادرات المحلية (مشي، تخييم، فروسية)</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="initGov" data-i18n="govLabel">المحافظة</label>
+              <input id="initGov" type="text" placeholder="Latakia / Homs" />
+            </div>
+            <button id="initSearchBtn" class="btn" type="button" data-i18n="refreshBtn">تحديث</button>
+          </div>
+          <div id="initiativesResults"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="organizerHeading">محلل رسائل منظمي الرحلات (باللهجة السورية)</h2>
+        <div class="form-row">
+          <div class="field">
+            <label for="organizerMsg" data-i18n="organizerLabel">نص الرسالة (واتساب / تيليغرام)</label>
+            <textarea id="organizerMsg" placeholder="رحلة مشي الجمعة بصلنفة، التجمع 7 الصبح، 15 مقعد، الصعوبة متوسطة، لازم حذاء جبلي"></textarea>
+          </div>
+        </div>
+        <button id="parseOrgBtn" class="btn btn-gold" type="button" data-i18n="parseBtn">تحليل الرسالة</button>
+        <div id="organizerOutput" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LABBAIK COMPLAINTS & RECEIPT AUDITOR -->
+    <section id="tab-safety" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="complaintHeading">تقديم شكوى رسمية — لبيك 011137</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="compVenue" data-i18n="venueLabel">اسم المطعم / المنشأة</label>
+              <input id="compVenue" type="text" placeholder="مطعم ..." />
+            </div>
+            <div class="field">
+              <label for="compCity" data-i18n="cityLabel">المدينة</label>
+              <input id="compCity" type="text" value="دمشق" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="compIssue" data-i18n="issueLabel">وصف المخالفة</label>
+            <textarea id="compIssue" placeholder="تفاصيل الفاتورة أو الخدمة..."></textarea>
+          </div>
+          <label class="checkbox-inline">
+            <input id="compUnrequested" type="checkbox" />
+            <span data-i18n="unrequestedLabel">أُضيفت مواد ضيافة غير مطلوبة</span>
+          </label>
+          <button id="draftCompBtn" class="btn" type="button" data-i18n="draftCompBtn">تجهيز وحفظ الشكوى</button>
+          <div id="complaintOutput" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="receiptHeading">مدقق فواتير المطاعم</h2>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="receiptText" data-i18n="receiptLabel">نص الفاتورة</label>
+            <textarea id="receiptText" placeholder="شاورما 25000&#10;ماء 5000&#10;ضيافة طاولة 15000&#10;المجموع 50000"></textarea>
+          </div>
+          <button id="auditReceiptBtn" class="btn btn-gold" type="button" data-i18n="auditBtn">تدقيق الفاتورة</button>
+          <div id="receiptOutput" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0;" data-i18n="outboxHeading">صندوق الشكاوى المؤجل (يعمل دون إنترنت)</h2>
+          <button id="flushOutboxBtn" class="btn btn-secondary" type="button" data-i18n="syncOutboxBtn">مزامنة الصندوق</button>
+        </div>
+        <div id="outboxList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

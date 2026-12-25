@@ -4,5 +4,6 @@ __pycache__/
 .DS_Store
 outputs/runs/*/adapters/optimizer.safetensors
 outputs/release/
+outputs/manual_50q/
 *.gguf
 *.safetensors

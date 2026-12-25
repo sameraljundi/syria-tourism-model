@@ -519,6 +519,171 @@
           }
         }
       }
+    },
+    {
+      "id": "syria_audit_receipt_and_draft_complaint",
+      "name": "Audit Syrian Restaurant Receipt & Draft Labbaik Complaint",
+      "description": "Audit a Syrian restaurant bill image or raw Arabic receipt text for arithmetic padding, prohibited unrequested hospitality charges, and menu price mismatches, then draft/queue a bilingual Labbaik (011137) complaint packet.",
+      "tags": [
+        "receipt",
+        "ocr",
+        "complaints",
+        "labbaik",
+        "consumer-protection",
+        "offline-outbox"
+      ],
+      "examples": [
+        "افحص صورة فاتورة المطعم وقدّم شكوى رسمية لمركز لبيك 011137"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receipt_input": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "venue_name": {
+            "type": "string",
+            "default": ""
+          },
+          "posted_menu_json": {
+            "type": "string",
+            "default": ""
+          },
+          "queue_offline": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "receipt_input",
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "syria_parse_organizer_event",
+      "name": "Parse Syrian Dialect Local Organizer Event Message",
+      "description": "Parse a natural Arabic or Syrian Levantine WhatsApp/Telegram message from a local hiking, camping, horseback, or artisan organizer into a validated InitiativeEventDraft with mandatory safety and Leave-No-Trace checks.",
+      "tags": [
+        "initiatives",
+        "hiking",
+        "camping",
+        "syrian-dialect",
+        "organizer-intake"
+      ],
+      "examples": [
+        "رحلة مشي الجمعة بصلنفة، التجمع 7 الصبح، 15 مقعد، الصعوبة متوسطة، لازم حذاء جبلي ودليل مرخص"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "raw_message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "raw_message"
+        ]
+      }
+    },
+    {
+      "id": "syria_plan_trip",
+      "name": "Build Geo-Feasible Syrian Multi-Day Itinerary",
+      "description": "Build a deterministic, geo-feasible multi-day Syrian tourism itinerary with travel times, stays, and Organic Maps / GPX / ICS export summaries.",
+      "tags": [
+        "planner",
+        "itinerary",
+        "geo-feasible",
+        "organic-maps",
+        "stays"
+      ],
+      "examples": [
+        "Plan a 2-day balanced trip to Damascus and Aleppo with solar 24h stays"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "governorate": {
+            "type": "string",
+            "default": "Damascus"
+          },
+          "days": {
+            "type": "integer",
+            "default": 2
+          },
+          "pace": {
+            "type": "string",
+            "default": "balanced"
+          },
+          "interests": {
+            "type": "string",
+            "default": ""
+          },
+          "require_solar_24h": {
+            "type": "boolean",
+            "default": false
+          },
+          "start_date_iso": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "id": "syria_validate_itinerary",
+      "name": "Validate Syrian Itinerary Feasibility",
+      "description": "Validate a TripPlan JSON string for driving limits, closed-day violations, stop timing, and licensed-guide advisories.",
+      "tags": [
+        "planner",
+        "validation",
+        "opening-hours",
+        "safety"
+      ],
+      "examples": [
+        "Validate a 3-day Damascus & Palmyra itinerary JSON"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan_json": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_json"
+        ]
+      }
     }
   ]
 }

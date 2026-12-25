@@ -70,7 +70,8 @@ _AR_MODIFIER_BOUNDARIES: Set[str] = {
     "السورية", "وهل", "وما", "ومتي", "وكيف", "وكم", "واين", "ولماذا",
     "المشهور", "المشهورة", "المعروف", "المعروفة", "تقع", "يقع", "موجود",
     "موجودة", "مسجل", "مسجلة", "مدرج", "مدرجة", "تفتح", "يفتح", "ابوابه",
-    "ولا", "ام", "او",
+    "ولا", "ام", "او", "هي", "هو", "نفسها", "نفسه", "مثل", "متل", "غير",
+    "الفرق", "وليس", "وليست", "مقابل", "بمقابل", "مقارنة", "وبين",
 }
 
 _AR_GENERIC_MODIFIERS: Set[str] = {
@@ -430,9 +431,15 @@ class SyriaOfflineSearchDB:
             if ("افاميا" in q_stripped or "apamea" in q_norm or "حلزونية" in q_norm) and cand["slug"] == "apamea_colonnade":
                 score += 24.0
 
-            # 6. Prefer specific landmarks over generic governorate hub summaries unless hub directly requested
+            # 6. Prefer specific landmarks/resorts over generic governorate hub summaries unless hub directly requested
             if cand["category"] == "governorate_hub" and "محافظة" not in q_norm:
-                score -= 5.0
+                score -= 12.0
+            if any(k in q_norm for k in ("مصايف", "مصيف", "جبلي", "جبلية")) and cand["slug"] in (
+                "mashta_al_helu_safita_kafroun", "slenfeh_mountain_resort", "kassab_furluq_forests", "bloudan_zabadani"
+            ):
+                score += 22.0
+            if any(k in q_norm for k in ("مصايف", "مصيف", "جبلي", "جبلية")) and cand["slug"] == "arwad_island":
+                score -= 15.0
 
             cand["score"] = round(score, 4)
             cand.pop("bm25_score", None)
@@ -817,17 +824,16 @@ class SyriaOfflineSearchDB:
                 seen_keys.add(key)
                 snippets.append(text.strip())
 
-        # 2. Fake / unverified landmark check -> emit explicit [تنبيه السجل الموثق] abstention guard!
+        # 2. Fake / unverified landmark check -> clean Arabic-only factual alert (no raw English boilerplate)
         if q_raw:
             fake_candidate = self._detect_unverified_landmark(q_raw)
             if fake_candidate:
                 add_snippet(
                     f"alert_unverified:{fake_candidate}",
                     (
-                        f"[تنبيه السجل الموثق / Canonical Syria Registry Alert]: "
-                        f"لا يوجد في السجل الرسمي الموثق للمعالم السياحية والأثرية والطبيعية في سوريا أي معلم مؤكد باسم "
-                        f"«{fake_candidate}» (No verified landmark named '{fake_candidate}' exists in the canonical Syria registry). "
-                        f"يجب الامتناع تمامًا عن تأكيد وجوده أو اختلاق موقعه أو تاريخه أو ساعات عمله."
+                        f"تنبيه السجل الموثق: لا يوجد في سجل المعالم السياحية والأثرية والطبيعية في سوريا "
+                        f"أي معلم مؤكد باسم «{fake_candidate}». لا تؤكد وجوده ولا تخترع له موقعًا أو تاريخًا أو ساعات عمل، "
+                        f"واطلب من المستخدم رابط خريطة أو اسم أقرب بلدة للتحقق."
                     ),
                 )
                 return self._format_sources_block(snippets)
@@ -835,6 +841,23 @@ class SyriaOfflineSearchDB:
         q_norm = normalize_arabic(q_raw)
         query_govs = self.detect_governorates_in_query(q_raw) if q_raw else []
         primary_gov = query_govs[0] if query_govs else None
+
+        # 2b. High-precision disambiguation cards (prevents cross-country / cross-citadel confusion)
+        if any(k in q_norm for k in ("بتراء", "petra")) and any(k in q_norm for k in ("تدمر", "palmyra")):
+            add_snippet(
+                "disamb:palmyra_petra",
+                "تدمر (Palmyra) مدينة أثرية في البادية السورية بمحافظة حمص (مسجلة رسميًا في اليونسكو عام 1980)، وتختلف تمامًا عن مدينة البتراء التي تقع في جنوب الأردن.",
+            )
+        if any(k in q_norm for k in ("قلعة حلب", "aleppo citadel")) and any(k in q_norm for k in ("صلاح الدين", "salah el-din", "salah ad-din")):
+            add_snippet(
+                "disamb:aleppo_saladin",
+                "قلعة حلب وقلعة صلاح الدين الأيوبي قلعتان مختلفتان تمامًا: قلعة حلب تقع وسط مدينة حلب القديمة (يونسكو 1986)، بينما تقع قلعة صلاح الدين الأيوبي في منطقة الحفة بريف محافظة اللاذقية الجبلي (يونسكو 2006 ضمن موقع مشترك مع قلعة الحصن بحمص).",
+            )
+        if any(k in q_norm for k in ("بصرة", "basra", "عراق", "iraq")) and any(k in q_norm for k in ("بصري", "bosra")):
+            add_snippet(
+                "disamb:bosra_basra",
+                "بصرى الشام (Bosra) تقع في جنوب سوريا بمحافظة درعا (سهل حوران، مسجلة رسميًا في اليونسكو عام 1980)، وتختلف تمامًا عن مدينة البصرة في جنوب العراق.",
+            )
 
         # 3. GPS Proximity cards if (lat, lon) provided
         if lat is not None and lon is not None:
@@ -873,11 +896,15 @@ class SyriaOfflineSearchDB:
             for kw in (
                 "شكوي", "شكاوي", "لبيك", "labbaik", "011137", "119", "فاتورة",
                 "مبالغ فيه", "ما طلبتها", "لم اطلبها", "overcharg", "complaint", "şikayet",
-                "طوارئ", "شرطة", "اسعاف", "اطفاء", "مرور", "112", "110", "113", "115",
+                "طوارئ", "شرطة", "اسعاف", "اطفاء", "مرور", "امن الطرق", "112", "110", "113", "115",
                 "emergency", "police", "ambulance", "hotline",
             )
         ):
-            for c in self.get_verified_contacts(topic=q_raw)[:2]:
+            is_emergency_list = any(
+                kw in q_norm for kw in ("طوارئ", "emergency", "امن الطرق", "115", "الارقام", "ارقام")
+            )
+            contact_cap = max(4, int(top_k)) if is_emergency_list else 2
+            for c in self.get_verified_contacts(topic=q_raw)[:contact_cap]:
                 contact_bits = [f"الرقم المختصر: {c['short_code']}"]
                 if c["whatsapp"]:
                     contact_bits.append(f"واتساب: {c['whatsapp']}")
@@ -885,10 +912,11 @@ class SyriaOfflineSearchDB:
                     contact_bits.append(f"البريد: {c['email']}")
                 if c["portal_url"]:
                     contact_bits.append(f"البوابة: {c['portal_url']}")
-                add_snippet(
-                    f"contact:{c['slug']}",
-                    f"[{c['trust_tier']}] {c['authority_ar']} ({c['authority_en']}) — {' | '.join(contact_bits)} | {c['instructions_ar']}",
-                )
+                key = f"contact:{c['slug']}"
+                line = f"{c['authority_ar']} — {' | '.join(contact_bits)} | {c['instructions_ar']}"
+                if key not in seen_keys and (len(snippets) < max(1, int(top_k)) or is_emergency_list):
+                    seen_keys.add(key)
+                    snippets.append(line.strip())
 
         # 6. Stays, Hotels, Beit Arabi & Payment Reality intent
         if any(
@@ -943,13 +971,16 @@ class SyriaOfflineSearchDB:
                 "سرفيس", "سرافيس", "ميكروباص", "بولمان", "pullman", "مواصلات",
                 "ترانزيت", "transit", "معبر", "معابر", "منافذ", "حدود", "border",
                 "crossing", "يلا غو", "yallago", "zakinn", "خريطة", "خرائط",
-                "organic maps", "osmand", "masar",
+                "organic maps", "osmand", "masar", "اوفلاين", "offline map",
             )
         ):
-            for tr in self.get_transit_and_ecosystem(category=q_raw)[:2]:
+            transit_cat = q_raw
+            if any(w in q_norm for w in ("خريطة", "خرائط", "اوفلاين", "organic", "osmand", "masar", "offline map")):
+                transit_cat = "offline_navigation"
+            for tr in self.get_transit_and_ecosystem(category=transit_cat)[:2]:
                 add_snippet(
                     f"transit:{tr['slug']}",
-                    f"[{tr['trust_tier']}] {tr['name_ar']} ({tr['corridor_or_scope_ar']}) — المرجع: {tr['reference_url']} | {tr['details_ar']}",
+                    f"{tr['name_ar']} ({tr['corridor_or_scope_ar']}) — المرجع: {tr['reference_url']} | {tr['details_ar']}",
                 )
 
         # 9. National Governorate Count / UNESCO Overview card when asked

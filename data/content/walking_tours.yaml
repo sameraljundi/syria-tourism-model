@@ -1,0 +1,30 @@
+walking_tours:
+  - id: old_damascus_heart_loop
+    title_ar: "جولة قلب دمشق القديمة: من الحميدية إلى باب توما"
+    title_en: "Heart of Old Damascus: Souq al-Hamidiya to Bab Touma"
+    governorate: Damascus
+    duration_minutes: 150
+    distance_km: 2.4
+    difficulty: easy
+    best_time_of_day: morning
+    stops:
+      - place_id: umayyad_mosque_damascus
+        order: 1
+        title_ar: سوق الحميدية وبوابة الجامع الأموي
+        title_en: Souq al-Hamidiya & Umayyad Mosque Courtyard
+        lat: 33.5119
+        lon: 36.3064
+        dwell_minutes: 60
+        audio_script_ar: أهلاً بكم في بداية جولتنا من سوق الحميدية المسقوف بسقفه المعدني التاريخي، وصولاً إلى بقايا معبد جوبيتر والجامع الأموي الكبير.
+        audio_script_en: Welcome to the start of our Old Damascus walk under the iron-vaulted roof of Souq al-Hamidiya, leading straight to the Roman Temple of Jupiter columns and the Umayyad Mosque.
+        transition_note_ar: اتجه شرقاً عبر سوق القيمرية نحو حارة باب توما.
+      - place_id: qaimariya_bab_touma
+        order: 2
+        title_ar: حارة القيمرية وباب توما
+        title_en: Al-Qaimariya Quarter & Bab Touma
+        lat: 33.5131
+        lon: 36.3147
+        dwell_minutes: 45
+        audio_script_ar: هنا تمتزج البيوت الدمشقية ذات الفسحة السماوية والبحرة مع المقاهي التراثية والحرف اليدوية حتى نصل إلى باب توما التاريخي.
+        audio_script_en: Here traditional Damascene courtyard houses with central fountains blend with heritage cafes and artisan workshops as we reach the historic Bab Touma gate.
+        transition_note_ar: اختم الجولة بفنجان قهوة عربية أو بوظة بكداش على الطريق.

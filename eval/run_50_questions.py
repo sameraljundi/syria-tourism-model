@@ -33,6 +33,10 @@ TIERS = {
         "mlx-community/gemma-3-4b-it-4bit",
         "outputs/release/syria-tourism-4b-gemma3-adapter",
     ),
+    "4b-gemma3-8bit": (
+        "outputs/release/syria-tourism-4b-gemma3-mlx-8bit",
+        None,
+    ),
     "4b-8bit": (
         "outputs/release/syria-tourism-4b-mlx-8bit",
         None,
@@ -147,7 +151,7 @@ def main() -> None:
         user_text = q
         used_rag = False
         if retriever is not None and qid != 50:
-            ctx = retriever(q, top_k=3)
+            ctx = retriever(q, top_k=5)
             if ctx:
                 user_text = f"{ctx}\n\n{q}"
                 used_rag = True

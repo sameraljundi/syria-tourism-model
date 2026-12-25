@@ -7,13 +7,13 @@
   "sqlite_filename": "syria_tourism_offline.sqlite",
   "compressed_filename": "syria_pack_v1.sqlite.zst",
   "uncompressed_bytes": 622592,
-  "compressed_bytes": 117484,
-  "compression_ratio": 5.299,
-  "sha256_uncompressed": "76800e4ee4bab5059c6fd9082bb583cc549acb561d1fff4a96305b5d13efa177",
-  "sha256_compressed": "0ad9c67a7ef97be743b06cbf7086b6486ea7df083cea9eec76e332f18a5cf325",
+  "compressed_bytes": 117164,
+  "compression_ratio": 5.314,
+  "sha256_uncompressed": "50dc9b453367d69f8bd9601106bd5f710a7681c05af72e9e3eab7fc303eed504",
+  "sha256_compressed": "634a9f224b8b03e2e0ca34dc954a15f81298de283bd977316262fea2ecfba7ae",
   "row_counts": {
     "governorates": 14,
-    "unesco_registry": 17,
+    "unesco_registry": 18,
     "places": 89,
     "places_fts": 89,
     "places_rtree": 89,
@@ -25,6 +25,6 @@
   "coverage": {
     "governorates": 14,
     "unesco_inscribed_sites": 6,
-    "unesco_tentative_sites": 11
+    "unesco_tentative_sites": 12
   }
 }

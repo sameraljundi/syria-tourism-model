@@ -65,6 +65,15 @@ def inspect_sqlite_counts(sqlite_path: Path | str) -> Dict[str, int]:
         conn.close()
 
 
+def _count_unesco_by_status(sqlite_path: Path | str) -> Dict[str, int]:
+    conn = sqlite3.connect(f"file:{Path(sqlite_path)}?mode=ro", uri=True)
+    try:
+        rows = conn.execute("SELECT unesco_status, COUNT(*) FROM unesco_registry GROUP BY unesco_status;").fetchall()
+        return {str(status): int(cnt) for status, cnt in rows}
+    finally:
+        conn.close()
+
+
 def build_delta_pack(
     sqlite_path: Path | str = DEFAULT_DB_PATH,
     pack_path: Path | str = DEFAULT_PACK_PATH,
@@ -114,8 +123,8 @@ def build_delta_pack(
         "row_counts": row_counts,
         "coverage": {
             "governorates": row_counts["governorates"],
-            "unesco_inscribed_sites": 6,
-            "unesco_tentative_sites": 11,
+            "unesco_inscribed_sites": _count_unesco_by_status(src).get("inscribed", 6),
+            "unesco_tentative_sites": _count_unesco_by_status(src).get("tentative", 12),
         },
     }
     dst_manifest.parent.mkdir(parents=True, exist_ok=True)

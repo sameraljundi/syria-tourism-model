@@ -1,0 +1,36 @@
+name: Syria Tourism AI v2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pydantic pyyaml fastapi uvicorn httpx fastmcp zstandard
+
+      - name: Validate rich editorial content pack
+        run: |
+          python -c "from pathlib import Path; from content import validate_content_dir; r = validate_content_dir(Path('data/content')); assert r.ok, r.errors; print('Content OK:', r)"
+
+      - name: Run full test suite
+        run: python -m pytest tests/ -q
+
+      - name: MCP server self-test
+        run: python -m agents.mcp_server.server --self-test
+
+      - name: A2A Agent Card parity validation
+        run: python -m agents.a2a_gateway.validate_card
