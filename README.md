@@ -60,6 +60,7 @@ Trained 100% locally on Apple Silicon (M2 Max, 32 GB) using an exact chunked-VJP
 * **[`PLAN.md`](PLAN.md)** — Full 10-pillar platform architecture (Arabic-first + dialects, offline-first + online-enhanced sync, Arabic voice/ASR/TTS, data curation, training/search optimization, geospatial/OSM, local stays/dining, official *Labbaik* complaints, eco/hiking/camping/horseback initiatives, and MCP/A2A agent integration).
 * **[`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md)** — Full benchmark methodology, 18-row head-to-head table, verbatim before-vs-after transcripts, engineering lessons, and limitations.
 * **[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md)** — Model specifications, licenses, dataset provenance, zero-leakage verification, training recipe, and safety boundaries.
+* **[`docs/TRAINING_STRATEGY.md`](docs/TRAINING_STRATEGY.md)** — Knowledge-vs-behavior rule, retrain decision matrix, and the T0–T9 agent training & release pipeline (RAFT SFT, MCP trajectories, DPO/RLVR, eval gate, 12B→4B distillation, GGUF export).
 * **[`docs/ECOSYSTEM_PLATFORMS_AND_MAPS.md`](docs/ECOSYSTEM_PLATFORMS_AND_MAPS.md)** — Comprehensive curated directory and integration lessons from **Syrian Zone (`syrian.zone`)**, **SyrGo (`mytravelws.com/syrgo.html`)**, **Dalil Syria**, **OpenStreetMap Syria / Organic Maps**, local stay platforms (**Ahleen**, **Syria Booking**, **HalaSyria**, **Rahal**), heritage archives, and local hiking/eco initiatives.
 
 ---

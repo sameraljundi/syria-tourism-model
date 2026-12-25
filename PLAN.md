@@ -119,6 +119,8 @@ High-quality data—not model parameter count—determines whether search, recom
 
 ## 6. Full Model Lifecycle: Training, Mid-Training, Post-Training & Search/Recommendation Optimization
 
+> **Knowledge vs. Behavior Rule:** New curated facts (places, stays, opening hours, prices, contacts, transit, media) go into the offline SQLite pack and RAG index—**no retraining required**. Retrain only when agent behavior must change (tool schemas, dialect fluency, grounding, abstention, safety, or eval regressions). See [`docs/TRAINING_STRATEGY.md`](docs/TRAINING_STRATEGY.md) for the full decision matrix and T0–T9 release pipeline.
+
 Rather than stopping at a single LoRA pass, we optimize **every stage** so retrieval, search precision, and recommendations achieve production-grade quality.
 
 ```mermaid

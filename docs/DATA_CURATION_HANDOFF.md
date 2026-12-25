@@ -5,6 +5,8 @@ This file packages the exact reference schemas, sample content, DPO pairs, voice
 2. **Schema Diff Tooling** (YAML / JSONL / SQLite parity checks)
 3. **Pilot Batch Scripts** (scaling `data/content/`, `dpo_v2_core.jsonl`, voice recording batches, and intercity corridors)
 
+> **Pack Rebuild vs. Retraining:** Accepted fact batches (places, stays, opening hours, contacts, transit, tours, media) trigger an **offline SQLite pack rebuild only—no model retraining**. Only vetted DPO pairs, dialect examples, and MCP tool-schema/trajectory changes feed the LLM training pipeline. See [`docs/TRAINING_STRATEGY.md`](TRAINING_STRATEGY.md).
+
 ---
 
 ## 1. Sample Editorial Content (`data/content/places_core.yaml`)

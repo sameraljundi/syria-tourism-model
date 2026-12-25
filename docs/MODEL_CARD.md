@@ -27,6 +27,9 @@ Two verified local MLX release tiers are packaged in [`outputs/release/`](../out
 * **Not a Live Price/Availability Oracle:** Never rely on parametric weights for current hotel rates, restaurant opening hours, border-crossing status, or private phone numbers. Always inject live data via `<sources>` RAG or MCP tools (see [`docs/ECOSYSTEM_PLATFORMS_AND_MAPS.md`](ECOSYSTEM_PLATFORMS_AND_MAPS.md)).
 * **Not a Security/Route Clearance Authority:** For remote mountain hiking, camping, or desert travel, always cross-check weather, local advisories, and licensed local guides.
 
+### Retraining Policy
+New curated facts (places, stays, opening hours, contacts, transit) update the offline SQLite pack only—**no retraining is required**. Retrain from base on the full accumulated dataset only when behavior must change (tool schemas, dialect fluency, grounding, safety, or eval regressions). See [`docs/TRAINING_STRATEGY.md`](TRAINING_STRATEGY.md).
+
 ---
 
 ## 3. Training Data & Provenance

@@ -65,6 +65,7 @@ This roadmap translates our master architecture ([ARCHITECTURE_AND_SYSTEM_DESIGN
 ## Phase 5: Model v2 Alignment (DPO / RLVR & Tool-Use)
 - **Goal:** Upgrade Gemma-3 12B & 4B for native tool-calling, multi-turn trip refinement, and stricter refusal of unverified claims.
 - **Deliverables:**
+  - Agent training strategy and release pipeline documented in [`docs/TRAINING_STRATEGY.md`](TRAINING_STRATEGY.md) (`T0 Freeze evals → T1 Assemble accepted dataset → T2 Conditional mid-train → T3 RAFT SFT → T4 MCP trajectories → T5 DPO ≥1,500 → T6 Optional RLVR/GRPO → T7 Eval gate → T8 Distill 12B→4B → T9 Fuse & GGUF export`).
   - Preference dataset (DPO) penalizing English boilerplate leaks, fabricated UNESCO dates, and ignored opening-hour constraints.
   - RLVR / verifiable reward checks against `planner/validate.py` and `search_geo/` ground truth.
   - Export quantized GGUF builds via `llama.cpp` alongside MLX 8-bit releases.
