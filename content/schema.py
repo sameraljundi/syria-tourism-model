@@ -155,6 +155,7 @@ class RichPlaceContent(BaseModel):
     images: List[PlaceImage] = Field(default_factory=list)
     volatile_facts: List[VolatileFact] = Field(default_factory=list)
     tags: List[str] = Field(default_factory=list)
+    source_urls: List[str] = Field(default_factory=list)
     license: str = Field(default="CC-BY-4.0-Syria-Tourism-Curated")
 
     @field_validator("governorate")

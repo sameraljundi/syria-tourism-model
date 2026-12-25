@@ -1,12 +1,14 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-shell";
-const API_CACHE = "syria-tourism-pwa-v2-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-1-shell";
+const API_CACHE = "syria-tourism-pwa-v2-1-api";
 
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
   "/icon.svg",
   "/static/styles.css",
-  "/static/app.js"
+  "/static/app.js",
+  "/static/offline_sqlite.js",
+  "/static/offline_map.js"
 ];
 
 self.addEventListener("install", (event) => {

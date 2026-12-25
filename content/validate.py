@@ -21,6 +21,15 @@ SYRIA_LON_BOUNDS = (35.6, 42.4)
 _SYRIAN_MOBILE_RE = re.compile(r"(?:\+?963[\s-]?9\d{2}|09\d{2})[\s-]?\d{3}[\s-]?\d{3}")
 # Detect raw HTML/script injection attempts in YAML text
 _UNSAFE_MARKUP_RE = re.compile(r"<\s*script\b|javascript:|on\w+\s*=", re.IGNORECASE)
+_MAX_WEBP_BYTES = 40 * 1024  # 40 KB offline thumbnail budget
+
+
+def _token_jaccard(a: str, b: str) -> float:
+    toks_a = set(re.findall(r"\w+", a.lower()))
+    toks_b = set(re.findall(r"\w+", b.lower()))
+    if not toks_a or not toks_b:
+        return 0.0
+    return len(toks_a & toks_b) / len(toks_a | toks_b)
 
 
 @dataclass
@@ -128,6 +137,23 @@ def validate_content_dir(
             if fact.expires_at < ref_date:
                 report.warnings.append(
                     f"{place.id}.volatile_facts[{fact.fact_id}]: expired on {fact.expires_at.isoformat()}"
+                )
+
+        # Offline WebP thumbnail budget check when local asset exists
+        for img in place.images:
+            candidate = Path(content_dir) / img.path
+            if candidate.exists() and candidate.stat().st_size > _MAX_WEBP_BYTES:
+                report.errors.append(
+                    f"{place.id}.images[{img.path}]: exceeds 40 KB offline budget ({candidate.stat().st_size} bytes)"
+                )
+
+    # Near-duplicate description detection across places
+    for i in range(len(places)):
+        for j in range(i + 1, len(places)):
+            sim = _token_jaccard(places[i].stories.msa, places[j].stories.msa)
+            if sim >= 0.85:
+                report.warnings.append(
+                    f"Near-duplicate MSA story ({sim:.2f}): {places[i].id} <-> {places[j].id}"
                 )
 
     seen_tour_ids: Dict[str, str] = {}

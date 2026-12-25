@@ -1,14 +1,23 @@
-/* Syria Tourism AI v2 — Offline-First PWA Client (IndexedDB + Service Worker) */
+/* Syria Tourism AI v2.1 — Offline-First PWA Client (IndexedDB + Offline SQLite/GeoJSON + Vector Map + RAG Chat/Voice) */
+
+import { OfflinePackEngine } from "./offline_sqlite.js";
+import { renderOfflineVectorMap } from "./offline_map.js";
 
 const I18N = {
   ar: {
     appTitle: "دليل سوريا السياحي الذكي",
     appSubtitle: "يعمل دون إنترنت · لهجات سورية · تخطيط رحلات · لبيك 011137",
-    tabExplore: "استكشف",
+    tabChat: "المساعد الذكي",
+    tabExplore: "استكشف والخريطة",
     tabTours: "جولات مشي",
     tabPlanner: "مخطط الرحلة",
     tabLocal: "إقامة ومبادرات",
     tabSafety: "لبيك وتدقيق الفواتير",
+    chatHeading: "المساعد السياحي الذكي (RAG + اللهجات السورية)",
+    voiceBtn: "تسجيل صوتي",
+    sendBtn: "إرسال",
+    syncPackBtn: "تحميل أوفلاين",
+    mapHeading: "خريطة سوريا التفاعلية (تعمل دون إنترنت)",
     searchHeading: "ابحث في المعالم السورية (عربي / لهجة / English)",
     searchLabel: "كلمة البحث",
     govLabel: "المحافظة",
@@ -46,11 +55,17 @@ const I18N = {
   en: {
     appTitle: "Syria Tourism AI Guide",
     appSubtitle: "Offline-First · Syrian Dialects · Trip Planner · Labbaik 011137",
-    tabExplore: "Explore",
+    tabChat: "AI Guide",
+    tabExplore: "Explore & Map",
     tabTours: "Walking Tours",
     tabPlanner: "Trip Planner",
     tabLocal: "Stays & Local",
     tabSafety: "Labbaik & Audit",
+    chatHeading: "AI Tourism Guide (Offline RAG + Syrian Dialects)",
+    voiceBtn: "Voice Note",
+    sendBtn: "Send",
+    syncPackBtn: "Download Offline",
+    mapHeading: "Interactive Syria Map (Offline Vector)",
     searchHeading: "Search Syrian Landmarks (Arabic / Dialect / English)",
     searchLabel: "Keyword",
     govLabel: "Governorate",
@@ -92,7 +107,7 @@ let lastPlan = null;
 
 // ---------------- IndexedDB Offline Store ----------------
 const DB_NAME = "syria-tourism-offline-db";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 function openOfflineDB() {
   return new Promise((resolve, reject) => {
@@ -105,8 +120,21 @@ function openOfflineDB() {
       if (!db.objectStoreNames.contains("outbox")) {
         db.createObjectStore("outbox", { keyPath: "id" });
       }
+      if (!db.objectStoreNames.contains("binary_packs")) {
+        db.createObjectStore("binary_packs", { keyPath: "id" });
+      }
     };
     req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGet(storeName, key) {
+  const db = await openOfflineDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, "readonly");
+    const req = tx.objectStore(storeName).get(key);
+    req.onsuccess = () => resolve(req.result || null);
     req.onerror = () => reject(req.error);
   });
 }
@@ -191,6 +219,186 @@ async function fetchJSON(url, options) {
   return res.json();
 }
 
+const offlinePack = new OfflinePackEngine(idbPut, idbGet);
+let activeRecorder = null;
+let recordedChunks = [];
+
+function appendChatBubble(role, text, sources = []) {
+  const box = document.getElementById("chatMessages");
+  if (!box) return null;
+  const div = document.createElement("div");
+  div.className = `chat-bubble ${role}`;
+  div.textContent = text;
+  if (sources && sources.length) {
+    const srcWrap = document.createElement("div");
+    srcWrap.className = "chat-sources";
+    sources.forEach((s) => {
+      const span = document.createElement("span");
+      span.className = "badge";
+      span.textContent = `${s.name_ar || s.name_en} (${s.governorate || ""})`;
+      srcWrap.appendChild(span);
+    });
+    div.appendChild(srcWrap);
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+async function sendChatMessage(overrideText = null) {
+  const input = document.getElementById("chatInput");
+  const message = (overrideText !== null ? overrideText : input.value).trim();
+  const dialect = document.getElementById("chatDialect").value;
+  if (!message) return;
+  if (overrideText === null) input.value = "";
+  appendChatBubble("user", message);
+  const botBubble = appendChatBubble("bot", "...");
+
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, dialect, stream: true })
+    });
+    if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+    let fullText = "";
+    let metaSources = [];
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() || "";
+      for (const chunk of parts) {
+        const line = chunk.trim();
+        if (!line.startsWith("data:")) continue;
+        const evt = JSON.parse(line.slice(5).trim());
+        if (evt.type === "meta") {
+          metaSources = evt.sources || [];
+          const badge = document.getElementById("chatModeBadge");
+          if (badge) badge.textContent = evt.mode || "RAG Offline";
+        } else if (evt.type === "token") {
+          fullText += evt.text;
+          botBubble.textContent = fullText;
+        }
+      }
+    }
+    if (metaSources.length) {
+      const srcWrap = document.createElement("div");
+      srcWrap.className = "chat-sources";
+      metaSources.forEach((s) => {
+        const span = document.createElement("span");
+        span.className = "badge";
+        span.textContent = `${s.name_ar || s.name_en} (${s.governorate || ""})`;
+        srcWrap.appendChild(span);
+      });
+      botBubble.appendChild(srcWrap);
+    }
+  } catch {
+    // True serverless offline fallback via IndexedDB / sqlite-wasm pack
+    const local = offlinePack.searchPlaces({ q: message, limit: 3 });
+    if (local.results.length) {
+      const lines = local.results.map((r) => `• ${r.name_ar} (${r.governorate_ar})`);
+      botBubble.textContent = `دون إنترنت (${local.source}):\n${lines.join("\n")}`;
+    } else {
+      botBubble.textContent = "أنت الآن دون إنترنت ولم تتطابق النتيجة محلياً. اضغط 'تحميل أوفلاين' لتخزين القاعدة الكاملة.";
+    }
+  }
+}
+
+async function toggleVoiceRecording() {
+  const btn = document.getElementById("voiceRecordBtn");
+  if (activeRecorder && activeRecorder.state === "recording") {
+    activeRecorder.stop();
+    btn.classList.remove("recording");
+    btn.textContent = currentLang === "ar" ? "تسجيل صوتي" : "Voice Note";
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    appendChatBubble("bot", "المتصفح لا يدعم تسجيل الميكروفون؛ اكتب سؤالك في المربع.");
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recordedChunks = [];
+    activeRecorder = new MediaRecorder(stream);
+    activeRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+    };
+    activeRecorder.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(recordedChunks, { type: "audio/webm" });
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const b64 = String(reader.result || "").split(",")[1] || "";
+        const dialect = document.getElementById("chatDialect").value;
+        try {
+          const res = await fetchJSON("/api/voice", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              audio_base64: b64,
+              audio_ext: ".webm",
+              dialect,
+              synthesize_audio: true
+            })
+          });
+          if (res.transcript) appendChatBubble("user", `🎤 ${res.transcript}`);
+          appendChatBubble("bot", res.reply || "", res.sources || []);
+          if (res.audio_reply_url) {
+            const wrap = document.getElementById("chatAudioWrap");
+            const player = document.getElementById("chatAudioPlayer");
+            if (wrap && player) {
+              player.src = res.audio_reply_url;
+              wrap.style.display = "block";
+            }
+          }
+        } catch {
+          appendChatBubble("bot", "تعذر إرسال الملاحظة الصوتية حالياً (أنت دون إنترنت).");
+        }
+      };
+      reader.readAsDataURL(blob);
+    };
+    activeRecorder.start();
+    btn.classList.add("recording");
+    btn.textContent = currentLang === "ar" ? "إيقاف وإرسال" : "Stop & Send";
+  } catch {
+    appendChatBubble("bot", "يرجى السماح بالوصول إلى الميكروفون لإرسال ملاحظة صوتية.");
+  }
+}
+
+async function syncOfflinePackUI() {
+  const pill = document.getElementById("packStatus");
+  try {
+    const info = await offlinePack.syncOfflinePack();
+    pill.textContent = `Offline: ${info.placesCount} (${info.mode})`;
+    if (offlinePack.geojson) {
+      renderOfflineVectorMap(document.getElementById("offlineMapContainer"), offlinePack.geojson);
+    }
+  } catch {
+    pill.textContent = `Pack: ${offlinePack.mode}`;
+  }
+}
+
+async function loadOfflineMap() {
+  const container = document.getElementById("offlineMapContainer");
+  if (!container) return;
+  try {
+    const geo = await fetchJSON("/api/map/geojson");
+    offlinePack.geojson = geo;
+    await idbPut("binary_packs", { id: "map_geojson", updatedAt: new Date().toISOString(), data: geo });
+    renderOfflineVectorMap(container, geo);
+  } catch {
+    if (offlinePack.geojson) {
+      renderOfflineVectorMap(container, offlinePack.geojson);
+    }
+  }
+}
+
 async function loadPackInfo() {
   try {
     const manifest = await fetchJSON("/api/pack/manifest");
@@ -236,7 +444,22 @@ async function runSearch() {
       })
       .join("");
   } catch {
-    container.innerHTML = `<p class="muted">تعذّر الاتصال مؤقتاً — جرب استعلاماً محفوظاً.</p>`;
+    const local = offlinePack.searchPlaces({ q, governorate: gov, unescoOnly: unesco, limit: 12 });
+    if (local.results.length) {
+      container.innerHTML =
+        `<p class="muted">Offline local results (${escapeHtml(local.source)})</p>` +
+        local.results
+          .map(
+            (p) => `
+          <div class="item-card">
+            <h3>${escapeHtml(p.name_ar)} — <span class="muted">${escapeHtml(p.name_en)}</span></h3>
+            <span class="badge">${escapeHtml(p.governorate_ar || p.governorate_en)}</span>
+          </div>`
+          )
+          .join("");
+    } else {
+      container.innerHTML = `<p class="muted">تعذّر الاتصال مؤقتاً — اضغط 'تحميل أوفلاين' لتخزين القاعدة.</p>`;
+    }
   }
 }
 
@@ -641,6 +864,12 @@ function boot() {
     applyLanguage(currentLang === "ar" ? "en" : "ar");
   });
   document.getElementById("searchBtn").addEventListener("click", runSearch);
+  document.getElementById("chatSendBtn").addEventListener("click", () => sendChatMessage());
+  document.getElementById("chatInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") sendChatMessage();
+  });
+  document.getElementById("voiceRecordBtn").addEventListener("click", toggleVoiceRecording);
+  document.getElementById("syncOfflinePackBtn").addEventListener("click", syncOfflinePackUI);
   document.getElementById("planTripBtn").addEventListener("click", buildPlan);
   document.getElementById("staySearchBtn").addEventListener("click", loadStays);
   document.getElementById("initSearchBtn").addEventListener("click", loadInitiatives);
@@ -656,6 +885,9 @@ function boot() {
   window.addEventListener("offline", updateNetworkBadge);
 
   applyLanguage("ar");
+  offlinePack.hydrateFromCache().then(() => {
+    loadOfflineMap();
+  });
   loadPackInfo();
   runSearch();
   loadRichPlaces();

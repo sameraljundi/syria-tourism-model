@@ -6,13 +6,15 @@ All routes work 100% deterministically offline without requiring a live LLM runt
 
 from __future__ import annotations
 
+import base64
 import json
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -34,6 +36,7 @@ from planner import (
     validate_itinerary,
 )
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
+from web.chat_service import DEFAULT_AUDIO_SAMPLES_DIR, DIALECT_LABELS, SyriaChatService
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 PWA_DIR = Path(__file__).resolve().parent / "pwa"
@@ -68,6 +71,26 @@ class ExportPlanBody(BaseModel):
     plan: TripPlan
 
 
+class ChatRequestBody(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    dialect: str = Field(default="damascene")
+    lat: Optional[float] = Field(default=None, ge=32.0, le=37.6)
+    lon: Optional[float] = Field(default=None, ge=35.4, le=42.5)
+    top_k: int = Field(default=4, ge=1, le=10)
+    stream: bool = Field(default=False)
+
+
+class VoiceRequestBody(BaseModel):
+    text: Optional[str] = Field(default=None, max_length=1500)
+    audio_base64: Optional[str] = None
+    audio_ext: str = Field(default=".ogg", pattern=r"^\.(ogg|wav|m4a|mp3|webm)$")
+    dialect: str = Field(default="damascene")
+    lat: Optional[float] = Field(default=None, ge=32.0, le=37.6)
+    lon: Optional[float] = Field(default=None, ge=35.4, le=42.5)
+    synthesize_audio: bool = Field(default=False)
+    live_asr: bool = Field(default=False)
+
+
 def create_app(
     db_path: Path | str = DEFAULT_DB_PATH,
     content_dir: Path | str = DEFAULT_CONTENT_DIR,
@@ -83,6 +106,8 @@ def create_app(
 
     bridge = SyriaDataBridge(sqlite_path=resolved_db, outbox_db_path=outbox_db_path)
     planner = JourneyPlanner(db_path=resolved_db, content_dir=resolved_content)
+    chat_service = SyriaChatService(db_path=resolved_db)
+    pmtiles_path = resolved_pack / "syria.pmtiles"
     outbox = bridge.outbox_store if hasattr(bridge, "outbox_store") else (
         ComplaintsOutboxStore(db_path=outbox_db_path) if outbox_db_path else None
     )
@@ -148,6 +173,194 @@ def create_app(
             path=zst_path,
             media_type="application/zstd",
             filename=zst_path.name,
+        )
+
+    @app.get("/api/pack/sqlite")
+    def download_raw_sqlite() -> FileResponse:
+        if not resolved_db.exists():
+            raise HTTPException(status_code=404, detail="Offline SQLite database not found")
+        return FileResponse(
+            path=resolved_db,
+            media_type="application/x-sqlite3",
+            filename=resolved_db.name,
+            headers={"Cache-Control": "public, max-age=3600"},
+        )
+
+    # ------------------------------------------------------------------
+    # AI Guide Chat, Voice Notes & Offline GeoJSON / PMTiles Map
+    # ------------------------------------------------------------------
+    @app.get("/api/chat/dialects")
+    def list_chat_dialects() -> Dict[str, Any]:
+        return {
+            "dialects": [{"id": k, "label": v} for k, v in DIALECT_LABELS.items()],
+            "llm_enabled": chat_service.enable_llm,
+            "tier": chat_service.tier,
+        }
+
+    @app.post("/api/chat")
+    def chat_endpoint(body: ChatRequestBody) -> Response:
+        if body.stream:
+            return StreamingResponse(
+                chat_service.stream_sse(
+                    message=body.message,
+                    dialect=body.dialect,
+                    lat=body.lat,
+                    lon=body.lon,
+                    top_k=body.top_k,
+                ),
+                media_type="text/event-stream",
+                headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            )
+        result = chat_service.reply(
+            message=body.message,
+            dialect=body.dialect,
+            lat=body.lat,
+            lon=body.lon,
+            top_k=body.top_k,
+        )
+        return JSONResponse(content=result)
+
+    @app.post("/api/voice")
+    def voice_endpoint(body: VoiceRequestBody) -> Dict[str, Any]:
+        transcript = (body.text or "").strip()
+        asr_info: Dict[str, Any] = {}
+        if not transcript and body.audio_base64:
+            try:
+                raw_audio = base64.b64decode(body.audio_base64, validate=True)
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail=f"Invalid base64 audio payload: {exc}")
+            with tempfile.NamedTemporaryFile(suffix=body.audio_ext, delete=False) as tmp:
+                tmp.write(raw_audio)
+                tmp_path = Path(tmp.name)
+            try:
+                asr_info = chat_service.transcribe_audio_note(tmp_path, live_asr=body.live_asr)
+                transcript = str(asr_info.get("transcript", "")).strip()
+            finally:
+                tmp_path.unlink(missing_ok=True)
+
+        if not transcript:
+            return {
+                "transcript": "",
+                "reply": "لم يتم التقاط نص صوتي واضح. اكتب سؤالك أو أرسل تسجيلاً صوتياً أوضح.",
+                "mode": "asr_empty",
+                "sources": [],
+                "asr": asr_info,
+                "audio_reply_url": None,
+            }
+
+        chat_res = chat_service.reply(
+            message=transcript,
+            dialect=body.dialect,
+            lat=body.lat,
+            lon=body.lon,
+            top_k=4,
+        )
+        audio_reply_url: Optional[str] = None
+        if body.synthesize_audio:
+            DEFAULT_AUDIO_SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
+            out_file = DEFAULT_AUDIO_SAMPLES_DIR / "last_pwa_reply.ogg"
+            tts_info = chat_service.synthesize_voice_reply(chat_res["reply"], out_file)
+            if tts_info:
+                audio_reply_url = f"/api/voice/sample/{tts_info['filename']}"
+
+        return {
+            "transcript": transcript,
+            "asr": asr_info,
+            **chat_res,
+            "audio_reply_url": audio_reply_url,
+        }
+
+    @app.get("/api/voice/sample/{filename}")
+    def serve_voice_sample(filename: str) -> FileResponse:
+        safe_name = Path(filename).name
+        if safe_name != filename or not safe_name.endswith((".ogg", ".wav")):
+            raise HTTPException(status_code=400, detail="Invalid audio filename")
+        target = DEFAULT_AUDIO_SAMPLES_DIR / safe_name
+        if not target.exists():
+            raise HTTPException(status_code=404, detail="Audio sample not found")
+        media = "audio/ogg" if safe_name.endswith(".ogg") else "audio/wav"
+        return FileResponse(path=target, media_type=media, filename=safe_name)
+
+    @app.get("/api/map/geojson")
+    def get_map_geojson() -> Dict[str, Any]:
+        features: List[Dict[str, Any]] = []
+        if resolved_db.exists():
+            with SyriaOfflineSearchDB(resolved_db) as db:
+                for p in db.search_places(query="", limit=150):
+                    if p.get("lat") is None or p.get("lon") is None:
+                        continue
+                    features.append(
+                        {
+                            "type": "Feature",
+                            "geometry": {"type": "Point", "coordinates": [float(p["lon"]), float(p["lat"])]},
+                            "properties": {
+                                "kind": "place",
+                                "slug": p.get("slug", ""),
+                                "name_ar": p.get("name_ar", ""),
+                                "name_en": p.get("name_en", ""),
+                                "governorate": p.get("governorate_en") or p.get("governorate_ar") or "",
+                                "category": p.get("category", ""),
+                                "unesco_status": p.get("unesco_status", "none"),
+                            },
+                        }
+                    )
+        if resolved_content.exists():
+            _, tours, _ = load_content_dir(resolved_content)
+            for tour in tours:
+                coords = [[float(s.lon), float(s.lat)] for s in sorted(tour.stops, key=lambda x: x.order)]
+                if len(coords) >= 2:
+                    features.append(
+                        {
+                            "type": "Feature",
+                            "geometry": {"type": "LineString", "coordinates": coords},
+                            "properties": {
+                                "kind": "walking_tour",
+                                "id": tour.id,
+                                "title_ar": tour.title_ar,
+                                "title_en": tour.title_en,
+                                "governorate": tour.governorate,
+                            },
+                        }
+                    )
+        return {
+            "type": "FeatureCollection",
+            "pmtiles_available": pmtiles_path.exists(),
+            "pmtiles_url": "/api/map/syria.pmtiles" if pmtiles_path.exists() else None,
+            "features": features,
+        }
+
+    @app.get("/api/map/syria.pmtiles")
+    def serve_pmtiles(request: Request) -> Response:
+        if not pmtiles_path.exists():
+            raise HTTPException(
+                status_code=404,
+                detail="Offline syria.pmtiles extract not bundled yet; using GeoJSON vector fallback.",
+            )
+        file_size = pmtiles_path.stat().st_size
+        range_header = request.headers.get("range")
+        if range_header and range_header.startswith("bytes="):
+            start_s, _, end_s = range_header[6:].partition("-")
+            start = int(start_s) if start_s else 0
+            end = int(end_s) if end_s else file_size - 1
+            end = min(end, file_size - 1)
+            length = max(0, end - start + 1)
+            with pmtiles_path.open("rb") as fh:
+                fh.seek(start)
+                data = fh.read(length)
+            return Response(
+                content=data,
+                status_code=206,
+                media_type="application/octet-stream",
+                headers={
+                    "Accept-Ranges": "bytes",
+                    "Content-Range": f"bytes {start}-{end}/{file_size}",
+                    "Content-Length": str(len(data)),
+                },
+            )
+        return FileResponse(
+            path=pmtiles_path,
+            media_type="application/octet-stream",
+            headers={"Accept-Ranges": "bytes"},
         )
 
     # ------------------------------------------------------------------

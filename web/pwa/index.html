@@ -22,6 +22,7 @@
       <div class="status-bar">
         <span id="netStatus" class="pill online">متصل</span>
         <span id="packStatus" class="pill">الحزمة: ...</span>
+        <button id="syncOfflinePackBtn" class="btn-ghost" type="button" data-i18n="syncPackBtn">تحميل أوفلاين</button>
         <span id="outboxBadge" class="pill">صندوق لبيك: 0</span>
         <button id="langToggle" class="btn-ghost" type="button">EN</button>
       </div>
@@ -29,7 +30,8 @@
   </header>
 
   <nav class="nav-tabs" aria-label="Main navigation">
-    <button class="tab-btn active" data-tab="explore" data-i18n="tabExplore">استكشف</button>
+    <button class="tab-btn active" data-tab="chat" data-i18n="tabChat">المساعد الذكي</button>
+    <button class="tab-btn" data-tab="explore" data-i18n="tabExplore">استكشف والخريطة</button>
     <button class="tab-btn" data-tab="tours" data-i18n="tabTours">جولات مشي</button>
     <button class="tab-btn" data-tab="planner" data-i18n="tabPlanner">مخطط الرحلة</button>
     <button class="tab-btn" data-tab="local" data-i18n="tabLocal">إقامة ومبادرات</button>
@@ -37,8 +39,43 @@
   </nav>
 
   <main class="container">
-    <!-- TAB 1: EXPLORE -->
-    <section id="tab-explore" class="panel active">
+    <!-- TAB 0: AI GUIDE CHAT & VOICE -->
+    <section id="tab-chat" class="panel active">
+      <div class="card">
+        <div class="chat-header">
+          <h2 style="margin:0;" data-i18n="chatHeading">المساعد السياحي الذكي (RAG + اللهجات السورية)</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span id="chatModeBadge" class="badge">RAG Offline</span>
+            <select id="chatDialect" aria-label="Dialect">
+              <option value="damascene" selected>شامي / دمشقي</option>
+              <option value="aleppine">حلبي</option>
+              <option value="coastal">ساحلي</option>
+              <option value="central">حمصي / حموي</option>
+              <option value="southern">حوراني / جنوبي</option>
+              <option value="eastern">شرقي / فراتي</option>
+              <option value="msa">العربية الفصحى</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-bubble bot">
+            أهلاً وسهلاً فيك بدليل سوريا السياحي الذكي! اسألني عن المعالم، اليونسكو، المسارات، أو شكاوى لبيك (011137) بالعربي أو بأي لهجة سورية أو بالإنجليزي.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="مثال: هل معلولا على لائحة اليونسكو الدائمة؟ أو شو رقم لبيك؟" />
+          <button id="voiceRecordBtn" class="btn btn-secondary" type="button" data-i18n="voiceBtn">تسجيل صوتي</button>
+          <button id="chatSendBtn" class="btn" type="button" data-i18n="sendBtn">إرسال</button>
+        </div>
+        <div id="chatAudioWrap" style="margin-top:8px; display:none;">
+          <audio id="chatAudioPlayer" controls style="width:100%;"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: EXPLORE & OFFLINE MAP -->
+    <section id="tab-explore" class="panel">
       <div class="card">
         <h2 data-i18n="searchHeading">ابحث في المعالم السورية (عربي / لهجة / English)</h2>
         <div class="form-row">
@@ -69,6 +106,11 @@
           <button id="searchBtn" class="btn" type="button" data-i18n="searchBtn">بحث</button>
         </div>
         <div id="searchResults"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="mapHeading">خريطة سوريا التفاعلية (تعمل دون إنترنت)</h2>
+        <div id="offlineMapContainer"></div>
       </div>
 
       <div class="card">

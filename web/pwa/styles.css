@@ -317,3 +317,127 @@ pre.mono-box {
   direction: ltr;
   text-align: left;
 }
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chat-messages {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 220px;
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chat-bubble {
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  font-size: 0.93rem;
+}
+
+.chat-bubble.user {
+  align-self: flex-start;
+  background: var(--primary);
+  color: #fffdf8;
+}
+
+.chat-bubble.bot {
+  align-self: flex-end;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chat-input-row input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.chat-sources {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.offline-map-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.map-legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-inline-end: 4px;
+}
+
+.syria-map-svg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.map-pin {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.map-pin:hover {
+  stroke: #143d33;
+  stroke-width: 2.2;
+}
+
+.map-popup {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+}
+
+.map-om-link {
+  display: inline-block;
+  margin-inline-start: 8px;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#voiceRecordBtn.recording {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}

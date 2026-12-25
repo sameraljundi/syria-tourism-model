@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import inspect
 import json
+import os
+import time
+from collections import defaultdict, deque
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Deque, Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -46,12 +50,62 @@ async def _call_tool(name: str, arguments: Dict[str, Any]) -> Any:
     return res
 
 
-def create_mcp_http_app() -> FastAPI:
-    """Create a FastAPI app serving the Syria Tourism MCP tools and A2A card over HTTP/SSE."""
+def create_mcp_http_app(
+    api_key: Optional[str] = None,
+    rate_limit_per_min: Optional[int] = None,
+) -> FastAPI:
+    """Create a FastAPI app serving the Syria Tourism MCP tools and A2A card over HTTP/SSE.
+
+    Security:
+    - When `api_key` (or env `MCP_API_KEY`) is set, `/mcp/tools`, `/mcp/call`, and `/mcp/sse`
+      require `Authorization: Bearer <api_key>` verified via constant-time `hmac.compare_digest`.
+    - Sliding-window per-client IP rate limiting (`MCP_RATE_LIMIT_PER_MIN`, default 120/min).
+    """
+    configured_key = api_key if api_key is not None else os.getenv("MCP_API_KEY", "").strip()
+    limit_rpm = (
+        int(rate_limit_per_min)
+        if rate_limit_per_min is not None
+        else int(os.getenv("MCP_RATE_LIMIT_PER_MIN", "120"))
+    )
+    hits: Dict[str, Deque[float]] = defaultdict(deque)
+
     app = FastAPI(
         title="Syria Tourism MCP HTTP/SSE Gateway",
         version=SERVER_VERSION,
     )
+
+    @app.middleware("http")
+    async def auth_and_rate_limit(request: Request, call_next):
+        path = request.url.path
+        if path in ("/mcp/health", "/.well-known/agent.json"):
+            return await call_next(request)
+
+        # Sliding-window rate limit per client IP
+        if limit_rpm > 0:
+            client_ip = (request.client.host if request.client else "unknown")
+            now = time.monotonic()
+            bucket = hits[client_ip]
+            while bucket and now - bucket[0] > 60.0:
+                bucket.popleft()
+            if len(bucket) >= limit_rpm:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Rate limit exceeded; retry in a minute."},
+                )
+            bucket.append(now)
+
+        # Optional Bearer API key authentication
+        if configured_key:
+            auth_header = request.headers.get("authorization", "")
+            scheme, _, token = auth_header.partition(" ")
+            if scheme.lower() != "bearer" or not hmac.compare_digest(token.strip(), configured_key):
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Missing or invalid Bearer API key."},
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
+
+        return await call_next(request)
 
     @app.get("/mcp/health")
     async def mcp_health() -> Dict[str, Any]:
