@@ -10,3 +10,7 @@ outputs/manual_50q/
 
 # Large offline map vector tile archives (regenerate via pmtiles extract)
 data/offline_pack/*.pmtiles
+
+# Raw multi-MB Google Drive curation staging downloads (keep README.md tracked)
+data/content/staging/*
+!data/content/staging/README.md

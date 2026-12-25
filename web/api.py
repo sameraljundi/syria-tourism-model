@@ -441,6 +441,39 @@ def create_app(
     def get_ecosystem(category: str = Query(default="all")) -> Dict[str, Any]:
         return bridge.get_ecosystem_links(category=category)
 
+    @app.get("/api/transit/cities")
+    def list_city_transit() -> Dict[str, Any]:
+        transit_path = ROOT_DIR / "data" / "registry" / "syrian_zone_city_transit.json"
+        if not transit_path.exists():
+            return {"source": "syrian.zone", "city_count": 0, "route_count": 0, "cities": []}
+        data = json.loads(transit_path.read_text(encoding="utf-8"))
+        return {
+            "source": data["source"],
+            "source_url": data["source_url"],
+            "license_note": data["license_note"],
+            "city_count": data["city_count"],
+            "route_count": data["route_count"],
+            "cities": data["cities"],
+        }
+
+    @app.get("/api/transit/city/{city_id}")
+    def get_city_transit_routes(city_id: str) -> Dict[str, Any]:
+        transit_path = ROOT_DIR / "data" / "registry" / "syrian_zone_city_transit.json"
+        if not transit_path.exists():
+            raise HTTPException(status_code=404, detail="City transit registry not found")
+        data = json.loads(transit_path.read_text(encoding="utf-8"))
+        cid = city_id.strip().lower()
+        routes = [r for r in data.get("routes", []) if r.get("city_id") == cid]
+        if not routes:
+            raise HTTPException(status_code=404, detail=f"No transit routes found for city '{city_id}'")
+        return {
+            "source": data["source"],
+            "source_url": data["source_url"],
+            "city_id": cid,
+            "count": len(routes),
+            "routes": routes,
+        }
+
     @app.get("/api/heritage/verify")
     def verify_heritage(entity: str = Query(..., min_length=1)) -> Dict[str, Any]:
         return bridge.verify_heritage_fact(entity_name=entity)

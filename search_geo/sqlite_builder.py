@@ -2483,6 +2483,42 @@ def build_offline_sqlite_db(
                 all_places.append(accepted)
                 existing_slugs.add(accepted["slug"])
 
+        # Merge attributed nationwide places pack (curated_v2 + syrian.zone + Pleiades CC-BY)
+        nw_path = REPO_ROOT / "data" / "registry" / "nationwide_places_pack.json"
+        if nw_path.exists():
+            nw_data = json.loads(nw_path.read_text(encoding="utf-8"))
+            for np_rec in nw_data.get("places", []):
+                slug = np_rec.get("slug", "")
+                gid = np_rec.get("governorate_id", "")
+                if not slug or slug in existing_slugs or gid not in gov_lookup:
+                    continue
+                src_label = np_rec.get("source", "open_source")
+                all_places.append(
+                    {
+                        "slug": slug,
+                        "governorate_id": gid,
+                        "city_ar": np_rec.get("city_ar", gid),
+                        "category": np_rec.get("category", "landmark"),
+                        "unesco_status": np_rec.get("unesco_status", "none"),
+                        "unesco_year": None,
+                        "unesco_id": np_rec.get("unesco_id"),
+                        "name_ar": np_rec.get("name_ar", ""),
+                        "name_en": np_rec.get("name_en", ""),
+                        "name_fr": np_rec.get("name_en", ""),
+                        "name_tr": np_rec.get("name_en", ""),
+                        "aliases_ar": f"{src_label}",
+                        "lat": float(np_rec["lat"]),
+                        "lon": float(np_rec["lon"]),
+                        "trust_tier": f"SOURCE_{src_label.upper().replace('.', '_')}",
+                        "summary_ar": np_rec.get("summary_ar", ""),
+                        "summary_en": np_rec.get("summary_en", ""),
+                        "access_notes_ar": f"المصدر: {src_label}" + (
+                            f" ({np_rec['source_url']})" if np_rec.get("source_url") else ""
+                        ),
+                    }
+                )
+                existing_slugs.add(slug)
+
         for place in all_places:
             lat = float(place["lat"])
             lon = float(place["lon"])
