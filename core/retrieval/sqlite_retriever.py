@@ -941,7 +941,11 @@ def retrieve_for_frame(
         if intent == "dining_discovery":
             # 0. Evidence-based V2.3 ranked picks (high/medium confidence only, excludes Quneitra / held_conflict!)
             try:
-                clauses = ["confidence IN ('high', 'medium')", "governorate_id != 'quneitra'", "surface_policy NOT IN ('ref_only', 'suppress', 'held_conflict')"]
+                clauses = [
+                    "confidence IN ('high', 'medium')",
+                    "governorate_id != 'quneitra'",
+                    "surface_policy IN ('eligible_top5', 'show_with_disclaimer_[تحقّق محلياً]')",
+                ]
                 params_rk: List[Any] = []
                 if frame.governorate_ids:
                     ph = ", ".join("?" for _ in frame.governorate_ids)

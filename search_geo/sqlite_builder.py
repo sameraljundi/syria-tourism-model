@@ -4422,6 +4422,8 @@ def build_offline_sqlite_db(
                 for e in lst.get("entries", []):
                     raw_g = str(e.get("governorate") or "")
                     gid = _gov_to_id.get(raw_g, raw_g.lower().replace("-", "_").replace(" ", "_"))
+                    conf_raw = e.get("confidence")
+                    conf_level = str(conf_raw.get("level") if isinstance(conf_raw, dict) else (conf_raw or "low"))
                     conn.execute(
                         """
                         INSERT INTO evidence_rankings (
@@ -4441,7 +4443,7 @@ def build_offline_sqlite_db(
                             float(e.get("score") or 0.0),
                             e.get("rating_bayes"),
                             e.get("n_reviews"),
-                            str(e.get("confidence") or "low"),
+                            conf_level,
                             str(e.get("surface_policy") or ""),
                             str(e.get("open_status") or ""),
                             1 if e.get("double_check") else 0,
