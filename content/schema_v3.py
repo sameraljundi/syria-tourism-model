@@ -166,3 +166,64 @@ class CulturalMusicEventRecord(BaseV3Record):
     smoke_free_options: Optional[bool] = None
     live_announcement_url: Optional[str] = None
 
+
+CrowdLevel = Literal["quiet", "moderate", "busy", "peak_crowded"]
+
+
+class DayCrowdWindows(BaseModel):
+    morning: CrowdLevel = "moderate"
+    midday: CrowdLevel = "moderate"
+    sunset_evening: CrowdLevel = "busy"
+    late_night: CrowdLevel = "quiet"
+
+
+class DemographicSignalNote(BaseModel):
+    """Anonymized, original paraphrased consensus tagged by platform demographic lens."""
+
+    platform: Literal["facebook", "instagram", "telegram", "youtube", "tiktok", "x", "google_maps_api", "first_party_pwa"]
+    cohort: Literal[
+        "local_families_30_55",
+        "urban_youth_18_32",
+        "gen_z_16_28",
+        "commuters_and_locals",
+        "diaspora_and_travelers",
+        "outdoor_collectives",
+        "mixed_general",
+    ]
+    sentiment: Literal["positive", "mixed", "caution"]
+    consensus_ar: str = Field(..., min_length=10)
+    consensus_en: str = Field(..., min_length=10)
+    bias_warning: str = ""
+
+
+class CrowdAndSentimentOverlayRecord(BaseModel):
+    """Offline-friendly temporal crowd & demographic-weighted sentiment overlay (Batch P4)."""
+
+    id: str = Field(..., pattern=r"^[a-zA-Z0-9_-]+$")
+    target_table: Literal["places", "culinary_districts", "evening_zones", "stays_v2", "faith_sites", "activities"]
+    target_id: str = Field(..., min_length=2)
+    governorate: str
+    region_cluster: str
+    osm_id: Optional[str] = None
+    google_place_id: Optional[str] = None
+    weekday: DayCrowdWindows = Field(default_factory=DayCrowdWindows)
+    weekend_thu_fri: DayCrowdWindows = Field(default_factory=DayCrowdWindows)
+    seasonal_shift_ar: str = ""
+    seasonal_shift_en: str = ""
+    demographic_signals: List[DemographicSignalNote] = Field(default_factory=list)
+    confidence: Literal["low", "medium", "high"] = "medium"
+    verification_status: str = Field(default="needs_field_check")
+    verified_at: Optional[date] = None
+    expires_at: Optional[date] = None
+
+    @field_validator("governorate")
+    @classmethod
+    def _val_gov(cls, v: str) -> str:
+        return _check_gov(v)
+
+    @field_validator("region_cluster")
+    @classmethod
+    def _val_reg(cls, v: str) -> str:
+        return _check_region(v)
+
+
