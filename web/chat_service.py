@@ -110,7 +110,7 @@ class SyriaChatService:
                 ],
                 "temperature": 0.15,
                 "top_p": 0.85,
-                "max_tokens": 420,
+                "max_tokens": 200,
             }
         ).encode("utf-8")
         req = urllib.request.Request(
@@ -119,7 +119,7 @@ class SyriaChatService:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=120) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         content = data["choices"][0]["message"]["content"]
         return _strip_meta_citations(str(content))
