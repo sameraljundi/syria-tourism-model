@@ -338,6 +338,7 @@ class SyriaChatService:
             "SAFETY_OVERRIDE",
             "CLARIFICATION_NEEDED",
             "UNKNOWN_NAMED_ENTITY",
+            "CATEGORY_DISTRICT_FALLBACK",
         }
         used_llm = False
         mode = "rag_deterministic"

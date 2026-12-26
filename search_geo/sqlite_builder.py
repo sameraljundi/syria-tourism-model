@@ -2906,6 +2906,26 @@ def build_offline_sqlite_db(
             CREATE INDEX idx_lexicon_cat ON syrian_lexicon(category);
             CREATE INDEX idx_lexicon_gov ON syrian_lexicon(governorate_id);
 
+            CREATE TABLE syrian_street_slang (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                category TEXT NOT NULL,
+                canonical_ar TEXT NOT NULL,
+                literal_gloss_en TEXT NOT NULL DEFAULT '',
+                idiomatic_gloss_en TEXT NOT NULL DEFAULT '',
+                register TEXT NOT NULL DEFAULT 'safe_tourist',
+                generation_cohort TEXT NOT NULL DEFAULT 'all_ages',
+                dialect_cluster TEXT NOT NULL DEFAULT 'nationwide',
+                governorates_json TEXT NOT NULL DEFAULT '[]',
+                example_utterance_ar TEXT NOT NULL DEFAULT '',
+                example_utterance_en TEXT NOT NULL DEFAULT '',
+                variants_json TEXT NOT NULL DEFAULT '[]',
+                verification_status TEXT NOT NULL DEFAULT 'source_verified'
+            );
+
+            CREATE INDEX idx_slang_cat ON syrian_street_slang(category);
+            CREATE INDEX idx_slang_reg ON syrian_street_slang(register);
+
             CREATE VIRTUAL TABLE catalog_fts USING fts5(
                 domain_group UNINDEXED,
                 source_table UNINDEXED,
@@ -4334,6 +4354,42 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 15c. Insert Batch P6 Syrian Street Slang & Colloquialisms (542 entries, 3,291 variants)
+        slang_path = REPO_ROOT / "data" / "registry" / "syrian_street_slang_v1.yaml"
+        if slang_path.exists():
+            slang_data = _yaml.safe_load(slang_path.read_text(encoding="utf-8")) or {}
+            for e in slang_data.get("entries", []):
+                all_vars = (
+                    list(e.get("dialect_variants_ar") or [])
+                    + list(e.get("arabizi_variants") or [])
+                    + list(e.get("stt_error_variants") or [])
+                )
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO syrian_street_slang (
+                        slug, category, canonical_ar, literal_gloss_en, idiomatic_gloss_en,
+                        register, generation_cohort, dialect_cluster, governorates_json,
+                        example_utterance_ar, example_utterance_en, variants_json,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(e.get("id", "")),
+                        str(e.get("category", "")),
+                        str(e.get("canonical_ar", "")),
+                        str(e.get("literal_gloss_en") or ""),
+                        str(e.get("idiomatic_gloss_en") or ""),
+                        str(e.get("register") or "safe_tourist"),
+                        str(e.get("generation_cohort") or "all_ages"),
+                        str(e.get("dialect_cluster") or "nationwide"),
+                        json.dumps(e.get("governorates") or [], ensure_ascii=False),
+                        str(e.get("example_utterance_ar") or ""),
+                        str(e.get("example_utterance_en") or ""),
+                        json.dumps(all_vars, ensure_ascii=False),
+                        str(e.get("verification_status") or "source_verified"),
+                    ),
+                )
+
         # 16. Build unified cross-table catalog_index + catalog_fts across all 20 curated tables
         #     (strictly excludes held social accounts & unverified medical clinics!)
         conn.row_factory = sqlite3.Row
@@ -4666,6 +4722,35 @@ def build_offline_sqlite_db(
                 gov_label=str(rd.get("region_cluster") or "Syria"),
             )
 
+        # syrian_street_slang (542 entries + 3,291 variants — skip avoid_in_formal?)
+        for r in conn.execute("SELECT * FROM syrian_street_slang;").fetchall():
+            rd = dict(r)
+            cat_l = str(rd.get("category") or "")
+            dom = "dining_food" if cat_l == "dining_ordering" else (
+                "transit" if cat_l in ("transit_callouts", "bargaining_pricing") else "heritage_landmark"
+            )
+            vars_list = json.loads(rd.get("variants_json") or "[]")
+            govs_list = json.loads(rd.get("governorates_json") or "[]")
+            raw_g = str(govs_list[0]) if len(govs_list) == 1 else "National"
+            gid = "nationwide" if raw_g.lower() in ("national", "nationwide", "") else _gov_to_id.get(raw_g, raw_g.lower())
+            _index_catalog_row(
+                dom,
+                "syrian_street_slang",
+                str(rd["slug"]),
+                gid,
+                str(rd["canonical_ar"]),
+                str(rd.get("idiomatic_gloss_en") or ""),
+                cat_l,
+                "none",
+                None,
+                None,
+                None,
+                aliases=" ".join(str(v) for v in vars_list),
+                summary_ar=f"{rd.get('example_utterance_ar') or ''} ({rd.get('register')}, {rd.get('generation_cohort')})".strip(),
+                summary_en=str(rd.get("idiomatic_gloss_en") or ""),
+                gov_label=str(rd.get("dialect_cluster") or "Syria"),
+            )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('optimize');")
@@ -4710,6 +4795,7 @@ def build_offline_sqlite_db(
             "catalog_index",
             "catalog_fts",
             "syrian_lexicon",
+            "syrian_street_slang",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])
