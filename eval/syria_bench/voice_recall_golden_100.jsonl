@@ -1,0 +1,100 @@
+{"id": "vr_001", "bucket": "teh_marbuta_stt", "query": "قهوه النوفره", "expected_any": ["النوفرة"], "expected_gov": "damascus"}
+{"id": "vr_002", "bucket": "teh_marbuta_stt", "query": "قلعه حلب", "expected_any": ["قلعة حلب"], "expected_gov": "aleppo"}
+{"id": "vr_003", "bucket": "teh_marbuta_stt", "query": "قلعه جعبر", "expected_any": ["جعبر"], "expected_gov": "raqqa"}
+{"id": "vr_004", "bucket": "teh_marbuta_stt", "query": "قلعه صلاح الدين", "expected_any": ["صلاح الدين"], "expected_gov": "latakia"}
+{"id": "vr_005", "bucket": "teh_marbuta_stt", "query": "قلعه الحصن", "expected_any": ["الحصن"], "expected_gov": "homs"}
+{"id": "vr_006", "bucket": "teh_marbuta_stt", "query": "قلعه المرقب", "expected_any": ["المرقب"], "expected_gov": "tartus"}
+{"id": "vr_007", "bucket": "teh_marbuta_stt", "query": "قلعه سمعان", "expected_any": ["سمعان"], "expected_gov": "aleppo"}
+{"id": "vr_008", "bucket": "teh_marbuta_stt", "query": "قلعه مصياف", "expected_any": ["مصياف"], "expected_gov": "hama"}
+{"id": "vr_009", "bucket": "teh_marbuta_stt", "query": "كراج السومريه", "expected_any": ["السومرية"], "expected_gov": "damascus"}
+{"id": "vr_010", "bucket": "teh_marbuta_stt", "query": "كراج الراموسه", "expected_any": ["الراموسة"], "expected_gov": "aleppo"}
+{"id": "vr_011", "bucket": "teh_marbuta_stt", "query": "مدينه دمشق القديمه", "expected_any": ["دمشق القديمة"], "expected_gov": "damascus"}
+{"id": "vr_012", "bucket": "teh_marbuta_stt", "query": "مدينه حلب القديمه", "expected_any": ["حلب القديمة"], "expected_gov": "aleppo"}
+{"id": "vr_013", "bucket": "teh_marbuta_stt", "query": "حاره باب توما", "expected_any": ["باب توما"], "expected_gov": "damascus"}
+{"id": "vr_014", "bucket": "teh_marbuta_stt", "query": "مكتبه العظم", "expected_any": ["العظم"], "expected_gov": "damascus"}
+{"id": "vr_015", "bucket": "teh_marbuta_stt", "query": "كنيسه حنانيا", "expected_any": ["حنانيا"], "expected_gov": "damascus"}
+{"id": "vr_016", "bucket": "teh_marbuta_stt", "query": "كنيسه ام الزنار", "expected_any": ["الزنار"], "expected_gov": "homs"}
+{"id": "vr_017", "bucket": "teh_marbuta_stt", "query": "جزيره ارواد", "expected_any": ["أرواد"], "expected_gov": "tartus"}
+{"id": "vr_018", "bucket": "teh_marbuta_stt", "query": "نواعير حماه", "expected_any": ["نواعير حماة"], "expected_gov": "hama"}
+{"id": "vr_019", "bucket": "teh_marbuta_stt", "query": "بوظه بكداش", "expected_any": ["بكداش"], "expected_gov": "damascus"}
+{"id": "vr_020", "bucket": "teh_marbuta_stt", "query": "التكيه السليمانيه", "expected_any": ["التكية السليمانية"], "expected_gov": "damascus"}
+{"id": "vr_021", "bucket": "teh_marbuta_stt", "query": "حمامات السوق بالشام", "expected_any": ["حمام"], "expected_gov": "damascus"}
+{"id": "vr_022", "bucket": "teh_marbuta_stt", "query": "مغاره الضوايات", "expected_any": ["الضوايات"], "expected_gov": "tartus"}
+{"id": "vr_023", "bucket": "teh_marbuta_stt", "query": "محميه الشوح والارز", "expected_any": ["الشوح"], "expected_gov": "latakia"}
+{"id": "vr_024", "bucket": "teh_marbuta_stt", "query": "اللاذقيه", "expected_any": ["اللاذقية"], "expected_gov": "latakia"}
+{"id": "vr_025", "bucket": "teh_marbuta_stt", "query": "السويداء", "expected_any": ["السويداء"], "expected_gov": "as_suwayda"}
+{"id": "vr_026", "bucket": "colloquial_head_nouns", "query": "حمام نور الدين", "expected_any": ["نور الدين"], "expected_gov": "damascus"}
+{"id": "vr_027", "bucket": "colloquial_head_nouns", "query": "حمام الملك الظاهر", "expected_any": ["الملك الظاهر"], "expected_gov": "damascus"}
+{"id": "vr_028", "bucket": "colloquial_head_nouns", "query": "حمام بكري", "expected_any": ["بكري"], "expected_gov": "damascus"}
+{"id": "vr_029", "bucket": "colloquial_head_nouns", "query": "حمام النحاسين", "expected_any": ["النحاسين"], "expected_gov": "aleppo"}
+{"id": "vr_030", "bucket": "colloquial_head_nouns", "query": "حمام يلبغا", "expected_any": ["يلبغا"], "expected_gov": "aleppo"}
+{"id": "vr_031", "bucket": "colloquial_head_nouns", "query": "خان اسعد باشا", "expected_any": ["أسعد باشا"], "expected_gov": "damascus"}
+{"id": "vr_032", "bucket": "colloquial_head_nouns", "query": "خان الوزير", "expected_any": ["الوزير"], "expected_gov": "aleppo"}
+{"id": "vr_033", "bucket": "colloquial_head_nouns", "query": "خان الجمرك", "expected_any": ["الجمرك"], "expected_gov": "aleppo"}
+{"id": "vr_034", "bucket": "colloquial_head_nouns", "query": "سوق الحميديه", "expected_any": ["الحميدية"], "expected_gov": "damascus"}
+{"id": "vr_035", "bucket": "colloquial_head_nouns", "query": "سوق البزوريه", "expected_any": ["البزورية"], "expected_gov": "damascus"}
+{"id": "vr_036", "bucket": "colloquial_head_nouns", "query": "سوق مدحت باشا", "expected_any": ["مدحت باشا"], "expected_gov": "damascus"}
+{"id": "vr_037", "bucket": "colloquial_head_nouns", "query": "سوق الطويل بحماة", "expected_any": ["الطويل"], "expected_gov": "hama"}
+{"id": "vr_038", "bucket": "colloquial_head_nouns", "query": "قهوة الروضة", "expected_any": ["الروضة"], "expected_gov": "damascus"}
+{"id": "vr_039", "bucket": "colloquial_head_nouns", "query": "قهوة الشعلان", "expected_any": ["الشعلان"], "expected_gov": "damascus"}
+{"id": "vr_040", "bucket": "colloquial_head_nouns", "query": "متحف دمشق الوطني", "expected_any": ["دمشق"], "expected_gov": "damascus"}
+{"id": "vr_041", "bucket": "colloquial_head_nouns", "query": "متحف حلب الوطني", "expected_any": ["حلب"], "expected_gov": "aleppo"}
+{"id": "vr_042", "bucket": "colloquial_head_nouns", "query": "متحف التقاليد الشعبية بحلب", "expected_any": ["أجقباش", "التقاليد"], "expected_gov": "aleppo"}
+{"id": "vr_043", "bucket": "colloquial_head_nouns", "query": "متحف شهبا", "expected_any": ["شهبا"], "expected_gov": "as_suwayda"}
+{"id": "vr_044", "bucket": "colloquial_head_nouns", "query": "دير مار تقلا", "expected_any": ["مار تقلا"], "expected_gov": "rif_dimashq"}
+{"id": "vr_045", "bucket": "colloquial_head_nouns", "query": "دير مار موسى", "expected_any": ["مار موسى"], "expected_gov": "rif_dimashq"}
+{"id": "vr_046", "bucket": "colloquial_head_nouns", "query": "دير سيدة صيدنايا", "expected_any": ["صيدنايا"], "expected_gov": "rif_dimashq"}
+{"id": "vr_047", "bucket": "colloquial_head_nouns", "query": "جامع بني اميه الكبير", "expected_any": ["الأموي"], "expected_gov": "damascus"}
+{"id": "vr_048", "bucket": "colloquial_head_nouns", "query": "الجامع الاموي بحلب", "expected_any": ["الأموي", "حلب"], "expected_gov": "aleppo"}
+{"id": "vr_049", "bucket": "colloquial_head_nouns", "query": "مسجد خالد بن الوليد", "expected_any": ["خالد بن الوليد"], "expected_gov": "homs"}
+{"id": "vr_050", "bucket": "colloquial_head_nouns", "query": "ضريح صلاح الدين", "expected_any": ["صلاح الدين"], "expected_gov": "damascus"}
+{"id": "vr_051", "bucket": "arabizi", "query": "2ahwet el nawfara", "expected_any": ["النوفرة"], "expected_gov": "damascus"}
+{"id": "vr_052", "bucket": "arabizi", "query": "qahwet al nofara", "expected_any": ["النوفرة"], "expected_gov": "damascus"}
+{"id": "vr_053", "bucket": "arabizi", "query": "7alab", "expected_any": ["حلب"], "expected_gov": "aleppo"}
+{"id": "vr_054", "bucket": "arabizi", "query": "ma3lula", "expected_any": ["معلولا"], "expected_gov": "rif_dimashq"}
+{"id": "vr_055", "bucket": "arabizi", "query": "3afrin", "expected_any": ["عفرين"], "expected_gov": "aleppo"}
+{"id": "vr_056", "bucket": "arabizi", "query": "7oms", "expected_any": ["حمص"], "expected_gov": "homs"}
+{"id": "vr_057", "bucket": "arabizi", "query": "7ama", "expected_any": ["حماة"], "expected_gov": "hama"}
+{"id": "vr_058", "bucket": "arabizi", "query": "qal3et 7alab", "expected_any": ["قلعة حلب"], "expected_gov": "aleppo"}
+{"id": "vr_059", "bucket": "arabizi", "query": "qal3et el 7osn", "expected_any": ["الحصن"], "expected_gov": "homs"}
+{"id": "vr_060", "bucket": "arabizi", "query": "qal3et sala7 el din", "expected_any": ["صلاح الدين"], "expected_gov": "latakia"}
+{"id": "vr_061", "bucket": "arabizi", "query": "sham", "expected_any": ["دمشق"], "expected_gov": "damascus"}
+{"id": "vr_062", "bucket": "arabizi", "query": "dimashq", "expected_any": ["دمشق"], "expected_gov": "damascus"}
+{"id": "vr_063", "bucket": "arabizi", "query": "arwad", "expected_any": ["أرواد"], "expected_gov": "tartus"}
+{"id": "vr_064", "bucket": "arabizi", "query": "bosra", "expected_any": ["بصرى"], "expected_gov": "daraa"}
+{"id": "vr_065", "bucket": "arabizi", "query": "palmyra", "expected_any": ["تدمر"], "expected_gov": "homs"}
+{"id": "vr_066", "bucket": "arabizi", "query": "ugarit", "expected_any": ["أوغاريت"], "expected_gov": "latakia"}
+{"id": "vr_067", "bucket": "arabizi", "query": "ebla", "expected_any": ["إيبلا"], "expected_gov": "idlib"}
+{"id": "vr_068", "bucket": "arabizi", "query": "bloudan", "expected_any": ["بلودان"], "expected_gov": "rif_dimashq"}
+{"id": "vr_069", "bucket": "arabizi", "query": "kassab", "expected_any": ["كسب"], "expected_gov": "latakia"}
+{"id": "vr_070", "bucket": "arabizi", "query": "tartus", "expected_any": ["طرطوس"], "expected_gov": "tartus"}
+{"id": "vr_071", "bucket": "clipped_asr_openers", "query": "سن مطاعم شاورما في حلب", "expected_any": ["حلب", "العزيزية"], "expected_gov": "aleppo"}
+{"id": "vr_072", "bucket": "clipped_asr_openers", "query": "ضل فنادق في دمشق", "expected_any": ["دمشق"], "expected_gov": "damascus"}
+{"id": "vr_073", "bucket": "clipped_asr_openers", "query": "بد اوتيل بطرطوس", "expected_any": ["طرطوس"], "expected_gov": "tartus"}
+{"id": "vr_074", "bucket": "clipped_asr_openers", "query": "عطيني متاحف حلب", "expected_any": ["حلب"], "expected_gov": "aleppo"}
+{"id": "vr_075", "bucket": "clipped_asr_openers", "query": "ين مسار هايكنغ في بلودان بريف دمشق", "expected_any": ["بلودان"], "expected_gov": "rif_dimashq"}
+{"id": "vr_076", "bucket": "clipped_asr_openers", "query": "كي اروح اسعد باشا بدمشق", "expected_any": ["أسعد باشا"], "expected_gov": "damascus"}
+{"id": "vr_077", "bucket": "clipped_asr_openers", "query": "شو قات كراج السومريه", "expected_any": ["السومرية"], "expected_gov": "damascus"}
+{"id": "vr_078", "bucket": "clipped_asr_openers", "query": "افض مطاعم مشاوي بحمص", "expected_any": ["حمص"], "expected_gov": "homs"}
+{"id": "vr_079", "bucket": "clipped_asr_openers", "query": "بدي قهوة مختصة بدمشق", "expected_any": ["أبو رمانة", "الشعلان", "المالكي"], "expected_gov": "damascus"}
+{"id": "vr_080", "bucket": "clipped_asr_openers", "query": "وين صايرة قلعه حلب", "expected_any": ["قلعة حلب"], "expected_gov": "aleppo"}
+{"id": "vr_081", "bucket": "clipped_asr_openers", "query": "عطيني حرف يدوية في حماة", "expected_any": ["حماة", "النواعير"], "expected_gov": "hama"}
+{"id": "vr_082", "bucket": "clipped_asr_openers", "query": "بدي أسواق وخانات حمص", "expected_any": ["حمص"], "expected_gov": "homs"}
+{"id": "vr_083", "bucket": "clipped_asr_openers", "query": "شو رقم الشكاوى لبيك", "expected_any": ["011137", "لبيك"], "expected_gov": null}
+{"id": "vr_084", "bucket": "clipped_asr_openers", "query": "الطوارئ والاسعاف بسوريا", "expected_any": ["110", "الإسعاف"], "expected_gov": null}
+{"id": "vr_085", "bucket": "clipped_asr_openers", "query": "معلومات عن بصرى الشام", "expected_any": ["بصرى"], "expected_gov": "daraa"}
+{"id": "vr_086", "bucket": "dialect_and_homonyms", "query": "عأرواد", "expected_any": ["أرواد"], "expected_gov": "tartus"}
+{"id": "vr_087", "bucket": "dialect_and_homonyms", "query": "عالشهباء", "expected_any": ["حلب"], "expected_gov": "aleppo"}
+{"id": "vr_088", "bucket": "dialect_and_homonyms", "query": "بالشام", "expected_any": ["دمشق"], "expected_gov": "damascus"}
+{"id": "vr_089", "bucket": "dialect_and_homonyms", "query": "البطرش الحموي", "expected_any": ["البطرش"], "expected_gov": "hama"}
+{"id": "vr_090", "bucket": "dialect_and_homonyms", "query": "الكبة الحلبية", "expected_any": ["الكبة"], "expected_gov": "aleppo"}
+{"id": "vr_091", "bucket": "dialect_and_homonyms", "query": "مملكة زنوبيا", "expected_any": ["تدمر"], "expected_gov": "homs"}
+{"id": "vr_092", "bucket": "dialect_and_homonyms", "query": "المدن المنسية", "expected_any": ["القرى الأثرية", "سمعان", "سرجيلا"], "expected_gov": "idlib"}
+{"id": "vr_093", "bucket": "dialect_and_homonyms", "query": "تل موزان", "expected_any": ["موزان"], "expected_gov": "al_hasakah"}
+{"id": "vr_094", "bucket": "dialect_and_homonyms", "query": "تل حلف", "expected_any": ["حلف"], "expected_gov": "al_hasakah"}
+{"id": "vr_095", "bucket": "dialect_and_homonyms", "query": "دورا أوروبوس", "expected_any": ["دورا أوروبوس"], "expected_gov": "deir_ez_zor"}
+{"id": "vr_096", "bucket": "dialect_and_homonyms", "query": "قصر الحير الشرقي", "expected_any": ["قصر الحير"], "expected_gov": "homs"}
+{"id": "vr_097", "bucket": "dialect_and_homonyms", "query": "حمامات تاريخية في حلب", "expected_any": ["حمام"], "expected_gov": "aleppo"}
+{"id": "vr_098", "bucket": "dialect_and_homonyms", "query": "كنائس دمشق القديمة", "expected_any": ["حنانيا", "المريمية", "كنيسة"], "expected_gov": "damascus"}
+{"id": "vr_099", "bucket": "dialect_and_homonyms", "query": "مواقع اليونسكو في سوريا", "expected_any": ["دمشق", "حلب", "تدمر", "بصرى"], "expected_gov": null}
+{"id": "vr_100", "bucket": "dialect_and_homonyms", "query": "نجارة النواعير", "expected_any": ["النواعير"], "expected_gov": "hama"}
