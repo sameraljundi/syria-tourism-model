@@ -132,6 +132,9 @@ def _extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], L
                     loc_tokens.add(st)
                     break
 
+    # Arwad Island is strictly in Tartus Governorate (never Latakia)
+    if "ارواد" in norm_text or "arwad" in norm_text or "arouad" in norm_text:
+        govs = ["tartus"]
     return govs, neighborhoods, loc_tokens
 
 

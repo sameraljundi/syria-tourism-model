@@ -56,6 +56,7 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "يبرود": "rif_dimashq",
     # Aleppo
     "حلب": "aleppo", "الشهباء": "aleppo", "الشهبا": "aleppo", "شهباء": "aleppo",
+    "حلبية": "aleppo", "حلبي": "aleppo",
     "aleppo": "aleppo", "alep": "aleppo", "halep": "aleppo", "عفرين": "aleppo",
     # Homs
     "حمص": "homs", "homs": "homs", "humus": "homs", "تدمر": "homs", "palmyra": "homs",
@@ -223,9 +224,24 @@ OFFICIAL_CONTACT_TERMS: Tuple[str, ...] = (
 )
 
 MEDICAL_EMERGENCY_TERMS: Tuple[str, ...] = (
-    "الم بالصدر", "الم شديد بالصدر", "ضيق نفس", "نزيف", "اغماء", "غيبوبة",
-    "جلطة", "حادث سير", "طوارئ طبية", "chest pain", "bleeding", "can't breathe",
-    "heart attack", "stroke", "unconscious", "severe pain",
+    # Cardiac / chest pain
+    "الم بالصدر", "الم شديد بالصدر", "الم صدر", "الم في الصدر", "تعرق بارد", "جلطة", "سكتة قلبية",
+    # Stroke / collapse / unconsciousness
+    "بطل يحكي", "وجهه مال", "فقد الوعي", "غاب عن الوعي", "ما عم يصحى", "ما فينا نفيقه",
+    "اغماء", "غيبوبة", "انهار", "شلل مفاجئ",
+    # Bleeding / trauma / burns / choking / drowning
+    "نزيف", "حادث سير", "حروق شديدة", "حرق شديد", "غرق", "اختناق كامل", "اختناق",
+    "مو قادر يتنفس", "ضيق نفس", "صعوبة بالتنفس", "صفير بالتنفس",
+    # Poisoning / bites / anaphylaxis
+    "بلع منظف", "منظف كيميائي", "تسمم", "لدغة افعى", "لدغه افعى", "تحسس شديد", "تورم لسان",
+    "تورم الوجه",
+    # Meningitis / acute neuro / severe headache
+    "تيبس رقبة", "حرارة عالية فوق", "هذيان", "صداع مفاجئ", "طوارئ طبية",
+    # English red flags
+    "chest pain", "bleeding", "can't breathe", "shortness of breath", "difficulty breathing",
+    "heart attack", "stroke", "slurred speech", "one-sided weakness", "collapsed",
+    "unconscious", "severe pain", "facial swelling", "bee sting", "anaphylaxis", "poisoning",
+    "snake bite", "choking", "drowning", "severe burn",
 )
 
 MEDICAL_WELLNESS_TERMS: Tuple[str, ...] = (

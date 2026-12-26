@@ -78,6 +78,31 @@ _CLIPPED_OPENER_RULES: Tuple[Tuple[re.Pattern[str], str, str], ...] = (
         r"\1بصرى الشام",
         "proclitic_phonetic:عبصرة->عبصرى",
     ),
+    (
+        re.compile(r"^\s*ين\s+(اقرب|أقرب|بلاقي|الاقي|في|صاير|موجود|مطعم|فندق|مينا)\b"),
+        r"وين \1",
+        "clipped_opener:ين->وين",
+    ),
+    (
+        re.compile(r"^\s*كي\s+(بوصل|اوصل|أوصل|روح|أروح|بروح|اقدر|أقدر)\b"),
+        r"كيف \1",
+        "clipped_opener:كي->كيف",
+    ),
+    (
+        re.compile(r"^\s*عط\s+(مكان|مطعم|فندق|خط|خطة|برنامج|شي|محل)\b"),
+        r"عطيني \1",
+        "clipped_opener:عط->عطيني",
+    ),
+    (
+        re.compile(r"^\s*افض\s+(اوقات|أوقات|وقت|مطاعم|مطعم|فنادق|فندق|اماكن|أماكن)\b"),
+        r"أفضل \1",
+        "clipped_opener:افض->أفضل",
+    ),
+    (
+        re.compile(r"^\s*شو\s+قات\s+"),
+        r"شو أوقات ",
+        "clipped_opener:قات->أوقات",
+    ),
 )
 
 _ARABIC_CHAR_RE = re.compile(r"[\u0600-\u06FF]")

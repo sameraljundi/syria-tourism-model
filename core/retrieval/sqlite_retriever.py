@@ -266,6 +266,153 @@ def _retrieve_faith_sites(
     return scored[:limit]
 
 
+def _retrieve_stays_v2(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 5,
+) -> List[RetrievedCandidate]:
+    try:
+        clauses: List[str] = []
+        params: List[Any] = []
+        if frame.governorate_ids:
+            ph = ", ".join("?" for _ in frame.governorate_ids)
+            clauses.append(f"governorate_id IN ({ph})")
+            params.extend(frame.governorate_ids)
+        if frame.hard_constraints.get("solar_24h"):
+            clauses.append("power_24h_solar = 1")
+        if frame.hard_constraints.get("family_kids"):
+            clauses.append("(family_suitable IS NULL OR family_suitable = 1)")
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        rows = [dict(r) for r in conn.execute(f"SELECT * FROM stays_v2 {where} LIMIT 20;", params).fetchall()]
+        # If strict solar_24h filter yielded 0 verified hits, relax to governorate + mark clearly
+        if not rows and frame.governorate_ids:
+            ph = ", ".join("?" for _ in frame.governorate_ids)
+            rows = [
+                dict(r)
+                for r in conn.execute(
+                    f"SELECT * FROM stays_v2 WHERE governorate_id IN ({ph}) LIMIT 10;",
+                    frame.governorate_ids,
+                ).fetchall()
+            ]
+    except sqlite3.OperationalError:
+        return []
+
+    out: List[RetrievedCandidate] = []
+    for s in rows[:limit]:
+        solar_lbl = "نعم" if s.get("power_24h_solar") == 1 else "قيد التحقق"
+        cash_lbl = "نعم" if s.get("pay_on_arrival_cash") == 1 else "حسب المنصة"
+        out.append(
+            RetrievedCandidate(
+                source_table="stays_v2",
+                slug=str(s.get("slug", "")),
+                name_ar=str(s.get("name_ar", "")),
+                name_en=str(s.get("name_en", "")),
+                governorate_id=str(s.get("governorate_id", "")),
+                governorate_label=str(s.get("region_cluster", "")),
+                category=str(s.get("stay_type", "stay")),
+                summary_ar=f"طاقة شمسية: {solar_lbl} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
+                summary_en=f"Solar: {solar_lbl} | Platform: {s.get('booking_platform','')}",
+                lat=s.get("lat"),
+                lon=s.get("lon"),
+                score=8.2,
+                matched_subject_tokens=["stay"],
+                extra={
+                    "power_24h_solar": s.get("power_24h_solar"),
+                    "booking_platform": s.get("booking_platform", ""),
+                    "booking_url": s.get("booking_url", ""),
+                },
+            )
+        )
+    return out
+
+
+def _retrieve_outdoor_v2(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 4,
+) -> List[RetrievedCandidate]:
+    out: List[RetrievedCandidate] = []
+    for tbl, cat_lbl in (("nature_trails", "nature_trail"), ("activities", "activity")):
+        try:
+            if frame.governorate_ids:
+                ph = ", ".join("?" for _ in frame.governorate_ids)
+                rows = [
+                    dict(r)
+                    for r in conn.execute(
+                        f"SELECT * FROM {tbl} WHERE governorate_id IN ({ph}) LIMIT 10;",
+                        frame.governorate_ids,
+                    ).fetchall()
+                ]
+            else:
+                rows = [dict(r) for r in conn.execute(f"SELECT * FROM {tbl} LIMIT 10;").fetchall()]
+        except sqlite3.OperationalError:
+            rows = []
+        for r in rows[:limit]:
+            dist = f"{r['distance_km']} كم · " if r.get("distance_km") else ""
+            diff = f"الصعوبة: {r['difficulty']}" if r.get("difficulty") else ""
+            adv = f" — سلامة: {r['safety_advisory']}" if r.get("safety_advisory") else ""
+            out.append(
+                RetrievedCandidate(
+                    source_table=tbl,
+                    slug=str(r.get("slug", "")),
+                    name_ar=str(r.get("name_ar", "")),
+                    name_en=str(r.get("name_en", "")),
+                    governorate_id=str(r.get("governorate_id", "")),
+                    governorate_label=str(r.get("region_cluster", "")),
+                    category=str(r.get("activity_type") or cat_lbl),
+                    summary_ar=f"{dist}{diff}{adv}",
+                    summary_en=str(r.get("contextual_header_en") or ""),
+                    lat=r.get("lat"),
+                    lon=r.get("lon"),
+                    score=8.6,
+                    matched_subject_tokens=["outdoor"],
+                )
+            )
+    return out[:limit]
+
+
+def _retrieve_cultural_events(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 4,
+) -> List[RetrievedCandidate]:
+    try:
+        if frame.governorate_ids:
+            ph = ", ".join("?" for _ in frame.governorate_ids)
+            rows = [
+                dict(r)
+                for r in conn.execute(
+                    f"SELECT * FROM cultural_events WHERE governorate_id IN ({ph}) LIMIT 10;",
+                    frame.governorate_ids,
+                ).fetchall()
+            ]
+        else:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM cultural_events LIMIT 10;").fetchall()]
+    except sqlite3.OperationalError:
+        return []
+    out: List[RetrievedCandidate] = []
+    for r in rows[:limit]:
+        note = r.get("live_schedule_note_ar") or "تحقق من البرنامج الحي قبل الزيارة."
+        out.append(
+            RetrievedCandidate(
+                source_table="cultural_events",
+                slug=str(r.get("slug", "")),
+                name_ar=str(r.get("name_ar", "")),
+                name_en=str(r.get("name_en", "")),
+                governorate_id=str(r.get("governorate_id", "")),
+                governorate_label=str(r.get("region_cluster", "")),
+                category=str(r.get("category") or "cultural_event"),
+                summary_ar=f"{r.get('sub_genre') or ''} — {note}",
+                summary_en=str(r.get("live_schedule_note_en") or ""),
+                lat=r.get("lat"),
+                lon=r.get("lon"),
+                score=8.0,
+                matched_subject_tokens=["cultural"],
+            )
+        )
+    return out
+
+
 def _retrieve_dishes(
     conn: sqlite3.Connection,
     frame: QueryFrame,
@@ -425,6 +572,9 @@ def retrieve_for_frame(
             return _retrieve_contacts(db, turn, frame, limit=limit)
 
         if intent == "stays":
+            v2_stays = _retrieve_stays_v2(conn, frame, limit=limit)
+            if v2_stays:
+                return v2_stays
             gov = frame.governorate_ids[0] if frame.governorate_ids else None
             stays = db.search_stays(
                 governorate=gov,
@@ -528,6 +678,9 @@ def retrieve_for_frame(
             return candidates[:limit]
 
         if intent == "outdoor_activity":
+            v2_outdoor = _retrieve_outdoor_v2(conn, frame, limit=limit)
+            if v2_outdoor:
+                return v2_outdoor
             gov = frame.governorate_ids[0] if frame.governorate_ids else None
             for ini in db.find_initiatives(activity_type=turn.clean_text, governorate=gov, limit=3):
                 candidates.append(
