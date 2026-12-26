@@ -53,8 +53,11 @@ _FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
 _NAMED_VENUE_EN_RE = re.compile(
     r"\b(?:named|called)\s+([A-Z][A-Za-z0-9'&\-\s]{1,35})\b"
 )
+_EN_VENUE_SUFFIX_RE = re.compile(
+    r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}\s+(?:Bistro|Inn|Restaurant|Cafe|Coffee|Hotel|Lounge|Bakery|Diner|Eatery|Grill|Pizzeria|Suites|Resort))\b"
+)
 _AR_NAMED_VENUE_RE = re.compile(
-    r"(?:(?:مطعم|مقهى|مقهي|كافيه|فندق|اوتيل|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح)\s+)"
+    r"(?:(?:مطعم|مقهى|مقهي|كافيه|فندق|اوتيل|نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح)\s+)"
     r"((?:[\u0621-\u064A\u0671-\u06D3]+(?:\s+[\u0621-\u064A\u0671-\u06D3]+){0,2}))"
 )
 
@@ -209,10 +212,13 @@ def _extract_named_entity_candidate(
     loc_tokens: Set[str],
 ) -> Optional[str]:
     """Return a proper venue/landmark name ONLY when the phrase is NOT a category/cuisine query."""
-    # Explicit English named venue cue
+    # Explicit English named venue cue or Title-Case venue suffix (e.g. "Blue Crescent Bistro", "Golden Cedar Inn")
     en_match = _NAMED_VENUE_EN_RE.search(turn.clean_text)
     if en_match:
         return en_match.group(1).strip()
+    en_suffix_match = _EN_VENUE_SUFFIX_RE.search(turn.clean_text)
+    if en_suffix_match:
+        return en_suffix_match.group(1).strip()
 
     # Check if user explicitly mentions a named-entity head noun + non-category proper words
     norm = turn.normalized_ar
@@ -263,6 +269,7 @@ def _extract_named_entity_candidate(
         return None
     if primary_intent == "dining_discovery" and food_categories and not has_explicit_name_marker:
         # e.g. "مطعم شاورما بحلب" -> CATEGORY_QUERY, never "restaurant named Shawarma"
+        # EXCEPT when head word itself is a cuisine/type followed by distinctive proper name (e.g. "بيتزا بركان الجبل")
         if all(
             (t in _FOOD_WORDS_SET or (t[2:] if t.startswith("ال") else t) in _FOOD_WORDS_SET)
             for t in tail_tokens
