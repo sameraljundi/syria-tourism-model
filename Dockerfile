@@ -5,6 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8765 \
     SYRIA_PWA_ENABLE_LLM=0 \
+    SYRIA_TTS_BACKEND=piper \
     PIPER_MODEL_PATH=/app/audio/models/ar_JO-kareem-medium.onnx
 
 # System dependencies: ffmpeg (Opus voice notes), espeak-ng (offline Arabic TTS fallback), curl (healthcheck)

@@ -2603,6 +2603,18 @@ def build_offline_sqlite_db(
                 )
                 existing_slugs.add(slug)
 
+        # Deduplicate places by normalized (name_ar, governorate_id), keeping earlier higher-trust records
+        seen_name_gov: set[tuple[str, str]] = set()
+        deduped_places: List[Dict[str, Any]] = []
+        for p in all_places:
+            key = (normalize_for_fts(p.get("name_ar", ""), expand_dialect=False), p.get("governorate_id", ""))
+            if key[0] and key in seen_name_gov:
+                continue
+            if key[0]:
+                seen_name_gov.add(key)
+            deduped_places.append(p)
+        all_places = deduped_places
+
         for place in all_places:
             lat = float(place["lat"])
             lon = float(place["lon"])

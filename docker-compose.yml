@@ -10,6 +10,7 @@ services:
       # Set to http://llama-server:8080 when starting with `--profile llm`
       - LLAMA_SERVER_URL=${LLAMA_SERVER_URL:-}
       - SYRIA_PWA_ENABLE_LLM=0
+      - SYRIA_TTS_BACKEND=piper
       - PIPER_MODEL_PATH=/app/audio/models/ar_JO-kareem-medium.onnx
     volumes:
       - ./data/offline_pack:/app/data/offline_pack:ro

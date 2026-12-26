@@ -1,0 +1,180 @@
+# Complete Verification, Testing & Try-It Guide (Syria Tourism AI)
+
+Run all commands from `/Users/sam/Documents/GitHub/syria-tourism-model`.
+
+For the automated checks (**Sections 1–2**), you can run everything in one command with:
+
+```zsh
+./scripts/verify_all.sh
+```
+
+---
+
+## 1. Automated Health & Integrity Checks (~15 seconds)
+
+```zsh
+# 1. Full unit + E2E test suite (CPU-only, zero MLX imports)
+.venv/bin/python -m pytest tests/ -q
+
+# 2. Validate rich content YAML, 9 tours & 5 EXIF-stripped <=40KB WebP thumbnails
+.venv/bin/python -m content.validate data/content
+
+# 3. Verify all 17 MCP tools + Bosra/Labbaik sample calls
+.venv/bin/python -m agents.mcp_server.server --self-test
+
+# 4. Validate A2A Agent Card (1-to-1 parity with 17 MCP tools & 6 dialects)
+.venv/bin/python -m agents.a2a_gateway.validate_card
+
+# 5. Validate DPO core pairs (PR 2 CI gate)
+.venv/bin/python -m training.v2_alignment.validate_dpo data/training/dpo_v2_core.jsonl
+
+# 6. Check PWA JavaScript syntax
+node --check web/pwa/app.js web/pwa/offline_sqlite.js web/pwa/offline_map.js web/pwa/sw.js
+```
+
+**Expected:**
+- `pytest`: **`118 passed`** (`0` failed)
+- `content.validate`: exit `0` (all `5` places + `9` tours + `5` WebP SHA-256 hashes valid)
+  - *Note:* The `<frozen runpy>:128: RuntimeWarning` is harmless; it just means `content/__init__.py` imported `content.validate` before `-m` ran it.
+- MCP `--self-test`: `"tool_count": 17`, `"status": "VERIFIED_UNESCO_INSCRIBED"`, `"sample_labbaik_short_code": "011137"`, `"self_test_passed": true`
+- `validate_card`: `"valid": true`, `"skill_count": 17`, `"dialect_cluster_count": 6`, `"errors": []`
+- `validate_dpo`: `"ok": true`, `"pairs_checked": 10`, `"errors": []`
+- `node --check`: exit `0` (silent)
+
+---
+
+## 2. Check Offline Data Pack (`data/offline_pack/`)
+
+```zsh
+.venv/bin/python -m agents.mcp_server.server --call syria_get_pack_manifest --args '{}'
+```
+
+**Expected:**
+- `live_table_counts`: **`places: 398`**, **`governorates: 14`**, **`unesco_registry: 18`** (`6` inscribed + `12` tentative), **`stays_guide: 33`**, **`initiatives: 29`**, **`dishes: 122`** (`30` curated + `92` MIT Wasfatna), **`official_accounts: 264`**, **`city_transit_routes: 138`**, **`verified_contacts: 7`**
+- `pmtiles_available: true` (`~44 MB` local `syria.pmtiles`)
+- `syria_tourism_offline.sqlite` (`1.57 MB` raw) / `syria_pack_v1.sqlite.zst` (`324 KB` zstd)
+
+---
+
+## 3. Try the Offline-First PWA & Airplane Mode
+
+Start the backend:
+```zsh
+.venv/bin/python -m uvicorn web.api:app --host 127.0.0.1 --port 8765
+```
+
+Open **`http://127.0.0.1:8765/`** in Chrome (press `Cmd+Option+I` → Device Toolbar → **Pixel 7 `412×915`** or **iPhone 14 `390×844`**).
+
+| Step | What to Do | What to Expect |
+|---|---|---|
+| **Sync offline** | Click **«تحميل أوفلاين»** in the top bar | Status pill changes to **`Offline: ... (sqlite_wasm)`**; IndexedDB stores `city_transit`, `map_geojson`, and `syria_sqlite` |
+| **AI Guide tab** | Ask *"هل معلولا على لائحة اليونسكو الدائمة؟"* or *"شو رقم لبيك؟"* | Instant grounded reply in the chosen dialect (`شامي/حلبي/ساحلي/...`), zero `<sources>` tag leaks; `011137` + `+963934137137` |
+| **Explore & Map** | Check map, `#searchGov` dropdown, and story cards | **Live MapLibre GL map** rendered from local `syria.pmtiles` (zero external CDN), all **14 governorates**, **5 WebP thumbnails** visible |
+| **Walking Tours** | Open **«جولات مشي»** | **9 validated tours** (Old Damascus, Aleppo, Hama, Tartus, Latakia/Jableh, Bosra/Qanawat, Homs/Krak) with AR/EN audio scripts |
+| **City Transit** | Open **«المواصلات»**, pick **Damascus (`دمشق`)** | **35 of 138 routes**, attributed to **`syrian.zone / المساحة السورية`**, fares marked `needs_field_check` |
+| **Trip Planner** | Click **«أنشئ الخطة»** → **«حفظ دون إنترنت»** | Geo-feasible itinerary with GPX/ICS/KML/MD exports, saved in IndexedDB |
+| **Airplane Mode test** | DevTools → **Network → Offline**, then search `"بصرى"`, filter Transit to `damascus`, and draft a *Labbaik* complaint | Search still returns **Bosra/Daraa** locally; Transit still shows **35 routes**; Complaint queues in **«صندوق لبيك: 1» (`بانتظار الاتصال`)**; **0 Service Worker errors** |
+
+*(Optional: to enable local **MLX Gemma-3** answers inside the PWA chat instead of deterministic SQLite RAG, prefix the server command with `SYRIA_PWA_ENABLE_LLM=1 SYRIA_PWA_LLM_TIER=4b-gemma3` — or `12b`.)*
+
+---
+
+## 4. Try the Local AI Models (MLX & Exported GGUF)
+
+```zsh
+# Option A: Flagship 12B offline CLI (Apple Silicon MLX + SQLite RAG)
+.venv/bin/python deploy/chat_offline.py --prompt "خيو نازل عحلب يومين، شو أهم شي زوره وشو آكل؟"
+
+# Option B: Cross-platform 4B Q4_K_M GGUF via llama.cpp (2.7 GiB)
+llama-cli -m outputs/gguf_build/syria-tourism-4b-gemma3-Q4_K_M.gguf \
+  -sys "$(cat deploy/system_prompt.txt)" \
+  --single-turn \
+  -p "أين تقع جزيرة أرواد وما هو رقم لبيك للشكاوى؟" \
+  -n 120 --temp 0.1
+```
+
+**Expected:**
+- Natural Arabic/dialect reply mentioning **Aleppo Citadel / Old Souq / regional food**, **Arwad = Tartus** (Syria's only inhabited island), and **Labbaik `011137`**.
+- GGUF speed on M2 Max: **`~50 tok/s` generation**.
+- *Important:* Always pair the 4B GGUF with `deploy/system_prompt.txt` + RAG `<sources>` for zero hallucination.
+
+---
+
+## 5. Try Voice Notes & Restaurant Receipt Auditor
+
+```zsh
+# Show Syrian toponym Whisper hotwords & phonetic corrections
+.venv/bin/python -m audio.voice_cli hotwords
+
+# Synthesize an offline <50 KB Arabic Opus voice note
+.venv/bin/python -m audio.voice_cli speak "أهلاً بكم في دمشق، رقم لبيك للشكاوى 011137" -o /tmp/test_damascus.ogg
+
+# Audit a sample bill with unrequested hospitality charge + math mismatch
+.venv/bin/python -m audio.voice_cli audit-receipt --text "شاورما 25000
+ماء 5000
+ضيافة طاولة 15000
+المجموع 50000"
+```
+
+**Expected:**
+- `.ogg` generated under **`50 KB`** (uses macOS `say -v Majed` locally; on Linux uses `PIPER_MODEL_PATH` `ar_JO-kareem-medium.onnx` or `espeak-ng`).
+- Receipt audit flags **unrequested hospitality fee** (`ضيافة طاولة`) + **arithmetic mismatch** (`45,000` vs `50,000`) and prepares a bilingual *Labbaik* (`011137`) complaint summary.
+
+---
+
+## 6. Try the Live MCP & A2A Data Exchange Gateway (Dual-Token)
+
+Start the gateway in **Terminal 1**:
+```zsh
+MCP_API_KEY="read-dev" MCP_CURATION_WRITE_KEY="write-dev" \
+  .venv/bin/python -m uvicorn agents.mcp_server.http_transport:app --host 127.0.0.1 --port 8770
+```
+
+Test it in **Terminal 2**:
+```zsh
+# Public health & A2A Agent Card
+curl -s http://127.0.0.1:8770/mcp/health
+curl -s http://127.0.0.1:8770/.well-known/agent.json | head -c 300; echo
+
+# Standard MCP Streamable-HTTP tool call (read token)
+curl -s -X POST http://127.0.0.1:8770/mcp \
+  -H "Authorization: Bearer read-dev" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"syria_get_city_transit","arguments":{"city_id":"damascus","limit":3}}}'
+
+# Live A2A JSON-RPC dry-run curation validator (catches 'aleppian', trackers, PII)
+curl -s -X POST http://127.0.0.1:8770/a2a \
+  -H "Authorization: Bearer read-dev" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"data","data":{"skill":"syria_validate_staging_record","arguments":{"batch_type":"social","payload":{"platform":"instagram","handle":"@bad","verdict":"curate","dialect":"aleppian"}}}}]}}}'
+
+# Dual-token check: read token MUST return HTTP 403 on staging write
+curl -s -o /dev/null -w "HTTP %{http_code}\n" -X POST http://127.0.0.1:8770/mcp/call \
+  -H "Authorization: Bearer read-dev" -H "Content-Type: application/json" \
+  -d '{"name":"syria_submit_staging_batch","arguments":{"batch_id":"t1","batch_type":"social","records":[{"platform":"instagram","handle":"@ok","verdict":"link_or_reference_only"}]}}'
+```
+
+**Expected:**
+- `/mcp/health`: `"tool_count": 17`, `"auth_enabled": true`, `"curation_write_key_configured": true`
+- `/mcp` transit call: returns `3` Damascus routes attributed to `syrian.zone`
+- `/a2a` validator: `"status": {"state": "completed"}` with `"valid": false` flagging **`aleppian`** and **invalid verdict**
+- Write attempt with `read-dev`: **`HTTP 403`** *(switching to `Bearer write-dev` writes safely only to `data/content/staging/inbox/t1.json`)*
+
+---
+
+## 7. Optional: Try Full Docker Stack
+
+```zsh
+MCP_API_KEY="$(openssl rand -hex 16)" MCP_CURATION_WRITE_KEY="$(openssl rand -hex 16)" \
+  docker compose up --build -d
+# Add `--profile llm` to also launch the GGUF llama-server sidecar on port 8080
+```
+
+**Expected:**
+- `syria-pwa` healthy on `:8765`
+- `exchange-gateway` healthy on `:8770` (production data mounted **`:ro`**, only `./data/content/staging/inbox` mounted `:rw`)
+
+---
+
+## Related Docs & Scripts
+- Automated runner (Sections 1–2): [`scripts/verify_all.sh`](../scripts/verify_all.sh)
+- Exchange gateway guide: [`deploy/README_EXCHANGE_GATEWAY.md`](../deploy/README_EXCHANGE_GATEWAY.md)
+- Training strategy: [`docs/TRAINING_STRATEGY.md`](TRAINING_STRATEGY.md)

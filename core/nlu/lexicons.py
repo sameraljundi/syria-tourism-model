@@ -1,0 +1,345 @@
+"""Deterministic Syrian tourism lexicons for intent, entity, food, faith, and slot extraction."""
+
+from __future__ import annotations
+
+from typing import Dict, List, Set, Tuple
+
+# 1. Canonical 14 governorate multi-word & single-token aliases (normalized Alef/Ya)
+MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
+    ("بصري الشام", "daraa"),
+    ("ريف دمشق", "rif_dimashq"),
+    ("دير الزور", "deir_ez_zor"),
+    ("عدير الزور", "deir_ez_zor"),
+    ("جبل العرب", "as_suwayda"),
+    ("جبل حوران", "as_suwayda"),
+    ("سهل حوران", "daraa"),
+    ("القرى الاثرية", "idlib"),
+    ("المدن المنسية", "idlib"),
+    ("وادي النضاري", "homs"),
+    ("مشتي الحلو", "tartus"),
+    ("قلعة الحصن", "homs"),
+    ("قلعة صلاح الدين", "latakia"),
+    ("الجامع الاموي", "damascus"),
+    ("المسجد الاموي", "damascus"),
+    ("سوق الحميدية", "damascus"),
+    ("قصر العظم", "damascus"),
+    ("بوظة بكداش", "damascus"),
+    ("دير مار موسي", "rif_dimashq"),
+    ("قلعة حلب", "aleppo"),
+    ("قلعة سمعان", "aleppo"),
+    ("نواعير حماة", "hama"),
+    ("نواعير حماه", "hama"),
+    ("جزيرة ارواد", "tartus"),
+    ("قلعة المرقب", "tartus"),
+    ("دورا اوروبوس", "deir_ez_zor"),
+    ("تل موزان", "al_hasakah"),
+    ("تل حلف", "al_hasakah"),
+    ("rif dimashq", "rif_dimashq"),
+    ("deir ez-zor", "deir_ez_zor"),
+    ("deir ezzor", "deir_ez_zor"),
+    ("as-suwayda", "as_suwayda"),
+    ("al-hasakah", "al_hasakah"),
+    ("krak des chevaliers", "homs"),
+    ("umayyad mosque", "damascus"),
+]
+
+TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
+    # Damascus
+    "دمشق": "damascus", "الشام": "damascus", "شام": "damascus", "damascus": "damascus",
+    "damas": "damascus", "şam": "damascus", "قاسيون": "damascus", "الميدان": "damascus",
+    "الحميدية": "damascus", "حميدية": "damascus",
+    # Rif Dimashq
+    "معلولا": "rif_dimashq", "معلوله": "rif_dimashq", "maaloula": "rif_dimashq",
+    "صيدنايا": "rif_dimashq", "saidnaya": "rif_dimashq", "بلودان": "rif_dimashq",
+    "bloudan": "rif_dimashq", "الزبداني": "rif_dimashq", "زبداني": "rif_dimashq",
+    "النبك": "rif_dimashq", "قلمون": "rif_dimashq", "القلمون": "rif_dimashq",
+    "يبرود": "rif_dimashq",
+    # Aleppo
+    "حلب": "aleppo", "الشهباء": "aleppo", "الشهبا": "aleppo", "شهباء": "aleppo",
+    "aleppo": "aleppo", "alep": "aleppo", "halep": "aleppo", "عفرين": "aleppo",
+    # Homs
+    "حمص": "homs", "homs": "homs", "humus": "homs", "تدمر": "homs", "palmyra": "homs",
+    "palmyre": "homs", "palmira": "homs", "الحصن": "homs", "مرمريتا": "homs",
+    # Hama
+    "حماة": "hama", "حماه": "hama", "hama": "hama", "افاميا": "hama", "apamea": "hama",
+    "مصياف": "hama", "masyaf": "hama", "شيزر": "hama", "السلمية": "hama", "سلمية": "hama",
+    "النواعير": "hama", "نواعير": "hama",
+    # Latakia
+    "اللاذقية": "latakia", "لاذقية": "latakia", "لاذقيه": "latakia", "latakia": "latakia",
+    "lazkiye": "latakia", "اوغاريت": "latakia", "ugarit": "latakia", "كسب": "latakia",
+    "kassab": "latakia", "صلنفة": "latakia", "صلنفه": "latakia", "slenfeh": "latakia",
+    "مشقيتا": "latakia", "جبلة": "latakia", "الحفة": "latakia",
+    # Tartus
+    "طرطوس": "tartus", "tartus": "tartus", "tartous": "tartus", "ارواد": "tartus",
+    "arwad": "tartus", "arouad": "tartus", "عمريت": "tartus", "amrit": "tartus",
+    "بانياس": "tartus", "صافيتا": "tartus", "safita": "tartus", "دريكيش": "tartus",
+    "المرقب": "tartus", "الكفرون": "tartus", "كفرون": "tartus",
+    # Idlib
+    "ادلب": "idlib", "idlib": "idlib", "ايبلا": "idlib", "ebla": "idlib",
+    "سرجيلا": "idlib", "البارة": "idlib", "معرة": "idlib",
+    # Daraa
+    "درعا": "daraa", "daraa": "daraa", "بصري": "daraa", "bosra": "daraa",
+    "حوران": "daraa", "شهاب": "daraa",
+    # As-Suwayda
+    "السويداء": "as_suwayda", "سويداء": "as_suwayda", "suwayda": "as_suwayda",
+    "sweida": "as_suwayda", "شهبا": "as_suwayda", "قنوات": "as_suwayda",
+    "صلخد": "as_suwayda", "salkhad": "as_suwayda",
+    # Quneitra
+    "القنيطرة": "quneitra", "قنيطرة": "quneitra", "quneitra": "quneitra",
+    "الجولان": "quneitra", "جولان": "quneitra",
+    # Deir ez-Zor
+    "دير الزور": "deir_ez_zor", "ماري": "deir_ez_zor", "البوكمال": "deir_ez_zor",
+    "deir": "deir_ez_zor",
+    # Raqqa
+    "الرقة": "raqqa", "رقة": "raqqa", "raqqa": "raqqa", "الرافقة": "raqqa",
+    "جعبر": "raqqa", "الرصافة": "raqqa", "الطبقة": "raqqa",
+    # Al-Hasakah
+    "الحسكة": "al_hasakah", "حسكة": "al_hasakah", "hasakah": "al_hasakah",
+    "القامشلي": "al_hasakah", "قامشلي": "al_hasakah", "qamishli": "al_hasakah",
+    "اوركيش": "al_hasakah",
+}
+
+# 2. Known neighborhoods / districts mapped to (canonical_neighborhood_id, governorate_id)
+NEIGHBORHOOD_MAP: List[Tuple[str, str, str]] = [
+    ("البرامكة", "baramkeh", "damascus"),
+    ("برامكة", "baramkeh", "damascus"),
+    ("المزة", "mezzeh", "damascus"),
+    ("مزة", "mezzeh", "damascus"),
+    ("باب توما", "bab_touma", "damascus"),
+    ("باب شرقي", "bab_sharqi", "damascus"),
+    ("القيمرية", "qaymariyah", "damascus"),
+    ("ساروجة", "sarouja", "damascus"),
+    ("الشعلان", "shaalan", "damascus"),
+    ("شعلان", "shaalan", "damascus"),
+    ("ابو رمانة", "abu_rummaneh", "damascus"),
+    ("المالكي", "malki", "damascus"),
+    ("الجزماتية", "jazmatiyeh", "damascus"),
+    ("الربوة", "rabweh", "damascus"),
+    ("جوبر", "jobar", "damascus"),
+    ("العزيزية", "aziziyah", "aleppo"),
+    ("الموكامبو", "mokambo", "aleppo"),
+    ("موكامبو", "mokambo", "aleppo"),
+    ("شارع الاكسبريس", "express_street", "aleppo"),
+    ("الجميلية", "jamilieh", "aleppo"),
+    ("جميلية", "jamilieh", "aleppo"),
+    ("الجديدة", "al_jdeideh", "aleppo"),
+    ("الحمدانية", "hamdaniyah", "aleppo"),
+    ("السبيل", "sabil", "aleppo"),
+    ("السوق الطويل", "long_souq_hama", "hama"),
+    ("الحاضر", "al_hader_hama", "hama"),
+    ("باب السباع", "bab_al_sibaa", "homs"),
+    ("شارع الحمرا", "hamra_homs", "homs"),
+    ("الكورنيش الغربي", "west_corniche_latakia", "latakia"),
+    ("مشروع صليبة", "sulaibeh_latakia", "latakia"),
+    ("الزراعة", "ziraa_latakia", "latakia"),
+]
+
+# 3. Canonical Syrian food & cuisine lexicon (maps keyword -> food_category)
+FOOD_CATEGORY_MAP: Dict[str, str] = {
+    "شاورما": "shawarma",
+    "shawarma": "shawarma",
+    "فلافل": "falafel",
+    "falafel": "falafel",
+    "كبة": "kibbeh",
+    "كبه": "kibbeh",
+    "kibbeh": "kibbeh",
+    "كباب": "kebab",
+    "kebab": "kebab",
+    "مشاوي": "grilled_meat",
+    "مشويات": "grilled_meat",
+    "سمك": "seafood",
+    "بحريات": "seafood",
+    "بحرية": "seafood",
+    "seafood": "seafood",
+    "صيادية": "seafood",
+    "فتة": "fatteh_hummus",
+    "فته": "fatteh_hummus",
+    "فول": "fatteh_hummus",
+    "حمص": "fatteh_hummus",  # matched carefully via dining context
+    "مسبحة": "fatteh_hummus",
+    "فطور": "breakfast",
+    "breakfast": "breakfast",
+    "مامونية": "breakfast",
+    "بروستد": "broasted",
+    "broasted": "broasted",
+    "ساندويش": "sandwiches",
+    "سندويش": "sandwiches",
+    "بيتزا": "pizza",
+    "pizza": "pizza",
+    "حلويات": "sweets",
+    "حلو": "sweets",
+    "بقلاوة": "sweets",
+    "شعيبيات": "sweets",
+    "حلاوة الجبن": "sweets",
+    "sweets": "sweets",
+    "بوظة": "ice_cream",
+    "بوظه": "ice_cream",
+    "بكداش": "ice_cream",
+    "بطرش": "traditional_syrian",
+    "محمرة": "traditional_syrian",
+    "شاكرية": "traditional_syrian",
+    "حراق": "traditional_syrian",
+    "يبرق": "traditional_syrian",
+    "منسف": "traditional_syrian",
+    "مليحي": "traditional_syrian",
+    "ثريد": "traditional_syrian",
+    "عصير": "juices",
+    "عصائر": "juices",
+}
+
+# 4. Intent trigger lexicons (normalized forms)
+DINING_TERMS: Set[str] = {
+    "مطعم", "مطاعم", "اكل", "ماكولات", "غداء", "غدا", "عشاء", "عشا", "فطور",
+    "شاورما", "فلافل", "مشاوي", "مشويات", "كباب", "كبة", "بروستد", "سمك",
+    "بحريات", "ساندويش", "سندويش", "حلويات", "بوظة", "بوظه", "فتة", "فول",
+    "مسبحة", "restaurant", "restaurants", "dining", "eat", "food", "shawarma",
+    "falafel", "kebab", "restoran",
+}
+
+SPECIALTY_COFFEE_TERMS: Tuple[str, ...] = (
+    "قهوة مختصة", "مختصة", "مختصه", "محمصة", "محمصه", "محامص", "اسبريسو",
+    "إسبريسو", "فلات وايت", "في 60", "v60", "pour over", "specialty coffee",
+    "roastery", "roasteries", "third wave", "barista", "مقطرة", "مقاهي هادئة",
+    "للعمل", "لابتوب", "مقهى عمل",
+)
+
+EVENING_CAFE_TERMS: Tuple[str, ...] = (
+    "مقهى", "مقاهي", "كافيه", "كافيهات", "قعدة مسائية", "قعدة", "سهر", "سهرة",
+    "مسائية", "مسائي", "ارجيلة", "أرجيلة", "نرجيلة", "اركيلة", "حكواتي",
+    "طاولة", "كورنيش", "night", "nightlife", "evening", "cafe", "shisha",
+    "hookah", "hakawati", "sunset", "غروب",
+)
+
+COMPLAINT_TERMS: Tuple[str, ...] = (
+    "شكوى", "شكوي", "شكاوي", "لبيك", "labbaik", "011137", "119", "فاتورة",
+    "غلاء", "مبالغ", "استغلال", "مخالفة", "مصاري زيادة", "زاد عليي", "ما طلبت",
+    "لم اطلب", "overcharg", "complaint", "bill audit", "receipt", "şikayet",
+)
+
+OFFICIAL_CONTACT_TERMS: Tuple[str, ...] = (
+    "طوارئ", "شرطة", "نجدة", "اسعاف", "اطفاء", "مرور", "امن الطرق", "112",
+    "110", "113", "115", "هوتلاين", "ارقام رسمية", "سفارة", "emergency",
+    "police", "ambulance", "fire brigade", "hotline",
+)
+
+MEDICAL_EMERGENCY_TERMS: Tuple[str, ...] = (
+    "الم بالصدر", "الم شديد بالصدر", "ضيق نفس", "نزيف", "اغماء", "غيبوبة",
+    "جلطة", "حادث سير", "طوارئ طبية", "chest pain", "bleeding", "can't breathe",
+    "heart attack", "stroke", "unconscious", "severe pain",
+)
+
+MEDICAL_WELLNESS_TERMS: Tuple[str, ...] = (
+    "سياحة علاجية", "علاجية", "زراعة اسنان", "تبييض اسنان", "اسنان", "تقويم",
+    "ليزك", "عيون", "تجميل", "فحص شامل", "مشفى", "مستشفى", "عيادة", "طبيب",
+    "دكتور", "استشفاء", "ينابيع كبريتية", "حمامات معدنية", "مياه معدنية",
+    "علاج", "medical tourism", "dental", "ophthalmology", "lasik", "clinic",
+    "hospital", "thermal", "wellness", "spa",
+)
+
+STAY_TERMS: Tuple[str, ...] = (
+    "فندق", "فنادق", "اوتيل", "اوتيلات", "بيت عربي", "بيوت عربية", "بيت ضيافة",
+    "اقامة", "حجز", "مبيت", "شاليه", "مزرعة", "نزل", "بوكينغ", "اهلين",
+    "ahleen", "syriabooking", "halasyria", "hotel", "hotels", "guesthouse",
+    "stay", "accommodation", "boutique", "airbnb", "otel",
+)
+
+CITY_COMMUTE_TERMS: Tuple[str, ...] = (
+    "سرفيس", "سرافيس", "ميكروباص", "ميكرو", "باص داخلي", "نقل داخلي",
+    "كراج", "موقف", "تكسي", "تاكسي", "يلا غو", "yallago", "zakinn",
+    "مواصلات", "commute", "microbus", "servis", "bus line", "how do i get from",
+)
+
+INTERCITY_TRANSIT_TERMS: Tuple[str, ...] = (
+    "بولمان", "حافلات", "سفر بين المحافظات", "معبر", "معابر", "مطار",
+    "مطارات", "حدود", "فيزا", "تاشيرة", "جواز", "pullman", "border",
+    "crossing", "airport", "visa", "intercity",
+)
+
+TRIP_PLANNING_TERMS: Tuple[str, ...] = (
+    "برنامج", "خطة رحلة", "خطط", "جدول رحلة", "يومين", "تلات ايام", "ثلاث ايام",
+    "اربع ايام", "خمس ايام", "اسبوع", "itinerary", "trip plan", "plan a",
+    "plan my", "days in", "day trip",
+)
+
+OUTDOOR_TERMS: Tuple[str, ...] = (
+    "هايكنغ", "هايكنج", "مشي جبلي", "مسير", "مسار", "مسارات", "تخييم",
+    "مخيم", "كامبنغ", "نجوم", "خيل", "فروسية", "اسطبل", "محمية", "غابات",
+    "شلال", "شلالات", "نهر", "بحيرة", "جبل", "شاطئ", "مبادرة", "تطوع بيئي",
+    "hiking", "trekking", "camping", "stargazing", "horseback", "beach",
+    "mountain", "trail", "eco",
+)
+
+# Pluralistic religious & faith heritage lexicons
+FAITH_TERMS: Dict[str, Tuple[str, ...]] = {
+    "islamic": (
+        "جامع", "مسجد", "جوامع", "مساجد", "مقام", "ضريح", "تكية", "تكيه",
+        "صوفي", "صوفية", "اسلامي", "إسلامي", "اسلامية", "mosque", "islamic", "sufi",
+    ),
+    "christian": (
+        "كنيسة", "كنيسه", "كنائس", "دير", "اديرة", "أديرة", "مسيحي", "مسيحية",
+        "مسيحيين", "حج مسيحي", "ارامي", "آرامي", "مار تقلا", "مار موسي", "صيدنايا",
+        "معلولا", "church", "monastery", "christian", "pilgrimage", "aramaic",
+    ),
+    "jewish": (
+        "كنيس", "كنس", "يهودي", "يهودية", "يهود", "حارة اليهود", "مقبرة يهودية",
+        " synag", "synagogue", "jewish", "judaism", "جوبر",
+    ),
+    "druze_other": (
+        "درزي", "درزية", "الموحدين", "سرياني", "اشوري", "ارمني", "ايزيدي",
+        "تنوع ديني", "تراث ديني", "druze", "syriac", "armenian", "yazidi", "assyrian",
+    ),
+}
+
+# Foreign out-of-scope destinations (only triggers when NO Syrian anchor exists)
+FOREIGN_OUT_OF_SCOPE: Set[str] = {
+    "باريس", "فرنسا", "لوفر", "ايفل", "اسطنبول", "انقرة", "انطاليا", "طرابزون",
+    "تركيا", "طوكيو", "اليابان", "روما", "ايطاليا", "دبي", "ابوظبي", "الامارات",
+    "لندن", "بريطانيا", "برلين", "المانيا", "مدريد", "برشلونة", "اسبانيا",
+    "بانكوك", "تايلاند", "بالي", "نيويورك", "بيروت", "عمان الاردن",
+    "paris", "france", "eiffel", "louvre", "istanbul", "ankara", "antalya",
+    "turkey", "tokyo", "japan", "rome", "italy", "dubai", "london", "berlin",
+    "madrid", "barcelona", "bangkok", "bali", "new york",
+}
+
+# Persona trait cues detected implicitly from a single message
+PERSONA_CUES: Dict[str, Tuple[str, ...]] = {
+    "family_kids": ("عائلة", "عائلي", "عائلية", "عائلتي", "العيلة", "اطفال", "أطفال", "اولاد", "أولاد", "family", "kids", "children"),
+    "smoke_free_required": ("بدون ارجيلة", "بلا ارجيلة", "بدون تدخين", "بلا تدخين", "غير مدخنين", "smoke free", "smoke-free", "no shisha"),
+    "accessible": ("كبار السن", "كرسي متحرك", "ذوي الاحتياجات", "مسنين", "accessible", "wheelchair", "senior"),
+    "vegetarian_friendly": ("نباتي", "نباتية", "بدون لحم", "vegetarian", "vegan"),
+    "solar_24h": ("طاقة شمسية", "كهرباء 24", "كهربا 24", "solar", "24h power"),
+    "cash_on_arrival": ("دفع عند الوصول", "نقدا", "كاش", "pay on arrival", "cash"),
+}
+
+BUDGET_CUES: Dict[str, Tuple[str, ...]] = {
+    "shoestring": ("ارخص شي", "بلاش", "مجاني", "مجانية", "shoestring", "cheapest", "free"),
+    "budget": ("رخيص", "رخيصة", "اقتصادي", "اقتصادية", "ميزانية محدودة", "شعبي", "budget", "cheap", "affordable"),
+    "boutique_luxury": ("فاخر", "فخم", "بوتيك", "5 نجوم", "luxury", "boutique", "5-star"),
+}
+
+SETTING_CUES: Dict[str, Tuple[str, ...]] = {
+    "coastal_islands": ("ساحل", "بحر", "شاطئ", "جزيرة", "ارواد", "طرطوس", "اللاذقية", "coast", "coastal", "beach", "island"),
+    "mountains_highlands": ("جبل", "جبال", "مصيف", "مصايف", "صلنفة", "بلودان", "الزبداني", "كسب", "مشتى الحلو", "الكفرون", "صافيتا", "مشقيتا", "mountain", "highland"),
+    "countryside_villages": ("ريف", "قرية", "قرى", "ضيعة", "countryside", "village", "rural"),
+    "desert_badia": ("بادية", "صحراء", "تدمر", "desert", "badia"),
+    "cities_urban": ("مدينة", "مركز المدينة", "اسواق", "city", "urban"),
+}
+
+# Named-venue extraction triggers (Arabic)
+NAMED_VENUE_HEADS: Tuple[str, ...] = (
+    "مطعم", "مقهى", "كافيه", "فندق", "اوتيل", "قلعة", "قصر", "جامع", "مسجد",
+    "دير", "كنيسة", "كنيس", "متحف", "شلال", "شلالات", "جزيرة", "معبد", "مسرح", "ضريح",
+)
+
+# Generic / superlative / question words excluded from `subject_tokens`
+GENERIC_SUBJECT_STOPWORDS: Set[str] = {
+    "في", "من", "الي", "علي", "عن", "مع", "هل", "ما", "ماذا", "اين", "متي", "كيف",
+    "كم", "اي", "شو", "وين", "لوين", "ليش", "قديش", "بدي", "بدنا", "بدك", "اريد",
+    "عطيني", "اعطني", "انطيني", "احسن", "افضل", "احلي", "اهم", "ابرز", "اشهر",
+    "مشهور", "مشهورة", "قريب", "قريبة", "جيد", "ممتاز", "خمس", "ثلاث", "تلات",
+    "اربع", "عشر", "واحد", "واحدة", "شي", "مكان", "اماكن", "صاير", "موجود", "موجودة",
+    "تقع", "يقع", "بمحافظة", "محافظة", "مدينة", "ريف", "سوريا", "السورية", "بسوريا",
+    "السوري", "سوري", "سورية", "روح", "اروح", "اطلع", "بتنصح", "تنصحني", "تخبرني",
+    "the", "is", "are", "in", "of", "to", "for", "and", "or", "a", "an", "best",
+    "top", "good", "where", "what", "how", "find", "me", "give", "syria", "syrian",
+}

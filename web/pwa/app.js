@@ -318,14 +318,97 @@ async function sendChatMessage(overrideText = null) {
   }
 }
 
+let activeSpeechRec = null;
+
+async function sendVoiceTranscript(transcript) {
+  const dialect = document.getElementById("chatDialect").value;
+  try {
+    const res = await fetchJSON("/api/voice", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: transcript,
+        dialect,
+        synthesize_audio: true
+      })
+    });
+    appendChatBubble("user", `🎤 ${transcript}`);
+    appendChatBubble("bot", res.reply || "", res.sources || []);
+    if (res.audio_reply_url) {
+      const wrap = document.getElementById("chatAudioWrap");
+      const player = document.getElementById("chatAudioPlayer");
+      if (wrap && player) {
+        player.src = res.audio_reply_url;
+        wrap.style.display = "block";
+      }
+    }
+  } catch {
+    appendChatBubble("bot", "تعذر إرسال الملاحظة الصوتية حالياً (أنت دون إنترنت).");
+  }
+}
+
 async function toggleVoiceRecording() {
   const btn = document.getElementById("voiceRecordBtn");
-  if (activeRecorder && activeRecorder.state === "recording") {
-    activeRecorder.stop();
+  const resetBtn = () => {
     btn.classList.remove("recording");
     btn.textContent = currentLang === "ar" ? "تسجيل صوتي" : "Voice Note";
+  };
+
+  if (activeSpeechRec) {
+    activeSpeechRec.stop();
+    activeSpeechRec = null;
+    resetBtn();
     return;
   }
+  if (activeRecorder && activeRecorder.state === "recording") {
+    activeRecorder.stop();
+    resetBtn();
+    return;
+  }
+
+  // Prefer browser Web Speech API (zero Docker ASR bloat; sends transcript text to /api/voice)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec) {
+    const dialect = document.getElementById("chatDialect").value;
+    const rec = new SpeechRec();
+    rec.lang = dialect === "en" ? "en-US" : "ar-SY";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    let handled = false;
+    rec.onresult = async (evt) => {
+      handled = true;
+      const transcript = evt.results?.[0]?.[0]?.transcript?.trim() || "";
+      activeSpeechRec = null;
+      resetBtn();
+      if (transcript) {
+        await sendVoiceTranscript(transcript);
+      } else {
+        appendChatBubble("bot", "لم يتم التقاط نص صوتي واضح. اكتب سؤالك أو حاول مجدداً.");
+      }
+    };
+    rec.onerror = () => {
+      activeSpeechRec = null;
+      resetBtn();
+      if (!handled) {
+        appendChatBubble("bot", "تعذر التعرف على الصوت عبر المتصفح. يمكنك كتابة سؤالك أو المحاولة مجدداً.");
+      }
+    };
+    rec.onend = () => {
+      activeSpeechRec = null;
+      resetBtn();
+    };
+    activeSpeechRec = rec;
+    btn.classList.add("recording");
+    btn.textContent = currentLang === "ar" ? "جاري تجهيز المايك..." : "Preparing mic...";
+    rec.onstart = () => {
+      if (activeSpeechRec === rec) {
+        btn.textContent = currentLang === "ar" ? "🎙️ تكلّم الآن (إيقاف)" : "🎙️ Speak now (Stop)";
+      }
+    };
+    rec.start();
+    return;
+  }
+
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     appendChatBubble("bot", "المتصفح لا يدعم تسجيل الميكروفون؛ اكتب سؤالك في المربع.");
     return;
@@ -352,7 +435,8 @@ async function toggleVoiceRecording() {
               audio_base64: b64,
               audio_ext: ".webm",
               dialect,
-              synthesize_audio: true
+              synthesize_audio: true,
+              live_asr: true
             })
           });
           if (res.transcript) appendChatBubble("user", `🎤 ${res.transcript}`);

@@ -16,11 +16,23 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Generator, List, Optional
 
+from core.context_compiler import (
+    EvidencePack,
+    compile_evidence_pack,
+    render_deterministic_answer,
+    render_sources_prompt,
+)
+from core.nlu import analyze_message
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB, retrieve_rag_sources
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_SYSTEM_PROMPT = ROOT_DIR / "deploy" / "system_prompt.txt"
 DEFAULT_AUDIO_SAMPLES_DIR = ROOT_DIR / "audio" / "samples"
+
+_CATEGORY_REFUSAL_BUG_RE = re.compile(
+    r"(?:مطعم|مقهى|كافيه|فندق)\s+اسمه\s*[«\"']?\s*(?:شاورما|فلافل|كبة|كباب|مشاوي|سمك|فطور|قهوة|حلويات)",
+    re.IGNORECASE,
+)
 
 DIALECT_LABELS: Dict[str, str] = {
     "msa": "العربية الفصحى (MSA)",
@@ -45,7 +57,8 @@ _DIALECT_GREETINGS: Dict[str, str] = {
 }
 
 _META_TAG_RE = re.compile(r"</?sources[^>]*>|\[[^\]]{1,40}\]", re.IGNORECASE)
-_COMPLAINT_KEYWORDS = ("شكوى", "لبيك", "فاتورة", "مطعم", "غلاء", "استغلال", "مخالفة", "complaint", "labbaik", "receipt", "overcharge")
+_COMPLAINT_KEYWORDS = ("شكوى", "لبيك", "فاتورة", "غلاء", "استغلال", "مخالفة", "complaint", "labbaik", "receipt", "overcharge")
+_DINING_KEYWORDS = ("مطعم", "مطاعم", "مقهى", "مقاهي", "كافيه", "فطور", "غداء", "عشاء", "restaurant", "restaurants", "cafe", "dining")
 
 
 def _strip_meta_citations(text: str) -> str:
@@ -193,6 +206,30 @@ class SyriaChatService:
                 "(لا يتم الإرسال التلقائي بدون تأكيدك)."
             )
 
+        # Priority 1.5: Restaurant / dining queries — avoid dumping non-dining landmarks
+        if any(k in msg_lower for k in _DINING_KEYWORDS):
+            dining_hits = [
+                h for h in hits
+                if any(tag in str(h.get("category", "")).lower() for tag in ("food", "restaurant", "cafe", "dining", "sweet"))
+            ]
+            if is_en:
+                lines = [
+                    "The offline Syria pack does not yet include a verified live ranking of restaurants for that city (avoiding unverified recommendations). "
+                    "For live restaurant listings, check **syrian.zone/mishwar**."
+                ]
+                for h in dining_hits[:3]:
+                    lines.append(f"• {h.get('name_en')} ({h.get('governorate_en')}): {h.get('summary_en') or ''}")
+                return _strip_meta_citations("\n".join(lines))
+            lines = [
+                "لا تتوفر حالياً في القاعدة المحلية دون إنترنت قائمة موثّقة ومحدّثة بأسماء المطاعم لهذه المدينة (لتجنب اقتراح معلومات غير متحقّق منها). "
+                "يمكنك استعراض دليل المطاعم والمقاهي الحي عبر منصة **مشوار — المساحة السورية (syrian.zone/mishwar)**."
+            ]
+            if dining_hits:
+                lines.append("ومن أبرز المأكولات المحلية الموثّقة في القاعدة:")
+                for h in dining_hits[:3]:
+                    lines.append(f"• {h.get('name_ar')} — {h.get('governorate_ar')}: {h.get('summary_ar') or ''}")
+            return _strip_meta_citations("\n".join(lines))
+
         # Priority 2: Direct SQLite matches
         if hits:
             lines = [intro]
@@ -262,6 +299,17 @@ class SyriaChatService:
         )
         return _strip_meta_citations(str(out))
 
+    def _post_verify_llm_output(self, text: str, pack: EvidencePack, dialect: str) -> str:
+        """Deterministic output firewall protecting against known 4B failure modes."""
+        cleaned = _strip_meta_citations(text)
+        # Catch category-as-named-venue hallucination (e.g. "مطعم اسمه «شاورما»")
+        if pack.crag_verdict == "CATEGORY_DISTRICT_FALLBACK" and _CATEGORY_REFUSAL_BUG_RE.search(cleaned):
+            return render_deterministic_answer(pack, dialect=dialect)
+        # Enforce medical non-clinical disclaimer when intent is medical_wellness
+        if pack.query_frame.primary_intent == "medical_wellness" and "تشخيص" not in cleaned and "medical advice" not in cleaned.lower():
+            return render_deterministic_answer(pack, dialect=dialect)
+        return cleaned
+
     def reply(
         self,
         message: str,
@@ -271,43 +319,52 @@ class SyriaChatService:
         top_k: int = 4,
     ) -> Dict[str, Any]:
         norm_dialect = dialect if dialect in DIALECT_LABELS else "msa"
-        rag_ctx, hits = self._retrieve_structured(message, lat=lat, lon=lon, top_k=top_k)
+        # Upstream Phase A–C pipeline: Ingress -> NLU -> Multi-table Retrieval -> CRAG -> EvidencePack
+        turn, frame = analyze_message(message, dialect_hint=norm_dialect, lat=lat, lon=lon)
+        pack = compile_evidence_pack(turn, frame, db_path=self.db_path, limit=max(top_k, 6))
+        effective_dialect = norm_dialect if norm_dialect in DIALECT_LABELS else turn.dialect
+
+        # Hard upstream verdicts never invoke the LLM (zero hallucination, instant latency)
+        bypass_llm_verdicts = {
+            "OUT_OF_SCOPE",
+            "SAFETY_OVERRIDE",
+            "CLARIFICATION_NEEDED",
+            "UNKNOWN_NAMED_ENTITY",
+        }
         used_llm = False
         mode = "rag_deterministic"
-        if self.llama_server_url:
-            try:
-                answer = self._generate_with_llama_server(message, norm_dialect, rag_ctx)
-                used_llm = True
-                mode = "llm_gguf_server"
-            except Exception:
-                answer = self._compose_deterministic_reply(message, norm_dialect, rag_ctx, hits)
-        elif self._ensure_llm():
-            try:
-                answer = self._generate_with_llm(message, norm_dialect, rag_ctx)
-                used_llm = True
-                mode = f"llm_{self.tier}"
-            except Exception:
-                answer = self._compose_deterministic_reply(message, norm_dialect, rag_ctx, hits)
-        else:
-            answer = self._compose_deterministic_reply(message, norm_dialect, rag_ctx, hits)
 
-        sources = [
-            {
-                "slug": h.get("slug", ""),
-                "name_ar": h.get("name_ar", ""),
-                "name_en": h.get("name_en", ""),
-                "governorate": h.get("governorate_en") or h.get("governorate_ar") or "",
-                "unesco_status": h.get("unesco_status", "none"),
-                "lat": h.get("lat"),
-                "lon": h.get("lon"),
-            }
-            for h in hits[:top_k]
-        ]
+        if pack.crag_verdict in bypass_llm_verdicts:
+            answer = render_deterministic_answer(pack, dialect=effective_dialect)
+        else:
+            rag_ctx = render_sources_prompt(pack)
+            user_query = turn.clean_text or message
+            if self.llama_server_url:
+                try:
+                    raw_answer = self._generate_with_llama_server(user_query, effective_dialect, rag_ctx)
+                    answer = self._post_verify_llm_output(raw_answer, pack, effective_dialect)
+                    used_llm = True
+                    mode = "llm_gguf_server"
+                except Exception:
+                    answer = render_deterministic_answer(pack, dialect=effective_dialect)
+            elif self._ensure_llm():
+                try:
+                    raw_answer = self._generate_with_llm(user_query, effective_dialect, rag_ctx)
+                    answer = self._post_verify_llm_output(raw_answer, pack, effective_dialect)
+                    used_llm = True
+                    mode = f"llm_{self.tier}"
+                except Exception:
+                    answer = render_deterministic_answer(pack, dialect=effective_dialect)
+            else:
+                answer = render_deterministic_answer(pack, dialect=effective_dialect)
+
         return {
             "reply": answer,
-            "dialect": norm_dialect,
+            "dialect": effective_dialect,
             "mode": mode if used_llm else "rag_deterministic",
-            "sources": sources,
+            "crag_verdict": pack.crag_verdict,
+            "intent": frame.primary_intent,
+            "sources": pack.filtered_ui_sources[:top_k],
         }
 
     def stream_sse(

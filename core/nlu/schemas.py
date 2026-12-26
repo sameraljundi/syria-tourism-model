@@ -1,0 +1,69 @@
+"""Typed Pydantic v2 schemas for deterministic NLU routing (`core.nlu`)."""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Literal, Optional
+
+from pydantic import BaseModel, Field
+
+QueryIntent = Literal[
+    "dining_discovery",
+    "specialty_coffee",
+    "evening_culture",
+    "heritage_places",
+    "religious_heritage",
+    "stays",
+    "city_commute",
+    "intercity_transit",
+    "trip_planning",
+    "outdoor_activity",
+    "medical_wellness",
+    "complaints_audit",
+    "official_contacts",
+    "general_syria",
+    "out_of_scope",
+]
+
+EntityResolutionType = Literal[
+    "CATEGORY_QUERY",
+    "NAMED_ENTITY",
+    "LOCATION_OVERVIEW",
+    "ROUTE_OR_PLAN",
+    "ACTION_OR_SAFETY",
+]
+
+FaithTradition = Literal["islamic", "christian", "jewish", "druze_other"]
+
+
+class QueryFrame(BaseModel):
+    """Structured query representation emitted BEFORE retrieval or LLM generation.
+
+    Separates hard location filters (`governorate_ids`, `neighborhoods`) from
+    `subject_tokens`, and distinguishes `CATEGORY_QUERY` (e.g. shawarma restaurants)
+    from `NAMED_ENTITY` (e.g. a specific restaurant name or landmark).
+    """
+
+    primary_intent: QueryIntent
+    secondary_intents: List[QueryIntent] = Field(default_factory=list)
+    entity_resolution_type: EntityResolutionType
+    governorate_ids: List[str] = Field(
+        default_factory=list,
+        description="Hard spatial filter IDs (never used as standalone BM25 relevance crutch).",
+    )
+    neighborhoods: List[str] = Field(default_factory=list)
+    subject_tokens: List[str] = Field(
+        default_factory=list,
+        description="Non-location content tokens driving retrieval subject-match gating.",
+    )
+    food_categories: List[str] = Field(default_factory=list)
+    faith_traditions: List[FaithTradition] = Field(default_factory=list)
+    named_entity_candidate: Optional[str] = Field(
+        default=None,
+        description="Populated ONLY when entity_resolution_type == 'NAMED_ENTITY'.",
+    )
+    inferred_persona_deltas: Dict[str, Any] = Field(default_factory=dict)
+    hard_constraints: Dict[str, Any] = Field(default_factory=dict)
+    missing_required_slots: List[str] = Field(default_factory=list)
+    needs_clarification: bool = False
+    confidence: float = Field(default=0.8, ge=0.0, le=1.0)
+    route_reason: str = ""

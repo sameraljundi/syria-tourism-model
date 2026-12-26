@@ -1,0 +1,1770 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_id": "sawwah_syria_interest_modes_v2",
+  "title": "SAWWAH-Syria: Tourist Interest, Pluralistic Faith & 10-Dimension Persona Taxonomy (v2)",
+  "updated_at": "2026-12-25",
+  "governance_pipeline": [
+    "Curate",
+    "Validate",
+    "Accept",
+    "Use"
+  ],
+  "canonical_dialect_keys": [
+    "damascene",
+    "aleppine",
+    "coastal",
+    "central",
+    "southern",
+    "eastern"
+  ],
+  "language_keys": [
+    "damascene",
+    "aleppine",
+    "coastal",
+    "central",
+    "southern",
+    "eastern",
+    "msa",
+    "en"
+  ],
+  "dialect_spelling_rule": "Strictly use canonical key 'aleppine' for all Aleppo dialect/region keys.",
+  "anti_hallucination_policy": {
+    "volatile_fields_default_flag": "needs_field_check",
+    "medical_fields_default_flag": "needs_licensing_verification",
+    "zero_invented_entities": true,
+    "notes": "Never invent clinics, phone numbers, prices, accreditations, or live opening hours."
+  },
+  "counts": {
+    "total_modes": 18,
+    "total_filter_groups": 4,
+    "total_sub_tags": 108,
+    "modes_by_region_cluster": {
+      "damascene": 15,
+      "aleppine": 13,
+      "coastal": 15,
+      "central": 15,
+      "southern": 13,
+      "eastern": 8
+    },
+    "modes_by_priority_tier": {
+      "P1": 3,
+      "P2": 11,
+      "P3": 2
+    }
+  },
+  "required_mode_fields": [
+    "mode_id",
+    "label_ar",
+    "label_en",
+    "group",
+    "icon_key",
+    "region_clusters",
+    "sub_tags",
+    "verified_seed_anchors",
+    "etiquette_safety_notes",
+    "volatile_fields_to_verify",
+    "partner_types_needed",
+    "editorial_status",
+    "data_source_links"
+  ],
+  "poi_attachment_schema_example": {
+    "poi_id": "osm:node:example",
+    "primary_mode_id": "specialty_coffee_roasteries",
+    "secondary_mode_ids": [
+      "traditional_cafes_evening",
+      "family_kids_accessible_travel"
+    ],
+    "sub_tag_ids": [
+      "local_roasteries",
+      "pour_over_filter"
+    ],
+    "dialect_key": "damascene",
+    "verification_status": "needs_field_check",
+    "last_verified_at": null,
+    "source_attribution": "OpenStreetMap contributors (ODbL 1.0) / Partner verified"
+  },
+  "filter_groups": [
+    {
+      "group_id": "food_coffee_social",
+      "label_en": "Food, Coffee & Social Life",
+      "label_ar": "الطعام والقهوة والحياة الاجتماعية",
+      "sort_order": 1,
+      "mode_ids": [
+        "specialty_coffee_roasteries",
+        "traditional_cafes_evening",
+        "culinary_streetfood_sweets"
+      ]
+    },
+    {
+      "group_id": "heritage_faith_arts",
+      "label_en": "Heritage, Faith & Living Arts",
+      "label_ar": "التراث والمواقع الدينية والفنون الحية",
+      "sort_order": 2,
+      "mode_ids": [
+        "islamic_heritage_mosques",
+        "christian_pilgrimage_heritage",
+        "artisan_crafts_souqs_ich",
+        "archaeology_ancient_museums",
+        "architecture_photography_walks",
+        "music_film_literature_culture",
+        "jewish_heritage",
+        "other_pluralistic_heritage"
+      ]
+    },
+    {
+      "group_id": "nature_outdoors_coast",
+      "label_en": "Nature, Trails & Coast",
+      "label_ar": "الطبيعة والمسارات والساحل",
+      "sort_order": 3,
+      "mode_ids": [
+        "hiking_mountain_trails",
+        "camping_stargazing_ecostays",
+        "nature_rivers_wildlife",
+        "coastal_beach_island_escapes"
+      ]
+    },
+    {
+      "group_id": "wellness_community_family",
+      "label_en": "Wellness, Community & Slow Travel",
+      "label_ar": "الاستشفاء والمجتمع والسفر العائلي",
+      "sort_order": 4,
+      "mode_ids": [
+        "medical_wellness_tourism",
+        "local_groups_eco_volunteering",
+        "family_kids_accessible_travel"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode_id": "specialty_coffee_roasteries",
+      "order": 1,
+      "label_ar": "القهوة المختصة والمحامص",
+      "label_en": "Specialty Coffee & Roasteries",
+      "group": "food_coffee_social",
+      "icon_key": "coffee",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "coastal",
+        "central"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "third_wave_espresso",
+          "label_en": "Third-wave espresso bars",
+          "label_ar": "مقاهي الإسبريسو والموجة الثالثة"
+        },
+        {
+          "tag_id": "local_roasteries",
+          "label_en": "Independent roasteries",
+          "label_ar": "المحامص المستقلة"
+        },
+        {
+          "tag_id": "pour_over_filter",
+          "label_en": "Pour-over & filter coffee",
+          "label_ar": "القهوة المقطرة والفلتر"
+        },
+        {
+          "tag_id": "arabic_cardamom_coffee",
+          "label_en": "Traditional Arabic & cardamom coffee",
+          "label_ar": "القهوة العربية التقليدية بالهيل"
+        },
+        {
+          "tag_id": "coffee_work_friendly",
+          "label_en": "Laptop & quiet reading cafes",
+          "label_ar": "مقاهي هادئة للعمل والقراءة"
+        },
+        {
+          "tag_id": "coffee_tasting_cups",
+          "label_en": "Origin tasting & bean retail",
+          "label_ar": "تذوق المحاصيل وبيع البن"
+        }
+      ],
+      "verified_seed_anchors": [
+        "BRU Coffee lead (https://bru.coffee — syrian.zone/sites audit: partner_or_permission_required)",
+        "Untold Coffee lead (https://untold.coffee — syrian.zone/sites audit: partner_or_permission_required)",
+        "Old Damascus (Bab Sharqi / Qaymariyah / Shaalan / Abu Rummaneh specialty coffee corridor — needs_field_check)",
+        "Aleppo cafe districts (verify active roasteries on-site — needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Traditional Arabic cardamom coffee is often served black/lightly sweetened or bitter (murra) as a hospitality gesture; gently tilting the cup signals you are finished.",
+        "Confirm Wi-Fi reliability, power availability, and cash-only payment habits before promoting a venue as remote-work friendly."
+      ],
+      "volatile_fields_to_verify": [
+        "opening_hours",
+        "menu_prices_syp_usd",
+        "wifi_power_backup_status",
+        "roastery_active_status",
+        "exact_pin_coordinates",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Independent specialty roasters & baristas",
+        "Local cafe owners in Damascus, Aleppo, Latakia, Homs",
+        "Hospitality photographers (CC/licensed media)"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P1",
+      "data_source_links": [
+        {
+          "title": "BRU Coffee (partner lead)",
+          "url": "https://bru.coffee",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Untold Coffee (partner lead)",
+          "url": "https://untold.coffee",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Syrian Zone Sites Index",
+          "url": "https://syrian.zone/sites",
+          "license_status": "MIT_index_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "traditional_cafes_evening",
+      "order": 2,
+      "label_ar": "المقاهي التقليدية والأرجيلة وأجواء السهر",
+      "label_en": "Traditional Cafes, Shisha & Evening Culture",
+      "group": "food_coffee_social",
+      "icon_key": "lamp",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "coastal",
+        "southern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "historic_hakawati_cafes",
+          "label_en": "Historic storytelling (hakawati) cafes",
+          "label_ar": "مقاهي الحكواتي التراثية"
+        },
+        {
+          "tag_id": "courtyard_evening_seating",
+          "label_en": "Courtyard & garden evening seating",
+          "label_ar": "جلسات الأفنية والحدائق المسائية"
+        },
+        {
+          "tag_id": "shisha_lounges",
+          "label_en": "Shisha / argeeleh lounges",
+          "label_ar": "جلسات الأرجيلة التقليدية"
+        },
+        {
+          "tag_id": "smoke_free_family_cafes",
+          "label_en": "Smoke-free & family alternatives",
+          "label_ar": "بدائل عائلية خالية من التدخين"
+        },
+        {
+          "tag_id": "backgammon_board_games",
+          "label_en": "Backgammon (tawla) & social tea houses",
+          "label_ar": "بيوت الشاي والطاولة التقليدية"
+        },
+        {
+          "tag_id": "late_night_tea_sweets",
+          "label_en": "Late-night tea & heritage sweets",
+          "label_ar": "شاي السهر والحلويات التراثية"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Old Damascus historic cafe quarters (Ancient City of Damascus UNESCO #20)",
+        "Old Aleppo khans & evening quarters (Ancient City of Aleppo UNESCO #21)",
+        "Homs, Hama & Latakia corniche evening cafe culture (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Explicitly label indoor smoking vs. open-air courtyard vs. smoke-free family seating so families and non-smokers can filter safely.",
+        "Note dress comfort, photography consent (ask before photographing patrons), and late-evening transport return options."
+      ],
+      "volatile_fields_to_verify": [
+        "opening_hours_ramadan_seasonal",
+        "smoke_free_section_availability",
+        "hakawati_performance_schedule",
+        "pricing_and_service_fees",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Heritage cafe proprietors",
+        "Traditional storytellers (hakawati) & cultural hosts",
+        "Local evening neighborhood guides"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO: Ancient City of Damascus",
+          "url": "https://whc.unesco.org/en/list/20/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO: Ancient City of Aleppo",
+          "url": "https://whc.unesco.org/en/list/21/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "Geofabrik Syria OSM Extract",
+          "url": "https://download.geofabrik.de/asia/syria.html",
+          "license_status": "ODbL_1.0"
+        }
+      ]
+    },
+    {
+      "mode_id": "hiking_mountain_trails",
+      "order": 3,
+      "label_ar": "المسير الجبلي والمغامرات الطبيعية",
+      "label_en": "Hiking, Trekking & Mountain Trails",
+      "group": "nature_outdoors_coast",
+      "icon_key": "mountain",
+      "region_clusters": [
+        "coastal",
+        "damascene",
+        "central",
+        "southern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "coastal_mountain_trails",
+          "label_en": "Coastal mountain ridges (Qadmous / Slinfah)",
+          "label_ar": "مسارات جبال الساحل (القدموس / صلنفة)"
+        },
+        {
+          "tag_id": "wadi_al_nasara_walks",
+          "label_en": "Wadi al-Nasara valley walks",
+          "label_ar": "مسارات وادي النصارى"
+        },
+        {
+          "tag_id": "anti_lebanon_bloudan",
+          "label_en": "Anti-Lebanon & Bloudan highlands",
+          "label_ar": "مرتفعات سلسلة لبنان الشرقية وبلودان"
+        },
+        {
+          "tag_id": "suwayda_volcanic_hills",
+          "label_en": "As-Suwayda volcanic hills & orchards",
+          "label_ar": "تلال وبساتين السويداء البركانية"
+        },
+        {
+          "tag_id": "guided_day_hikes",
+          "label_en": "Guided day hikes (licensed lead required)",
+          "label_ar": "رحلات مسير يومية مع دليل مرخص"
+        },
+        {
+          "tag_id": "multi_day_trekking",
+          "label_en": "Multi-day ridge & village-to-village treks",
+          "label_ar": "مسارات متعددة الأيام بين القرى"
+        },
+        {
+          "tag_id": "trail_safety_seasonal",
+          "label_en": "Seasonal wildflowers & autumn foliage routes",
+          "label_ar": "مسارات الأزهار الربيعية وألوان الخريف"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Copernicus DEM GLO-30/90 elevation layer (30m DSM for trail grading)",
+        "Valhalla elevation-aware routing engine (supports foot/hiking costing on Syria OSM)",
+        "Coastal mountains (Slinfah / Qadmous), Wadi al-Nasara, Bloudan / Anti-Lebanon, As-Suwayda hills (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Local guide requirement: strongly advise hiring vetted local guides on remote ridges, poorly marked trails, and border-adjacent highlands.",
+        "Seasonal windows: spring (Mar–May) and autumn (Sep–Nov) offer mild hiking weather; winter snow/ice affects high Anti-Lebanon & Slinfah elevations; summer heat peaks midday.",
+        "Never publish unverified GPX tracks near sensitive, restricted, or clearance-pending terrain; always flag live trail safety as needs_field_check."
+      ],
+      "volatile_fields_to_verify": [
+        "live_trail_safety_and_access",
+        "local_permit_or_checkpoint_requirements",
+        "water_source_reliability",
+        "mobile_signal_coverage_dead_zones",
+        "trailhead_road_condition",
+        "seasonal_closure_status",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Licensed local mountain guides & trekking clubs",
+        "Rural guesthouse / village trail stewards",
+        "Emergency & rescue coordination contacts"
+      ],
+      "editorial_status": "staging_safety_gate_required",
+      "priority_tier": "P1",
+      "data_source_links": [
+        {
+          "title": "Copernicus DEM GLO-30/90",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license_status": "copernicus_free_with_attribution"
+        },
+        {
+          "title": "Valhalla Routing Engine",
+          "url": "https://github.com/gis-ops/docker-valhalla",
+          "license_status": "MIT_plus_ODbL"
+        },
+        {
+          "title": "Geofabrik Syria OSM Extract",
+          "url": "https://download.geofabrik.de/asia/syria.html",
+          "license_status": "ODbL_1.0"
+        }
+      ]
+    },
+    {
+      "mode_id": "camping_stargazing_ecostays",
+      "order": 4,
+      "label_ar": "التخييم ومراقبة النجوم والإقامة البيئية",
+      "label_en": "Camping, Stargazing & Eco-Stays",
+      "group": "nature_outdoors_coast",
+      "icon_key": "tent",
+      "region_clusters": [
+        "central",
+        "coastal",
+        "southern",
+        "damascene",
+        "eastern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "rural_eco_lodges",
+          "label_en": "Rural eco-lodges & farmstays",
+          "label_ar": "النزل البيئية والإقامة الريفية"
+        },
+        {
+          "tag_id": "desert_stargazing",
+          "label_en": "Badia / desert dark-sky stargazing",
+          "label_ar": "مراقبة النجوم في البادية السورية"
+        },
+        {
+          "tag_id": "mountain_camping",
+          "label_en": "Forest & mountain campsites",
+          "label_ar": "مواقع التخييم الجبلية والحراجية"
+        },
+        {
+          "tag_id": "leave_no_trace",
+          "label_en": "Zero-trace / pack-it-out guidelines",
+          "label_ar": "إرشادات التخييم الصديق للبيئة"
+        },
+        {
+          "tag_id": "glamping_seasonal_camps",
+          "label_en": "Seasonal glamping & tented camps",
+          "label_ar": "مخيمات موسمية مجهزة"
+        },
+        {
+          "tag_id": "campfire_wildfire_safety",
+          "label_en": "Wildfire prevention & seasonal rules",
+          "label_ar": "إجراءات الوقاية من حرائق الغابات"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Syrian Badia / Palmyra desert sky corridor (verify access & permits — needs_field_check)",
+        "Coastal pine forests & rural mountain villages (Latakia / Tartus / Homs — needs_field_check)",
+        "Rural eco-stay template in SAWWAH-Syria-04-Routing-Initiatives (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Zero-trace principle: carry out all trash, avoid disturbing wildlife habitats, and restrict open fires strictly during dry summer months to prevent wildfire risk in coastal forests.",
+        "Overnight desert or rural camping requires up-to-date local safety confirmation, landowner/municipal permission, and verified permit requirements before publication."
+      ],
+      "volatile_fields_to_verify": [
+        "overnight_permit_requirements",
+        "active_ecolodge_availability_and_rates",
+        "fire_ban_seasonality",
+        "potable_water_and_solar_power",
+        "live_safety_clearance",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Licensed eco-lodge & rural guesthouse hosts",
+        "Astronomy / dark-sky tour leaders",
+        "Local environmental & forestry stewards"
+      ],
+      "editorial_status": "staging_safety_gate_required",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "Bi'at Syria / Environment (env.sy)",
+          "url": "https://env.sy",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Syrian Arab Republic — UNESCO WHC",
+          "url": "https://whc.unesco.org/en/statesparties/sy/",
+          "license_status": "reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "nature_rivers_wildlife",
+      "order": 5,
+      "label_ar": "الطبيعة والشلالات والأنهار والحياة البرية",
+      "label_en": "Nature, Waterfalls, Rivers & Wildlife",
+      "group": "nature_outdoors_coast",
+      "icon_key": "leaf",
+      "region_clusters": [
+        "coastal",
+        "central",
+        "damascene",
+        "eastern",
+        "southern",
+        "aleppine"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "syrian_wildlife_64",
+          "label_en": "Syrian wildlife & birdwatching (64 species)",
+          "label_ar": "الحياة البرية ومراقبة الطيور (٦٤ نوعاً)"
+        },
+        {
+          "tag_id": "ghars_native_flora",
+          "label_en": "Native flora & reforestation (90 plants)",
+          "label_ar": "النباتات المحلية والتشجير (٩٠ نباتاً)"
+        },
+        {
+          "tag_id": "waterfalls_springs",
+          "label_en": "Waterfalls, karst springs & oases",
+          "label_ar": "الشلالات والينابيع والواحات"
+        },
+        {
+          "tag_id": "river_valleys",
+          "label_en": "Orontes, Barada & Euphrates valleys",
+          "label_ar": "أودية العاصي وبردى والفرات"
+        },
+        {
+          "tag_id": "nature_reserves",
+          "label_en": "Protected forests & cedar/pine reserves",
+          "label_ar": "المحميات الطبيعية وغابات الصنوبر والشوح"
+        },
+        {
+          "tag_id": "botanical_photo_ethics",
+          "label_en": "No-forage & wildlife distance ethics",
+          "label_ar": "آداب عدم القطف واحترام الحياة البرية"
+        }
+      ],
+      "verified_seed_anchors": [
+        "syrian.zone/wild dataset (64 documented wildlife species — ingested in SAWWAH-Syria-11-SyrianZone-Ingest, photos stripped)",
+        "syrian.zone/ghars dataset (90 native plants/reforestation catalog — ingested in SAWWAH-Syria-11-SyrianZone-Ingest, photos stripped)",
+        "Orontes (Al-Asi), Barada, and Euphrates river valleys (needs_field_check)",
+        "Bi'at Syria environmental portal (https://env.sy — partner_or_permission_required)"
+      ],
+      "etiquette_safety_notes": [
+        "Maintain safe viewing distance from wildlife; never disclose exact nesting/den GPS coordinates of endangered or hunted species.",
+        "Seasonal flow in waterfalls and springs varies sharply between late winter/spring snowmelt and dry late summer — always check seasonal water levels."
+      ],
+      "volatile_fields_to_verify": [
+        "seasonal_water_flow_status",
+        "reserve_entry_fees_and_hours",
+        "species_conservation_sensitivity_masking",
+        "reforestation_site_access",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Syrian ecologists, botanists & ornithologists",
+        "Reforestation initiatives & park rangers",
+        "Local river/valley eco-guides"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "Bi'at Syria (env.sy)",
+          "url": "https://env.sy",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Syrian Zone Wildlife & Flora Audit",
+          "url": "https://syrian.zone/sites",
+          "license_status": "MIT_index_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "islamic_heritage_mosques",
+      "order": 6,
+      "label_ar": "التراث الإسلامي والمساجد والتكايا الصوفية",
+      "label_en": "Islamic Heritage, Mosques & Sufi Sites",
+      "group": "heritage_faith_arts",
+      "icon_key": "mosque",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "southern",
+        "eastern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "historic_great_mosques",
+          "label_en": "Great historic mosques",
+          "label_ar": "المساجد التاريخية الكبرى"
+        },
+        {
+          "tag_id": "madrasas_mausoleums",
+          "label_en": "Ayyubid & Mamluk madrasas / mausoleums",
+          "label_ar": "المدارس والأضرحة الأيوبية والمملوكية"
+        },
+        {
+          "tag_id": "sufi_tekkes_zawiyas",
+          "label_en": "Sufi tekkes, zawiyas & shrines",
+          "label_ar": "التكايا والزوايا الصوفية"
+        },
+        {
+          "tag_id": "historic_khans_caravanserais",
+          "label_en": "Historic khans & Ottoman waqf complexes",
+          "label_ar": "الخانات والمجمعات الوقفية التاريخية"
+        },
+        {
+          "tag_id": "bimaristans_islamic_science",
+          "label_en": "Bimaristans & Islamic science heritage",
+          "label_ar": "البيمارستانات وتراث العلوم الإسلامية"
+        },
+        {
+          "tag_id": "prayer_time_dress_etiquette",
+          "label_en": "Modest dress & prayer-time etiquette",
+          "label_ar": "آداب اللباس وأوقات الزيارة خارج الصلاة"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Umayyad Mosque — Ancient City of Damascus (UNESCO #20)",
+        "Great Mosque of Aleppo — Ancient City of Aleppo (UNESCO #21)",
+        "Khalid ibn al-Walid Mosque — Homs (needs_field_check)",
+        "Raqqa-Rafiqa Abbasid City (UNESCO Tentative List 1999)",
+        "Ancient City of Bosra mosque & madrasa complex (UNESCO #22)"
+      ],
+      "etiquette_safety_notes": [
+        "Dress modestly (shoulders and knees covered; headscarf required for women inside active mosques; remove shoes at prayer-hall thresholds).",
+        "Schedule non-worship visits outside the five daily prayer times and Friday congregational prayers; ask permission before taking flash or interior photos of worshippers."
+      ],
+      "volatile_fields_to_verify": [
+        "non_muslim_visitor_access_hours",
+        "restoration_and_scaffolding_status",
+        "robe_headscarf_loan_availability",
+        "entry_ticket_fees_if_applicable",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Licensed cultural heritage guides",
+        "Endowment / site preservation liaisons",
+        "Architectural & Islamic art historians"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO: Ancient City of Damascus",
+          "url": "https://whc.unesco.org/en/list/20/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO: Ancient City of Aleppo",
+          "url": "https://whc.unesco.org/en/list/21/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO: Ancient City of Bosra",
+          "url": "https://whc.unesco.org/en/list/22/",
+          "license_status": "reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "christian_pilgrimage_heritage",
+      "order": 7,
+      "label_ar": "السياحة الدينية المسيحية ومواقع الحج",
+      "label_en": "Christian Religious & Pilgrimage Tourism",
+      "group": "heritage_faith_arts",
+      "icon_key": "church",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "southern",
+        "coastal"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "aramaic_heritage_maaloula",
+          "label_en": "Aramaic living heritage (Maaloula)",
+          "label_ar": "التراث الآرامي الحي (معلولا)"
+        },
+        {
+          "tag_id": "monasteries_convents",
+          "label_en": "Historic monasteries & convents",
+          "label_ar": "الأديرة التاريخية والمزارات"
+        },
+        {
+          "tag_id": "biblical_damascus",
+          "label_en": "Street Called Straight & House of Ananias",
+          "label_ar": "الشارع المستقيم وبيت حنانيا"
+        },
+        {
+          "tag_id": "byzantine_dead_cities",
+          "label_en": "Byzantine pilgrimage sites (St. Simeon / Qalat Semaan)",
+          "label_ar": "مواقع الحج البيزنطية (قلعة سمعان)"
+        },
+        {
+          "tag_id": "wadi_al_nasara_shrines",
+          "label_en": "Wadi al-Nasara churches & Mar Georgios",
+          "label_ar": "كنائس وادي النصارى ودير مار جرجس"
+        },
+        {
+          "tag_id": "hama_daraa_early_churches",
+          "label_en": "Early stone churches (Ezraa St. George)",
+          "label_ar": "الكنائس الحجرية المبكرة (مار جرجس إزرع)"
+        },
+        {
+          "tag_id": "feast_days_pilgrimage",
+          "label_en": "Major feast seasons & liturgy schedules",
+          "label_ar": "مواسم الأعياد وأوقات القداديس"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Maaloula (UNESCO Tentative List 1999 — Western Aramaic heritage)",
+        "Saidnaya — historic pilgrimage hill town (needs_field_check)",
+        "Street Called Straight & House of Ananias — Old Damascus (UNESCO #20)",
+        "Qalat Semaan / St. Simeon — Ancient Villages of Northern Syria (UNESCO #1348)",
+        "Wadi al-Nasara / Mar Georgios & Ezraa St. George Church (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Observe quiet reverence inside active sanctuaries and monasteries; cover shoulders and knees and check monastery photography rules before shooting icons or frescoes.",
+        "Feast seasons (such as Easter, Feast of the Cross in Maaloula, and Marian feast days) bring large crowds and road congestion; confirm liturgy calendars directly with local parishes."
+      ],
+      "volatile_fields_to_verify": [
+        "liturgy_and_visiting_hours",
+        "monastery_guesthouse_availability",
+        "feast_season_dates_and_access",
+        "conservation_restoration_status",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Parish & monastery hospitality coordinators",
+        "Licensed pilgrimage tour operators",
+        "Syriac/Aramaic language & heritage scholars"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO: Ancient Villages of Northern Syria",
+          "url": "https://whc.unesco.org/en/list/1348/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO: Ancient City of Damascus",
+          "url": "https://whc.unesco.org/en/list/20/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO Syria Tentative List",
+          "url": "https://whc.unesco.org/en/statesparties/sy/",
+          "license_status": "reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "medical_wellness_tourism",
+      "order": 8,
+      "label_ar": "السياحة العلاجية والاستشفائية",
+      "label_en": "Medical & Wellness Tourism",
+      "group": "wellness_community_family",
+      "icon_key": "heart_pulse",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "coastal",
+        "southern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "historic_hammams",
+          "label_en": "Historic Ottoman & Mamluk hammams",
+          "label_ar": "الحمامات التراثية التاريخية"
+        },
+        {
+          "tag_id": "hot_springs_mineral_baths",
+          "label_en": "Hot springs & mineral baths",
+          "label_ar": "الينابيع الكبريتية والمعدنية"
+        },
+        {
+          "tag_id": "dental_care_info",
+          "label_en": "Dental care (strict licensing verification required)",
+          "label_ar": "العناية بالأسنان (يتطلب التحقق من الترخيص)"
+        },
+        {
+          "tag_id": "medical_clinics_disclaimer",
+          "label_en": "Medical clinics (regulatory check required)",
+          "label_ar": "العيادات الطبية (يتطلب فحصاً تنظيمياً)"
+        },
+        {
+          "tag_id": "wellness_recovery_stays",
+          "label_en": "Quiet recovery & spa retreats",
+          "label_ar": "منتجعات الاستجمام والنقاهة"
+        },
+        {
+          "tag_id": "licensing_regulatory_checks",
+          "label_en": "Accreditation & licensing verification checklist",
+          "label_ar": "قائمة التحقق من التراخيص والاعتماد"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Historic bathhouse (hammam) heritage districts in Old Damascus & Old Aleppo (cultural anchor only — live operating status needs_field_check)",
+        "STRICT ANTI-HALLUCINATION GUARDRAIL: Zero clinic names, doctor names, procedure prices, or medical accreditations are pre-seeded in v1."
+      ],
+      "etiquette_safety_notes": [
+        "MEDICAL DISCLAIMER: SAWWAH-Syria does not endorse, diagnose, or guarantee clinical outcomes. Never invent or publish clinic names, medical accreditations, doctor credentials, or procedure pricing without verified primary regulatory documentation.",
+        "For historic hammams, clearly publish separate men's/women's operating hours, modesty norms, and water hygiene verification status.",
+        "All medical, dental, and therapeutic spring listings remain locked under needs_licensing_verification until verified against Syrian Ministry of Health and relevant professional syndicates."
+      ],
+      "volatile_fields_to_verify": [
+        "needs_licensing_verification",
+        "ministry_of_health_clinic_registration",
+        "professional_syndicate_license_id",
+        "malpractice_and_emergency_protocols",
+        "hammam_gender_schedules_and_hygiene",
+        "procedure_price_transparency",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Syrian Ministry of Health / regulatory verification liaisons",
+        "Licensed medical & dental syndicates",
+        "Certified historic hammam & thermal bath operators"
+      ],
+      "editorial_status": "staging_requires_licensing_gate",
+      "priority_tier": "P3",
+      "data_source_links": [
+        {
+          "title": "Syrian Official Directory (SyOfficial MIT staging)",
+          "url": "https://syrian.zone/api/v1/syofficial",
+          "license_status": "MIT_metadata_only"
+        },
+        {
+          "title": "Syrian Ministry of Tourism (link_only)",
+          "url": "https://mots.gov.sy",
+          "license_status": "link_or_reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "local_groups_eco_volunteering",
+      "order": 9,
+      "label_ar": "المجموعات السياحية المحلية والتطوع البيئي",
+      "label_en": "Local Tourist Groups, Walking Collectives & Volunteer Eco-Trips",
+      "group": "wellness_community_family",
+      "icon_key": "users",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "coastal",
+        "central",
+        "southern",
+        "eastern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "licensed_guides",
+          "label_en": "Licensed local tour guides",
+          "label_ar": "الأدلاء السياحيون المحليون المرخصون"
+        },
+        {
+          "tag_id": "walking_collectives",
+          "label_en": "Urban walking & history collectives",
+          "label_ar": "مجموعات المشي والتاريخ الحضري"
+        },
+        {
+          "tag_id": "hiking_clubs",
+          "label_en": "Community hiking clubs",
+          "label_ar": "أندية المسير الجبلي المجتمعية"
+        },
+        {
+          "tag_id": "reforestation_volunteering",
+          "label_en": "Reforestation & eco-cleanup volunteering",
+          "label_ar": "التطوع في التشجير وحملات النظافة البيئية"
+        },
+        {
+          "tag_id": "community_heritage_groups",
+          "label_en": "Community heritage storytelling groups",
+          "label_ar": "مبادرات توثيق التراث المجتمعي"
+        },
+        {
+          "tag_id": "vetting_safety_standards",
+          "label_en": "Group vetting & insurance verification",
+          "label_ar": "معايير التحقق من المجموعات والسلامة"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Travel to Syria (https://Traveltosyria.net — syrian.zone/sites audit: partner_or_permission_required)",
+        "Siran booking platform (https://siranapp.com — syrian.zone/sites audit: partner_or_permission_required)",
+        "18 cultural/heritage initiatives cataloged in SAWWAH-Syria-04-Routing-Initiatives (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Verify guide licensing, group size limits, first-aid readiness, cancellation policies, and emergency contacts before listing any collective or volunteer trip.",
+        "Distinguish clearly between licensed commercial operators, volunteer eco-initiatives, and informal social meetups."
+      ],
+      "volatile_fields_to_verify": [
+        "guide_license_number_and_expiry",
+        "trip_insurance_and_first_aid",
+        "upcoming_event_calendar",
+        "volunteer_eligibility_and_permits",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Syndicate-licensed guides & tour operators",
+        "Grassroots hiking & urban walking clubs",
+        "Verified NGOs running reforestation programs"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "Travel to Syria (partner lead)",
+          "url": "https://Traveltosyria.net",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Siran (partner lead)",
+          "url": "https://siranapp.com",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Syrian Zone Sites Index",
+          "url": "https://syrian.zone/sites",
+          "license_status": "MIT_index_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "culinary_streetfood_sweets",
+      "order": 10,
+      "label_ar": "المطبخ السوري وأكل الشارع والحلويات الإقليمية",
+      "label_en": "Culinary, Street Food & Regional Sweets",
+      "group": "food_coffee_social",
+      "icon_key": "utensils",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "coastal",
+        "central",
+        "southern",
+        "eastern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "damascene_cuisine",
+          "label_en": "Damascene classics (9 Wasfatna tagged)",
+          "label_ar": "المطبخ الدمشقي (٩ وصفات)"
+        },
+        {
+          "tag_id": "aleppine_cuisine",
+          "label_en": "Aleppine classics (4 Wasfatna tagged)",
+          "label_ar": "المطبخ الحلبي (٤ وصفات)"
+        },
+        {
+          "tag_id": "coastal_cuisine",
+          "label_en": "Coastal cuisine (1 Wasfatna tagged)",
+          "label_ar": "المطبخ الساحلي (وصفة واحدة)"
+        },
+        {
+          "tag_id": "central_cuisine",
+          "label_en": "Central / Homs & Hama (4 Wasfatna tagged)",
+          "label_ar": "مطبخ الوسط / حمص وحماة (٤ وصفات)"
+        },
+        {
+          "tag_id": "southern_cuisine",
+          "label_en": "Southern / Daraa & Hauran (23 Wasfatna tagged)",
+          "label_ar": "المطبخ الجنوبي / درعا وحوران (٢٣ وصفة)"
+        },
+        {
+          "tag_id": "eastern_cuisine",
+          "label_en": "Eastern / Euphrates & Jazira (4 Wasfatna tagged)",
+          "label_ar": "المطبخ الشرقي / الفرات والجزيرة (٤ وصفات)"
+        },
+        {
+          "tag_id": "street_food_sweets",
+          "label_en": "Street food, bakeries & regional sweets",
+          "label_ar": "أكل الشارع والأفران والحلويات الإقليمية"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Wasfatna dataset: 92 MIT-licensed recipes (45 assigned to 6 canonical dialects + 47 unassigned/non-Syrian; photos stripped) in SAWWAH-Syria-13-Wasfatna-Syofficial-Ingest",
+        "30 curated Syrian dish records in SAWWAH-Syria-08-Stays-Food-Transport (needs_field_check)",
+        "Receipt OCR evaluation schema ready for real restaurant bill redaction in SAWWAH-Syria-03-Voice-OCR-Kit"
+      ],
+      "etiquette_safety_notes": [
+        "Attribute Wasfatna / Syrian Zone (MIT) and individual recipe authors on every displayed recipe card; do not bundle user-uploaded recipe photos until rights are cleared.",
+        "Note clearly that allergen and dietary tags (nuts, gluten, dairy, vegetarian/vegan) are currently null in raw Wasfatna exports and require editorial curation before dietary filtering."
+      ],
+      "volatile_fields_to_verify": [
+        "restaurant_prices_and_receipt_benchmarks",
+        "allergen_and_dietary_tags",
+        "opening_hours_and_ramadan_iftar",
+        "food_hygiene_field_check",
+        "english_recipe_translations",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Local chefs, home cooks & culinary historians",
+        "Street food vendors & heritage sweet makers",
+        "Food photographers & recipe translators (AR/EN)"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P1",
+      "data_source_links": [
+        {
+          "title": "Wasfatna Recipes (MIT)",
+          "url": "https://syrian.zone/recipes",
+          "license_status": "MIT_text_only_photos_excluded"
+        },
+        {
+          "title": "Wasfatna GitHub Repository",
+          "url": "https://github.com/hadealahmad/wasfatna",
+          "license_status": "MIT"
+        },
+        {
+          "title": "Wasfatna Full LLM Text Catalog",
+          "url": "https://syrian.zone/recipes/llms-full.txt",
+          "license_status": "MIT"
+        }
+      ]
+    },
+    {
+      "mode_id": "artisan_crafts_souqs_ich",
+      "order": 11,
+      "label_ar": "الحرف التقليدية والأسواق والتراث الحي",
+      "label_en": "Artisan Crafts, Souqs & Living Heritage (ICH)",
+      "group": "heritage_faith_arts",
+      "icon_key": "hammer",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "coastal",
+        "eastern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "ich_aleppo_ghar_soap",
+          "label_en": "Aleppo Ghar soap (UNESCO #02132)",
+          "label_ar": "صناعة صابون الغار الحلبي"
+        },
+        {
+          "tag_id": "ich_syrian_glassblowing",
+          "label_en": "Traditional glassblowing (USL #01956)",
+          "label_ar": "نفخ الزجاج التقليدي"
+        },
+        {
+          "tag_id": "ich_damascene_rose",
+          "label_en": "Damascene rose in Al-Mrah (UNESCO #01369)",
+          "label_ar": "الوردة الشامية في المراح"
+        },
+        {
+          "tag_id": "ich_oud_crafting",
+          "label_en": "Crafting & playing the Oud (UNESCO #01867)",
+          "label_ar": "صناعة العود والعزف عليه"
+        },
+        {
+          "tag_id": "ich_shadow_play",
+          "label_en": "Shadow play / Khayal al-Zill (USL #01368)",
+          "label_ar": "خيال الظل"
+        },
+        {
+          "tag_id": "ich_saafiyat_bisht_kohl",
+          "label_en": "Al Saafiyat, Bisht & Arabic Kohl (ICH)",
+          "label_ar": "السعفيات والبشت والكحل العربي"
+        },
+        {
+          "tag_id": "ich_falconry",
+          "label_en": "Falconry living heritage (UNESCO #01708)",
+          "label_ar": "الصقارة كتراث حي"
+        },
+        {
+          "tag_id": "brocade_marquetry_souqs",
+          "label_en": "Damascus brocade, marquetry & covered souqs",
+          "label_ar": "البروكار والموزاييك والأسواق المسقوفة"
+        }
+      ],
+      "verified_seed_anchors": [
+        "10 verified UNESCO ICH Syria elements (8 Representative List + 2 Urgent Safeguarding List, 2018–2026) in SAWWAH-Syria-07-Maps-OpenArchives/unesco_ich_syria.json",
+        "Note: Al-Qudoud al-Halabiya (#01578) is cross-linked directly to Mode 14 (Music, Film & Culture) as well.",
+        "Al-Mrah (Damascene rose harvest valley), Old Damascus & Old Aleppo historic souqs (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Verify whether workshops welcome drop-in visitors or require advance appointments; encourage direct artisan purchases and fair compensation.",
+        "Media rights caution: UNESCO ICH metadata is public reference, but individual photos/videos on UNESCO pages carry separate third-party copyright."
+      ],
+      "volatile_fields_to_verify": [
+        "artisan_workshop_hours_and_appointments",
+        "arabic_official_titles_for_ich_entries",
+        "export_customs_rules_for_antiques_or_crafts",
+        "fair_price_ranges",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Master artisans & heritage craft guilds",
+        "Historic souq cooperatives",
+        "Cultural preservation NGOs"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO ICH — Syrian Arab Republic",
+          "url": "https://ich.unesco.org/en/state/syrian-arab-republic-SY?info=elements-on-the-lists&cp=SY&topic=en-state",
+          "license_status": "reference_only_check_media_rights"
+        },
+        {
+          "title": "UNESCO ICH: Aleppo Ghar Soap (#02132)",
+          "url": "https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO ICH: Syrian Glassblowing (#01956)",
+          "url": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+          "license_status": "reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "archaeology_ancient_museums",
+      "order": 12,
+      "label_ar": "الآثار والمدن القديمة والمتاحف",
+      "label_en": "Archaeology, Ancient Cities & Museums",
+      "group": "heritage_faith_arts",
+      "icon_key": "landmark",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "southern",
+        "eastern",
+        "coastal"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "unesco_inscribed_6",
+          "label_en": "UNESCO Inscribed World Heritage (6 sites)",
+          "label_ar": "مواقع التراث العالمي المدرجة (٦ مواقع)"
+        },
+        {
+          "tag_id": "unesco_tentative_12",
+          "label_en": "UNESCO Tentative List (12 sites)",
+          "label_ar": "القائمة التمهيدية لليونسكو (١٢ موقعاً)"
+        },
+        {
+          "tag_id": "pleiades_ancient_sites",
+          "label_en": "Ancient gazetteer sites (Pleiades)",
+          "label_ar": "مواقع العصور القديمة (بليادس)"
+        },
+        {
+          "tag_id": "national_regional_museums",
+          "label_en": "National & regional museums",
+          "label_ar": "المتاحف الوطنية والإقليمية"
+        },
+        {
+          "tag_id": "castles_citadels",
+          "label_en": "Citadels & desert/Crusader castles",
+          "label_ar": "القلاع والحصون وقلاع الصحراء"
+        },
+        {
+          "tag_id": "bronze_age_tells",
+          "label_en": "Bronze Age tells (Ebla, Ugarit, Mari)",
+          "label_ar": "تلال العصر البرونزي (إيبلا وأوغاريت وماري)"
+        }
+      ],
+      "verified_seed_anchors": [
+        "6 UNESCO Inscribed Sites (all on List of World Heritage in Danger since June 2013): Damascus (1979), Bosra (1980), Palmyra (1980), Aleppo (1986), Crac des Chevaliers & Qal'at Salah El-Din (2006), Ancient Villages of Northern Syria (2011)",
+        "12 UNESCO Tentative List entries: Noréas de Hama, Ugarit (Tell Shamra), Ebla (Tell Mardikh), Mari (Tell Hariri), Dura-Europos, Apamea, Qasr al-Hayr al-Sharqi, Maaloula, Tartus Crusader Citadel, Raqqa-Rafiqa, Arwad Island, Mari & Europos-Dura sites",
+        "Pleiades ancient sites (~923 Syria records noted in OpenGIS ingest) + DGAM (https://dgam.gov.sy/) + EAMENA MENA database (CC BY 4.0)"
+      ],
+      "etiquette_safety_notes": [
+        "Never climb fragile masonry, remove potsherds/stones, or enter cordoned conservation zones.",
+        "Respect museum photography bans (no flash or restricted galleries) and verify current structural safety/restoration access before visiting conflict-affected monuments."
+      ],
+      "volatile_fields_to_verify": [
+        "museum_opening_hours_and_galleries_open",
+        "ticket_fees_local_vs_foreign_visitor",
+        "site_structural_safety_and_access",
+        "dgam_permit_rules_for_remote_sites",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "DGAM / museum curatorial contacts",
+        "Archaeological researchers (e.g., EAMENA / The Aleppo Project)",
+        "Licensed specialist archaeology guides"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO World Heritage — Syria",
+          "url": "https://whc.unesco.org/en/statesparties/sy/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "DGAM (Official Antiquities & Museums)",
+          "url": "https://dgam.gov.sy/",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "EAMENA Database (CC BY 4.0)",
+          "url": "https://eamena.org/database",
+          "license_status": "CC_BY_4.0"
+        },
+        {
+          "title": "The Aleppo Project",
+          "url": "https://thealeppoproject.com/",
+          "license_status": "partner_or_permission_required"
+        }
+      ]
+    },
+    {
+      "mode_id": "architecture_photography_walks",
+      "order": 13,
+      "label_ar": "العمارة وجولات التصوير الفوتوغرافي",
+      "label_en": "Architecture & Photography Walks",
+      "group": "heritage_faith_arts",
+      "icon_key": "camera",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "central",
+        "southern",
+        "coastal"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "damascene_courtyard_houses",
+          "label_en": "Old Damascus courtyard houses (Beit Shami)",
+          "label_ar": "البيوت الدمشقية ذات الأفنية"
+        },
+        {
+          "tag_id": "aleppo_ablaq_stonework",
+          "label_en": "Aleppo ablaq stonework & limestone facades",
+          "label_ar": "حجر الأبلق والواجهات الحلبية"
+        },
+        {
+          "tag_id": "dead_cities_ruins",
+          "label_en": "Late Antique stone villages (Dead Cities)",
+          "label_ar": "المدن المنسية والقرى الأثرية"
+        },
+        {
+          "tag_id": "hama_norias",
+          "label_en": "Hama waterwheels (norias) & Orontes views",
+          "label_ar": "نواعير حماة وضفاف العاصي"
+        },
+        {
+          "tag_id": "golden_hour_photo_walks",
+          "label_en": "Golden-hour street & skyline viewpoints",
+          "label_ar": "مسارات التصوير في الساعة الذهبية"
+        },
+        {
+          "tag_id": "drone_permit_caution",
+          "label_en": "Photography & drone permit caution zones",
+          "label_ar": "تنبيهات التصوير وتراخيص الدرون"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Old Damascus courtyard heritage (UNESCO #20)",
+        "Aleppo ablaq masonry & citadel vistas (UNESCO #21)",
+        "Hama Norias (UNESCO Tentative List 1999)",
+        "Ancient Villages of Northern Syria (UNESCO #1348)",
+        "56 Wikimedia Commons image candidates indexed across Places Batch 01 & 02 (verify license tags individually)"
+      ],
+      "etiquette_safety_notes": [
+        "PHOTOGRAPHY & DRONE CAUTION: Do not fly drones without explicit prior civil aviation / security authorization; avoid photographing military installations, checkpoints, government security buildings, or identifiable residents without consent.",
+        "Respect private residential thresholds when peering into historic courtyard houses."
+      ],
+      "volatile_fields_to_verify": [
+        "drone_import_and_flight_permit_rules",
+        "tripod_and_commercial_shoot_permits",
+        "restoration_scaffolding_obstructions",
+        "safe_public_rooftop_viewpoints",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Local architects & urban heritage initiatives",
+        "Documentary & architectural photographers",
+        "Courtyard house / boutique hotel hosts"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO: Ancient City of Damascus",
+          "url": "https://whc.unesco.org/en/list/20/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO: Ancient City of Aleppo",
+          "url": "https://whc.unesco.org/en/list/21/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "The Aleppo Project",
+          "url": "https://thealeppoproject.com/",
+          "license_status": "partner_or_permission_required"
+        }
+      ]
+    },
+    {
+      "mode_id": "music_film_literature_culture",
+      "order": 14,
+      "label_ar": "الموسيقى والسينما والأدب والثقافة المعاصرة",
+      "label_en": "Music, Film, Literature & Contemporary Culture",
+      "group": "heritage_faith_arts",
+      "icon_key": "music",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "coastal",
+        "central",
+        "southern",
+        "eastern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "qudoud_halabiya",
+          "label_en": "Al-Qudoud al-Halabiya (UNESCO #01578)",
+          "label_ar": "القدود الحلبية"
+        },
+        {
+          "tag_id": "cassette_archives_folk",
+          "label_en": "Cassette-era folk & regional archives",
+          "label_ar": "أرشيف الكاسيت والموسيقى الشعبية"
+        },
+        {
+          "tag_id": "oud_live_performances",
+          "label_en": "Oud, muwashahat & live chamber nights",
+          "label_ar": "أمسيات العود والموشحات والموسيقى الحية"
+        },
+        {
+          "tag_id": "literary_salons_bookshops",
+          "label_en": "Independent bookshops & literary salons",
+          "label_ar": "المكتبات المستقلة والصالونات الأدبية"
+        },
+        {
+          "tag_id": "independent_film_galleries",
+          "label_en": "Film screenings, galleries & cultural spaces",
+          "label_ar": "عروض السينما والمعارض والمساحات الثقافية"
+        },
+        {
+          "tag_id": "regional_festivals",
+          "label_en": "Seasonal music & arts festivals",
+          "label_ar": "المهرجانات الموسيقية والفنية الموسمية"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Syrian Cassette Archives (https://syriancassettearchives.org/ — syrian.zone/sites audit: partner_or_permission_required)",
+        "UNESCO ICH: Al-Qudoud al-Halabiya (#01578, RL 2021) & Crafting and playing the Oud (#01867, RL 2022)",
+        "Ettijahat — Independent Culture reference (cultural ecosystem lead — verify live programs & partnership terms)"
+      ],
+      "etiquette_safety_notes": [
+        "Respect copyright and archival attribution when embedding audio snippets, album art, or literary excerpts; link out to archival originals rather than re-hosting copyrighted recordings.",
+        "Confirm ticketing, seating etiquette, and live event schedules directly with venues."
+      ],
+      "volatile_fields_to_verify": [
+        "live_event_and_concert_calendars",
+        "gallery_and_bookshop_hours",
+        "ticket_prices_and_reservations",
+        "audio_archive_embedding_permissions",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Archival projects (e.g., Syrian Cassette Archives)",
+        "Independent cultural centers & galleries",
+        "Local musicians, filmmakers & literary organizers"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "Syrian Cassette Archives",
+          "url": "https://syriancassettearchives.org/",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "UNESCO ICH: Al-Qudoud al-Halabiya (#01578)",
+          "url": "https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO ICH: Crafting and playing the Oud (#01867)",
+          "url": "https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867",
+          "license_status": "reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "family_kids_accessible_travel",
+      "order": 15,
+      "label_ar": "سياحة العائلات والأطفال والسفر البطيء الميسر",
+      "label_en": "Family, Kids & Accessible Slow Travel",
+      "group": "wellness_community_family",
+      "icon_key": "accessibility",
+      "region_clusters": [
+        "damascene",
+        "aleppine",
+        "coastal",
+        "central",
+        "southern"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "gentle_pacing_routes",
+          "label_en": "Gentle-pacing itineraries & rest stops",
+          "label_ar": "مسارات هادئة مع محطات استراحة"
+        },
+        {
+          "tag_id": "shade_seating_parks",
+          "label_en": "Shaded parks, fountains & seating areas",
+          "label_ar": "الحدائق المظللة وأماكن الجلوس"
+        },
+        {
+          "tag_id": "kid_friendly_museums_crafts",
+          "label_en": "Kid-friendly museums & hands-on crafts",
+          "label_ar": "متاحف وورش حرفية مناسبة للأطفال"
+        },
+        {
+          "tag_id": "step_free_mobility_audit",
+          "label_en": "Stroller & wheelchair access audits",
+          "label_ar": "تقييم سهولة الوصول للعربات والكراسي"
+        },
+        {
+          "tag_id": "family_restrooms_dining",
+          "label_en": "Smoke-free dining & clean restrooms",
+          "label_ar": "مطاعم خالية من التدخين ومرافق مناسبة"
+        },
+        {
+          "tag_id": "senior_comfort_transport",
+          "label_en": "Air-conditioned & minimal-stair transit",
+          "label_ar": "تنقل مريح وقليل الأدراج لكبار السن"
+        }
+      ],
+      "verified_seed_anchors": [
+        "OpenStreetMap Syria accessibility tag enrichment target (wheelchair, bench, toilets, shade — needs_field_check)",
+        "Cross-cut overlay layer that tags eligible POIs across Modes 1, 2, 5, 10, 11, 12, and 16"
+      ],
+      "etiquette_safety_notes": [
+        "Never assume step-free access in ancient stone quarters, citadels, or historic souqs; publish honest obstacle notes (cobblestones, steep stairs, narrow doorways).",
+        "Flag midday summer shade and hydration points for children and older travelers."
+      ],
+      "volatile_fields_to_verify": [
+        "step_free_and_ramp_verification",
+        "accessible_restroom_availability",
+        "park_safety_and_lighting_after_dark",
+        "pedestrianized_surface_conditions",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Disability advocacy & accessibility auditors",
+        "Local parent/family travel bloggers",
+        "Museum education staff"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P3",
+      "data_source_links": [
+        {
+          "title": "Geofabrik Syria OSM Extract",
+          "url": "https://download.geofabrik.de/asia/syria.html",
+          "license_status": "ODbL_1.0"
+        },
+        {
+          "title": "Syrian Zone Sites Index",
+          "url": "https://syrian.zone/sites",
+          "license_status": "MIT_index_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "coastal_beach_island_escapes",
+      "order": 16,
+      "label_ar": "الساحل والشواطئ والرحلات البحرية",
+      "label_en": "Coastal, Beach & Island Escapes",
+      "group": "nature_outdoors_coast",
+      "icon_key": "waves",
+      "region_clusters": [
+        "coastal"
+      ],
+      "sub_tags": [
+        {
+          "tag_id": "arwad_island_boats",
+          "label_en": "Arwad Island & boat crossings",
+          "label_ar": "جزيرة أرواد ورحلات القوارب"
+        },
+        {
+          "tag_id": "tartus_crusader_coast",
+          "label_en": "Tartus old harbor & seafront",
+          "label_ar": "ميناء طرطوس القديم والكورنيش"
+        },
+        {
+          "tag_id": "latakia_beaches_resorts",
+          "label_en": "Latakia public beaches & coves",
+          "label_ar": "شواطئ وخلجان اللاذقية"
+        },
+        {
+          "tag_id": "kassab_mountain_sea",
+          "label_en": "Kassab & Ras al-Basit pine-to-sea",
+          "label_ar": "كسب ورأس البسيط (الغابة والبحر)"
+        },
+        {
+          "tag_id": "ugarit_coastal_heritage",
+          "label_en": "Ugarit (Tell Shamra) coastal archaeology",
+          "label_ar": "أوغاريت (رأس شمرا) الساحلية"
+        },
+        {
+          "tag_id": "coastal_seasonality_safety",
+          "label_en": "Swimming seasonality & boat safety",
+          "label_ar": "مواسم السباحة وسلامة القوارب"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Arwad Island — UNESCO Tentative List (1999)",
+        "Tartus: Crusader Citadel Town — UNESCO Tentative List (1999)",
+        "Ugarit (Tell Shamra) — UNESCO Tentative List (1999, Ref. 1292)",
+        "Latakia, Kassab & Ras al-Basit coastal corridor (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Seasonality: Mediterranean swimming peaks late May through early October; winter brings rough seas that can delay Arwad ferry crossings.",
+        "Respect local beach dress norms (separate family beaches vs. public corniche vs. private resorts) and verify life-vest / marine safety compliance on island boats."
+      ],
+      "volatile_fields_to_verify": [
+        "arwad_ferry_schedule_and_fares",
+        "beach_access_fees_and_amenities",
+        "sea_safety_and_lifeguard_presence",
+        "water_quality_monitoring_status",
+        "coastal_road_conditions",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Tartus/Arwad ferry & boat operators",
+        "Coastal guesthouses & beach resort managers",
+        "Marine conservation & local tourism offices"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P2",
+      "data_source_links": [
+        {
+          "title": "UNESCO Syria Tentative List",
+          "url": "https://whc.unesco.org/en/statesparties/sy/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "HalaSyria (hotel booking partner lead)",
+          "url": "https://halasyria.com",
+          "license_status": "partner_or_permission_required"
+        },
+        {
+          "title": "Geofabrik Syria OSM Extract",
+          "url": "https://download.geofabrik.de/asia/syria.html",
+          "license_status": "ODbL_1.0"
+        }
+      ]
+    },
+    {
+      "mode_id": "jewish_heritage",
+      "order": 17,
+      "label_ar": "التراث اليهودي التاريخي في سوريا",
+      "label_en": "Historic Jewish Heritage in Syria",
+      "group": "heritage_faith_arts",
+      "icon_key": "landmark",
+      "region_clusters": [
+        "damascene",
+        "aleppine"
+      ],
+      "sensitive_opt_in": true,
+      "sub_tags": [
+        {
+          "tag_id": "historic_synagogues",
+          "label_en": "Historic synagogues (conservation status)",
+          "label_ar": "الكنس التاريخية (حالة الحفظ والوصول)"
+        },
+        {
+          "tag_id": "old_jewish_quarters",
+          "label_en": "Old Jewish quarters & heritage alleys",
+          "label_ar": "الحارات التراثية القديمة والعمارة السكنية"
+        },
+        {
+          "tag_id": "historical_archives_context",
+          "label_en": "Scholarly & diaspora historical context",
+          "label_ar": "السياق التاريخي والتراثي الموثّق"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Historic Damascus Jewish Quarter (Harat al-Yahud — Old Damascus UNESCO #20; verify live access before visiting)",
+        "Jobar Synagogue historical heritage context (damaged/restricted — needs_field_check)",
+        "Central Synagogue of Aleppo historical context (Old Aleppo UNESCO #21 — needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Clearly state current conservation, restoration, and public-access status as needs_field_check; never promise open entry.",
+        "Treat faith-heritage persona preferences as strictly opt-in and on-device only (PrivacyLens rule)."
+      ],
+      "volatile_fields_to_verify": [
+        "public_access_status",
+        "conservation_state",
+        "opening_hours",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Heritage conservation researchers",
+        "Licensed cultural guides",
+        "Official antiquities directorates"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P1",
+      "data_source_links": [
+        {
+          "title": "UNESCO: Ancient City of Damascus",
+          "url": "https://whc.unesco.org/en/list/20/",
+          "license_status": "reference_only"
+        },
+        {
+          "title": "UNESCO: Ancient City of Aleppo",
+          "url": "https://whc.unesco.org/en/list/21/",
+          "license_status": "reference_only"
+        }
+      ]
+    },
+    {
+      "mode_id": "other_pluralistic_heritage",
+      "order": 18,
+      "label_ar": "التراث الديني والثقافي المتنوع (الدروز، السريان، الأرمن، الإيزيديين)",
+      "label_en": "Pluralistic Heritage (Druze, Syriac, Armenian, Yazidi & Others)",
+      "group": "heritage_faith_arts",
+      "icon_key": "globe",
+      "region_clusters": [
+        "southern",
+        "aleppine",
+        "eastern",
+        "central",
+        "coastal",
+        "damascene"
+      ],
+      "sensitive_opt_in": true,
+      "sub_tags": [
+        {
+          "tag_id": "druze_muwahhidun_maqamat",
+          "label_en": "Druze / Muwahhidun maqamat & Jabal al-Arab heritage",
+          "label_ar": "مقامات الموحدين الدروز وتراث جبل العرب"
+        },
+        {
+          "tag_id": "syriac_aramaic_living",
+          "label_en": "Syriac / Aramaic living heritage",
+          "label_ar": "التراث السرياني والآرامي الحي"
+        },
+        {
+          "tag_id": "armenian_heritage_quarters",
+          "label_en": "Armenian heritage & craftsmanship",
+          "label_ar": "التراث والحرف الأرمنية"
+        },
+        {
+          "tag_id": "yazidi_assyrian_heritage",
+          "label_en": "Yazidi & Assyrian cultural heritage",
+          "label_ar": "التراث الثقافي الإيزيدي والآشوري"
+        }
+      ],
+      "verified_seed_anchors": [
+        "Jabal al-Arab / As-Suwayda basalt villages & traditional hospitality (needs_field_check)",
+        "Aleppo Al-Jdeideh Armenian & Christian historic quarter (UNESCO #21 context)",
+        "Al-Hasakah / Qamishli Syriac & Assyrian cultural context (needs_field_check)"
+      ],
+      "etiquette_safety_notes": [
+        "Respect modest dress, photography consent, and community privacy at active shrines and maqamat.",
+        "Treat faith-heritage persona preferences as strictly opt-in and on-device only (PrivacyLens rule)."
+      ],
+      "volatile_fields_to_verify": [
+        "public_access_status",
+        "community_visiting_hours",
+        "needs_field_check"
+      ],
+      "partner_types_needed": [
+        "Local cultural associations",
+        "Licensed heritage guides",
+        "Regional historians"
+      ],
+      "editorial_status": "staging_ready_for_field_enrichment",
+      "priority_tier": "P1",
+      "data_source_links": [
+        {
+          "title": "UNESCO: Ancient City of Aleppo",
+          "url": "https://whc.unesco.org/en/list/21/",
+          "license_status": "reference_only"
+        }
+      ]
+    }
+  ],
+  "persona_dimensions_v2": {
+    "budget_tiers": [
+      "shoestring",
+      "budget",
+      "mid_range",
+      "boutique_luxury"
+    ],
+    "party_and_accessibility": [
+      "solo",
+      "couple",
+      "family_kids",
+      "seniors_accessible",
+      "friends_group",
+      "smoke_free_required"
+    ],
+    "environment_settings": [
+      "cities_urban",
+      "countryside_villages",
+      "coastal_islands",
+      "mountains_highlands",
+      "desert_badia"
+    ],
+    "culinary_and_coffee": [
+      "street_food_shawarma",
+      "traditional_regional_cuisine",
+      "specialty_coffee_roasteries",
+      "traditional_cafes_hakawati",
+      "regional_sweets",
+      "vegetarian_friendly"
+    ],
+    "culture_and_living_heritage": [
+      "archaeology_unesco",
+      "artisan_crafts_souqs",
+      "architecture_photography",
+      "music_arts_literature"
+    ],
+    "faith_traditions_opt_in_local_only": [
+      "islamic",
+      "christian",
+      "jewish",
+      "druze_other"
+    ],
+    "nature_and_adventure": [
+      "hiking_trails",
+      "camping_stargazing",
+      "horseback_riding",
+      "rivers_waterfalls_wildlife",
+      "eco_volunteering"
+    ],
+    "time_of_day": [
+      "early_bird",
+      "daytime",
+      "sunset_evening",
+      "night_social"
+    ],
+    "medical_wellness_opt_in_local_only": [
+      "thermal_wellness",
+      "dental_logistics",
+      "ophthalmology_logistics",
+      "general_medical_logistics"
+    ],
+    "pace_and_dialect": {
+      "pace": [
+        "relaxed",
+        "balanced",
+        "packed"
+      ],
+      "dialect_clusters": [
+        "damascene",
+        "aleppine",
+        "coastal",
+        "central",
+        "southern",
+        "eastern",
+        "msa",
+        "en",
+        "fr",
+        "tr"
+      ]
+    }
+  }
+}

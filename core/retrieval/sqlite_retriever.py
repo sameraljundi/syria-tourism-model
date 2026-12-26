@@ -1,0 +1,409 @@
+"""Domain-routed multi-table SQLite retriever (`core.retrieval`).
+
+Wires ALL offline SQLite tables (places, dishes, stays_guide, city_transit_routes,
+initiatives, verified_contacts, transit_and_crossings) so food queries never dump
+football stadiums and commute queries search actual city transit routes.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set
+
+from pydantic import BaseModel, Field
+
+from core.ingress.schemas import NormalizedTurn
+from core.nlu.schemas import QueryFrame
+from search_geo.arabic_normalizer import normalize_arabic
+from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
+
+# Map canonical governorate_id -> region_cluster used in `dishes` table
+_GOV_TO_REGION_CLUSTER: Dict[str, str] = {
+    "damascus": "damascene",
+    "rif_dimashq": "damascene",
+    "aleppo": "aleppine",
+    "homs": "central",
+    "hama": "central",
+    "latakia": "coastal",
+    "tartus": "coastal",
+    "daraa": "southern",
+    "as_suwayda": "southern",
+    "quneitra": "southern",
+    "deir_ez_zor": "eastern",
+    "raqqa": "eastern",
+    "al_hasakah": "eastern",
+    "idlib": "aleppine",
+}
+
+_FOOD_CATEGORY_MARKERS = ("food", "restaurant", "cafe", "coffee", "dining", "sweet")
+_OUTDOOR_CATEGORY_MARKERS = ("nature", "hiking", "camping", "mountain", "coastal", "island", "waterfall", "lake", "reserve")
+_NON_DINING_CATEGORIES = frozenset({"other", "viewpoint", "historical", "archaeological_site", "castle_fortress", "palace_museum", "museum_palace", "governorate_hub", "religious", "religious_heritage"})
+
+_FOOD_CAT_AR_TERMS: Dict[str, tuple[str, ...]] = {
+    "shawarma": ("شاورما", "shawarma"),
+    "falafel": ("فلافل", "falafel"),
+    "kibbeh": ("كبة", "كبه", "kibbeh"),
+    "kebab": ("كباب", "kebab"),
+    "grilled_meat": ("مشاوي", "مشويات", "كباب"),
+    "seafood": ("سمك", "صيادية", "بحر"),
+    "sweets": ("بقلاوة", "شعيبيات", "حلاوة", "بلورية", "حلو"),
+    "ice_cream": ("بوظة", "بكداش"),
+    "breakfast": ("مامونية", "فطور", "فتة", "فول"),
+    "fatteh_hummus": ("فتة", "فول", "مسبحة", "حمص"),
+    "traditional_syrian": ("بطرش", "محمرة", "شاكرية", "حراق", "يبرق", "منسف", "مليحي", "ثريد"),
+}
+
+
+class RetrievedCandidate(BaseModel):
+    """Normalized record returned by any SQLite domain table."""
+
+    source_table: str
+    slug: str
+    name_ar: str
+    name_en: str = ""
+    governorate_id: str = ""
+    governorate_label: str = ""
+    category: str = ""
+    summary_ar: str = ""
+    summary_en: str = ""
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+    unesco_status: str = "none"
+    unesco_year: Optional[int] = None
+    score: float = 0.0
+    matched_subject_tokens: List[str] = Field(default_factory=list)
+    extra: Dict[str, Any] = Field(default_factory=dict)
+
+
+def _match_tokens(text_blob: str, tokens: List[str]) -> List[str]:
+    norm_blob = normalize_arabic(text_blob)
+    hits: List[str] = []
+    for tok in tokens:
+        nt = normalize_arabic(tok)
+        bare = nt[2:] if nt.startswith("ال") and len(nt) >= 4 else nt
+        if len(bare) >= 2 and (nt in norm_blob or bare in norm_blob):
+            hits.append(tok)
+    return hits
+
+
+def _retrieve_dishes(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 5,
+) -> List[RetrievedCandidate]:
+    rows = [dict(r) for r in conn.execute("SELECT * FROM dishes;").fetchall()]
+    target_clusters: Set[str] = {_GOV_TO_REGION_CLUSTER[g] for g in frame.governorate_ids if g in _GOV_TO_REGION_CLUSTER}
+    food_terms: List[str] = []
+    for fc in frame.food_categories:
+        food_terms.extend(_FOOD_CAT_AR_TERMS.get(fc, (fc,)))
+    if not food_terms:
+        food_terms = [t for t in frame.subject_tokens if t not in ("مطاعم", "مطعم", "احسن", "افضل")]
+
+    scored: List[RetrievedCandidate] = []
+    for r in rows:
+        cluster = str(r.get("region_cluster") or "")
+        if target_clusters and cluster and cluster not in target_clusters and cluster != "nationwide":
+            # Only allow cross-region dish if it directly matches an explicit requested food keyword
+            blob_check = f"{r.get('name_ar','')} {r.get('description_ar','')} {r.get('name_en','')}"
+            if not _match_tokens(blob_check, food_terms):
+                continue
+
+        blob = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('description_ar','')} {r.get('description_en','')} {r.get('category','')}"
+        matched = _match_tokens(blob, food_terms) if food_terms else []
+        score = 0.0
+        if cluster in target_clusters:
+            score += 4.0
+        if matched:
+            score += 6.0 * len(matched)
+        # Prefer curated non-generic dishes over generic recipe dumps when no exact food term matched
+        if not str(r.get("slug", "")).startswith("wasfatna_"):
+            score += 1.5
+        if score <= 0.0:
+            continue
+
+        scored.append(
+            RetrievedCandidate(
+                source_table="dishes",
+                slug=str(r.get("slug", "")),
+                name_ar=str(r.get("name_ar", "")),
+                name_en=str(r.get("name_en", "")),
+                governorate_id=frame.governorate_ids[0] if frame.governorate_ids else "",
+                governorate_label=cluster,
+                category=str(r.get("category", "dish")),
+                summary_ar=str(r.get("description_ar", "")),
+                summary_en=str(r.get("description_en", "")),
+                score=round(score, 3),
+                matched_subject_tokens=matched,
+                extra={
+                    "vegetarian_friendly": bool(r.get("vegetarian_friendly")),
+                    "source": r.get("source", ""),
+                    "source_url": r.get("source_url", ""),
+                },
+            )
+        )
+    scored.sort(key=lambda c: (-c.score, c.slug))
+    return scored[:limit]
+
+
+def _retrieve_transit_routes(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 6,
+) -> List[RetrievedCandidate]:
+    if frame.governorate_ids:
+        placeholders = ", ".join("?" for _ in frame.governorate_ids)
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                f"SELECT * FROM city_transit_routes WHERE governorate_id IN ({placeholders});",
+                frame.governorate_ids,
+            ).fetchall()
+        ]
+    else:
+        rows = [dict(r) for r in conn.execute("SELECT * FROM city_transit_routes LIMIT 40;").fetchall()]
+
+    scored: List[RetrievedCandidate] = []
+    for r in rows:
+        blob = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('city_id','')}"
+        matched = _match_tokens(blob, frame.subject_tokens + frame.neighborhoods)
+        score = 3.0 + (5.0 * len(matched))
+        scored.append(
+            RetrievedCandidate(
+                source_table="city_transit_routes",
+                slug=str(r.get("route_id", r.get("id", ""))),
+                name_ar=str(r.get("name_ar", "")),
+                name_en=str(r.get("name_en", "")),
+                governorate_id=str(r.get("governorate_id", "")),
+                governorate_label=str(r.get("city_id", "")),
+                category="city_transit_route",
+                summary_ar=f"خط نقل داخلي ({r.get('stops_count', 0)} موقف) — المصدر: {r.get('source', 'syrian.zone')}",
+                summary_en=f"Intra-city transit route ({r.get('stops_count', 0)} stops) — Source: {r.get('source', 'syrian.zone')}",
+                score=round(score, 3),
+                matched_subject_tokens=matched,
+                extra={"stops_count": r.get("stops_count", 0), "fare_syp_note": r.get("fare_syp_note", "")},
+            )
+        )
+    scored.sort(key=lambda c: (-c.score, c.slug))
+    return scored[:limit]
+
+
+def _retrieve_contacts(
+    db: SyriaOfflineSearchDB,
+    turn: NormalizedTurn,
+    frame: QueryFrame,
+    limit: int = 5,
+) -> List[RetrievedCandidate]:
+    topic = "emergency" if frame.hard_constraints.get("medical_emergency") else turn.clean_text
+    rows = db.get_verified_contacts(topic=topic)
+    out: List[RetrievedCandidate] = []
+    for r in rows[:limit]:
+        bits = [f"الرقم: {r.get('short_code','')}"]
+        if r.get("whatsapp"):
+            bits.append(f"واتساب: {r['whatsapp']}")
+        if r.get("email"):
+            bits.append(f"البريد: {r['email']}")
+        out.append(
+            RetrievedCandidate(
+                source_table="verified_contacts",
+                slug=str(r.get("slug", "")),
+                name_ar=str(r.get("authority_ar", "")),
+                name_en=str(r.get("authority_en", "")),
+                governorate_id="nationwide",
+                governorate_label="Syria",
+                category="verified_contact",
+                summary_ar=f"{' | '.join(bits)} — {r.get('instructions_ar','')}",
+                summary_en=f"Code: {r.get('short_code','')} — {r.get('instructions_en','')}",
+                score=10.0,
+                matched_subject_tokens=["contact"],
+                extra={"short_code": r.get("short_code", ""), "whatsapp": r.get("whatsapp", ""), "email": r.get("email", "")},
+            )
+        )
+    return out
+
+
+def retrieve_for_frame(
+    turn: NormalizedTurn,
+    frame: QueryFrame,
+    *,
+    db_path: Path | str = DEFAULT_DB_PATH,
+    limit: int = 6,
+) -> List[RetrievedCandidate]:
+    """Retrieve domain-appropriate candidates strictly matched to `QueryFrame.primary_intent`."""
+    path = Path(db_path)
+    if not path.exists():
+        return []
+
+    intent = frame.primary_intent
+    if intent == "out_of_scope" or frame.needs_clarification:
+        return []
+
+    candidates: List[RetrievedCandidate] = []
+    with SyriaOfflineSearchDB(path) as db:
+        conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+
+        if intent in ("complaints_audit", "official_contacts"):
+            return _retrieve_contacts(db, turn, frame, limit=limit)
+
+        if intent == "stays":
+            gov = frame.governorate_ids[0] if frame.governorate_ids else None
+            stays = db.search_stays(
+                governorate=gov,
+                stay_type=turn.clean_text,
+                require_solar_24h=bool(frame.hard_constraints.get("solar_24h")),
+                limit=limit,
+            )
+            for s in stays:
+                candidates.append(
+                    RetrievedCandidate(
+                        source_table="stays_guide",
+                        slug=str(s.get("slug", "")),
+                        name_ar=str(s.get("name_ar", "")),
+                        name_en=str(s.get("name_en", "")),
+                        governorate_id=str(s.get("governorate_id", "")),
+                        governorate_label=str(s.get("locality_ar", "")),
+                        category=str(s.get("stay_type", "stay")),
+                        summary_ar=str(s.get("notes_ar", "")),
+                        summary_en=f"Platform: {s.get('booking_platform','')} | Solar 24h: {bool(s.get('power_24h_solar'))}",
+                        score=8.0,
+                        matched_subject_tokens=["stay"],
+                        extra={
+                            "power_24h_solar": bool(s.get("power_24h_solar")),
+                            "pay_on_arrival": bool(s.get("pay_on_arrival")),
+                            "booking_platform": s.get("booking_platform", ""),
+                            "booking_url": s.get("booking_url", ""),
+                        },
+                    )
+                )
+            return candidates
+
+        if intent == "city_commute":
+            return _retrieve_transit_routes(conn, frame, limit=limit)
+
+        if intent == "intercity_transit":
+            for tr in db.get_transit_and_ecosystem(category=turn.clean_text)[:limit]:
+                candidates.append(
+                    RetrievedCandidate(
+                        source_table="transit_and_crossings",
+                        slug=str(tr.get("slug", "")),
+                        name_ar=str(tr.get("name_ar", "")),
+                        name_en=str(tr.get("name_en", "")),
+                        governorate_id="nationwide",
+                        governorate_label=str(tr.get("corridor_or_scope_ar", "")),
+                        category=str(tr.get("category", "transit")),
+                        summary_ar=str(tr.get("details_ar", "")),
+                        summary_en=str(tr.get("details_en", "")),
+                        score=7.5,
+                        matched_subject_tokens=["transit"],
+                        extra={"reference_url": tr.get("reference_url", "")},
+                    )
+                )
+            return candidates
+
+        if intent in ("dining_discovery", "specialty_coffee"):
+            # 1. Dishes matched by region_cluster & food keywords
+            candidates.extend(_retrieve_dishes(conn, frame, limit=3))
+            # 2. Strictly food/sweet/coffee places ONLY (never stadiums/palaces/viewpoints!)
+            gov_filter = frame.governorate_ids[0] if len(frame.governorate_ids) == 1 else None
+            place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=15)
+            for p in place_hits:
+                cat = str(p.get("category", "")).lower()
+                if not any(m in cat for m in _FOOD_CATEGORY_MARKERS) or cat in _NON_DINING_CATEGORIES:
+                    continue
+                blob = f"{p.get('name_ar','')} {p.get('name_en','')} {p.get('summary_ar','')}"
+                matched = _match_tokens(blob, frame.subject_tokens)
+                candidates.append(
+                    RetrievedCandidate(
+                        source_table="places",
+                        slug=str(p.get("slug", "")),
+                        name_ar=str(p.get("name_ar", "")),
+                        name_en=str(p.get("name_en", "")),
+                        governorate_id=str(p.get("governorate_id", "")),
+                        governorate_label=str(p.get("governorate_en") or p.get("governorate_ar") or ""),
+                        category=cat,
+                        summary_ar=str(p.get("summary_ar", "")),
+                        summary_en=str(p.get("summary_en", "")),
+                        lat=p.get("lat"),
+                        lon=p.get("lon"),
+                        unesco_status=str(p.get("unesco_status", "none")),
+                        unesco_year=p.get("unesco_year"),
+                        score=round(float(p.get("score", 0.0)), 3),
+                        matched_subject_tokens=matched,
+                    )
+                )
+            candidates.sort(key=lambda c: (-c.score, c.slug))
+            return candidates[:limit]
+
+        if intent == "outdoor_activity":
+            gov = frame.governorate_ids[0] if frame.governorate_ids else None
+            for ini in db.find_initiatives(activity_type=turn.clean_text, governorate=gov, limit=3):
+                candidates.append(
+                    RetrievedCandidate(
+                        source_table="initiatives",
+                        slug=str(ini.get("slug", "")),
+                        name_ar=str(ini.get("name_ar", "")),
+                        name_en=str(ini.get("name_en", "")),
+                        governorate_id=str(ini.get("governorate_id", "")),
+                        governorate_label=str(ini.get("regions_ar", "")),
+                        category=str(ini.get("activity_type", "initiative")),
+                        summary_ar=str(ini.get("summary_ar", "")),
+                        summary_en="",
+                        score=8.5,
+                        matched_subject_tokens=["outdoor"],
+                        extra={"difficulty": ini.get("difficulty", ""), "reference_url": ini.get("reference_url", "")},
+                    )
+                )
+            for p in db.search_places(turn.clean_text, governorate=gov, limit=8):
+                cat = str(p.get("category", "")).lower()
+                if not any(m in cat for m in _OUTDOOR_CATEGORY_MARKERS):
+                    continue
+                candidates.append(
+                    RetrievedCandidate(
+                        source_table="places",
+                        slug=str(p.get("slug", "")),
+                        name_ar=str(p.get("name_ar", "")),
+                        name_en=str(p.get("name_en", "")),
+                        governorate_id=str(p.get("governorate_id", "")),
+                        governorate_label=str(p.get("governorate_en") or p.get("governorate_ar") or ""),
+                        category=cat,
+                        summary_ar=str(p.get("summary_ar", "")),
+                        summary_en=str(p.get("summary_en", "")),
+                        lat=p.get("lat"),
+                        lon=p.get("lon"),
+                        unesco_status=str(p.get("unesco_status", "none")),
+                        score=round(float(p.get("score", 0.0)), 3),
+                        matched_subject_tokens=_match_tokens(f"{p.get('name_ar','')} {p.get('summary_ar','')}", frame.subject_tokens),
+                    )
+                )
+            return candidates[:limit]
+
+        # Medical tourism: NEVER return unverified scraped clinics
+        if intent == "medical_wellness":
+            return []
+
+        # Default: heritage / religious / general places with hard governorate constraint when unambiguous
+        gov_filter = frame.governorate_ids[0] if len(frame.governorate_ids) == 1 else None
+        place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=limit)
+        for p in place_hits:
+            blob = f"{p.get('name_ar','')} {p.get('name_en','')} {p.get('aliases_ar','')} {p.get('summary_ar','')}"
+            matched = _match_tokens(blob, frame.subject_tokens)
+            candidates.append(
+                RetrievedCandidate(
+                    source_table="places",
+                    slug=str(p.get("slug", "")),
+                    name_ar=str(p.get("name_ar", "")),
+                    name_en=str(p.get("name_en", "")),
+                    governorate_id=str(p.get("governorate_id", "")),
+                    governorate_label=str(p.get("governorate_en") or p.get("governorate_ar") or ""),
+                    category=str(p.get("category", "")),
+                    summary_ar=str(p.get("summary_ar", "")),
+                    summary_en=str(p.get("summary_en", "")),
+                    lat=p.get("lat"),
+                    lon=p.get("lon"),
+                    unesco_status=str(p.get("unesco_status", "none")),
+                    unesco_year=p.get("unesco_year"),
+                    score=round(float(p.get("score", 0.0)), 3),
+                    matched_subject_tokens=matched,
+                )
+            )
+        return candidates

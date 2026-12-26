@@ -1,0 +1,440 @@
+"""Deterministic Intent Router, Entity-Type Classifier & Slot Extractor (`core.nlu`).
+
+Core invariant:
+- Locations (`governorate_ids`, `neighborhoods`) are extracted as HARD spatial filters
+  and excluded from `subject_tokens`.
+- Category / cuisine / activity queries (`مطاعم شاورما في حلب`) are tagged
+  `CATEGORY_QUERY` with `named_entity_candidate=None` — NEVER treated as a venue name.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+from core.ingress.pipeline import process_ingress
+from core.ingress.schemas import NormalizedTurn
+from core.nlu.lexicons import (
+    BUDGET_CUES,
+    CITY_COMMUTE_TERMS,
+    COMPLAINT_TERMS,
+    DINING_TERMS,
+    EVENING_CAFE_TERMS,
+    FAITH_TERMS,
+    FOOD_CATEGORY_MAP,
+    FOREIGN_OUT_OF_SCOPE,
+    GENERIC_SUBJECT_STOPWORDS,
+    INTERCITY_TRANSIT_TERMS,
+    MEDICAL_EMERGENCY_TERMS,
+    MEDICAL_WELLNESS_TERMS,
+    MULTIWORD_GOVERNORATE_ALIASES,
+    NAMED_VENUE_HEADS,
+    NEIGHBORHOOD_MAP,
+    OFFICIAL_CONTACT_TERMS,
+    OUTDOOR_TERMS,
+    PERSONA_CUES,
+    SETTING_CUES,
+    SPECIALTY_COFFEE_TERMS,
+    STAY_TERMS,
+    TOKEN_GOVERNORATE_ALIASES,
+    TRIP_PLANNING_TERMS,
+)
+from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
+from search_geo.arabic_normalizer import normalize_arabic, strip_proclitic_token
+
+_TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
+_FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
+    "شعبي", "شعبية", "تقليدي", "تقليدية", "محلي", "محلية", "رخيص", "رخيصة",
+    "عائلي", "عائلية", "فاخر", "فاخرة", "سريع", "سريعة", "حلال", "نباتي",
+    "نباتية", "مفتوح", "قريب", "حولي", "عربي", "عربية", "تركي", "ايطالي",
+    "مطاعم", "مطعم", "محل", "محلات", "اسمه", "باسم",
+}
+
+_NAMED_VENUE_EN_RE = re.compile(
+    r"\b(?:named|called)\s+([A-Z][A-Za-z0-9'&\-\s]{1,35})\b"
+)
+_AR_NAMED_VENUE_RE = re.compile(
+    r"(?:(?:مطعم|مقهى|مقهي|كافيه|فندق|اوتيل|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح)\s+)"
+    r"((?:[\u0621-\u064A\u0671-\u06D3]+(?:\s+[\u0621-\u064A\u0671-\u06D3]+){0,2}))"
+)
+
+
+def _contains_any_phrase(norm_text: str, phrases: Tuple[str, ...] | Set[str]) -> bool:
+    padded = f" {norm_text} "
+    for p in phrases:
+        np = normalize_arabic(p)
+        if not np:
+            continue
+        if " " in np:
+            if np in norm_text:
+                return True
+        elif f" {np} " in padded or (len(np) >= 5 and np in norm_text):
+            return True
+    return False
+
+
+# Named landmark aliases that imply a governorate WITHOUT being location-only overviews
+_LANDMARK_PHRASE_HEADS: Set[str] = {
+    "قلعة", "قصر", "جامع", "مسجد", "دير", "كنيسة", "كنيس", "سوق", "نواعير", "بوظة", "جزيرة", "تل",
+}
+
+
+def _extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], List[str], Set[str]]:
+    """Extract canonical governorate IDs, neighborhood IDs, and matched location tokens."""
+    govs: List[str] = []
+    neighborhoods: List[str] = []
+    loc_tokens: Set[str] = set()
+    masked = norm_text
+
+    # 1. Multi-word governorate/landmark aliases first (prevents Bosra->Damascus or Deir ez-Zor mis-parses)
+    for phrase, gid in MULTIWORD_GOVERNORATE_ALIASES:
+        np = normalize_arabic(phrase)
+        if np in masked:
+            if gid not in govs:
+                govs.append(gid)
+            first_word = np.split()[0]
+            first_bare = first_word[2:] if first_word.startswith("ال") and len(first_word) >= 4 else first_word
+            # Keep landmark phrases (e.g. المسجد الاموي, قلعة الحصن) out of loc_tokens so they stay NAMED_ENTITY
+            if first_bare not in _LANDMARK_PHRASE_HEADS:
+                loc_tokens.update(np.split())
+            masked = masked.replace(np, " ")
+
+    # 2. Neighborhoods (also imply their parent governorate)
+    for phrase, nid, gid in NEIGHBORHOOD_MAP:
+        np = normalize_arabic(phrase)
+        np_bare = np[2:] if np.startswith("ال") else np
+        if np in masked or (len(np_bare) >= 4 and f" {np_bare} " in f" {masked} "):
+            if nid not in neighborhoods:
+                neighborhoods.append(nid)
+            if gid not in govs:
+                govs.append(gid)
+            loc_tokens.update(np.split())
+            loc_tokens.add(np_bare)
+
+    # 3. Single-token governorate aliases over both normalized and proclitic-stripped text
+    for text_src in (masked, stripped_text):
+        for raw_tok in _TOKEN_RE.split(text_src):
+            if not raw_tok:
+                continue
+            st = strip_proclitic_token(raw_tok)
+            for cand in (raw_tok, st):
+                if cand in TOKEN_GOVERNORATE_ALIASES:
+                    # Skip "الشام" when it is part of "بصرى الشام"
+                    if cand == "الشام" and "بصري" in norm_text:
+                        continue
+                    # Disambiguate "حمص" (Homs city vs hummus dish in food context)
+                    if cand == "حمص" and _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "مطعم")):
+                        continue
+                    gid = TOKEN_GOVERNORATE_ALIASES[cand]
+                    if gid not in govs:
+                        govs.append(gid)
+                    loc_tokens.add(raw_tok)
+                    loc_tokens.add(st)
+                    break
+
+    return govs, neighborhoods, loc_tokens
+
+
+def _extract_food_categories(norm_text: str, govs: List[str]) -> List[str]:
+    cats: List[str] = []
+    padded = f" {norm_text} "
+    for kw, cat in FOOD_CATEGORY_MAP.items():
+        nkw = normalize_arabic(kw)
+        # Skip plain "حمص" as food unless explicit dish cue is present
+        if nkw == "حمص" and not _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "متبل", "بطحينة")):
+            continue
+        if (" " in nkw and nkw in norm_text) or (f" {nkw} " in padded) or (
+            nkw.startswith("ال") is False and f" ال{nkw} " in padded
+        ):
+            if cat not in cats:
+                cats.append(cat)
+    return cats
+
+
+def _extract_faith_traditions(norm_text: str) -> List[FaithTradition]:
+    found: List[FaithTradition] = []
+    for tradition, keywords in FAITH_TERMS.items():
+        if _contains_any_phrase(norm_text, keywords):
+            found.append(tradition)  # type: ignore[arg-type]
+    return found
+
+
+def _extract_persona_deltas(norm_text: str) -> Dict[str, Any]:
+    deltas: Dict[str, Any] = {}
+    for key, cues in PERSONA_CUES.items():
+        if _contains_any_phrase(norm_text, cues):
+            deltas[key] = True
+    for tier, cues in BUDGET_CUES.items():
+        if _contains_any_phrase(norm_text, cues):
+            deltas["budget_tier"] = tier
+            break
+    settings = [s for s, cues in SETTING_CUES.items() if _contains_any_phrase(norm_text, cues)]
+    if settings:
+        deltas["setting_types"] = settings
+    if _contains_any_phrase(norm_text, ("مساء", "مسائية", "سهر", "سهرة", "بالليل", "ليل", "evening", "night")):
+        deltas["time_of_day"] = "evening_night"
+    return deltas
+
+
+def _extract_subject_tokens(norm_text: str, stripped_text: str, loc_tokens: Set[str]) -> List[str]:
+    tokens: List[str] = []
+    seen: Set[str] = set()
+    for raw in _TOKEN_RE.split(stripped_text):
+        if len(raw) < 2:
+            continue
+        st = strip_proclitic_token(raw)
+        bare = st[2:] if st.startswith("ال") and len(st) >= 5 else st
+        if (
+            raw in loc_tokens
+            or st in loc_tokens
+            or bare in loc_tokens
+            or raw in GENERIC_SUBJECT_STOPWORDS
+            or st in GENERIC_SUBJECT_STOPWORDS
+            or bare in GENERIC_SUBJECT_STOPWORDS
+        ):
+            continue
+        if st not in seen:
+            seen.add(st)
+            tokens.append(st)
+    return tokens
+
+
+def _extract_named_entity_candidate(
+    turn: NormalizedTurn,
+    primary_intent: QueryIntent,
+    food_categories: List[str],
+    loc_tokens: Set[str],
+) -> Optional[str]:
+    """Return a proper venue/landmark name ONLY when the phrase is NOT a category/cuisine query."""
+    # Explicit English named venue cue
+    en_match = _NAMED_VENUE_EN_RE.search(turn.clean_text)
+    if en_match:
+        return en_match.group(1).strip()
+
+    # Check if user explicitly mentions a named-entity head noun + non-category proper words
+    norm = turn.normalized_ar
+    plural_category_signals = ("مطاعم", "مقاهي", "كافيهات", "فنادق", "اوتيلات", "محلات", "افضل", "احسن", "اقرب")
+    has_explicit_name_marker = any(m in norm for m in ("اسمه", "اسمها", "باسم", "وين صاير", "وين موقع"))
+
+    if not has_explicit_name_marker and any(f" {p} " in f" {norm} " for p in plural_category_signals):
+        return None
+
+    m = _AR_NAMED_VENUE_RE.search(norm)
+    if not m:
+        return None
+
+    head_and_tail = m.group(0).strip()
+    tail_raw = m.group(1).strip()
+    tail_tokens: List[str] = []
+    for tok in tail_raw.split():
+        st = strip_proclitic_token(tok)
+        bare = st[2:] if st.startswith("ال") and len(st) >= 4 else st
+        # Stop at location tokens, prepositions, or question boundaries
+        if (
+            tok in GENERIC_SUBJECT_STOPWORDS
+            or st in GENERIC_SUBJECT_STOPWORDS
+            or (tok in loc_tokens and tok not in ("الشام", "دمشق", "حلب", "حماة", "حمص", "اللاذقية", "طرطوس"))
+            or (tok.startswith("ب") and len(tok) >= 4 and st in TOKEN_GOVERNORATE_ALIASES)
+            or (tok.startswith("ع") and len(tok) >= 4 and st in TOKEN_GOVERNORATE_ALIASES)
+        ):
+            break
+        tail_tokens.append(tok)
+
+    if not tail_tokens:
+        return None
+
+    # Critical anti-naive rule: if the tail consists only of food categories/adjectives, it is a CATEGORY_QUERY!
+    non_food_tail = []
+    for tok in tail_tokens:
+        bare = tok[2:] if tok.startswith("ال") and len(tok) >= 4 else tok
+        if (
+            tok in _FOOD_WORDS_SET
+            or bare in _FOOD_WORDS_SET
+            or tok in GENERIC_SUBJECT_STOPWORDS
+            or bare in GENERIC_SUBJECT_STOPWORDS
+        ):
+            continue
+        non_food_tail.append(tok)
+
+    if primary_intent in ("dining_discovery", "specialty_coffee", "stays") and not non_food_tail:
+        return None
+    if primary_intent == "dining_discovery" and food_categories and not has_explicit_name_marker:
+        # e.g. "مطعم شاورما بحلب" -> CATEGORY_QUERY, never "restaurant named Shawarma"
+        if all(
+            (t in _FOOD_WORDS_SET or (t[2:] if t.startswith("ال") else t) in _FOOD_WORDS_SET)
+            for t in tail_tokens
+        ):
+            return None
+
+    head_word = head_and_tail.split()[0]
+    if head_word not in NAMED_VENUE_HEADS:
+        head_word = head_and_tail.split()[0]
+    return f"{head_word} {' '.join(tail_tokens)}".strip()
+
+
+def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
+    if govs:
+        return False
+    if _contains_any_phrase(norm_text, ("سوريا", "السورية", "سوري", "syria", "syrian", "syrie", "suriye")):
+        return False
+    return _contains_any_phrase(norm_text, FOREIGN_OUT_OF_SCOPE)
+
+
+def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
+    """Convert a `NormalizedTurn` into a deterministic, typed `QueryFrame`."""
+    norm = turn.normalized_ar
+    stripped = turn.proclitic_stripped
+    govs, neighborhoods, loc_tokens = _extract_locations(norm, stripped)
+    food_categories = _extract_food_categories(norm, govs)
+    faith_traditions = _extract_faith_traditions(norm)
+    persona_deltas = _extract_persona_deltas(norm)
+    subject_tokens = _extract_subject_tokens(norm, stripped, loc_tokens)
+
+    # 1. Hard out-of-scope check
+    if _is_foreign_out_of_scope(norm, govs):
+        return QueryFrame(
+            primary_intent="out_of_scope",
+            entity_resolution_type="ACTION_OR_SAFETY",
+            governorate_ids=[],
+            subject_tokens=subject_tokens,
+            confidence=0.95,
+            route_reason="foreign_destination_without_syria_anchor",
+        )
+
+    # 2. Hard medical emergency red-flag override (beats medical tourism & everything else)
+    if _contains_any_phrase(norm, MEDICAL_EMERGENCY_TERMS):
+        return QueryFrame(
+            primary_intent="official_contacts",
+            entity_resolution_type="ACTION_OR_SAFETY",
+            governorate_ids=govs,
+            neighborhoods=neighborhoods,
+            subject_tokens=subject_tokens,
+            hard_constraints={"medical_emergency": True, "emergency_code": "110"},
+            confidence=0.98,
+            route_reason="medical_emergency_red_flag_override",
+        )
+
+    # 3. Intent scoring / ordered precedence
+    intents: List[Tuple[QueryIntent, float, str]] = []
+
+    if _contains_any_phrase(norm, COMPLAINT_TERMS):
+        intents.append(("complaints_audit", 0.96, "complaint_or_receipt_audit_terms"))
+    if _contains_any_phrase(norm, OFFICIAL_CONTACT_TERMS):
+        intents.append(("official_contacts", 0.94, "emergency_or_official_hotline_terms"))
+    if _contains_any_phrase(norm, MEDICAL_WELLNESS_TERMS):
+        intents.append(("medical_wellness", 0.92, "medical_or_thermal_wellness_terms"))
+    if _contains_any_phrase(norm, TRIP_PLANNING_TERMS):
+        intents.append(("trip_planning", 0.91, "multi_day_itinerary_terms"))
+    if _contains_any_phrase(norm, CITY_COMMUTE_TERMS):
+        intents.append(("city_commute", 0.90, "intra_city_commute_servis_terms"))
+    if _contains_any_phrase(norm, INTERCITY_TRANSIT_TERMS):
+        intents.append(("intercity_transit", 0.89, "intercity_border_airport_terms"))
+    if _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
+        intents.append(("specialty_coffee", 0.92, "specialty_coffee_roastery_terms"))
+    if _contains_any_phrase(norm, STAY_TERMS):
+        intents.append(("stays", 0.90, "accommodation_stay_terms"))
+    norm_for_outdoor = norm.replace("جبل العرب", " ").replace("جبل حوران", " ")
+    if _contains_any_phrase(norm_for_outdoor, OUTDOOR_TERMS):
+        intents.append(("outdoor_activity", 0.87, "outdoor_hiking_camping_nature_terms"))
+    if faith_traditions:
+        intents.append(("religious_heritage", 0.89, f"faith_traditions={faith_traditions}"))
+    if _contains_any_phrase(norm, EVENING_CAFE_TERMS) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
+        intents.append(("evening_culture", 0.85, "evening_cafe_social_terms"))
+    if food_categories or _contains_any_phrase(norm, DINING_TERMS):
+        # Prevent plain "حمص" governorate from falsely triggering dining without food words
+        if food_categories or _contains_any_phrase(norm, DINING_TERMS):
+            intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))
+
+    if not intents:
+        # Check for canonical heritage landmark keywords or location overview
+        if _contains_any_phrase(
+            norm,
+            (
+                "قلعة", "قصر", "متحف", "سوق", "معبد", "مسرح", "مدرج", "آثار", "اثار",
+                "يونسكو", "unesco", "تاريخي", "تراث", "قديمة", "معلم", "معالم",
+                "citadel", "palace", "museum", "souq", "ancient", "ruins",
+            ),
+        ):
+            intents.append(("heritage_places", 0.86, "heritage_landmark_terms"))
+        elif govs or neighborhoods:
+            intents.append(("general_syria", 0.72, "location_only_overview"))
+        else:
+            intents.append(("general_syria", 0.55, "fallback_general_syria"))
+
+    intents.sort(key=lambda x: -x[1])
+    primary_intent, confidence, route_reason = intents[0]
+    secondary_intents = [i[0] for i in intents[1:] if i[0] != primary_intent][:3]
+
+    # 4. Determine EntityResolutionType
+    named_entity: Optional[str] = None
+    if primary_intent in ("complaints_audit", "official_contacts", "out_of_scope"):
+        entity_type: EntityResolutionType = "ACTION_OR_SAFETY"
+    elif primary_intent in ("city_commute", "intercity_transit", "trip_planning"):
+        entity_type = "ROUTE_OR_PLAN"
+    elif primary_intent == "general_syria" and (govs or neighborhoods) and not subject_tokens:
+        entity_type = "LOCATION_OVERVIEW"
+    else:
+        named_entity = _extract_named_entity_candidate(turn, primary_intent, food_categories, loc_tokens)
+        if named_entity:
+            entity_type = "NAMED_ENTITY"
+        elif primary_intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays", "outdoor_activity", "medical_wellness", "religious_heritage"):
+            entity_type = "CATEGORY_QUERY"
+        elif govs and not subject_tokens:
+            entity_type = "LOCATION_OVERVIEW"
+        else:
+            entity_type = "CATEGORY_QUERY"
+
+    # 5. Missing required slot check (prevents Laban et al. +112% underspecified multi-turn drift!)
+    missing_slots: List[str] = []
+    if primary_intent == "city_commute" and not govs and not neighborhoods:
+        missing_slots.append("city_or_governorate")
+    if primary_intent == "dining_discovery" and entity_type == "CATEGORY_QUERY" and not govs and not neighborhoods and turn.lat is None:
+        missing_slots.append("city_or_governorate")
+
+    # 6. Build hard constraints dict (kept separate from soft persona deltas)
+    hard_constraints: Dict[str, Any] = {}
+    if govs:
+        hard_constraints["governorate_ids"] = govs
+    if neighborhoods:
+        hard_constraints["neighborhoods"] = neighborhoods
+    if food_categories:
+        hard_constraints["food_categories"] = food_categories
+    if faith_traditions:
+        hard_constraints["faith_traditions"] = faith_traditions
+    for k in ("family_kids", "smoke_free_required", "accessible", "solar_24h", "vegetarian_friendly"):
+        if persona_deltas.get(k):
+            hard_constraints[k] = True
+    if primary_intent == "medical_wellness":
+        hard_constraints["require_license_verified"] = True
+        hard_constraints["disclaimer_required"] = True
+
+    return QueryFrame(
+        primary_intent=primary_intent,
+        secondary_intents=secondary_intents,
+        entity_resolution_type=entity_type,
+        governorate_ids=govs,
+        neighborhoods=neighborhoods,
+        subject_tokens=subject_tokens,
+        food_categories=food_categories,
+        faith_traditions=faith_traditions,
+        named_entity_candidate=named_entity,
+        inferred_persona_deltas=persona_deltas,
+        hard_constraints=hard_constraints,
+        missing_required_slots=missing_slots,
+        needs_clarification=bool(missing_slots),
+        confidence=confidence,
+        route_reason=route_reason,
+    )
+
+
+def analyze_message(
+    raw_text: str,
+    *,
+    dialect_hint: Optional[str] = None,
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
+) -> Tuple[NormalizedTurn, QueryFrame]:
+    """Convenience end-to-end Phase A call: `raw_text -> (NormalizedTurn, QueryFrame)`."""
+    turn = process_ingress(raw_text, dialect_hint=dialect_hint, lat=lat, lon=lon)
+    frame = parse_query_frame(turn)
+    return turn, frame
