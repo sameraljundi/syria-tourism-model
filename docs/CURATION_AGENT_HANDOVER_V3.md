@@ -120,6 +120,79 @@ Deliver each batch to its own staging folder with a concise `INGEST_MANIFEST.md`
 
 ---
 
+## 3.5 Batch P2 Expanded: Activities, Sports, Running, Night Nature, Music & Cultural Events
+
+In addition to `nature_trails_camping_v2.yaml`, curate **two dedicated verified packs** covering all **14 governorates** (schemas live in [content/schema_v3.py](file:///Users/sam/Documents/GitHub/syria-tourism-model/content/schema_v3.py)):
+
+| # | Output File (Drive Folder) | Target Count | Categories to Cover | Strict Rules |
+| :-: | :--- | :---: | :--- | :--- |
+| **P2a** | `activities_sports_running_night_nature_v1.yaml` (`28`) | **80–120** records | `hiking`, `camping`, `sporting` (stadiums, courts, climbing, padel, swimming), `running` (corniche/park jog routes, running clubs, marathons), `cycling`, `horseback_riding`, `water_coastal_sports`, `night_nature_stargazing` (dark-sky camps, meteor-shower spots, night hikes) | Include `distance_km`, `difficulty`, `season_months`, `water_source_note`, `cell_signal_note`, `guide_required`, `safety_advisory_ar/en`, `leave_no_trace_ar`. **Never send solo travelers to border/unmarked night zones without licensed local guides.** |
+| **P2b** | `music_and_cultural_events_v1.yaml` (`29`) | **60–90** records | `music_traditional_tarab` (Aleppo Qudud / Muwashahat / Oud), `music_live_contemporary`, `concert_opera_venue` (e.g. Damascus Opera House), `theater_performing_arts`, `cinema_film_club`, `art_gallery_exhibition`, `literary_salon_bookfair`, `seasonal_cultural_festival`, `artisan_workshop` | **Zero invented future dates or ticket prices.** Store recurring venues & seasonal cadences with `verification_status: needs_field_check` + `live_announcement_url` (official page/social only, `link_only_no_rehost`). |
+
+### Copy-Paste Template — `ActivityRecord`
+```yaml
+id: dam_tishreen_park_run_route
+name_ar: "مسار الجري والمشي في حديقة تشرين"
+name_en: "Tishreen Park Running & Walking Loop"
+governorate: Damascus
+region_cluster: damascene
+lat: 33.5245
+lon: 36.2712
+activity_category: running # hiking | camping | sporting | running | cycling | horseback_riding | climbing_caving | water_coastal_sports | night_nature_stargazing
+setting_types: ["cities_urban"]
+difficulty: easy
+distance_km: 3.0
+elevation_gain_m: 15
+season_months: [3, 4, 5, 9, 10, 11]
+best_time_of_day: ["early_bird", "sunset_evening"]
+guide_required: false
+permit_required: false
+water_source_note: "Bring personal water; kiosk hours vary"
+cell_signal_note: "Good urban coverage"
+safety_advisory_ar: "أفضل أوقات الجري الصباح الباكر أو قبل الغروب لتجنب حرارة الصيف."
+safety_advisory_en: "Best run early morning or before sunset to avoid summer heat."
+leave_no_trace_ar: "حافظ على نظافة الحديقة واستخدم سلال النفايات."
+family_friendly: true
+accessible: true
+contextual_header_ar: "مسار جري ومشي رياضي داخل حديقة تشرين في دمشق؛ ليس مطعماً أو فندقاً أو موقعاً أثرياً."
+contextual_header_en: "Urban running and walking loop inside Tishreen Park, Damascus; NOT a restaurant, hotel, or archaeological ruin."
+summary_ar: "مسار أخضر مريح للجري والمشي الصباحي والمسائي في قلب دمشق."
+summary_en: "Green urban loop popular for morning and sunset jogging and walking in central Damascus."
+trust_tier: verified_t2
+verification_status: needs_field_check
+source_urls: ["https://www.openstreetmap.org/"]
+```
+
+### Copy-Paste Template — `CulturalMusicEventRecord`
+```yaml
+id: dam_dar_al_assad_opera
+name_ar: "دار الأسد للثقافة والفنون (دار الأوبرا)"
+name_en: "Damascus Opera House (Dar al-Assad)"
+governorate: Damascus
+region_cluster: damascene
+lat: 33.5136
+lon: 36.2797
+event_category: concert_opera_venue # music_traditional_tarab | music_live_contemporary | concert_opera_venue | theater_performing_arts | cinema_film_club | art_gallery_exhibition | literary_salon_bookfair | seasonal_cultural_festival | artisan_workshop
+is_recurring_or_venue: true
+typical_season_or_cadence_ar: "أمسيات موسيقية كلاسيكية وشرقية ومسرح على مدار العام (تحقق من البرنامج الحي)."
+typical_season_or_cadence_en: "Year-round classical/oriental concerts and theater (verify live schedule)."
+schedule_verification_note: "needs_field_check — verify live dates/tickets before travel"
+time_of_day: ["evening"]
+budget_tier: ["budget", "mid_range"]
+family_friendly: true
+smoke_free_options: true
+live_announcement_url: "https://syrian.zone/syofficial"
+contextual_header_ar: "صرح ثقافي ومسرحي وموسيقي في ساحة الأمويين بدمشق؛ ليس مطعماً أو فندقاً."
+contextual_header_en: "Cultural, concert, and theater venue at Umayyad Square, Damascus; NOT a restaurant or hotel."
+summary_ar: "أبرز صالات الحفلات الموسيقية والمسرح والفنون الأدائية في دمشق."
+summary_en: "Damascus's flagship venue for orchestral music, traditional ensembles, and performing arts."
+trust_tier: verified_t2
+verification_status: needs_field_check
+source_urls: ["https://syrian.zone/syofficial"]
+```
+
+---
+
 ## 4. Copy-Paste YAML / JSONL Templates
 
 Use these exact field names so `content/validate.py` and the SQLite pack builder ingest your batches with zero manual renaming.

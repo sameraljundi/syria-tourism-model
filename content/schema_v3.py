@@ -105,3 +105,64 @@ class MedicalFacilityVerifiedRecord(BaseV3Record):
             if (self.expires_at - self.verified_at).days > 90:
                 raise ValueError("Medical facility TTL cannot exceed 90 days")
         return self
+
+
+class ActivityRecord(BaseV3Record):
+    """Outdoor, hiking, camping, sporting, running, cycling & night-nature activity zones/clubs."""
+
+    activity_category: Literal[
+        "hiking",
+        "camping",
+        "sporting",
+        "running",
+        "cycling",
+        "horseback_riding",
+        "climbing_caving",
+        "water_coastal_sports",
+        "night_nature_stargazing",
+    ]
+    setting_types: List[str] = Field(default_factory=list)
+    difficulty: Literal["easy", "moderate", "challenging"] = "moderate"
+    distance_km: Optional[float] = Field(default=None, gt=0.0, le=500.0)
+    elevation_gain_m: Optional[int] = Field(default=None, ge=0, le=4000)
+    season_months: List[int] = Field(default_factory=list)
+    best_time_of_day: List[str] = Field(default_factory=list)
+    guide_required: bool = False
+    permit_required: bool = False
+    water_source_note: Optional[str] = None
+    cell_signal_note: Optional[str] = None
+    safety_advisory_ar: str = ""
+    safety_advisory_en: str = ""
+    leave_no_trace_ar: str = ""
+    family_friendly: Optional[bool] = None
+    accessible: Optional[bool] = None
+    organizer_or_community: Optional[str] = None
+    official_social_url: Optional[str] = None
+
+
+class CulturalMusicEventRecord(BaseV3Record):
+    """Recurring music, theater, film, gallery, literary & seasonal cultural venues/events."""
+
+    event_category: Literal[
+        "music_traditional_tarab",
+        "music_live_contemporary",
+        "concert_opera_venue",
+        "theater_performing_arts",
+        "cinema_film_club",
+        "art_gallery_exhibition",
+        "literary_salon_bookfair",
+        "seasonal_cultural_festival",
+        "artisan_workshop",
+    ]
+    is_recurring_or_venue: bool = True
+    typical_season_or_cadence_ar: str = ""
+    typical_season_or_cadence_en: str = ""
+    schedule_verification_note: str = Field(
+        default="needs_field_check — verify live dates/tickets before travel"
+    )
+    time_of_day: List[str] = Field(default_factory=lambda: ["evening"])
+    budget_tier: List[str] = Field(default_factory=list)
+    family_friendly: Optional[bool] = None
+    smoke_free_options: Optional[bool] = None
+    live_announcement_url: Optional[str] = None
+
