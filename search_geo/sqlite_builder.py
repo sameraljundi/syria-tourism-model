@@ -2926,6 +2926,28 @@ def build_offline_sqlite_db(
             CREATE INDEX idx_slang_cat ON syrian_street_slang(category);
             CREATE INDEX idx_slang_reg ON syrian_street_slang(register);
 
+            CREATE TABLE evidence_rankings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                list_id TEXT NOT NULL,
+                category_derived TEXT NOT NULL DEFAULT '',
+                governorate_id TEXT NOT NULL,
+                rank INTEGER NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL DEFAULT '',
+                neighborhood TEXT NOT NULL DEFAULT '',
+                score REAL NOT NULL DEFAULT 0.0,
+                rating_bayes REAL,
+                n_reviews INTEGER,
+                confidence TEXT NOT NULL DEFAULT 'low',
+                surface_policy TEXT NOT NULL DEFAULT '',
+                open_status TEXT NOT NULL DEFAULT '',
+                double_check INTEGER NOT NULL DEFAULT 0,
+                shawarma_substyle TEXT NOT NULL DEFAULT ''
+            );
+
+            CREATE INDEX idx_rank_gov_cat ON evidence_rankings(governorate_id, category_derived);
+            CREATE INDEX idx_rank_list ON evidence_rankings(list_id);
+
             CREATE VIRTUAL TABLE catalog_fts USING fts5(
                 domain_group UNINDEXED,
                 source_table UNINDEXED,
@@ -4390,6 +4412,43 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 15d. Insert Rankings V2.3 Evidence-Based Lists (154 lists, 1,158 entries)
+        rk_path = REPO_ROOT / "data" / "registry" / "rankings_v2_3_merged.json"
+        if rk_path.exists():
+            rk_data = json.loads(rk_path.read_text(encoding="utf-8"))
+            for lst in rk_data.get("lists", []):
+                lid = str(lst.get("list_id") or "")
+                cat_d = str(lst.get("category_derived") or "")
+                for e in lst.get("entries", []):
+                    raw_g = str(e.get("governorate") or "")
+                    gid = _gov_to_id.get(raw_g, raw_g.lower().replace("-", "_").replace(" ", "_"))
+                    conn.execute(
+                        """
+                        INSERT INTO evidence_rankings (
+                            list_id, category_derived, governorate_id, rank, name_ar, name_en,
+                            neighborhood, score, rating_bayes, n_reviews, confidence,
+                            surface_policy, open_status, double_check, shawarma_substyle
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                        """,
+                        (
+                            lid,
+                            cat_d,
+                            gid,
+                            int(e.get("rank") or 99),
+                            str(e.get("name_ar") or ""),
+                            str(e.get("name_en") or ""),
+                            str(e.get("neighborhood") or ""),
+                            float(e.get("score") or 0.0),
+                            e.get("rating_bayes"),
+                            e.get("n_reviews"),
+                            str(e.get("confidence") or "low"),
+                            str(e.get("surface_policy") or ""),
+                            str(e.get("open_status") or ""),
+                            1 if e.get("double_check") else 0,
+                            str(e.get("shawarma_substyle") or ""),
+                        ),
+                    )
+
         # 16. Build unified cross-table catalog_index + catalog_fts across all 20 curated tables
         #     (strictly excludes held social accounts & unverified medical clinics!)
         conn.row_factory = sqlite3.Row
@@ -4796,6 +4855,7 @@ def build_offline_sqlite_db(
             "catalog_fts",
             "syrian_lexicon",
             "syrian_street_slang",
+            "evidence_rankings",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])

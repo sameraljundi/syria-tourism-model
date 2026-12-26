@@ -939,6 +939,52 @@ def retrieve_for_frame(
                 return faith_hits
 
         if intent == "dining_discovery":
+            # 0. Evidence-based V2.3 ranked picks (high/medium confidence only, excludes Quneitra / held_conflict!)
+            try:
+                clauses = ["confidence IN ('high', 'medium')", "governorate_id != 'quneitra'", "surface_policy NOT IN ('ref_only', 'suppress', 'held_conflict')"]
+                params_rk: List[Any] = []
+                if frame.governorate_ids:
+                    ph = ", ".join("?" for _ in frame.governorate_ids)
+                    clauses.append(f"governorate_id IN ({ph})")
+                    params_rk.extend(frame.governorate_ids)
+                if "shawarma" in frame.food_categories:
+                    clauses.append("list_id LIKE '%shawarma%'")
+                elif "sweets" in frame.food_categories or "ice_cream" in frame.food_categories:
+                    clauses.append("(list_id LIKE '%sweet%' OR list_id LIKE '%booza%' OR list_id LIKE '%kunafa%')")
+                elif "breakfast" in frame.food_categories or "fatteh_hummus" in frame.food_categories:
+                    clauses.append("(list_id LIKE '%breakfast%' OR list_id LIKE '%fatteh%')")
+                elif "grilled_meat" in frame.food_categories or "kebab" in frame.food_categories:
+                    clauses.append("(list_id LIKE '%kebab%' OR list_id LIKE '%grill%')")
+                elif "seafood" in frame.food_categories:
+                    clauses.append("list_id LIKE '%seafood%'")
+                rk_rows = [
+                    dict(r)
+                    for r in conn.execute(
+                        f"SELECT * FROM evidence_rankings WHERE {' AND '.join(clauses)} ORDER BY CASE confidence WHEN 'high' THEN 0 ELSE 1 END, score DESC, rank ASC LIMIT 5;",
+                        params_rk,
+                    ).fetchall()
+                ]
+                for rr in rk_rows:
+                    nb = f" ({rr['neighborhood']})" if rr.get("neighborhood") else ""
+                    rb = f" · تقييم تقديري {rr['rating_bayes']:.1f}/5" if rr.get("rating_bayes") else ""
+                    conf_lbl = "ثقة عالية" if rr.get("confidence") == "high" else "ثقة متوسطة — تحقّق محلياً"
+                    candidates.append(
+                        RetrievedCandidate(
+                            source_table="evidence_rankings",
+                            slug=f"{rr['list_id']}_{rr['rank']}",
+                            name_ar=str(rr["name_ar"]),
+                            name_en=str(rr.get("name_en") or ""),
+                            governorate_id=str(rr["governorate_id"]),
+                            governorate_label=str(rr["governorate_id"]).title(),
+                            category="food_ranked",
+                            summary_ar=f"{rr['name_ar']}{nb} — نتيجة {rr['score']:.0f}/100 ({conf_lbl}){rb}",
+                            summary_en=f"Score {rr['score']:.0f}/100 ({rr['confidence']})",
+                            score=18.0 + (float(rr["score"]) / 10.0),
+                            matched_subject_tokens=["food_ranked"],
+                        )
+                    )
+            except sqlite3.OperationalError:
+                pass
             # 1. Real curated culinary districts across all 14 governorates (Batch P0 / Folder 22)
             candidates.extend(_retrieve_culinary_districts(conn, frame, limit=3))
             # 2. Dishes matched by region_cluster & food keywords

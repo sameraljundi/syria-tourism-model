@@ -125,7 +125,7 @@ def evaluate_evidence(
     if intent in ("dining_discovery", "specialty_coffee", "evening_culture") and frame.entity_resolution_type == "CATEGORY_QUERY":
         food_or_dish = [
             c for c in candidates
-            if c.source_table in ("culinary_districts", "evening_zones", "dishes")
+            if c.source_table in ("evidence_rankings", "culinary_districts", "evening_zones", "dishes")
             or any(k in c.category.lower() for k in ("food", "sweet", "coffee", "cafe", "dining", "evening"))
         ]
         directives = [

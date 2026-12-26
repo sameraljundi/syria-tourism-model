@@ -216,14 +216,21 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
 
         if pack.district_note_ar:
             parts.append(pack.district_note_ar)
-        parts.append(
-            "لا تتوفر حالياً في القاعدة المحلية دون إنترنت قائمة تجارية حيّة ومحدّثة لأفضل 5 مطاعم أو الأسعار "
-            "(لتجنب اقتراح معلومات غير متحقّق منها). يمكنك استعراض الدليل الحي عبر **مشوار — المساحة السورية (syrian.zone/mishwar)**."
-        )
-        if pack.verified_records:
-            parts.append("ومن أبرز المأكولات أو المحطات الموثّقة:")
-            for rec in pack.verified_records[:3]:
-                parts.append(f"• {rec.name_ar}: {rec.summary_ar}")
+        has_ranked = any(r.source_table == "evidence_rankings" for r in pack.verified_records)
+        if has_ranked:
+            parts.append("أبرز الخيارات الموثّقة حسب الأدلة العامة (تقييمات مرجعية غير حيّة — تحقّق من الساعات والأسعار محلياً):")
+            for rec in pack.verified_records[:4]:
+                parts.append(f"• {rec.summary_ar}" if rec.source_table == "evidence_rankings" else f"• {rec.name_ar}: {rec.summary_ar}")
+            parts.append("وللمزيد من القوائم الحيّة: **مشوار — المساحة السورية (syrian.zone/mishwar)**.")
+        else:
+            parts.append(
+                "لا تتوفر حالياً في القاعدة المحلية دون إنترنت قائمة تجارية حيّة ومحدّثة لأفضل 5 مطاعم أو الأسعار "
+                "(لتجنب اقتراح معلومات غير متحقّق منها). يمكنك استعراض الدليل الحي عبر **مشوار — المساحة السورية (syrian.zone/mishwar)**."
+            )
+            if pack.verified_records:
+                parts.append("ومن أبرز المأكولات أو المحطات الموثّقة:")
+                for rec in pack.verified_records[:3]:
+                    parts.append(f"• {rec.name_ar}: {rec.summary_ar}")
         return "\n".join(parts)
 
     if verdict == "UNKNOWN_NAMED_ENTITY":
