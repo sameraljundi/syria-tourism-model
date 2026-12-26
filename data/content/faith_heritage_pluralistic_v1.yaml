@@ -1,0 +1,3406 @@
+faith_sites:
+- id: fh-dam-001
+  name_ar: الجامع الأموي الكبير
+  name_en: Great Umayyad Mosque of Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51194
+  lon: 36.30639
+  faith_tradition: islamic
+  sub_tradition: Sunni / Umayyad historic mosque
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 90
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الأموي الكبير هو مسجد تاريخي جامع يقع في محافظة دمشق في سوريا، وينتمي إلى
+    التراث الإسلامي (Sunni / Umayyad historic mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا
+    السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Umayyad Mosque of Damascus is a historic congregational mosque in Damascus
+    Governorate, Syria, representing Islamic heritage (Sunni / Umayyad historic mosque), and is inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: أحد أقدم وأكبر المساجد في العالم الإسلامي، شُيّد بين عامي 705 و715 م على موقع معبد جوبيتر
+    وكاتدرائية القديس يوحنا المعمدان، ويضم مقامه الذي يزوره المسلمون والمسيحيون على السواء.
+  summary_en: One of the oldest and largest mosques in the Islamic world, built between 705 and 715 CE
+    on the site of the Roman Temple of Jupiter and the Cathedral of Saint John the Baptist, housing the
+    shrine revered by both Muslims and Christians.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Umayyad_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-002
+  name_ar: التكية السليمانية
+  name_en: Sulaymaniyah Takiyya Complex
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51264
+  lon: 36.29139
+  faith_tradition: islamic
+  sub_tradition: Ottoman Sufi takiya & mosque
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: التكية السليمانية هو تكية ومسجد عثماني تاريخي يقع في محافظة دمشق في سوريا، وينتمي
+    إلى التراث الإسلامي (Ottoman Sufi takiya & mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا
+    السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Sulaymaniyah Takiyya Complex is a historic Ottoman takiya and mosque complex in
+    Damascus Governorate, Syria, representing Islamic heritage (Ottoman Sufi takiya & mosque), and is
+    inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مجمع معماري عثماني بارز على ضفة نهر بردى صممه المعمار سنان في منتصف القرن السادس عشر، يضم
+    مسجداً بقباب ومآذن رشيقة ورواقاً للعلوم والحرف.
+  summary_en: A landmark 16th-century Ottoman complex on the Barada River designed by architect Mimar
+    Sinan, featuring a graceful domed mosque, twin pencil minarets, and historic arcades.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Tekkiye_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-003
+  name_ar: المدرسة العادلية الكبرى
+  name_en: Al-Adiliyah Madrasa
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5125
+  lon: 36.3046
+  faith_tradition: islamic
+  sub_tradition: Ayyubid historic madrasa
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: المدرسة العادلية الكبرى هو مدرسة تاريخية أثرية يقع في محافظة دمشق في سوريا، وينتمي
+    إلى التراث الإسلامي (Ayyubid historic madrasa)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا السجل
+    يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Adiliyah Madrasa is a historic Ayyubid madrasa in Damascus Governorate, Syria,
+    representing Islamic heritage (Ayyubid historic madrasa), and is inscribed on the UNESCO World Heritage
+    List. This record documents a religious and cultural heritage site, NOT a dining venue, hotel, or
+    commercial entertainment facility.
+  summary_ar: مدرسة أثرية يعود بناؤها إلى العهدين الزنكي والأيوبي شمال الجامع الأموي، تضم ضريح السلطان
+    العادل سيف الدين، وتشكل مقراً لمجمع اللغة العربية في دمشق.
+  summary_en: A monumental Zengid-Ayyubid madrasa just north of the Umayyad Mosque housing the tomb of
+    Sultan al-Adil I and serving as the historic seat of the Arab Academy of Damascus.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Al-Adiliyah_Madrasa
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-004
+  name_ar: المدرسة النورية الكبرى
+  name_en: Nur al-Din Madrasa
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5108
+  lon: 36.3052
+  faith_tradition: islamic
+  sub_tradition: Zengid historic madrasa & tomb
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: المدرسة النورية الكبرى هو مدرسة وضريح تاريخي يقع في محافظة دمشق في سوريا، وينتمي
+    إلى التراث الإسلامي (Zengid historic madrasa & tomb)، وهو مسجل على لائحة التراث العالمي لليونسكو.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Nur al-Din Madrasa is a historic madrasa and mausoleum in Damascus Governorate,
+    Syria, representing Islamic heritage (Zengid historic madrasa & tomb), and is inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility.
+  summary_ar: أسسها نور الدين زنكي عام 1167 م وتعد من أروع نماذج العمارة الإسلامية الوسيطة في دمشق، وتتميز
+    بقبتها المقرنصة وضريح مؤسسها.
+  summary_en: Founded by Nur al-Din Zangi in 1167 CE, this jewel of medieval Islamic architecture in Old
+    Damascus features a celebrated muqarnas dome over the founder's tomb.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Nur_al-Din_Madrasa
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-005
+  name_ar: جامع سنان باشا
+  name_en: Sinan Pasha Mosque
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5089
+  lon: 36.3014
+  faith_tradition: islamic
+  sub_tradition: Ottoman historic mosque
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: جامع سنان باشا هو مسجد عثماني تاريخي يقع في محافظة دمشق في سوريا، وينتمي إلى التراث
+    الإسلامي (Ottoman historic mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا السجل يعرّف بموقع
+    تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Sinan Pasha Mosque is a historic Ottoman mosque in Damascus Governorate, Syria,
+    representing Islamic heritage (Ottoman historic mosque), and is inscribed on the UNESCO World Heritage
+    List. This record documents a religious and cultural heritage site, NOT a dining venue, hotel, or
+    commercial entertainment facility.
+  summary_ar: شُيّد عام 1590 م قرب باب الجابية بواجهات حجرية متناوبة بالأبيض والأسود ومئذنة خضراء خزفية
+    مميزة تعكس الأسلوب العثماني المدمشق.
+  summary_en: Built in 1590 CE near Bab al-Jabiya, noted for its ablaq striped masonry and distinctive
+    green-tiled minaret blending Ottoman and Damascene craftsmanship.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Sinan_Pasha_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-006
+  name_ar: مقام السيدة رقية
+  name_en: Sayyida Ruqayya Shrine Mosque
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5131
+  lon: 36.3069
+  faith_tradition: islamic
+  sub_tradition: Shia Twelver shrine & mosque
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مقام السيدة رقية هو مقام ومسجد تاريخي يقع في محافظة دمشق في سوريا، وينتمي إلى
+    التراث الإسلامي (Shia Twelver shrine & mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا السجل
+    يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Sayyida Ruqayya Shrine Mosque is a historic shrine and mosque in Damascus Governorate,
+    Syria, representing Islamic heritage (Shia Twelver shrine & mosque), and is inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility.
+  summary_ar: مقام ديني في حي العمارة بالمدينة القديمة ينسب إلى السيدة رقية بنت الحسين، ويشهد حركة زيارة
+    دائمة ويعكس العمارة الزخرفية بالمرايا والقاشاني.
+  summary_en: A venerated Twelver Shia shrine in the Al-Amara quarter of Old Damascus attributed to Ruqayya
+    bint Husayn, celebrated for its intricate mirrorwork and tile ornamentation.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Sayyidah_Ruqayya_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-007
+  name_ar: كنيسة حنانيا
+  name_en: Chapel of Saint Ananias
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5114
+  lon: 36.3164
+  faith_tradition: christian
+  sub_tradition: Early Christian / Franciscan-custodied chapel
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة حنانيا هو كنيسة أثرية تحت الأرض يقع في محافظة دمشق في سوريا، وينتمي إلى
+    التراث المسيحي (Early Christian / Franciscan-custodied chapel)، وهو مسجل على لائحة التراث العالمي
+    لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Chapel of Saint Ananias is a historic subterranean Christian chapel in Damascus
+    Governorate, Syria, representing Christian heritage (Early Christian / Franciscan-custodied chapel),
+    and is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: واحدة من أقدم الكنائس المسيحية في العالم، تقع تحت مستوى الشارع عند نهاية الشارع المستقيم،
+    ويرتبط اسمها بقصة تعميد القديس بولس الرسول.
+  summary_en: One of the oldest surviving Christian worship spaces in the world, located below street
+    level near the eastern end of Straight Street and tied to the baptism of Saint Paul.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Chapel_of_Saint_Ananias
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-008
+  name_ar: الكاتدرائية المريمية للروم الأرثوذكس
+  name_en: Mariamite Cathedral of Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5094
+  lon: 36.3125
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox (Patriarchate of Antioch)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: الكاتدرائية المريمية للروم الأرثوذكس هو كاتدرائية تاريخية يقع في محافظة دمشق في
+    سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox (Patriarchate of Antioch))، وهو مسجل على لائحة التراث
+    العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Mariamite Cathedral of Damascus is a historic Greek Orthodox cathedral in Damascus
+    Governorate, Syria, representing Christian heritage (Greek Orthodox (Patriarchate of Antioch)), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مقر بطريركية أنطاكية وسائر المشرق للروم الأرثوذكس في الشارع المستقيم، وتعود أصولها إلى القرن
+    الرابع الميلادي مع تجديدات تاريخية متعددة.
+  summary_en: Historic seat of the Greek Orthodox Patriarchate of Antioch on Straight Street, with origins
+    dating back to the 4th century CE and layered architectural restorations.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Mariamite_Cathedral_of_Damascus
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-009
+  name_ar: باب كيسان وكنيسة القديس بولس
+  name_en: Bab Kisan & Chapel of Saint Paul
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5064
+  lon: 36.3147
+  faith_tradition: christian
+  sub_tradition: Melkite Greek Catholic shrine
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: باب كيسان وكنيسة القديس بولس هو بوابة أثرية وكنيسة يقع في محافظة دمشق في سوريا،
+    وينتمي إلى التراث المسيحي (Melkite Greek Catholic shrine)، وهو مسجل على لائحة التراث العالمي لليونسكو.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Bab Kisan & Chapel of Saint Paul is a historic city gate and Christian chapel
+    in Damascus Governorate, Syria, representing Christian heritage (Melkite Greek Catholic shrine), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: أحد أبواب دمشق القديمة السبعة، يضم كنيسة صغيرة تحيي ذكرى هروب القديس بولس الرسول في سلة
+    من فوق السور التاريخي للمدينة.
+  summary_en: One of the seven ancient gates of Damascus, incorporating a chapel commemorating Saint Paul's
+    legendary escape down the city wall in a basket.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Bab_Kisan
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-010
+  name_ar: كاتدرائية سيدة النياح للروم الملكيين الكاثوليك
+  name_en: Melkite Cathedral of the Dormition (Al-Zaytun)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5092
+  lon: 36.3142
+  faith_tradition: christian
+  sub_tradition: Melkite Greek Catholic Patriarchal Cathedral
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية سيدة النياح للروم الملكيين الكاثوليك هو كاتدرائية تاريخية يقع في محافظة
+    دمشق في سوريا، وينتمي إلى التراث المسيحي (Melkite Greek Catholic Patriarchal Cathedral)، وهو مسجل
+    على لائحة التراث العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو
+    منشأة ترفيهية تجارية.
+  contextual_header_en: Melkite Cathedral of the Dormition (Al-Zaytun) is a historic Melkite Catholic
+    cathedral in Damascus Governorate, Syria, representing Christian heritage (Melkite Greek Catholic
+    Patriarchal Cathedral), and is inscribed on the UNESCO World Heritage List. This record documents
+    a religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: المقر البطريركي لكنيسة الروم الملكيين الكاثوليك في حي الزيتون بدمشق القديمة، وتُعرف بإيقونسطاسها
+    الخشبي المنقوش وتراثها الليتورجي العريق.
+  summary_en: The patriarchal cathedral of the Melkite Greek Catholic Church in Old Damascus's Al-Zaytun
+    quarter, noted for its carved iconostasis and living Byzantine liturgical heritage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_of_the_Dormition,_Damascus
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-011
+  name_ar: كاتدرائية مار جرجس للسريان الأرثوذكس
+  name_en: Syriac Orthodox Cathedral of Saint George
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5117
+  lon: 36.3156
+  faith_tradition: christian
+  sub_tradition: Syriac Orthodox Patriarchate of Antioch
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية مار جرجس للسريان الأرثوذكس هو كاتدرائية تاريخية يقع في محافظة دمشق في
+    سوريا، وينتمي إلى التراث المسيحي (Syriac Orthodox Patriarchate of Antioch)، وهو مسجل على لائحة التراث
+    العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Syriac Orthodox Cathedral of Saint George is a historic Syriac Orthodox cathedral
+    in Damascus Governorate, Syria, representing Christian heritage (Syriac Orthodox Patriarchate of Antioch),
+    and is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع في حي باب توما وتعد مقراً روحياً رئيسياً للكنيسة السريانية الأرثوذكسية في دمشق، وتحافظ
+    على التراث السرياني الأنطاكي العريق.
+  summary_en: Located in the Bab Touma quarter, serving as a principal spiritual center of the Syriac
+    Orthodox Church in Damascus and preserving ancient Antiochene Syriac heritage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Syriac_Orthodox_Church
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-012
+  name_ar: كنيس الإفرنج (الفارنج)
+  name_en: Al-Faranj (Elfrange) Synagogue
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5067
+  lon: 36.3097
+  faith_tradition: jewish
+  sub_tradition: Sephardic historic synagogue
+  unesco_status: inscribed
+  conservation_access_status: restricted_access
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يتطلب الدخول في كثير من المواقع تنسيقاً مسبقاً ومرافقة معتمدة؛ يُرجى عدم لمس الكتابات
+    أو المخلفات المعمارية القديمة وطلب الإذن قبل التصوير.
+  etiquette_en: Advance coordination with heritage custodians or an authorized local guide is generally
+    required; do not disturb historic inscriptions or remains, and ask permission before photography.
+  dress_code_note: Modest, respectful attire appropriate for historic sacred heritage sites; head covering
+    appreciated inside active or restored prayer spaces.
+  contextual_header_ar: كنيس الإفرنج (الفارنج) هو كنيس يهودي تاريخي يقع في محافظة دمشق في سوريا، وينتمي
+    إلى التراث اليهودي (Sephardic historic synagogue)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا
+    السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية. الوصول مقيد ويتطلب
+    إذناً مسبقاً.
+  contextual_header_en: Al-Faranj (Elfrange) Synagogue is a historic Jewish synagogue in Damascus Governorate,
+    Syria, representing Jewish heritage (Sephardic historic synagogue), and is inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility. Access is restricted and requires advance coordination.
+  summary_ar: أبرز كنيس يهودي قائم في الحي اليهودي بدمشق القديمة، شهد أعمال تنظيف وترميم محدودة وصلاة
+    جماعية نادرة في 2025–2026؛ يتطلب الدخول تنسيقاً مسبقاً مع القائمين على التراث.
+  summary_en: The most intact historic synagogue in Old Damascus's Jewish Quarter; underwent cleanup and
+    hosted rare communal prayers in 2025–2026. Visits require advance coordination with custodians.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Al-Faranj_Synagogue
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-013
+  name_ar: كنيس المنارشا
+  name_en: Al-Menarsha Synagogue
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5074
+  lon: 36.3098
+  faith_tradition: jewish
+  sub_tradition: Historic Damascene Jewish synagogue
+  unesco_status: inscribed
+  conservation_access_status: exterior_only
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 20
+  etiquette_ar: يتطلب الدخول في كثير من المواقع تنسيقاً مسبقاً ومرافقة معتمدة؛ يُرجى عدم لمس الكتابات
+    أو المخلفات المعمارية القديمة وطلب الإذن قبل التصوير.
+  etiquette_en: Advance coordination with heritage custodians or an authorized local guide is generally
+    required; do not disturb historic inscriptions or remains, and ask permission before photography.
+  dress_code_note: Modest, respectful attire appropriate for historic sacred heritage sites; head covering
+    appreciated inside active or restored prayer spaces.
+  contextual_header_ar: كنيس المنارشا هو كنيس تاريخي غير مستخدم للعبادة يقع في محافظة دمشق في سوريا، وينتمي
+    إلى التراث اليهودي (Historic Damascene Jewish synagogue)، وهو مسجل على لائحة التراث العالمي لليونسكو.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Menarsha Synagogue is a historic former Jewish synagogue in Damascus Governorate,
+    Syria, representing Jewish heritage (Historic Damascene Jewish synagogue), and is inscribed on the
+    UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT a dining
+    venue, hotel, or commercial entertainment facility.
+  summary_ar: يقع شمال كنيس الإفرنج في حارة اليهود بدمشق القديمة؛ توقف استخدامه للعبادة بعد تفجير عام
+    1949، ويمكن مشاهدة محيطه الخارجي فقط دون برنامج زيارة منتظم.
+  summary_en: Situated about 90 meters north of Al-Faranj in Old Damascus's Jewish Quarter; inactive for
+    worship since the 1949 bombing and generally viewable from the exterior only.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://en.wikipedia.org/wiki/Menarsha_Synagogue
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dam-014
+  name_ar: كنيس جوبر (النبي إلياهو)
+  name_en: Jobar Synagogue (Eliyahu Hanavi)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5263
+  lon: 36.3324
+  faith_tradition: jewish
+  sub_tradition: Ancient pilgrimage synagogue (ruined)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 20
+  etiquette_ar: يتطلب الدخول في كثير من المواقع تنسيقاً مسبقاً ومرافقة معتمدة؛ يُرجى عدم لمس الكتابات
+    أو المخلفات المعمارية القديمة وطلب الإذن قبل التصوير.
+  etiquette_en: Advance coordination with heritage custodians or an authorized local guide is generally
+    required; do not disturb historic inscriptions or remains, and ask permission before photography.
+  dress_code_note: Modest, respectful attire appropriate for historic sacred heritage sites; head covering
+    appreciated inside active or restored prayer spaces.
+  contextual_header_ar: كنيس جوبر (النبي إلياهو) هو موقع كنيس أثري مدمر يقع في محافظة دمشق في سوريا، وينتمي
+    إلى التراث اليهودي (Ancient pilgrimage synagogue (ruined))، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية. الموقع
+    متضرر جداً وغير مخصص للزيارات السياحية الفردية.
+  contextual_header_en: Jobar Synagogue (Eliyahu Hanavi) is a historic ruined pilgrimage synagogue site
+    in Damascus Governorate, Syria, representing Jewish heritage (Ancient pilgrimage synagogue (ruined)),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility. Heavily damaged ruin;
+    not safe for independent tourist entry.
+  summary_ar: أحد أقدم وأقدس الكنس اليهودية في المنطقة، بُني فوق مغارة تُنسب إلى النبي إلياهو. تعرض لدمار
+    شديد بين 2013 و2018 وانهار سقفه، ولا يُعد آمناً أو مفتوحاً للزيارة الفردية حالياً.
+  summary_en: Historically one of the oldest and most venerated Jewish pilgrimage synagogues in the region,
+    built over a cave linked to Prophet Elijah. Severely destroyed during 2013–2018 fighting; unsafe and
+    closed to casual visits.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jobar_Synagogue
+  - https://www.thejc.com/news/world/handful-of-remaining-syrian-jews-visit-damascuss-main-synagogue-amid-post-assad-hopes-fg3hok4a
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-001
+  name_ar: دير مار تقلا - معلولا
+  name_en: Convent of Saint Thecla (Deir Mar Taqla), Maaloula
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.8473
+  lon: 36.54673
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox monastery
+  unesco_status: tentative_list
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير مار تقلا - معلولا هو دير مسيحي ومزار تاريخي يقع في محافظة ريف دمشق في سوريا،
+    وينتمي إلى التراث المسيحي (Greek Orthodox monastery)، وهو مدرج على القائمة المؤقتة لليونسكو وليس موقعاً
+    مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Convent of Saint Thecla (Deir Mar Taqla), Maaloula is a historic Christian convent
+    and pilgrimage site in Rif Dimashq Governorate, Syria, representing Christian heritage (Greek Orthodox
+    monastery), and is on the UNESCO Tentative List (not a fully inscribed World Heritage Site). This
+    record documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial
+    entertainment facility.
+  summary_ar: يقع في بلدة معلولا الناطقة بالآرامية داخل فجّ صخري في جبال القلمون، ويضم مغارة وقداسة نبع
+    يُقصد للبركة من قبل مسيحيين ومسلمين على السواء.
+  summary_en: Nestled in a dramatic rock cleft in the Aramaic-speaking town of Maaloula in the Qalamoun
+    Mountains, built around the grotto and spring of Saint Thecla, revered by both Christians and Muslims.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1297/
+  - https://en.wikipedia.org/wiki/Convent_of_Saint_Thecla_(Maaloula)
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-002
+  name_ar: دير مار سركيس وباخوس - معلولا
+  name_en: Monastery of Saints Sergius and Bacchus (Mar Sarkis)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.8461
+  lon: 36.5489
+  faith_tradition: christian
+  sub_tradition: Melkite Greek Catholic monastery
+  unesco_status: tentative_list
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 50
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير مار سركيس وباخوس - معلولا هو دير مسيحي أثري يقع في محافظة ريف دمشق في سوريا،
+    وينتمي إلى التراث المسيحي (Melkite Greek Catholic monastery)، وهو مدرج على القائمة المؤقتة لليونسكو
+    وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة
+    ترفيهية تجارية.
+  contextual_header_en: Monastery of Saints Sergius and Bacchus (Mar Sarkis) is a historic Christian monastery
+    in Rif Dimashq Governorate, Syria, representing Christian heritage (Melkite Greek Catholic monastery),
+    and is on the UNESCO Tentative List (not a fully inscribed World Heritage Site). This record documents
+    a religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: من أقدم الأديرة المسيحية الباقية في سوريا (القرن الرابع)، شُيّد فوق معبد وثني ويشتهر بمذبحه
+    نصف الدائري الفريد وأيقوناته القديمة.
+  summary_en: One of Syria's oldest surviving monasteries (4th century CE), built atop a pagan temple
+    in Maaloula and famed for its rare semicircular altar and ancient icons.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1297/
+  - https://en.wikipedia.org/wiki/Maaloula
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-003
+  name_ar: دير سيدة صيدنايا البطريركي
+  name_en: Convent of Our Lady of Saidnaya
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.6947
+  lon: 36.3736
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox patriarchal monastery
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 75
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير سيدة صيدنايا البطريركي هو دير ومزار حجيج تاريخي يقع في محافظة ريف دمشق في
+    سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox patriarchal monastery)، وهو غير مسجل على لائحة اليونسكو
+    للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Convent of Our Lady of Saidnaya is a historic Christian convent and pilgrimage
+    shrine in Rif Dimashq Governorate, Syria, representing Christian heritage (Greek Orthodox patriarchal
+    monastery), and is not inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: أحد أشهر مراكز الحج المسيحي في المشرق منذ القرن السادس الميلادي، يتربع على تلة صخرية في
+    صيدنايا ويستقطب زواراً من مختلف الأديان.
+  summary_en: One of the most important Christian pilgrimage shrines in the Levant since the 6th century
+    CE, perched on a rocky outcrop in Saidnaya and visited by pilgrims of multiple faiths.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Our_Lady_of_Saidnaya_Monastery
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-004
+  name_ar: دير مار موسى الحبشي - النبك
+  name_en: Monastery of Saint Moses the Abyssinian (Deir Mar Musa)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 34.0189
+  lon: 36.7836
+  faith_tradition: christian
+  sub_tradition: Syriac Catholic monastic community
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 120
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير مار موسى الحبشي - النبك هو دير جبلي ومركز حوار بين الأديان يقع في محافظة ريف
+    دمشق في سوريا، وينتمي إلى التراث المسيحي (Syriac Catholic monastic community)، وهو غير مسجل على لائحة
+    اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Monastery of Saint Moses the Abyssinian (Deir Mar Musa) is a historic desert monastery
+    and interfaith dialogue center in Rif Dimashq Governorate, Syria, representing Christian heritage
+    (Syriac Catholic monastic community), and is not inscribed on the UNESCO World Heritage List. This
+    record documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial
+    entertainment facility.
+  summary_ar: يقع شرق النبك في جبال القلمون ويضم جداريات مسيحية نادرة من القرنين الحادي عشر والثاني عشر،
+    ويُعرف بدوره المعاصر في الحوار الإسلامي المسيحي.
+  summary_en: A cliffside monastery east of Al-Nabek famed for 11th–12th-century frescoes and renowned
+    as a living center for Muslim-Christian dialogue and hospitality.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Monastery_of_Saint_Moses_the_Abyssinian
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-005
+  name_ar: مقام السيدة زينب
+  name_en: Sayyidah Zaynab Mosque and Shrine
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.4444
+  lon: 36.3414
+  faith_tradition: islamic
+  sub_tradition: Shia Twelver pilgrimage shrine
+  unesco_status: none
+  conservation_access_status: restricted_access
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مقام السيدة زينب هو مقام ومسجد تاريخي يقع في محافظة ريف دمشق في سوريا، وينتمي
+    إلى التراث الإسلامي (Shia Twelver pilgrimage shrine)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Sayyidah Zaynab Mosque and Shrine is a major Islamic pilgrimage shrine and mosque
+    in Rif Dimashq Governorate, Syria, representing Islamic heritage (Shia Twelver pilgrimage shrine),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: أحد أبرز المقامات الإسلامية جنوب شرق دمشق، ينسب إلى السيدة زينب بنت علي، ويتميز بقبته المذهبة
+    وأروقته المزخرفة بالفسيفساء.
+  summary_en: A major pilgrimage shrine south-east of Damascus attributed to Zaynab bint Ali, recognizable
+    by its gilded dome and tiled courtyards. Confirm current visitor security guidelines before entry.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Sayyidah_Zaynab_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-006
+  name_ar: مقام النبي هابيل
+  name_en: Shrine of Prophet Abel (Nabi Habil)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.6331
+  lon: 36.0772
+  faith_tradition: islamic
+  sub_tradition: Shared Islamic / Druze venerated shrine
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مقام النبي هابيل هو مقام ديني جبلي تاريخي يقع في محافظة ريف دمشق في سوريا، وينتمي
+    إلى التراث الإسلامي (Shared Islamic / Druze venerated shrine)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Shrine of Prophet Abel (Nabi Habil) is a historic hilltop venerated shrine in
+    Rif Dimashq Governorate, Syria, representing Islamic heritage (Shared Islamic / Druze venerated shrine),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: يقع فوق جبال الزبداني قرب وادي بردى، ويرجع بناؤه الحالي إلى العهد العثماني (1599 م) ويُعد
+    مزاراً مشتركاً ذا مكانة خاصة لدى المسلمين والموحدين الدروز.
+  summary_en: Perched in the mountains near Zabadani overlooking the Barada Valley, the 1599 Ottoman shrine
+    is venerated by Sunni, Shia, and Druze/Muwahhidun pilgrims alike.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Nabi_Habil_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-007
+  name_ar: كاتدرائية القديسين قسطنطين وهيلانة - يبرود
+  name_en: Cathedral of Saints Constantine and Helen, Yabrud
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.9686
+  lon: 36.6594
+  faith_tradition: christian
+  sub_tradition: Melkite Greek Catholic historic cathedral
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية القديسين قسطنطين وهيلانة - يبرود هو كاتدرائية تاريخية يقع في محافظة
+    ريف دمشق في سوريا، وينتمي إلى التراث المسيحي (Melkite Greek Catholic historic cathedral)، وهو غير
+    مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً
+    أو منشأة ترفيهية تجارية.
+  contextual_header_en: Cathedral of Saints Constantine and Helen, Yabrud is a historic Christian cathedral
+    in Rif Dimashq Governorate, Syria, representing Christian heritage (Melkite Greek Catholic historic
+    cathedral), and is not inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: بُنيت فوق معبد روماني قديم مخصص للمعبود بعل في مدينة يبرود بالقلمون، وتجسد استمرارية العمارة
+    الدينية عبر العصور الوثنية والمسيحية.
+  summary_en: Constructed on the foundations of a Roman temple to Baal in Yabrud in the Qalamoun Mountains,
+    illustrating millennia of sacred architectural continuity.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Yabrud
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-rfd-008
+  name_ar: مقام الخضر - جرمانا
+  name_en: Maqam al-Khidr, Jaramana
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.4858
+  lon: 36.3489
+  faith_tradition: druze_other
+  sub_tradition: Druze/Muwahhidun & shared regional shrine
+  unesco_status: none
+  conservation_access_status: restricted_access
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: مقام الخضر - جرمانا هو مقام ديني محلي يقع في محافظة ريف دمشق في سوريا، وينتمي
+    إلى تراث الموحدين الدروز والأقليات الدينية (Druze/Muwahhidun & shared regional shrine)، وهو غير مسجل
+    على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو
+    منشأة ترفيهية تجارية.
+  contextual_header_en: Maqam al-Khidr, Jaramana is a community venerated shrine in Rif Dimashq Governorate,
+    Syria, representing Druze/Muwahhidun and pluralistic minority heritage (Druze/Muwahhidun & shared
+    regional shrine), and is not inscribed on the UNESCO World Heritage List. This record documents a
+    religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مزار تاريخي في مدينة جرمانا بريف دمشق يحظى باحترام خاص من أبناء الطائفة الدرزية الموحدين
+    والمجتمع المحلي؛ يُنصح بطلب الإذن المحلي قبل الزيارة.
+  summary_en: A traditional shrine in Jaramana, Rif Dimashq, revered by the local Druze/Muwahhidun community
+    and neighbors; visitors should seek local permission prior to entry.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jaramana
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-001
+  name_ar: الجامع الأموي الكبير في حلب
+  name_en: Great Mosque of Aleppo (Umayyad Mosque)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.19944
+  lon: 37.15667
+  faith_tradition: islamic
+  sub_tradition: Sunni / Umayyad-Mamluk historic mosque
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الأموي الكبير في حلب هو مسجد تاريخي جامع يقع في محافظة حلب في سوريا، وينتمي
+    إلى التراث الإسلامي (Sunni / Umayyad-Mamluk historic mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Aleppo (Umayyad Mosque) is a historic congregational mosque in
+    Aleppo Governorate, Syria, representing Islamic heritage (Sunni / Umayyad-Mamluk historic mosque),
+    and is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: القلب الديني لحلب القديمة منذ القرن الثامن الميلادي ويضم ضريح النبي زكريا. دُمرت مئذنته
+    السلجوقية عام 2013 وتُجرى فيه أعمال ترميم متواصلة.
+  summary_en: Historic spiritual heart of Old Aleppo since the 8th century CE, housing the shrine of Prophet
+    Zechariah. Its famed Seljuk minaret collapsed in 2013; ongoing restoration requires field verification
+    of open zones.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Great_Mosque_of_Aleppo
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-002
+  name_ar: جامع العادلية في حلب
+  name_en: Al-Adiliyah Mosque, Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1981
+  lon: 37.1586
+  faith_tradition: islamic
+  sub_tradition: Ottoman historic mosque
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: جامع العادلية في حلب هو مسجد عثماني تاريخي يقع في محافظة حلب في سوريا، وينتمي
+    إلى التراث الإسلامي (Ottoman historic mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا السجل
+    يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Adiliyah Mosque, Aleppo is a historic Ottoman mosque in Aleppo Governorate,
+    Syria, representing Islamic heritage (Ottoman historic mosque), and is inscribed on the UNESCO World
+    Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue, hotel,
+    or commercial entertainment facility.
+  summary_ar: يقع قرب قلعة حلب والأسواق القديمة، شُيّد عام 1557 م بقبة كبيرة ومئذنة رشيقة، وتأثر بالنزاع
+    ويحتاج تحققاً ميدانياً من حالة الترميم والدخول.
+  summary_en: Built in 1557 CE near Aleppo's Citadel and old souqs, featuring a grand Ottoman dome and
+    pencil minaret; damaged during the conflict and awaiting updated field access verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Al-Adiliyah_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-003
+  name_ar: مدرسة الفردوس
+  name_en: Al-Firdaws Madrasa, Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1856
+  lon: 37.1583
+  faith_tradition: islamic
+  sub_tradition: Ayyubid Sufi madrasa & complex
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مدرسة الفردوس هو مدرسة ومسجد أثرية يقع في محافظة حلب في سوريا، وينتمي إلى التراث
+    الإسلامي (Ayyubid Sufi madrasa & complex)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا السجل يعرّف
+    بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Firdaws Madrasa, Aleppo is a historic Ayyubid madrasa complex in Aleppo Governorate,
+    Syria, representing Islamic heritage (Ayyubid Sufi madrasa & complex), and is inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility.
+  summary_ar: أضخم المدارس الأيوبية الباقية في حلب، أسستها ضيفة خاتون عام 1236 م وتتميز بصحنها الواسع
+    ومقرنصاتها البديعة ونقشها الخطي الصوفي.
+  summary_en: The largest surviving Ayyubid madrasa complex in Aleppo, founded by Dayfa Khatun in 1236
+    CE and celebrated for its stone calligraphy, courtyard, and Sufi heritage.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Al-Firdaws_Madrasa
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-004
+  name_ar: كنيسة مار سمعان العمودي (قلعة سمعان)
+  name_en: Church of Saint Simeon Stylites (Qal'at Sim'an)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.33417
+  lon: 36.84389
+  faith_tradition: christian
+  sub_tradition: Byzantine monastic pilgrimage complex
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 90
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار سمعان العمودي (قلعة سمعان) هو كنيسة ومجمع رهباني أثري يقع في محافظة
+    حلب في سوريا، وينتمي إلى التراث المسيحي (Byzantine monastic pilgrimage complex)، وهو مسجل على لائحة
+    التراث العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Church of Saint Simeon Stylites (Qal'at Sim'an) is a ancient Byzantine church
+    and pilgrimage complex in Aleppo Governorate, Syria, representing Christian heritage (Byzantine monastic
+    pilgrimage complex), and is inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: من أعظم الكنائس البيزنطية في القرن الخامس الميلادي، بُنيت حول عمود الناسك سمعان العمودي
+    ضمن القرى الأثرية شمال سوريا. تعرضت أجزاء منها لأضرار جسيمة عام 2016.
+  summary_en: A monumental 5th-century Byzantine pilgrimage basilica built around Saint Simeon's pillar
+    in the Ancient Villages of Northern Syria. Damaged in 2016; confirm local access before visiting.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-005
+  name_ar: كاتدرائية الأربعين شهيداً للأرمن الأرثوذكس
+  name_en: Forty Martyrs Armenian Cathedral, Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2062
+  lon: 37.1552
+  faith_tradition: christian
+  sub_tradition: Armenian Apostolic Cathedral
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية الأربعين شهيداً للأرمن الأرثوذكس هو كاتدرائية تاريخية يقع في محافظة
+    حلب في سوريا، وينتمي إلى التراث المسيحي (Armenian Apostolic Cathedral)، وهو مسجل على لائحة التراث
+    العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Forty Martyrs Armenian Cathedral, Aleppo is a historic Armenian Apostolic cathedral
+    in Aleppo Governorate, Syria, representing Christian heritage (Armenian Apostolic Cathedral), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع في حي الجديدة العريق وتعود إلى القرن الخامس عشر الميلادي، وتُعد رمزاً رئيسياً للتراث
+    الأرمني الحلبي وتشتهر بأيقوناتها النادرة منها الدينونة الأخيرة.
+  summary_en: Located in the historic Al-Jdayde quarter and dating to the 15th century, serving as the
+    centerpiece of Aleppo's Armenian Apostolic heritage and famous for its Last Judgment icon.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Forty_Martyrs_Cathedral
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-006
+  name_ar: كاتدرائية مار إلياس للموارنة
+  name_en: Saint Elijah Maronite Cathedral, Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2049
+  lon: 37.1559
+  faith_tradition: christian
+  sub_tradition: Maronite Catholic Cathedral
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية مار إلياس للموارنة هو كاتدرائية تاريخية يقع في محافظة حلب في سوريا،
+    وينتمي إلى التراث المسيحي (Maronite Catholic Cathedral)، وهو مسجل على لائحة التراث العالمي لليونسكو.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Saint Elijah Maronite Cathedral, Aleppo is a historic Maronite Catholic cathedral
+    in Aleppo Governorate, Syria, representing Christian heritage (Maronite Catholic Cathedral), and is
+    inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: إحدى أقدم وأكبر كنائس حي الجديدة في حلب القديمة، تضررت خلال الحرب ثم أُعيد ترميم سقفها وتدشينها
+    عام 2020 رمزاً لعودة الحياة التراثية.
+  summary_en: A landmark cathedral in Old Aleppo's Al-Jdayde quarter, severely damaged during the war
+    and magnificently restored and reconsecrated in 2020.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Saint_Elijah_Cathedral,_Aleppo
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-007
+  name_ar: كنيسة رقاد السيدة العذراء للروم الأرثوذكس - الجديدة
+  name_en: Greek Orthodox Church of the Dormition, Al-Jdayde
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2058
+  lon: 37.1554
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox Church
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة رقاد السيدة العذراء للروم الأرثوذكس - الجديدة هو كنيسة تاريخية يقع في محافظة
+    حلب في سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox Church)، وهو مسجل على لائحة التراث العالمي
+    لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Greek Orthodox Church of the Dormition, Al-Jdayde is a historic Greek Orthodox
+    church in Aleppo Governorate, Syria, representing Christian heritage (Greek Orthodox Church), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تُعرف أيضاً بكنيسة السيدة في الجديدة، وتضم مجموعة تاريخية من أيقونات المدرسة الحلبية للرسم
+    الأيقوني من القرنين السابع عشر والثامن عشر.
+  summary_en: Historic church in Al-Jdayde adjacent to the Forty Martyrs Cathedral, renowned for preserving
+    priceless icons of the 17th–18th-century Aleppo School.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Al-Jdayde
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-008
+  name_ar: كنيس حلب المركزي (البندرة)
+  name_en: Central Synagogue of Aleppo (Al-Bandara)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.203
+  lon: 37.1583
+  faith_tradition: jewish
+  sub_tradition: Historic Musta'arabi & Sephardic synagogue
+  unesco_status: inscribed
+  conservation_access_status: restricted_access
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يتطلب الدخول في كثير من المواقع تنسيقاً مسبقاً ومرافقة معتمدة؛ يُرجى عدم لمس الكتابات
+    أو المخلفات المعمارية القديمة وطلب الإذن قبل التصوير.
+  etiquette_en: Advance coordination with heritage custodians or an authorized local guide is generally
+    required; do not disturb historic inscriptions or remains, and ask permission before photography.
+  dress_code_note: Modest, respectful attire appropriate for historic sacred heritage sites; head covering
+    appreciated inside active or restored prayer spaces.
+  contextual_header_ar: كنيس حلب المركزي (البندرة) هو كنيس يهودي تاريخي يقع في محافظة حلب في سوريا، وينتمي
+    إلى التراث اليهودي (Historic Musta'arabi & Sephardic synagogue)، وهو مسجل على لائحة التراث العالمي
+    لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Central Synagogue of Aleppo (Al-Bandara) is a historic Jewish synagogue in Aleppo
+    Governorate, Syria, representing Jewish heritage (Historic Musta'arabi & Sephardic synagogue), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: يُعد من أقدم الكنس في العالم وموطن مخطوطة حلب (تاج آرام صوبا) التاريخية لقرون. نجا المبنى
+    نسبياً من الدمار الكلي لكنه مغلق أمام الزوار العاديين دون تصريح.
+  summary_en: One of the oldest synagogues in the world and historic home of the Aleppo Codex for centuries.
+    Largely standing but closed to general visitors without custodian authorization.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://en.wikipedia.org/wiki/Central_Synagogue_of_Aleppo
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-009
+  name_ar: كنيس عزرا في تادف
+  name_en: Synagogue of Ezra, Tadef
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.3458
+  lon: 37.5308
+  faith_tradition: jewish
+  sub_tradition: Historic Jewish pilgrimage synagogue
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 20
+  etiquette_ar: يتطلب الدخول في كثير من المواقع تنسيقاً مسبقاً ومرافقة معتمدة؛ يُرجى عدم لمس الكتابات
+    أو المخلفات المعمارية القديمة وطلب الإذن قبل التصوير.
+  etiquette_en: Advance coordination with heritage custodians or an authorized local guide is generally
+    required; do not disturb historic inscriptions or remains, and ask permission before photography.
+  dress_code_note: Modest, respectful attire appropriate for historic sacred heritage sites; head covering
+    appreciated inside active or restored prayer spaces.
+  contextual_header_ar: كنيس عزرا في تادف هو موقع كنيس ومزار تاريخي يقع في محافظة حلب في سوريا، وينتمي
+    إلى التراث اليهودي (Historic Jewish pilgrimage synagogue)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Synagogue of Ezra, Tadef is a historic pilgrimage synagogue site in Aleppo Governorate,
+    Syria, representing Jewish heritage (Historic Jewish pilgrimage synagogue), and is not inscribed on
+    the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مزار حجيج تاريخي ليهود حلب شرق المدينة في بلدة تادف يرتبط بالنبي عزرا الكاتب. حالته الميدانية
+    الحالية وإمكانية الوصول إليه تحتاجان تحققاً محلياً.
+  summary_en: Historically a major pilgrimage site for Aleppo's Jews in the town of Tadef east of the
+    city, venerating Ezra the Scribe. Current condition and access require local field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syrian-jewish-heritage-synagogues
+  - https://en.wikipedia.org/wiki/Tadef
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ale-010
+  name_ar: كنيسة السيدة العذراء للأرمن الأرثوذكس - السليمانية
+  name_en: Holy Mother of God Armenian Church, Suleymaniyah
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2165
+  lon: 37.1636
+  faith_tradition: druze_other
+  sub_tradition: Armenian Apostolic community heritage
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: كنيسة السيدة العذراء للأرمن الأرثوذكس - السليمانية هو كنيسة وموقع تراث أرمني يقع
+    في محافظة حلب في سوريا، وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Armenian Apostolic community
+    heritage)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي
+    وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Holy Mother of God Armenian Church, Suleymaniyah is a historic Armenian heritage
+    church in Aleppo Governorate, Syria, representing Druze/Muwahhidun and pluralistic minority heritage
+    (Armenian Apostolic community heritage), and is not inscribed on the UNESCO World Heritage List. This
+    record documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial
+    entertainment facility.
+  summary_ar: معلم روحي ومجتمعي بارز للجالية الأرمنية في حي السليمانية بحلب، يعكس عمق الوجود الأرمني وتنوعه
+    الثقافي في شمال سوريا.
+  summary_en: A focal spiritual and cultural landmark of Aleppo's historic Armenian community in the Suleymaniyah
+    neighborhood, reflecting northern Syria's pluralism.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Armenian_Cathedral_of_the_Holy_Mother_of_God,_Aleppo
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-001
+  name_ar: جامع النوري الكبير في حمص
+  name_en: Great Mosque of al-Nuri, Homs
+  governorate: Homs
+  region_cluster: central
+  lat: 34.73083
+  lon: 36.71472
+  faith_tradition: islamic
+  sub_tradition: Sunni / Zengid-Mamluk historic mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: جامع النوري الكبير في حمص هو مسجد تاريخي جامع يقع في محافظة حمص في سوريا، وينتمي
+    إلى التراث الإسلامي (Sunni / Zengid-Mamluk historic mosque)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of al-Nuri, Homs is a historic congregational mosque in Homs Governorate,
+    Syria, representing Islamic heritage (Sunni / Zengid-Mamluk historic mosque), and is not inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: يقع قرب الأسواق المسقوفة في قلب حمص القديمة، ويُعتقد أن أصوله تعود إلى معبد الشمس الروماني
+    (إيلاجابال) قبل أن يتحول إلى كنيسة ثم مسجد في القرن السابع.
+  summary_en: Located beside Old Homs's covered souqs; traditionally built atop the Roman Temple of Elagabalus
+    and a Byzantine church before conversion into a mosque in the 7th century.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Great_Mosque_of_al-Nuri,_Homs
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-002
+  name_ar: مسجد خالد بن الوليد
+  name_en: Khalid ibn al-Walid Mosque, Homs
+  governorate: Homs
+  region_cluster: central
+  lat: 34.73667
+  lon: 36.71583
+  faith_tradition: islamic
+  sub_tradition: Sunni / Ottoman-era shrine mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 50
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مسجد خالد بن الوليد هو مسجد وضريح تاريخي يقع في محافظة حمص في سوريا، وينتمي إلى
+    التراث الإسلامي (Sunni / Ottoman-era shrine mosque)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Khalid ibn al-Walid Mosque, Homs is a historic mosque and mausoleum in Homs Governorate,
+    Syria, representing Islamic heritage (Sunni / Ottoman-era shrine mosque), and is not inscribed on
+    the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: يضم ضريح القائد الإسلامي خالد بن الوليد، وأُعيد بناؤه بطرازه العثماني ذي القباب الفضية والحجر
+    الأبلق عام 1908 م. رُمم بعد أضرار النزاع.
+  summary_en: Houses the mausoleum of early Muslim commander Khalid ibn al-Walid, rebuilt in 1908 in distinctive
+    Ottoman ablaq style with nine silver domes and restored after conflict damage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-003
+  name_ar: الجامع الكبير في تدمر
+  name_en: Historic Great Mosque of Tadmur (Palmyra Oasis)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.5608
+  lon: 38.2683
+  faith_tradition: islamic
+  sub_tradition: Sunni historic town mosque
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في تدمر هو مسجد تاريخي محلي يقع في محافظة حمص في سوريا، وينتمي إلى
+    التراث الإسلامي (Sunni historic town mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا السجل
+    يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Historic Great Mosque of Tadmur (Palmyra Oasis) is a historic oasis town mosque
+    in Homs Governorate, Syria, representing Islamic heritage (Sunni historic town mosque), and is inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مسجد تاريخي داخل نطاق واحة تدمر الأثرية يوثق الاستمرارية الدينية بعد الفتح الإسلامي إلى
+    جانب التراث التدمري القديم؛ يتطلب الدخول تحققاً ميدانياً.
+  summary_en: Historic town mosque within the wider Palmyra heritage context reflecting Islamic continuity
+    alongside the ancient oasis civilization; confirm local conditions before visiting.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/23/
+  - https://en.wikipedia.org/wiki/Palmyra
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-004
+  name_ar: كنيسة أم الزنار (السيدة العذراء)
+  name_en: Church of Saint Mary of the Holy Belt (Umm al-Zennar)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7285
+  lon: 36.7192
+  faith_tradition: christian
+  sub_tradition: Syriac Orthodox historic church
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 50
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة أم الزنار (السيدة العذراء) هو كنيسة أثرية ومزار حجيج يقع في محافظة حمص في
+    سوريا، وينتمي إلى التراث المسيحي (Syriac Orthodox historic church)، وهو غير مسجل على لائحة اليونسكو
+    للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Church of Saint Mary of the Holy Belt (Umm al-Zennar) is a historic Syriac Orthodox
+    church in Homs Governorate, Syria, representing Christian heritage (Syriac Orthodox historic church),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تعود أسسها إلى عام 59 م، وتضم حسب التقليد السرياني جزءاً من زنار السيدة العذراء مريم. تُعد
+    من أبرز المزارات المسيحية في وسط سوريا وقد أُعيد ترميمها.
+  summary_en: With foundations traditionally dated to 59 CE, this Syriac Orthodox landmark in Homs preserves
+    a relic venerated as the Holy Belt of the Virgin Mary and has been restored post-conflict.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Cathedral_of_Saint_Mary_of_the_Holy_Belt
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-005
+  name_ar: دير مار إليان الشيخ - القريتين
+  name_en: Monastery of Saint Elian (Deir Mar Elian), Al-Qaryatayn
+  governorate: Homs
+  region_cluster: central
+  lat: 34.23611
+  lon: 37.225
+  faith_tradition: christian
+  sub_tradition: Syriac Catholic monastery
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير مار إليان الشيخ - القريتين هو دير مسيحي ومزار تاريخي يقع في محافظة حمص في
+    سوريا، وينتمي إلى التراث المسيحي (Syriac Catholic monastery)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Monastery of Saint Elian (Deir Mar Elian), Al-Qaryatayn is a historic Christian
+    monastery site in Homs Governorate, Syria, representing Christian heritage (Syriac Catholic monastery),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: دير يعود إلى القرن الخامس الميلادي على الطريق بين دمشق وتدمر، دمره تنظيم داعش عام 2015 ثم
+    بدأت جهود إحيائه وتوثيق رفاته بعد عام 2016.
+  summary_en: A 5th-century Syriac Catholic monastery along the Damascus-Palmyra route destroyed in 2015;
+    revival and heritage recovery efforts continue, so check field access first.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Monastery_of_St._Elian
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-006
+  name_ar: دير مار جرجس الحميراء - وادي النصارى
+  name_en: Monastery of Saint George (Al-Humaira), Wadi al-Nasara
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7606
+  lon: 36.265
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox monastery
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير مار جرجس الحميراء - وادي النصارى هو دير مسيحي تاريخي يقع في محافظة حمص في
+    سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox monastery)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Monastery of Saint George (Al-Humaira), Wadi al-Nasara is a historic Greek Orthodox
+    monastery in Homs Governorate, Syria, representing Christian heritage (Greek Orthodox monastery),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: يقع في وادي النصارى قرب قلعة الحصن ويُعتقد أن أصوله تعود إلى القرن السادس الميلادي، ويشتهر
+    بأيقونسطاسه وأيقوناته وباحتفاليته السنوية بعيد مار جرجس.
+  summary_en: Situated in Wadi al-Nasara near Crac des Chevaliers with origins traced to the 6th century
+    CE, celebrated for its icons and vibrant annual feast of Saint George.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Monastery_of_Saint_George,_Al-Mishtaya
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-hom-007
+  name_ar: كنيسة مار سركيس وباخوس - صدد
+  name_en: Church of Saints Sergius and Bacchus, Sadad
+  governorate: Homs
+  region_cluster: central
+  lat: 34.3106
+  lon: 36.9256
+  faith_tradition: christian
+  sub_tradition: Syriac Orthodox village church
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار سركيس وباخوس - صدد هو كنيسة سريانية أثرية يقع في محافظة حمص في سوريا،
+    وينتمي إلى التراث المسيحي (Syriac Orthodox village church)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Church of Saints Sergius and Bacchus, Sadad is a historic Syriac Orthodox church
+    in Homs Governorate, Syria, representing Christian heritage (Syriac Orthodox village church), and
+    is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع في بلدة صدد السريانية العريقة جنوب حمص، وتضم جداريات تاريخية نادرة تعود إلى القرن الثامن
+    عشر تصور مشاهد من الكتاب المقدس بأسلوب محلي أصيل.
+  summary_en: Located in the ancient Syriac town of Sadad south of Homs, preserving rare 18th-century
+    frescoes depicting biblical narratives in a distinctive local artistic style.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Sadad,_Syria
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ham-001
+  name_ar: الجامع الكبير في حماة
+  name_en: Great Mosque of Hama
+  governorate: Hama
+  region_cluster: central
+  lat: 35.13417
+  lon: 36.74528
+  faith_tradition: islamic
+  sub_tradition: Sunni / Umayyad historic mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في حماة هو مسجد تاريخي جامع يقع في محافظة حماة في سوريا، وينتمي
+    إلى التراث الإسلامي (Sunni / Umayyad historic mosque)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Hama is a historic congregational mosque in Hama Governorate,
+    Syria, representing Islamic heritage (Sunni / Umayyad historic mosque), and is not inscribed on the
+    UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT a dining
+    venue, hotel, or commercial entertainment facility.
+  summary_ar: يعود أصله إلى معبد روماني وكنيسة بيزنطية حُوّلا إلى مسجد أموي في القرن الثامن. دُمر عام
+    1982 وأُعيد بناؤه بدقة وفق المخطط الأصلي بحلول عام 2001.
+  summary_en: Originally adapted from a Roman temple and Byzantine church into an 8th-century Umayyad
+    mosque; rebuilt closely to its historic plan by 2001 following its 1982 destruction.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Great_Mosque_of_Hama
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ham-002
+  name_ar: جامع النوري في حماة
+  name_en: Al-Nuri Mosque, Hama
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1347
+  lon: 36.7539
+  faith_tradition: islamic
+  sub_tradition: Sunni / Zengid historic mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: جامع النوري في حماة هو مسجد تاريخي يقع في محافظة حماة في سوريا، وينتمي إلى التراث
+    الإسلامي (Sunni / Zengid historic mosque)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل
+    يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Nuri Mosque, Hama is a historic Zengid mosque in Hama Governorate, Syria, representing
+    Islamic heritage (Sunni / Zengid historic mosque), and is not inscribed on the UNESCO World Heritage
+    List. This record documents a religious and cultural heritage site, NOT a dining venue, hotel, or
+    commercial entertainment facility.
+  summary_ar: شُيّد على ضفة نهر العاصي عام 1163 م بأمر من نور الدين زنكي، وتبرز مئذنته الحجرية السوداء
+    والبيضاء قرب النواعير التاريخية.
+  summary_en: Built on the banks of the Orontes River in 1163 CE by Nur al-Din Zangi, distinguished by
+    its ablaq stone minaret overlooking the historic norias.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Nuri_Mosque,_Hama
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ham-003
+  name_ar: جامع ومسجد السلمية التاريخي (التراث الإسماعيلي)
+  name_en: Historic Mosque & Ismaili Heritage Center, Salamiyah
+  governorate: Hama
+  region_cluster: central
+  lat: 35.0114
+  lon: 37.0531
+  faith_tradition: islamic
+  sub_tradition: Ismaili Shia historic heritage
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: جامع ومسجد السلمية التاريخي (التراث الإسماعيلي) هو مركز ومسجد تراث إسماعيلي يقع
+    في محافظة حماة في سوريا، وينتمي إلى التراث الإسلامي (Ismaili Shia historic heritage)، وهو غير مسجل
+    على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو
+    منشأة ترفيهية تجارية.
+  contextual_header_en: Historic Mosque & Ismaili Heritage Center, Salamiyah is a historic Ismaili Islamic
+    heritage site in Hama Governorate, Syria, representing Islamic heritage (Ismaili Shia historic heritage),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تُعد مدينة سلمية في ريف حماة الشرقي المركز التاريخي الأول للدعوة الإسماعيلية الفاطمية، وتضم
+    آثاراً ومقامات ومرافق دينية تعكس هذا التراث الإسلامي التعددي.
+  summary_en: Salamiyah in eastern Hama Governorate is the historic cradle of the Fatimid Ismaili movement,
+    home to mosques and heritage landmarks preserving Syria's Ismaili heritage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salamiyah
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ham-004
+  name_ar: كنيسة مار جرجس - محردة
+  name_en: Church of Saint George, Maharda
+  governorate: Hama
+  region_cluster: central
+  lat: 35.2494
+  lon: 36.5789
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox heritage church
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار جرجس - محردة هو كنيسة تاريخية يقع في محافظة حماة في سوريا، وينتمي إلى
+    التراث المسيحي (Greek Orthodox heritage church)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا
+    السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Church of Saint George, Maharda is a historic Greek Orthodox church in Hama Governorate,
+    Syria, representing Christian heritage (Greek Orthodox heritage church), and is not inscribed on the
+    UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT a dining
+    venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع في مدينة محردة شمال غرب حماة، وتجسد الحضور المسيحي العريق في سهل الغاب ومحيط حوض العاصي
+    الأوسط.
+  summary_en: Located in the predominantly Christian town of Maharda northwest of Hama, reflecting centuries
+    of Greek Orthodox presence along the central Orontes valley.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Maharda
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-ham-005
+  name_ar: كنيسة أتريوم أفاميا البيزنطية
+  name_en: Byzantine Atrium Church of Apamea
+  governorate: Hama
+  region_cluster: central
+  lat: 35.42
+  lon: 36.3983
+  faith_tradition: christian
+  sub_tradition: Byzantine archaeological church
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 50
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة أتريوم أفاميا البيزنطية هو كنيسة بيزنطية أثرية يقع في محافظة حماة في سوريا،
+    وينتمي إلى التراث المسيحي (Byzantine archaeological church)، وهو مدرج على القائمة المؤقتة لليونسكو
+    وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة
+    ترفيهية تجارية.
+  contextual_header_en: Byzantine Atrium Church of Apamea is a archaeological Byzantine church ruin in
+    Hama Governorate, Syria, representing Christian heritage (Byzantine archaeological church), and is
+    on the UNESCO Tentative List (not a fully inscribed World Heritage Site). This record documents a
+    religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: إحدى أبرز الكنائس الأثرية ضمن موقع أفاميا المدرج على القائمة المؤقتة لليونسكو، وتشتهر بفسيفسائها
+    القديمة وأروقتها الحجرية؛ يلزم التحقق من حالة الموقع الميدانية.
+  summary_en: One of the major early Christian basilicas inside the Apamea archaeological site (UNESCO
+    Tentative List); confirm current on-site access and conservation conditions.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1297/
+  - https://en.wikipedia.org/wiki/Apamea,_Syria
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-lat-001
+  name_ar: الجامع الكبير في اللاذقية
+  name_en: Great Mosque of Latakia (Al-Kabir)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.515
+  lon: 35.7764
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic coastal mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في اللاذقية هو مسجد تاريخي جامع يقع في محافظة اللاذقية في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Historic coastal mosque)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Latakia (Al-Kabir) is a historic coastal congregational mosque
+    in Latakia Governorate, Syria, representing Islamic heritage (Sunni / Historic coastal mosque), and
+    is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: أقدم مساجد مدينة اللاذقية في حي الصليبة، تعود نواته إلى القرن الثالث عشر الميلادي ويجسد
+    التراث المعماري الساحلي السوري.
+  summary_en: The oldest historic mosque in Latakia's Al-Saliba quarter, with origins dating to the 13th
+    century CE and reflecting Syrian coastal stone architecture.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-lat-002
+  name_ar: جامع الجديد في اللاذقية
+  name_en: Al-Jadid Mosque, Latakia
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5186
+  lon: 35.7783
+  faith_tradition: islamic
+  sub_tradition: Sunni / Ottoman historic mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: جامع الجديد في اللاذقية هو مسجد عثماني تاريخي يقع في محافظة اللاذقية في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Ottoman historic mosque)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Jadid Mosque, Latakia is a historic Ottoman mosque in Latakia Governorate,
+    Syria, representing Islamic heritage (Sunni / Ottoman historic mosque), and is not inscribed on the
+    UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT a dining
+    venue, hotel, or commercial entertainment facility.
+  summary_ar: شُيّد عام 1727 م في قلب المدينة القديمة باللاذقية بمئذنة مثمنة جميلة وساحة هادئة، ويعد من
+    أهم معالمها الدينية.
+  summary_en: Constructed in 1727 CE in Latakia's old center, noted for its octagonal minaret and peaceful
+    stone courtyard.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-lat-003
+  name_ar: كنيسة مار جرجس للروم الأرثوذكس - اللاذقية
+  name_en: Church of Saint George, Latakia
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5172
+  lon: 35.7747
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox heritage church
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار جرجس للروم الأرثوذكس - اللاذقية هو كنيسة تاريخية يقع في محافظة اللاذقية
+    في سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox heritage church)، وهو غير مسجل على لائحة اليونسكو
+    للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Church of Saint George, Latakia is a historic Greek Orthodox church in Latakia
+    Governorate, Syria, representing Christian heritage (Greek Orthodox heritage church), and is not inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع في الحي القديم باللاذقية وتعود إلى العهد العثماني، وتضم أيقونات تاريخية وتعد مركزاً
+    نشطاً للرعية الأرثوذكسية الساحلية.
+  summary_en: A historic Ottoman-era church in Latakia's old quarter housing fine icons and serving the
+    city's long-standing Greek Orthodox community.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-lat-004
+  name_ar: كنيسة السيدة العذراء للأرمن الأرثوذكس - كسب
+  name_en: Holy Mother of God Armenian Church, Kessab
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.9258
+  lon: 35.9906
+  faith_tradition: druze_other
+  sub_tradition: Armenian Apostolic heritage
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: كنيسة السيدة العذراء للأرمن الأرثوذكس - كسب هو كنيسة وموقع تراث أرمني يقع في محافظة
+    اللاذقية في سوريا، وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Armenian Apostolic heritage)،
+    وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً
+    أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Holy Mother of God Armenian Church, Kessab is a historic Armenian heritage church
+    in Latakia Governorate, Syria, representing Druze/Muwahhidun and pluralistic minority heritage (Armenian
+    Apostolic heritage), and is not inscribed on the UNESCO World Heritage List. This record documents
+    a religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: القلب الروحي لبلدة كسب الجبلية شمال اللاذقية، وتشتهر بمكانتها التاريخية لدى الأرمن السوريين
+    منذ القرن التاسع عشر وإطلالتها على جبل الأقرع.
+  summary_en: Spiritual centerpiece of the historic Armenian mountain town of Kessab in northern Latakia,
+    overlooking Mount Aqra and preserving deep Armenian-Syrian heritage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kessab
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-tar-001
+  name_ar: كاتدرائية سيدة طرطوس
+  name_en: Cathedral of Our Lady of Tartus
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.88972
+  lon: 35.87806
+  faith_tradition: christian
+  sub_tradition: Medieval Crusader-era cathedral (now museum)
+  unesco_status: tentative_list
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 55
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية سيدة طرطوس هو كاتدرائية تاريخية ومتحف يقع في محافظة طرطوس في سوريا،
+    وينتمي إلى التراث المسيحي (Medieval Crusader-era cathedral (now museum))، وهو مدرج على القائمة المؤقتة
+    لليونسكو وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً
+    أو منشأة ترفيهية تجارية. تقع في محافظة طرطوس (وليس اللاذقية).
+  contextual_header_en: Cathedral of Our Lady of Tartus is a historic medieval cathedral and museum in
+    Tartus Governorate, Syria, representing Christian heritage (Medieval Crusader-era cathedral (now museum)),
+    and is on the UNESCO Tentative List (not a fully inscribed World Heritage Site). This record documents
+    a religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+    Located in Tartus Governorate (not Latakia).
+  summary_ar: إحدى أروع الكنائس الصليبية المحفوظة في الشرق الأوسط (القرن الثاني عشر)، وتعمل اليوم كمتحف
+    وطني يعرض آثار الساحل السوري الفينيقية والرومانية.
+  summary_en: One of the best-preserved 12th-century Crusader cathedrals in the Levant, housing the Tartus
+    National Museum with Phoenician, Roman, and medieval artifacts.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1297/
+  - https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_of_Tartus
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-tar-002
+  name_ar: الجامع الكبير في جزيرة أرواد
+  name_en: Great Mosque of Arwad Island
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8561
+  lon: 35.8586
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic island mosque
+  unesco_status: tentative_list
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في جزيرة أرواد هو مسجد تاريخي في جزيرة يقع في محافظة طرطوس في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Historic island mosque)، وهو مدرج على القائمة المؤقتة لليونسكو
+    وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة
+    ترفيهية تجارية. جزيرة أرواد تتبع محافظة طرطوس وليس اللاذقية.
+  contextual_header_en: Great Mosque of Arwad Island is a historic island mosque in Tartus Governorate,
+    Syria, representing Islamic heritage (Sunni / Historic island mosque), and is on the UNESCO Tentative
+    List (not a fully inscribed World Heritage Site). This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility. Arwad Island belongs to Tartus
+    Governorate, NOT Latakia.
+  summary_ar: المسجد التاريخي الرئيسي في جزيرة أرواد التابعة لمحافظة طرطوس، والمُدرجة على القائمة المؤقتة
+    لليونسكو، ويعكس الطابع البحري الفريد للساحل السوري.
+  summary_en: The primary historic mosque on Arwad Island in Tartus Governorate (UNESCO Tentative List),
+    reflecting the maritime heritage of Syria's only inhabited island.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1303/
+  - https://en.wikipedia.org/wiki/Arwad
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-tar-003
+  name_ar: كنيسة مار ميخائيل - برج صافيتا
+  name_en: Chapel of Saint Michael, Chastel Blanc (Safita)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8206
+  lon: 36.1172
+  faith_tradition: christian
+  sub_tradition: Medieval fortified chapel (active Greek Orthodox)
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار ميخائيل - برج صافيتا هو كنيسة محصنة تاريخية يقع في محافظة طرطوس في سوريا،
+    وينتمي إلى التراث المسيحي (Medieval fortified chapel (active Greek Orthodox))، وهو غير مسجل على لائحة
+    اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Chapel of Saint Michael, Chastel Blanc (Safita) is a historic fortified medieval
+    chapel in Tartus Governorate, Syria, representing Christian heritage (Medieval fortified chapel (active
+    Greek Orthodox)), and is not inscribed on the UNESCO World Heritage List. This record documents a
+    religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع داخل الطابق الأول من برج صافيتا التاريخي الذي بناه فرسان الهيكل في القرن الثاني عشر،
+    ولا تزال كنيسة نشطة لطائفة الروم الأرثوذكس.
+  summary_en: Located inside the 12th-century Templar keep of Chastel Blanc in Safita and still serving
+    as an active Greek Orthodox chapel.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Chastel_Blanc
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-tar-004
+  name_ar: المسجد التاريخي في القدموس (التراث الإسماعيلي)
+  name_en: Historic Mosque & Heritage Quarter, Al-Qadmus
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.0983
+  lon: 36.1614
+  faith_tradition: islamic
+  sub_tradition: Ismaili Shia historic heritage
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: المسجد التاريخي في القدموس (التراث الإسماعيلي) هو مسجد وبلدة تراث إسماعيلي يقع
+    في محافظة طرطوس في سوريا، وينتمي إلى التراث الإسلامي (Ismaili Shia historic heritage)، وهو غير مسجل
+    على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو
+    منشأة ترفيهية تجارية.
+  contextual_header_en: Historic Mosque & Heritage Quarter, Al-Qadmus is a historic Ismaili heritage town
+    site in Tartus Governorate, Syria, representing Islamic heritage (Ismaili Shia historic heritage),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: بلدة جبلية في محافظة طرطوس تحتفظ بتاريخ غني للطائفة الإسماعيلية منذ العصور الوسطى، وتقع
+    قرب قلعة القدموس الأثرية.
+  summary_en: A mountain town in Tartus Governorate with centuries of Ismaili heritage surrounding the
+    medieval Citadel of Al-Qadmus.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Qadmus
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-idl-001
+  name_ar: كنيسة قلب لوزة
+  name_en: Church of Qalb Lozeh
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.16861
+  lon: 36.58139
+  faith_tradition: christian
+  sub_tradition: Early Byzantine basilica (Dead Cities)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 50
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة قلب لوزة هو كنيسة بيزنطية أثرية يقع في محافظة إدلب في سوريا، وينتمي إلى
+    التراث المسيحي (Early Byzantine basilica (Dead Cities))، وهو مسجل على لائحة التراث العالمي لليونسكو.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Church of Qalb Lozeh is a early Byzantine basilica ruin in Idlib Governorate,
+    Syria, representing Christian heritage (Early Byzantine basilica (Dead Cities)), and is inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تحفة معمارية من القرن الخامس الميلادي في جبل باريشا ضمن القرى الأثرية شمال سوريا، وتُعد
+    من أهم الإنجازات المبكرة في العمارة الكنسية البازيليكية.
+  summary_en: A 5th-century architectural masterpiece in the Jabal Barisha massif (Ancient Villages of
+    Northern Syria, UNESCO inscribed), considered a pivotal precursor to Romanesque basilicas.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  - https://en.wikipedia.org/wiki/Qalb_Lozeh
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-idl-002
+  name_ar: بازيليكا البارة (المدن المنسية)
+  name_en: Basilica of Al-Bara (Dead Cities)
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6897
+  lon: 36.5331
+  faith_tradition: christian
+  sub_tradition: Byzantine archaeological church complex
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: بازيليكا البارة (المدن المنسية) هو مجمع كنائس بيزنطي أثري يقع في محافظة إدلب في
+    سوريا، وينتمي إلى التراث المسيحي (Byzantine archaeological church complex)، وهو مسجل على لائحة التراث
+    العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Basilica of Al-Bara (Dead Cities) is a ancient Byzantine church complex in Idlib
+    Governorate, Syria, representing Christian heritage (Byzantine archaeological church complex), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تضم مدينة البارة الأثرية في جبل الزاوية كنائس بيزنطية متعددة ومدافن هرمية فريدة، وهي جزء
+    من موقع القرى الأثرية شمال سوريا المسجل على اليونسكو.
+  summary_en: Al-Bara in the Zawiya Mountain features multiple Byzantine churches and pyramidal tombs
+    within the UNESCO-inscribed Ancient Villages of Northern Syria.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  - https://en.wikipedia.org/wiki/Al-Bara
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-idl-003
+  name_ar: كنيسة سيرجيلا الأثرية
+  name_en: Serjilla Village Church Ruins
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6708
+  lon: 36.5844
+  faith_tradition: christian
+  sub_tradition: Byzantine village church (Dead Cities)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة سيرجيلا الأثرية هو كنيسة أثرية في قرية قديمة يقع في محافظة إدلب في سوريا،
+    وينتمي إلى التراث المسيحي (Byzantine village church (Dead Cities))، وهو مسجل على لائحة التراث العالمي
+    لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Serjilla Village Church Ruins is a ancient Byzantine village church in Idlib Governorate,
+    Syria, representing Christian heritage (Byzantine village church (Dead Cities)), and is inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع ضمن واحدة من أفضل القرى البيزنطية حفظاً في جبل الزاوية، وتُظهر التكامل بين الكنيسة والحمام
+    العام والسكن في شمال سوريا المبكر.
+  summary_en: Situated in one of the best-preserved Byzantine settlements of the Zawiya Mountain, illustrating
+    early Christian village life inside the UNESCO-inscribed Dead Cities.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  - https://en.wikipedia.org/wiki/Serjilla
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-idl-004
+  name_ar: الجامع الكبير في معرة النعمان
+  name_en: Great Mosque of Ma'arrat al-Nu'man
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6478
+  lon: 36.6731
+  faith_tradition: islamic
+  sub_tradition: Sunni / Zengid-Ayyubid historic mosque
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في معرة النعمان هو مسجد تاريخي جامع يقع في محافظة إدلب في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Zengid-Ayyubid historic mosque)، وهو غير مسجل على لائحة اليونسكو
+    للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Ma'arrat al-Nu'man is a historic congregational mosque in Idlib
+    Governorate, Syria, representing Islamic heritage (Sunni / Zengid-Ayyubid historic mosque), and is
+    not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مسجد تاريخي هام في معرة النعمان يتميز بمئذنته الحجرية التي تعود إلى القرن الثاني عشر؛ لحقت
+    به أضرار بالغة جراء النزاع ويتطلب فحصاً ميدانياً.
+  summary_en: A landmark mosque in Ma'arrat al-Nu'man noted for its 12th-century stone minaret; severely
+    damaged during the conflict and requiring field assessment.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Great_Mosque_of_Ma%27arrat_al-Nu%27man
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-idl-005
+  name_ar: الجامع الكبير في إدلب
+  name_en: Great Mosque of Idlib
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9306
+  lon: 36.6339
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic city mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في إدلب هو مسجد تاريخي يقع في محافظة إدلب في سوريا، وينتمي إلى التراث
+    الإسلامي (Sunni / Historic city mosque)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل
+    يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Idlib is a historic city mosque in Idlib Governorate, Syria, representing
+    Islamic heritage (Sunni / Historic city mosque), and is not inscribed on the UNESCO World Heritage
+    List. This record documents a religious and cultural heritage site, NOT a dining venue, hotel, or
+    commercial entertainment facility.
+  summary_ar: المسجد التاريخي الرئيسي في مركز مدينة إدلب، يخدم السكان المحليين ويمثل معلمها الديني والاجتماعي
+    الأبرز.
+  summary_en: The historic central congregational mosque of Idlib city, serving as a prominent religious
+    and civic landmark.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Idlib
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dar-001
+  name_ar: المسجد العمري في بصرى الشام
+  name_en: Al-Omari Mosque, Bosra al-Sham
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.52167
+  lon: 36.48278
+  faith_tradition: islamic
+  sub_tradition: Sunni / Early Umayyad mosque
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: المسجد العمري في بصرى الشام هو مسجد تاريخي أموي يقع في محافظة درعا في سوريا، وينتمي
+    إلى التراث الإسلامي (Sunni / Early Umayyad mosque)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا
+    السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية. بصرى الشام في جنوب
+    سوريا وليست مدينة البصرة في العراق.
+  contextual_header_en: Al-Omari Mosque, Bosra al-Sham is a early Islamic Umayyad mosque in Daraa Governorate,
+    Syria, representing Islamic heritage (Sunni / Early Umayyad mosque), and is inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility. Bosra al-Sham in southern Syria, NOT Basra in Iraq.
+  summary_ar: أحد أقدم المساجد في العالم الإسلامي في مدينة بصرى الشام الأثرية (جنوب سوريا، وليس البصرة
+    في العراق)، يعود لعصر الخليفة عمر بن الخطاب ورُممت أجزاؤه المتضررة.
+  summary_en: One of the oldest surviving mosques in the Islamic world in Bosra al-Sham, southern Syria
+    (NOT Basra, Iraq), with origins in the 7th century and restored after war damage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  - https://en.wikipedia.org/wiki/Al-Omari_Mosque_(Bosra)
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dar-002
+  name_ar: مسجد مبرك الناقة في بصرى الشام
+  name_en: Mabrak al-Naqah Mosque, Bosra al-Sham
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5231
+  lon: 36.4864
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic pilgrimage mosque
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مسجد مبرك الناقة في بصرى الشام هو مسجد ومزار تاريخي يقع في محافظة درعا في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Historic pilgrimage mosque)، وهو مسجل على لائحة التراث العالمي
+    لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية. بصرى
+    الشام في جنوب سوريا وليست البصرة في العراق.
+  contextual_header_en: Mabrak al-Naqah Mosque, Bosra al-Sham is a historic Islamic monument and mosque
+    in Daraa Governorate, Syria, representing Islamic heritage (Sunni / Historic pilgrimage mosque), and
+    is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility. Bosra al-Sham in southern Syria,
+    NOT Basra in Iraq.
+  summary_ar: يقع شرق بصرى الشام (وليس البصرة في العراق) ويرتبط تقليدياً بالرحلات التجارية المبكرة للنبي
+    محمد في صباه إلى بلاد الشام.
+  summary_en: Located in eastern Bosra al-Sham (NOT Basra, Iraq), traditionally marking the resting place
+    of Prophet Muhammad's camel during an early caravan journey to Syria.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  - https://en.wikipedia.org/wiki/Mabrak_al-Naqah_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dar-003
+  name_ar: كاتدرائية القديسين سرجيوس وباخوس وليونتيوس - بصرى الشام
+  name_en: Cathedral of Saints Sergius, Bacchus and Leontius, Bosra al-Sham
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5197
+  lon: 36.4856
+  faith_tradition: christian
+  sub_tradition: Early Byzantine central-plan cathedral
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية القديسين سرجيوس وباخوس وليونتيوس - بصرى الشام هو كاتدرائية بيزنطية أثرية
+    يقع في محافظة درعا في سوريا، وينتمي إلى التراث المسيحي (Early Byzantine central-plan cathedral)، وهو
+    مسجل على لائحة التراث العالمي لليونسكو. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً
+    أو منشأة ترفيهية تجارية. بصرى الشام في جنوب سوريا وليست البصرة في العراق.
+  contextual_header_en: Cathedral of Saints Sergius, Bacchus and Leontius, Bosra al-Sham is a early Byzantine
+    cathedral ruin in Daraa Governorate, Syria, representing Christian heritage (Early Byzantine central-plan
+    cathedral), and is inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility. Bosra
+    al-Sham in southern Syria, NOT Basra in Iraq.
+  summary_ar: تحفة معمارية من القرن السادس (512 م) في بصرى الشام (وليس البصرة العراقية)، وتُعد من أهم
+    النماذج المبكرة للكنائس ذات المخطط المركزي والقبة.
+  summary_en: A 512 CE architectural landmark in Bosra al-Sham (NOT Basra, Iraq), recognized as a key
+    prototype for domed central-plan churches in the Byzantine East.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dar-004
+  name_ar: دير بحيرا في بصرى الشام
+  name_en: Monastery of Bahira, Bosra al-Sham
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5236
+  lon: 36.4872
+  faith_tradition: christian
+  sub_tradition: Early Christian monastery ruin
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: دير بحيرا في بصرى الشام هو دير أثري مسيحي يقع في محافظة درعا في سوريا، وينتمي
+    إلى التراث المسيحي (Early Christian monastery ruin)، وهو مسجل على لائحة التراث العالمي لليونسكو. هذا
+    السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية. بصرى الشام في جنوب
+    سوريا وليست البصرة في العراق.
+  contextual_header_en: Monastery of Bahira, Bosra al-Sham is a ancient Christian monastery ruin in Daraa
+    Governorate, Syria, representing Christian heritage (Early Christian monastery ruin), and is inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility. Bosra al-Sham in southern Syria, NOT
+    Basra in Iraq.
+  summary_ar: أطلال دير مسيحي قديم من العهد البيزنطي في بصرى الشام (وليس البصرة)، يحظى بأهمية تاريخية
+    في الذاكرة الإسلامية المسيحية المشتركة.
+  summary_en: Ruins of a Byzantine-era monastery in Bosra al-Sham (NOT Basra, Iraq), remembered in shared
+    Christian-Islamic historical tradition.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dar-005
+  name_ar: المسجد العمري في درعا البلد
+  name_en: Al-Omari Mosque, Daraa al-Balad
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.61228
+  lon: 36.10101
+  faith_tradition: islamic
+  sub_tradition: Sunni / Early Islamic mosque
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: المسجد العمري في درعا البلد هو مسجد تاريخي جامع يقع في محافظة درعا في سوريا، وينتمي
+    إلى التراث الإسلامي (Sunni / Early Islamic mosque)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Al-Omari Mosque, Daraa al-Balad is a historic congregational mosque in Daraa Governorate,
+    Syria, representing Islamic heritage (Sunni / Early Islamic mosque), and is not inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility.
+  summary_ar: مسجد تاريخي بارز في حي درعا البلد يُنسب تأسيسه إلى القرن السابع الميلادي. لحقت بمئذنته وبنيته
+    أضرار كبيرة عام 2013 وأُجريت أعمال ترميم جزئية لاحقاً.
+  summary_en: Prominent historic mosque in Daraa al-Balad with origins attributed to the 7th century;
+    its minaret collapsed in 2013 and subsequent restoration requires field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Omari_Mosque,_Daraa
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-suw-001
+  name_ar: مقام عين الزمان - السويداء
+  name_en: Maqam Ain al-Zaman, As-Suwayda
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7125
+  lon: 36.56667
+  faith_tradition: druze_other
+  sub_tradition: Druze/Muwahhidun spiritual & civic shrine
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: مقام عين الزمان - السويداء هو مقام ومركز ديني درزي يقع في محافظة السويداء في سوريا،
+    وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Druze/Muwahhidun spiritual & civic shrine)، وهو
+    غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو
+    فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Maqam Ain al-Zaman, As-Suwayda is a historic Druze/Muwahhidun maqam and community
+    center in As-Suwayda Governorate, Syria, representing Druze/Muwahhidun and pluralistic minority heritage
+    (Druze/Muwahhidun spiritual & civic shrine), and is not inscribed on the UNESCO World Heritage List.
+    This record documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial
+    entertainment facility.
+  summary_ar: أحد أبرز مقامات الموحدين الدروز في قلب مدينة السويداء، يعود في أصله إلى العهد البيزنطي وجُدد
+    في القرن العشرين، ويؤدي دوراً دينياً واجتماعياً وتكافلياً محورياً.
+  summary_en: The foremost Druze/Muwahhidun maqam in central As-Suwayda, built over Byzantine foundations
+    and restored in the 1920s, serving as a vital religious, civic, and charitable hub.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Suwayda
+  - https://kayan24.com/en/2023/10/12/%D9%85%D9%82%D8%A7%D9%85-%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86-%D8%B1%D9%85%D8%B2-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%88%D8%AB%D9%82%D8%A7%D9%81%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84/
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-suw-002
+  name_ar: صرح ومقام سلطان باشا الأطرش - القريا
+  name_en: Sultan Pasha al-Atrash Memorial & Maqam, Al-Qrayya
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.5486
+  lon: 36.5978
+  faith_tradition: druze_other
+  sub_tradition: Druze/Muwahhidun heritage & national memorial
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 50
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: صرح ومقام سلطان باشا الأطرش - القريا هو مقام وصرح تاريخي يقع في محافظة السويداء
+    في سوريا، وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Druze/Muwahhidun heritage & national
+    memorial)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي
+    وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Sultan Pasha al-Atrash Memorial & Maqam, Al-Qrayya is a historic Druze heritage
+    memorial and gathering site in As-Suwayda Governorate, Syria, representing Druze/Muwahhidun and pluralistic
+    minority heritage (Druze/Muwahhidun heritage & national memorial), and is not inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility.
+  summary_ar: مزار تاريخي ووطني في بلدة القريا بريف السويداء يخلد ذكرى قائد الثورة السورية الكبرى سلطان
+    باشا الأطرش، ويُعد معلماً بارزاً في ذاكرة جبل العرب.
+  summary_en: Historic memorial and communal gathering site in Al-Qrayya honoring Sultan Pasha al-Atrash,
+    leader of the Great Syrian Revolt and a central figure of Jabal al-Arab heritage.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Qrayya
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-suw-003
+  name_ar: مقام الخضر - شهبا
+  name_en: Maqam al-Khidr, Shahba
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.8556
+  lon: 36.6289
+  faith_tradition: druze_other
+  sub_tradition: Druze/Muwahhidun venerated shrine
+  unesco_status: none
+  conservation_access_status: restricted_access
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: مقام الخضر - شهبا هو مقام ديني محلي يقع في محافظة السويداء في سوريا، وينتمي إلى
+    تراث الموحدين الدروز والأقليات الدينية (Druze/Muwahhidun venerated shrine)، وهو غير مسجل على لائحة
+    اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Maqam al-Khidr, Shahba is a historic Druze/Muwahhidun shrine in As-Suwayda Governorate,
+    Syria, representing Druze/Muwahhidun and pluralistic minority heritage (Druze/Muwahhidun venerated
+    shrine), and is not inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مقام ديني في مدينة شهبا الأثرية (فيليبوبوليس) يحظى بتبجيل أبناء الطائفة الدرزية الموحدين؛
+    يُنصح بالتنسيق المحلي قبل زيارة المساحة الداخلية.
+  summary_en: A venerated Druze/Muwahhidun shrine in the basalt town of Shahba (ancient Philippopolis);
+    coordinate locally before entering interior spaces.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Shahba
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-suw-004
+  name_ar: مقام وتراث صلخد الديني
+  name_en: Salkhad Traditional Druze Maqam Heritage Site
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.4917
+  lon: 36.7108
+  faith_tradition: druze_other
+  sub_tradition: Druze/Muwahhidun community heritage
+  unesco_status: none
+  conservation_access_status: exterior_only
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: مقام وتراث صلخد الديني هو مقام وموقع تراث ديني يقع في محافظة السويداء في سوريا،
+    وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Druze/Muwahhidun community heritage)، وهو غير مسجل
+    على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو
+    منشأة ترفيهية تجارية.
+  contextual_header_en: Salkhad Traditional Druze Maqam Heritage Site is a historic Druze/Muwahhidun heritage
+    site in As-Suwayda Governorate, Syria, representing Druze/Muwahhidun and pluralistic minority heritage
+    (Druze/Muwahhidun community heritage), and is not inscribed on the UNESCO World Heritage List. This
+    record documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial
+    entertainment facility.
+  summary_ar: يمثل مدينة صلخد التاريخية في جنوب جبل العرب، والتي تضم مقامات دينية وتاريخية متعددة تعكس
+    التراث الروحي للموحدين الدروز وعمارة البازلت.
+  summary_en: Represents the historic southern Jabal al-Arab town of Salkhad, home to traditional basalt
+    Druze/Muwahhidun shrines and communal heritage sites.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salkhad
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-suw-005
+  name_ar: كنائس قنوات الأثرية (السرايا والبازيليكا)
+  name_en: Ancient Basilica of Qanawat (Kanatha)
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7556
+  lon: 36.6208
+  faith_tradition: christian
+  sub_tradition: Early Christian basalt basilica ruins
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنائس قنوات الأثرية (السرايا والبازيليكا) هو مجمع كنائس بازلتية أثرية يقع في محافظة
+    السويداء في سوريا، وينتمي إلى التراث المسيحي (Early Christian basalt basilica ruins)، وهو غير مسجل
+    على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو
+    منشأة ترفيهية تجارية.
+  contextual_header_en: Ancient Basilica of Qanawat (Kanatha) is a ancient Byzantine basalt church ruins
+    in As-Suwayda Governorate, Syria, representing Christian heritage (Early Christian basalt basilica
+    ruins), and is not inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تضم بلدة قنوات في جبل العرب مجمعاً أثرياً فريداً مبنياً من حجر البازلت الأسود يشمل بقايا
+    كاتدرائية وكنيسة من العصر البيزنطي.
+  summary_en: Black-basalt archaeological complex in Qanawat featuring well-preserved early Christian
+    basilica and church structures from the Byzantine era.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qanawat
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-suw-006
+  name_ar: كنيسة مار جرجس للروم الأرثوذكس - السويداء
+  name_en: Greek Orthodox Church of Saint George, As-Suwayda
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7108
+  lon: 36.5644
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox parish church
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار جرجس للروم الأرثوذكس - السويداء هو كنيسة تاريخية يقع في محافظة السويداء
+    في سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox parish church)، وهو غير مسجل على لائحة اليونسكو
+    للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Greek Orthodox Church of Saint George, As-Suwayda is a historic Greek Orthodox
+    church in As-Suwayda Governorate, Syria, representing Christian heritage (Greek Orthodox parish church),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: الكنيسة الأرثوذكسية الرئيسية في مدينة السويداء، وتجسد التعايش التاريخي المستمر بين الموحدين
+    الدروز والمسيحيين في محافظة السويداء.
+  summary_en: Principal Greek Orthodox church of As-Suwayda city, exemplifying centuries of peaceful coexistence
+    between Druze/Muwahhidun and Christian communities in the governorate.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Suwayda
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-qun-001
+  name_ar: كنيسة الروم الأرثوذكس - القنيطرة
+  name_en: Greek Orthodox Church of Quneitra
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1258
+  lon: 35.8244
+  faith_tradition: christian
+  sub_tradition: Greek Orthodox historic church (ruin)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 25
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة الروم الأرثوذكس - القنيطرة هو كنيسة تاريخية متضررة يقع في محافظة القنيطرة
+    في سوريا، وينتمي إلى التراث المسيحي (Greek Orthodox historic church (ruin))، وهو غير مسجل على لائحة
+    اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Greek Orthodox Church of Quneitra is a historic damaged church ruin in Quneitra
+    Governorate, Syria, representing Christian heritage (Greek Orthodox historic church (ruin)), and is
+    not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: معلم تاريخي ومعماري في مدينة القنيطرة المدمرة، يحافظ على هيكل البازلت والأقواس الحجرية؛
+    يتطلب الدخول تصاريح ومرافقة رسمية لقربه من خط الفصل.
+  summary_en: A standing basalt landmark in ruined Quneitra city retaining its stone walls and arches;
+    visits require permits and careful coordination due to proximity to the buffer zone.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-qun-002
+  name_ar: المسجد التاريخي في القنيطرة
+  name_en: Historic Mosque of Quneitra
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1264
+  lon: 35.8236
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic ruined mosque
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: المسجد التاريخي في القنيطرة هو مسجد تاريخي متضرر يقع في محافظة القنيطرة في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Historic ruined mosque)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Historic Mosque of Quneitra is a historic damaged mosque ruin in Quneitra Governorate,
+    Syria, representing Islamic heritage (Sunni / Historic ruined mosque), and is not inscribed on the
+    UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT a dining
+    venue, hotel, or commercial entertainment facility.
+  summary_ar: أطلال المسجد الرئيسي في مدينة القنيطرة القديمة ضمن منطقة الجولان؛ يمثل شاهداً عمرانياً على
+    تاريخ المدينة قبل عام 1974 ويتطلب تصريحاً ميدانياً.
+  summary_en: Remains of the principal historic mosque in ruined Quneitra city; a poignant heritage witness
+    requiring updated field and permit verification before visiting.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dez-001
+  name_ar: كنيسة الأرمن التذكارية (شهداء دير الزور)
+  name_en: Armenian Genocide Martyrs' Memorial Church, Deir ez-Zor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.33878
+  lon: 40.14171
+  faith_tradition: druze_other
+  sub_tradition: Armenian Apostolic memorial sanctuary
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: كنيسة الأرمن التذكارية (شهداء دير الزور) هو كنيسة ومجمع تذكاري أرمني يقع في محافظة
+    دير الزور في سوريا، وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Armenian Apostolic memorial
+    sanctuary)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي
+    وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Armenian Genocide Martyrs' Memorial Church, Deir ez-Zor is a historic Armenian
+    memorial church ruin in Deir ez-Zor Governorate, Syria, representing Druze/Muwahhidun and pluralistic
+    minority heritage (Armenian Apostolic memorial sanctuary), and is not inscribed on the UNESCO World
+    Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue, hotel,
+    or commercial entertainment facility.
+  summary_ar: دُشّن المجمع عام 1991 م تخليداً لضحايا الإبادة الجماعية للأرمن في صحراء دير الزور وكان مقصداً
+    سنوياً لعشرات الآلاف في 24 نيسان قبل أن يدمره تنظيم داعش عام 2014.
+  summary_en: Consecrated in 1991 as the primary memorial sanctuary for Armenian Genocide victims in Deir
+    ez-Zor; destroyed by ISIS in 2014 and currently a ruined site requiring field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Armenian_Genocide_Memorial_Church,_Der_Zor
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dez-002
+  name_ar: كنيس دورا أوروبوس الأثري
+  name_en: Dura-Europos Synagogue
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.74784
+  lon: 40.7269
+  faith_tradition: jewish
+  sub_tradition: Ancient 3rd-century synagogue ruin
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يتطلب الدخول في كثير من المواقع تنسيقاً مسبقاً ومرافقة معتمدة؛ يُرجى عدم لمس الكتابات
+    أو المخلفات المعمارية القديمة وطلب الإذن قبل التصوير.
+  etiquette_en: Advance coordination with heritage custodians or an authorized local guide is generally
+    required; do not disturb historic inscriptions or remains, and ask permission before photography.
+  dress_code_note: Modest, respectful attire appropriate for historic sacred heritage sites; head covering
+    appreciated inside active or restored prayer spaces.
+  contextual_header_ar: كنيس دورا أوروبوس الأثري هو موقع كنيس أثري قديم يقع في محافظة دير الزور في سوريا،
+    وينتمي إلى التراث اليهودي (Ancient 3rd-century synagogue ruin)، وهو مدرج على القائمة المؤقتة لليونسكو
+    وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة
+    ترفيهية تجارية.
+  contextual_header_en: Dura-Europos Synagogue is a ancient archaeological synagogue site in Deir ez-Zor
+    Governorate, Syria, representing Jewish heritage (Ancient 3rd-century synagogue ruin), and is on the
+    UNESCO Tentative List (not a fully inscribed World Heritage Site). This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: اكتُشف عام 1932 ويعود إلى عام 244 م، واشتهر بلوحاته الجدارية الفريدة التي حُفظت في المتحف
+    الوطني بدمشق؛ أما الموقع الأثري نفسه فيعاني من أضرار الحرب والنهب.
+  summary_en: Excavated in 1932 and dated to 244 CE; its extraordinary painted wall panels were relocated
+    to the National Museum of Damascus. The desert site itself suffered looting and requires security/field
+    verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1295/
+  - https://en.wikipedia.org/wiki/Dura-Europos_synagogue
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dez-003
+  name_ar: الكنيسة المنزلية في دورا أوروبوس
+  name_en: Dura-Europos House Church
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.7455
+  lon: 40.7268
+  faith_tradition: christian
+  sub_tradition: Earliest identified Christian house church
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: الكنيسة المنزلية في دورا أوروبوس هو موقع كنيسة منزلية أثرية يقع في محافظة دير
+    الزور في سوريا، وينتمي إلى التراث المسيحي (Earliest identified Christian house church)، وهو مدرج على
+    القائمة المؤقتة لليونسكو وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً
+    أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Dura-Europos House Church is a ancient archaeological Christian house church in
+    Deir ez-Zor Governorate, Syria, representing Christian heritage (Earliest identified Christian house
+    church), and is on the UNESCO Tentative List (not a fully inscribed World Heritage Site). This record
+    documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment
+    facility.
+  summary_ar: أقدم كنيسة مسيحية منزلية موثقة في العالم (حوالي 235–256 م) تقع ضمن موقع دورا أوروبوس المدرج
+    على القائمة المؤقتة لليونسكو، على ضفة الفرات.
+  summary_en: The earliest archaeologically identified Christian house church in the world (c. 235–256
+    CE), within the Dura-Europos site (UNESCO Tentative List) overlooking the Euphrates.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1295/
+  - https://en.wikipedia.org/wiki/Dura-Europos_church
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-dez-004
+  name_ar: الجامع الكبير في دير الزور
+  name_en: Great Mosque of Deir ez-Zor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3358
+  lon: 40.1419
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic city mosque
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في دير الزور هو مسجد تاريخي جامع يقع في محافظة دير الزور في سوريا،
+    وينتمي إلى التراث الإسلامي (Sunni / Historic city mosque)، وهو غير مسجل على لائحة اليونسكو للتراث
+    العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Deir ez-Zor is a historic congregational mosque in Deir ez-Zor
+    Governorate, Syria, representing Islamic heritage (Sunni / Historic city mosque), and is not inscribed
+    on the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
+    a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: المسجد التاريخي الرئيسي في مركز مدينة دير الزور على نهر الفرات؛ تضررت أجزاء من محيطه خلال
+    سنوات النزاع ويوصى بالتحقق من حالة الترميم والوصول.
+  summary_en: Primary historic congregational mosque in central Deir ez-Zor near the Euphrates; parts
+    of the district sustained heavy war damage, requiring field verification of access.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-raq-001
+  name_ar: الجامع الكبير في الرقة (العصر العباسي)
+  name_en: Great Mosque of Raqqa (Abbasid)
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9539
+  lon: 39.0189
+  faith_tradition: islamic
+  sub_tradition: Sunni / Abbasid historic mosque
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في الرقة (العصر العباسي) هو مسجد عباسي أثري يقع في محافظة الرقة
+    في سوريا، وينتمي إلى التراث الإسلامي (Sunni / Abbasid historic mosque)، وهو مدرج على القائمة المؤقتة
+    لليونسكو وليس موقعاً مسجلاً نهائياً. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً
+    أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Raqqa (Abbasid) is a historic Abbasid mosque ruin in Raqqa Governorate,
+    Syria, representing Islamic heritage (Sunni / Abbasid historic mosque), and is on the UNESCO Tentative
+    List (not a fully inscribed World Heritage Site). This record documents a religious and cultural heritage
+    site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: بُني عام 772 م في مدينة الرافقة العباسية (المدرجة على القائمة المؤقتة لليونسكو) بمسقط معماري
+    يضم مئذنة أسطوانية من الآجر؛ تعرض لأضرار خلال الحرب.
+  summary_en: Founded in 772 CE inside Abbasid al-Rafiqa (UNESCO Tentative List), famed for its brick
+    courtyard arcades and cylindrical minaret; requires field verification after conflict damage.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1302/
+  - https://en.wikipedia.org/wiki/Great_Mosque_of_Raqqa
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-raq-002
+  name_ar: مقام أويس القرني وعمار بن ياسر
+  name_en: Uwais al-Qarani & Ammar ibn Yasir Shrine Mosque
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.94217
+  lon: 39.02986
+  faith_tradition: islamic
+  sub_tradition: Shia / Early Islamic shrine (destroyed)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: false
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 25
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: مقام أويس القرني وعمار بن ياسر هو موقع مقام تاريخي مدمر يقع في محافظة الرقة في
+    سوريا، وينتمي إلى التراث الإسلامي (Shia / Early Islamic shrine (destroyed))، وهو غير مسجل على لائحة
+    اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Uwais al-Qarani & Ammar ibn Yasir Shrine Mosque is a historic shrine mosque ruin
+    in Raqqa Governorate, Syria, representing Islamic heritage (Shia / Early Islamic shrine (destroyed)),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: ضم أضرحة الصحابي عمار بن ياسر والتابعي أويس القرني قرب باب بغداد في الرقة، ودمره تنظيم داعش
+    بالكامل عام 2014 وما زال بانتظار إعادة الإعمار.
+  summary_en: Formerly housed the venerated shrines of Ammar ibn Yasir and Uwais al-Qarani adjacent to
+    Bab Baghdad in Raqqa; demolished by ISIS in 2014 and awaiting reconstruction.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Uwais_al-Qarni_Mosque
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-raq-003
+  name_ar: بازيليكا القديس سرجيوس - الرصافة
+  name_en: Basilica of Saint Sergius, Resafa (Sergiopolis)
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.6294
+  lon: 38.7586
+  faith_tradition: christian
+  sub_tradition: Byzantine desert pilgrimage basilica
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: بازيليكا القديس سرجيوس - الرصافة هو كنيسة ومجمع حجيج أثري يقع في محافظة الرقة
+    في سوريا، وينتمي إلى التراث المسيحي (Byzantine desert pilgrimage basilica)، وهو غير مسجل على لائحة
+    اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية
+    تجارية.
+  contextual_header_en: Basilica of Saint Sergius, Resafa (Sergiopolis) is a ancient Byzantine pilgrimage
+    basilica in Raqqa Governorate, Syria, representing Christian heritage (Byzantine desert pilgrimage
+    basilica), and is not inscribed on the UNESCO World Heritage List. This record documents a religious
+    and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: تقع في صحراء الرقة ضمن مدينة الرصافة اللامعة المبنية بالجبس الأبيض، وكانت من أهم مقاصد الحج
+    المسيحي في المشرق خلال القرن السادس الميلادي.
+  summary_en: Located in the desert city of Resafa (Sergiopolis), built of shimmering white gypsum stone
+    and once one of the premier Christian pilgrimage destinations of the 6th-century Levant.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Resafa
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-has-001
+  name_ar: كنيسة مار جرجس الآشورية - الحسكة
+  name_en: Saint George Assyrian Church, Al-Hasakah
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.5028
+  lon: 40.7472
+  faith_tradition: christian
+  sub_tradition: Assyrian Church of the East
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كنيسة مار جرجس الآشورية - الحسكة هو كنيسة آشورية تاريخية يقع في محافظة الحسكة
+    في سوريا، وينتمي إلى التراث المسيحي (Assyrian Church of the East)، وهو غير مسجل على لائحة اليونسكو
+    للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Saint George Assyrian Church, Al-Hasakah is a historic Assyrian heritage church
+    in Al-Hasakah Governorate, Syria, representing Christian heritage (Assyrian Church of the East), and
+    is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: مركز روحي مهم للطائفة الآشورية في مدينة الحسكة، يعكس التنوع العرقي والديني الفريد لمنطقة
+    الجزيرة السورية.
+  summary_en: An important spiritual landmark of the Assyrian community in Al-Hasakah city, reflecting
+    the deep ethno-religious pluralism of Syria's Jazira region.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-has-002
+  name_ar: كاتدرائية السيدة العذراء للسريان الأرثوذكس - القامشلي
+  name_en: Virgin Mary Syriac Orthodox Cathedral, Qamishli
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0531
+  lon: 41.2281
+  faith_tradition: christian
+  sub_tradition: Syriac Orthodox Cathedral
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 40
+  etiquette_ar: يُرجى احترام قدسية المكان وخفض الصوت، وإيقاف فلاش الكاميرا قرب الأيقونات القديمة، وعدم
+    إعاقة الشعائر أو القداسات القائمة.
+  etiquette_en: Respect the sanctity of the sanctuary, keep voices low, turn off camera flash near historic
+    icons or frescoes, and avoid interrupting active liturgies.
+  dress_code_note: Modest attire covering shoulders and knees; respectful dress suitable for an active
+    or historic church or monastery.
+  contextual_header_ar: كاتدرائية السيدة العذراء للسريان الأرثوذكس - القامشلي هو كاتدرائية تاريخية يقع
+    في محافظة الحسكة في سوريا، وينتمي إلى التراث المسيحي (Syriac Orthodox Cathedral)، وهو غير مسجل على
+    لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة
+    ترفيهية تجارية.
+  contextual_header_en: Virgin Mary Syriac Orthodox Cathedral, Qamishli is a historic Syriac Orthodox
+    cathedral in Al-Hasakah Governorate, Syria, representing Christian heritage (Syriac Orthodox Cathedral),
+    and is not inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
+    heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
+  summary_ar: إحدى أبرز الكنائس في مدينة القامشلي بالشمال الشرقي لسوريا، وتخدم المجتمع السرياني الأرثوذكسي
+    النشط في محافظة الحسكة.
+  summary_en: One of the flagship churches of Qamishli in northeastern Syria, serving the vibrant Syriac
+    Orthodox community of Al-Hasakah Governorate.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qamishli
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-has-003
+  name_ar: الجامع الكبير في الحسكة
+  name_en: Great Mosque of Al-Hasakah
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.505
+  lon: 40.7436
+  faith_tradition: islamic
+  sub_tradition: Sunni / Historic city mosque
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  family_friendly: true
+  accessible: true
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُرجى خلع الأحذية عند الدخول إلى قاعة الصلاة، وخفض الصوت، وتجنب التصوير أثناء أوقات الصلاة،
+    واستئذان القائمين قبل تصوير المصلين.
+  etiquette_en: Remove shoes before entering the prayer hall, keep voices low, avoid photography during
+    active prayer times, and ask permission before photographing worshippers.
+  dress_code_note: Modest attire covering shoulders and knees; women should bring a headscarf for prayer
+    hall entry.
+  contextual_header_ar: الجامع الكبير في الحسكة هو مسجد تاريخي جامع يقع في محافظة الحسكة في سوريا، وينتمي
+    إلى التراث الإسلامي (Sunni / Historic city mosque)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي.
+    هذا السجل يعرّف بموقع تراث ديني وثقافي وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Great Mosque of Al-Hasakah is a historic congregational mosque in Al-Hasakah Governorate,
+    Syria, representing Islamic heritage (Sunni / Historic city mosque), and is not inscribed on the UNESCO
+    World Heritage List. This record documents a religious and cultural heritage site, NOT a dining venue,
+    hotel, or commercial entertainment facility.
+  summary_ar: أبرز مسجد جامع في مركز مدينة الحسكة على نهر الخابور، يشكل نقطة مرجعية دينية واجتماعية لسكان
+    المدينة وريفها.
+  summary_en: The primary congregational mosque in central Al-Hasakah near the Khabur River, serving as
+    a central religious and community landmark.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL
+- id: fh-has-004
+  name_ar: موقع وتجمع التراث الإيزيدي - ريف القامشلي وعامودا
+  name_en: Yazidi Heritage Sanctuary Site, Qamishli Countryside
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0489
+  lon: 41.095
+  faith_tradition: druze_other
+  sub_tradition: Yazidi (Ezidi) religious heritage
+  unesco_status: none
+  conservation_access_status: restricted_access
+  family_friendly: true
+  accessible: false
+  budget_tier:
+  - free
+  - budget
+  recommended_dwell_minutes: 35
+  etiquette_ar: يُرجى مراعاة خصوصية المجتمعات المحلية، والالتزام بالهدوء، وطلب الإذن الصريح قبل دخول الأجزاء
+    الداخلية أو التقاط الصور الشخصية.
+  etiquette_en: Respect local community customs and sacred privacy, speak quietly, and seek explicit permission
+    before entering inner sanctuaries or taking photographs.
+  dress_code_note: Conservative, modest attire covering arms and legs; avoid bright or informal beachwear.
+  contextual_header_ar: موقع وتجمع التراث الإيزيدي - ريف القامشلي وعامودا هو موقع تراث ديني إيزيدي يقع
+    في محافظة الحسكة في سوريا، وينتمي إلى تراث الموحدين الدروز والأقليات الدينية (Yazidi (Ezidi) religious
+    heritage)، وهو غير مسجل على لائحة اليونسكو للتراث العالمي. هذا السجل يعرّف بموقع تراث ديني وثقافي
+    وليس مطعماً أو فندقاً أو منشأة ترفيهية تجارية.
+  contextual_header_en: Yazidi Heritage Sanctuary Site, Qamishli Countryside is a community Yazidi religious
+    heritage site in Al-Hasakah Governorate, Syria, representing Druze/Muwahhidun and pluralistic minority
+    heritage (Yazidi (Ezidi) religious heritage), and is not inscribed on the UNESCO World Heritage List.
+    This record documents a religious and cultural heritage site, NOT a dining venue, hotel, or commercial
+    entertainment facility.
+  summary_ar: يقع في ريف القامشلي الغربي باتجاه عامودا حيث توجد تجمعات ومزارات تقليدية لأبناء الديانة
+    الإيزيدية في سوريا؛ يُنصح بالتنسيق المحلي المسبق قبل الزيارة.
+  summary_en: Represents the historic Yazidi (Ezidi) religious heritage sites and community gathering
+    sanctuary in the Qamishli-Amuda countryside; advance local coordination is advised.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Yazidis_in_Syria
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA; OpenStreetMap ODbL

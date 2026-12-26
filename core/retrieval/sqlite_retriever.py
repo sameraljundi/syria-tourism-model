@@ -87,6 +87,185 @@ def _match_tokens(text_blob: str, tokens: List[str]) -> List[str]:
     return hits
 
 
+def _retrieve_culinary_districts(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 4,
+) -> List[RetrievedCandidate]:
+    try:
+        if frame.governorate_ids:
+            ph = ", ".join("?" for _ in frame.governorate_ids)
+            rows = [
+                dict(r)
+                for r in conn.execute(
+                    f"SELECT * FROM culinary_districts WHERE governorate_id IN ({ph});",
+                    frame.governorate_ids,
+                ).fetchall()
+            ]
+        else:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM culinary_districts LIMIT 20;").fetchall()]
+    except sqlite3.OperationalError:
+        return []
+
+    import json as _json
+
+    scored: List[RetrievedCandidate] = []
+    for r in rows:
+        if frame.hard_constraints.get("smoke_free_required") and r.get("smoke_free_options") == 0:
+            continue
+        if frame.hard_constraints.get("family_kids") and r.get("family_friendly") == 0:
+            continue
+        specs = _json.loads(r.get("specialties_json") or "[]")
+        score = 6.0
+        matched: List[str] = []
+        for fc in frame.food_categories:
+            if fc in specs:
+                score += 6.0
+                matched.append(fc)
+        if frame.neighborhoods:
+            blob_n = normalize_arabic(f"{r.get('slug','')} {r.get('name_ar','')} {r.get('name_en','')}")
+            for nb in frame.neighborhoods:
+                if nb.replace("_", " ") in blob_n or nb in str(r.get("slug", "")):
+                    score += 5.0
+                    matched.append(nb)
+        if frame.primary_intent == "specialty_coffee" and "specialty_coffee" in specs:
+            score += 5.0
+        scored.append(
+            RetrievedCandidate(
+                source_table="culinary_districts",
+                slug=str(r.get("slug", "")),
+                name_ar=str(r.get("name_ar", "")),
+                name_en=str(r.get("name_en", "")),
+                governorate_id=str(r.get("governorate_id", "")),
+                governorate_label=str(r.get("region_cluster", "")),
+                category="culinary_district",
+                summary_ar=str(r.get("summary_ar", "")),
+                summary_en=str(r.get("summary_en", "")),
+                lat=r.get("lat"),
+                lon=r.get("lon"),
+                score=round(score, 3),
+                matched_subject_tokens=matched,
+                extra={"specialties": specs, "live_directory_url": r.get("live_directory_url", "")},
+            )
+        )
+    scored.sort(key=lambda c: (-c.score, c.slug))
+    return scored[:limit]
+
+
+def _retrieve_evening_zones(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 4,
+) -> List[RetrievedCandidate]:
+    try:
+        if frame.governorate_ids:
+            ph = ", ".join("?" for _ in frame.governorate_ids)
+            rows = [
+                dict(r)
+                for r in conn.execute(
+                    f"SELECT * FROM evening_zones WHERE governorate_id IN ({ph});",
+                    frame.governorate_ids,
+                ).fetchall()
+            ]
+        else:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM evening_zones LIMIT 20;").fetchall()]
+    except sqlite3.OperationalError:
+        return []
+
+    scored: List[RetrievedCandidate] = []
+    for r in rows:
+        if frame.hard_constraints.get("smoke_free_required") and r.get("smoke_free_family_section") == 0:
+            continue
+        if frame.hard_constraints.get("family_kids") and r.get("family_friendly") == 0:
+            continue
+        subtype = str(r.get("record_subtype", "evening_zone"))
+        score = 6.0
+        if frame.primary_intent == "specialty_coffee" and "coffee" in subtype:
+            score += 7.0
+        if frame.hard_constraints.get("smoke_free_required") and r.get("smoke_free_family_section") == 1:
+            score += 4.0
+        safe_ar = f" — النقل الآمن: {r['safe_return_transit_note_ar']}" if r.get("safe_return_transit_note_ar") else ""
+        scored.append(
+            RetrievedCandidate(
+                source_table="evening_zones",
+                slug=str(r.get("slug", "")),
+                name_ar=str(r.get("name_ar", "")),
+                name_en=str(r.get("name_en", "")),
+                governorate_id=str(r.get("governorate_id", "")),
+                governorate_label=str(r.get("region_cluster", "")),
+                category=subtype,
+                summary_ar=f"{r.get('summary_ar','')}{safe_ar}",
+                summary_en=str(r.get("summary_en", "")),
+                lat=r.get("lat"),
+                lon=r.get("lon"),
+                score=round(score, 3),
+                matched_subject_tokens=[subtype],
+                extra={
+                    "smoke_free_family_section": bool(r.get("smoke_free_family_section")),
+                    "time_window": r.get("time_window", ""),
+                },
+            )
+        )
+    scored.sort(key=lambda c: (-c.score, c.slug))
+    return scored[:limit]
+
+
+def _retrieve_faith_sites(
+    conn: sqlite3.Connection,
+    frame: QueryFrame,
+    limit: int = 5,
+) -> List[RetrievedCandidate]:
+    try:
+        clauses: List[str] = []
+        params: List[Any] = []
+        if frame.governorate_ids:
+            ph = ", ".join("?" for _ in frame.governorate_ids)
+            clauses.append(f"governorate_id IN ({ph})")
+            params.extend(frame.governorate_ids)
+        if frame.faith_traditions:
+            ph = ", ".join("?" for _ in frame.faith_traditions)
+            clauses.append(f"faith_tradition IN ({ph})")
+            params.extend(frame.faith_traditions)
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        rows = [dict(r) for r in conn.execute(f"SELECT * FROM faith_sites {where} LIMIT 25;", params).fetchall()]
+    except sqlite3.OperationalError:
+        return []
+
+    scored: List[RetrievedCandidate] = []
+    for r in rows:
+        blob = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('sub_tradition','')} {r.get('summary_ar','')}"
+        matched = _match_tokens(blob, frame.subject_tokens)
+        score = 6.0 + (3.0 * len(matched))
+        if r.get("unesco_status") == "inscribed":
+            score += 2.0
+        etiquette = f" — آداب الزيارة: {r['etiquette_ar']}" if r.get("etiquette_ar") else ""
+        access = f" [الحالة: {r['conservation_access_status']}]" if r.get("conservation_access_status") else ""
+        scored.append(
+            RetrievedCandidate(
+                source_table="faith_sites",
+                slug=str(r.get("slug", "")),
+                name_ar=str(r.get("name_ar", "")),
+                name_en=str(r.get("name_en", "")),
+                governorate_id=str(r.get("governorate_id", "")),
+                governorate_label=str(r.get("governorate_id", "")),
+                category=f"faith_{r.get('faith_tradition','')}",
+                summary_ar=f"{r.get('summary_ar','')}{access}{etiquette}",
+                summary_en=str(r.get("summary_en", "")),
+                lat=r.get("lat"),
+                lon=r.get("lon"),
+                unesco_status=str(r.get("unesco_status") or "none"),
+                score=round(score, 3),
+                matched_subject_tokens=matched or [str(r.get("faith_tradition", ""))],
+                extra={
+                    "faith_tradition": r.get("faith_tradition", ""),
+                    "conservation_access_status": r.get("conservation_access_status", ""),
+                },
+            )
+        )
+    scored.sort(key=lambda c: (-c.score, c.slug))
+    return scored[:limit]
+
+
 def _retrieve_dishes(
     conn: sqlite3.Connection,
     frame: QueryFrame,
@@ -300,10 +479,24 @@ def retrieve_for_frame(
                 )
             return candidates
 
-        if intent in ("dining_discovery", "specialty_coffee"):
-            # 1. Dishes matched by region_cluster & food keywords
-            candidates.extend(_retrieve_dishes(conn, frame, limit=3))
-            # 2. Strictly food/sweet/coffee places ONLY (never stadiums/palaces/viewpoints!)
+        if intent in ("specialty_coffee", "evening_culture"):
+            candidates.extend(_retrieve_evening_zones(conn, frame, limit=limit))
+            if intent == "specialty_coffee":
+                candidates.extend(_retrieve_culinary_districts(conn, frame, limit=2))
+            candidates.sort(key=lambda c: (-c.score, c.slug))
+            return candidates[:limit]
+
+        if intent == "religious_heritage":
+            faith_hits = _retrieve_faith_sites(conn, frame, limit=limit)
+            if faith_hits:
+                return faith_hits
+
+        if intent == "dining_discovery":
+            # 1. Real curated culinary districts across all 14 governorates (Batch P0 / Folder 22)
+            candidates.extend(_retrieve_culinary_districts(conn, frame, limit=3))
+            # 2. Dishes matched by region_cluster & food keywords
+            candidates.extend(_retrieve_dishes(conn, frame, limit=2))
+            # 3. Strictly food/sweet/coffee places ONLY (never stadiums/palaces/viewpoints!)
             gov_filter = frame.governorate_ids[0] if len(frame.governorate_ids) == 1 else None
             place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=15)
             for p in place_hits:

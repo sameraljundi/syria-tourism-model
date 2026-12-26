@@ -1,0 +1,2215 @@
+schema_version: '1.0'
+dataset_id: SAWWAH-Syria-23-P0-Specialty-Coffee-Evening
+ttl_days: 90
+verified_at: '2026-12-26'
+expires_at: '2027-03-26'
+evening_zones:
+- id: DAM-EC-001
+  name_ar: ممر مقاهي القهوة المختصة في أبو رمانة
+  name_en: Abu Rummaneh Specialty Coffee Corridor
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5228
+  lon: 36.2817
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - modern
+  - walkable
+  - laptop_friendly
+  - social
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 08:30-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة المرخصة على طول شارع أبو رمانة وشارع الجلاء حتى ساعات المساء المتأخرة؛
+    يُفضّل الاتفاق على الأجرة أو استخدام تطبيقات النقل المحلية إن توفرت.
+  safe_return_transit_note_en: Licensed taxis operate along Abu Rummaneh and Al-Jalaa streets into the late evening; confirm
+    the fare before boarding or use local ride-hailing options where available.
+  contextual_header_ar: ممر مقاهي قهوة مختصة في حي أبو رمانة بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع منطقة حضرية عامة
+    تضم مقاهٍ عصرية وجلسات مسائية هادئة للمشاة والعائلات، وليس فندقاً أو مستشفى أو محطة نقل رسمية أو مكتباً حكومياً.
+  contextual_header_en: Specialty coffee corridor in Abu Rummaneh neighborhood, Damascus Governorate, Damascene region cluster.
+    This is a public urban walking district with modern coffee bars and evening seating for visitors and families; it is not
+    a hotel, hospital, official transit hub, or government office.
+  summary_ar: أحد أبرز محاور المقاهي الحديثة في غرب دمشق، يجمع بين جلسات القهوة المختصة والأشجار الظليلة وأقسام خالية من التدخين
+    مناسبة للعائلات والعمل الهادئ.
+  summary_en: One of western Damascus's flagship modern café corridors, pairing specialty coffee bars with shaded sidewalks
+    and smoke-free seating suitable for families and quiet work.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Abu_Rummaneh
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAM-EC-002
+  name_ar: محور الشعلان للقهوة المختصة والمشاة
+  name_en: Al-Shaalan Specialty Coffee & Pedestrian Strip
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5194
+  lon: 36.2862
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - lively
+  - pedestrian
+  - youth
+  - urban
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: المنطقة متصلة مباشرة بمحيط ساحة يوسف العظمة وشارع بغداد، وتتوفر فيها سيارات الأجرة ووسائل النقل
+    الداخلي بسهولة مساءً.
+  safe_return_transit_note_en: Directly linked to Yusuf al-Azma Square and Baghdad Street, with taxis and shared urban transit
+    readily accessible during evening hours.
+  contextual_header_ar: ممر مقاهي قهوة مختصة في حي الشعلان بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع شارع مشاة وتجارة ومقاهٍ
+    حضرية نابضة بالمساء للعائلات والشباب، وليس فندقاً أو مستشفى أو محطة حافلات إقليمية أو مرفقاً حكومياً.
+  contextual_header_en: Specialty coffee corridor in Al-Shaalan district, Damascus Governorate, Damascene region cluster.
+    This is a lively urban pedestrian shopping and café strip frequented by families and students; it is not a hotel, hospital,
+    regional bus terminal, or government facility.
+  summary_ar: شارع مشاة حيوي في قلب دمشق يشتهر بكثافة المقاهي الحديثة ومحلات الحلويات والقهوة المختصة، ويشهد حركة عائلية وشبابية
+    نشطة بعد الغروب.
+  summary_en: A bustling central Damascus pedestrian strip known for dense modern cafés, specialty coffee spots, and pastry
+    shops, popular with families and students after sunset.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Damascus
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAM-EC-003
+  name_ar: مقهى النوفرة التراثي
+  name_en: Al-Nawfara Heritage Café
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5117
+  lon: 36.3075
+  record_subtype: heritage_cafe
+  vibe:
+  - historic
+  - storytelling
+  - traditional
+  - cultural
+  smoke_free_family_section: false
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-00:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: الوصول إلى المقهى سيراً على الأقدام داخل دمشق القديمة؛ يُنصح بالمغادرة عبر باب شرقي أو باب
+    توما أو سوق الحميدية للوصول إلى مواقف سيارات الأجرة الرئيسية.
+  safe_return_transit_note_en: Pedestrian-only access inside Old Damascus; walk out toward Bab Sharqi, Bab Touma, or Souq
+    al-Hamidiyah entrance to catch licensed taxis on main perimeter roads.
+  contextual_header_ar: مقهى تراثي في حي القيمرية شرق الجامع الأموي بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع مقهى تقليدي
+    شهير بالحكواتي والشاي والنرجيلة داخل المدينة القديمة وليس خالياً من التدخين، وليس فندقاً أو مستشفى أو موقع إقامة.
+  contextual_header_en: Heritage café in Qaymariyya east of the Umayyad Mosque, Damascus Governorate, Damascene region cluster.
+    This is a traditional storytelling coffee house serving tea and coffee with narghile indoors; it is not smoke-free, and
+    not a hotel, hospital, or accommodation venue.
+  summary_ar: أقدم مقهى دمشقي معروف يقع أسفل الدرج الشرقي للجامع الأموي، يُعرف بجلسات الحكواتي المسائية والشاي والقهوة التقليدية
+    مع طاولات خارجية صيفاً.
+  summary_en: Damascus's oldest known coffee house below the eastern steps of the Umayyad Mosque, famous for evening hakawati
+    storytelling, tea, and traditional coffee with outdoor step seating.
+  source_urls:
+  - https://comesyria.com/en/food/al-nawfara-cafe-damascus
+  - https://www.museumwnf.org/cafeteria/cafeteria_detail.php?country=Caf11%26sy
+  source_attribution: ComeSyria; Museum With No Frontiers
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAM-EC-004
+  name_ar: ممشى أمسيات باب توما وباب شرقي
+  name_en: Bab Touma & Bab Sharqi Evening Courtyard Promenade
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5133
+  lon: 36.315
+  record_subtype: evening_promenade
+  vibe:
+  - historic
+  - courtyard
+  - social
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 16:00-01:30
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تتجمع سيارات الأجرة عند دوار باب توما ومحيط باب شرقي؛ يُفضّل العودة عبر الشوارع المضاءة والرئيسية
+    عند التنقل ليلاً.
+  safe_return_transit_note_en: Taxis gather outside Bab Touma square and the Bab Sharqi gate perimeter; stick to well-lit
+    main lanes when exiting Old Damascus at night.
+  contextual_header_ar: ممشى مسائي ثقافي في حي باب توما وباب شرقي بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع قطاع أزقة تاريخية
+    وفناءات ومقاهٍ تراثية للتمشية المسائية داخل المدينة القديمة، وليس فندقاً أو مستشفى أو محطة قطار.
+  contextual_header_en: Evening promenade in Bab Touma and Bab Sharqi quarters, Damascus Governorate, Damascene region cluster.
+    This is a historic lane network lined with restored courtyard cafés and cultural gathering spaces; it is not a hotel,
+    hospital, or railway station.
+  summary_ar: أشهر محور أمسيات في دمشق القديمة يربط باب توما بباب شرقي، وتنتشر فيه مقاهي البيوت الدمشقية ذات الباحات المكشوفة
+    والياسمين.
+  summary_en: Old Damascus's signature evening promenade linking Bab Touma and Bab Sharqi, dotted with restored courtyard
+    cafés and jasmine-draped stone alleys.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bab_Tuma
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAM-EC-005
+  name_ar: حديقة الأمويين (تشرين سابقاً) للعائلات
+  name_en: Umayyad Park (formerly Tishreen Park) Family Zone
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5156
+  lon: 36.2681
+  record_subtype: family_park
+  vibe:
+  - green_space
+  - spacious
+  - smoke_free_air
+  - family
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:00-23:00
+  best_time_of_day:
+  - early_bird
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: الحديقة محاذية لساحة الأمويين وممرات النقل الرئيسية، ما يسهل إيجاد سيارات الأجرة أو الحافلات
+    الصغيرة حتى المساء.
+  safe_return_transit_note_en: Adjacent to Umayyad Square and major arterial roads, making taxis and local minibuses straightforward
+    to access until late evening.
+  contextual_header_ar: حديقة عائلية عامة قرب ساحة الأمويين بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع أكبر مساحة خضراء عامة
+    مفتوحة للتنزه والتمشية العائلية في العاصمة، وليس فندقاً أو مستشفى أو محمية برية مغلقة أو مجمعاً تجارياً.
+  contextual_header_en: Public family park near Umayyad Square, Damascus Governorate, Damascene region cluster. This is the
+    capital's largest open urban green space for walking, picnics, and children's outings; it is not a hotel, hospital, enclosed
+    wildlife reserve, or shopping mall.
+  summary_ar: أكبر حدائق دمشق العامة، تُعد متنفساً رئيسياً للعائلات في الصيف والربيع بمسارات مشي واسعة ومساحات خضراء ومناطق
+    مفتوحة بعيدة عن دخان المقاهي المغلقة.
+  summary_en: Damascus's largest public park, serving as a primary family outing space with wide walking paths, lawns, and
+    open-air seating away from indoor café smoke.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tishreen_Park
+  - https://www.wikidata.org/wiki/Q12207358
+  source_attribution: Wikipedia CC BY-SA 4.0; Wikidata CC0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAM-EC-006
+  name_ar: شرفة وممشى جبل قاسيون المسائي
+  name_en: Mount Qasioun Viewpoint & Evening Promenade
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5415
+  lon: 36.2865
+  record_subtype: evening_promenade
+  vibe:
+  - panoramic
+  - scenic
+  - night_lights
+  - social
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  - mid
+  time_window: 16:30-01:30
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: طريق الجبل منحدر؛ يُنصح بالاعتماد على سيارة خاصة أو تاكسي ذهاب وعودة متفق عليه مسبقاً قبل الغروب
+    وتجنب الانتظار الطويل ليلاً في المقاطع الأقل إضاءة.
+  safe_return_transit_note_en: The mountain road is steep; arrange a round-trip taxi or private driver before sunset and avoid
+    waiting late along dimmer upper road bends.
+  contextual_header_ar: ممشى وشرفة مطلة على جبل قاسيون بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع مطل جبلي عام ومقاهٍ موسمية
+    تطل على أضواء المدينة ليلاً، وليس فندقاً أو مستشفى أو محطة تليفريك أو منشأة سكنية.
+  contextual_header_en: Hillside viewpoint and evening promenade on Mount Qasioun, Damascus Governorate, Damascene region
+    cluster. This is a public scenic overlook with casual tea and coffee terraces above city lights; it is not a hotel, hospital,
+    cable-car terminal, or residential compound.
+  summary_ar: أيقونة الأمسيات الدمشقية بإطلالة بانورامية على أضواء العاصمة، تقصده العائلات والشباب لشرب الشاي والقهوة في الهواء
+    الجبلي العليل مساءً.
+  summary_en: Damascus's iconic panoramic overlook above the city lights, frequented in the evening by families and locals
+    for tea, coffee, and cooler mountain breezes.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mount_Qasioun
+  - https://travel2syria.sy/en/dining
+  source_attribution: Wikipedia CC BY-SA 4.0; Discover Syria
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAM-EC-007
+  name_ar: منطقة مقاهي المالكي العصرية
+  name_en: Al-Malki Contemporary Coffee District
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5245
+  lon: 36.274
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - upscale
+  - calm
+  - shaded
+  - modern
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 09:00-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: يقع الحي قرب حديقة المدفع وساحة الأمويين؛ تتوفر سيارات الأجرة على المحاور الرئيسية المحيطة
+    طوال المساء.
+  safe_return_transit_note_en: Located near Al-Midfa Park and Umayyad Square, with licensed taxis circulating along the surrounding
+    main avenues throughout the evening.
+  contextual_header_ar: ممر مقاهي قهوة مختصة في حي المالكي بمحافظة دمشق ضمن النطاق الدمشقي. هذا الموقع حي سكني راقٍ يضم مقاهٍ
+    هادئة وحدائق صغيرة وجلسات عائلية مسائية، وليس فندقاً أو مستشفى أو محطة نقل بين المدن.
+  contextual_header_en: Specialty coffee corridor in Al-Malki neighborhood, Damascus Governorate, Damascene region cluster.
+    This is a leafy residential quarter hosting quiet modern cafés, small parks, and family evening seating; it is not a hotel,
+    hospital, or intercity transit station.
+  summary_ar: حي هادئ ومشجر غرب دمشق يضم مقاهٍ راقية ومتاجر قهوة مختصة وجلسات مناسبة للعائلات والاجتماعات المسائية غير الصاخبة.
+  summary_en: A calm, leafy western Damascus neighborhood offering refined cafés, specialty coffee roasters, and family-suited
+    seating for relaxed evening gatherings.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Damascus
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RFD-EC-001
+  name_ar: مطل وممشى بلودان الجبلي المسائي
+  name_en: Bloudan Highland Overlook & Summer Promenade
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.7261
+  lon: 36.1369
+  record_subtype: evening_promenade
+  vibe:
+  - mountain
+  - cool_air
+  - panoramic
+  - summer_escape
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 10:00-01:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تقع بلودان على ارتفاع 1500 متر فوق سهل الزبداني؛ يُنصح بحجز مركبة عودة مسبقاً وتجنب القيادة
+    المتأخرة شتاءً عند تراكم الثلوج أو الضباب.
+  safe_return_transit_note_en: Located 1,500 m above the Zabadani plain; pre-arrange return transport and avoid late winter
+    descents when snow or thick fog affects the winding mountain road.
+  contextual_header_ar: ممشى مسائي ومطل جبلي في بلدة بلودان بمحافظة ريف دمشق ضمن النطاق الدمشقي. هذا الموقع وجهة تنزه صيفية
+    ومقاهٍ مطلة على سهل الزبداني، وليس فندقاً أو مستشفى أو محطة تزلج رسمية أو مدينة سكنية كبرى.
+  contextual_header_en: Highland evening promenade in Bloudan, Rif Dimashq Governorate, Damascene region cluster. This is
+    a cool mountain overlook town with café terraces facing the Zabadani plain; it is not a hotel, hospital, official ski
+    resort, or major urban center.
+  summary_ar: مصيف جبلي شهير يبعد نحو 51 كم عن دمشق، يقصده الزوار في أمسيات الصيف للاستمتاع بالهواء البارد والإطلالات الواسعة
+    على سهل الزبداني وبساتين اللوز.
+  summary_en: A classic highland retreat about 51 km northwest of Damascus, drawing summer evening visitors for crisp air,
+    terraced café views, and panoramas over the Zabadani plain.
+  source_urls:
+  - https://comesyria.com/en/places/bloudan
+  - https://www.openstreetmap.org/
+  source_attribution: ComeSyria; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RFD-EC-002
+  name_ar: منتزهات سهل الزبداني وبساتين العائلات
+  name_en: Zabadani Plain Orchard & Family Café Zone
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.7244
+  lon: 36.0989
+  record_subtype: family_park
+  vibe:
+  - nature
+  - orchards
+  - family
+  - open_air
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-23:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تصل حافلات النقل الصغيرة وسيارات الأجرة بين الزبداني ودمشق نهاراً؛ في الأمسيات يُفضّل ترتيب
+    سيارة خاصة للعودة.
+  safe_return_transit_note_en: Minibuses and shared taxis connect Zabadani with Damascus during daytime hours; arrange a private
+    car or return taxi in advance for late evening departures.
+  contextual_header_ar: منتزه عائلي ومقاهي بساتين في مدينة الزبداني بمحافظة ريف دمشق ضمن النطاق الدمشقي. هذا الموقع نطاق زراعي
+    ترفيهي مفتوح ومقاهٍ عائلية بين بساتين التفاح والكرز، وليس فندقاً أو مستشفى أو محمية مغلقة.
+  contextual_header_en: Family park and orchard café zone in Zabadani, Rif Dimashq Governorate, Damascene region cluster.
+    This is an open-air valley setting with family seating among fruit orchards; it is not a hotel, hospital, or enclosed
+    wildlife sanctuary.
+  summary_ar: مساحات تنزه طبيعية وجلسات شاي وقهوة عائلية وسط بساتين سهل الزبداني، مثالية للرحلات العائلية في الربيع وأمسيات
+    الصيف المعتدلة.
+  summary_en: Scenic valley picnic spots and casual family café gardens set among Zabadani's apple orchards, ideal for spring
+    afternoons and mild summer evenings.
+  source_urls:
+  - https://comesyria.com/en/places/bloudan
+  - https://en.wikipedia.org/wiki/Zabadani
+  source_attribution: ComeSyria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RFD-EC-003
+  name_ar: شرفات مقاهي معلولا التراثية
+  name_en: Maaloula Heritage Cliffside Café Terraces
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.8453
+  lon: 36.5478
+  record_subtype: heritage_cafe
+  vibe:
+  - historic
+  - cliffside
+  - quiet
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-21:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: محدودية النقل العام مساءً؛ يُنصح بالعودة إلى دمشق عبر سيارة مرتبة مسبقاً أو تاكسي من الساحة
+    السفلية قبل حلول الظلام التام.
+  safe_return_transit_note_en: Public transit is sparse after dusk; return to Damascus by pre-arranged car or licensed taxi
+    from the lower town square before late evening.
+  contextual_header_ar: مقاهٍ تراثية على الجرف الصخري في بلدة معلولا بمحافظة ريف دمشق ضمن النطاق الدمشقي. هذا الموقع تراسات
+    ضيافة ومقاهٍ شعبية تطل على البيوت الجبلية التاريخية، وليس فندقاً أو مستشفى أو محطة نقل عام.
+  contextual_header_en: Heritage cliffside café terraces in Maaloula, Rif Dimashq Governorate, Damascene region cluster. This
+    is a historic hillside village zone with traditional tea and coffee seating overlooking rock-cut cliffs; it is not a hotel,
+    hospital, or transit station.
+  summary_ar: جلسات قهوة وشاي تراثية تطل على البيوت المدرجة والفج الصخري الشهير في معلولا، مناسبة لعصر هادئ قبل الغروب ضمن
+    أجواء عائلية محافظة.
+  summary_en: Traditional tea and coffee terraces overlooking Maaloula's stepped village houses and famed gorge, well suited
+    to a peaceful late-afternoon family stop.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ma%27loula
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RFD-EC-004
+  name_ar: ساحة وممشى صيدنايا المسائي
+  name_en: Saidnaya Highland Square & Evening Walk
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.6947
+  lon: 36.3733
+  record_subtype: evening_promenade
+  vibe:
+  - mountain
+  - traditional
+  - family
+  - breeze
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 10:00-23:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: ترتبط صيدنايا بطريق سريع نحو دمشق؛ تتوفر سيارات الأجرة قرب الساحة الرئيسية، ويُفضّل الترتيب
+    المسبق للعودة في وقت متأخر.
+  safe_return_transit_note_en: Connected by paved highway to Damascus; taxis wait near the central square, though late-night
+    returns are best arranged in advance.
+  contextual_header_ar: ممشى مسائي في ساحة بلدة صيدنايا الجبلية بمحافظة ريف دمشق ضمن النطاق الدمشقي. هذا الموقع منطقة تنزه
+    محلية ومقاهٍ عائلية ومحال حلويات تقليدية، وليس فندقاً أو مستشفى أو محطة حافلات دولية.
+  contextual_header_en: Evening promenade in Saidnaya town square, Rif Dimashq Governorate, Damascene region cluster. This
+    is a highland public walking area with family cafés and traditional sweet shops; it is not a hotel, hospital, or international
+    bus station.
+  summary_ar: ساحة بلدة مرتفعة تشتهر بهوائها المعتدل صيفاً ومحلات القهوة والحلويات والمطلات الجبلية القريبة من دمشق.
+  summary_en: An elevated town square known for mild summer breezes, casual coffee and pastry shops, and mountain views within
+    easy reach of Damascus.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Saidnaya
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RFD-EC-005
+  name_ar: ممر مقاهي جرمانا والساحة الرئيسية
+  name_en: Jaramana Main Square & Youth Coffee Corridor
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.4922
+  lon: 36.3456
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - lively
+  - budget_friendly
+  - youth
+  - urban
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-01:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: حركة نقل نشطة جداً بين جرمانا ووسط دمشق عبر السرافيس وسيارات الأجرة حتى ساعات متأخرة من المساء.
+  safe_return_transit_note_en: Frequent shared minibuses and taxis run between Jaramana and central Damascus along the main
+    boulevard late into the evening.
+  contextual_header_ar: ممر مقاهي قهوة مختصة وعصرية في مدينة جرمانا بمحافظة ريف دمشق ضمن النطاق الدمشقي. هذا الموقع شارع حضري
+    مزدحم بالمقاهي الشبابية والعائلية ومحال العصائر والحلويات، وليس فندقاً أو مستشفى أو محطة قطار.
+  contextual_header_en: Specialty coffee corridor in Jaramana city, Rif Dimashq Governorate, Damascene region cluster. This
+    is a dense urban strip of youth and family cafés, juice bars, and sweet shops; it is not a hotel, hospital, or railway
+    station.
+  summary_ar: مركز اجتماعي صاخب جنوب شرق دمشق بأسعار مناسبة، تتنافس فيه المقاهي الحديثة ومتاجر الحلويات على خدمة الشباب والعائلات
+    ليلاً.
+  summary_en: A vibrant, budget-friendly urban hub southeast of Damascus packed with modern cafés and dessert spots serving
+    families and students well into the night.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jaramana
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: ALP-EC-001
+  name_ar: ممر القهوة المختصة والأمسيات في العزيزية
+  name_en: Al-Aziziyah Specialty Coffee & Evening Corridor
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2089
+  lon: 37.1472
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - modern
+  - social
+  - lively
+  - coffee_bar
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 09:00-01:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تقع العزيزية في قلب حلب الحديثة قرب الحديقة العامة وساحة سعد الله الجابري؛ تتوفر سيارات الأجرة
+    بسهولة طوال المساء.
+  safe_return_transit_note_en: Located in central modern Aleppo next to the Public Park and Saadallah al-Jabiri Square, with
+    taxis readily available throughout the evening.
+  contextual_header_ar: ممر مقاهي قهوة مختصة في حي العزيزية بمحافظة حلب ضمن النطاق الحلبي. هذا الموقع قلب اجتماعي حضري يضم
+    مقاهي حديثة وجلسات مسائية للعائلات والشباب، وليس فندقاً أو مستشفى أو محطة نقل إقليمية أو دائرة رسمية.
+  contextual_header_en: Specialty coffee corridor in Al-Aziziyah quarter, Aleppo Governorate, Aleppine region cluster. This
+    is modern Aleppo's central social café strip with specialty espresso bars and evening seating for families; it is not
+    a hotel, hospital, regional terminal, or government office.
+  summary_ar: القلب الاجتماعي الحديث لمدينة حلب وأكثر أحيائها ازدحاماً بالمقاهي العصرية وبارات القهوة المختصة المناسبة للأمسيات
+    الطويلة والعائلات.
+  summary_en: Modern Aleppo's primary social heart, concentrating specialty coffee bars and lively evening cafés popular for
+    group meetups and family outings.
+  source_urls:
+  - https://travel963.com/en/aleppo-best-cafes-guide/
+  - https://en.wikipedia.org/wiki/Aziziyah,_Aleppo
+  source_attribution: Travel963; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: ALP-EC-002
+  name_ar: حي الجديدة ومقاهي الباحات التراثية
+  name_en: Al-Jdeideh Heritage Courtyard Café Quarter
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2067
+  lon: 37.1575
+  record_subtype: heritage_cafe
+  vibe:
+  - historic
+  - stone_architecture
+  - courtyard
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 11:00-00:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: أزقة الجديدة للمشاة غالباً؛ يُفضّل الخروج إلى الشارع المحيط بباب الفرج أو ساحة فرحات لاستقلال
+    تاكسي مرخص مساءً.
+  safe_return_transit_note_en: Inner lanes of Al-Jdeideh are largely pedestrian; step out to the perimeter streets near Bab
+    al-Faraj or Farhat Square for licensed evening taxis.
+  contextual_header_ar: مقاهٍ تراثية في حي الجديدة التاريخي بمحافظة حلب ضمن النطاق الحلبي. هذا الموقع حي أثري يضم بيوتاً حجرية
+    وباحات مقاهٍ مرممة ومقاهي ضيافة، وليس فندقاً أو مستشفى أو سوق جملة أو منشأة صناعية.
+  contextual_header_en: Heritage café quarter in historic Al-Jdeideh, Aleppo Governorate, Aleppine region cluster. This is
+    a carved-stone old quarter featuring restored courtyard cafés and cultural gathering houses; it is not a hotel, hospital,
+    wholesale market, or industrial facility.
+  summary_ar: أزقة حجرية منحوتة تاريخياً تحتضن مقاهي باحات حلبية تقليدية تقدم القهوة والضيافة في أجواء هادئة تعكس العمارة
+    المملوكية والعثمانية.
+  summary_en: Historic carved-stone lanes housing restored courtyard cafés where visitors enjoy traditional coffee and warm
+    hospitality amid classic Mamluk and Ottoman architecture.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Jdayde
+  - https://travel963.com/en/aleppo-best-cafes-guide/
+  source_attribution: Wikipedia CC BY-SA 4.0; Travel963
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: ALP-EC-003
+  name_ar: حديقة حلب العامة وضفاف نهر قويق
+  name_en: Aleppo Public Park & Queiq Riverside Family Zone
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2094
+  lon: 37.1436
+  record_subtype: family_park
+  vibe:
+  - green_space
+  - historic_park
+  - fountains
+  - family
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:00-21:00
+  best_time_of_day:
+  - early_bird
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: البوابات الرئيسية تفتح على ساحة سعد الله الجابري وشارعي مجد الدين الجابري وكامل الغزي، حيث
+    تتوفر سيارات الأجرة والنقل الداخلي باستمرار.
+  safe_return_transit_note_en: Main gates open directly onto Saadallah al-Jabiri Square, Majd al-Din al-Jabiri Street, and
+    Kamel al-Ghazzi Street with continuous taxi access.
+  contextual_header_ar: حديقة عامة عائلية بين الجميلية والعزيزية بمحافظة حلب ضمن النطاق الحلبي. هذا الموقع حديقة حضرية مفتوحة
+    تبلغ مساحتها 17 هكتاراً وتضم نوافير ومجرى نهر قويق، وليس فندقاً أو مستشفى أو محمية برية أو حديقة حيوان.
+  contextual_header_en: Public family park between Jamiliyah and Aziziyah, Aleppo Governorate, Aleppine region cluster. This
+    is a 17-hectare hexagonal civic park with fountains, sculptures, and the open Queiq River channel; it is not a hotel,
+    hospital, wildlife reserve, or zoo.
+  summary_ar: أُنشئت عام 1949 على مساحة 17 هكتاراً، وتضم نوافير راقصة ومنحوتات لفنانين سوريين ومجرى نهر قويق، وتعد المتنزه
+    العائلي الأبرز في وسط حلب.
+  summary_en: Laid out in 1949 across 17 hectares, Aleppo's landmark civic park features central fountains, Syrian sculptures,
+    and the open Queiq River channel for weekend family strolls.
+  source_urls:
+  - https://comesyria.com/en/places/aleppo-public-park
+  - https://en.wikipedia.org/wiki/Public_Park_of_Aleppo
+  source_attribution: ComeSyria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: ALP-EC-004
+  name_ar: ساحة وممشى محيط قلعة حلب
+  name_en: Citadel of Aleppo Square & Opposite Café Promenade
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1986
+  lon: 37.1625
+  record_subtype: evening_promenade
+  vibe:
+  - iconic_view
+  - historic
+  - sunset
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 08:00-01:30
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة عند المدخل المحيط بساحة القلعة والشارع المتجه نحو باب الفرج وساحة سعد الله
+    الجابري.
+  safe_return_transit_note_en: Taxis circulate along the perimeter roadway facing the Citadel entrance, heading west toward
+    Bab al-Faraj and Saadallah al-Jabiri Square.
+  contextual_header_ar: ممشى مسائي وساحة مقاهٍ مطلة على قلعة حلب بمحافظة حلب ضمن النطاق الحلبي. هذا الموقع واجهة عامة وشرفات
+    مقاهٍ مقابلة للقلعة الأثرية للتنزه والتصوير ليلاً، وليس فندقاً أو مستشفى أو محطة حافلات.
+  contextual_header_en: Evening promenade facing the Citadel of Aleppo, Aleppo Governorate, Aleppine region cluster. This
+    is a public pedestrian plaza and café row overlooking the illuminated medieval fortress; it is not a hotel, hospital,
+    or bus terminal.
+  summary_ar: أحد أجمل مشاهد المساء في سوريا، حيث تضيء الأنوار واجهة القلعة المقابلة لسلسلة من المقاهي الشعبية والتراثية المفتوحة
+    حتى وقت متأخر.
+  summary_en: One of Syria's most iconic evening panoramas, lined with cafés directly facing the illuminated stone ramparts
+    and bridge of the Citadel of Aleppo.
+  source_urls:
+  - https://travel963.com/en/aleppo-best-cafes-guide/
+  - https://en.wikipedia.org/wiki/Citadel_of_Aleppo
+  source_attribution: Travel963; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: ALP-EC-005
+  name_ar: شريط مقاهي الفرقان وموكامبو الحديثة
+  name_en: Al-Furqan & Mokambo Specialty Coffee Bar Strip
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2102
+  lon: 37.1195
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - laptop_friendly
+  - modern
+  - student_hub
+  - co_working
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 08:30-00:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: قريبة من حرم جامعة حلب؛ تتوفر وسائل النقل الداخلي وسيارات الأجرة بانتظام على المحاور الرئيسية
+    في الفرقان.
+  safe_return_transit_note_en: Close to Aleppo University, with regular urban minibuses and licensed taxis running along the
+    main Al-Furqan and Mokambo roundabouts.
+  contextual_header_ar: ممر مقاهي قهوة مختصة وعمل مشترك في حيي الفرقان وموكامبو بمحافظة حلب ضمن النطاق الحلبي. هذا الموقع
+    نطاق جامعي وحضري حديث مخصص للمقاهي الدراسية والجلسات الهادئة، وليس فندقاً أو مستشفى أو قاعة محاضرات رسمية.
+  contextual_header_en: Specialty coffee corridor in Al-Furqan and Mokambo districts, Aleppo Governorate, Aleppine region
+    cluster. This is a contemporary university-area strip known for work-friendly espresso bars and quiet study cafés; it
+    is not a hotel, hospital, or official campus hall.
+  summary_ar: وجهة الطلاب والعمل عن بُعد الأولى في حلب، تضم مقاهي ذات إنترنت مستقر وأقسام هادئة خالية من التدخين قرب دوار
+    موكامبو والفرقان.
+  summary_en: Aleppo's go-to zone for students and remote workers, grouping modern coffee bars with reliable internet and
+    smoke-free seating around Mokambo and Al-Furqan.
+  source_urls:
+  - https://travel963.com/en/aleppo-best-cafes-guide/
+  - https://www.openstreetmap.org/
+  source_attribution: Travel963; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: ALP-EC-006
+  name_ar: ممشى ساحة سعد الله الجابري المسائي
+  name_en: Saadallah al-Jabiri Square Evening Promenade
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2052
+  lon: 37.1458
+  record_subtype: evening_promenade
+  vibe:
+  - civic_square
+  - central
+  - social
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:00-00:00
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: العقدة المركزية للمواصلات في وسط حلب، ما يجعل الحصول على سيارة أجرة أو وسيلة نقل داخلية سهلاً
+    في معظم أوقات المساء.
+  safe_return_transit_note_en: Central transit nexus of Aleppo, making taxis and local public transit easy to find across
+    most evening hours.
+  contextual_header_ar: ممشى وساحة عامة مركزية في ساحة سعد الله الجابري بمحافظة حلب ضمن النطاق الحلبي. هذا الموقع ميدان مدني
+    مفتوح جنوب الحديقة العامة للتجمع العائلي والتمشية المسائية، وليس فندقاً أو مستشفى أو محطة قطار.
+  contextual_header_en: Central civic evening promenade at Saadallah al-Jabiri Square, Aleppo Governorate, Aleppine region
+    cluster. This is an open public square bordering the south side of Aleppo Public Park; it is not a hotel, hospital, or
+    railway station.
+  summary_ar: الساحة العامة الرئيسية في وسط حلب، تجاور الحديقة العامة والعزيزية وتشكل نقطة انطلاق مثالية لتمشية مسائية بين
+    المقاهي القريبة.
+  summary_en: Aleppo's central civic square bordering the Public Park and Aziziyah, offering a spacious meeting point and
+    evening walking connector to nearby cafés.
+  source_urls:
+  - https://comesyria.com/en/places/aleppo-public-park
+  - https://en.wikipedia.org/wiki/Saadallah_al-Jabiri_Square
+  source_attribution: ComeSyria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: IDL-EC-001
+  name_ar: كورنيش إدلب ومنتزه السلام العائلي
+  name_en: Idlib Corniche & Al-Salam Family Park
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.915
+  lon: 36.625
+  record_subtype: family_park
+  vibe:
+  - family
+  - green_space
+  - open_air
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 08:00-23:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة والدراجات التشاركية داخل مدينة إدلب وعلى طريق الكورنيش حتى ساعات المساء.
+  safe_return_transit_note_en: Local taxis operate regularly inside Idlib city and along the Corniche ring road into the evening
+    hours.
+  contextual_header_ar: حديقة عائلية ومنتزه عام على كورنيش مدينة إدلب بمحافظة إدلب ضمن النطاق الحلبي. هذا الموقع مساحة خضراء
+    عامة وممرات مشي وجلسات عائلية مفتوحة، وليس فندقاً أو مستشفى أو محطة حافلات إقليمية أو مجمعاً تجارياً.
+  contextual_header_en: Public family park along the Idlib Corniche, Idlib Governorate, Aleppine region cluster. This is an
+    open green recreation area and walking park with family seating; it is not a hotel, hospital, regional bus terminal, or
+    shopping mall.
+  summary_ar: متنفس أخضر وعائلي معروف على محور كورنيش إدلب، يضم جلسات خارجية ومساحات لعب ومناطق مفتوحة خالية من دخان الصالات
+    المغلقة.
+  summary_en: A popular family green space on Idlib's Corniche corridor offering open-air seating, shaded walking areas, and
+    smoke-free recreation away from indoor lounges.
+  source_urls:
+  - https://syrlista.com/en/listing/enjoy-coffee/
+  - https://www.openstreetmap.org/
+  source_attribution: Syrlista; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: IDL-EC-002
+  name_ar: شريط مقاهي الكورنيش الالتفافي في إدلب
+  name_en: Idlib Bypass Corniche Coffee Strip
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.912
+  lon: 36.6215
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - modern
+  - family_seating
+  - casual
+  - lively
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-00:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: سهولة الوصول بسيارة الأجرة من وسط المدينة؛ يُنصح باستخدام المحاور المضاءة عند المغادرة بعد
+    منتصف الليل.
+  safe_return_transit_note_en: Easy taxi reach from central Idlib and main bypass roundabouts; stick to well-lit arterial
+    avenues when departing late.
+  contextual_header_ar: ممر مقاهي قهوة مختصة وعائلية على الكورنيش الالتفافي في مدينة إدلب بمحافظة إدلب ضمن النطاق الحلبي.
+    هذا الموقع شارع مقاهٍ عصرية ومحال حلويات واستراحات مسائية، وليس فندقاً أو مستشفى أو محطة وقود.
+  contextual_header_en: Specialty coffee corridor along the Idlib bypass corniche, Idlib Governorate, Aleppine region cluster.
+    This is a modern row of casual cafés, dessert shops, and family lounges; it is not a hotel, hospital, or fuel station.
+  summary_ar: تجمع متنامٍ للمقاهي الحديثة والعائلية على أطراف كورنيش إدلب، يوفر خيارات قهوة وحلويات ومشروبات باردة بأقسام
+    خاصة للعائلات.
+  summary_en: A growing cluster of contemporary cafés and dessert lounges along Idlib's bypass corniche, featuring dedicated
+    family sections and outdoor evening seating.
+  source_urls:
+  - https://syrlista.com/en/listing/enjoy-coffee/
+  - https://www.theglobetrottingdetective.com/things-to-do-in-idlib-syria/
+  source_attribution: Syrlista; The Globetrotting Detective
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: IDL-EC-003
+  name_ar: ممشى ومقاهي وسط مدينة سلقين المسائي
+  name_en: Salqin Downtown Evening Café Promenade
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.1389
+  lon: 36.4536
+  record_subtype: evening_promenade
+  vibe:
+  - town_center
+  - sweets
+  - local
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-23:30
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تعمل سيارات الأجرة المحلية داخل البلدة وعلى الطريق الرئيسي المؤدي إلى إدلب؛ يُفضّل ترتيب سيارة
+    خاصة للعودة ليلاً خارج البلدة.
+  safe_return_transit_note_en: Local taxis serve central Salqin during daytime and early evening; arrange a private car in
+    advance for inter-town night travel toward Idlib.
+  contextual_header_ar: ممشى مسائي ومقاهي في وسط بلدة سلقين بمحافظة إدلب ضمن النطاق الحلبي. هذا الموقع شارع اجتماعي محلي للمثلجات
+    والقهوة والتمشية العائلية، وليس فندقاً أو مستشفى أو معبراً حدودياً.
+  contextual_header_en: Evening promenade in downtown Salqin, Idlib Governorate, Aleppine region cluster. This is a lively
+    local main street lined with coffee shops and ice-cream parlors for families; it is not a hotel, hospital, or border crossing.
+  summary_ar: أجواء مسائية محلية هادئة في بلدة سلقين الخضراء غرب إدلب، تشتهر بمقاهيها الشعبية ومحلات المثلجات والحلويات القريبة
+    من بساتين الزيتون.
+  summary_en: A relaxed small-town evening strip in Salqin, western Idlib, known for neighborhood cafés, ice-cream stops,
+    and olive-grove mountain air.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salqin
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: LAT-EC-001
+  name_ar: الكورنيش الجنوبي العائلي في اللاذقية
+  name_en: Latakia Southern Corniche Family Promenade
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5142
+  lon: 35.7785
+  record_subtype: evening_promenade
+  vibe:
+  - seafront
+  - sunset
+  - breeze
+  - family
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  - mid
+  time_window: 07:00-01:30
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: شارع الكورنيش رئيسي ومضاء وتنشط فيه سيارات الأجرة والسرافيس حتى وقت متأخر، خاصة في موسم الصيف.
+  safe_return_transit_note_en: A well-lit primary seafront avenue served continuously by licensed taxis and minibuses, especially
+    late during summer evenings.
+  contextual_header_ar: ممشى كورنيش بحري مسائي على الكورنيش الجنوبي بمحافظة اللاذقية ضمن النطاق الساحلي. هذا الموقع واجهة
+    بحرية عامة للمشاة والعائلات والأكشاك والمقاهي المطلة على البحر، وليس فندقاً أو مستشفى أو ميناء شحن.
+  contextual_header_en: Seafront evening promenade along the Southern Corniche, Latakia Governorate, Coastal region cluster.
+    This is a public Mediterranean walkway with family kiosks and seaside cafés; it is not a hotel, hospital, or commercial
+    cargo port.
+  summary_ar: أشهر ممشى بحري في اللاذقية وقت الغروب، يمتد بمحاذاة البحر وتصطف عليه المقاهي والأكشاك الموسمية والساحات المفتوحة
+    للعائلات.
+  summary_en: Latakia's flagship sunset seafront promenade, lined with family cafés, seasonal kiosks, and open terraces right
+    along the Mediterranean water.
+  source_urls:
+  - https://lattakia.net/en/blog/latakia-restaurants-guide
+  - https://bytnaa.com/en/blog/syrian-coast-latakia-tartus
+  source_attribution: Lattakia Network; Bytnaa
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: LAT-EC-002
+  name_ar: شريط مقاهي الكورنيش الغربي ومحيط الميناء
+  name_en: Latakia Western Corniche Harbor Café Strip
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5236
+  lon: 35.7712
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - harbor_view
+  - lively
+  - evening_coffee
+  - juice_bars
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-01:00
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: متصل مباشرة بوسط المدينة وساحة الشيخ ضاهر؛ تتوفر سيارات الأجرة على مدار المساء.
+  safe_return_transit_note_en: Connected directly to central Latakia and Sheikh Daher Square, with licensed taxis readily
+    available throughout the evening.
+  contextual_header_ar: ممر مقاهي قهوة ومشروبات مسائية على الكورنيش الغربي بمحافظة اللاذقية ضمن النطاق الساحلي. هذا الموقع
+    صف مقاهٍ ومحال عصائر طازجة تطل على الميناء والسفن، وليس فندقاً أو مستشفى أو محطة جمارك.
+  contextual_header_en: Coffee corridor along Latakia's Western Corniche, Latakia Governorate, Coastal region cluster. This
+    is a lively harbor-facing strip of cafés and fresh-juice shops overlooking the ships; it is not a hotel, hospital, or
+    customs office.
+  summary_ar: شمال الكورنيش الجنوبي، يُعد محوراً مثالياً لقهوة المساء والعصائر الطازجة مع إطلالة مباشرة على السفن والميناء
+    وأنسام البحر.
+  summary_en: Just north of the Southern Corniche, an easygoing evening strip favored for light coffee, fresh juice, and open
+    harbor views.
+  source_urls:
+  - https://lattakia.net/en/blog/latakia-restaurants-guide
+  - https://www.openstreetmap.org/
+  source_attribution: Lattakia Network; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: LAT-EC-003
+  name_ar: حي الصليبة ومقاهي محيط الشيخ ضاهر التراثية
+  name_en: Al-Saliba & Sheikh Daher Heritage Café Quarter
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5189
+  lon: 35.7834
+  record_subtype: heritage_cafe
+  vibe:
+  - historic
+  - traditional
+  - sweets
+  - old_town
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 08:00-23:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: منطقة مشاة مركزية؛ تتركز سيارات الأجرة والحافلات الصغيرة عند ساحة الشيخ ضاهر القريبة.
+  safe_return_transit_note_en: Walkable old-city core; licensed taxis and urban minibuses gather around neighboring Sheikh
+    Daher Square.
+  contextual_header_ar: حي مقاهٍ وحلويات تراثية في الصليبة وقرب الشيخ ضاهر بمحافظة اللاذقية ضمن النطاق الساحلي. هذا الموقع
+    قطاع أسواق قديمة ومقاهٍ شعبية ومحلات حلويات تقليدية، وليس فندقاً أو مستشفى أو محطة قطار.
+  contextual_header_en: Heritage café quarter in Al-Saliba near Sheikh Daher, Latakia Governorate, Coastal region cluster.
+    This is Latakia's oldest market district with traditional coffee spots and sweet shops; it is not a hotel, hospital, or
+    railway station.
+  summary_ar: أقدم أحياء اللاذقية، يجمع بين الأسواق التقليدية ومحال الحلويات في سوق العنابة والمقاهي الشعبية القريبة من قوس
+    النصر الروماني.
+  summary_en: Latakia's oldest quarter combining traditional bazaars, Souq al-Annaba sweet shops, and casual neighborhood
+    coffee stops steps from the Roman Arch.
+  source_urls:
+  - https://lattakia.net/en/blog/latakia-restaurants-guide
+  - https://en.wikipedia.org/wiki/Latakia
+  source_attribution: Lattakia Network; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: LAT-EC-004
+  name_ar: كورنيش جبلة البحري ومحيط المدرج الروماني
+  name_en: Jableh Corniche & Roman Theatre Adjacent Walk
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.3622
+  lon: 35.925
+  record_subtype: evening_promenade
+  vibe:
+  - coastal_town
+  - harbor
+  - sunset
+  - relaxed
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 08:00-00:00
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تعمل السرافيس بين جبلة واللاذقية نهاراً؛ في ساعات المساء المتأخرة يُفضّل الاعتماد على تاكسي
+    خاص عبر الطريق الساحلي.
+  safe_return_transit_note_en: Minibuses link Jableh with Latakia by day; for late-evening returns use a licensed taxi along
+    the coastal highway.
+  contextual_header_ar: ممشى كورنيش بحري مسائي في مدينة جبلة بمحافظة اللاذقية ضمن النطاق الساحلي. هذا الموقع واجهة بحرية صغيرة
+    قرب ميناء الصيد والمدرج الروماني للتمشية العائلية، وليس فندقاً أو مستشفى أو محطة عبّارات دولية.
+  contextual_header_en: Evening seafront promenade in Jableh, Latakia Governorate, Coastal region cluster. This is a relaxed
+    coastal town walkway connecting the fishing harbor and Roman Theatre area; it is not a hotel, hospital, or international
+    ferry port.
+  summary_ar: كورنيش هادئ يجمع بين نسيم البحر وقوارب الصيد والقرب من المدرج الروماني والأسواق القديمة في مدينة جبلة الساحلية.
+  summary_en: A charming small-town coastal promenade blending fishing-harbor views, evening sea breezes, and proximity to
+    Jableh's Roman Theatre and old souq.
+  source_urls:
+  - https://comesyria.com/en/guides/a-week-on-the-syrian-coast
+  - https://en.wikipedia.org/wiki/Jableh
+  source_attribution: ComeSyria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: TAR-EC-001
+  name_ar: كورنيش طرطوس البحري وممشى البوليفارد
+  name_en: Tartus Seafront Corniche & Boulevard Promenade
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8897
+  lon: 35.8819
+  record_subtype: evening_promenade
+  vibe:
+  - seafront
+  - family
+  - sunset
+  - breeze
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  - mid
+  time_window: 07:00-01:30
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: مضاء ومزدحم عائلياً حتى ساعات متأخرة من الصيف؛ سيارات الأجرة متوفرة بسهولة على امتداد الكورنيش.
+  safe_return_transit_note_en: Well-lit and heavily frequented by families late into summer evenings; licensed taxis circulate
+    continuously along the boulevard.
+  contextual_header_ar: ممشى كورنيش بحري مسائي في مدينة طرطوس بمحافظة طرطوس ضمن النطاق الساحلي. هذا الموقع واجهة بحرية مفتوحة
+    للمشاة والعائلات ومقاهي البحر قبالة جزيرة أرواد، وليس فندقاً أو مستشفى أو محطة شحن.
+  contextual_header_en: Seafront evening promenade in Tartus city, Tartus Governorate, Coastal region cluster. This is a wide
+    public Mediterranean boulevard with family cafés facing Arwad Island offshore; it is not a hotel, hospital, or cargo terminal.
+  summary_ar: أجمل واجهة بحرية للتنزه العائلي المسائي في طرطوس، تطل مباشرة على أفق البحر وجزيرة أرواد وتصطف عليها المقاهي
+    والاستراحات.
+  summary_en: Tartus's signature evening seafront boulevard, lined with family cafés and walking lanes looking straight across
+    the water toward Arwad Island.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tartus
+  - https://travelinsighter.com/how-to-spend-one-day-in-tartus-syria/
+  source_attribution: Wikipedia CC BY-SA 4.0; Travel Insighter
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: TAR-EC-002
+  name_ar: مقاهي الواجهة البحرية التراثية في جزيرة أرواد
+  name_en: Arwad Island Waterfront Heritage Cafés
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8561
+  lon: 35.8589
+  record_subtype: heritage_cafe
+  vibe:
+  - island
+  - historic
+  - car_free
+  - waterfront
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-21:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: جزيرة أرواد تابعة لمحافظة طرطوس (وليست اللاذقية). الوصول بقوارب الركاب من مرفأ طرطوس في نحو
+    15–20 دقيقة؛ تأكد من موعد آخر قارب عودة عند الصعود.
+  safe_return_transit_note_en: Arwad belongs to Tartus Governorate (NOT Latakia). Reached via 15–20 minute passenger boats
+    from Tartus harbor; confirm the final return boat time when boarding.
+  contextual_header_ar: مقاهٍ تراثية على واجهة جزيرة أرواد بمحافظة طرطوس (وليست اللاذقية) ضمن النطاق الساحلي. هذا الموقع مقاهٍ
+    شعبية مطلة على البحر داخل الجزيرة الوحيدة المأهولة في سوريا الخالية من السيارات، وليس فندقاً أو مستشفى.
+  contextual_header_en: Heritage waterfront cafés on Arwad Island, Tartus Governorate (NOT Latakia), Coastal region cluster.
+    This is a car-free historic island café strip in Syria's only inhabited island; it is not a hotel, hospital, or mainland
+    port terminal.
+  summary_ar: مقاهي شاي وقهوة تراثية تطل على القوارب الخشبية وأسوار الجزيرة الفينيقية القديمة في أرواد التابعة لمحافظة طرطوس،
+    مثالية لعصر بحري هادئ.
+  summary_en: Traditional sea-edge coffee and tea terraces on car-free Arwad Island (Tartus Governorate), beside wooden boatyards
+    and ancient Phoenician sea walls.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Arwad
+  - https://comesyria.com/en/guides/a-week-on-the-syrian-coast
+  source_attribution: Wikipedia CC BY-SA 4.0; ComeSyria
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: TAR-EC-003
+  name_ar: ممر مقاهي البلدة القديمة ومحيط كاتدرائية طرطوس
+  name_en: Tartus Old Town & Cathedral-Adjacent Coffee Corridor
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8906
+  lon: 35.8772
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - historic
+  - cozy
+  - walkable
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-23:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: منطقة مشاة صغيرة على مقربة من الكورنيش؛ تتوفر سيارات الأجرة على الشارع الرئيسي خارج الأسوار
+    القديمة.
+  safe_return_transit_note_en: Compact walkable old-town area just inland from the Corniche; licensed taxis operate along
+    the main avenue outside the old walls.
+  contextual_header_ar: ممر مقاهي قهوة مختصة في البلدة القديمة قرب كاتدرائية طرطوس بمحافظة طرطوس ضمن النطاق الساحلي. هذا الموقع
+    محيط تاريخي للمشاة والمقاهي الهادئة داخل أسوار القلعة الصليبية القديمة، وليس فندقاً أو مستشفى أو محطة حافلات.
+  contextual_header_en: Specialty coffee corridor in Tartus Old Town near the former cathedral, Tartus Governorate, Coastal
+    region cluster. This is a compact historic walking zone with cozy cafés; it is not a hotel, hospital, or bus station.
+  summary_ar: أزقة تاريخية هادئة ومقاهٍ عصرية وشعبية تبعد خطوات عن كاتدرائية سيدة طرطوس القديمة، مناسبة لاستراحة قهوة بعد
+    التجوال في البلدة.
+  summary_en: Quiet stone alleys with cozy contemporary and local cafés steps from the historic Cathedral of Our Lady of Tortosa,
+    ideal for an afternoon coffee break.
+  source_urls:
+  - https://comesyria.com/en/guides/a-week-on-the-syrian-coast
+  - https://en.wikipedia.org/wiki/Tartus
+  source_attribution: ComeSyria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: TAR-EC-004
+  name_ar: كورنيش وحديقة بانياس البحرية للعائلات
+  name_en: Baniyas Corniche Family Evening Zone
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.182
+  lon: 35.941
+  record_subtype: family_park
+  vibe:
+  - coastal_town
+  - family
+  - breeze
+  - open_air
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 08:00-00:00
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة المحلية وسط بانياس وعلى الطريق الساحلي الرابط بين طرطوس واللاذقية.
+  safe_return_transit_note_en: Local taxis serve central Baniyas and the coastal highway linking Tartus and Latakia.
+  contextual_header_ar: حديقة وكورنيش عائلي مسائي في مدينة بانياس بمحافظة طرطوس ضمن النطاق الساحلي. هذا الموقع متنزه ساحلي
+    مفتوح وجلسات عائلية مسائية قرب مرفأ الصيد، وليس فندقاً أو مستشفى أو منشأة نفطية.
+  contextual_header_en: Family park and coastal evening zone in Baniyas, Tartus Governorate, Coastal region cluster. This
+    is a public seafront recreation strip with casual family seating near the harbor; it is not a hotel, hospital, or industrial
+    energy facility.
+  summary_ar: واجهة بحرية عائلية هادئة في مدينة بانياس أسفل قلعة المرقب، يقصدها الأهالي والزوار للمشي المسائي وشرب القهوة
+    في الهواء البحري.
+  summary_en: A relaxed family waterfront park below Marqab Castle in Baniyas, popular for evening walks and casual open-air
+    coffee along the coast.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Baniyas
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HOM-EC-001
+  name_ar: ممر القهوة المختصة في الحمراء والدبلان
+  name_en: Al-Hamra & Al-Dablan Specialty Coffee Corridor
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7267
+  lon: 36.7056
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - lively
+  - modern
+  - social
+  - evening_coffee
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: يقع المحور في قلب حمص الحيوية؛ تتوفر سيارات الأجرة والنقل الداخلي بسهولة نحو الساحة المركزية
+    وبقية الأحياء.
+  safe_return_transit_note_en: Centrally located in active western Homs, with taxis and urban minibuses circulating easily
+    toward the main clock square and surrounding quarters.
+  contextual_header_ar: ممر مقاهي قهوة مختصة في حيي الحمراء والدبلان بمحافظة حمص ضمن النطاق الأوسط. هذا الموقع شارع تجاري
+    واجتماعي نابض بالمقاهي الحديثة والعائلية، وليس فندقاً أو مستشفى أو محطة حافلات إقليمية.
+  contextual_header_en: Specialty coffee corridor in Al-Hamra and Al-Dablan districts, Homs Governorate, Central region cluster.
+    This is Homs's lively modern café and shopping axis for families and youth; it is not a hotel, hospital, or intercity
+    bus terminal.
+  summary_ar: أشهر محور مقاهٍ وتسوق مسائي في مدينة حمص، يجمع بين القهوة المختصة والحلويات والعصائر في أجواء شبابية وعائلية
+    نشطة.
+  summary_en: Homs's primary evening café and strolling axis, pairing specialty coffee spots with pastry and juice bars in
+    a lively family-friendly atmosphere.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Homs
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HOM-EC-002
+  name_ar: حديقة ومنتزهات الغوطة العائلية في حمص
+  name_en: Al-Ghouta Public Park & Family Gardens
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7242
+  lon: 36.6968
+  record_subtype: family_park
+  vibe:
+  - green_space
+  - family
+  - smoke_free_air
+  - quiet
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:30-22:30
+  best_time_of_day:
+  - early_bird
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تقع في حي الغوطة المخدوم جيداً بالنقل الداخلي وسيارات الأجرة طوال اليوم وحتى منتصف المساء.
+  safe_return_transit_note_en: Located inside Al-Ghouta neighborhood, well served by local minibuses and licensed taxis throughout
+    the day and evening.
+  contextual_header_ar: حديقة عائلية عامة في حي الغوطة بمحافظة حمص ضمن النطاق الأوسط. هذا الموقع منتزه أخضر مفتوح للمشي وجلسات
+    العائلات في الهواء الطلق، وليس فندقاً أو مستشفى أو محطة قطار أو مجمعاً تجارياً.
+  contextual_header_en: Public family park in Al-Ghouta quarter, Homs Governorate, Central region cluster. This is an open-air
+    neighborhood garden for walking and family gatherings; it is not a hotel, hospital, railway station, or mall.
+  summary_ar: متنفس أخضر هادئ غرب وسط مدينة حمص، مناسب لنزهات العائلات والأطفال بعد العصر بعيداً عن صخب المقاهي المغلقة.
+  summary_en: A calm green space west of central Homs, ideal for afternoon family walks and open-air seating away from indoor
+    café smoke.
+  source_urls:
+  - https://www.cybo.com/SY-area-code/31_homs/cafes
+  - https://www.openstreetmap.org/
+  source_attribution: Cybo; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HOM-EC-003
+  name_ar: شارع الحضارة وممر المقاهي المسائية
+  name_en: Al-Hadarah Street Evening Café Strip
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7195
+  lon: 36.7185
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - youth
+  - university_vibe
+  - lively
+  - budget_friendly
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: قريب من محور جامعة حمص؛ تتوفر سيارات الأجرة والسرافيس بكثرة حتى المساء المتأخر.
+  safe_return_transit_note_en: Close to the university corridor; taxis and shared minibuses operate frequently into late evening.
+  contextual_header_ar: ممر مقاهي قهوة عصرية في شارع الحضارة بمحافظة حمص ضمن النطاق الأوسط. هذا الموقع شارع شبابي واجتماعي
+    يضم مقاهٍ وتراسات ومطاعم خفيفة، وليس فندقاً أو مستشفى أو محطة حافلات سفر.
+  contextual_header_en: Modern café corridor on Al-Hadarah Street, Homs Governorate, Central region cluster. This is a lively
+    university-adjacent strip with contemporary cafés and terraces; it is not a hotel, hospital, or intercity bus station.
+  summary_ar: شارع حيوي يرتاده طلاب الجامعة والعائلات في أمسيات حمص، يضم مقاهٍ حديثة وتراسات مفتوحة وأسعاراً مناسبة.
+  summary_en: A bustling evening avenue popular with students and families, featuring modern terrace cafés and budget-friendly
+    beverage menus.
+  source_urls:
+  - https://www.syriayp.com/category/Cafes/city:Homs
+  - https://www.openstreetmap.org/
+  source_attribution: SyriaYP; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HOM-EC-004
+  name_ar: مقاهي وشرفات مرمريتا التراثية في وادي النصارى
+  name_en: Wadi al-Nasara (Marmarita) Highland Café Promenade
+  governorate: Homs
+  region_cluster: central
+  lat: 34.8108
+  lon: 36.265
+  record_subtype: heritage_cafe
+  vibe:
+  - mountain
+  - heritage
+  - panoramic
+  - summer_escape
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - mid
+  - upscale
+  time_window: 10:00-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تقع على طريق جبلي غرب حمص؛ يُنصح بترتيب وسيلة نقل خاصة أو تاكسي عودة متفق عليه مسبقاً قبل الغروب.
+  safe_return_transit_note_en: Mountain road setting west of Homs; arrange private transport or a round-trip taxi before sunset
+    for comfortable night return.
+  contextual_header_ar: مقاهٍ وتراسات تراثية جبلية في بلدة مرمريتا بوادي النصارى بمحافظة حمص ضمن النطاق الأوسط. هذا الموقع
+    شرفات ضيافة ومقاهٍ جبلية قرب قلعة الحصن، وليس فندقاً أو مستشفى أو محطة نقل.
+  contextual_header_en: Heritage highland café promenade in Marmarita, Wadi al-Nasara, Homs Governorate, Central region cluster.
+    This is a hillside terrace café village near Krak des Chevaliers; it is not a hotel, hospital, or transit station.
+  summary_ar: وجهة أمسيات صيفية جبلية شهيرة في وادي النصارى، تجمع بين التراسات المطلة على الوديان الخضراء وجلسات القهوة العائلية
+    الهادئة.
+  summary_en: A celebrated highland evening getaway in Wadi al-Nasara offering panoramic green-valley terraces and relaxed
+    family café culture.
+  source_urls:
+  - https://travel2syria.sy/en/dining
+  - https://en.wikipedia.org/wiki/Marmarita
+  source_attribution: Discover Syria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HAM-EC-001
+  name_ar: ممشى نواعير العاصي المسائي في حماة
+  name_en: Orontes River Norias Evening Promenade
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1345
+  lon: 36.753
+  record_subtype: evening_promenade
+  vibe:
+  - iconic
+  - riverside
+  - family
+  - heritage_soundscape
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  - mid
+  time_window: 07:00-00:30
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: الممشى في قلب المدينة وقريب من الساحة الرئيسية ومواقف سيارات الأجرة؛ يُعد من أكثر المناطق ملاءمة
+    للمشي العائلي مساءً.
+  safe_return_transit_note_en: Right in central Hama near the main square and taxi stands, making evening family walks and
+    returns straightforward.
+  contextual_header_ar: ممشى مسائي نهري بمحاذاة نواعير حماة على نهر العاصي بمحافظة حماة ضمن النطاق الأوسط. هذا الموقع واجهة
+    نهرية عامة للمشاة والعائلات ومقاهي الضفاف التراثية، وليس فندقاً أو مستشفى أو سد كهرباء.
+  contextual_header_en: Riverside evening promenade along the Orontes norias, Hama Governorate, Central region cluster. This
+    is a public riverbank walkway with family seating beside the historic wooden waterwheels; it is not a hotel, hospital,
+    or hydroelectric dam.
+  summary_ar: 'التجربة المسائية الأشهر في حماة: مشي عائلي على ضفتي نهر العاصي على صوت صرير النواعير الخشبية المضاءة ليلاً
+    مع جلسات شاي وحلاوة الجبن.'
+  summary_en: 'Hama''s signature evening ritual: strolling along the lit Orontes riverbanks to the rhythmic creak of ancient
+    wooden waterwheels, paired with tea and halawet el-jibn.'
+  source_urls:
+  - https://rahalapp.com/en/blog/hama-travel-guide-city-of-the-waterwheels-and-orontes-charm-34
+  - https://www.ahleenbooking.com/en/blog/hama-travel-guide-en
+  source_attribution: Rahal; Ahleen
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HAM-EC-002
+  name_ar: حديقة أم الحسن العائلية على نهر العاصي
+  name_en: Umm al-Hassan Park & Riverside Gardens
+  governorate: Hama
+  region_cluster: central
+  lat: 35.138
+  lon: 36.7505
+  record_subtype: family_park
+  vibe:
+  - green_space
+  - riverside
+  - shaded
+  - family
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:00-23:00
+  best_time_of_day:
+  - early_bird
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: متصلة مباشرة بمحور وسط المدينة وتحيط بها شوارع مخدومة بسيارات الأجرة حتى المساء.
+  safe_return_transit_note_en: Directly linked to central Hama's main avenues, with taxis accessible along the park perimeter
+    through the evening.
+  contextual_header_ar: حديقة عائلية عامة على ضفة نهر العاصي بمحافظة حماة ضمن النطاق الأوسط. هذا الموقع منتزه مشجر مفتوح للعائلات
+    والتنزه النهري قرب النواعير، وليس فندقاً أو مستشفى أو محمية برية مغلقة.
+  contextual_header_en: Public riverside family park along the Orontes River, Hama Governorate, Central region cluster. This
+    is a shaded urban park for picnics and family walks near the norias; it is not a hotel, hospital, or enclosed wildlife
+    reserve.
+  summary_ar: حديقة ظليلة شهيرة على ضفة العاصي تزدحم بالعائلات أيام العطل وأمسيات الصيف للاستمتاع بالنسيم النهري والأشجار
+    المعمرة.
+  summary_en: A beloved shaded riverbank garden packed with families on weekend afternoons and summer evenings seeking cool
+    breezes beside the Orontes.
+  source_urls:
+  - https://rahalapp.com/en/blog/hama-travel-guide-city-of-the-waterwheels-and-orontes-charm-34
+  - https://www.openstreetmap.org/
+  source_attribution: Rahal; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HAM-EC-003
+  name_ar: حديقة تل قلعة حماة والمطل البانورامي
+  name_en: Hama Citadel Hill Park & Overlook
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1375
+  lon: 36.7536
+  record_subtype: family_park
+  vibe:
+  - panoramic
+  - green_space
+  - sunset
+  - quiet
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:30-22:30
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  safe_return_transit_note_ar: النزول من التل يؤدي مباشرة إلى وسط حماة ومواقف سيارات الأجرة؛ يُنصح بالنزول قبل انخفاض الإضاءة
+    في الممرات الجانبية.
+  safe_return_transit_note_en: Paths descend directly into central Hama taxi routes; use main lit stairways when leaving after
+    dusk.
+  contextual_header_ar: حديقة عامة مرتفعة على تل قلعة حماة بمحافظة حماة ضمن النطاق الأوسط. هذا الموقع منتزه تلي مفتوح يطل
+    على المدينة والنواعير، وليس فندقاً أو مستشفى أو قلعة عسكرية مغلقة.
+  contextual_header_en: Elevated public park on Hama Citadel Hill, Hama Governorate, Central region cluster. This is a landscaped
+    hilltop park offering panoramic city and Orontes views; it is not a hotel, hospital, or active military fortification.
+  summary_ar: تل أخضر مشجر في قلب حماة يمنح إطلالة شاملة على المدينة ونهر العاصي، ومناسب للتمشية المسائية الهادئة مع العائلة.
+  summary_en: A landscaped hilltop mound in the heart of Hama offering sweeping sunset views across the rooftops and the Orontes
+    valley.
+  source_urls:
+  - https://www.ahleenbooking.com/en/blog/hama-travel-guide-en
+  - https://en.wikipedia.org/wiki/Citadel_of_Hama
+  source_attribution: Ahleen; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HAM-EC-004
+  name_ar: مقاهي محيط قصر العظم التراثية في حماة
+  name_en: Azm Palace Quarter Heritage Courtyard Café Zone
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1338
+  lon: 36.7535
+  record_subtype: heritage_cafe
+  vibe:
+  - historic
+  - ottoman
+  - calm
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-23:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: يبعد مسافة قصيرة سيراً على الأقدام عن ممشى النواعير ومواقف سيارات الأجرة المركزية.
+  safe_return_transit_note_en: A short walk from the Orontes noria promenade and central Hama taxi stands.
+  contextual_header_ar: مقاهٍ تراثية قرب قصر العظم على ضفة العاصي بمحافظة حماة ضمن النطاق الأوسط. هذا الموقع قطاع جلسات قهوة
+    وحلويات تقليدية بجانب المعلم العثماني، وليس فندقاً أو مستشفى أو محطة نقل.
+  contextual_header_en: Heritage café zone bordering Azm Palace, Hama Governorate, Central region cluster. This is a historic
+    river-quarter area with traditional tea and coffee seating next to the 18th-century Ottoman palace; it is not a hotel,
+    hospital, or transit station.
+  summary_ar: جلسات قهوة وشاي هادئة تحاذي جدران قصر العظم العثماني في حماة القديمة على بُعد خطوات من نهر العاصي.
+  summary_en: Relaxed heritage tea and coffee seating tucked around Hama's 18th-century Azm Palace just steps off the Orontes
+    riverbank.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Azm_Palace_(Hama)
+  - https://af.2markers.com/1216092
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAR-EC-001
+  name_ar: ساحة ومقاهي بصرى الشام البازلتية التراثية
+  name_en: Bosra al-Sham Basalt Plaza & Heritage Café Zone
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5183
+  lon: 36.4806
+  record_subtype: heritage_cafe
+  vibe:
+  - unesco_heritage
+  - basalt_stone
+  - quiet
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 08:30-21:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تقع بصرى الشام في محافظة درعا بسوريا (وليست البصرة في العراق). يُنصح بالعودة إلى مدينة درعا
+    قبل الظلام الدامس عبر سيارة خاصة أو تاكسي منسق مسبقاً.
+  safe_return_transit_note_en: Bosra al-Sham is in Daraa Governorate, Syria (NOT Basra, Iraq). Arrange a return taxi or private
+    driver to Daraa city before late evening.
+  contextual_header_ar: مقاهٍ تراثية في ساحة بصرى الشام البازلتية بمحافظة درعا جنوب سوريا (وليست البصرة في العراق) ضمن النطاق
+    الجنوبي. هذا الموقع استراحات قهوة وشاي محلية قرب المدرج الروماني الأثري، وليس فندقاً أو مستشفى.
+  contextual_header_en: Heritage café zone in Bosra al-Sham's black-basalt plaza, Daraa Governorate, Syria (NOT Basra, Iraq),
+    Southern region cluster. This is a historic village tea and coffee area near the Roman Theatre; it is not a hotel, hospital,
+    or transit terminal.
+  summary_ar: جلسات قهوة وشاي شعبية وسط العمارة البازلتية السوداء لمدينة بصرى الشام الأثرية (محافظة درعا)، مثالية لاستراحة
+    قبل الغروب.
+  summary_en: Traditional tea and coffee seating set amid the black-basalt architecture of ancient Bosra al-Sham in Daraa
+    Governorate (not Basra, Iraq), ideal around sunset.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bosra
+  - https://en.wikipedia.org/wiki/Ancient_City_of_Bosra
+  source_attribution: Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAR-EC-002
+  name_ar: منتزه ومقاهي ضفاف بحيرة المزيريب
+  name_en: Al-Muzayrib Lake Family Park & Waterfront Cafés
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.7089
+  lon: 36.0267
+  record_subtype: family_park
+  vibe:
+  - lakeside
+  - family
+  - nature
+  - relaxed
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  - mid
+  time_window: 08:00-21:30
+  best_time_of_day:
+  - early_bird
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تقع البحيرة غرب مدينة درعا؛ يُنصح بترتيب سيارة خاصة أو تاكسي عودة قبل الغروب وتجنب القيادة
+    المتأخرة في الطرق الفرعية.
+  safe_return_transit_note_en: Located west of Daraa city; arrange a private car or return taxi before dusk and avoid unlit
+    rural side roads late at night.
+  contextual_header_ar: منتزه عائلي ومقاهي ضفاف في بحيرة المزيريب بمحافظة درعا ضمن النطاق الجنوبي. هذا الموقع متنفس طبيعي
+    عام وجلسات شاي وقهوة مطلة على الماء في سهل حوران، وليس فندقاً أو مستشفى أو محطة نقل.
+  contextual_header_en: Lakeside family park and café area at Al-Muzayrib Lake, Daraa Governorate, Southern region cluster.
+    This is a natural Hauran plain waterfront recreation spot with casual seating; it is not a hotel, hospital, or transit
+    station.
+  summary_ar: وجهة التنزه العائلي الأشهر في درعا، تضم مقاهي بسيطة مطلة على البحيرة ومساحات مفتوحة للتمشية والهدوء في الربيع
+    والخريف.
+  summary_en: Southern Syria's best-known lakeside outing spot, offering modest waterfront cafés and peaceful Hauran-plain
+    strolling in spring and autumn.
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/muzayrib-lake-syria
+  - https://en.wikipedia.org/wiki/Al-Muzayrib
+  source_attribution: Safaraq; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DAR-EC-003
+  name_ar: ممر مقاهي وسط مدينة درعا المسائي
+  name_en: Daraa City Central Square & Evening Coffee Corridor
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6189
+  lon: 36.1021
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - local
+  - casual
+  - social
+  - budget_friendly
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-23:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: العودة عبر سيارات الأجرة المحلية المتوفرة في الساحة المركزية في درعا المحطة؛ يُفضّل التحرك
+    ضمن الشوارع الرئيسية المضاءة مساءً.
+  safe_return_transit_note_en: Local taxis serve Daraa al-Mahatta's central square; stay along main lit streets when departing
+    after dark.
+  contextual_header_ar: ممر مقاهي قهوة عصرية وشعبية في وسط مدينة درعا بمحافظة درعا ضمن النطاق الجنوبي. هذا الموقع نطاق تجاري
+    واجتماعي محلي للقهوة والحلويات والمساء العائلي، وليس فندقاً أو مستشفى أو محطة حدودية.
+  contextual_header_en: Coffee corridor in central Daraa city, Daraa Governorate, Southern region cluster. This is a local
+    urban strip of casual cafés and sweet shops for evening meetups; it is not a hotel, hospital, or border checkpoint.
+  summary_ar: محور حيوي في وسط درعا المحطة يجمع مقاهي الشباب والعائلات ومحال الحلويات المحلية بأجواء دافئة وأسعار اقتصادية.
+  summary_en: A neighborhood coffee and dessert axis in Daraa al-Mahatta serving families and locals in an approachable, budget-friendly
+    setting.
+  source_urls:
+  - https://www.takeyourbackpack.com/backpacking-in-syria/visit-daraa/
+  - https://en.wikipedia.org/wiki/Daraa_Governorate
+  source_attribution: TakeYourBackpack; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: SUW-EC-001
+  name_ar: ممر المقاهي الحديثة وطريق قنوات في السويداء
+  name_en: As-Suwayda Central Café & Qanawat Road Corridor
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7089
+  lon: 36.5694
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - modern
+  - social
+  - youth
+  - evening_coffee
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-00:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة المحلية وسط مدينة السويداء وعلى محور طريق قنوات حتى ساعات المساء المتأخرة.
+  safe_return_transit_note_en: Local taxis circulate through central As-Suwayda and along Qanawat Road late into the evening.
+  contextual_header_ar: ممر مقاهي قهوة مختصة وعصرية في وسط مدينة السويداء وعلى طريق قنوات بمحافظة السويداء ضمن النطاق الجنوبي.
+    هذا الموقع شارع اجتماعي يضم مقاهي شبابية وعائلية، وليس فندقاً أو مستشفى أو محطة حافلات إقليمية.
+  contextual_header_en: Specialty coffee corridor along central As-Suwayda and Qanawat Road, As-Suwayda Governorate, Southern
+    region cluster. This is a lively provincial strip with modern youth and family cafés; it is not a hotel, hospital, or
+    regional bus terminal.
+  summary_ar: القلب الاجتماعي العصري في مدينة السويداء، تتوزع فيه المقاهي الحديثة ومتاجر القهوة المختصة وجلسات العائلات المعتدلة
+    هواءً في الصيف.
+  summary_en: As-Suwayda's modern social café corridor, offering contemporary coffee shops and family seating in a breezy
+    highland setting.
+  source_urls:
+  - https://restaurantguru.com/cafe-As-Suwayda-t6
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  source_attribution: Restaurant Guru; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: SUW-EC-002
+  name_ar: ممشى ومقاهي شهبا البازلتية التراثية
+  name_en: Shahba Basalt Quarter Heritage Café Promenade
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.8542
+  lon: 36.6292
+  record_subtype: heritage_cafe
+  vibe:
+  - historic
+  - basalt_stone
+  - quiet
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-22:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: ترتبط شهبا بالسويداء ودمشق عبر الطريق الرئيسي؛ يُفضّل تأمين سيارة عودة خاصة بعد المساء الباكر.
+  safe_return_transit_note_en: Connected to As-Suwayda and Damascus by main highway; arrange private return transport for
+    travel after early evening.
+  contextual_header_ar: مقاهٍ وممشى تراثي في الحي البازلتي بمدينة شهبا بمحافظة السويداء ضمن النطاق الجنوبي. هذا الموقع نطاق
+    تاريخي محلي يضم جلسات قهوة قرب المعالم الرومانية القديمة، وليس فندقاً أو مستشفى أو متحفاً مغلقاً.
+  contextual_header_en: Heritage café promenade in Shahba's basalt quarter, As-Suwayda Governorate, Southern region cluster.
+    This is a historic town area with traditional coffee stops near Roman ruins; it is not a hotel, hospital, or enclosed
+    museum.
+  summary_ar: شوارع شهبا المنظمة بالحجر البازلتي الأسود تحتضن مقاهي محلية هادئة على مقربة من المعالم الرومانية وساحات الجبل.
+  summary_en: Shahba's Roman-grid black basalt streets host quiet local coffee stops next to ancient Philippopolis monuments.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Shahba
+  - https://en.wikipedia.org/wiki/Shahba_District
+  source_attribution: Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: SUW-EC-003
+  name_ar: الحديقة البلدية العائلية في السويداء
+  name_en: As-Suwayda Municipal Family Park
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.712
+  lon: 36.565
+  record_subtype: family_park
+  vibe:
+  - green_space
+  - family
+  - cool_air
+  - open_air
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:30-22:30
+  best_time_of_day:
+  - early_bird
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: داخل المدينة وقريبة من شبكة سيارات الأجرة المحلية التي تعمل حتى المساء.
+  safe_return_transit_note_en: Inside the city limits near main streets served by local taxis into the evening.
+  contextual_header_ar: حديقة عائلية عامة داخل مدينة السويداء بمحافظة السويداء ضمن النطاق الجنوبي. هذا الموقع منتزه حضري مفتوح
+    للتنزه والمشي العائلي في الهواء الجبلي المعتدل، وليس فندقاً أو مستشفى أو ملعباً مغلقاً.
+  contextual_header_en: Public municipal family park in As-Suwayda city, As-Suwayda Governorate, Southern region cluster.
+    This is an open-air urban park for family walks in cooler mountain air; it is not a hotel, hospital, or indoor stadium.
+  summary_ar: مساحة خضراء عائلية داخل مدينة السويداء، توفر ملاذاً لطيفاً بعيداً عن دخان المقاهي المغلقة خلال أمسيات الصيف
+    المعتدلة.
+  summary_en: A calm municipal green space inside As-Suwayda offering smoke-free open-air walks for families during mild highland
+    evenings.
+  source_urls:
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: QUN-EC-001
+  name_ar: سوق وممشى أمسيات خان أرنبة
+  name_en: Khan Arnabah Market & Evening Café Strip
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1838
+  lon: 35.8916
+  record_subtype: evening_promenade
+  vibe:
+  - local
+  - highland
+  - cool_air
+  - casual
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  time_window: 09:00-21:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تتطلب المنطقة مرافقاً أو ترتيباً مسبقاً للنقل من دمشق نظراً للظروف الميدانية المتغيرة في محافظة
+    القنيطرة؛ تحقق من التعليمات المحلية قبل الزيارة.
+  safe_return_transit_note_en: Arrange round-trip private transport from Damascus in advance and verify current local road
+    access conditions before traveling to Quneitra Governorate.
+  contextual_header_ar: ممشى مسائي وسوق محلي في بلدة خان أرنبة بمحافظة القنيطرة ضمن النطاق الجنوبي. هذا الموقع شارع تجاري
+    ومقاهٍ شعبية بسيطة تخدم الأهالي على هضبة مرتفعة، وليس فندقاً أو مستشفى أو معبراً رسمياً.
+  contextual_header_en: Local market and evening promenade in Khan Arnabah, Quneitra Governorate, Southern region cluster.
+    This is a modest highland town strip with neighborhood tea and coffee stops; it is not a hotel, hospital, or official
+    border crossing.
+  summary_ar: المركز التجاري الحيوي الأهم في محافظة القنيطرة، يضم مقاهي بسيطة واستراحات محلية على ارتفاع نحو 900 متر بهواء
+    جبلي منعش صيفاً.
+  summary_en: The main active commercial strip in Quneitra Governorate, featuring modest neighborhood cafés at highland elevation
+    with crisp evening air.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Arnabah
+  - https://www.mindat.org/feature-168355.html
+  source_attribution: Wikipedia CC BY-SA 4.0; Mindat
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: QUN-EC-002
+  name_ar: الحديقة المدنية في مدينة السلام (القنيطرة الجديدة)
+  name_en: Madinat al-Salam (New Quneitra) Civic Park
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.17
+  lon: 35.87
+  record_subtype: family_park
+  vibe:
+  - quiet
+  - open_air
+  - family
+  - highland
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  time_window: 08:00-20:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: تحقق من حالة الطرق والوصول المحلي مسبقاً واعتمد على مركبة عودة منسقة قبل الغروب.
+  safe_return_transit_note_en: Confirm current local access conditions before visiting and rely on pre-arranged return transport
+    before nightfall.
+  contextual_header_ar: حديقة عامة عائلية في مدينة السلام (القنيطرة الجديدة، مدينة البعث سابقاً) بمحافظة القنيطرة ضمن النطاق
+    الجنوبي. هذا الموقع متنفس عام مفتوح في المركز الإداري للمحافظة، وليس فندقاً أو مستشفى أو منشأة عسكرية.
+  contextual_header_en: Civic family park in Madinat al-Salam (New Quneitra, formerly Madinat al-Baath), Quneitra Governorate,
+    Southern region cluster. This is a small open green space in the administrative center; it is not a hotel, hospital, or
+    military facility.
+  summary_ar: حديقة ومساحة مشي مفتوحة في المركز الإداري لمحافظة القنيطرة، مناسبة لاستراحة نهارية أو قبيل الغروب في هواء المرتفعات.
+  summary_en: A quiet open green space in Quneitra Governorate's administrative town, suitable for a brief daytime or sunset
+    family stop.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Madinat_al-Salam_(Syria)
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DEZ-EC-001
+  name_ar: كورنيش نهر الفرات في دير الزور
+  name_en: Deir ez-Zor Euphrates Corniche Promenade
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3442
+  lon: 40.1456
+  record_subtype: evening_promenade
+  vibe:
+  - riverside
+  - sunset
+  - open_air
+  - family
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  - mid
+  time_window: 07:00-00:30
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: يمتد الكورنيش بمحاذاة المدينة؛ تتوفر سيارات الأجرة المحلية نهاراً ومساءً، ويُنصح بالتحرك ضمن
+    الأجزاء المضاءة والمزدحمة عائلياً.
+  safe_return_transit_note_en: Runs along the northern edge of the city; local taxis serve the corridor into the evening.
+    Stay within well-lit family sections after dusk.
+  contextual_header_ar: ممشى كورنيش نهري مسائي على ضفة الفرات بمحافظة دير الزور ضمن النطاق الشرقي. هذا الموقع واجهة نهرية
+    بطول نحو 3 كم تضم حدائق ومقاهي ضفاف للغروب، وليس فندقاً أو مستشفى أو محطة شحن نهري.
+  contextual_header_en: Riverside evening promenade along the Euphrates Corniche, Deir ez-Zor Governorate, Eastern region
+    cluster. This is a 3-km public riverbank walkway with sunset cafés and gardens; it is not a hotel, hospital, or river
+    freight port.
+  summary_ar: المتنزه الأبرز في شرق سوريا على ضفة الفرات، يقصده الأهالي عند الغروب للاستمتاع بانعكاس الشمس على النهر والهواء
+    اللطيف مساءً.
+  summary_en: Eastern Syria's iconic sunset promenade along the Euphrates, drawing families at dusk for golden river views,
+    breezes, and casual riverside seating.
+  source_urls:
+  - https://www.deirezzur.com/tourism
+  - https://en.wikivoyage.org/wiki/Deir_ez-Zor
+  source_attribution: Visit Deir ez-Zor; Wikivoyage CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DEZ-EC-002
+  name_ar: جلسات ومقاهي محيط الجسر المعلق التراثي
+  name_en: Deir ez-Zor Suspension Bridge Riverside Café Zone
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.349
+  lon: 40.14
+  record_subtype: heritage_cafe
+  vibe:
+  - historic_landmark
+  - riverside
+  - sunset
+  - cultural
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 15:00-23:30
+  best_time_of_day:
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تأكد من حالة الوصول المحلي لمحيط الجسر قبل الزيارة واعتمد على تاكسي مرخص للعودة إلى وسط المدينة.
+  safe_return_transit_note_en: Confirm current access around the historic bridge perimeter before visiting and return to central
+    Deir ez-Zor by licensed taxi.
+  contextual_header_ar: منطقة مقاهٍ تراثية قرب بقايا الجسر المعلق على نهر الفرات بمحافظة دير الزور ضمن النطاق الشرقي. هذا
+    الموقع جلسات شاي وقهوة نهرية مطلة على المعلم التاريخي لعام 1927، وليس فندقاً أو مستشفى أو معبراً للمركبات.
+  contextual_header_en: Heritage riverside café zone near the 1927 Suspension Bridge, Deir ez-Zor Governorate, Eastern region
+    cluster. This is a cultural riverfront tea and coffee area overlooking the historic landmark; it is not a hotel, hospital,
+    or vehicle bridge crossing.
+  summary_ar: مقاهٍ نهرية بسيطة تطل على الجسر المعلق الشهير الذي يعود لعام 1927، وتمنح مشهداً رمزياً للذاكرة الديرية عند غروب
+    الشمس.
+  summary_en: Modest riverfront tea and coffee seating looking toward the iconic 1927 Suspension Bridge, a landmark emblem
+    of Deir ez-Zor at sunset.
+  source_urls:
+  - https://en.wikivoyage.org/wiki/Deir_ez-Zor
+  - https://www.deirezzur.com/tourism
+  source_attribution: Wikivoyage CC BY-SA 4.0; Visit Deir ez-Zor
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: DEZ-EC-003
+  name_ar: ساحة الثامن من آذار وحدائق القصور العائلية
+  name_en: March 8 Square & Al-Qusoor Family Garden Corridor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.335
+  lon: 40.138
+  record_subtype: family_park
+  vibe:
+  - central
+  - family
+  - social
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 08:00-23:00
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: قريبة من الشارع الرئيسي ومواقف سيارات الأجرة في وسط دير الزور.
+  safe_return_transit_note_en: Adjacent to central Deir ez-Zor's main commercial street and local taxi routes.
+  contextual_header_ar: حديقة وساحة عائلية عامة قرب حي القصور وساحة الثامن من آذار بمحافظة دير الزور ضمن النطاق الشرقي. هذا
+    الموقع مساحة حضرية للتنزه العائلي وتناول القهوة مساءً، وليس فندقاً أو مستشفى أو محطة حافلات.
+  contextual_header_en: Public family park and square corridor in Al-Qusoor and March 8 Square, Deir ez-Zor Governorate, Eastern
+    region cluster. This is a civic urban outing zone for families; it is not a hotel, hospital, or intercity bus terminal.
+  summary_ar: نقطة التقاء عائلية وتجارية معروفة وسط دير الزور تضم حدائق صغيرة وجلسات مسائية مريحة بعد انكسار حرارة النهار.
+  summary_en: A familiar central civic and garden meeting area in Deir ez-Zor where families gather once daytime desert heat
+    subsides.
+  source_urls:
+  - https://en.wikivoyage.org/wiki/Deir_ez-Zor
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikivoyage CC BY-SA 4.0; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RAQ-EC-001
+  name_ar: كورنيش الفرات وحديقة الرشيد العائلية في الرقة
+  name_en: Raqqa Euphrates Corniche & Al-Rashid Family Park
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.948
+  lon: 39.012
+  record_subtype: family_park
+  vibe:
+  - riverside
+  - family
+  - green_space
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 08:00-23:00
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة داخل مدينة الرقة نهاراً وحتى المساء المبكر؛ تحقق من الوضع الميداني والتعليمات
+    المحلية قبل السفر بين المحافظات.
+  safe_return_transit_note_en: Local taxis operate inside Raqqa city through early evening; verify current road and regional
+    access conditions before inter-governorate travel.
+  contextual_header_ar: حديقة عائلية وممشى نهري في وسط مدينة الرقة بمحافظة الرقة ضمن النطاق الشرقي. هذا الموقع متنفس عام أخضر
+    على مقربة من نهر الفرات للتمشية العائلية، وليس فندقاً أو مستشفى أو محطة نقل.
+  contextual_header_en: Public family park and riverfront promenade in central Raqqa, Raqqa Governorate, Eastern region cluster.
+    This is a green civic walking area near the Euphrates for families; it is not a hotel, hospital, or transit station.
+  summary_ar: المتنفس العائلي الرئيسي في مدينة الرقة، يوفر مساحات مفتوحة وهواءً لطيفاً عند الغروب بعيداً عن الأماكن المغلقة.
+  summary_en: Raqqa's primary open-air family green space, providing breezy sunset walking areas near the Euphrates away from
+    enclosed lounges.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Raqqa
+  - https://www.openstreetmap.org/
+  source_attribution: Wikipedia CC BY-SA 4.0; OpenStreetMap ODbL
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: RAQ-EC-002
+  name_ar: ممشى وشاطئ بحيرة الفرات (الطبقة) عند قلعة جعبر
+  name_en: Euphrates Lake (Tabqa) Waterfront & Qal'at Ja'bar Promenade
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.8667
+  lon: 38.4833
+  record_subtype: evening_promenade
+  vibe:
+  - lakeside
+  - panoramic
+  - sunset
+  - open_air
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 08:00-20:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  safe_return_transit_note_ar: جسم السد منطقة استراتيجية مقيدة التصوير؛ اكتفِ بالممشى والشاطئ العام وممر قلعة جعبر، ورتّب
+    سيارة عودة قبل الغروب.
+  safe_return_transit_note_en: The Tabqa Dam structure itself is restricted; remain on public shores and the Qal'at Ja'bar
+    causeway, and pre-arrange return transport before dusk.
+  contextual_header_ar: ممشى شاطئي مسائي على بحيرة الفرات (بحيرة الأسد سابقاً) قرب الطبقة وقلعة جعبر بمحافظة الرقة ضمن النطاق
+    الشرقي. هذا الموقع واجهة بحيرة عامة وممر تنزه، وليس فندقاً أو مستشفى أو محطة طاقة.
+  contextual_header_en: Lakeside promenade on Euphrates Lake (formerly Lake Assad) near Tabqa and Qal'at Ja'bar, Raqqa Governorate,
+    Eastern region cluster. This is a public scenic shore and castle causeway walk; it is not a hotel, hospital, or power
+    plant facility.
+  summary_ar: أكبر مسطح مائي في سوريا؛ يمنح ممر قلعة جعبر والشواطئ الشرقية المشجرة إطلالة غروب خلابة ومكاناً عائلياً مفتوحاً.
+  summary_en: Syria's largest reservoir; the causeway to Qal'at Ja'bar and pine-planted eastern shores deliver sweeping sunset
+    panoramas and open-air family picnics.
+  source_urls:
+  - https://comesyria.com/en/places/euphrates-lake-tabqa
+  - https://en.wikipedia.org/wiki/Euphrates_Lake
+  source_attribution: ComeSyria; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HAS-EC-001
+  name_ar: حديقة القامشلي العامة ومنتزه العائلات
+  name_en: Al-Qamishli Municipal Park & Evening Café Zone
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0372
+  lon: 41.2136
+  record_subtype: family_park
+  vibe:
+  - green_space
+  - family
+  - social
+  - evening_stroll
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - free
+  - budget
+  time_window: 07:30-23:00
+  best_time_of_day:
+  - early_bird
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: تتوفر سيارات الأجرة داخل مدينة القامشلي حتى ساعات المساء؛ يُنصح بالتأكد من حالة الوصول المحلي
+    قبل التنقل بين مدن المحافظة.
+  safe_return_transit_note_en: Local taxis operate inside Qamishli city into the evening; verify local road conditions before
+    inter-city travel across Al-Hasakah Governorate.
+  contextual_header_ar: حديقة عائلية عامة في مدينة القامشلي بمحافظة الحسكة ضمن النطاق الشرقي. هذا الموقع منتزه بلدي أخضر يضم
+    جلسات شاي وقهوة مسائية مفتوحة للعائلات، وليس فندقاً أو مستشفى أو محطة مطار.
+  contextual_header_en: Public municipal family park in Qamishli, Al-Hasakah Governorate, Eastern region cluster. This is
+    an open green civic park with evening tea and family seating; it is not a hotel, hospital, or airport terminal.
+  summary_ar: متنزه عام رئيسي في شمال شرق سوريا، يجتمع فيه أهالي القامشلي مع عائلاتهم للمشي المسائي وشرب الشاي والقهوة في
+    الهواء الطلق.
+  summary_en: A central northeastern civic park where Qamishli families gather for evening walks, tea, and casual open-air
+    coffee.
+  source_urls:
+  - http://wikimapia.org/35363358/Park
+  - https://en.wikipedia.org/wiki/Qamishli
+  source_attribution: Wikimapia; Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+- id: HAS-EC-002
+  name_ar: ممر مقاهي وسط القامشلي والسوق المركزي
+  name_en: Al-Qamishli Central Market & Coffee Corridor
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0547
+  lon: 41.2281
+  record_subtype: specialty_coffee_corridor
+  vibe:
+  - multicultural
+  - lively
+  - social
+  - evening_coffee
+  smoke_free_family_section: true
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid
+  time_window: 09:00-23:30
+  best_time_of_day:
+  - daytime
+  - sunset_evening
+  - night_social
+  safe_return_transit_note_ar: وسط مدينة القامشلي مخدوم بسيارات الأجرة المحلية والممرات التجارية المضاءة حتى المساء.
+  safe_return_transit_note_en: Central Qamishli is served by local taxis and well-lit commercial streets through the evening.
+  contextual_header_ar: ممر مقاهي قهوة عصرية وتقليدية في وسط القامشلي بمحافظة الحسكة ضمن النطاق الشرقي. هذا الموقع قطاع أسواق
+    ومقاهٍ حضرية متعددة الثقافات للعائلات والشباب، وليس فندقاً أو مستشفى أو معبراً حدودياً.
+  contextual_header_en: Coffee corridor in central Qamishli market district, Al-Hasakah Governorate, Eastern region cluster.
+    This is a multicultural urban strip of modern and traditional cafés; it is not a hotel, hospital, or border crossing.
+  summary_ar: قلب تجاري واجتماعي متنوع في القامشلي يجمع بين المقاهي الشعبية والحديثة وأماكن الحلويات والقهوة في أمسيات الجزيرة.
+  summary_en: A multicultural urban core in Qamishli blending modern coffee bars, traditional tea houses, and sweet shops
+    across lively Jazira evenings.
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qamishli
+  - https://en.wikipedia.org/wiki/Qamishli_District
+  source_attribution: Wikipedia CC BY-SA 4.0
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'

@@ -35,7 +35,7 @@ def _check_region(v: str) -> str:
 class BaseV3Record(BaseModel):
     """Common attribution, freshness, and Contextual Retrieval fields."""
 
-    id: str = Field(..., pattern=r"^[a-z0-9_-]+$")
+    id: str = Field(..., pattern=r"^[a-zA-Z0-9_-]+$")
     name_ar: str = Field(..., min_length=2)
     name_en: str = Field(..., min_length=2)
     governorate: str

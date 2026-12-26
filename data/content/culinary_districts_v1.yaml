@@ -1,0 +1,2584 @@
+districts:
+- id: dam_bab_touma
+  name_ar: باب توما
+  name_en: Bab Touma
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5122
+  lon: 36.3145
+  specialties:
+  - shawarma
+  - falafel
+  - traditional_regional_cuisine
+  - specialty_coffee
+  - sweets
+  vibe:
+  - historic_old_city
+  - lively_evening
+  - walkable
+  - courtyard_dining
+  budget_tier:
+  - budget
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم باب توما في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً منفرداً أو ملعباً رياضياً أو أثراً تاريخياً معزولاً.
+  contextual_header_en: Culinary district record for Bab Touma in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, standalone stadium, or archaeological museum monument.
+  summary_ar: أحد أقدم أحياء دمشق القديمة وأكثرها حيوية مساءً، يضم أزقة حجرية ومطاعم بيتية ومقاهي ساحات داخلية تشتهر بالمازة الدمشقية والشاورما والمقاهي المتأخرة.
+  summary_en: One of Old Damascus's liveliest historic quarters, known for cobbled lanes, courtyard restaurants, late-night cafés, Levantine mezze, and casual shawarma counters.
+  local_food_tips_ar: يُفضّل الوصول سيراً على الأقدام عند الغروب لتجنّب ازدحام السيارات داخل السور. معظم المطاعم تقبل الدفع النقدي فقط، وبعض المقاهي توفر صالات مغلقة لغير المدخنين.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.lovedamascus.com/en/what-to-do/restaurants/bab-touma/syrian-cuisine
+  - https://shafaq.com/en/Syria/Damascus-restaurant-sector-expands-despite-rising-costs
+  source_attribution: syrian.zone, Love Damascus, Shafaq News, OpenStreetMap ODbL
+- id: dam_bab_sharqi
+  name_ar: باب شرقي والشارع المستقيم
+  name_en: Bab Sharqi & Straight Street
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5094
+  lon: 36.3175
+  specialties:
+  - street_food_shawarma
+  - grilled_meat
+  - traditional_regional_cuisine
+  - specialty_coffee
+  vibe:
+  - historic_old_city
+  - walkable
+  - social_nightlife
+  - street_front
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم باب شرقي والشارع المستقيم في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو مركزاً تجارياً مغلقاً أو موقعاً أثرياً غير مأهول.
+  contextual_header_en: Culinary district record for Bab Sharqi & Straight Street in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, shopping mall, or enclosed archaeological park.
+  summary_ar: محور طعام شهير يمتد من البوابة الشرقية لدمشق القديمة عبر الشارع المستقيم، يجمع بين أكشاك السندويشات السريعة والمطاعم العائلية والحلويات والمقاهي.
+  summary_en: A historic dining corridor running west from Old Damascus's eastern gate along Straight Street, blending quick sandwich stalls, traditional grills, and courtyard cafés.
+  local_food_tips_ar: المنطقة ممتازة للوجبات السريعة في المساء والمشي نحو باب توما. يُنصح بحمل فئات صغيرة من الليرة السورية للدفع النقدي لدى الأكشاك الصغيرة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  source_attribution: syrian.zone, Simsem Travel Guides, OpenStreetMap ODbL
+- id: dam_al_midan
+  name_ar: الميدان
+  name_en: Al-Midan
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.4926
+  lon: 36.2981
+  specialties:
+  - sweets
+  - shawarma
+  - grilled_meat
+  - kibbeh
+  - traditional_regional_cuisine
+  - falafel
+  vibe:
+  - traditional_market
+  - bustling
+  - heritage_food
+  - local_favorite
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الميدان في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس متجر حلويات واحداً أو مجمعاً فندقياً أو محطة نقل طرفية.
+  contextual_header_en: Culinary district record for Al-Midan in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single pastry shop, hotel complex, or suburban transit terminal.
+  summary_ar: قلب المطبخ الدمشقي الشعبي والتقليدي، يشتهر بشارع الجزماتية ومحال الحلويات العربية الأصيلة (البقلاوة والمبرومة والكنافة) ومطاعم المشاوي والشاورما والفتة.
+  summary_en: Damascus's quintessential traditional food neighborhood, celebrated along Al-Jazmatiya street for heritage Arabic sweets, charcoal grills, shawarma, kibbeh, and fatteh.
+  local_food_tips_ar: تُعد حلويات الميدان من أشهر الهدايا التي يشتريها الزوار. توقيت ما قبل المساء مثالي لشراء البقلاوة الطازجة وتناول الفتة أو المشاوي.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://insyria.com/en/article/a-food-travelers-route-10-must-try-regional-syrian-dishes-and-where-to-eat-them
+  source_attribution: syrian.zone, InSyria, OpenStreetMap ODbL
+- id: dam_al_shaalan
+  name_ar: الشعلان
+  name_en: Al-Shaalan
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5175
+  lon: 36.2869
+  specialties:
+  - specialty_coffee
+  - shawarma
+  - falafel
+  - sweets
+  - traditional_regional_cuisine
+  vibe:
+  - modern_urban
+  - walkable
+  - youth_friendly
+  - cafes_and_boutiques
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الشعلان في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو ملعباً أو معلماً أثرياً منفرداً.
+  contextual_header_en: Culinary district record for Al-Shaalan in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, stadium, or historical monument.
+  summary_ar: حي تجاري وسكني مركزي ينبض بالمقاهي العصرية ومحلات القهوة المختصة والمخابز ومطاعم الوجبات السريعة والشرقية، ويُعد وجهة مفضلة للمشي والتسوق.
+  summary_en: A bustling central Damascus shopping and dining quarter lined with specialty coffee shops, modern bakeries, casual eateries, and walkable side streets.
+  local_food_tips_ar: تتوزع خيارات الإفطار والمناقيش في الشوارع الفرعية، بينما تنشط المقاهي بعد الساعة الخامسة مساءً. الحركة جيدة جداً سيراً على الأقدام.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://shafaq.com/en/Syria/Damascus-restaurant-sector-expands-despite-rising-costs
+  source_attribution: syrian.zone, Shafaq News, OpenStreetMap ODbL
+- id: dam_abu_rummaneh
+  name_ar: أبو رمانة
+  name_en: Abu Rummaneh
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5178
+  lon: 36.2782
+  specialties:
+  - specialty_coffee
+  - traditional_regional_cuisine
+  - sweets
+  - grilled_meat
+  vibe:
+  - upscale_residential
+  - relaxed_evening
+  - leafy_boulevard
+  - cafes
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم أبو رمانة في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مجمعاً دبلوماسياً أو فندقاً منفرداً أو نصباً أثرياً.
+  contextual_header_en: Culinary district record for Abu Rummaneh in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a diplomatic embassy compound, hotel, or archaeological landmark.
+  summary_ar: منطقة راقية وهادئة نسبياً بالقرب من وسط دمشق، تضم مقاهي حديثة ومطاعم جلوس مريحة وصالونات حلويات تناسب العائلات واللقاءات المسائية الهادئة.
+  summary_en: An upscale, leafy central Damascus district featuring refined cafés, sit-down Levantine and contemporary restaurants, and relaxed evening dining terraces.
+  local_food_tips_ar: مناسبة جداً لجلسات القهوة الهادئة والعشاء العائلي بعيداً عن صخب الأسواق الشعبية. يُنصح بالتحقق من وجود أقسام غير مدخنين داخل الصالات المغلقة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://shafaq.com/en/Syria/Damascus-restaurant-sector-expands-despite-rising-costs
+  source_attribution: syrian.zone, Shafaq News, OpenStreetMap ODbL
+- id: dam_al_malki
+  name_ar: المالكي
+  name_en: Al-Malki
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5191
+  lon: 36.2712
+  specialties:
+  - specialty_coffee
+  - traditional_regional_cuisine
+  - sweets
+  - grilled_meat
+  vibe:
+  - upscale_residential
+  - family_dining
+  - modern_cafes
+  - shaded_streets
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم المالكي في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مطعماً واحداً أو مبنى فندقياً أو استاداً رياضياً.
+  contextual_header_en: Culinary district record for Al-Malki in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single restaurant, hotel building, or public stadium.
+  summary_ar: حي سكني راقٍ غربي أبو رمانة يضم مطاعم راقية ومقاهي حديثة وحلويات، ويُعد وجهة رئيسية للعشاء العائلي وجلسات القهوة في العاصمة.
+  summary_en: An upscale western-central Damascus neighborhood adjacent to Abu Rummaneh, anchored by polished cafés, pastry shops, and full-service family restaurants.
+  local_food_tips_ar: تنتشر المواقف بصعوبة في عطلة نهاية الأسبوع مساءً، لذا يُنصح باستخدام سيارة أجرة محلية أو التوصيل الداخلي.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://shafaq.com/en/Syria/Damascus-restaurant-sector-expands-despite-rising-costs
+  source_attribution: syrian.zone, Shafaq News, OpenStreetMap ODbL
+- id: dam_mezzeh_autostrad
+  name_ar: أوتوستراد المزة والفيلات الغربية
+  name_en: Mezzeh Autostrad & Villat Gharbiyeh
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5025
+  lon: 36.2485
+  specialties:
+  - shawarma
+  - grilled_meat
+  - specialty_coffee
+  - falafel
+  - sweets
+  vibe:
+  - modern_urban
+  - lively_evening
+  - family_dining
+  - boulevard
+  budget_tier:
+  - budget
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم أوتوستراد المزة والفيلات الغربية في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس محطة طريق سريع أو مطاراً أو فندقاً.
+  contextual_header_en: Culinary district record for Mezzeh Autostrad & Villat Gharbiyeh in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a highway toll plaza, airport terminal, or hotel.
+  summary_ar: شريان طعام ومقاهٍ رئيسي غربي دمشق يجمع بين مطاعم الشواء والوجبات السريعة الحديثة والمقاهي الفسيحة المناسبة للمجموعات والعائلات.
+  summary_en: A major western Damascus dining boulevard connecting casual shawarma and grill spots with spacious modern cafés and family-oriented eateries.
+  local_food_tips_ar: سهولة الوصول بالسيارة أعلى مقارنة بدمشق القديمة، وتُعد المنطقة مناسبة للقاءات المسائية المتأخرة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://shafaq.com/en/Syria/Damascus-restaurant-sector-expands-despite-rising-costs
+  source_attribution: syrian.zone, Shafaq News, OpenStreetMap ODbL
+- id: dam_hamidiyah_bzouriyah
+  name_ar: سوق الحميدية والبزورية
+  name_en: Al-Hamidiyah & Al-Bzouriyah Souq Corridor
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5112
+  lon: 36.3025
+  specialties:
+  - sweets
+  - street_food_shawarma
+  - falafel
+  - traditional_regional_cuisine
+  vibe:
+  - traditional_market
+  - historic_old_city
+  - bustling
+  - heritage_food
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم سوق الحميدية والبزورية في محافظة Damascus (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مسجداً أو مركز تسوق حديثاً أو فندقاً للمبيت.
+  contextual_header_en: Culinary district record for Al-Hamidiyah & Al-Bzouriyah Souq Corridor in Damascus Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single mosque, modern mall, or overnight hotel.
+  summary_ar: ممر أسواق تاريخية مغطاة يجمع بين البوظة العربية الدمشقية التقليدية والتوابل والمجففات والموالح ووجبات السوق الخفيفة مثل الفلافل والفول والفتة.
+  summary_en: Damascus's iconic covered souq corridor uniting traditional Arabic ice cream shops, spice and dried-fruit stalls, and daytime street eateries serving falafel and fatteh.
+  local_food_tips_ar: تُفتح معظم المحال نهاراً وتغلق مبكراً مقارنة بباب توما. لا تفوت تجربة البوظة الدمشقية المدقوقة بالفستق الحلبي وشراء الزعتر والسماق.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  source_attribution: syrian.zone, Simsem Travel Guides, OpenStreetMap ODbL
+- id: rdm_bloudan
+  name_ar: بلودان
+  name_en: Bloudan
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.7294
+  lon: 36.1292
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - specialty_coffee
+  - sweets
+  vibe:
+  - mountain_view
+  - family_dining
+  - seasonal_summer
+  - terrace_dining
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم بلودان في محافظة Rif Dimashq (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس نُزلاً جبلياً واحداً أو منتجعاً فندقياً أو موقعاً أثرياً.
+  contextual_header_en: Culinary district record for Bloudan in Rif Dimashq Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single ski lodge, hotel resort, or archaeological ruin.
+  summary_ar: بلدة جبلية مرتفعة في ريف دمشق تشتهر بشارع المطاعم الجبلية ذات التراسات المطلة على سهل الزبداني، وتقدم المشاوي والمازة الدمشقية والوجبات العائلية.
+  summary_en: A cool highland resort town northwest of Damascus renowned for panoramic hillside restaurants serving charcoal grills, mezze spreads, and long family lunches.
+  local_food_tips_ar: تنخفض الحرارة مساءً حتى في الصيف؛ احضر سترة خفيفة. يزدحم الشارع الرئيسي يوم الجمعة صيفاً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://watan-syria.com/places/rif-dimashq/restaurant?lang=en
+  source_attribution: syrian.zone, Watan Syria, OpenStreetMap ODbL
+- id: rdm_zabadani
+  name_ar: سهل الزبداني ووسط المدينة
+  name_en: Al-Zabadani Plain & Town Center
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.7247
+  lon: 36.0981
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - falafel
+  - sweets
+  vibe:
+  - valley_orchards
+  - family_dining
+  - casual_local
+  - scenic_drive
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم سهل الزبداني ووسط المدينة في محافظة Rif Dimashq (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مطعماً واحداً أو معبراً حدودياً أو فندقاً.
+  contextual_header_en: Culinary district record for Al-Zabadani Plain & Town Center in Rif Dimashq Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single restaurant, border checkpoint, or city hotel.
+  summary_ar: منطقة بساتين تفاح وكرز ومطاعم عائلية على طول سهل الزبداني، تجمع بين أطعمة الإفطار الريفية والمشاوي على الفحم ومنتجات المونة المحلية.
+  summary_en: A fertile mountain valley food zone famed for orchard produce, rural breakfast tables, charcoal-grilled meats, and seasonal fruit markets.
+  local_food_tips_ar: يُفضّل الجمع بين الزبداني وبلودان في رحلة يومية واحدة، مع شراء الفواكه الموسمية والمربيات من باعة الطريق الموثوقين.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://watan-syria.com/places/rif-dimashq/restaurant?lang=en
+  source_attribution: syrian.zone, Watan Syria, OpenStreetMap ODbL
+- id: rdm_jaramana
+  name_ar: سوق جرمانا والروضة
+  name_en: Jaramana Main Market & Al-Rawda
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.4892
+  lon: 36.3496
+  specialties:
+  - shawarma
+  - falafel
+  - street_food_shawarma
+  - grilled_meat
+  - sweets
+  vibe:
+  - bustling
+  - local_favorite
+  - budget_friendly
+  - late_night_eats
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم سوق جرمانا والروضة في محافظة Rif Dimashq (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مبنىً حكومياً أو فندقاً أو معلماً أثرياً.
+  contextual_header_en: Culinary district record for Jaramana Main Market & Al-Rawda in Rif Dimashq Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT an administrative courthouse, hotel, or tourist monument.
+  summary_ar: ضاحية حيوية جنوب شرق دمشق تشتهر بتنوع واسع من مطاعم الشاورما والفلافل والبروستد والمشاوي بأسعار اقتصادية، إلى جانب أسواق الخضار والمخابز.
+  summary_en: A densely populated southeastern suburb of Damascus packed with lively budget eateries, shawarma and falafel counters, bakeries, and late-night grills.
+  local_food_tips_ar: تُعد من أكثر المناطق ازدحاماً وتنوعاً بأسعار شعبية. يُنصح بتفادي ساعات الذروة المرورية عند المداخل الرئيسية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL
+- id: rdm_saydnaya_maaloula
+  name_ar: صيدنايا ومعلولا
+  name_en: Saydnaya & Maaloula Hilltop Dining Strip
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.6947
+  lon: 36.3736
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - specialty_coffee
+  vibe:
+  - mountain_view
+  - heritage_town
+  - family_dining
+  - relaxed_weekend
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم صيدنايا ومعلولا في محافظة Rif Dimashq (النطاق الإقليمي الدمشقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس ديراً واحداً أو منتجعاً فندقياً أو متحفاً أثرياً.
+  contextual_header_en: Culinary district record for Saydnaya & Maaloula Hilltop Dining Strip in Rif Dimashq Governorate (damascene region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single monastery building, hotel resort, or archaeological museum.
+  summary_ar: نطاق طعام جبلي يمتد بين بلدتي صيدنايا ومعلولا شمال دمشق، يضم مطاعم تراسات عائلية ومخابز قروية ومقاهي تطل على الوديان الجبلية.
+  summary_en: A scenic mountain dining corridor linking the historic hillside towns of Saydnaya and Maaloula north of Damascus, known for terrace grills and village bakeries.
+  local_food_tips_ar: مناسبة لرحلة غداء نهاية الأسبوع. يُنصح بالتأكد من أوقات عمل المطاعم شتاءً قبل الصعود إلى القرى الجبلية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://watan-syria.com/places/rif-dimashq/restaurant?lang=en
+  source_attribution: syrian.zone, Watan Syria, OpenStreetMap ODbL
+- id: alp_al_jdeideh
+  name_ar: حي الجديدة
+  name_en: Al-Jdeideh Historic Quarter
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2067
+  lon: 37.1558
+  specialties:
+  - kibbeh
+  - traditional_regional_cuisine
+  - grilled_meat
+  - specialty_coffee
+  vibe:
+  - historic_old_city
+  - courtyard_dining
+  - walkable
+  - heritage_architecture
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم حي الجديدة في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس متحفاً واحداً أو فندقاً منفرداً أو قلعة أثرية.
+  contextual_header_en: Culinary district record for Al-Jdeideh Historic Quarter in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single museum, standalone hotel, or citadel monument.
+  summary_ar: حي أثري عريق في حلب القديمة يشتهر ببيوته الحجرية التاريخية التي حُوّل بعضها إلى مطاعم ومقاهٍ تراثية تقدم الكبة الحلبية والكباب بالكرز والمحمرة.
+  summary_en: A storied Old Aleppo quarter of carved stone mansions—many adapted into courtyard restaurants serving signature Aleppine kibbeh, cherry kebab, and muhammara.
+  local_food_tips_ar: بعض المباني ما تزال قيد الترميم، لذا يُنصح بالسؤال عن المسارات والمطاعم المفتوحة حالياً في الحي قبل التوجه مساءً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.ahleenbooking.com/en/blog/aleppo-travel-guide-en
+  source_attribution: syrian.zone, Ahleen Travel Guide, OpenStreetMap ODbL
+- id: alp_al_aziziyah
+  name_ar: العزيزية
+  name_en: Al-Aziziyah
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.208
+  lon: 37.1535
+  specialties:
+  - specialty_coffee
+  - shawarma
+  - sweets
+  - grilled_meat
+  - kibbeh
+  vibe:
+  - modern_urban
+  - lively_evening
+  - walkable
+  - social_nightlife
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم العزيزية في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو ملعباً رياضياً أو أثراً تاريخياً.
+  contextual_header_en: Culinary district record for Al-Aziziyah in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, stadium, or historical monument.
+  summary_ar: أحد أشهر الأحياء الحيوية وسط حلب، يجمع بين المقاهي الحديثة ومحلات القهوة المختصة والمطاعم الشبابية ومحال الحلويات الحلبية والفستق.
+  summary_en: One of central Aleppo's liveliest dining and café districts, drawing evening crowds for specialty coffee, casual shawarma, modern bistros, and pistachio pastries.
+  local_food_tips_ar: تنبض الشوارع بالحياة بعد الغروب، وتُعد المنطقة نقطة انطلاق مريحة للمشي نحو الجميلية أو حدود الجديدة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mapcarta.com/27835626
+  source_attribution: syrian.zone, Mapcarta, OpenStreetMap ODbL
+- id: alp_al_jamiliyah
+  name_ar: الجميلية
+  name_en: Al-Jamiliyah
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2069
+  lon: 37.1413
+  specialties:
+  - shawarma
+  - falafel
+  - sweets
+  - specialty_coffee
+  - grilled_meat
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الجميلية في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مجمعاً تجارياً واحداً أو فندقاً أو نصباً تذكارياً.
+  contextual_header_en: Culinary district record for Al-Jamiliyah in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single shopping mall, hotel, or public square monument.
+  summary_ar: حي تجاري مركزي في حلب معروف بشوارعه النابضة ومقاهيه ومطاعمه الشعبية والحديثة التي تخدم السكان والزوار على مدار اليوم.
+  summary_en: A central commercial and dining quarter in Aleppo known for bustling avenues packed with casual sandwich shops, traditional sweetmakers, and everyday cafés.
+  local_food_tips_ar: ممتازة للعثور على فطور حلبي أو وجبات سريعة واقتصادية خلال النهار في وسط المدينة الحديثة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mapcarta.com/27854372
+  source_attribution: syrian.zone, Mapcarta, OpenStreetMap ODbL
+- id: alp_al_jalloum
+  name_ar: حي الجلوم
+  name_en: Al-Jalloum Old City Food Quarter
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1972
+  lon: 37.1566
+  specialties:
+  - kibbeh
+  - grilled_meat
+  - sweets
+  - traditional_regional_cuisine
+  vibe:
+  - historic_old_city
+  - traditional_market
+  - heritage_food
+  - local_favorite
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم حي الجلوم في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس محل كباب واحداً أو فندقاً أو قلعة أثرية.
+  contextual_header_en: Culinary district record for Al-Jalloum Old City Food Quarter in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single kebab stall, hotel, or archaeological fortress.
+  summary_ar: قلب المأكولات الحلبية الشعبية في المدينة القديمة، يشتهر بالكباب الحلبي بالفستق والكبة بأنواعها والمقاهي القديمة ومحال الحلويات التقليدية.
+  summary_en: The traditional heart of popular Aleppine food inside the Old City, famed for pistachio kebab, classic kibbeh varieties, historic cafés, and sweet shops.
+  local_food_tips_ar: يفضّل التوجه باكراً لوجبة الغداء لتفادي نفاد الأصناف اليومية. يُنصح بالاستفسار من أهالي الحي عن الأجزاء العاملة بالكامل.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://yallatosyria.com/en/blog/tourism-in-syria/aleppo-food-guide-2026
+  source_attribution: syrian.zone, YallaToSyria, OpenStreetMap ODbL
+- id: alp_khan_al_jumruk
+  name_ar: خان الجمرك والأسواق المسقوفة
+  name_en: Khan al-Jumruk & Covered Souqs
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1986
+  lon: 37.1585
+  specialties:
+  - specialty_coffee
+  - sweets
+  - traditional_regional_cuisine
+  vibe:
+  - historic_old_city
+  - traditional_market
+  - heritage_architecture
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم خان الجمرك والأسواق المسقوفة في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو مستودعاً أو متحفاً مغلقاً.
+  contextual_header_en: Culinary district record for Khan al-Jumruk & Covered Souqs in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single boutique hotel, warehouse, or enclosed museum.
+  summary_ar: نطاق أسواق حلب التاريخية المغطاة وخاناتها العثمانية، حيث تمتزج تجارة الفستق الحلبي والتوابل والهريسة بجلسات الشاي والقهوة داخل الجدران الحجرية.
+  summary_en: Aleppo's historic Ottoman khan and covered-souq precinct, pairing spice, pistachio, and red-pepper paste merchants with atmospheric tea and coffee cafés.
+  local_food_tips_ar: الصباح وبعد الظهر هما الأنسب للتذوق وشراء الفستق ودبس الرمان والهريسة نقداً من الأسواق المرمّمة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://yallatosyria.com/en/blog/tourism-in-syria/aleppo-food-guide-2026
+  source_attribution: syrian.zone, YallaToSyria, OpenStreetMap ODbL
+- id: alp_bab_antakya
+  name_ar: باب أنطاكية
+  name_en: Bab Antakya & Old City Bakeries
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1989
+  lon: 37.1497
+  specialties:
+  - falafel
+  - traditional_regional_cuisine
+  - street_food_shawarma
+  vibe:
+  - historic_old_city
+  - traditional_market
+  - morning_breakfast
+  - local_favorite
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - morning
+  - lunch
+  contextual_header_ar: سجل حي أو نطاق طعام باسم باب أنطاكية في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس بوابة أثرية معزولة أو فندقاً أو مرأب سيارات.
+  contextual_header_en: Culinary district record for Bab Antakya & Old City Bakeries in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a standalone historic gate monument, hotel, or parking garage.
+  summary_ar: بوابة غرب حلب القديمة ومحيطها المعروف بمخابز التنور واللحم بعجين والفطور الحلبي التقليدي من الفول والحمص والزيتون والزيت.
+  summary_en: Old Aleppo's western gate precinct, favored for morning tannour-bread bakeries, lahm bi ajin, and generous traditional Aleppine breakfasts.
+  local_food_tips_ar: ابدأ جولتك الغذائية هنا بين الساعة التاسعة والحادية عشرة صباحاً لتذوق الخبز الساخن والفول الطازج قبل الدخول نحو الأسواق.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://yallatosyria.com/en/blog/tourism-in-syria/aleppo-food-guide-2026
+  source_attribution: syrian.zone, YallaToSyria, OpenStreetMap ODbL
+- id: alp_al_sulaimaniyah
+  name_ar: السليمانية
+  name_en: Al-Sulaimaniyah
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2165
+  lon: 37.1592
+  specialties:
+  - kibbeh
+  - grilled_meat
+  - shawarma
+  - specialty_coffee
+  - sweets
+  vibe:
+  - family_dining
+  - local_favorite
+  - lively_evening
+  - walkable
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم السليمانية في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو نصباً تذكارياً أو نادياً رياضياً.
+  contextual_header_en: Culinary district record for Al-Sulaimaniyah in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, park monument, or sports club.
+  summary_ar: حي عريق شمال حلب القديمة يشتهر بمطابخ الأكل الحلبي الأصيل والمشاوي ومقاهي العائلات ومحلات السجق والمقبلات الشرقية والأرمنية الحلبية.
+  summary_en: A longstanding northern-central Aleppo neighborhood appreciated for traditional family kitchens, grilled meats, Armenian-Aleppine mezze, and neighborhood cafés.
+  local_food_tips_ar: تتأثر الحركة المسائية بالعطلات الرسمية؛ وتتوفر خيارات هادئة ومناسبة للعائلات بعيداً عن ازدحام الشوارع الرئيسية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.tasteatlas.com/aleppo-governorate
+  source_attribution: syrian.zone, TasteAtlas, OpenStreetMap ODbL
+- id: alp_al_shahba_faruq
+  name_ar: الشهباء والفاروق
+  name_en: Al-Shahba & Al-Faruq Dining Corridor
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2141
+  lon: 37.1319
+  specialties:
+  - grilled_meat
+  - kibbeh
+  - specialty_coffee
+  - traditional_regional_cuisine
+  vibe:
+  - upscale_residential
+  - family_dining
+  - calm_evening
+  - modern_cafes
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الشهباء والفاروق في محافظة Aleppo (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مبنى فندقياً أو استاداً أو أثراً تاريخياً.
+  contextual_header_en: Culinary district record for Al-Shahba & Al-Faruq Dining Corridor in Aleppo Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel building, stadium, or historical ruin.
+  summary_ar: نطاق مطاعم ومقاهٍ أكثر هدوءاً غرب وسط حلب، يقصده السكان والعائلات لتناول المشاوي والكبة والمأكولات الحلبية في صالات مريحة.
+  summary_en: A calmer western Aleppo dining corridor favored by families seeking sit-down Aleppine grills, kibbeh spreads, and modern cafés away from old-city crowds.
+  local_food_tips_ar: خيار ممتاز للعشاء العائلي الهادئ وللمجموعات التي تفضل سهولة الوصول بالسيارة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://yallatosyria.com/en/blog/tourism-in-syria/aleppo-food-guide-2026
+  source_attribution: syrian.zone, YallaToSyria, OpenStreetMap ODbL
+- id: hms_al_hamra
+  name_ar: شارع الحمرا
+  name_en: Al-Hamra Street
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7298
+  lon: 36.6978
+  specialties:
+  - specialty_coffee
+  - shawarma
+  - sweets
+  - grilled_meat
+  vibe:
+  - modern_urban
+  - lively_evening
+  - walkable
+  - cafes_and_boutiques
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شارع الحمرا في محافظة Homs (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو ملعباً رياضياً أو قصراً أثرياً.
+  contextual_header_en: Culinary district record for Al-Hamra Street in Homs Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, stadium, or historic palace monument.
+  summary_ar: أشهر شوارع المقاهي والمطاعم العصرية في مدينة حمص، يعج بالمتاجر والمقاهي الشبابية ومحلات الشاورما والحلويات والعصائر.
+  summary_en: Homs's signature modern café and dining avenue, lined with casual restaurants, juice bars, dessert parlors, and vibrant evening foot traffic.
+  local_food_tips_ar: تزدحم الأرصفة مساءً وخاصة يوم الخميس؛ خيار مثالي للقهوة والمشي السهل في قلب المدينة الحديثة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.petitfute.co.uk/v38676-homs/c1165-restaurants/
+  source_attribution: syrian.zone, Petit Futé, OpenStreetMap ODbL
+- id: hms_al_qouwatli
+  name_ar: شارع القوتلي ووسط المدينة
+  name_en: Al-Qouwatli Street & City Center
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7312
+  lon: 36.7095
+  specialties:
+  - shawarma
+  - falafel
+  - sweets
+  - traditional_regional_cuisine
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شارع القوتلي ووسط المدينة في محافظة Homs (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس برج الساعة أو المتحف أو فندقاً منفرداً.
+  contextual_header_en: Culinary district record for Al-Qouwatli Street & City Center in Homs Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single clock-tower monument, museum, or hotel.
+  summary_ar: الشريان التجاري المركزي في حمص بالقرب من الساعة القديمة والمتحف، يضم مطاعم شاورما وفطائر وعصائر وحلويات حمصية مثل حلاوة الجبن.
+  summary_en: Homs's central commercial spine near the Old Clock Tower and museum, packed with shawarma spots, pastry ovens, juice stalls, and Homsi sweet shops.
+  local_food_tips_ar: جرّب الفطائر الحمصية باللحم والصنوبر والحمص الدافئ (المسبحة) في الشوارع المتفرعة عن شارع القوتلي.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.petitfute.co.uk/v38676-homs/c1165-restaurants/
+  - https://www.mideastchronicle.com/article/syria-street-food-popular-snacks-in-homs-and-latakia
+  source_attribution: syrian.zone, Petit Futé, Mideast Chronicle, OpenStreetMap ODbL
+- id: hms_al_inshaat
+  name_ar: الإنشاءات
+  name_en: Al-Inshaat
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7235
+  lon: 36.6889
+  specialties:
+  - grilled_meat
+  - specialty_coffee
+  - traditional_regional_cuisine
+  - sweets
+  vibe:
+  - upscale_residential
+  - family_dining
+  - wide_streets
+  - modern_cafes
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الإنشاءات في محافظة Homs (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مبنى فندقياً أو مرأب حافلات أو معلماً أثرياً.
+  contextual_header_en: Culinary district record for Al-Inshaat in Homs Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel building, bus depot, or monument.
+  summary_ar: حي حديث واسع الشوارع غرب مركز حمص، يضم مطاعم عائلية ومقاهي هادئة وسهولة في ركن السيارات مقارنة بالأسواق القديمة.
+  summary_en: A modern, wide-boulevard district west of central Homs favored for family restaurants, contemporary cafés, and straightforward parking.
+  local_food_tips_ar: مناسب للعائلات القادمة بالسيارة على طريق دمشق–حلب أو من الساحل.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://comesyria.com/en/guides/where-to-stay-in-homs
+  source_attribution: syrian.zone, ComeSyria, OpenStreetMap ODbL
+- id: hms_al_dablan
+  name_ar: شارع الدبلان
+  name_en: Al-Dablan Market Street
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7292
+  lon: 36.7118
+  specialties:
+  - street_food_shawarma
+  - falafel
+  - kibbeh
+  - sweets
+  vibe:
+  - traditional_market
+  - bustling
+  - budget_friendly
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شارع الدبلان في محافظة Homs (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو ملعباً رياضياً أو قلعة أثرية.
+  contextual_header_en: Culinary district record for Al-Dablan Market Street in Homs Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, stadium, or archaeological fortress.
+  summary_ar: شارع سوق حيوي يربط وسط حمص بأطراف المدينة القديمة، يشتهر بالمأكولات السريعة والفطائر والكبة المقلية وحلويات السوق الشعبية.
+  summary_en: A busy market artery linking downtown Homs toward the Old City edge, known for daytime street snacks, fatayer, fried kibbeh, and affordable sweets.
+  local_food_tips_ar: الزيارة النهارية هي الأفضل أثناء نشاط السوق؛ احرص على حمل فئات نقدية صغيرة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://unhabitat.org/sites/default/files/download-manager-files/1421063714wpdm_Old%20city%20of%20Homs.pdf
+  source_attribution: syrian.zone, UN-Habitat, OpenStreetMap ODbL
+- id: hms_old_souq
+  name_ar: السوق المسقوف
+  name_en: Old Covered Souq & Al-Masqouf
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7279
+  lon: 36.7176
+  specialties:
+  - falafel
+  - sweets
+  - traditional_regional_cuisine
+  - kibbeh
+  vibe:
+  - traditional_market
+  - historic_old_city
+  - daytime_only
+  - heritage_food
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم السوق المسقوف في محافظة Homs (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس أثراً منفرداً أو فندقاً أو مركز تسوق حديثاً.
+  contextual_header_en: Culinary district record for Old Covered Souq & Al-Masqouf in Homs Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single citadel ruin, hotel, or modern mall.
+  summary_ar: قلب الأسواق التقليدية في حمص، يجمع باعة التوابل والمكسرات والحلويات الحمصية والمأكولات الشعبية اليومية داخل الأزقة التاريخية.
+  summary_en: Homs's traditional covered market hub, uniting spice and nut vendors with daytime stalls selling local sweets, chickpeas, and rustic street snacks.
+  local_food_tips_ar: بعض الأزقة السكنية المحيطة ما تزال قيد التأهيل؛ التزم بمحاور السوق النشطة نهاراً فقط.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://comesyria.com/en/guides/where-to-stay-in-homs
+  source_attribution: syrian.zone, ComeSyria, OpenStreetMap ODbL
+- id: hms_al_waer
+  name_ar: الوعر
+  name_en: Al-Waer Corniche & Suburb
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7481
+  lon: 36.6665
+  specialties:
+  - grilled_meat
+  - shawarma
+  - specialty_coffee
+  - sweets
+  vibe:
+  - modern_urban
+  - family_dining
+  - riverside_edge
+  - calm_evening
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الوعر في محافظة Homs (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً منفرداً أو ملعباً أو معلماً أثرياً.
+  contextual_header_en: Culinary district record for Al-Waer Corniche & Suburb in Homs Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single resort hotel, stadium, or monument.
+  summary_ar: ضاحية سكنية واسعة على الضفة الغربية لنهر العاصي في حمص، تضم مطاعم مشاوٍ عائلية ومقاهي حديثة ومحلات حلويات ومخابز.
+  summary_en: A spacious residential district on the west bank of the Orontes in Homs, offering casual family grills, neighborhood bakeries, and modern cafés.
+  local_food_tips_ar: توفر المنطقة أجواءً أهدأ من وسط المدينة مع خيارات متعددة للعشاء العائلي.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://en.wikipedia.org/wiki/Homs
+  source_attribution: syrian.zone, Wikipedia, OpenStreetMap ODbL
+- id: ham_al_tawafra
+  name_ar: الطوافرة وشارع أبي الفداء
+  name_en: Al-Tawafra & Abi al-Fida Street
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1342
+  lon: 36.7521
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - kibbeh
+  - sweets
+  vibe:
+  - historic_old_city
+  - riverside_edge
+  - family_dining
+  - walkable
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الطوافرة وشارع أبي الفداء في محافظة Hama (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مبنى فندقياً أو ناعورة منفردة أو متحفاً.
+  contextual_header_en: Culinary district record for Al-Tawafra & Abi al-Fida Street in Hama Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel building, waterwheel monument, or museum.
+  summary_ar: ربع تاريخي هادئ في قلب حماة قرب نهر العاصي والنواعير، يضم مطاعم سورية تقليدية تقدم المشاوي والمازة والمنسف والمحاشي.
+  summary_en: An atmospheric old quarter in central Hama along Abi al-Fida Street near the Orontes River, featuring traditional Syrian grill houses and family dining.
+  local_food_tips_ar: رائع لتناول الغداء أو العشاء مباشرة قبل أو بعد التمشية المسائية بجوار النواعير.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://orontes-hotel.com/en/restaurant
+  source_attribution: syrian.zone, Orontes Hama Guide, OpenStreetMap ODbL
+- id: ham_orontes_norias
+  name_ar: ضفاف العاصي والنواعير
+  name_en: Orontes Riverside & Norias Promenade
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1353
+  lon: 36.7531
+  specialties:
+  - specialty_coffee
+  - sweets
+  - grilled_meat
+  - traditional_regional_cuisine
+  vibe:
+  - riverside_promenade
+  - family_dining
+  - sunset_views
+  - walkable
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - afternoon
+  - evening
+  - sunset
+  contextual_header_ar: سجل حي أو نطاق طعام باسم ضفاف العاصي والنواعير في محافظة Hama (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس ناعورة منفردة أو فندقاً أو بوابة حديقة مغلقة.
+  contextual_header_en: Culinary district record for Orontes Riverside & Norias Promenade in Hama Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hydraulic monument, hotel, or enclosed park gate.
+  summary_ar: ممشى وحدائق ضفاف نهر العاصي المحيطة بالنواعير الخشبية الشهيرة، يضم مقاهي خارجية ومطاعم جلسات عائلية وباعة الذرة والعصائر والحلويات.
+  summary_en: Hama's scenic riverside park corridor beside the giant wooden norias, dotted with outdoor tea gardens, family cafés, and casual riverside snack stalls.
+  local_food_tips_ar: أفضل وقت للزيارة قبيل الغروب في الربيع أو أوائل الصيف حين يكون تدفق النهر مرتفعاً والنواعير دائرة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://comesyria.com/en/places/norias-of-hama
+  - https://muslimmaps.app/syria/places/norias-of-hama-water-wheel
+  source_attribution: syrian.zone, ComeSyria, OpenStreetMap ODbL
+- id: ham_al_alamein
+  name_ar: العلمين ووسط المدينة
+  name_en: Al-Alamein & City Center Sweets Strip
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1318
+  lon: 36.7501
+  specialties:
+  - sweets
+  - shawarma
+  - falafel
+  - specialty_coffee
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم العلمين ووسط المدينة في محافظة Hama (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس محل حلويات واحداً أو فندقاً أو متحفاً.
+  contextual_header_en: Culinary district record for Al-Alamein & City Center Sweets Strip in Hama Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single pastry shop, hotel, or museum.
+  summary_ar: نطاق وسط مدينة حماة التجاري الشهير بمحال حلاوة الجبن الحموية الطازجة (الجبن والسميد والقطر والفستق) إضافة إلى مطاعم الشاورما والفلافل.
+  summary_en: Hama's bustling downtown commercial strip famed for fresh halawet el-jibn cheese-dough sweet shops alongside everyday shawarma and falafel counters.
+  local_food_tips_ar: اطلب حلاوة الجبن طازجة في يوم التحضير؛ تُعدّ السمة الأولى لمطبخ الحلويات في حماة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.ahleenbooking.com/en/blog/hama-travel-guide-en
+  source_attribution: syrian.zone, Ahleen Travel Guide, OpenStreetMap ODbL
+- id: ham_al_hader
+  name_ar: الحاضر والأسواق القديمة
+  name_en: Al-Hader Old Quarter & Markets
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1388
+  lon: 36.7565
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - kibbeh
+  - sweets
+  vibe:
+  - traditional_market
+  - heritage_food
+  - local_favorite
+  - daytime_only
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الحاضر والأسواق القديمة في محافظة Hama (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس قصراً أثرياً أو فندقاً أو ملعباً.
+  contextual_header_en: Culinary district record for Al-Hader Old Quarter & Markets in Hama Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single palace monument, hotel, or stadium.
+  summary_ar: حي تقليدي عريق شمال نهر العاصي يضم أسواقاً شعبية ومخابز ومأكولات بيتية ومستحضرات مونة ريفية كالمكدوس والجبن وزيت الزيتون.
+  summary_en: A historic northern quarter of Hama hosting traditional produce markets, neighborhood bakeries, rustic breakfast spots, and pantry staples like makdous.
+  local_food_tips_ar: التسوق الصباحي يتيح الحصول على أفضل أنواع الأجبان البلدية والمكدوس المحشي بالجوز.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://insyria.com/en/article/a-food-travelers-route-10-must-try-regional-syrian-dishes-and-where-to-eat-them
+  source_attribution: syrian.zone, InSyria, OpenStreetMap ODbL
+- id: ham_al_dabbagha
+  name_ar: الدباغة ومحيط القلعة
+  name_en: Al-Dabbagha & Citadel Park Edge
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1359
+  lon: 36.7482
+  specialties:
+  - grilled_meat
+  - shawarma
+  - specialty_coffee
+  - sweets
+  vibe:
+  - family_dining
+  - local_favorite
+  - evening_stroll
+  - historic_edge
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الدباغة ومحيط القلعة في محافظة Hama (النطاق الإقليمي الأوسط) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس تل القلعة الأثري نفسه أو فندقاً أو استاداً.
+  contextual_header_en: Culinary district record for Al-Dabbagha & Citadel Park Edge in Hama Governorate (central region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT the archaeological citadel mound itself, a hotel, or a stadium.
+  summary_ar: نطاق قريب من تل القلعة المرتفع وسط حماة، يضم مطاعم عائلية ومقاهي خفيفة مناسبة بعد التجول في حديقة القلعة المطلة على المدينة.
+  summary_en: A central dining edge framing Hama's raised Citadel Hill park, offering casual grills, snack stops, and tea cafés convenient after scenic hilltop walks.
+  local_food_tips_ar: اجمع بين إطلالة تل القلعة عند العصر وجلسة شاي أو عشاء مشاوٍ في الشوارع المحيطة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.ahleenbooking.com/en/blog/hama-travel-guide-en
+  source_attribution: syrian.zone, Ahleen Travel Guide, OpenStreetMap ODbL
+- id: ltk_southern_corniche
+  name_ar: الكورنيش الجنوبي
+  name_en: Southern Corniche
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.515
+  lon: 35.7745
+  specialties:
+  - seafood
+  - traditional_regional_cuisine
+  - specialty_coffee
+  - grilled_meat
+  vibe:
+  - seafront
+  - terrace_dining
+  - sunset_views
+  - family_dining
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - sunset
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الكورنيش الجنوبي في محافظة Latakia (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس منتجعاً فندقياً واحداً أو مرفأ شحن أو عموداً أثرياً.
+  contextual_header_en: Culinary district record for Southern Corniche in Latakia Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single resort hotel, port cargo terminal, or archaeological column.
+  summary_ar: الواجهة البحرية الأشهر لمطاعم المأكولات البحرية والأسماك الطازجة والصيادية في اللاذقية، بتراسات تطل مباشرة على البحر المتوسط.
+  summary_en: Latakia's premier seafront seafood promenade, known for over-water terraces serving daily Mediterranean catch, grilled fish, and spiced coastal sayadieh.
+  local_food_tips_ar: اسأل عن سعر الكيلو وقائمة اليوم قبل الطلب. في الشتاء تحقق مسبقاً من توفر الجلسات الداخلية الدافئة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://lattakia.net/en/blog/latakia-restaurants-guide
+  - https://lattakia.net/en/blog/latakia-neighborhoods-guide
+  source_attribution: syrian.zone, Lattakia Network, OpenStreetMap ODbL
+- id: ltk_western_corniche
+  name_ar: الكورنيش الغربي
+  name_en: Western Corniche & Port Promenade
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5228
+  lon: 35.7689
+  specialties:
+  - specialty_coffee
+  - seafood
+  - sweets
+  - street_food_shawarma
+  vibe:
+  - seafront
+  - evening_stroll
+  - cafes
+  - port_views
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الكورنيش الغربي في محافظة Latakia (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس محطة عبارات أو فندقاً منفرداً أو متحفاً.
+  contextual_header_en: Culinary district record for Western Corniche & Port Promenade in Latakia Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a ferry terminal, single hotel, or museum building.
+  summary_ar: ممشى بحري بمحاذاة ميناء اللاذقية يزخر بالمقاهي المسائية وأكشاك العصائر الطازجة والوجبات الخفيفة بإطلالة مباشرة على السفن والبحر.
+  summary_en: A breezy evening waterfront stretch running beside Latakia's port, dotted with cafés, fresh juice shops, and light coastal eateries facing the sea.
+  local_food_tips_ar: مناسب لجلسة قهوة أو عصير مساءً بعد جولة في الأسواق القديمة، وليس بالضرورة لعشاء سمك ثقيل.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://lattakia.net/en/blog/latakia-restaurants-guide
+  source_attribution: syrian.zone, Lattakia Network, OpenStreetMap ODbL
+- id: ltk_al_saliba
+  name_ar: الصليبة
+  name_en: Al-Saliba Old Quarter
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5189
+  lon: 35.7782
+  specialties:
+  - falafel
+  - traditional_regional_cuisine
+  - specialty_coffee
+  - sweets
+  vibe:
+  - historic_old_city
+  - morning_breakfast
+  - walkable
+  - traditional_market
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الصليبة في محافظة Latakia (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس كنيسة منفردة أو قوس نصر أثرياً أو فندقاً.
+  contextual_header_en: Culinary district record for Al-Saliba Old Quarter in Latakia Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single church, triumphal arch monument, or hotel.
+  summary_ar: أقدم أحياء اللاذقية وأوسعها، يجمع أزقة تاريخية ومقاهي قديمة ومطاعم إفطار شعبي بالحمص والفول والفتة والمناقيش الساحلية.
+  summary_en: Latakia's oldest quarter, blending historic lanes, long-established coffeehouses, and classic morning eateries serving hummus, ful, fatteh, and thin coastal manakish.
+  local_food_tips_ar: ابدأ صباحك هنا بفطور شعبي قبل استكمال المشي نحو قوس النصر الروماني والأسواق القديمة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://lattakia.net/en/blog/latakia-neighborhoods-guide
+  - https://lattakia.net/en/blog/latakia-restaurants-guide
+  source_attribution: syrian.zone, Lattakia Network, OpenStreetMap ODbL
+- id: ltk_sheikh_daher
+  name_ar: الشيخ ضاهر وسوق العنابة
+  name_en: Sheikh Daher & Souq Al-Annaba
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5224
+  lon: 35.7815
+  specialties:
+  - sweets
+  - shawarma
+  - falafel
+  - specialty_coffee
+  vibe:
+  - modern_urban
+  - traditional_market
+  - bustling
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الشيخ ضاهر وسوق العنابة في محافظة Latakia (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو دواراً أثرياً منفرداً أو حرماً جامعياً.
+  contextual_header_en: Culinary district record for Sheikh Daher & Souq Al-Annaba in Latakia Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, standalone roundabout monument, or university campus.
+  summary_ar: مركز اللاذقية التجاري ونقطة التجمع الأشهر، تحيط به أسواق متخصصة مثل سوق العنابة الشهير بمحلات الحلويات الشرقية والشامية والساحلية.
+  summary_en: Latakia's main commercial square and central hub, encircled by bustling markets including Souq Al-Annaba, celebrated for its dense cluster of sweet shops.
+  local_food_tips_ar: محطة أساسية لشراء الحلويات الطازجة بعد الإفطار أو في المساء أثناء التسوق.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://lattakia.net/en/blog/latakia-neighborhoods-guide
+  source_attribution: syrian.zone, Lattakia Network, OpenStreetMap ODbL
+- id: ltk_al_amerkan
+  name_ar: شارع الأمريكان
+  name_en: Al-Amerkan Street
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.521
+  lon: 35.776
+  specialties:
+  - specialty_coffee
+  - shawarma
+  - sweets
+  - grilled_meat
+  vibe:
+  - modern_urban
+  - lively_evening
+  - walkable
+  - social_nightlife
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شارع الأمريكان في محافظة Latakia (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس سفارة أجنبية أو فندقاً أو ملعباً.
+  contextual_header_en: Culinary district record for Al-Amerkan Street in Latakia Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a foreign embassy, hotel, or stadium.
+  summary_ar: شارع نابض بالحيوية في وسط اللاذقية قرب الشيخ ضاهر والمرفأ، يشتهر بالمقاهي المسائية ومحلات الحلويات والوجبات السريعة والمشي العائلي.
+  summary_en: A vibrant central Latakia evening street near Sheikh Daher and the port, lively with cafés, dessert stops, casual dining, and pedestrian crowds.
+  local_food_tips_ar: تنشط الحركة بعد الساعة السادسة مساءً، لا سيما في المواسم الدافئة وعطلات نهاية الأسبوع.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://lattakia.net/en/blog/latakia-neighborhoods-guide
+  source_attribution: syrian.zone, Lattakia Network, OpenStreetMap ODbL
+- id: ltk_al_ziraa
+  name_ar: الزراعة
+  name_en: Al-Ziraa & University Boulevard
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5262
+  lon: 35.8048
+  specialties:
+  - street_food_shawarma
+  - falafel
+  - specialty_coffee
+  - sweets
+  vibe:
+  - youth_friendly
+  - modern_urban
+  - budget_friendly
+  - bustling
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الزراعة في محافظة Latakia (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مباني الجامعة وحدها أو فندقاً أو مزرعة.
+  contextual_header_en: Culinary district record for Al-Ziraa & University Boulevard in Latakia Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT the university campus buildings alone, a hotel, or an agricultural farm.
+  summary_ar: حي حيوي ومخطط شرقي اللاذقية بجوار جامعة اللاذقية، يزخر بالمقاهي الطلابية ومحلات الشاورما والوجبات السريعة بأسعار مناسبة.
+  summary_en: A lively planned eastern district beside Latakia University packed with student cafés, quick shawarma counters, bakeries, and affordable eateries.
+  local_food_tips_ar: مناسب جداً للوجبات السريعة الاقتصادية والقهوة المختصة بأسعار معقولة مقارنة بالكورنيش البحري.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://lattakia.net/en/blog/latakia-neighborhoods-guide
+  source_attribution: syrian.zone, Lattakia Network, OpenStreetMap ODbL
+- id: trt_corniche
+  name_ar: الكورنيش البحري - طرطوس
+  name_en: Tartus Seafront Corniche
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8925
+  lon: 35.8798
+  specialties:
+  - seafood
+  - specialty_coffee
+  - grilled_meat
+  - traditional_regional_cuisine
+  vibe:
+  - seafront
+  - sunset_views
+  - family_dining
+  - terrace_dining
+  budget_tier:
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - sunset
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الكورنيش البحري - طرطوس في محافظة Tartus (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً شاطئياً واحداً أو رصيف شحن أو معبداً أثرياً.
+  contextual_header_en: Culinary district record for Tartus Seafront Corniche in Tartus Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single beach hotel, cargo dock, or archaeological sanctuary.
+  summary_ar: واجهة طرطوس البحرية المطلة على جزيرة أرواد، تضم مطاعم المأكولات البحرية والصيادية والمقاهي الصيفية المفتوحة وجلسات الغروب العائلية.
+  summary_en: Tartus's Mediterranean promenade facing Arwad Island, lined with seafood restaurants serving grilled fish and sayadieh alongside breezy sunset cafés.
+  local_food_tips_ar: يُنصح بطلب السمك الطازج وفق صيد اليوم والسؤال عن السعر قبل الطهي، خاصة في موسم الصيف المزدحم.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://syriagoapp.com/en/destinations/tartus
+  - https://www.upclosesyria.com/en/cities/tartous
+  source_attribution: syrian.zone, SyriaGO, UpCloseSyria, OpenStreetMap ODbL
+- id: trt_arwad_island
+  name_ar: جزيرة أرواد - طرطوس
+  name_en: Arwad Island Harbor & Alleys
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8556
+  lon: 35.8589
+  specialties:
+  - seafood
+  - traditional_regional_cuisine
+  - specialty_coffee
+  vibe:
+  - island_harbor
+  - car_free
+  - historic_old_city
+  - scenic_daytrip
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - sunset
+  contextual_header_ar: سجل حي أو نطاق طعام باسم جزيرة أرواد - طرطوس في محافظة Tartus (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس جزءاً من محافظة اللاذقية أو منتجعاً فندقياً أو أثراً مهجوراً.
+  contextual_header_en: Culinary district record for Arwad Island Harbor & Alleys in Tartus Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT part of Latakia Governorate, a standalone hotel resort, or an uninhabited ruin.
+  summary_ar: الجزيرة المأهولة الوحيدة في سوريا (تتبع محافظة طرطوس لا اللاذقية)، خالية من السيارات وتشتهر بمرفأ الصيد ومطاعم السمك الطازج والأزقة الضيقة.
+  summary_en: Syria's only inhabited island—administratively in Tartus Governorate, not Latakia—offering a car-free fishing harbor lined with fresh seafood eateries and coastal lanes.
+  local_food_tips_ar: تُقصد بالقارب في رحلة قصيرة من مرفأ طرطوس (نحو 15–20 دقيقة). انتبه لموعد آخر قارب عودة مساءً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://syriagoapp.com/en/destinations/tartus
+  - https://syriafinds.com/en/tartus/
+  source_attribution: syrian.zone, SyriaGO, Syria Finds, OpenStreetMap ODbL
+- id: trt_old_town
+  name_ar: البلدة القديمة والسوق القديم
+  name_en: Tartus Old Town & Souq al-Qadim
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8902
+  lon: 35.8861
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - sweets
+  - specialty_coffee
+  vibe:
+  - historic_old_city
+  - walkable
+  - traditional_market
+  - quiet_charm
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم البلدة القديمة والسوق القديم في محافظة Tartus (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس متحف الكاتدرائية وحده أو فندقاً أو مركز تسوق حديثاً.
+  contextual_header_en: Culinary district record for Tartus Old Town & Souq al-Qadim in Tartus Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT the cathedral museum alone, a single hotel, or a modern mall.
+  summary_ar: النواة التاريخية داخل أسوار قلعة طرطوس الصليبية، تضم السوق القديم لبيع التوابل والحرف ومقاهي وأطعمة شعبية ضمن أزقة حجرية هادئة.
+  summary_en: Tartus's walkable walled core surrounding the old fortress, combining Souq al-Qadim spice merchants with modest local eateries and quiet stone-lane cafés.
+  local_food_tips_ar: مثالية لجولة صباحية تشمل السوق القديم قبل التوجه إلى الكورنيش أو مرفأ جزيرة أرواد.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://syriagoapp.com/en/destinations/tartus
+  source_attribution: syrian.zone, SyriaGO, OpenStreetMap ODbL
+- id: trt_al_thawra_street
+  name_ar: شارع الثورة - طرطوس
+  name_en: Al-Thawra Street Commercial Strip
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8895
+  lon: 35.8905
+  specialties:
+  - shawarma
+  - falafel
+  - sweets
+  - specialty_coffee
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شارع الثورة - طرطوس في محافظة Tartus (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو ملعباً أو رصيف عبارات.
+  contextual_header_en: Culinary district record for Al-Thawra Street Commercial Strip in Tartus Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, stadium, or ferry pier.
+  summary_ar: الشارع التجاري اليومي الأبرز في وسط طرطوس، يضم محلات الشاورما والفلافل والمخبوزات والحلويات الساحلية والمقاهي العملية.
+  summary_en: Tartus's everyday central commercial corridor packed with casual shawarma shops, falafel stands, bakeries, sweet shops, and walkable cafés.
+  local_food_tips_ar: خيار عملي واقتصادي للوجبات اليومية داخل المدينة بعيداً عن أسعار مطاعم البحر السياحية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://syrlista.com/en/best-restaurants-tartous-guide-en/
+  source_attribution: syrian.zone, Syrlista, OpenStreetMap ODbL
+- id: trt_mashta_safita
+  name_ar: مشتى الحلو وصافيتا
+  name_en: Mashta al-Helu & Safita Mountain Dining
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8856
+  lon: 36.2592
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - specialty_coffee
+  vibe:
+  - mountain_view
+  - family_dining
+  - seasonal_summer
+  - green_valleys
+  budget_tier:
+  - budget
+  - mid_range
+  - boutique_luxury
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم مشتى الحلو وصافيتا في محافظة Tartus (النطاق الإقليمي الساحلي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس منتجعاً فندقياً واحداً أو برجاً أثرياً أو نادياً شاطئياً.
+  contextual_header_en: Culinary district record for Mashta al-Helu & Safita Mountain Dining in Tartus Governorate (coastal region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single resort hotel, Crusader tower monument, or beach club.
+  summary_ar: منطقة جبلية خضراء شرق طرطوس تضم مقاهي ينابيع ومطاعم إفطار ريفي ومشاوٍ عائلية بإطلالات بانورامية على التلال والوديان.
+  summary_en: A lush coastal-mountain dining belt inland from Tartus linking Safita and Mashta al-Helu, celebrated for valley-view breakfast spots, springs, and grill terraces.
+  local_food_tips_ar: يُنصح بالتوجه نهاراً في الربيع والصيف؛ واحرص على التحقق من الجلسات الداخلية المدفأة شتاءً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://syriafinds.com/en/tartus/
+  source_attribution: syrian.zone, Syria Finds, OpenStreetMap ODbL
+- id: idl_city_center
+  name_ar: وسط إدلب وسوق القصور
+  name_en: Idlib City Center & Al-Qusour Market
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9306
+  lon: 36.6339
+  specialties:
+  - shawarma
+  - falafel
+  - grilled_meat
+  - kibbeh
+  - sweets
+  vibe:
+  - local_favorite
+  - bustling
+  - traditional_market
+  - budget_friendly
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم وسط إدلب وسوق القصور في محافظة Idlib (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو مكتباً إغاثياً أو معلماً أثرياً.
+  contextual_header_en: Culinary district record for Idlib City Center & Al-Qusour Market in Idlib Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, humanitarian office, or archaeological monument.
+  summary_ar: المركز الغذائي والتجاري لمدينة إدلب، يشتهر بزيت الزيتون المحلي ومطاعم الشاورما والفلافل والمشاوي والحلويات الشعبية على طراز المطبخ الشمالي.
+  summary_en: Idlib's primary commercial food zone, known for local olive-oil produce, everyday shawarma and falafel stalls, northern-style kibbeh, and traditional grills.
+  local_food_tips_ar: الاعتماد الأساسي على الدفع النقدي؛ يُنصح بالتأكد محلياً من ساعات العمل والوضع الميداني في الطرق المؤدية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL
+- id: idl_maarrat_numan
+  name_ar: سوق معرة النعمان
+  name_en: Maarrat al-Nu'man Central Souq
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.648
+  lon: 36.6795
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - grilled_meat
+  vibe:
+  - traditional_market
+  - daytime_only
+  - local_favorite
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  contextual_header_ar: سجل حي أو نطاق طعام باسم سوق معرة النعمان في محافظة Idlib (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس متحف فسيفساء أو فندقاً أو استراحة طريق.
+  contextual_header_en: Culinary district record for Maarrat al-Nu'man Central Souq in Idlib Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a mosaic museum, single hotel, or highway rest stop.
+  summary_ar: منطقة السوق المركزي التاريخي في معرة النعمان، تقدم خيارات طعام يومية بسيطة ومنتجات ريفية من زيت الزيتون والتين والخبز المحلي.
+  summary_en: The historic central market zone of Maarrat al-Nu'man, offering modest daytime local eateries alongside regional olive oil, figs, and flatbread.
+  local_food_tips_ar: تحتاج المنطقة للتحقق الميداني من مستوى الجاهزية والخدمات والمطاعم النشطة حالياً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://gs.maptons.com/3234875
+  source_attribution: syrian.zone, Maptons, OpenStreetMap ODbL
+- id: idl_jisr_shughur
+  name_ar: جسر الشغور
+  name_en: Jisr al-Shughur Orontes Riverside
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.8147
+  lon: 36.3197
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - shawarma
+  - falafel
+  vibe:
+  - riverside_edge
+  - local_favorite
+  - casual_local
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم جسر الشغور في محافظة Idlib (النطاق الإقليمي الحلبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس جسراً أثرياً معزولاً أو فندقاً أو معبراً حدودياً.
+  contextual_header_en: Culinary district record for Jisr al-Shughur Orontes Riverside in Idlib Governorate (aleppine region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a standalone bridge monument, hotel, or border crossing.
+  summary_ar: محور طعام محلي على ضفاف نهر العاصي غربي إدلب، يربط بين نكهات الداخل الشمالي والساحل في المشاوي والوجبات الشعبية.
+  summary_en: A regional Orontes-river dining hub in western Idlib linking northern inland grilling traditions with fresh valley produce and simple local cafés.
+  local_food_tips_ar: يفضّل التحقق المسبق من المطاعم العاملة وحالة الطرق الجبلية في الشتاء.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL
+- id: dra_al_mahatta
+  name_ar: درعا المحطة
+  name_en: Daraa Al-Mahatta Commercial Center
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6254
+  lon: 36.1061
+  specialties:
+  - shawarma
+  - falafel
+  - grilled_meat
+  - sweets
+  - traditional_regional_cuisine
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - budget_friendly
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم درعا المحطة في محافظة Daraa (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مبنى محطة قطار وحده أو فندقاً أو معبراً حدودياً.
+  contextual_header_en: Culinary district record for Daraa Al-Mahatta Commercial Center in Daraa Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a train station building alone, hotel, or border crossing.
+  summary_ar: المركز التجاري الرئيسي في مدينة درعا، يضم مطاعم شعبية للشاورما والفلافل والمشاوي والمنسف الحوراني ومحال الحلويات والمقاهي.
+  summary_en: Daraa's main commercial dining center featuring casual shawarma, falafel, grilled meats, southern Haurani dishes, and neighborhood coffee spots.
+  local_food_tips_ar: التعامل نقدي بالكامل تقريباً؛ تتألق أطباق سهل حوران المحلية كالمنسف والمجدرة ومخبوزات القمح.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL
+- id: dra_al_balad
+  name_ar: درعا البلد
+  name_en: Daraa Al-Balad Old Market
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6115
+  lon: 36.1008
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - shawarma
+  vibe:
+  - traditional_market
+  - local_favorite
+  - daytime_only
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  contextual_header_ar: سجل حي أو نطاق طعام باسم درعا البلد في محافظة Daraa (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مسجداً أثرياً منفرداً أو فندقاً أو نقطة تفتيش.
+  contextual_header_en: Culinary district record for Daraa Al-Balad Old Market in Daraa Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a standalone mosque monument, hotel, or military checkpoint.
+  summary_ar: منطقة السوق القديم في الجزء الجنوبي من درعا، تقدم مأكولات شعبية يومية وخبزاً بلدياً ومنتجات ألبان حورانية.
+  summary_en: The older southern market precinct of Daraa offering modest daytime eateries, flatbread ovens, and local Haurani dairy and pantry items.
+  local_food_tips_ar: يُنصح بالتنسيق المحلي قبل الزيارة والتأكد من ساعات عمل المحال نهاراً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL
+- id: dra_bosra_al_sham
+  name_ar: بصرى الشام - السوق القديم
+  name_en: Bosra al-Sham Old Market Quarter
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5183
+  lon: 36.4806
+  specialties:
+  - traditional_regional_cuisine
+  - grilled_meat
+  - falafel
+  - specialty_coffee
+  vibe:
+  - historic_old_city
+  - heritage_town
+  - daytrip
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم بصرى الشام - السوق القديم في محافظة Daraa (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مدينة البصرة في العراق أو المدرج الروماني وحده أو فندقاً فاخراً.
+  contextual_header_en: Culinary district record for Bosra al-Sham Old Market Quarter in Daraa Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT Basra in Iraq, the Roman theater monument itself, or a luxury hotel.
+  summary_ar: سوق ومحيط مطاعم صغيرة في بصرى الشام بجنوب سوريا (وليست مدينة البصرة في العراق)، يخدم زوار المدينة الأثرية بمأكولات حورانية وشاي ووجبات خفيفة.
+  summary_en: The modest market and café quarter surrounding Bosra al-Sham in southern Syria (distinct from Basra, Iraq), offering simple Haurani meals, snacks, and tea.
+  local_food_tips_ar: بصرى الشام تقع في محافظة درعا السورية ولا علاقة لها بالبصرة العراقية. يُفضّل تناول الغداء نهاراً قبل العودة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://en.wikipedia.org/wiki/Bosra
+  - https://latitude.to/map/sy/syria/cities/as-suwaydah
+  source_attribution: syrian.zone, Wikipedia, Latitude.to, OpenStreetMap ODbL
+- id: swd_city_center
+  name_ar: وسط السويداء والشارع العام
+  name_en: As-Suwayda City Center & Al-Sharaa al-Aam
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.709
+  lon: 36.5695
+  specialties:
+  - grilled_meat
+  - shawarma
+  - falafel
+  - traditional_regional_cuisine
+  - specialty_coffee
+  vibe:
+  - modern_urban
+  - local_favorite
+  - walkable
+  - lively_evening
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم وسط السويداء والشارع العام في محافظة As-Suwayda (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو مشفى أو متحفاً أثرياً.
+  contextual_header_en: Culinary district record for As-Suwayda City Center & Al-Sharaa al-Aam in As-Suwayda Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, hospital, or archaeological museum.
+  summary_ar: القلب التجاري والاجتماعي لمدينة السويداء في جبل العرب، يضم مطاعم المشاوي والمنسف والمقاهي الشبابية ومحلات المنتجات الجبلية كالدبس واللبنة والزيت.
+  summary_en: The lively center of As-Suwayda in Jabal al-Arab, home to casual grill houses, local cafés, mansaf eateries, and shops selling mountain grape molasses and dairy.
+  local_food_tips_ar: تشتهر السويداء بالتفاح والعنب ومنتجاتهما. يُنصح بمتابعة المستجدات الأمنية والخدمية قبل التخطيط لأي زيارة ميدانية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://latitude.to/map/sy/syria/cities/as-suwaydah
+  source_attribution: syrian.zone, Latitude.to, OpenStreetMap ODbL
+- id: swd_shahba
+  name_ar: شهبا
+  name_en: Shahba Market & Old Quarter
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.8551
+  lon: 36.629
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - grilled_meat
+  vibe:
+  - heritage_town
+  - casual_local
+  - daytime_only
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شهبا في محافظة As-Suwayda (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس متحف شهبا للفسيفساء أو فندقاً أو ملعباً.
+  contextual_header_en: Culinary district record for Shahba Market & Old Quarter in As-Suwayda Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT the Philippopolis museum building, a hotel, or a stadium.
+  summary_ar: السوق المحلي ومحيط المطاعم البسيطة في بلدة شهبا التاريخية شمال السويداء، يخدم السكان وزوار الآثار بأطعمة خفيفة وقهوة عربية.
+  summary_en: The small commercial market strip in historic Shahba north of As-Suwayda, serving everyday Levantine snacks, grills, and coffee to locals and day visitors.
+  local_food_tips_ar: الخيارات محدودة مساءً؛ تحقق من ساعات العمل والظروف المحلية قبل التوجه.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://latitude.to/map/sy/syria/cities/as-suwaydah
+  source_attribution: syrian.zone, Latitude.to, OpenStreetMap ODbL
+- id: swd_qanawat
+  name_ar: قنوات
+  name_en: Qanawat Orchard & Hillside Cafés
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7544
+  lon: 36.6186
+  specialties:
+  - traditional_regional_cuisine
+  - grilled_meat
+  - specialty_coffee
+  vibe:
+  - mountain_view
+  - quiet_charm
+  - daytrip
+  - orchards
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم قنوات في محافظة As-Suwayda (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس معبداً رومانياً منفرداً أو منتجعاً فندقياً أو مبنى بلدياً.
+  contextual_header_en: Culinary district record for Qanawat Orchard & Hillside Cafés in As-Suwayda Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single Roman temple ruin, resort hotel, or municipal building.
+  summary_ar: قرية جبلية خضراء شمال شرق السويداء تضم جلسات ومقاهي موسمية بسيطة وسط بساتين التفاح والكروم بإطلالة جبلية هادئة.
+  summary_en: A green hillside village northeast of As-Suwayda hosting seasonal countryside cafés and modest grill terraces amid orchards and cool mountain air.
+  local_food_tips_ar: تعتمد معظم الجلسات على الموسم الصيفي؛ يُنصح بالتأكد من التشغيل الفعلي قبل الصعود.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://latitude.to/map/sy/syria/cities/as-suwaydah
+  source_attribution: syrian.zone, Latitude.to, OpenStreetMap ODbL
+- id: qnt_khan_arnabah
+  name_ar: سوق خان أرنبة
+  name_en: Khan Arnabah Main Market
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1838
+  lon: 35.8916
+  specialties:
+  - shawarma
+  - falafel
+  - grilled_meat
+  - traditional_regional_cuisine
+  vibe:
+  - casual_local
+  - traditional_market
+  - daytime_only
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم سوق خان أرنبة في محافظة Quneitra (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس منتجعاً فندقياً أو خاناً أثرياً أو معبراً حدودياً.
+  contextual_header_en: Culinary district record for Khan Arnabah Main Market in Quneitra Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a hotel resort, historical caravanserai monument, or border crossing.
+  summary_ar: المحور الخدمي والتجاري الرئيسي في محافظة القنيطرة جنوب غرب سوريا، يضم مطاعم سريعة ومخابز ومحال منتجات ألبان وزيتون محلية.
+  summary_en: The principal everyday market strip in Quneitra Governorate, southwestern Syria, featuring modest shawarma and falafel counters, bakeries, and local dairy shops.
+  local_food_tips_ar: منطقة حدودية حساسة تتطلب التحقق المسبق من الوضع الميداني وإمكانية الوصول قبل أي رحلة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.mindat.org/feature-168355.html
+  source_attribution: syrian.zone, Mindat, OpenStreetMap ODbL
+- id: qnt_madinat_al_salam
+  name_ar: مدينة السلام - القنيطرة الجديدة
+  name_en: Madinat al-Salam Town Center
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.17
+  lon: 35.87
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - specialty_coffee
+  vibe:
+  - casual_local
+  - quiet_charm
+  - daytime_only
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  contextual_header_ar: سجل حي أو نطاق طعام باسم مدينة السلام - القنيطرة الجديدة في محافظة Quneitra (النطاق الإقليمي الجنوبي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس منتجعاً سياحياً أو معلماً أثرياً أو حياً فندقياً.
+  contextual_header_en: Culinary district record for Madinat al-Salam Town Center in Quneitra Governorate (southern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a tourist resort, historic monument, or full-service hotel district.
+  summary_ar: مركز إداري وخدمي صغير في القنيطرة (القنيطرة الجديدة) يضم بعض المحال والمقاهي البسيطة لخدمة السكان المحليين والزيارات النهارية.
+  summary_en: A small administrative town center in Quneitra Governorate (formerly known as Madinat al-Baath) with basic daytime eateries, bakeries, and tea spots.
+  local_food_tips_ar: خيارات الطعام محدودة وبسيطة جداً؛ تحقق من ظروف المنطقة والتصاريح الميدانية قبل التوجه.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://en.wikipedia.org/wiki/Madinat_al-Salam_(Syria)
+  source_attribution: syrian.zone, Wikipedia, OpenStreetMap ODbL
+- id: dez_old_market_euphrates
+  name_ar: السوق القديم وكورنيش الفرات
+  name_en: Deir ez-Zor Old Market & Suspension Bridge Riverside
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3359
+  lon: 40.1408
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - seafood
+  - specialty_coffee
+  vibe:
+  - riverside_promenade
+  - traditional_market
+  - sunset_views
+  - local_favorite
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  - sunset
+  contextual_header_ar: سجل حي أو نطاق طعام باسم السوق القديم وكورنيش الفرات في محافظة Deir ez-Zor (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس الجسر المعلق وحده أو فندقاً أو متحفاً.
+  contextual_header_en: Culinary district record for Deir ez-Zor Old Market & Suspension Bridge Riverside in Deir ez-Zor Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT the suspension bridge structure alone, a single hotel, or a museum.
+  summary_ar: قلب دير الزور التاريخي بمحاذاة نهر الفرات والجسر المعلق، يشتهر بأسماك الفرات المشوية والمطاعم النهرية وكباب المنطقة الشرقية والثريد.
+  summary_en: Deir ez-Zor's riverside market quarter by the Euphrates and Suspension Bridge, celebrated for grilled Euphrates fish, eastern-style kebab, and casual tea cafés.
+  local_food_tips_ar: لا تفوت تجربة سمك الفرات المشوي والكباب الديري مع الشاي المخدر. الدفع نقدي حصراً.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  - https://www.geodatos.net/en/coordinates/syria/deir-ez-zor
+  source_attribution: syrian.zone, Simsem Travel Guides, Geodatos, OpenStreetMap ODbL
+- id: dez_al_qusur_jura
+  name_ar: القصور والجورة
+  name_en: Al-Qusur & Al-Jura Dining Corridor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3391
+  lon: 40.1292
+  specialties:
+  - shawarma
+  - falafel
+  - grilled_meat
+  - sweets
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - budget_friendly
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم القصور والجورة في محافظة Deir ez-Zor (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو ملعباً أو قصراً أثرياً.
+  contextual_header_en: Culinary district record for Al-Qusur & Al-Jura Dining Corridor in Deir ez-Zor Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, stadium, or royal palace monument.
+  summary_ar: أحد أكثر أحياء دير الزور كثافة ونشاطاً تجارياً، يضم مطاعم شاورما وفلافل ومشاوٍ ومحال حلويات تخدم الحياة اليومية للمدينة.
+  summary_en: Two adjoining commercial neighborhoods in central-west Deir ez-Zor featuring active shawarma shops, grill houses, bakeries, and everyday cafés.
+  local_food_tips_ar: منطقة عملية للوجبات السريعة والأسعار المحلية مقارنة بالجلسات النهرية.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://www.geodatos.net/en/coordinates/syria/deir-ez-zor
+  source_attribution: syrian.zone, Geodatos, OpenStreetMap ODbL
+- id: dez_asharah_mayadin
+  name_ar: العشارة والميادين
+  name_en: Al-Asharah & Al-Mayadin Euphrates Riverside
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.0183
+  lon: 40.4533
+  specialties:
+  - grilled_meat
+  - traditional_regional_cuisine
+  - seafood
+  vibe:
+  - riverside_edge
+  - local_favorite
+  - scenic_drive
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - lunch
+  - afternoon
+  contextual_header_ar: سجل حي أو نطاق طعام باسم العشارة والميادين في محافظة Deir ez-Zor (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس قلعة الرحبة الأثرية وحدها أو فندقاً أو ميناءً صناعياً.
+  contextual_header_en: Culinary district record for Al-Asharah & Al-Mayadin Euphrates Riverside in Deir ez-Zor Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT Rahba Castle monument itself, a hotel, or an industrial port.
+  summary_ar: بلدتان فراتيتان جنوب شرق دير الزور تشتهران بمطاعم الكباب والمشاوي النهرية وسمك الفرات والمائدة الشرقية التقليدية.
+  summary_en: Twin Euphrates riverside towns southeast of Deir ez-Zor widely recognized for riverside kebab grills, fresh river fish, and hearty eastern Syrian meals.
+  local_food_tips_ar: يُفضّل التخطيط للغداء نهاراً والتحقق محلياً من جاهزية الطرق والمطاعم قبل التنقل.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  - https://en.wikipedia.org/wiki/Mayadin
+  - https://en.wikipedia.org/wiki/Al-Asharah
+  source_attribution: syrian.zone, Simsem Travel Guides, Wikipedia, OpenStreetMap ODbL
+- id: rqq_23_february_mansour
+  name_ar: شارع ٢٣ شباط وسوق المنصور
+  name_en: 23 February Street & Al-Mansour Market
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9506
+  lon: 39.0094
+  specialties:
+  - shawarma
+  - falafel
+  - grilled_meat
+  - sweets
+  - traditional_regional_cuisine
+  vibe:
+  - modern_urban
+  - bustling
+  - local_favorite
+  - budget_friendly
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم شارع ٢٣ شباط وسوق المنصور في محافظة Raqqa (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو بوابة أثرية أو ملعباً.
+  contextual_header_en: Culinary district record for 23 February Street & Al-Mansour Market in Raqqa Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, monument gate, or stadium.
+  summary_ar: أبرز المحاور التجارية والغذائية في وسط مدينة الرقة، يجمع مطاعم الشاورما والكباب الفراتي والحلويات والمنسف الرقاوي (الثريد).
+  summary_en: Raqqa's primary central commercial and dining axis, known for Euphrates-region kebab, shawarma counters, local bakeries, sweets, and traditional tharid.
+  local_food_tips_ar: المطبخ الرقاوي يشتهر بالثريد (المنسف الرقاوي) والكباب؛ الدفع نقدي بالكامل.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  source_attribution: syrian.zone, Simsem Travel Guides, OpenStreetMap ODbL
+- id: rqq_al_ferdous_souq
+  name_ar: الفردوس والسوق القديم
+  name_en: Al-Ferdous & Old Souq Quarter
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9482
+  lon: 39.0151
+  specialties:
+  - sweets
+  - falafel
+  - specialty_coffee
+  - traditional_regional_cuisine
+  vibe:
+  - traditional_market
+  - local_favorite
+  - walkable
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الفردوس والسوق القديم في محافظة Raqqa (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس بوابة أثرية منفردة أو فندقاً أو أطلالاً أثرية.
+  contextual_header_en: Culinary district record for Al-Ferdous & Old Souq Quarter in Raqqa Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single historic gate, hotel, or archaeological ruin.
+  summary_ar: حي وسوق محلي في قلب الرقة يضم مخابز وحلويات محلية ومقاهي شاي ووجبات شعبية يومية بأسعار اقتصادية.
+  summary_en: A central neighborhood market district in Raqqa lined with modest bakeries, dessert shops, tea houses, and affordable everyday eateries.
+  local_food_tips_ar: جرب الحلويات المحلية المصنوعة بالسمن الحيواني والفستق؛ تحقق محلياً من الأوقات المناسبة للزيارة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  source_attribution: syrian.zone, Simsem Travel Guides, OpenStreetMap ODbL
+- id: rqq_tabqa
+  name_ar: الطبقة
+  name_en: Tabqa Central Market & Lakefront
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.8333
+  lon: 38.55
+  specialties:
+  - seafood
+  - grilled_meat
+  - shawarma
+  - falafel
+  vibe:
+  - lakeside_edge
+  - local_favorite
+  - casual_local
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم الطبقة في محافظة Raqqa (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس جسم السد نفسه أو منتجعاً فندقياً أو قلعة أثرية.
+  contextual_header_en: Culinary district record for Tabqa Central Market & Lakefront in Raqqa Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT the hydroelectric dam structure itself, a resort hotel, or a castle.
+  summary_ar: مدينة الطبقة وسوقها المركزي المطل على بحيرة الفرات غرب الرقة، تقدم أسماك البحيرة المشوية والكباب والوجبات السريعة اليومية.
+  summary_en: The market district of Tabqa west of Raqqa near Lake Assad, offering modest eateries serving grilled freshwater fish, kebabs, and casual street snacks.
+  local_food_tips_ar: يُعد سمك الفرات والبحيرة الطازج أبرز خيار محلي هنا، خاصة في أوقات الغداء.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL
+- id: hsk_city_center
+  name_ar: وسط الحسكة والسوق المركزي
+  name_en: Al-Hasakah City Center & Central Market
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.5024
+  lon: 40.7477
+  specialties:
+  - grilled_meat
+  - kibbeh
+  - shawarma
+  - falafel
+  - traditional_regional_cuisine
+  vibe:
+  - traditional_market
+  - bustling
+  - local_favorite
+  - budget_friendly
+  budget_tier:
+  - shoestring
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  contextual_header_ar: سجل حي أو نطاق طعام باسم وسط الحسكة والسوق المركزي في محافظة Al-Hasakah (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس فندقاً أو مبنىً إدارياً أو تلاً أثرياً.
+  contextual_header_en: Culinary district record for Al-Hasakah City Center & Central Market in Al-Hasakah Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a single hotel, municipal building, or archaeological tell.
+  summary_ar: المركز الغذائي والتجاري لمدينة الحسكة في الجزيرة السورية، يشتهر بالمأكولات الجزيراوية الغنية والكبة المحلية والمشاوي واللبن والخبز الطازج.
+  summary_en: Al-Hasakah's bustling commercial heart in Syria's Jazira region, serving hearty regional kibbeh, grilled local meats, shawarma, and flatbread bakeries.
+  local_food_tips_ar: تتأثر النكهات بتنوع المكونات الجزيراوية والسريانية والكردية والعربية في المدينة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://yalla-syria.com/posts/unveiling-the-hidden-gems-of-eastern-syria-a-4-day-cultural-and-culinary-escape
+  source_attribution: syrian.zone, Yalla Syria, OpenStreetMap ODbL
+- id: hsk_qamishli_al_wusta
+  name_ar: القامشلي - الوسطى
+  name_en: Al-Qamishli Al-Wusta & Downtown Quarter
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0522
+  lon: 41.2314
+  specialties:
+  - traditional_regional_cuisine
+  - grilled_meat
+  - specialty_coffee
+  - sweets
+  - shawarma
+  vibe:
+  - modern_urban
+  - lively_evening
+  - walkable
+  - multicultural_dining
+  budget_tier:
+  - budget
+  - mid_range
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: true
+  best_time_of_day:
+  - breakfast
+  - lunch
+  - afternoon
+  - evening
+  - late_night
+  contextual_header_ar: سجل حي أو نطاق طعام باسم القامشلي - الوسطى في محافظة Al-Hasakah (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس مطاراً أو معبراً حدودياً أو كنيسة منفردة.
+  contextual_header_en: Culinary district record for Al-Qamishli Al-Wusta & Downtown Quarter in Al-Hasakah Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT an airport terminal, border gate, or standalone church monument.
+  summary_ar: أكثر أحياء القامشلي حيوية وتنوعاً غذائياً، يجمع بين فطور الكيمر التقليدي والمطاعم السريانية والكردية والعربية والمقاهي الشبابية والحلويات.
+  summary_en: Al-Qamishli's vibrant multicultural downtown dining quarter, celebrated for traditional kaimer breakfasts, lively cafés, mixed grills, and Syriac, Kurdish, and Arab kitchens.
+  local_food_tips_ar: لا تفوت تجربة فطور الكيمر بالعسل أو المربى في الصباح الباكر قبل التجول في الأسواق.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://mysimsem.com/experiences/east-north-of-syria/
+  - https://www.mindat.org/feature-173377.html
+  source_attribution: syrian.zone, Simsem Travel Guides, Mindat, OpenStreetMap ODbL
+- id: hsk_amuda_regional
+  name_ar: عامودا والسوق الإقليمي
+  name_en: Amuda & Regional Food Markets
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.1042
+  lon: 40.93
+  specialties:
+  - traditional_regional_cuisine
+  - falafel
+  - grilled_meat
+  vibe:
+  - traditional_market
+  - casual_local
+  - daytime_only
+  budget_tier:
+  - shoestring
+  - budget
+  - cash_on_arrival_only
+  family_friendly: true
+  smoke_free_options: false
+  best_time_of_day:
+  - morning
+  - lunch
+  contextual_header_ar: سجل حي أو نطاق طعام باسم عامودا والسوق الإقليمي في محافظة Al-Hasakah (النطاق الإقليمي الشرقي) بسوريا. يمثل منطقة طعام وسوقاً أو شارع مقاهٍ ومطاعم حقيقياً يشتهر بالمأكولات المحلية والضيافة اليومية. هذا السجل ليس معبراً حدودياً أو مجمعاً فندقياً أو معلماً أثرياً.
+  contextual_header_en: Culinary district record for Amuda & Regional Food Markets in Al-Hasakah Governorate (eastern region cluster), Syria. It is an active neighborhood, food street, or market zone focused on dining, local specialties, and cafés. It is NOT a border crossing, hotel complex, or archaeological monument.
+  summary_ar: سوق مدينة عامودا الزراعية في شمال الحسكة، يعكس المائدة اليومية لمنطقة الجزيرة من الحبوب والألبان والمشاوي البسيطة والخبز المحلي.
+  summary_en: The modest regional market town center of Amuda in northern Al-Hasakah, highlighting everyday Jazira grain dishes, dairy produce, flatbreads, and local grills.
+  local_food_tips_ar: خيارات الجلوس محدودة وبسيطة؛ يُنصح بالتخطيط لها كمحطة نهارية أثناء التنقل في ريف الحسكة.
+  live_directory_url: https://syrian.zone/mishwar
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone, OpenStreetMap ODbL

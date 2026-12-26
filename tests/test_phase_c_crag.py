@@ -29,7 +29,7 @@ def test_hama_restaurants_returns_honest_district_note_and_food_only() -> None:
     assert "السوق الطويل" in res["reply"] or "العاصي" in res["reply"]
     assert "syrian.zone/mishwar" in res["reply"]
     for src in res["sources"]:
-        assert src["source_table"] == "dishes" or "food" in src.get("name_en", "").lower() or "بطرش" in src["name_ar"] or "حلاوة" in src["name_ar"]
+        assert src["source_table"] in ("culinary_districts", "dishes") or "food" in src.get("name_en", "").lower() or "بطرش" in src["name_ar"] or "حلاوة" in src["name_ar"]
 
 
 def test_umayyad_mosque_alias_hits_damascus_first() -> None:

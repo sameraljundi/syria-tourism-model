@@ -2396,6 +2396,88 @@ def build_offline_sqlite_db(
             );
 
             CREATE INDEX idx_city_transit_city ON city_transit_routes(city_id);
+
+            CREATE TABLE culinary_districts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                specialties_json TEXT NOT NULL,
+                vibe_json TEXT NOT NULL,
+                budget_tier_json TEXT NOT NULL,
+                family_friendly INTEGER,
+                smoke_free_options INTEGER,
+                best_time_json TEXT NOT NULL,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                summary_ar TEXT NOT NULL,
+                summary_en TEXT NOT NULL,
+                local_food_tips_ar TEXT,
+                live_directory_url TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_culinary_gov ON culinary_districts(governorate_id);
+
+            CREATE TABLE evening_zones (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                record_subtype TEXT NOT NULL,
+                vibe_json TEXT NOT NULL,
+                smoke_free_family_section INTEGER,
+                family_friendly INTEGER,
+                budget_tier_json TEXT NOT NULL,
+                time_window TEXT,
+                best_time_json TEXT NOT NULL,
+                safe_return_transit_note_ar TEXT,
+                safe_return_transit_note_en TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                summary_ar TEXT NOT NULL,
+                summary_en TEXT NOT NULL,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_evening_gov ON evening_zones(governorate_id);
+
+            CREATE TABLE faith_sites (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                faith_tradition TEXT NOT NULL,
+                sub_tradition TEXT,
+                unesco_status TEXT,
+                conservation_access_status TEXT,
+                family_friendly INTEGER,
+                accessible INTEGER,
+                recommended_dwell_minutes INTEGER,
+                etiquette_ar TEXT,
+                etiquette_en TEXT,
+                dress_code_note TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                summary_ar TEXT NOT NULL,
+                summary_en TEXT NOT NULL,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_faith_gov ON faith_sites(governorate_id);
+            CREATE INDEX idx_faith_trad ON faith_sites(faith_tradition);
             """
         )
 
@@ -2979,6 +3061,147 @@ def build_offline_sqlite_db(
                 )
                 seen_rt.add(rid)
 
+        # 12. Insert Batch P0 curated YAML packs (culinary_districts, evening_zones, faith_sites)
+        import yaml as _yaml
+
+        _gov_to_id = {
+            "Damascus": "damascus",
+            "Rif Dimashq": "rif_dimashq",
+            "Aleppo": "aleppo",
+            "Homs": "homs",
+            "Hama": "hama",
+            "Latakia": "latakia",
+            "Tartus": "tartus",
+            "Idlib": "idlib",
+            "Deir ez-Zor": "deir_ez_zor",
+            "Raqqa": "raqqa",
+            "Al-Hasakah": "al_hasakah",
+            "Daraa": "daraa",
+            "As-Suwayda": "as_suwayda",
+            "Quneitra": "quneitra",
+        }
+
+        cd_path = REPO_ROOT / "data" / "content" / "culinary_districts_v1.yaml"
+        if cd_path.exists():
+            cd_data = _yaml.safe_load(cd_path.read_text(encoding="utf-8")) or {}
+            for r in cd_data.get("districts", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO culinary_districts (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        specialties_json, vibe_json, budget_tier_json, family_friendly,
+                        smoke_free_options, best_time_json, contextual_header_ar,
+                        contextual_header_en, summary_ar, summary_en, local_food_tips_ar,
+                        live_directory_url, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        json.dumps(r.get("specialties", []), ensure_ascii=False),
+                        json.dumps(r.get("vibe", []), ensure_ascii=False),
+                        json.dumps(r.get("budget_tier", []), ensure_ascii=False),
+                        None if r.get("family_friendly") is None else (1 if r.get("family_friendly") else 0),
+                        None if r.get("smoke_free_options") is None else (1 if r.get("smoke_free_options") else 0),
+                        json.dumps(r.get("best_time_of_day", []), ensure_ascii=False),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("summary_ar", "")),
+                        str(r.get("summary_en", "")),
+                        str(r.get("local_food_tips_ar") or ""),
+                        str(r.get("live_directory_url") or "https://syrian.zone/mishwar"),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        ez_path = REPO_ROOT / "data" / "content" / "specialty_coffee_and_evening_v1.yaml"
+        if ez_path.exists():
+            ez_data = _yaml.safe_load(ez_path.read_text(encoding="utf-8")) or {}
+            for r in ez_data.get("evening_zones", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO evening_zones (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        record_subtype, vibe_json, smoke_free_family_section, family_friendly,
+                        budget_tier_json, time_window, best_time_json,
+                        safe_return_transit_note_ar, safe_return_transit_note_en,
+                        contextual_header_ar, contextual_header_en, summary_ar, summary_en,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        str(r.get("record_subtype", "evening_zone")),
+                        json.dumps(r.get("vibe", []), ensure_ascii=False),
+                        None if r.get("smoke_free_family_section") is None else (1 if r.get("smoke_free_family_section") else 0),
+                        None if r.get("family_friendly") is None else (1 if r.get("family_friendly") else 0),
+                        json.dumps(r.get("budget_tier", []), ensure_ascii=False),
+                        str(r.get("time_window") or ""),
+                        json.dumps(r.get("best_time_of_day", []), ensure_ascii=False),
+                        str(r.get("safe_return_transit_note_ar") or ""),
+                        str(r.get("safe_return_transit_note_en") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("summary_ar", "")),
+                        str(r.get("summary_en", "")),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        fs_path = REPO_ROOT / "data" / "content" / "faith_heritage_pluralistic_v1.yaml"
+        if fs_path.exists():
+            fs_data = _yaml.safe_load(fs_path.read_text(encoding="utf-8")) or {}
+            for r in fs_data.get("faith_sites", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO faith_sites (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        faith_tradition, sub_tradition, unesco_status, conservation_access_status,
+                        family_friendly, accessible, recommended_dwell_minutes, etiquette_ar,
+                        etiquette_en, dress_code_note, contextual_header_ar,
+                        contextual_header_en, summary_ar, summary_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        str(r.get("faith_tradition", "")),
+                        str(r.get("sub_tradition") or ""),
+                        str(r.get("unesco_status") or "none"),
+                        str(r.get("conservation_access_status") or "needs_field_check"),
+                        None if r.get("family_friendly") is None else (1 if r.get("family_friendly") else 0),
+                        None if r.get("accessible") is None else (1 if r.get("accessible") else 0),
+                        r.get("recommended_dwell_minutes"),
+                        str(r.get("etiquette_ar") or ""),
+                        str(r.get("etiquette_en") or ""),
+                        str(r.get("dress_code_note") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("summary_ar", "")),
+                        str(r.get("summary_en", "")),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.commit()
@@ -2998,6 +3221,9 @@ def build_offline_sqlite_db(
             "dishes",
             "official_accounts",
             "city_transit_routes",
+            "culinary_districts",
+            "evening_zones",
+            "faith_sites",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])

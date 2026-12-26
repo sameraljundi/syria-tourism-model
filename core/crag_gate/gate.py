@@ -125,9 +125,9 @@ def evaluate_evidence(
     if intent in ("dining_discovery", "specialty_coffee", "evening_culture") and frame.entity_resolution_type == "CATEGORY_QUERY":
         food_or_dish = [
             c for c in candidates
-            if c.source_table == "dishes" or any(k in c.category.lower() for k in ("food", "sweet", "coffee", "cafe", "dining"))
+            if c.source_table in ("culinary_districts", "evening_zones", "dishes")
+            or any(k in c.category.lower() for k in ("food", "sweet", "coffee", "cafe", "dining", "evening"))
         ]
-        # Keep only dishes/food places that genuinely match requested food terms (if specified)
         directives = [
             "Treat food/drink terms (e.g. shawarma, falafel, specialty coffee) as a CATEGORY, NEVER as a restaurant name.",
             "NEVER output 'مطعم اسمه «...»' for a food category.",
@@ -139,7 +139,7 @@ def evaluate_evidence(
         ]
         return CRAGDecision(
             verdict="CATEGORY_DISTRICT_FALLBACK",
-            accepted_candidates=food_or_dish[:3],
+            accepted_candidates=food_or_dish[:4],
             policy_directives=directives,
             disclosures=disclosures,
             live_handoff_links=[
