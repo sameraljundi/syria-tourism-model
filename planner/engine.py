@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Optional
 
 from content.schema import RichPlaceContent
 from content.validate import load_content_dir
+from core.persona import TravelerProfile, score_item_alignment
 from planner.schemas import TripDay, TripPlan, TripRequest, TripStayOption, TripStop
 from planner.travel_time import OfflineRoadMatrixRouter, RoutingPort
 from planner.validate import validate_itinerary
@@ -73,10 +74,23 @@ class JourneyPlanner:
             places, _, _ = load_content_dir(self.content_dir)
             self._rich_by_id = {p.id: p for p in places}
 
-    def build_plan(self, request: TripRequest) -> TripPlan:
-        """Construct and deterministically validate a multi-day itinerary."""
+    def build_plan(
+        self,
+        request: TripRequest,
+        *,
+        profile: Optional[TravelerProfile] = None,
+    ) -> TripPlan:
+        """Construct and deterministically validate a multi-day itinerary.
+
+        When an on-device `TravelerProfile` (GUM) is supplied, hard constraints
+        (`require_solar_24h`, `accessible_required`, `smoke_free_required`,
+        `family_kids`, `max_difficulty`) prune unsuitable candidates and soft
+        trait weights re-rank stops before nearest-neighbor ordering.
+        """
         govs = request.governorates or ["Damascus"]
-        max_stops_per_day = _PACE_MAX_STOPS[request.pace]
+        effective_pace = profile.pace if profile and request.pace == "balanced" else request.pace
+        max_stops_per_day = _PACE_MAX_STOPS[effective_pace]
+        effective_solar = request.require_solar_24h or bool(profile and profile.require_solar_24h)
         days_out: List[TripDay] = []
         used_slugs: set[str] = set()
         all_initiatives: List[Dict[str, Any]] = []
@@ -100,6 +114,7 @@ class JourneyPlanner:
                 )
 
                 filtered: List[Dict[str, Any]] = []
+                scored_pairs: List[tuple[float, Dict[str, Any]]] = []
                 for cand in raw_candidates:
                     slug = str(cand.get("slug", cand.get("id")))
                     if slug in used_slugs:
@@ -109,7 +124,26 @@ class JourneyPlanner:
                     rich = self._rich_by_id.get(slug)
                     if rich and weekday and weekday in rich.opening_hours.closed_days:
                         continue
+                    if profile is not None:
+                        cat_l = str(cand.get("category", "")).lower()
+                        item_feats: Dict[str, Any] = {
+                            "culture_tags": ["archaeology_unesco"] if cand.get("unesco_status") in ("inscribed", "tentative") else [],
+                            "culinary_tags": ["traditional_regional_cuisine"] if "food" in cat_l or "sweet" in cat_l else [],
+                            "nature_tags": ["hiking_trails"] if "nature" in cat_l or "hiking" in cat_l else [],
+                            "setting_types": ["coastal_islands"] if gov in ("Latakia", "Tartus") else [],
+                        }
+                        if rich:
+                            item_feats["family_friendly"] = True if "family" in rich.tags else None
+                            item_feats["accessible"] = True if "accessible" in rich.tags else None
+                        p_score, _ = score_item_alignment(profile, item_feats)
+                        if p_score < 0:
+                            continue
+                        scored_pairs.append((p_score, cand))
                     filtered.append(cand)
+
+                if profile is not None and scored_pairs:
+                    scored_pairs.sort(key=lambda pair: -pair[0])
+                    filtered = [pair[1] for pair in scored_pairs]
 
                 # Fallback if all specific sites were used on earlier days in same governorate
                 if not filtered:
