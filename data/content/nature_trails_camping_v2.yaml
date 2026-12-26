@@ -1,0 +1,3591 @@
+trails:
+- id: trl_dam_qasioun_summit_ridge
+  name_ar: مسار حافة جبل قاسيون ومغارة الأربعين
+  name_en: Mount Qasioun Ridge & Cave Trail
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5419
+  lon: 36.2836
+  setting: mountain
+  activity_type: hiking
+  distance_km: 4.5
+  elevation_m: 1150
+  difficulty: moderate
+  water_source: none
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Urban-edge hillside; stay on paved/rocky paths, watch loose limestone, avoid restricted military/telecom
+    zones near summit.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار حافة جبل قاسيون ومغارة الأربعين في محافظة Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Mount Qasioun Ridge & Cave Trail in Damascus
+    Governorate (damascene region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.trtworld.com/article/d797b234b644
+  - https://en.wikipedia.org/wiki/Mount_Qasioun
+  source_attribution: TRT World, Wikipedia, OpenStreetMap ODbL
+- id: trl_dam_qasioun_night_lookout
+  name_ar: نقطة رصد النجوم وإطلالة قاسيون الليلية
+  name_en: Mount Qasioun Evening Horizon & Stargazing Point
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5462
+  lon: 36.2901
+  setting: mountain
+  activity_type: stargazing
+  distance_km: 2.2
+  elevation_m: 1110
+  difficulty: easy
+  water_source: none
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: High city light pollution limits deep-sky visibility; best for dusk/moon gazing. Avoid cliff
+    edges at night.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم نقطة رصد النجوم وإطلالة قاسيون الليلية في محافظة Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Mount Qasioun Evening Horizon & Stargazing
+    Point in Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: stargazing). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.trtworld.com/article/d797b234b644
+  source_attribution: TRT World, OpenStreetMap ODbL
+- id: trl_dam_rabweh_barada_walk
+  name_ar: مسار وادي الربوة وضفاف بردى
+  name_en: Al-Rabweh Barada Gorge Walk
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5241
+  lon: 36.2385
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 3.8
+  elevation_m: 740
+  difficulty: easy
+  water_source: seasonal_river
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Do not drink untreated river water. Stay off steep embankment slopes during spring snowmelt.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار وادي الربوة وضفاف بردى في محافظة Damascus (النطاق
+    الدمشقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Rabweh Barada Gorge Walk in Damascus
+    Governorate (damascene region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Safaraq Syria Guide, OpenStreetMap ODbL
+- id: trl_dam_tishreen_eco_cleanup
+  name_ar: مبادرة تطوع بيئي وتشجير في حديقة تشرين
+  name_en: Tishreen Park Urban Eco-Volunteering Loop
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5244
+  lon: 36.2712
+  setting: countryside
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 710
+  difficulty: easy
+  water_source: municipal_fountain
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Coordinate tree-planting or cleanup dates with local municipal/civic volunteers prior to arrival.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مبادرة تطوع بيئي وتشجير في حديقة تشرين في محافظة Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة countryside ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو
+    مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Tishreen Park Urban Eco-Volunteering Loop
+    in Damascus Governorate (damascene region cluster), Syria (setting: countryside, activity: eco_volunteer). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/ghars
+  source_attribution: syrian.zone (/ghars), OpenStreetMap ODbL
+- id: trl_rd_bloudan_high_pass
+  name_ar: مسار مرتفعات بلودان والسهول العليا
+  name_en: Bloudan High Pass & Meadow Trail
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.7294
+  lon: 36.1292
+  setting: mountain
+  activity_type: hiking
+  distance_km: 9.5
+  elevation_m: 1650
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: 'Border-proximity zone (Lebanon): stay on established village trails and avoid unmonitored border
+    ridges.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار مرتفعات بلودان والسهول العليا في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Bloudan High Pass & Meadow Trail in Rural
+    Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Bytnaa, Safaraq, OpenStreetMap ODbL
+- id: trl_rd_zabadani_orchard_loop
+  name_ar: مسار بساتين سهل الزبداني
+  name_en: Al-Zabadani Orchard Valley Loop
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.725
+  lon: 36.098
+  setting: countryside
+  activity_type: hiking
+  distance_km: 8.0
+  elevation_m: 1120
+  difficulty: easy
+  water_source: spring_fed_stream
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Private agricultural orchards line the route; stay on public lanes and verify local road access.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار بساتين سهل الزبداني في محافظة Rural Damascus (النطاق
+    الدمشقي) بسوريا، مصنف ضمن بيئة countryside ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Zabadani Orchard Valley Loop in Rural
+    Damascus Governorate (damascene region cluster), Syria (setting: countryside, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Bytnaa, Safaraq, OpenStreetMap ODbL
+- id: trl_rd_ain_al_fijeh_spring
+  name_ar: مسار نبع عين الفيجة ووادي بردى
+  name_en: Ain al-Fijeh Karst Spring Trail
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.6167
+  lon: 36.1833
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 4.2
+  elevation_m: 860
+  difficulty: easy
+  water_source: major_spring
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: 'Municipal water-protection zone: swimming or polluting near spring intake is strictly prohibited.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار نبع عين الفيجة ووادي بردى في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Ain al-Fijeh Karst Spring Trail in Rural
+    Damascus Governorate (damascene region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Safaraq, OpenStreetMap ODbL
+- id: trl_rd_maaloula_cliff_gorge
+  name_ar: مسار فج معلولا والصخور الكلسية
+  name_en: Maaloula Limestone Gorge & Cliff Path
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.8458
+  lon: 36.5486
+  setting: mountain
+  activity_type: hiking
+  distance_km: 5.5
+  elevation_m: 1480
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Loose scree on upper cliff steps; respect active monasteries and quiet heritage precincts.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار فج معلولا والصخور الكلسية في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Maaloula Limestone Gorge & Cliff Path
+    in Rural Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: trl_rd_qalamoun_al_mrah_rose
+  name_ar: مسار حقول الوردة الشامية في المراح (تطوع موسمي)
+  name_en: Al-Mrah Damascene Rose Harvest Eco-Volunteer Trail
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.9985
+  lon: 36.688
+  setting: mountain
+  activity_type: eco_volunteer
+  distance_km: 4.0
+  elevation_m: 1520
+  difficulty: easy
+  water_source: village_well
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  safety_uxo_border_advisory: Coordinate strictly with village rose cooperative before May harvest; complements Folder 04
+    artisan record without duplicating it.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار حقول الوردة الشامية في المراح (تطوع موسمي) في محافظة
+    Rural Damascus (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس
+    فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Mrah Damascene Rose Harvest Eco-Volunteer
+    Trail in Rural Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: eco_volunteer). It
+    is an outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://ich.unesco.org/en/RL/practices-and-craftsmanship-associated-with-the-damascene-rose-in-al-mrah-01369
+  source_attribution: UNESCO ICH, OpenStreetMap ODbL
+- id: trl_rd_mount_hermon_eastern_slope
+  name_ar: مسار سفوح جبل الشيخ الشرقية (قطنا - عرنة)
+  name_en: Eastern Mount Hermon (Arneh) Alpine Trail
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.362
+  lon: 35.874
+  setting: mountain
+  activity_type: hiking
+  distance_km: 12.0
+  elevation_m: 2100
+  difficulty: challenging
+  water_source: snowmelt_spring
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: 'CRITICAL BORDER & UXO ADVISORY: High-altitude border/ceasefire proximity. Local guide and official
+    access clearance required; never stray off marked tracks.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار سفوح جبل الشيخ الشرقية (قطنا - عرنة) في محافظة Rural
+    Damascus (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو
+    مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Eastern Mount Hermon (Arneh) Alpine Trail
+    in Rural Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  - https://en.wikipedia.org/wiki/Mount_Hermon
+  source_attribution: Safaraq, Wikipedia, OpenStreetMap ODbL
+- id: trl_rd_yabroud_plateau_camp
+  name_ar: مخيم هضبة يبرود وكهوف القلمون
+  name_en: Yabroud Plateau & Qalamoun Cave Camp
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.9686
+  lon: 36.6572
+  setting: mountain
+  activity_type: camping
+  distance_km: 6.5
+  elevation_m: 1450
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: High nighttime wind chill and wildfire risk in dry steppe grass; confirm security/local council
+    clearance before overnight camping.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم هضبة يبرود وكهوف القلمون في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Yabroud Plateau & Qalamoun Cave Camp in
+    Rural Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: camping). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Yabroud
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_rd_qalamoun_stargazing
+  name_ar: موقع رصد النجوم في صحراء القلمون العليا (النبك - دير عطية)
+  name_en: Upper Qalamoun Dark-Sky Stargazing Site
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 34.041
+  lon: 36.784
+  setting: desert
+  activity_type: stargazing
+  distance_km: 3.0
+  elevation_m: 1280
+  difficulty: easy
+  water_source: none
+  cell_signal: weak
+  guide_required: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: 'Remote desert road: travel in daytime before dusk, carry extra water and warm layers.'
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في صحراء القلمون العليا (النبك - دير عطية)
+    في محافظة Rural Damascus (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة desert ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي
+    وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Upper Qalamoun Dark-Sky Stargazing Site
+    in Rural Damascus Governorate (damascene region cluster), Syria (setting: desert, activity: stargazing). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qalamoun_Mountains
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_rd_al_dimas_equestrian_trail
+  name_ar: مسار الفروسية في تلال الديماس
+  name_en: Al-Dimas Rolling Hills Horseback Trail
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.588
+  lon: 36.112
+  setting: countryside
+  activity_type: horseback
+  distance_km: 7.0
+  elevation_m: 1080
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Guided rides via licensed stables only; avoid paved highway shoulders and dry brush fire hazards.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية في تلال الديماس في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة countryside ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Dimas Rolling Hills Horseback Trail
+    in Rural Damascus Governorate (damascene region cluster), Syria (setting: countryside, activity: horseback). It is an
+    outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://scec.sy/en
+  - https://watan-syria.com/place/central-equestrian-club-dimas?lang=en
+  source_attribution: Central Equestrian Club, Watan Syria
+- id: trl_rd_barada_upper_camp
+  name_ar: مخيم سهل الزبداني وأعالي وادي بردى
+  name_en: Upper Barada Valley Pine Camping Meadow
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.661
+  lon: 36.135
+  setting: river_waterfall
+  activity_type: camping
+  distance_km: 5.0
+  elevation_m: 990
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  safety_uxo_border_advisory: Summer fire ban applies near pine stands; do not pitch tents in dry flood channels.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم سهل الزبداني وأعالي وادي بردى في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Upper Barada Valley Pine Camping Meadow
+    in Rural Damascus Governorate (damascene region cluster), Syria (setting: river_waterfall, activity: camping). It is an
+    outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Safaraq, OpenStreetMap ODbL
+- id: trl_alp_jabal_simeon_ridge
+  name_ar: مسار جبل سمعان والمدن المنسية
+  name_en: Jabal Simeon Limestone Ridge Trail
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.334
+  lon: 36.844
+  setting: mountain
+  activity_type: hiking
+  distance_km: 8.5
+  elevation_m: 520
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'UXO/REMNANTS ADVISORY: Former conflict-affected highlands west of Aleppo. Stay strictly on
+    cleared paths with a knowledgeable local guide.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار جبل سمعان والمدن المنسية في محافظة Aleppo (النطاق
+    الحلبي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal Simeon Limestone Ridge Trail in
+    Aleppo Governorate (aleppine region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_alp_sabkhat_al_jabbul_birds
+  name_ar: مسار مراقبة الطيور والتطوع البيئي في سبخة الجبول
+  name_en: Sabkhat al-Jabbul Ramsar Wetland Eco-Trail
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.0667
+  lon: 37.5
+  setting: desert
+  activity_type: eco_volunteer
+  distance_km: 7.0
+  elevation_m: 312
+  difficulty: easy
+  water_source: saline_lake_unpotable
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Syria's only Ramsar wetland of international importance; avoid disturbing nesting flamingos
+    and soft mudflats after rain.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار مراقبة الطيور والتطوع البيئي في سبخة الجبول في محافظة
+    Aleppo (النطاق الحلبي) بسوريا، مصنف ضمن بيئة desert ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو
+    مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Sabkhat al-Jabbul Ramsar Wetland Eco-Trail
+    in Aleppo Governorate (aleppine region cluster), Syria (setting: desert, activity: eco_volunteer). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://www.internationalparks.org/syria/Al-Talila
+  source_attribution: Fatbirder (Ramsar/IBA), International Parks
+- id: trl_alp_afrin_maydanki_lake
+  name_ar: مسار بحيرة ميدانكي وحراج عفرين
+  name_en: Maydanki Lake & Afrin Pine Trail
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.6214
+  lon: 36.8742
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 10.2
+  elevation_m: 340
+  difficulty: moderate
+  water_source: reservoir_lake
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'BORDER & UXO ADVISORY: Northern border region; check current local clearance before hiking
+    and do not light summer fires.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار بحيرة ميدانكي وحراج عفرين في محافظة Aleppo (النطاق
+    الحلبي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Maydanki Lake & Afrin Pine Trail in Aleppo
+    Governorate (aleppine region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Maydanki_Lake
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_alp_jabal_al_hass_stargazing
+  name_ar: موقع رصد النجوم في هضبة جبل الحص
+  name_en: Jabal al-Hass Basalt Plateau Stargazing Site
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 35.95
+  lon: 37.35
+  setting: countryside
+  activity_type: stargazing
+  distance_km: 3.5
+  elevation_m: 550
+  difficulty: easy
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: UXO/ERW caution in rural margins; stick to compacted main dirt roads and avoid solo night travel.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في هضبة جبل الحص في محافظة Aleppo (النطاق
+    الحلبي) بسوريا، مصنف ضمن بيئة countryside ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Hass Basalt Plateau Stargazing
+    Site in Aleppo Governorate (aleppine region cluster), Syria (setting: countryside, activity: stargazing). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jabal_al-Hass
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_alp_al_safira_plains_horseback
+  name_ar: مسار الفروسية في سهول السفيرة الشرقية
+  name_en: Eastern Al-Safira Steppe Horseback Loop
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.078
+  lon: 37.372
+  setting: countryside
+  activity_type: horseback
+  distance_km: 9.0
+  elevation_m: 355
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Avoid dry agricultural fields during summer harvest and stay clear of former industrial/conflict
+    debris.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية في سهول السفيرة الشرقية في محافظة Aleppo
+    (النطاق الحلبي) بسوريا، مصنف ضمن بيئة countryside ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Eastern Al-Safira Steppe Horseback Loop
+    in Aleppo Governorate (aleppine region cluster), Syria (setting: countryside, activity: horseback). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Safira
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_alp_qalat_najm_euphrates_camp
+  name_ar: مخيم ضفاف الفرات قرب قلعة نجم
+  name_en: Qal'at Najm Euphrates Bluff Camping Spot
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.5553
+  lon: 38.2619
+  setting: river_waterfall
+  activity_type: camping
+  distance_km: 4.5
+  elevation_m: 345
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Monitor Euphrates Dam water discharge alerts before camping near riverbank.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم ضفاف الفرات قرب قلعة نجم في محافظة Aleppo (النطاق
+    الحلبي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Qal''at Najm Euphrates Bluff Camping Spot
+    in Aleppo Governorate (aleppine region cluster), Syria (setting: river_waterfall, activity: camping). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://aa.com.tr/en/middle-east/syria-asks-raqqa-deir-ez-zor-residents-to-move-to-safety-due-to-possible-flooding-in-euphrates-river/3948321
+  - https://en.wikipedia.org/wiki/Qal%27at_Najm
+  source_attribution: Wikipedia, Anadolu Agency flood advisory
+- id: trl_idb_jabal_al_zawiya_olive
+  name_ar: مسار جبل الزاوية وبساتين الزيتون القديمة
+  name_en: Jabal al-Zawiya Ancient Olive Grove Trail
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.73
+  lon: 36.62
+  setting: mountain
+  activity_type: hiking
+  distance_km: 8.8
+  elevation_m: 720
+  difficulty: moderate
+  water_source: village_cistern
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL UXO/ERW ADVISORY: Verify safe corridor status with local civil defense before leaving
+    paved village roads.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار جبل الزاوية وبساتين الزيتون القديمة في محافظة Idlib
+    (النطاق الحلبي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Zawiya Ancient Olive Grove Trail
+    in Idlib Governorate (aleppine region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jabal_Zawiya
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_idb_darkoush_orontes_gorge
+  name_ar: مسار وادي العاصي في دركوش
+  name_en: Darkoush Orontes Riverbank Trail
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9933
+  lon: 36.3944
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 6.4
+  elevation_m: 140
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Border-adjacent river gorge (Turkey); verify local access rules and do not swim in strong currents.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار وادي العاصي في دركوش في محافظة Idlib (النطاق الحلبي)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Darkoush Orontes Riverbank Trail in Idlib
+    Governorate (aleppine region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Darkush
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_idb_harim_mountains_camp
+  name_ar: مخيم جبال حارم والإطلالات الخضراء
+  name_en: Harim Mountains Ridge Camping Area
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.208
+  lon: 36.52
+  setting: mountain
+  activity_type: camping
+  distance_km: 5.2
+  elevation_m: 580
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Border proximity (Turkey) and steep limestone terrain; local guide required.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم جبال حارم والإطلالات الخضراء في محافظة Idlib (النطاق
+    الحلبي) بسوريا، مصنف ضمن بيئة mountain ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Harim Mountains Ridge Camping Area in
+    Idlib Governorate (aleppine region cluster), Syria (setting: mountain, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Harem,_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_idb_jabal_barisha_dead_cities
+  name_ar: مسار جبل باريشا والقرى الأثرية
+  name_en: Jabal Barisha Dead Cities Footpath
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.178
+  lon: 36.626
+  setting: mountain
+  activity_type: hiking
+  distance_km: 10.5
+  elevation_m: 650
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: UXO/structural collapse caution around unstabilized ancient ruins; stay on active footpaths.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار جبل باريشا والقرى الأثرية في محافظة Idlib (النطاق
+    الحلبي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal Barisha Dead Cities Footpath in
+    Idlib Governorate (aleppine region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Dead_Cities
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_idb_al_rouj_plain_stargazing
+  name_ar: موقع رصد النجوم في سهل الروج
+  name_en: Al-Rouj Plain Open-Sky Stargazing Spot
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.88
+  lon: 36.49
+  setting: countryside
+  activity_type: stargazing
+  distance_km: 2.0
+  elevation_m: 215
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Low-lying agricultural plain prone to morning mist; verify evening rural road safety locally.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في سهل الروج في محافظة Idlib (النطاق الحلبي)
+    بسوريا، مصنف ضمن بيئة countryside ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Rouj Plain Open-Sky Stargazing Spot
+    in Idlib Governorate (aleppine region cluster), Syria (setting: countryside, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Rouj_plain
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_idb_idlib_olive_reforestation
+  name_ar: مبادرة تطوع بيئي وتشجير في جبل الأربعين
+  name_en: Jabal al-Arba'in Reforestation Eco-Volunteer Site
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.816
+  lon: 36.605
+  setting: mountain
+  activity_type: eco_volunteer
+  distance_km: 3.5
+  elevation_m: 810
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 11
+  - 12
+  safety_uxo_border_advisory: Planting season aligns with winter rains; coordinate with local forestry/volunteer groups.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مبادرة تطوع بيئي وتشجير في جبل الأربعين في محافظة Idlib
+    (النطاق الحلبي) بسوريا، مصنف ضمن بيئة mountain ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Arba''in Reforestation Eco-Volunteer
+    Site in Idlib Governorate (aleppine region cluster), Syria (setting: mountain, activity: eco_volunteer). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/ghars
+  source_attribution: syrian.zone (/ghars), OpenStreetMap ODbL
+- id: trl_lat_cedar_fir_slunfeh
+  name_ar: محمية الأرز والشوح في صلنفة
+  name_en: Slunfeh Cedar and Fir Reserve Trail
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.598
+  lon: 36.224
+  setting: mountain
+  activity_type: hiking
+  distance_km: 7.5
+  elevation_m: 1562
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 10
+  - 11
+  safety_uxo_border_advisory: STRICT WILDFIRE BAN in dry summer/autumn months; entry closed on high fire-risk days. Only 9.5%
+    regenerates naturally—stay strictly on path; fog rolls in fast before sunset.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم محمية الأرز والشوح في صلنفة في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Slunfeh Cedar and Fir Reserve Trail in
+    Latakia Governorate (coastal region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://lattakia.net/en/place/cedar-fir-reserve-slunfeh
+  source_attribution: Lattakia.net (updated Dec 2026), OpenStreetMap ODbL
+- id: trl_lat_mashqita_seven_lakes
+  name_ar: مسار بحيرات مشقيتا السبع
+  name_en: Mashqita Seven Lakes Loop
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.647
+  lon: 35.936
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 9.0
+  elevation_m: 165
+  difficulty: easy
+  water_source: reservoir_lake
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Wildfire ban in late summer; avoid deep mud after winter storms. Distinct sub-loop supplementing
+    Folder 04 coast corridor.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار بحيرات مشقيتا السبع في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Mashqita Seven Lakes Loop in Latakia Governorate
+    (coastal region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature site/route, NOT
+    a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  - https://www.syriatravel.org/coast/
+  source_attribution: Safaraq, SyriaTravel, OpenStreetMap ODbL
+- id: trl_lat_october_16_lake_camp
+  name_ar: مخيم بحيرة 16 تشرين
+  name_en: October 16 Lake Forest Camping Site
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.654
+  lon: 35.955
+  setting: river_waterfall
+  activity_type: camping
+  distance_km: 4.0
+  elevation_m: 110
+  difficulty: easy
+  water_source: reservoir_lake
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: No open fires in pine understory; confirm forestry-office permission for overnight tents.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم بحيرة 16 تشرين في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for October 16 Lake Forest Camping Site in
+    Latakia Governorate (coastal region cluster), Syria (setting: river_waterfall, activity: camping). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Safaraq, OpenStreetMap ODbL
+- id: trl_lat_kassab_beit_al_wadi
+  name_ar: مسار كسب ومغارة بيت الوادي
+  name_en: Kassab Pine Trail & Beit al-Wadi Cave
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.925
+  lon: 35.991
+  setting: mountain
+  activity_type: hiking
+  distance_km: 8.2
+  elevation_m: 810
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: 'BORDER ADVISORY: Near Turkish border; carry ID, stay on marked forest roads, and use a cave-experienced
+    guide.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار كسب ومغارة بيت الوادي في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Kassab Pine Trail & Beit al-Wadi Cave
+    in Latakia Governorate (coastal region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Safaraq, Bytnaa, OpenStreetMap ODbL
+- id: trl_lat_ras_al_bassit_cliff
+  name_ar: مسار جرف رأس البسيط الساحلي
+  name_en: Ras al-Bassit Coastal Cliff Walk
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.855
+  lon: 35.839
+  setting: coastal
+  activity_type: hiking
+  distance_km: 6.0
+  elevation_m: 95
+  difficulty: easy
+  water_source: none
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Slippery coastal limestone near wave splash zones; check wind/swell forecast before walking
+    cliff edges.
+  leave_no_trace_ar: 'لا تترك أثراً: احفظ نظافة الشاطئ والمياه الساحلية، تجنب رمي البلاستيك أو إشعال النيران قرب الغابات الساحلية،
+    واحترم موائل الكائنات البحرية.'
+  leave_no_trace_en: 'Leave No Trace: keep beaches and coastal waters clean, avoid litter and campfires near pine forests,
+    and respect marine habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار جرف رأس البسيط الساحلي في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة coastal ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Ras al-Bassit Coastal Cliff Walk in Latakia
+    Governorate (coastal region cluster), Syria (setting: coastal, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.syriatravel.org/coast/
+  source_attribution: SyriaTravel, OpenStreetMap ODbL
+- id: trl_lat_wadi_qandil_shore_camp
+  name_ar: مخيم شاطئ ومنحدرات وادي قنديل
+  name_en: Wadi Qandil Cove Camping Area
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.724
+  lon: 35.847
+  setting: coastal
+  activity_type: camping
+  distance_km: 3.2
+  elevation_m: 15
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Rip currents can develop on windy days; keep campfires prohibited near dry coastal brush.
+  leave_no_trace_ar: 'لا تترك أثراً: احفظ نظافة الشاطئ والمياه الساحلية، تجنب رمي البلاستيك أو إشعال النيران قرب الغابات الساحلية،
+    واحترم موائل الكائنات البحرية.'
+  leave_no_trace_en: 'Leave No Trace: keep beaches and coastal waters clean, avoid litter and campfires near pine forests,
+    and respect marine habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم شاطئ ومنحدرات وادي قنديل في محافظة Latakia (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة coastal ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Wadi Qandil Cove Camping Area in Latakia
+    Governorate (coastal region cluster), Syria (setting: coastal, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.syriatravel.org/coast/
+  - https://adventure.com/syria-hiking-seven-lakes-islands-me-the-syrian/
+  source_attribution: SyriaTravel, Adventure.com
+- id: trl_lat_frunloq_reserve_trail
+  name_ar: مسار محمية الفرنلق الحراجية
+  name_en: Frunloq Forest Reserve Trail
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.828
+  lon: 36.135
+  setting: mountain
+  activity_type: hiking
+  distance_km: 11.0
+  elevation_m: 620
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'WILDFIRE & BORDER ADVISORY: High summer fire hazard and northern mountain road fog; forestry
+    check mandatory.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار محمية الفرنلق الحراجية في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Frunloq Forest Reserve Trail in Latakia
+    Governorate (coastal region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Fronloq
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_lat_salah_el_din_canyon
+  name_ar: مسار وادي قلعة صلاح الدين
+  name_en: Qal'at Salah El-Din Canyon Hike
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5958
+  lon: 36.0572
+  setting: mountain
+  activity_type: hiking
+  distance_km: 6.5
+  elevation_m: 440
+  difficulty: moderate
+  water_source: seasonal_stream
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Steep rocky valley walls; stay off unstabilized fortress parapets.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار وادي قلعة صلاح الدين في محافظة Latakia (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Qal''at Salah El-Din Canyon Hike in Latakia
+    Governorate (coastal region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Citadel_of_Saladin
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_lat_umm_al_tuyour_eco
+  name_ar: تطوع بيئي لتنظيف شاطئ أم الطيور
+  name_en: Umm al-Tuyour Beach Cleanup & Eco-Volunteer Zone
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.754
+  lon: 35.842
+  setting: coastal
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 5
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Coordinate coastal cleanup events with local marine/civic groups; avoid disturbing turtle-nesting
+    sands if present.
+  leave_no_trace_ar: 'لا تترك أثراً: احفظ نظافة الشاطئ والمياه الساحلية، تجنب رمي البلاستيك أو إشعال النيران قرب الغابات الساحلية،
+    واحترم موائل الكائنات البحرية.'
+  leave_no_trace_en: 'Leave No Trace: keep beaches and coastal waters clean, avoid litter and campfires near pine forests,
+    and respect marine habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم تطوع بيئي لتنظيف شاطئ أم الطيور في محافظة Latakia (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة coastal ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Umm al-Tuyour Beach Cleanup & Eco-Volunteer
+    Zone in Latakia Governorate (coastal region cluster), Syria (setting: coastal, activity: eco_volunteer). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.syriatravel.org/coast/
+  source_attribution: SyriaTravel, OpenStreetMap ODbL
+- id: trl_lat_jabal_al_aqra_stargaze
+  name_ar: موقع رصد النجوم في أعالي جبل الأقرع (جانب كسب)
+  name_en: Jabal al-Aqra South Flank Stargazing Point
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.912
+  lon: 35.955
+  setting: mountain
+  activity_type: stargazing
+  distance_km: 2.5
+  elevation_m: 920
+  difficulty: moderate
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: High border sensitivity near Mount Casius/Turkey; stay well within permitted municipal overlook
+    zones.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في أعالي جبل الأقرع (جانب كسب) في محافظة
+    Latakia (النطاق الساحلي) بسوريا، مصنف ضمن بيئة mountain ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً
+    أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Aqra South Flank Stargazing Point
+    in Latakia Governorate (coastal region cluster), Syria (setting: mountain, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jebel_Aqra
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_trt_nabi_matta_reserve
+  name_ar: محمية جبل النبي متى
+  name_en: Jabal Nabi Matta Reserve Trail
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.06
+  lon: 36.12
+  setting: mountain
+  activity_type: hiking
+  distance_km: 8.5
+  elevation_m: 1080
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 10
+  - 11
+  safety_uxo_border_advisory: Protected oak/maquis ecosystem; never light fires and verify forestry road access in winter
+    snow.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم محمية جبل النبي متى في محافظة Tartus (النطاق الساحلي) بسوريا،
+    مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal Nabi Matta Reserve Trail in Tartus
+    Governorate (coastal region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://commons.wikimedia.org/wiki/Category:Protected_areas_of_Syria
+  source_attribution: Wikimedia Commons, OpenStreetMap ODbL
+- id: trl_trt_baniyas_abu_qubays
+  name_ar: مسار مرتفعات بانياس - أبو قبيس
+  name_en: Baniyas to Abu Qubays Highland Trail
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.22
+  lon: 36.15
+  setting: mountain
+  activity_type: hiking
+  distance_km: 11.5
+  elevation_m: 690
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Steep switchbacks and summer wildfire risk; local guide strongly recommended.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار مرتفعات بانياس - أبو قبيس في محافظة Tartus (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Baniyas to Abu Qubays Highland Trail in
+    Tartus Governorate (coastal region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Abu_Qubays
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_trt_safita_olive_ridge
+  name_ar: مسار تلال صافيتا وبساتين الزيتون
+  name_en: Safita Olive Terrace Walking Loop
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.82
+  lon: 36.12
+  setting: countryside
+  activity_type: hiking
+  distance_km: 6.2
+  elevation_m: 410
+  difficulty: easy
+  water_source: village_spring
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Respect private terraces and orchards; bring sun protection in warm months.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار تلال صافيتا وبساتين الزيتون في محافظة Tartus (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة countryside ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Safita Olive Terrace Walking Loop in Tartus
+    Governorate (coastal region cluster), Syria (setting: countryside, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Safita
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_trt_dreikish_springs_trail
+  name_ar: مسار ينابيع الدريكيش المائية
+  name_en: Dreikish Mineral Springs & Valley Walk
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.9
+  lon: 36.14
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 5.5
+  elevation_m: 480
+  difficulty: easy
+  water_source: mineral_spring
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Do not pollute active spring basins; slick stone steps near springs.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار ينابيع الدريكيش المائية في محافظة Tartus (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Dreikish Mineral Springs & Valley Walk
+    in Tartus Governorate (coastal region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Duraykish
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_trt_arwad_island_perimeter
+  name_ar: مسار المشي الساحلي حول جزيرة أرواد
+  name_en: Arwad Island Coastal Perimeter Walk
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.856
+  lon: 35.859
+  setting: coastal
+  activity_type: hiking
+  distance_km: 2.8
+  elevation_m: 10
+  difficulty: easy
+  water_source: municipal
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Requires boat crossing from Tartus port; wear grippy footwear on wet stone piers.
+  leave_no_trace_ar: 'لا تترك أثراً: احفظ نظافة الشاطئ والمياه الساحلية، تجنب رمي البلاستيك أو إشعال النيران قرب الغابات الساحلية،
+    واحترم موائل الكائنات البحرية.'
+  leave_no_trace_en: 'Leave No Trace: keep beaches and coastal waters clean, avoid litter and campfires near pine forests,
+    and respect marine habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار المشي الساحلي حول جزيرة أرواد في محافظة Tartus (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة coastal ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Arwad Island Coastal Perimeter Walk in
+    Tartus Governorate (coastal region cluster), Syria (setting: coastal, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Arwad
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_trt_hamidiyah_shore_camp
+  name_ar: مخيم شاطئ الحميدية الساحلي
+  name_en: Al-Hamidiyah Beachfront Camping Strip
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.725
+  lon: 35.932
+  setting: coastal
+  activity_type: camping
+  distance_km: 3.5
+  elevation_m: 5
+  difficulty: easy
+  water_source: none
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: 'BORDER ADVISORY: Near Lebanese border in southern Tartus; confirm municipal rules before overnight
+    tents.'
+  leave_no_trace_ar: 'لا تترك أثراً: احفظ نظافة الشاطئ والمياه الساحلية، تجنب رمي البلاستيك أو إشعال النيران قرب الغابات الساحلية،
+    واحترم موائل الكائنات البحرية.'
+  leave_no_trace_en: 'Leave No Trace: keep beaches and coastal waters clean, avoid litter and campfires near pine forests,
+    and respect marine habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم شاطئ الحميدية الساحلي في محافظة Tartus (النطاق الساحلي)
+    بسوريا، مصنف ضمن بيئة coastal ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Hamidiyah Beachfront Camping Strip
+    in Tartus Governorate (coastal region cluster), Syria (setting: coastal, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hamidiyah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_trt_tartus_pine_horseback
+  name_ar: مسار الفروسية في تلال طرطوس الساحلية
+  name_en: Tartus Coastal Pine Hills Horseback Ride
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.935
+  lon: 35.96
+  setting: countryside
+  activity_type: horseback
+  distance_km: 6.0
+  elevation_m: 220
+  difficulty: easy
+  water_source: none
+  cell_signal: strong
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Ride only with licensed local equestrian operators; stay off busy M1 highway shoulders.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية في تلال طرطوس الساحلية في محافظة Tartus (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة countryside ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Tartus Coastal Pine Hills Horseback Ride
+    in Tartus Governorate (coastal region cluster), Syria (setting: countryside, activity: horseback). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.upclosesyria.com/en/cities/tartous
+  source_attribution: UpClose Syria, OpenStreetMap ODbL
+- id: trl_trt_qadmus_stargaze_peak
+  name_ar: موقع رصد النجوم في قمم القدموس
+  name_en: Al-Qadmus Ridge Dark-Sky Stargazing Point
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.098
+  lon: 36.164
+  setting: mountain
+  activity_type: stargazing
+  distance_km: 2.0
+  elevation_m: 960
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Distinct night-sky overlook above Al-Qadmus (separate from Folder 04 daytime hiking corridor).
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في قمم القدموس في محافظة Tartus (النطاق
+    الساحلي) بسوريا، مصنف ضمن بيئة mountain ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Qadmus Ridge Dark-Sky Stargazing Point
+    in Tartus Governorate (coastal region cluster), Syria (setting: mountain, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://mysimsem.com/hiking-camping-al-qadmus-wadi-al-jamajem-syria/
+  source_attribution: Simsem, OpenStreetMap ODbL
+- id: trl_hms_al_talila_reserve
+  name_ar: محمية التليلة الصحراوية
+  name_en: Al-Talila Steppe Wildlife Reserve
+  governorate: Homs
+  region_cluster: central
+  lat: 34.383
+  lon: 38.833
+  setting: desert
+  activity_type: stargazing
+  distance_km: 8.0
+  elevation_m: 420
+  difficulty: moderate
+  water_source: none
+  cell_signal: none
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL ACCESS & UXO ADVISORY: Remote Palmyrene steppe reserve formerly disrupted by conflict.
+    Do NOT enter without verified security escort and local guide; exceptional Milky Way skies.'
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم محمية التليلة الصحراوية في محافظة Homs (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة desert ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Talila Steppe Wildlife Reserve in Homs
+    Governorate (central region cluster), Syria (setting: desert, activity: stargazing). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.internationalparks.org/syria/Al-Talila
+  source_attribution: International Parks, OpenStreetMap ODbL
+- id: trl_hms_jabal_al_bilas_reserve
+  name_ar: محمية جبل البلعاس الطبيعية
+  name_en: Jabal al-Bilas Nature Reserve Trail
+  governorate: Homs
+  region_cluster: central
+  lat: 34.92
+  lon: 37.65
+  setting: desert
+  activity_type: hiking
+  distance_km: 10.0
+  elevation_m: 950
+  difficulty: challenging
+  water_source: none
+  cell_signal: none
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'UXO/REMNANTS ADVISORY: Remote steppe massif; local guide, 4x4 support, and security clearance
+    essential.'
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم محمية جبل البلعاس الطبيعية في محافظة Homs (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة desert ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Bilas Nature Reserve Trail in
+    Homs Governorate (central region cluster), Syria (setting: desert, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://www.internationalparks.org/syria/Al-Talila
+  source_attribution: Fatbirder (IBA), International Parks
+- id: trl_hms_wadi_al_nasara_loop
+  name_ar: مسار قرى وادي النصارى الخضراء
+  name_en: Wadi al-Nasara Valley Heritage Trail
+  governorate: Homs
+  region_cluster: central
+  lat: 34.76
+  lon: 36.28
+  setting: countryside
+  activity_type: hiking
+  distance_km: 9.2
+  elevation_m: 580
+  difficulty: moderate
+  water_source: village_spring
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Stay on paved/dirt farm lanes connecting Marmarita and Al-Huwash; check local weather fog.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار قرى وادي النصارى الخضراء في محافظة Homs (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة countryside ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Wadi al-Nasara Valley Heritage Trail in
+    Homs Governorate (central region cluster), Syria (setting: countryside, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: trl_hms_qattina_lake_shore
+  name_ar: مسار شاطئ بحيرة قطينة (حمص)
+  name_en: Lake Qattina (Homs Lake) Shoreline Trail
+  governorate: Homs
+  region_cluster: central
+  lat: 34.65
+  lon: 36.6
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 6.8
+  elevation_m: 500
+  difficulty: easy
+  water_source: reservoir_lake
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Important bird area; do not drink untreated lake water and check shoreline mud conditions.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار شاطئ بحيرة قطينة (حمص) في محافظة Homs (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Lake Qattina (Homs Lake) Shoreline Trail
+    in Homs Governorate (central region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://en.wikipedia.org/wiki/Lake_Homs
+  source_attribution: Wikipedia, Fatbirder (IBA)
+- id: trl_hms_palmyra_oasis_palm_walk
+  name_ar: مسار واحة وبساتين نخيل تدمر
+  name_en: Palmyra Oasis Palm Grove Walk
+  governorate: Homs
+  region_cluster: central
+  lat: 34.551
+  lon: 38.268
+  setting: desert
+  activity_type: hiking
+  distance_km: 5.0
+  elevation_m: 405
+  difficulty: easy
+  water_source: oasis_spring_verify
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: UXO/ERW caution in outer ruins and desert approaches; stick to established oasis lanes with
+    local escort.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار واحة وبساتين نخيل تدمر في محافظة Homs (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة desert ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Palmyra Oasis Palm Grove Walk in Homs
+    Governorate (central region cluster), Syria (setting: desert, activity: hiking). It is an outdoor nature site/route, NOT
+    a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Palmyra
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hms_palmyra_desert_camp
+  name_ar: مخيم بادية تدمر الليلي
+  name_en: Palmyra Outer Desert Stargazing Camp
+  governorate: Homs
+  region_cluster: central
+  lat: 34.52
+  lon: 38.31
+  setting: desert
+  activity_type: camping
+  distance_km: 4.5
+  elevation_m: 390
+  difficulty: moderate
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Verify security/UXO clearance before camping off M20 corridor; carry full water supply.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم بادية تدمر الليلي في محافظة Homs (النطاق الأوسط) بسوريا،
+    مصنف ضمن بيئة desert ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Palmyra Outer Desert Stargazing Camp in
+    Homs Governorate (central region cluster), Syria (setting: desert, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.internationalparks.org/syria/Al-Talila
+  - https://en.wikipedia.org/wiki/Syrian_Desert
+  source_attribution: Wikipedia, International Parks
+- id: trl_hms_palmyra_horseback_steppe
+  name_ar: مسار الفروسية في أطراف واحة تدمر
+  name_en: Palmyra Steppe Edge Horseback Route
+  governorate: Homs
+  region_cluster: central
+  lat: 34.544
+  lon: 38.282
+  setting: desert
+  activity_type: horseback
+  distance_km: 6.0
+  elevation_m: 400
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Local guided rides only; avoid fragile archaeological masonry and extreme midday heat.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية في أطراف واحة تدمر في محافظة Homs (النطاق
+    الأوسط) بسوريا، مصنف ضمن بيئة desert ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Palmyra Steppe Edge Horseback Route in
+    Homs Governorate (central region cluster), Syria (setting: desert, activity: horseback). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Palmyra
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hms_sadad_steppe_eco
+  name_ar: مبادرة تشجير البادية في صدد (تطوع بيئي)
+  name_en: Sadad Dryland Tree-Planting Eco-Volunteer Site
+  governorate: Homs
+  region_cluster: central
+  lat: 34.312
+  lon: 36.923
+  setting: desert
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 740
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 11
+  - 12
+  safety_uxo_border_advisory: Coordinate with community agriculture groups ahead of seasonal planting drives.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مبادرة تشجير البادية في صدد (تطوع بيئي) في محافظة Homs
+    (النطاق الأوسط) بسوريا، مصنف ضمن بيئة desert ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Sadad Dryland Tree-Planting Eco-Volunteer
+    Site in Homs Governorate (central region cluster), Syria (setting: desert, activity: eco_volunteer). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/ghars
+  source_attribution: syrian.zone (/ghars), OpenStreetMap ODbL
+- id: trl_hma_masyaf_mountain_loop
+  name_ar: مسار مرتفعات مصياف والوديان الغربية
+  name_en: Masyaf Highland Ridge & Valley Loop
+  governorate: Hama
+  region_cluster: central
+  lat: 35.065
+  lon: 36.34
+  setting: mountain
+  activity_type: hiking
+  distance_km: 9.0
+  elevation_m: 560
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Summer wildfire precautions in surrounding pine woods; monitor steep limestone paths.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار مرتفعات مصياف والوديان الغربية في محافظة Hama (النطاق
+    الأوسط) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Masyaf Highland Ridge & Valley Loop in
+    Hama Governorate (central region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Masyaf
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hma_al_ghab_plain_walk
+  name_ar: مسار سهل الغاب ومراقبة الطيور
+  name_en: Al-Ghab Plain Wetland & Birding Walk
+  governorate: Hama
+  region_cluster: central
+  lat: 35.58
+  lon: 36.34
+  setting: countryside
+  activity_type: hiking
+  distance_km: 7.5
+  elevation_m: 175
+  difficulty: easy
+  water_source: irrigation_canal
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: High humidity in summer; stay on compacted levees along agricultural canals.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار سهل الغاب ومراقبة الطيور في محافظة Hama (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة countryside ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Ghab Plain Wetland & Birding Walk in
+    Hama Governorate (central region cluster), Syria (setting: countryside, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ghab_plain
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hma_orontes_norias_eco
+  name_ar: مبادرة تطوع بيئي لتنظيف ضفاف العاصي قرب النواعير
+  name_en: Orontes Riverbank & Norias Cleanup Eco-Trail
+  governorate: Hama
+  region_cluster: central
+  lat: 35.135
+  lon: 36.755
+  setting: river_waterfall
+  activity_type: eco_volunteer
+  distance_km: 3.2
+  elevation_m: 310
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Do not climb wooden noria wheels; coordinate riverbank cleanups with local civic teams.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مبادرة تطوع بيئي لتنظيف ضفاف العاصي قرب النواعير في محافظة
+    Hama (النطاق الأوسط) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً
+    أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Orontes Riverbank & Norias Cleanup Eco-Trail
+    in Hama Governorate (central region cluster), Syria (setting: river_waterfall, activity: eco_volunteer). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Norias_of_Hama
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hma_salamiyah_steppe_camp
+  name_ar: مخيم بادية سلمية والطيبة
+  name_en: Salamiyah Steppe Night-Sky Camp
+  governorate: Hama
+  region_cluster: central
+  lat: 35.012
+  lon: 37.053
+  setting: desert
+  activity_type: camping
+  distance_km: 5.0
+  elevation_m: 465
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Carry drinking water and confirm rural road safety before dark.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم بادية سلمية والطيبة في محافظة Hama (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة desert ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Salamiyah Steppe Night-Sky Camp in Hama
+    Governorate (central region cluster), Syria (setting: desert, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salamiyah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hma_shathah_waterfall_hike
+  name_ar: مسار ينابيع وشلالات شطحة الجبلية
+  name_en: Shathah Mountain Springs & Gorge Hike
+  governorate: Hama
+  region_cluster: central
+  lat: 35.512
+  lon: 36.256
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 6.5
+  elevation_m: 420
+  difficulty: moderate
+  water_source: mountain_spring
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Slippery boulders near water cascades; check seasonal snowmelt flow.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار ينابيع وشلالات شطحة الجبلية في محافظة Hama (النطاق
+    الأوسط) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Shathah Mountain Springs & Gorge Hike
+    in Hama Governorate (central region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Shathah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hma_al_suqaylabiyah_horse
+  name_ar: مسار الفروسية في ريف السقيلبية
+  name_en: Al-Suqaylabiyah Foothills Horseback Loop
+  governorate: Hama
+  region_cluster: central
+  lat: 35.367
+  lon: 36.394
+  setting: countryside
+  activity_type: horseback
+  distance_km: 7.0
+  elevation_m: 210
+  difficulty: easy
+  water_source: none
+  cell_signal: strong
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Stay on dirt tracks bordering farmland; avoid paved roads.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية في ريف السقيلبية في محافظة Hama (النطاق الأوسط)
+    بسوريا، مصنف ضمن بيئة countryside ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Suqaylabiyah Foothills Horseback Loop
+    in Hama Governorate (central region cluster), Syria (setting: countryside, activity: horseback). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Suqaylabiyah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dra_yarmouk_valley_gorge
+  name_ar: مسار وادي اليرموك والمنحدرات البازلتية
+  name_en: Yarmouk River Valley Basalt Trail
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.725
+  lon: 35.875
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 8.0
+  elevation_m: 120
+  difficulty: moderate
+  water_source: river_nearby
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL BORDER & UXO ADVISORY: Jordan border zone; do NOT approach border fences or unverified
+    riverbanks without local official guide.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار وادي اليرموك والمنحدرات البازلتية في محافظة Daraa
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Yarmouk River Valley Basalt Trail in Daraa
+    Governorate (southern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Yarmouk_River
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dra_zeizoun_waterfall_walk
+  name_ar: مسار شلال وبحيرة زيزون
+  name_en: Zeizoun Waterfall & Spring Valley Walk
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.712
+  lon: 35.948
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 4.5
+  elevation_m: 290
+  difficulty: easy
+  water_source: spring_waterfall
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Seasonal water flow varies sharply with rainfall; border-proximity awareness required.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار شلال وبحيرة زيزون في محافظة Daraa (النطاق الجنوبي)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Zeizoun Waterfall & Spring Valley Walk
+    in Daraa Governorate (southern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Zayzun,_Daraa_Governorate
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dra_bosra_basalt_plain_camp
+  name_ar: مخيم سهل حوران البازلتي قرب بصرى
+  name_en: Hauran Basalt Plain Camping Overlook
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.532
+  lon: 36.498
+  setting: countryside
+  activity_type: camping
+  distance_km: 4.0
+  elevation_m: 845
+  difficulty: easy
+  water_source: none
+  cell_signal: strong
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Stay clear of protected UNESCO archaeological perimeter; verify evening road safety.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم سهل حوران البازلتي قرب بصرى في محافظة Daraa (النطاق
+    الجنوبي) بسوريا، مصنف ضمن بيئة countryside ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Hauran Basalt Plain Camping Overlook in
+    Daraa Governorate (southern region cluster), Syria (setting: countryside, activity: camping). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dra_lajat_west_stargazing
+  name_ar: موقع رصد النجوم في أطراف اللجاة الغربية
+  name_en: Western Lajat Basalt Edge Stargazing Spot
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.92
+  lon: 36.32
+  setting: desert
+  activity_type: stargazing
+  distance_km: 3.0
+  elevation_m: 640
+  difficulty: easy
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Uneven volcanic rock footing at night; travel with local escort and headlamp.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في أطراف اللجاة الغربية في محافظة Daraa
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة desert ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Western Lajat Basalt Edge Stargazing Spot
+    in Daraa Governorate (southern region cluster), Syria (setting: desert, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.unesco.org/en/mab/lajat
+  source_attribution: UNESCO MAB, OpenStreetMap ODbL
+- id: trl_dra_muzayrib_lake_eco
+  name_ar: تطوع بيئي في محيط بحيرة مزيريب
+  name_en: Muzayrib Lake Shoreline Eco-Volunteer Clean-up
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.7125
+  lon: 36.021
+  setting: river_waterfall
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 445
+  difficulty: easy
+  water_source: lake_nearby
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Do not swim in unmonitored zones; coordinate cleanup dates with town volunteers.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم تطوع بيئي في محيط بحيرة مزيريب في محافظة Daraa (النطاق
+    الجنوبي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Muzayrib Lake Shoreline Eco-Volunteer
+    Clean-up in Daraa Governorate (southern region cluster), Syria (setting: river_waterfall, activity: eco_volunteer). It
+    is an outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Muzayrib
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_swd_lajat_biosphere_trail
+  name_ar: مسار محمية اللجاة الطبيعية للمحيط الحيوي
+  name_en: Al-Lajat UNESCO Biosphere Basalt Trail
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 33.0
+  lon: 36.48
+  setting: desert
+  activity_type: hiking
+  distance_km: 11.0
+  elevation_m: 720
+  difficulty: moderate
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: UNESCO Biosphere Reserve (12,038 ha, est. 2009); jagged basalt requires sturdy boots, full water
+    load, and local guide.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار محمية اللجاة الطبيعية للمحيط الحيوي في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة desert ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Lajat UNESCO Biosphere Basalt Trail
+    in As-Suwayda Governorate (southern region cluster), Syria (setting: desert, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.unesco.org/en/mab/lajat
+  source_attribution: UNESCO MAB, OpenStreetMap ODbL
+- id: trl_swd_jabal_al_arab_summit
+  name_ar: مسار قمة تل قينة وجبل العرب
+  name_en: Jabal al-Arab (Tell Qeni) High Trail
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.685
+  lon: 36.685
+  setting: mountain
+  activity_type: hiking
+  distance_km: 9.5
+  elevation_m: 1790
+  difficulty: moderate
+  water_source: seasonal_spring
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Winter snow/ice and spring mud; check regional road conditions prior to departure (2026 disruptions
+    reported).
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار قمة تل قينة وجبل العرب في محافظة As-Suwayda (النطاق
+    الجنوبي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Arab (Tell Qeni) High Trail in
+    As-Suwayda Governorate (southern region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jabal_al-Druze
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_swd_qannawat_forest_camp
+  name_ar: مخيم غابات قنوات والمنحدرات البازلتية
+  name_en: Qanawat Oak Woodland Camping Site
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.755
+  lon: 36.618
+  setting: mountain
+  activity_type: camping
+  distance_km: 4.5
+  elevation_m: 1210
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Wildfire restriction in dry summer; keep away from ancient Roman temple foundations.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم غابات قنوات والمنحدرات البازلتية في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة mountain ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Qanawat Oak Woodland Camping Site in As-Suwayda
+    Governorate (southern region cluster), Syria (setting: mountain, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qanawat
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_swd_shahba_volcanic_cone
+  name_ar: مسار فوهة البركان القديمة قرب شهبا
+  name_en: Shahba Volcanic Cone Ridge Hike
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.855
+  lon: 36.645
+  setting: mountain
+  activity_type: hiking
+  distance_km: 5.8
+  elevation_m: 1080
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Loose volcanic scoria and exposed sun; carry water and sun hat.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار فوهة البركان القديمة قرب شهبا في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Shahba Volcanic Cone Ridge Hike in As-Suwayda
+    Governorate (southern region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Shahba
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_swd_eastern_badia_stargaze
+  name_ar: موقع رصد النجوم في البادية الشرقية للسويداء
+  name_en: As-Suwayda Eastern Harra Dark-Sky Site
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.88
+  lon: 36.95
+  setting: desert
+  activity_type: stargazing
+  distance_km: 3.5
+  elevation_m: 810
+  difficulty: easy
+  water_source: none
+  cell_signal: none
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Remote basalt desert east of Jabal al-Arab; high-clearance vehicle, satellite/offline maps,
+    and local guide required.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في البادية الشرقية للسويداء في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة desert ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for As-Suwayda Eastern Harra Dark-Sky Site
+    in As-Suwayda Governorate (southern region cluster), Syria (setting: desert, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_Desert
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_swd_salkhad_vineyard_horse
+  name_ar: مسار الفروسية بين كروم صلخد
+  name_en: Salkhad Vineyard & Basalt Hills Horseback Trail
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.492
+  lon: 36.712
+  setting: countryside
+  activity_type: horseback
+  distance_km: 6.5
+  elevation_m: 1340
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  safety_uxo_border_advisory: Border-proximity awareness (Jordan); ride only with local stables.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية بين كروم صلخد في محافظة As-Suwayda (النطاق
+    الجنوبي) بسوريا، مصنف ضمن بيئة countryside ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Salkhad Vineyard & Basalt Hills Horseback
+    Trail in As-Suwayda Governorate (southern region cluster), Syria (setting: countryside, activity: horseback). It is an
+    outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salkhad
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_qun_madinat_al_salam_park
+  name_ar: مسار حديقة وطبيعة مدينة السلام
+  name_en: Madinat al-Salam Countryside Loop
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.175
+  lon: 35.862
+  setting: countryside
+  activity_type: hiking
+  distance_km: 4.5
+  elevation_m: 920
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL BORDER & UXO ADVISORY: Golan ceasefire line proximity; verify official permits before
+    visiting and never walk west of marked town boundaries.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار حديقة وطبيعة مدينة السلام في محافظة Quneitra (النطاق
+    الجنوبي) بسوريا، مصنف ضمن بيئة countryside ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Madinat al-Salam Countryside Loop in Quneitra
+    Governorate (southern region cluster), Syria (setting: countryside, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Madinat_al-Salam_(Syria)
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_qun_khan_arnabeh_plateau
+  name_ar: موقع رصد النجوم في هضبة خان أرنبة
+  name_en: Khan Arnabeh Highland Stargazing Point
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.188
+  lon: 35.887
+  setting: mountain
+  activity_type: stargazing
+  distance_km: 2.0
+  elevation_m: 915
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Strict border/buffer-zone awareness required; avoid unlit rural tracks.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في هضبة خان أرنبة في محافظة Quneitra (النطاق
+    الجنوبي) بسوريا، مصنف ضمن بيئة mountain ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Khan Arnabeh Highland Stargazing Point
+    in Quneitra Governorate (southern region cluster), Syria (setting: mountain, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Arnabah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_qun_bir_ajam_oak_eco
+  name_ar: مبادرة تطوع بيئي وحماية البلوط في بئر عجم
+  name_en: Bir Ajam Oak Forest Eco-Volunteer Edge
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.072
+  lon: 35.865
+  setting: countryside
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 940
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL UXO/BORDER ADVISORY: Requires local authority clearance and designated safe plots
+    only.'
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مبادرة تطوع بيئي وحماية البلوط في بئر عجم في محافظة Quneitra
+    (النطاق الجنوبي) بسوريا، مصنف ضمن بيئة countryside ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو
+    مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Bir Ajam Oak Forest Eco-Volunteer Edge
+    in Quneitra Governorate (southern region cluster), Syria (setting: countryside, activity: eco_volunteer). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Beer_Ajam
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dez_euphrates_river_islands
+  name_ar: مسار ضفاف الفرات وجزر دير الزور
+  name_en: Deir ez-Zor Euphrates Riverbank Walk
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.344
+  lon: 40.148
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 5.5
+  elevation_m: 210
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'FLOOD ADVISORY: Monitor Emergency Ministry Euphrates Dam water-release warnings; stay out of
+    fast river currents.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار ضفاف الفرات وجزر دير الزور في محافظة Deir ez-Zor (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Deir ez-Zor Euphrates Riverbank Walk in
+    Deir ez-Zor Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://aa.com.tr/en/middle-east/syria-asks-raqqa-deir-ez-zor-residents-to-move-to-safety-due-to-possible-flooding-in-euphrates-river/3948321
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikipedia, Anadolu Agency
+- id: trl_dez_jabal_al_bishri_steppe
+  name_ar: مسار جبل البشري الصحراوي
+  name_en: Jabal al-Bishri Desert Escarpment Trail
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.22
+  lon: 39.42
+  setting: desert
+  activity_type: hiking
+  distance_km: 12.0
+  elevation_m: 680
+  difficulty: challenging
+  water_source: none
+  cell_signal: none
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL UXO & REMOTE ADVISORY: Remote arid IBA plateau with no cell signal. Do NOT attempt
+    without verified security clearance, 4x4 convoy, and local guide.'
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار جبل البشري الصحراوي في محافظة Deir ez-Zor (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة desert ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal al-Bishri Desert Escarpment Trail
+    in Deir ez-Zor Governorate (eastern region cluster), Syria (setting: desert, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  source_attribution: Fatbirder (IBA), OpenStreetMap ODbL
+- id: trl_dez_al_mayadin_steppe_camp
+  name_ar: مخيم بادية الميادين الشرقي
+  name_en: Al-Mayadin Euphrates Bluff Camp
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.015
+  lon: 40.44
+  setting: desert
+  activity_type: camping
+  distance_km: 4.0
+  elevation_m: 195
+  difficulty: moderate
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'UXO/flood-plain caution: camp on elevated dry bluff well above river overflow channels.'
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم بادية الميادين الشرقي في محافظة Deir ez-Zor (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة desert ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Mayadin Euphrates Bluff Camp in Deir
+    ez-Zor Governorate (eastern region cluster), Syria (setting: desert, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mayadin
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dez_euphrates_stargazing
+  name_ar: موقع رصد النجوم فوق بادية دير الزور
+  name_en: Deir ez-Zor Outer Desert Stargazing Point
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.24
+  lon: 39.96
+  setting: desert
+  activity_type: stargazing
+  distance_km: 2.5
+  elevation_m: 245
+  difficulty: easy
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Travel before sunset with local escort; stay on compacted tracks.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم فوق بادية دير الزور في محافظة Deir ez-Zor
+    (النطاق الشرقي) بسوريا، مصنف ضمن بيئة desert ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Deir ez-Zor Outer Desert Stargazing Point
+    in Deir ez-Zor Governorate (eastern region cluster), Syria (setting: desert, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor_Governorate
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_dez_palm_oasis_eco
+  name_ar: تطوع بيئي لزراعة النخيل وحماية ضفة الفرات
+  name_en: Deir ez-Zor Riverbank Palm Eco-Volunteer Zone
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.331
+  lon: 40.162
+  setting: river_waterfall
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 208
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Coordinate directly with local agricultural/river cleanup groups.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم تطوع بيئي لزراعة النخيل وحماية ضفة الفرات في محافظة Deir
+    ez-Zor (النطاق الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس
+    فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Deir ez-Zor Riverbank Palm Eco-Volunteer
+    Zone in Deir ez-Zor Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: eco_volunteer). It
+    is an outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/ghars
+  source_attribution: syrian.zone (/ghars), OpenStreetMap ODbL
+- id: trl_raq_lake_assad_tabqa_shore
+  name_ar: مسار شاطئ بحيرة الأسد قرب الطبقة
+  name_en: Lake Assad (Tabqa) Shoreline Trail
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.85
+  lon: 38.52
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 7.8
+  elevation_m: 305
+  difficulty: easy
+  water_source: reservoir_lake
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Key birding IBA; stay clear of dam restricted security perimeters and check water-discharge
+    advisories.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار شاطئ بحيرة الأسد قرب الطبقة في محافظة Raqqa (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Lake Assad (Tabqa) Shoreline Trail in
+    Raqqa Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://en.wikipedia.org/wiki/Lake_Assad
+  source_attribution: Wikipedia, Fatbirder (IBA)
+- id: trl_raq_qalat_jaabar_island_walk
+  name_ar: مسار جزيرة قلعة جعبر والضفاف
+  name_en: Qal'at Ja'bar Peninsula Trail
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.8964
+  lon: 38.4814
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 4.2
+  elevation_m: 315
+  difficulty: easy
+  water_source: reservoir_lake
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'Note: historic castle also indexed in Folder 11 /mishwar (id=23); this entry covers the surrounding
+    peninsula nature loop.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار جزيرة قلعة جعبر والضفاف في محافظة Raqqa (النطاق الشرقي)
+    بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Qal''at Ja''bar Peninsula Trail in Raqqa
+    Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://en.wikipedia.org/wiki/Qal%27at_Ja%27bar
+  source_attribution: syrian.zone (/mishwar), Wikipedia
+- id: trl_raq_baath_lake_camping
+  name_ar: مخيم ضفاف بحيرة البعث
+  name_en: Baath Lake Birding & Shore Camp
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.89
+  lon: 38.75
+  setting: river_waterfall
+  activity_type: camping
+  distance_km: 4.5
+  elevation_m: 255
+  difficulty: easy
+  water_source: river_nearby
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'FLOOD ADVISORY: Do not camp inside low-lying riverbars downstream of Euphrates/Baath Dam gates.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مخيم ضفاف بحيرة البعث في محافظة Raqqa (النطاق الشرقي) بسوريا،
+    مصنف ضمن بيئة river_waterfall ونشاط camping. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Baath Lake Birding & Shore Camp in Raqqa
+    Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: camping). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://aa.com.tr/en/middle-east/syria-asks-raqqa-deir-ez-zor-residents-to-move-to-safety-due-to-possible-flooding-in-euphrates-river/3948321
+  source_attribution: Fatbirder (IBA), Anadolu Agency
+- id: trl_raq_rusafa_desert_stargaze
+  name_ar: موقع رصد النجوم في بادية الرصافة
+  name_en: Al-Rusafa Desert Night-Sky Stargazing Point
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.628
+  lon: 38.759
+  setting: desert
+  activity_type: stargazing
+  distance_km: 3.5
+  elevation_m: 290
+  difficulty: easy
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: UXO/ERW caution around desert fringes and historic ruins; arrive in daylight with local guide.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في بادية الرصافة في محافظة Raqqa (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة desert ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Rusafa Desert Night-Sky Stargazing
+    Point in Raqqa Governorate (eastern region cluster), Syria (setting: desert, activity: stargazing). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Resafa
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_raq_tabqa_horseback_steppe
+  name_ar: مسار الفروسية في سهوب الطبقة
+  name_en: Tabqa Steppe Edge Horseback Loop
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.825
+  lon: 38.56
+  setting: desert
+  activity_type: horseback
+  distance_km: 6.5
+  elevation_m: 320
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Stay clear of steep reservoir bluffs and summer midday heat.
+  leave_no_trace_ar: 'لا تترك أثراً: التزم بالمسارات الترابية المعتمدة لحماية تربة البادية الهشة، احمل كافة النفايات والمخلفات،
+    وتجنب إزعاج الحياة البرية الصحراوية.'
+  leave_no_trace_en: 'Leave No Trace: stay on established tracks to protect fragile desert crust, pack out all waste, and
+    do not disturb steppe wildlife.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار الفروسية في سهوب الطبقة في محافظة Raqqa (النطاق الشرقي)
+    بسوريا، مصنف ضمن بيئة desert ونشاط horseback. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Tabqa Steppe Edge Horseback Loop in Raqqa
+    Governorate (eastern region cluster), Syria (setting: desert, activity: horseback). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Thawrah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hsk_jabal_abdul_aziz_reserve
+  name_ar: محمية جبل عبد العزيز الطبيعية
+  name_en: Jabal Abdul Aziz Reserve Trail
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.43
+  lon: 40.31
+  setting: mountain
+  activity_type: hiking
+  distance_km: 11.5
+  elevation_m: 920
+  difficulty: challenging
+  water_source: none
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Important Bird Area and historic pistachio-forest massif; local guide, fuel planning, and access
+    clearance mandatory.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم محمية جبل عبد العزيز الطبيعية في محافظة Al-Hasakah (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة سكنية
+    داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Jabal Abdul Aziz Reserve Trail in Al-Hasakah
+    Governorate (eastern region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature site/route,
+    NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://en.wikipedia.org/wiki/Jabal_Abd_al-Aziz
+  source_attribution: Wikipedia, Fatbirder (IBA)
+- id: trl_hsk_khatuniya_lake_birding
+  name_ar: مسار بحيرة الخاتونية ومراقبة الطيور
+  name_en: Lake Khatuniya (Al-Hawl) Birding Shore
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.405
+  lon: 41.225
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 6.0
+  elevation_m: 450
+  difficulty: easy
+  water_source: brackish_lake
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'BORDER & SECURITY ADVISORY: Close to Iraqi border; verify current travel clearance strictly
+    before planning.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار بحيرة الخاتونية ومراقبة الطيور في محافظة Al-Hasakah
+    (النطاق الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Lake Khatuniya (Al-Hawl) Birding Shore
+    in Al-Hasakah Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  source_attribution: Fatbirder (IBA), OpenStreetMap ODbL
+- id: trl_hsk_ras_al_ayn_springs
+  name_ar: مسار ينابيع رأس العين الخابورية
+  name_en: Ras al-Ayn Khabur Springs Nature Walk
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.85
+  lon: 40.07
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 4.5
+  elevation_m: 360
+  difficulty: easy
+  water_source: major_spring
+  cell_signal: moderate
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL BORDER ADVISORY: Directly on Turkish border; verify local access rules and security
+    clearance.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار ينابيع رأس العين الخابورية في محافظة Al-Hasakah (النطاق
+    الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو منشأة
+    سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Ras al-Ayn Khabur Springs Nature Walk
+    in Al-Hasakah Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://fatbirder.com/world-birding/the-middle-east/syrian-arab-republic/
+  - https://en.wikipedia.org/wiki/Ras_al-Ayn
+  source_attribution: Wikipedia, Fatbirder (IBA)
+- id: trl_hsk_tigris_malikiyah_bluff
+  name_ar: مسار ضفاف دجلة في ريف المالكية (عين ديوار)
+  name_en: Al-Malikiyah (Ain Diwar) Tigris Bluff Trail
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.3144
+  lon: 42.2159
+  setting: river_waterfall
+  activity_type: hiking
+  distance_km: 5.8
+  elevation_m: 390
+  difficulty: moderate
+  water_source: river_nearby
+  cell_signal: weak
+  guide_required: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'BORDER ADVISORY: Tri-border corner (Turkey/Iraq). Note Roman Bridge indexed in Folder 11 /mishwar
+    (id=49); this record covers the riverbank nature trail.'
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار ضفاف دجلة في ريف المالكية (عين ديوار) في محافظة Al-Hasakah
+    (النطاق الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Malikiyah (Ain Diwar) Tigris Bluff
+    Trail in Al-Hasakah Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: hiking). It is an
+    outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  - https://en.wikipedia.org/wiki/Al-Malikiyah
+  source_attribution: syrian.zone (/mishwar), Wikipedia
+- id: trl_hsk_jazira_plain_stargazing
+  name_ar: موقع رصد النجوم في سهول الجزيرة السورية
+  name_en: Al-Jazira Open Steppe Stargazing Site
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.65
+  lon: 40.95
+  setting: countryside
+  activity_type: stargazing
+  distance_km: 2.5
+  elevation_m: 415
+  difficulty: easy
+  water_source: none
+  cell_signal: moderate
+  guide_required: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Flat agricultural steppe with wide horizons; check evening local travel conditions.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم موقع رصد النجوم في سهول الجزيرة السورية في محافظة Al-Hasakah
+    (النطاق الشرقي) بسوريا، مصنف ضمن بيئة countryside ونشاط stargazing. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً
+    أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Jazira Open Steppe Stargazing Site
+    in Al-Hasakah Governorate (eastern region cluster), Syria (setting: countryside, activity: stargazing). It is an outdoor
+    nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah_Governorate
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_hsk_khabur_river_eco
+  name_ar: تطوع بيئي لزراعة الأشجار على ضفاف الخابور
+  name_en: Khabur Basin Tree-Planting Eco-Volunteer Site
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.495
+  lon: 40.745
+  setting: river_waterfall
+  activity_type: eco_volunteer
+  distance_km: 3.0
+  elevation_m: 302
+  difficulty: easy
+  water_source: seasonal_river
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Coordinate planting with local environmental initiatives along the Khabur corridor.
+  leave_no_trace_ar: 'لا تترك أثراً: تجنب استخدام الصابون أو المنظفات قرب الينابيع والأنهار، لا تترك مخلفات على الضفاف، واحترم
+    الحياة البرية المائية والطيور المهاجرة.'
+  leave_no_trace_en: 'Leave No Trace: keep soaps and detergents out of springs and rivers, pack out shoreline waste, and protect
+    aquatic and migratory bird habitats.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم تطوع بيئي لزراعة الأشجار على ضفاف الخابور في محافظة Al-Hasakah
+    (النطاق الشرقي) بسوريا، مصنف ضمن بيئة river_waterfall ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً
+    أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Khabur Basin Tree-Planting Eco-Volunteer
+    Site in Al-Hasakah Governorate (eastern region cluster), Syria (setting: river_waterfall, activity: eco_volunteer). It
+    is an outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/ghars
+  source_attribution: syrian.zone (/ghars), OpenStreetMap ODbL
+- id: trl_dam_muhajireen_upper_steps
+  name_ar: مسار مدرجات المهاجرين نحو سفح قاسيون
+  name_en: Al-Muhajireen Upper Steps to Qasioun Foothill
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.529
+  lon: 36.2715
+  setting: mountain
+  activity_type: hiking
+  distance_km: 3.4
+  elevation_m: 890
+  difficulty: moderate
+  water_source: none
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Steep urban stairs transitioning to hillside trail; watch loose gravel near upper lookout.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم مسار مدرجات المهاجرين نحو سفح قاسيون في محافظة Damascus
+    (النطاق الدمشقي) بسوريا، مصنف ضمن بيئة mountain ونشاط hiking. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً أو مطعماً أو
+    منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Al-Muhajireen Upper Steps to Qasioun Foothill
+    in Damascus Governorate (damascene region cluster), Syria (setting: mountain, activity: hiking). It is an outdoor nature
+    site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mount_Qasioun
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: trl_alp_aleppo_botanic_eco
+  name_ar: تطوع بيئي وحملة تشجير في الحديقة العامة بحلب
+  name_en: Aleppo Public Park Tree-Care Eco-Volunteer Loop
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.206
+  lon: 37.145
+  setting: countryside
+  activity_type: eco_volunteer
+  distance_km: 2.8
+  elevation_m: 390
+  difficulty: easy
+  water_source: municipal
+  cell_signal: strong
+  guide_required: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Coordinate urban greening efforts with municipal park teams.
+  leave_no_trace_ar: 'لا تترك أثراً: احمل جميع النفايات معك، التزم بالمسارات المعتمدة، وتجنب إشعال النيران في المناطق الحراجية
+    والجافة أو قطف النباتات البرية.'
+  leave_no_trace_en: 'Leave No Trace: pack out all trash, stay on established paths, avoid open fires in forested or dry zones,
+    and do not pick wild flora.'
+  contextual_header_ar: سجل مسار طبيعة أو تخييم أو نشاط خارجي باسم تطوع بيئي وحملة تشجير في الحديقة العامة بحلب في محافظة
+    Aleppo (النطاق الحلبي) بسوريا، مصنف ضمن بيئة countryside ونشاط eco_volunteer. هذا السجل موقع طبيعي/مسار خارجي وليس فندقاً
+    أو مطعماً أو منشأة سكنية داخلية.
+  contextual_header_en: 'Nature, trail, camping, or outdoor-volunteering record for Aleppo Public Park Tree-Care Eco-Volunteer
+    Loop in Aleppo Governorate (aleppine region cluster), Syria (setting: countryside, activity: eco_volunteer). It is an
+    outdoor nature site/route, NOT a hotel, restaurant, or indoor commercial venue.'
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/ghars
+  source_attribution: syrian.zone (/ghars), OpenStreetMap ODbL

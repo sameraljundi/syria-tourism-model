@@ -1,0 +1,3405 @@
+activities:
+- id: act_dam_abbasiyyin_stadium
+  name_ar: ملعب العباسيين بدمشق
+  name_en: Abbasiyyin Stadium
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5245
+  lon: 36.3228
+  category: stadium_arena
+  activity_type: football_athletics
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass_track
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify matchday security and public entry gates locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب العباسيين بدمشق في محافظة Damascus (النطاق الدمشقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Abbasiyyin Stadium in Damascus Governorate
+    (damascene region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب رياضي رسمي بسعة 30,000 متفرج في دمشق، يستضيف مباريات كرة القدم والأنشطة الرياضية.
+  summary_en: Major 30,000-seat football and athletics stadium in Damascus (opened 1957).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_fayhaa_sports_city
+  name_ar: مدينة الفيحاء الرياضية والملعب
+  name_en: Al-Fayhaa Stadium & Sports City
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5335
+  lon: 36.298
+  category: stadium_arena
+  activity_type: multi_sport
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass_hardcourt
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Confirm individual hall/pool operating schedules on-site.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مدينة الفيحاء الرياضية والملعب في محافظة Damascus (النطاق
+    الدمشقي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Fayhaa Stadium & Sports City in
+    Damascus Governorate (damascene region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue,
+    NOT a restaurant, café, or hotel.'
+  summary_ar: مجمع رياضي رئيسي يضم ملعب الفيحاء (12,000 متفرج) وصالات ألعاب جماعية ومسابح.
+  summary_en: Key Damascus sports complex including Al-Fayhaa Stadium (12,000 seats) and indoor halls.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_tishreen_stadium
+  name_ar: ملعب تشرين بدمشق
+  name_en: Tishreen Stadium Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5162
+  lon: 36.2654
+  category: stadium_arena
+  activity_type: football_athletics
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify match scheduling and visitor access before attending.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب تشرين بدمشق في محافظة Damascus (النطاق الدمشقي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tishreen Stadium Damascus in Damascus
+    Governorate (damascene region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي في دمشق بسعة 12,000 متفرج (تأسس 1976).
+  summary_en: 12,000-capacity football stadium in central Damascus (opened 1976).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_jalaa_stadium_pool
+  name_ar: ملعب ومسبح الجلاء الرياضي
+  name_en: Al-Jalaa Stadium & Aquatic Complex
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5048
+  lon: 36.2562
+  category: swimming_watersports
+  activity_type: swimming
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: pool_concrete
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  safety_uxo_border_advisory: No live lane pricing listed; verify seasonal pool hours locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب ومسبح الجلاء الرياضي في محافظة Damascus (النطاق الدمشقي)
+    بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً أو مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Jalaa Stadium & Aquatic Complex
+    in Damascus Governorate (damascene region cluster), Syria (category: swimming_watersports). It is a swimming/watersports
+    facility or waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: مجمع رياضي في منطقة المزة يضم ملعب الجلاء (10,000 متفرج) ومرافق سباحة.
+  summary_en: Al-Mezzeh sports complex housing Al-Jalaa Stadium (10,000 seats) and swimming facilities.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_tishreen_park_run
+  name_ar: مسار الجري الصباحي في حديقة تشرين
+  name_en: Tishreen Park Morning Running Loop
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.524
+  lon: 36.2708
+  category: running_route
+  activity_type: running
+  setting: urban_park
+  difficulty: easy
+  surface_or_terrain: paved_path
+  distance_km: 4.0
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Best early morning or sunset; stay on lit interior loops after dark.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري الصباحي في حديقة تشرين في محافظة Damascus (النطاق
+    الدمشقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tishreen Park Morning Running Loop
+    in Damascus Governorate (damascene region cluster), Syria (category: running_route). It is an outdoor running/jogging
+    route, NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: أشهر مسار جري ومشي صباحي داخل أكبر حديقة عامة في دمشق.
+  summary_en: Damascus's signature shaded park loop for daily jogging and walking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone (/mishwar), OpenStreetMap ODbL
+- id: act_dam_jahiz_park_run
+  name_ar: مسار المشي والجري في حديقة الجاحظ
+  name_en: Al-Jahiz Park Perimeter Jogging Loop
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5208
+  lon: 36.2795
+  category: running_route
+  activity_type: running
+  setting: urban_park
+  difficulty: easy
+  surface_or_terrain: paved_sidewalk
+  distance_km: 1.6
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Watch vehicle crossings around Abu Rummaneh perimeter.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار المشي والجري في حديقة الجاحظ في محافظة Damascus (النطاق
+    الدمشقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Jahiz Park Perimeter Jogging Loop
+    in Damascus Governorate (damascene region cluster), Syria (category: running_route). It is an outdoor running/jogging
+    route, NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري قصير ومضاء في قلب حي أبو رمانة مناسب للتمارين السريعة.
+  summary_en: Short, lit neighborhood running loop around Al-Jahiz Park in Abu Rummaneh.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone (/mishwar), OpenStreetMap ODbL
+- id: act_dam_mezzeh_autostrad_cycle
+  name_ar: مسار الدراجات الهوائية على أطراف المزة وأوتوستراد دمشق
+  name_en: West Damascus / Mezzeh Early-Morning Cycling Corridor
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.501
+  lon: 36.249
+  category: cycling_loop
+  activity_type: cycling
+  setting: urban_road
+  difficulty: moderate
+  surface_or_terrain: asphalt
+  distance_km: 12.0
+  lighting_at_night: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Heavy daytime traffic; cycle strictly in early morning with lights and helmet.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات الهوائية على أطراف المزة وأوتوستراد دمشق
+    في محافظة Damascus (النطاق الدمشقي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for West Damascus / Mezzeh Early-Morning
+    Cycling Corridor in Damascus Governorate (damascene region cluster), Syria (category: cycling_loop). It is an outdoor
+    cycling loop/corridor, NOT a retail store, restaurant, or hotel.'
+  summary_ar: مسار دراجات صباحي يستخدمه هواة الدراجات غرب دمشق قبل ذروة المرور.
+  summary_en: Popular dawn cycling corridor along western Damascus boulevards.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Damascus
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_qasioun_evening_walk
+  name_ar: جولة المشي المسائية وإطلالة جبل قاسيون
+  name_en: Mount Qasioun Night-Walk & City Overlook
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.545
+  lon: 36.288
+  category: night_nature
+  activity_type: night_walk
+  setting: mountain
+  difficulty: easy
+  surface_or_terrain: paved_rock
+  distance_km: 2.5
+  lighting_at_night: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Stick to lit viewpoints; avoid unfenced cliff drops after dark.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جولة المشي المسائية وإطلالة جبل قاسيون في محافظة Damascus
+    (النطاق الدمشقي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Mount Qasioun Night-Walk & City Overlook
+    in Damascus Governorate (damascene region cluster), Syria (category: night_nature). It is a night-nature, stargazing,
+    or evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: وجهة مسائية لمشاهدة أضواء دمشق والنسيم الجبلي الليلي.
+  summary_en: Iconic evening overlook offering cool air and panoramic night views of Damascus.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.trtworld.com/article/d797b234b644
+  source_attribution: TRT World, OpenStreetMap ODbL
+- id: act_dam_umayyad_to_qasioun_run
+  name_ar: تحدي الجري الصاعد من المهاجرين إلى قاسيون
+  name_en: Al-Muhajireen to Qasioun Hill-Climb Run
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.532
+  lon: 36.276
+  category: running_route
+  activity_type: trail_running
+  setting: mountain
+  difficulty: challenging
+  surface_or_terrain: stairs_asphalt
+  distance_km: 5.2
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Steep incline and summer heat; run early morning with water.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم تحدي الجري الصاعد من المهاجرين إلى قاسيون في محافظة Damascus
+    (النطاق الدمشقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Muhajireen to Qasioun Hill-Climb
+    Run in Damascus Governorate (damascene region cluster), Syria (category: running_route). It is an outdoor running/jogging
+    route, NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري جبلي تدريبي صاعد نحو سفوح جبل قاسيون.
+  summary_en: Steep urban-to-hillside conditioning run ascending the slopes of Qasioun.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mount_Qasioun
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_muhafaza_stadium
+  name_ar: ملعب المحافظة الرياضي
+  name_en: Al-Muhafaza Stadium
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.529
+  lon: 36.287
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: artificial_turf
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify youth/club schedule locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب المحافظة الرياضي في محافظة Damascus (النطاق الدمشقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Muhafaza Stadium in Damascus Governorate
+    (damascene region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب رياضي ومجمع أندية في دمشق (1,000 متفرج، افتتح 2011).
+  summary_en: 1,000-seat neighborhood football venue and club facility in Damascus.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_rd_central_equestrian_dimas
+  name_ar: نادي الفروسية المركزي بالديماس
+  name_en: Central Equestrian Club (Al-Dimas)
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.5885
+  lon: 36.1125
+  category: equestrian_club
+  activity_type: equestrian
+  setting: countryside
+  difficulty: all_levels
+  surface_or_terrain: sand_arena
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify visitor lesson availability and tournament dates directly; no live fees listed.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم نادي الفروسية المركزي بالديماس في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، ضمن فئة equestrian_club. هذا السجل نادي فروسية ومضمار خيل رياضي وليس فندقاً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Central Equestrian Club (Al-Dimas)
+    in Rural Damascus Governorate (damascene region cluster), Syria (category: equestrian_club). It is an equestrian/horseback
+    sports club or riding track, NOT a hotel or restaurant.'
+  summary_ar: أبرز نادي فروسية في سوريا يضم أكثر من 48 حصاناً ومدربين معتمدين ويستضيف بطولات قفز الحواجز وجمال الخيل العربية.
+  summary_en: Syria's flagship equestrian club in Al-Dimas hosting show-jumping championships and Arabian horse shows.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://scec.sy/en
+  - https://watan-syria.com/place/central-equestrian-club-dimas?lang=en
+  source_attribution: Central Equestrian Club, Watan Syria
+- id: act_rd_douma_municipal_stadium
+  name_ar: ملعب دوما البلدي
+  name_en: Douma Municipal Stadium
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.572
+  lon: 36.402
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Confirm active pitch condition locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب دوما البلدي في محافظة Rural Damascus (النطاق الدمشقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Douma Municipal Stadium in Rural Damascus
+    Governorate (damascene region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم محلي بسعة 4,000 متفرج في دوما (افتتح 2005).
+  summary_en: 4,000-seat municipal football stadium in Douma, Rural Damascus.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_rd_bloudan_high_run
+  name_ar: مسار الجري المرتفع في بلودان
+  name_en: Bloudan Altitude Running Route
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.729
+  lon: 36.13
+  category: running_route
+  activity_type: running
+  setting: mountain
+  difficulty: moderate
+  surface_or_terrain: asphalt_dirt
+  distance_km: 6.5
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: High-altitude road traffic on weekends; wear reflective gear.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري المرتفع في بلودان في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Bloudan Altitude Running Route in Rural
+    Damascus Governorate (damascene region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري تدريبي على ارتفاع يفوق 1,500 م بهواء جبلي بارد صيفاً.
+  summary_en: High-altitude summer running corridor above 1,500 m in Bloudan.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: act_rd_zabadani_cycling_loop
+  name_ar: حلقة الدراجات في سهل الزبداني
+  name_en: Zabadani Valley Orchard Cycling Loop
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.726
+  lon: 36.096
+  category: cycling_loop
+  activity_type: cycling
+  setting: countryside
+  difficulty: easy
+  surface_or_terrain: asphalt_farm_lane
+  distance_km: 14.0
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Watch farm tractors and narrow orchard lanes.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم حلقة الدراجات في سهل الزبداني في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Zabadani Valley Orchard Cycling Loop
+    in Rural Damascus Governorate (damascene region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor,
+    NOT a retail store, restaurant, or hotel.'
+  summary_ar: حلقة دراجات هادئة بين بساتين التفاح والكرز في سهل الزبداني.
+  summary_en: Scenic valley cycling loop past apple and cherry orchards in Al-Zabadani.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: act_rd_maaloula_bouldering_crag
+  name_ar: جروف التسلق الصخري في محيط معلولا
+  name_en: Maaloula Limestone Climbing Crags
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.848
+  lon: 36.551
+  category: climbing_bouldering
+  activity_type: climbing
+  setting: mountain
+  difficulty: challenging
+  surface_or_terrain: limestone
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'Unbolted/unverified rock: bring full personal rack and local climbing guide; do not climb directly
+    on heritage monastery walls.'
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جروف التسلق الصخري في محيط معلولا في محافظة Rural Damascus
+    (النطاق الدمشقي) بسوريا، ضمن فئة climbing_bouldering. هذا السجل موقع تسلق صخري طبيعي أو بولدرينغ وليس فندقاً أو منشأة
+    سكنية.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Maaloula Limestone Climbing Crags in
+    Rural Damascus Governorate (damascene region cluster), Syria (category: climbing_bouldering). It is an outdoor climbing/bouldering
+    crag or geological site, NOT a hotel or indoor restaurant.'
+  summary_ar: جروف كلسية طبيعية قرب معلولا مخصصة لهواة التسلق الصخري بعيداً عن الأديرة الأثرية.
+  summary_en: Natural limestone cliffs outside Maaloula suitable for self-reliant outdoor climbing away from monastery walls.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: act_rd_barada_valley_night_walk
+  name_ar: جولة المشي الليلي الصيفية في مصيف بلودان
+  name_en: Bloudan Evening Mountain Walk
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 33.727
+  lon: 36.128
+  category: night_nature
+  activity_type: night_walk
+  setting: mountain
+  difficulty: easy
+  surface_or_terrain: paved_road
+  distance_km: 2.8
+  lighting_at_night: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  safety_uxo_border_advisory: Pack a light jacket even in August; cool mountain evenings.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جولة المشي الليلي الصيفية في مصيف بلودان في محافظة Rural
+    Damascus (النطاق الدمشقي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو
+    مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Bloudan Evening Mountain Walk in Rural
+    Damascus Governorate (damascene region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or
+    evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: ممشى مسائي صيفي بارد يتيح استكشاف سماء الجبال وصفاء الهواء.
+  summary_en: Cool summer evening mountain walk overlooking the Zabadani valley.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: act_rd_qalamoun_desert_stargaze
+  name_ar: مرصد السماء المفتوحة في القلمون (قرب دير عطية)
+  name_en: Deir Atiyah High-Plateau Stargazing Field
+  governorate: Rural Damascus
+  region_cluster: damascene
+  lat: 34.088
+  lon: 36.779
+  category: night_nature
+  activity_type: stargazing
+  setting: desert
+  difficulty: easy
+  surface_or_terrain: compacted_gravel
+  distance_km: 2.0
+  lighting_at_night: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Use red headlamp to preserve night vision; bring extra layers.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مرصد السماء المفتوحة في القلمون (قرب دير عطية) في محافظة
+    Rural Damascus (النطاق الدمشقي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس
+    ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Deir Atiyah High-Plateau Stargazing
+    Field in Rural Damascus Governorate (damascene region cluster), Syria (category: night_nature). It is a night-nature,
+    stargazing, or evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: موقع رصد نجوم منخفض التلوث الضوئي في هضبة القلمون العليا.
+  summary_en: Low-light-pollution desert plateau site ideal for constellation observation.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qalamoun_Mountains
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_alp_international_stadium
+  name_ar: ملعب حلب الدولي
+  name_en: Aleppo International Stadium
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.185
+  lon: 37.1178
+  category: stadium_arena
+  activity_type: football_athletics
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Reported fire damage in Dec 2024; verify active structural status and event schedule before
+    visiting.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب حلب الدولي في محافظة Aleppo (النطاق الحلبي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Aleppo International Stadium in Aleppo
+    Governorate (aleppine region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: أكبر ملعب رياضي في سوريا بسعة 53,200 متفرج في حي صلاح الدين/الحمدانية (افتتح 2007).
+  summary_en: Syria's largest stadium (53,200 seats) located near Hamadaniah Sports City in Aleppo.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Aleppo_International_Stadium
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_alp_hamadaniah_stadium
+  name_ar: ملعب الحمدانية الرياضي
+  name_en: Al-Hamadaniah Stadium
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1835
+  lon: 37.111
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify match schedule and active stand openings locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب الحمدانية الرياضي في محافظة Aleppo (النطاق الحلبي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Hamadaniah Stadium in Aleppo Governorate
+    (aleppine region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي بسعة 15,000 متفرج في مدينة الحمدانية الرياضية.
+  summary_en: 15,000-capacity football stadium in southwestern Aleppo.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_alp_ittihad_stadium
+  name_ar: ملعب الاتحاد الحلبي
+  name_en: Al-Ittihad Stadium Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.208
+  lon: 37.129
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Training and friendly matches venue; check club access rules.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب الاتحاد الحلبي في محافظة Aleppo (النطاق الحلبي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Ittihad Stadium Aleppo in Aleppo
+    Governorate (aleppine region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب تدريبات ومباريات ودية لنادي الاتحاد بسعة 20,000 متفرج.
+  summary_en: 20,000-seat historic home training ground of Al-Ittihad SC in Aleppo.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_alp_7_april_stadium
+  name_ar: ملعب 7 نيسان بحلب
+  name_en: 7 April Stadium Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.211
+  lon: 37.152
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Check local match calendars before visiting.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب 7 نيسان بحلب في محافظة Aleppo (النطاق الحلبي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for 7 April Stadium Aleppo in Aleppo Governorate
+    (aleppine region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: أحد أقدم ملاعب كرة القدم في سوريا (افتتح 1948، سعة 12,000 متفرج).
+  summary_en: Historic 12,000-seat municipal football stadium in Aleppo (opened 1948).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_alp_riayet_al_shabab_stadium
+  name_ar: ملعب رعاية الشباب بحلب
+  name_en: Ri'ayet al-Shabab Stadium
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.201
+  lon: 37.141
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Confirm pitch availability locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب رعاية الشباب بحلب في محافظة Aleppo (النطاق الحلبي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Ri''ayet al-Shabab Stadium in Aleppo
+    Governorate (aleppine region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب رياضي بسعة 10,000 متفرج (افتتح 1965).
+  summary_en: 10,000-capacity football ground in Aleppo (opened 1965).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_alp_citadel_ring_run
+  name_ar: مسار الجري الصباحي حول قلعة حلب
+  name_en: Aleppo Citadel Perimeter Morning Run
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1992
+  lon: 37.1625
+  category: running_route
+  activity_type: running
+  setting: urban_heritage
+  difficulty: easy
+  surface_or_terrain: paved_stone
+  distance_km: 2.2
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Run early morning before souq foot traffic peaks.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري الصباحي حول قلعة حلب في محافظة Aleppo (النطاق
+    الحلبي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Aleppo Citadel Perimeter Morning Run
+    in Aleppo Governorate (aleppine region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري دائري مريح حول خندق قلعة حلب والممشى المحيط بها.
+  summary_en: Popular morning jogging loop circling the moat promenade of Aleppo Citadel.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone (/mishwar), OpenStreetMap ODbL
+- id: act_alp_radio_corniche_night
+  name_ar: ممشى كورنيش الإذاعة الليلي
+  name_en: Al-Idha'a Corniche Evening Walk
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.203
+  lon: 37.136
+  category: night_nature
+  activity_type: night_walk
+  setting: urban_viewpoint
+  difficulty: easy
+  surface_or_terrain: paved_promenade
+  distance_km: 2.5
+  lighting_at_night: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Popular family promenade after sunset; note distinct coordinate cross-check with Folder 11 /mishwar
+    id=16.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ممشى كورنيش الإذاعة الليلي في محافظة Aleppo (النطاق الحلبي)
+    بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Idha''a Corniche Evening Walk in
+    Aleppo Governorate (aleppine region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening
+    promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: ممشى مرتفع بإطلالة ليلية شاملة على مدينة حلب.
+  summary_en: Elevated evening walking promenade offering sweeping night views over Aleppo.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone (/mishwar), OpenStreetMap ODbL
+- id: act_alp_maydanki_watersports
+  name_ar: السباحة والتجديف في بحيرة ميدانكي
+  name_en: Maydanki Lake Kayaking & Swimming Cove
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.62
+  lon: 36.875
+  category: swimming_watersports
+  activity_type: kayaking_swimming
+  setting: river_waterfall
+  difficulty: moderate
+  surface_or_terrain: freshwater_lake
+  distance_km: 3.0
+  lighting_at_night: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  safety_uxo_border_advisory: No certified lifeguards; verify local water-safety rules and border-region clearance.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم السباحة والتجديف في بحيرة ميدانكي في محافظة Aleppo (النطاق
+    الحلبي) بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً أو مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Maydanki Lake Kayaking & Swimming Cove
+    in Aleppo Governorate (aleppine region cluster), Syria (category: swimming_watersports). It is a swimming/watersports
+    facility or waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: نقطة سباحة وتجديف صيفية في مياه بحيرة ميدانكي المحاطة بالحراج شمال حلب.
+  summary_en: Freshwater lake area offering informal swimming and kayaking in northern Aleppo.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Maydanki_Lake
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_idb_municipal_stadium
+  name_ar: ملعب إدلب البلدي
+  name_en: Idlib Municipal Stadium
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.932
+  lon: 36.631
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify active field rehabilitation and event schedules locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب إدلب البلدي في محافظة Idlib (النطاق الحلبي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Idlib Municipal Stadium in Idlib Governorate
+    (aleppine region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: الملعب الرئيسي في مدينة إدلب بسعة 7,500 متفرج (افتتح 1985).
+  summary_en: 7,500-capacity municipal football stadium in Idlib (opened 1985).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_idb_idlib_park_run
+  name_ar: مسار الجري في الحديقة العامة بإدلب
+  name_en: Idlib Central Park Jogging Loop
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.929
+  lon: 36.636
+  category: running_route
+  activity_type: running
+  setting: urban_park
+  difficulty: easy
+  surface_or_terrain: paved_path
+  distance_km: 1.8
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Check park lighting hours after sunset.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري في الحديقة العامة بإدلب في محافظة Idlib (النطاق
+    الحلبي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Idlib Central Park Jogging Loop in
+    Idlib Governorate (aleppine region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري ومشي صباحي ومسائي وسط مدينة إدلب.
+  summary_en: Central urban park path favored for morning and sunset jogging in Idlib.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Idlib
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_idb_darkoush_cycle_run
+  name_ar: مسار الدراجات بمحاذاة وادي العاصي في دركوش
+  name_en: Darkoush Valley Cycling Route
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.995
+  lon: 36.396
+  category: cycling_loop
+  activity_type: cycling
+  setting: river_waterfall
+  difficulty: moderate
+  surface_or_terrain: asphalt
+  distance_km: 11.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Narrow valley road; wear visible clothing and mind river-fog mornings.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات بمحاذاة وادي العاصي في دركوش في محافظة Idlib
+    (النطاق الحلبي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Darkoush Valley Cycling Route in Idlib
+    Governorate (aleppine region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor, NOT a retail
+    store, restaurant, or hotel.'
+  summary_ar: مسار دراجات خلاب بين البساتين على ضفاف العاصي قرب دركوش.
+  summary_en: Scenic riverside cycling corridor linking orchards along the Orontes near Darkoush.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Darkush
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_idb_harim_cliff_bouldering
+  name_ar: صخور التسلق الطبيعية في مرتفعات حارم
+  name_en: Harim Limestone Bouldering Outcrops
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.21
+  lon: 36.523
+  category: climbing_bouldering
+  activity_type: bouldering
+  setting: mountain
+  difficulty: moderate
+  surface_or_terrain: limestone
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Unmaintained natural rock; bring crash pads and inspect loose holds carefully.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم صخور التسلق الطبيعية في مرتفعات حارم في محافظة Idlib (النطاق
+    الحلبي) بسوريا، ضمن فئة climbing_bouldering. هذا السجل موقع تسلق صخري طبيعي أو بولدرينغ وليس فندقاً أو منشأة سكنية.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Harim Limestone Bouldering Outcrops
+    in Idlib Governorate (aleppine region cluster), Syria (category: climbing_bouldering). It is an outdoor climbing/bouldering
+    crag or geological site, NOT a hotel or indoor restaurant.'
+  summary_ar: تكوينات صخرية كلسية طبيعية صالحة للتسلق المنخفض (بولدرينغ) قرب حارم.
+  summary_en: Natural limestone boulders on Harim slopes suitable for informal outdoor bouldering.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Harem,_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_idb_barisha_night_sky
+  name_ar: موقع رصد النجوم فوق هضبة باريشا
+  name_en: Barisha Highland Night-Sky Lookout
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.179
+  lon: 36.628
+  category: night_nature
+  activity_type: stargazing
+  setting: mountain
+  difficulty: easy
+  surface_or_terrain: dirt_rock
+  distance_km: 2.0
+  lighting_at_night: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Travel with local companion; avoid crumbling ruin edges at night.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم موقع رصد النجوم فوق هضبة باريشا في محافظة Idlib (النطاق
+    الحلبي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Barisha Highland Night-Sky Lookout
+    in Idlib Governorate (aleppine region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening
+    promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: نقطة مرتفعة وهادئة لرصد النجوم في ريف إدلب الشمالي.
+  summary_en: Quiet limestone ridge offering expansive dark-sky views over northern Idlib.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Dead_Cities
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_lat_sports_city_stadium
+  name_ar: ملعب المدينة الرياضية باللاذقية
+  name_en: Latakia Sports City Stadium
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.561
+  lon: 35.764
+  category: stadium_arena
+  activity_type: football_athletics
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: grass_track
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify renovation status of stands and track access locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب المدينة الرياضية باللاذقية في محافظة Latakia (النطاق
+    الساحلي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Latakia Sports City Stadium in Latakia
+    Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: استاد رئيسي بسعة 45,000 متفرج ضمن مجمع ألعاب البحر المتوسط لعام 1987 على الساحل.
+  summary_en: 45,000-seat flagship Mediterranean coastline stadium opened for the 1987 Mediterranean Games.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia_Sports_City
+  - https://www.archnet.org/sites/549?media_content_id=20435
+  source_attribution: Wikipedia, Archnet
+- id: act_lat_sports_city_pools
+  name_ar: مجمع مسابح المدينة الرياضية الأولمبي باللاذقية
+  name_en: Latakia Sports City Olympic Pools & Diving Complex
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5625
+  lon: 35.7615
+  category: swimming_watersports
+  activity_type: swimming
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: olympic_pool
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Confirm public swim hours and renovation status on-site; no live fees listed.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مجمع مسابح المدينة الرياضية الأولمبي باللاذقية في محافظة
+    Latakia (النطاق الساحلي) بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً
+    أو مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Latakia Sports City Olympic Pools &
+    Diving Complex in Latakia Governorate (coastal region cluster), Syria (category: swimming_watersports). It is a swimming/watersports
+    facility or waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: يضم مسبحاً أولمبياً خارجياً (50×21 م) وحوض غطس ومسبحاً مغطى ومسابح عامة.
+  summary_en: Aquatic complex featuring a 50x21 m outdoor Olympic pool, diving pool, and indoor 25 m pool.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia_Sports_City
+  - https://www.archnet.org/sites/549?media_content_id=20435
+  source_attribution: Wikipedia, Archnet
+- id: act_lat_sports_city_equestrian
+  name_ar: مضمار ونادي الفروسية بالمدينة الرياضية
+  name_en: Latakia Sports City Hippodrome & Equestrian Venue
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5655
+  lon: 35.7605
+  category: equestrian_club
+  activity_type: equestrian
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: hippodrome_track
+  distance_km: 1.3
+  lighting_at_night: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Confirm riding club schedules and event dates directly.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مضمار ونادي الفروسية بالمدينة الرياضية في محافظة Latakia
+    (النطاق الساحلي) بسوريا، ضمن فئة equestrian_club. هذا السجل نادي فروسية ومضمار خيل رياضي وليس فندقاً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Latakia Sports City Hippodrome & Equestrian
+    Venue in Latakia Governorate (coastal region cluster), Syria (category: equestrian_club). It is an equestrian/horseback
+    sports club or riding track, NOT a hotel or restaurant.'
+  summary_ar: مرافق فروسية حديثة تتسع لـ 6,000 متفرج ومضمار سباق بطول 1,266 متراً.
+  summary_en: Modern equestrian stadium (6,000 seats) with a 1,266 m coastal hippodrome track.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia_Sports_City
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_lat_municipal_stadium
+  name_ar: ملعب اللاذقية البلدي
+  name_en: Latakia Municipal Stadium
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5248
+  lon: 35.7865
+  category: stadium_arena
+  activity_type: football
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify matchday access gates locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب اللاذقية البلدي في محافظة Latakia (النطاق الساحلي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Latakia Municipal Stadium in Latakia
+    Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم تاريخي وسط اللاذقية بسعة 28,000 متفرج (معقل تشرين وحطين).
+  summary_en: 28,000-capacity urban football stadium in Latakia (opened 1978).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_lat_jableh_baath_stadium
+  name_ar: ملعب جبلة الرياضي (البعث سابقاً)
+  name_en: Jableh (Al-Baath) Stadium
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.362
+  lon: 35.932
+  category: stadium_arena
+  activity_type: football
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify match scheduling locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب جبلة الرياضي (البعث سابقاً) في محافظة Latakia (النطاق
+    الساحلي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Jableh (Al-Baath) Stadium in Latakia
+    Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم في جبلة بسعة 10,000 متفرج (افتتح 1990).
+  summary_en: 10,000-seat football stadium in coastal Jableh (opened 1990).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_lat_qardaha_stadium
+  name_ar: ملعب القرداحة البلدي
+  name_en: Qardaha Municipal Stadium
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.456
+  lon: 36.058
+  category: stadium_arena
+  activity_type: football
+  setting: mountain
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Confirm pitch accessibility locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب القرداحة البلدي في محافظة Latakia (النطاق الساحلي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Qardaha Municipal Stadium in Latakia
+    Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب محلي في ريف اللاذقية بسعة 13,000 متفرج.
+  summary_en: 13,000-seat regional football stadium in Qardaha.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_lat_west_corniche_run
+  name_ar: مسار الجري والمشي على الكورنيش الغربي باللاذقية
+  name_en: Latakia West Corniche Running Promenade
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.518
+  lon: 35.768
+  category: running_route
+  activity_type: running
+  setting: coastal
+  difficulty: easy
+  surface_or_terrain: paved_seafront
+  distance_km: 4.5
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Breezy seaside path; watch wet spray on stormy winter days.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري والمشي على الكورنيش الغربي باللاذقية في محافظة
+    Latakia (النطاق الساحلي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Latakia West Corniche Running Promenade
+    in Latakia Governorate (coastal region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: أجمل مسار جري بحري مسائي وصباحي على واجهة اللاذقية المتوسطية.
+  summary_en: Popular paved seafront jogging and walking promenade in Latakia.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://lattakia.net/en/blog/latakia-neighborhoods-guide
+  source_attribution: Lattakia.net, OpenStreetMap ODbL
+- id: act_lat_october16_kayaking
+  name_ar: التجديف والكاياك في بحيرة 16 تشرين
+  name_en: October 16 Lake Kayaking Zone
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.653
+  lon: 35.956
+  category: swimming_watersports
+  activity_type: kayaking
+  setting: river_waterfall
+  difficulty: moderate
+  surface_or_terrain: freshwater_lake
+  distance_km: 4.0
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Bring personal PFD/lifejacket; no certified rescue station guaranteed.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم التجديف والكاياك في بحيرة 16 تشرين في محافظة Latakia (النطاق
+    الساحلي) بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً أو مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for October 16 Lake Kayaking Zone in Latakia
+    Governorate (coastal region cluster), Syria (category: swimming_watersports). It is a swimming/watersports facility or
+    waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: موقع مناسب لرياضة الكاياك والتجديف الهادئ بين الغابات المحيطة بالبحيرة.
+  summary_en: Calm forested reservoir suited for recreational kayaking and paddle trips.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.safaraq.com/en/syria/blog/nature-in-syria
+  source_attribution: Safaraq, OpenStreetMap ODbL
+- id: act_lat_coast_road_cycle
+  name_ar: مسار الدراجات الساحلي بين اللاذقية والشاطئ الأزرق
+  name_en: Latakia to Blue Beach Coastal Cycling Loop
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.552
+  lon: 35.761
+  category: cycling_loop
+  activity_type: cycling
+  setting: coastal
+  difficulty: easy
+  surface_or_terrain: asphalt
+  distance_km: 15.0
+  lighting_at_night: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Heavy summer beach traffic; ride at dawn with rear bike lights.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات الساحلي بين اللاذقية والشاطئ الأزرق في محافظة
+    Latakia (النطاق الساحلي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Latakia to Blue Beach Coastal Cycling
+    Loop in Latakia Governorate (coastal region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor,
+    NOT a retail store, restaurant, or hotel.'
+  summary_ar: مسار دراجات ساحلي مستوٍ بمحاذاة البحر ومجمع المدينة الرياضية.
+  summary_en: Flat coastal cycling corridor linking central Latakia with the northern beach belt.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.syriatravel.org/coast/
+  source_attribution: SyriaTravel, OpenStreetMap ODbL
+- id: act_lat_wadi_qandil_biolum_check
+  name_ar: ممشى شاطئ وادي قنديل الليلي (تحقق موسمي للضياء الحيوي)
+  name_en: Wadi Qandil Night Beach Walk & Bioluminescence Check
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.7245
+  lon: 35.8465
+  category: night_nature
+  activity_type: bioluminescence_night_walk
+  setting: coastal
+  difficulty: easy
+  surface_or_terrain: sand_pebble
+  distance_km: 2.0
+  lighting_at_night: false
+  season_months:
+  - 6
+  - 7
+  - 8
+  - 9
+  safety_uxo_border_advisory: Seasonal algal bioluminescence is rare and weather-dependent—marked needs_field_check; never
+    guarantee sightings. Carry red flashlight.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ممشى شاطئ وادي قنديل الليلي (تحقق موسمي للضياء الحيوي)
+    في محافظة Latakia (النطاق الساحلي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس
+    ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Wadi Qandil Night Beach Walk & Bioluminescence
+    Check in Latakia Governorate (coastal region cluster), Syria (category: night_nature). It is a night-nature, stargazing,
+    or evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: شاطئ مظلم نسبياً مثالي للمشي الليلي على الرمل ومراقبة النجوم واحتمال رصد الضياء الحيوي صيفاً.
+  summary_en: Dark coastal cove for quiet night walks, stargazing, and unguaranteed seasonal bioluminescence checks.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.syriatravel.org/coast/
+  source_attribution: SyriaTravel, OpenStreetMap ODbL
+- id: act_trt_bassel_stadium
+  name_ar: ملعب طرطوس الرياضي (باسل الأسد سابقاً)
+  name_en: Tartus Central Stadium (formerly Bassel al-Assad)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.892
+  lon: 35.893
+  category: stadium_arena
+  activity_type: football
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify naming/signage updates and match calendars locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب طرطوس الرياضي (باسل الأسد سابقاً) في محافظة Tartus
+    (النطاق الساحلي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tartus Central Stadium (formerly Bassel
+    al-Assad) in Tartus Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena
+    venue, NOT a restaurant, café, or hotel.'
+  summary_ar: الملعب الرئيسي في طرطوس بسعة 10,000 متفرج (معقل نادي الساحل).
+  summary_en: 10,000-capacity coastal football stadium in Tartus (opened 1993).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_trt_baniyas_stadium
+  name_ar: ملعب بانياس البلدي
+  name_en: Baniyas Municipal Stadium
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.182
+  lon: 35.948
+  category: stadium_arena
+  activity_type: football
+  setting: coastal
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Check local league schedule.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب بانياس البلدي في محافظة Tartus (النطاق الساحلي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Baniyas Municipal Stadium in Tartus
+    Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم ساحلي بسعة 15,000 متفرج في بانياس (افتتح 2011).
+  summary_en: 15,000-seat football stadium in Baniyas (opened 2011).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_trt_corniche_run
+  name_ar: مسار الجري على كورنيش طرطوس البحري
+  name_en: Tartus Seafront Corniche Running Track
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.888
+  lon: 35.876
+  category: running_route
+  activity_type: running
+  setting: coastal
+  difficulty: easy
+  surface_or_terrain: paved_seafront
+  distance_km: 3.8
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Popular evening promenade; avoid crowding during summer nights.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري على كورنيش طرطوس البحري في محافظة Tartus (النطاق
+    الساحلي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tartus Seafront Corniche Running Track
+    in Tartus Governorate (coastal region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار بحري مستوٍ ومضاء للجري والمشي مقابل جزيرة أرواد.
+  summary_en: Flat, lit seafront jogging route looking directly out toward Arwad Island.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.upclosesyria.com/en/cities/tartous
+  source_attribution: UpClose Syria, OpenStreetMap ODbL
+- id: act_trt_arwad_swimming_watersports
+  name_ar: نقطة السباحة والرياضات المائية في ساحل أرواد
+  name_en: Arwad Island Watersports & Swimming Zone
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8555
+  lon: 35.8565
+  category: swimming_watersports
+  activity_type: swimming_snorkeling
+  setting: coastal
+  difficulty: moderate
+  surface_or_terrain: rocky_sea
+  distance_km: 1.5
+  lighting_at_night: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Check boat-lane traffic carefully before entering open water.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم نقطة السباحة والرياضات المائية في ساحل أرواد في محافظة
+    Tartus (النطاق الساحلي) بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً أو
+    مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Arwad Island Watersports & Swimming
+    Zone in Tartus Governorate (coastal region cluster), Syria (category: swimming_watersports). It is a swimming/watersports
+    facility or waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: محيط بحري صافٍ مناسب للسباحة والغوص السطحي (سنوركلينغ) قرب أرواد.
+  summary_en: Clear Mediterranean water surrounding Arwad Island suitable for swimming and snorkeling.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Arwad
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_trt_safita_cycle_climb
+  name_ar: مسار الدراجات الجبلي من طرطوس إلى صافيتا
+  name_en: Tartus to Safita Coastal-Hill Cycling Climb
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.855
+  lon: 36.02
+  category: cycling_loop
+  activity_type: cycling
+  setting: mountain
+  difficulty: challenging
+  surface_or_terrain: asphalt
+  distance_km: 26.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Sustained climbing gradient and shared mountain traffic.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات الجبلي من طرطوس إلى صافيتا في محافظة Tartus
+    (النطاق الساحلي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tartus to Safita Coastal-Hill Cycling
+    Climb in Tartus Governorate (coastal region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor,
+    NOT a retail store, restaurant, or hotel.'
+  summary_ar: مسار دراجات تدريبي صاعد يربط الساحل بتلال صافيتا.
+  summary_en: Challenging hill-climb cycling route rising from Tartus coast to Safita ridge.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Safita
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_trt_qadmus_rock_climb
+  name_ar: جروف التسلق الصخري حول القدموس
+  name_en: Al-Qadmus Limestone Rock Climbing Crags
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.102
+  lon: 36.168
+  category: climbing_bouldering
+  activity_type: climbing
+  setting: mountain
+  difficulty: challenging
+  surface_or_terrain: limestone
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Bring personal anchors/ropes; no permanently maintained bolts verified.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جروف التسلق الصخري حول القدموس في محافظة Tartus (النطاق
+    الساحلي) بسوريا، ضمن فئة climbing_bouldering. هذا السجل موقع تسلق صخري طبيعي أو بولدرينغ وليس فندقاً أو منشأة سكنية.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Qadmus Limestone Rock Climbing Crags
+    in Tartus Governorate (coastal region cluster), Syria (category: climbing_bouldering). It is an outdoor climbing/bouldering
+    crag or geological site, NOT a hotel or indoor restaurant.'
+  summary_ar: منحدرات كلسية جبلية لهواة التسلق الصخري برفقة دليل محلي.
+  summary_en: Steep coastal-range limestone crags for experienced, self-reliant climbers.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://mysimsem.com/hiking-camping-al-qadmus-wadi-al-jamajem-syria/
+  source_attribution: Simsem, OpenStreetMap ODbL
+- id: act_trt_corniche_night_walk
+  name_ar: جولة المشي الليلي على الكورنيش البحري بطرطوس
+  name_en: Tartus Evening Breeze & Pier Night Walk
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8895
+  lon: 35.8755
+  category: night_nature
+  activity_type: night_walk
+  setting: coastal
+  difficulty: easy
+  surface_or_terrain: paved_promenade
+  distance_km: 2.5
+  lighting_at_night: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Stay behind seawall barriers during windy swells.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جولة المشي الليلي على الكورنيش البحري بطرطوس في محافظة
+    Tartus (النطاق الساحلي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو
+    مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tartus Evening Breeze & Pier Night
+    Walk in Tartus Governorate (coastal region cluster), Syria (category: night_nature). It is a night-nature, stargazing,
+    or evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: نزهة مسائية هادئة على ضفاف المتوسط لمشاهدة أضواء أرواد والسماء الساحلية.
+  summary_en: Peaceful night-time waterfront walk facing Arwad Island lights.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.upclosesyria.com/en/cities/tartous
+  source_attribution: UpClose Syria, OpenStreetMap ODbL
+- id: act_hms_khalid_stadium
+  name_ar: ملعب خالد بن الوليد بحمص
+  name_en: Khalid ibn al-Walid Stadium
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7297
+  lon: 36.698
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify active match schedules and gate access locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب خالد بن الوليد بحمص في محافظة Homs (النطاق الأوسط)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Khalid ibn al-Walid Stadium in Homs
+    Governorate (central region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ثالث أكبر ملعب في سوريا بسعة 32,000 متفرج (معقل الكرامة والوثبة).
+  summary_en: Syria's third-largest football stadium (32,000 seats, opened 1960).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid_Stadium
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hms_baba_amr_stadium
+  name_ar: ملعب حمص (بابا عمرو الرياضي)
+  name_en: Homs Baba Amr Stadium
+  governorate: Homs
+  region_cluster: central
+  lat: 34.715
+  lon: 36.691
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify structural/operational readiness before scheduling visits.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب حمص (بابا عمرو الرياضي) في محافظة Homs (النطاق الأوسط)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Homs Baba Amr Stadium in Homs Governorate
+    (central region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب كرة قدم كبير بسعة 25,000 متفرج جنوب غرب حمص.
+  summary_en: 25,000-capacity football stadium in Homs (opened 2000).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hms_palmyra_stadium
+  name_ar: ملعب تدمر البلدي
+  name_en: Palmyra Municipal Stadium
+  governorate: Homs
+  region_cluster: central
+  lat: 34.56
+  lon: 38.268
+  category: stadium_arena
+  activity_type: football
+  setting: desert
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Verify field condition locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب تدمر البلدي في محافظة Homs (النطاق الأوسط) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Palmyra Municipal Stadium in Homs Governorate
+    (central region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب محلي بسعة 2,000 متفرج في مدينة تدمر.
+  summary_en: 2,000-seat municipal football field serving Tadmur SC.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hms_al_waer_corniche_run
+  name_ar: مسار الجري في كورنيش الوعر بحمص
+  name_en: Al-Waer Park & Corniche Running Route
+  governorate: Homs
+  region_cluster: central
+  lat: 34.739
+  lon: 36.674
+  category: running_route
+  activity_type: running
+  setting: urban_park
+  difficulty: easy
+  surface_or_terrain: paved_sidewalk
+  distance_km: 3.5
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Stay on lit pedestrian pavements in the evening.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري في كورنيش الوعر بحمص في محافظة Homs (النطاق
+    الأوسط) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Waer Park & Corniche Running Route
+    in Homs Governorate (central region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري ومشي صباحي ومسائي شهير في حي الوعر غرب حمص.
+  summary_en: Popular neighborhood jogging route along the Al-Waer western promenade.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://syrian.zone/mishwar
+  source_attribution: syrian.zone (/mishwar), OpenStreetMap ODbL
+- id: act_hms_qattina_lake_cycle
+  name_ar: مسار الدراجات بمحاذاة بحيرة قطينة
+  name_en: Lake Qattina Flat Cycling Corridor
+  governorate: Homs
+  region_cluster: central
+  lat: 34.652
+  lon: 36.605
+  category: cycling_loop
+  activity_type: cycling
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: asphalt
+  distance_km: 16.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Windy open flats along the dam crest; check road traffic.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات بمحاذاة بحيرة قطينة في محافظة Homs (النطاق
+    الأوسط) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Lake Qattina Flat Cycling Corridor
+    in Homs Governorate (central region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor,
+    NOT a retail store, restaurant, or hotel.'
+  summary_ar: مسار دراجات مفتوح ومستوٍ قرب سد وبحيرة قطينة جنوب غرب حمص.
+  summary_en: Open, flat road cycling corridor skirting Lake Homs (Qattina).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Lake_Homs
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hms_wadi_nasara_horse
+  name_ar: مسار ونادي فروسية وادي النصارى
+  name_en: Wadi al-Nasara Equestrian Trail Center
+  governorate: Homs
+  region_cluster: central
+  lat: 34.758
+  lon: 36.278
+  category: equestrian_club
+  activity_type: equestrian
+  setting: countryside
+  difficulty: moderate
+  surface_or_terrain: dirt_arena
+  distance_km: 5.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Confirm active private stable operators and ride times on-site.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار ونادي فروسية وادي النصارى في محافظة Homs (النطاق
+    الأوسط) بسوريا، ضمن فئة equestrian_club. هذا السجل نادي فروسية ومضمار خيل رياضي وليس فندقاً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Wadi al-Nasara Equestrian Trail Center
+    in Homs Governorate (central region cluster), Syria (category: equestrian_club). It is an equestrian/horseback sports
+    club or riding track, NOT a hotel or restaurant.'
+  summary_ar: أنشطة ركوب خيل موسمية في تلال وادي النصارى الخضراء.
+  summary_en: Rural horseback riding excursions across Wadi al-Nasara foothills.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://bytnaa.com/en/blog/syria-mountain-summer-escapes
+  source_attribution: Bytnaa, OpenStreetMap ODbL
+- id: act_hms_palmyra_stargaze_night
+  name_ar: جولة رصد النجوم فوق بادية تدمر
+  name_en: Palmyra Desert Dark-Sky Observation Spot
+  governorate: Homs
+  region_cluster: central
+  lat: 34.53
+  lon: 38.3
+  category: night_nature
+  activity_type: stargazing
+  setting: desert
+  difficulty: easy
+  surface_or_terrain: desert_hardpan
+  distance_km: 2.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: UXO/security escort required outside town perimeter.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جولة رصد النجوم فوق بادية تدمر في محافظة Homs (النطاق
+    الأوسط) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Palmyra Desert Dark-Sky Observation
+    Spot in Homs Governorate (central region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or
+    evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: واحدة من أنقى السماوات الليلية في سوريا لرصد درب التبانة.
+  summary_en: Exceptionally dark steppe skies offering crisp Milky Way visibility with local escort.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.internationalparks.org/syria/Al-Talila
+  source_attribution: International Parks, OpenStreetMap ODbL
+- id: act_hma_municipal_stadium
+  name_ar: ملعب حماة البلدي
+  name_en: Hama Municipal Stadium
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1305
+  lon: 36.7485
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify match schedule and ticketing locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب حماة البلدي في محافظة Hama (النطاق الأوسط) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Hama Municipal Stadium in Hama Governorate
+    (central region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي بسعة 22,000 متفرج في حماة (معقل الطليعة والنواعير).
+  summary_en: 22,000-capacity football stadium in Hama (opened 1958).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hma_artificial_stadium
+  name_ar: ملعب حماة الصناعي
+  name_en: Hama Artificial Turf Stadium
+  governorate: Hama
+  region_cluster: central
+  lat: 35.134
+  lon: 36.742
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: artificial_turf
+  distance_km: null
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Check local club training schedule.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب حماة الصناعي في محافظة Hama (النطاق الأوسط) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Hama Artificial Turf Stadium in Hama
+    Governorate (central region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب بعشب صناعي بسعة 1,100 متفرج في حماة (افتتح 2007).
+  summary_en: 1,100-seat artificial-turf pitch in Hama (opened 2007).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hma_orontes_norias_run
+  name_ar: مسار الجري الصباحي قرب نواعير العاصي
+  name_en: Hama Norias Riverside Running Loop
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1345
+  lon: 36.754
+  category: running_route
+  activity_type: running
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: paved_path
+  distance_km: 3.2
+  lighting_at_night: true
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Slippery flagstones near water splash zones.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري الصباحي قرب نواعير العاصي في محافظة Hama (النطاق
+    الأوسط) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Hama Norias Riverside Running Loop
+    in Hama Governorate (central region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري ومشي صباحي لطيف بمحاذاة النهر وحدائق النواعير.
+  summary_en: Shaded riverside jogging loop passing Hama's historic wooden norias.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Norias_of_Hama
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hma_ghab_plain_cycle
+  name_ar: مسار الدراجات في سهل الغاب
+  name_en: Al-Ghab Flat Farmland Cycling Route
+  governorate: Hama
+  region_cluster: central
+  lat: 35.575
+  lon: 36.345
+  category: cycling_loop
+  activity_type: cycling
+  setting: countryside
+  difficulty: easy
+  surface_or_terrain: asphalt
+  distance_km: 18.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Avoid peak agricultural tractor traffic and summer heat.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات في سهل الغاب في محافظة Hama (النطاق الأوسط)
+    بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Ghab Flat Farmland Cycling Route
+    in Hama Governorate (central region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor,
+    NOT a retail store, restaurant, or hotel.'
+  summary_ar: مسار دراجات مستوٍ بالكامل عبر أراضي سهل الغاب الخصبة.
+  summary_en: Long, flat cycling route threading through Al-Ghab's agricultural basin.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ghab_plain
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hma_orontes_night_walk
+  name_ar: نزهة المساء قرب نواعير حماة المضاءة
+  name_en: Illuminated Norias Evening Walk
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1355
+  lon: 36.7535
+  category: night_nature
+  activity_type: night_walk
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: paved_park
+  distance_km: 2.0
+  lighting_at_night: true
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Stay behind riverside railings at night.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم نزهة المساء قرب نواعير حماة المضاءة في محافظة Hama (النطاق
+    الأوسط) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Illuminated Norias Evening Walk in
+    Hama Governorate (central region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening
+    promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: جولة مشي مسائية على صوت مياه النواعير والنسيم الرطب.
+  summary_en: Evening riverside walk pairing ambient river sounds with illuminated waterwheels.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Norias_of_Hama
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dra_sports_stadium
+  name_ar: ملعب درعا الرياضي (باسل الأسد سابقاً)
+  name_en: Daraa Central Stadium
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.625
+  lon: 36.105
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify active field condition and signage updates locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب درعا الرياضي (باسل الأسد سابقاً) في محافظة Daraa
+    (النطاق الجنوبي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Daraa Central Stadium in Daraa Governorate
+    (southern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي بسعة 18,000 متفرج في درعا (افتتح 1998).
+  summary_en: 18,000-capacity football stadium in Daraa (opened 1998).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dra_municipal_stadium
+  name_ar: ملعب درعا البلدي
+  name_en: Daraa Municipal Stadium
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.621
+  lon: 36.101
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Confirm active access rules locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب درعا البلدي في محافظة Daraa (النطاق الجنوبي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Daraa Municipal Stadium in Daraa Governorate
+    (southern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب بلدي قديم بسعة 3,000 متفرج في درعا (افتتح 1958).
+  summary_en: Historic 3,000-seat municipal football stadium in Daraa (opened 1958).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dra_muzayrib_run
+  name_ar: مسار الجري الصباحي قرب بحيرة مزيريب
+  name_en: Muzayrib Lake Morning Jogging Loop
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.712
+  lon: 36.02
+  category: running_route
+  activity_type: running
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: dirt_paved
+  distance_km: 2.8
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Verify shoreline footing after winter rain.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري الصباحي قرب بحيرة مزيريب في محافظة Daraa (النطاق
+    الجنوبي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Muzayrib Lake Morning Jogging Loop
+    in Daraa Governorate (southern region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري هادئ بمحاذاة ضفاف بحيرة مزيريب.
+  summary_en: Peaceful morning lakeside running path in western Daraa.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Muzayrib
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dra_hauran_cycle
+  name_ar: مسار الدراجات في سهل حوران نحو بصرى
+  name_en: Hauran Plain Cycling Corridor (Daraa–Bosra side roads)
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.565
+  lon: 36.31
+  category: cycling_loop
+  activity_type: cycling
+  setting: countryside
+  difficulty: moderate
+  surface_or_terrain: asphalt
+  distance_km: 20.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Check regional road safety and avoid unlit rural highways.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات في سهل حوران نحو بصرى في محافظة Daraa (النطاق
+    الجنوبي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Hauran Plain Cycling Corridor (Daraa–Bosra
+    side roads) in Daraa Governorate (southern region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor,
+    NOT a retail store, restaurant, or hotel.'
+  summary_ar: مسار دراجات عبر القرى البازلتية وسهول حوران المفتوحة.
+  summary_en: Rolling agricultural cycling corridor across the basalt plains of Hauran.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dra_yarmouk_night_sky
+  name_ar: موقع رصد النجوم المطل على وادي اليرموك
+  name_en: Yarmouk Rim Evening Stargazing Point
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.728
+  lon: 35.91
+  category: night_nature
+  activity_type: stargazing
+  setting: countryside
+  difficulty: easy
+  surface_or_terrain: dirt_rock
+  distance_km: 1.5
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'BORDER ADVISORY: Do not descend toward border valley after dark.'
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم موقع رصد النجوم المطل على وادي اليرموك في محافظة Daraa
+    (النطاق الجنوبي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Yarmouk Rim Evening Stargazing Point
+    in Daraa Governorate (southern region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening
+    promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: نقطة رصد نجوم مرتفعة بعيدة نسبياً عن إنارة المدينة.
+  summary_en: Elevated basalt lookout above the Yarmouk rim for clear-sky stargazing.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Yarmouk_River
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_swd_central_stadium
+  name_ar: ملعب السويداء الرياضي
+  name_en: As-Suwayda Central Stadium
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.709
+  lon: 36.561
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify active maintenance and signage updates locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب السويداء الرياضي في محافظة As-Suwayda (النطاق الجنوبي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for As-Suwayda Central Stadium in As-Suwayda
+    Governorate (southern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم كبير بسعة 18,000 متفرج في السويداء (افتتح 2013).
+  summary_en: 18,000-capacity football stadium in As-Suwayda (opened 2013).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_swd_municipal_stadium
+  name_ar: ملعب السويداء البلدي
+  name_en: As-Suwayda Municipal Stadium
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.712
+  lon: 36.568
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Confirm club scheduling locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب السويداء البلدي في محافظة As-Suwayda (النطاق الجنوبي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for As-Suwayda Municipal Stadium in As-Suwayda
+    Governorate (southern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب محلي بسعة 5,000 متفرج (معقل نادي العربي).
+  summary_en: 5,000-seat municipal football ground serving Al-Arabi SC.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_swd_shahba_bouldering
+  name_ar: صخور البازلت للتسلق في اللجاة وشهبا
+  name_en: Lajat–Shahba Basalt Bouldering Zone
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.872
+  lon: 36.615
+  category: climbing_bouldering
+  activity_type: bouldering
+  setting: desert
+  difficulty: moderate
+  surface_or_terrain: basalt
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Sharp volcanic basalt—use thick tape/crash pads and sturdy shoes.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم صخور البازلت للتسلق في اللجاة وشهبا في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، ضمن فئة climbing_bouldering. هذا السجل موقع تسلق صخري طبيعي أو بولدرينغ وليس فندقاً أو منشأة
+    سكنية.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Lajat–Shahba Basalt Bouldering Zone
+    in As-Suwayda Governorate (southern region cluster), Syria (category: climbing_bouldering). It is an outdoor climbing/bouldering
+    crag or geological site, NOT a hotel or indoor restaurant.'
+  summary_ar: تكوينات بازلتية فريدة جنوب سوريا لهواة التسلق المنخفض (بولدرينغ).
+  summary_en: Distinctive black volcanic basalt boulders suited for outdoor bouldering.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://www.unesco.org/en/mab/lajat
+  source_attribution: UNESCO MAB, OpenStreetMap ODbL
+- id: act_swd_qanawat_run_loop
+  name_ar: مسار الجري الصباحي في تلال قنوات
+  name_en: Qanawat Highland Running Route
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.754
+  lon: 36.62
+  category: running_route
+  activity_type: running
+  setting: mountain
+  difficulty: moderate
+  surface_or_terrain: asphalt_dirt
+  distance_km: 5.5
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  safety_uxo_border_advisory: Check regional road conditions prior to travel.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري الصباحي في تلال قنوات في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Qanawat Highland Running Route in As-Suwayda
+    Governorate (southern region cluster), Syria (category: running_route). It is an outdoor running/jogging route, NOT a
+    restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري جبلي بارد الهواء على ارتفاع 1,200 م.
+  summary_en: Cool highland running road winding through oak groves around Qanawat.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qanawat
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_swd_harra_stargazing
+  name_ar: نقطة رصد النجوم في حرة السويداء الشرقية
+  name_en: Eastern Jabal al-Arab Dark-Sky Point
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.81
+  lon: 36.91
+  category: night_nature
+  activity_type: stargazing
+  setting: desert
+  difficulty: easy
+  surface_or_terrain: basalt_gravel
+  distance_km: 2.0
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Remote region; travel with local escort and extra water.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم نقطة رصد النجوم في حرة السويداء الشرقية في محافظة As-Suwayda
+    (النطاق الجنوبي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Eastern Jabal al-Arab Dark-Sky Point
+    in As-Suwayda Governorate (southern region cluster), Syria (category: night_nature). It is a night-nature, stargazing,
+    or evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: سماء مظلمة جداً شرق جبل العرب مثالية للتصوير الفلكي.
+  summary_en: Dark desert horizon east of Jabal al-Arab suited for astrophotography.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_Desert
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_qun_madinat_salam_run
+  name_ar: مسار الجري في حديقة مدينة السلام
+  name_en: Madinat al-Salam Morning Jogging Path
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1755
+  lon: 35.8625
+  category: running_route
+  activity_type: running
+  setting: countryside
+  difficulty: easy
+  surface_or_terrain: paved_path
+  distance_km: 2.5
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'BORDER ADVISORY: Stay strictly within town boundaries; no off-trail wandering westward.'
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري في حديقة مدينة السلام في محافظة Quneitra (النطاق
+    الجنوبي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Madinat al-Salam Morning Jogging Path
+    in Quneitra Governorate (southern region cluster), Syria (category: running_route). It is an outdoor running/jogging route,
+    NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري محلي هادئ على أطراف مدينة السلام.
+  summary_en: Local jogging path along the public park edge of Madinat al-Salam.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Madinat_al-Salam_(Syria)
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_qun_khan_arnabeh_pitch
+  name_ar: ملعب خان أرنبة الرياضي المحلي
+  name_en: Khan Arnabeh Community Sports Pitch
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.189
+  lon: 35.886
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: artificial_turf
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Community-level field; verify access locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب خان أرنبة الرياضي المحلي في محافظة Quneitra (النطاق
+    الجنوبي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Khan Arnabeh Community Sports Pitch
+    in Quneitra Governorate (southern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue,
+    NOT a restaurant, café, or hotel.'
+  summary_ar: ملعب رياضي مجتمعي محلي في خان أرنبة.
+  summary_en: Local community football pitch serving Khan Arnabeh.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Arnabah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_qun_plateau_night_walk
+  name_ar: نزهة المساء ورصد النجوم في خان أرنبة
+  name_en: Khan Arnabeh Evening Sky Walk
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1885
+  lon: 35.888
+  category: night_nature
+  activity_type: night_walk
+  setting: mountain
+  difficulty: easy
+  surface_or_terrain: paved_road
+  distance_km: 1.8
+  lighting_at_night: true
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  safety_uxo_border_advisory: Strict buffer-zone awareness required; stay on lit town lanes.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم نزهة المساء ورصد النجوم في خان أرنبة في محافظة Quneitra
+    (النطاق الجنوبي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Khan Arnabeh Evening Sky Walk in Quneitra
+    Governorate (southern region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening promenade
+    spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: أجواء مسائية باردة وإطلالة سماء صافية شرق الهضبة.
+  summary_en: Cool evening walking stretch under clear highland skies.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Arnabah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dez_municipal_stadium
+  name_ar: ملعب دير الزور البلدي
+  name_en: Deir ez-Zor Municipal Stadium
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.335
+  lon: 40.145
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify active pitch condition and match schedules locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب دير الزور البلدي في محافظة Deir ez-Zor (النطاق الشرقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Deir ez-Zor Municipal Stadium in Deir
+    ez-Zor Governorate (eastern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT
+    a restaurant, café, or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي بسعة 13,000 متفرج في دير الزور (معقل الفتوة واليقظة، افتتح 1960).
+  summary_en: 13,000-capacity municipal football stadium in Deir ez-Zor (opened 1960).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dez_euphrates_corniche_run
+  name_ar: مسار الجري على كورنيش الفرات بدير الزور
+  name_en: Deir ez-Zor Euphrates Corniche Run
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3435
+  lon: 40.1475
+  category: running_route
+  activity_type: running
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: paved_riverfront
+  distance_km: 3.5
+  lighting_at_night: true
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Check flood alerts when Euphrates Dam discharge rises.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري على كورنيش الفرات بدير الزور في محافظة Deir
+    ez-Zor (النطاق الشرقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Deir ez-Zor Euphrates Corniche Run
+    in Deir ez-Zor Governorate (eastern region cluster), Syria (category: running_route). It is an outdoor running/jogging
+    route, NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري ومشي صباحي ومسائي يطل على نهر الفرات.
+  summary_en: Paved riverfront running stretch overlooking the Euphrates at Deir ez-Zor.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dez_euphrates_kayak_check
+  name_ar: رياضة التجديف الموسمية في نهر الفرات
+  name_en: Euphrates River Flatwater Paddling Zone
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.345
+  lon: 40.151
+  category: swimming_watersports
+  activity_type: kayaking
+  setting: river_waterfall
+  difficulty: moderate
+  surface_or_terrain: river_water
+  distance_km: 3.0
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: 'CRITICAL FLOOD/CURRENT ADVISORY: Never launch during Ministry flood warnings or strong currents.'
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم رياضة التجديف الموسمية في نهر الفرات في محافظة Deir ez-Zor
+    (النطاق الشرقي) بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً أو مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Euphrates River Flatwater Paddling
+    Zone in Deir ez-Zor Governorate (eastern region cluster), Syria (category: swimming_watersports). It is a swimming/watersports
+    facility or waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: منطقة مائية لممارسة التجديف الهادئ في مواسم انخفاض الجريان فقط.
+  summary_en: Seasonal flatwater paddling stretch—strictly off-limits during high-discharge alerts.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://aa.com.tr/en/middle-east/syria-asks-raqqa-deir-ez-zor-residents-to-move-to-safety-due-to-possible-flooding-in-euphrates-river/3948321
+  source_attribution: Anadolu Agency flood advisory, OpenStreetMap ODbL
+- id: act_dez_badia_horseback
+  name_ar: مسار الفروسية في سهوب دير الزور
+  name_en: Deir ez-Zor River-Bluff Horseback Ride
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.32
+  lon: 40.18
+  category: equestrian_club
+  activity_type: equestrian
+  setting: desert
+  difficulty: moderate
+  surface_or_terrain: dirt_steppe
+  distance_km: 6.0
+  lighting_at_night: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 10
+  - 11
+  safety_uxo_border_advisory: Guided local rides only; avoid afternoon desert heat.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الفروسية في سهوب دير الزور في محافظة Deir ez-Zor
+    (النطاق الشرقي) بسوريا، ضمن فئة equestrian_club. هذا السجل نادي فروسية ومضمار خيل رياضي وليس فندقاً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Deir ez-Zor River-Bluff Horseback Ride
+    in Deir ez-Zor Governorate (eastern region cluster), Syria (category: equestrian_club). It is an equestrian/horseback
+    sports club or riding track, NOT a hotel or restaurant.'
+  summary_ar: تجارب ركوب خيل عربية أصيلة على أطراف البادية الشرقية.
+  summary_en: Guided horseback rides rooted in Euphrates valley equestrian tradition.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor_Governorate
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dez_river_night_walk
+  name_ar: جولة المشي الليلي على ضفاف الفرات
+  name_en: Euphrates Evening River Breeze Walk
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3442
+  lon: 40.149
+  category: night_nature
+  activity_type: night_walk
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: paved_promenade
+  distance_km: 2.2
+  lighting_at_night: true
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Stay back from unrailed flooded embankments.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم جولة المشي الليلي على ضفاف الفرات في محافظة Deir ez-Zor
+    (النطاق الشرقي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Euphrates Evening River Breeze Walk
+    in Deir ez-Zor Governorate (eastern region cluster), Syria (category: night_nature). It is a night-nature, stargazing,
+    or evening promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: نزهة مسائية هادئة بمحاذاة النهر بعد انحسار حرارة النهار.
+  summary_en: Relaxed evening riverside walk after desert daytime heat subsides.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_raq_municipal_stadium
+  name_ar: ملعب الرقة البلدي
+  name_en: Raqqa Municipal Stadium
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.953
+  lon: 39.006
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify pitch condition and active events locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب الرقة البلدي في محافظة Raqqa (النطاق الشرقي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Raqqa Municipal Stadium in Raqqa Governorate
+    (eastern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant, café,
+    or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي بسعة 20,000 متفرج في الرقة (معقل الفرات والشباب، افتتح 2006).
+  summary_en: 20,000-capacity municipal football stadium in Raqqa (opened 2006).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_raq_tabqa_lake_swim
+  name_ar: السباحة والتجديف في بحيرة الطبقة (الأسد)
+  name_en: Lake Assad (Tabqa) Freshwater Recreation Zone
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.849
+  lon: 38.518
+  category: swimming_watersports
+  activity_type: swimming_kayaking
+  setting: river_waterfall
+  difficulty: moderate
+  surface_or_terrain: freshwater_lake
+  distance_km: 2.5
+  lighting_at_night: false
+  season_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  safety_uxo_border_advisory: No certified lifeguards; stay far clear of dam spillways and intake zones.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم السباحة والتجديف في بحيرة الطبقة (الأسد) في محافظة Raqqa
+    (النطاق الشرقي) بسوريا، ضمن فئة swimming_watersports. هذا السجل مسبح أو موقع سباحة ورياضات مائية وليس مطعماً أو مقهى.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Lake Assad (Tabqa) Freshwater Recreation
+    Zone in Raqqa Governorate (eastern region cluster), Syria (category: swimming_watersports). It is a swimming/watersports
+    facility or waterfront zone, NOT a restaurant or hotel.'
+  summary_ar: منطقة مائية صيفية للسباحة الهادئة والتجديف قرب شاطئ الطبقة.
+  summary_en: Freshwater shoreline zone along Lake Assad used for informal summer swimming and paddling.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Lake_Assad
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_raq_raqqa_riverfront_run
+  name_ar: مسار الجري على كورنيش الرقة النهري
+  name_en: Raqqa Euphrates Riverfront Running Path
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.941
+  lon: 39.009
+  category: running_route
+  activity_type: running
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: paved_path
+  distance_km: 3.4
+  lighting_at_night: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Check flood alerts before using low riverside paths.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري على كورنيش الرقة النهري في محافظة Raqqa (النطاق
+    الشرقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Raqqa Euphrates Riverfront Running
+    Path in Raqqa Governorate (eastern region cluster), Syria (category: running_route). It is an outdoor running/jogging
+    route, NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري ومشي صباحي بمحاذاة نهر الفرات جنوب مدينة الرقة.
+  summary_en: Morning running stretch skirting the Euphrates riverbank south of Raqqa.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Raqqa
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_raq_tabqa_corniche_cycle
+  name_ar: مسار الدراجات بمحاذاة بحيرة الطبقة
+  name_en: Tabqa Lakeside Cycling Loop
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.838
+  lon: 38.545
+  category: cycling_loop
+  activity_type: cycling
+  setting: river_waterfall
+  difficulty: easy
+  surface_or_terrain: asphalt
+  distance_km: 12.5
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Avoid restricted dam security perimeter.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الدراجات بمحاذاة بحيرة الطبقة في محافظة Raqqa (النطاق
+    الشرقي) بسوريا، ضمن فئة cycling_loop. هذا السجل مسار دراجات هوائية خارجي وليس متجراً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tabqa Lakeside Cycling Loop in Raqqa
+    Governorate (eastern region cluster), Syria (category: cycling_loop). It is an outdoor cycling loop/corridor, NOT a retail
+    store, restaurant, or hotel.'
+  summary_ar: مسار دراجات مفتوح وسهل على أطراف مدينة الطبقة والبحيرة.
+  summary_en: Easy lakeside cycling loop along paved access roads in Tabqa.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Thawrah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_raq_rusafa_stargaze_night
+  name_ar: مرصد النجوم المفتوح في الرصافة
+  name_en: Al-Rusafa Night-Sky Observation Point
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.627
+  lon: 38.76
+  category: night_nature
+  activity_type: stargazing
+  setting: desert
+  difficulty: easy
+  surface_or_terrain: desert_gravel
+  distance_km: 1.8
+  lighting_at_night: false
+  season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Arrive before dusk with local escort; watch UXO/ruin hazards.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مرصد النجوم المفتوح في الرصافة في محافظة Raqqa (النطاق
+    الشرقي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Rusafa Night-Sky Observation Point
+    in Raqqa Governorate (eastern region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening
+    promenade spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: نقطة رصد نجوم هادئة ومنخفضة التلوث الضوئي في بادية الرقة.
+  summary_en: Remote desert sky-viewing site near Al-Rusafa.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Resafa
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hsk_municipal_stadium
+  name_ar: ملعب الحسكة البلدي
+  name_en: Al-Hasakah Municipal Stadium
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.498
+  lon: 40.742
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify active field schedule locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب الحسكة البلدي في محافظة Al-Hasakah (النطاق الشرقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Hasakah Municipal Stadium in Al-Hasakah
+    Governorate (eastern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم رئيسي بسعة 25,000 متفرج في الحسكة (معقل نادي الجزيرة، افتتح 1999).
+  summary_en: 25,000-capacity municipal football stadium in Al-Hasakah (opened 1999).
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hsk_tishreen_stadium
+  name_ar: ملعب تشرين بالحسكة
+  name_en: Tishreen Stadium Al-Hasakah
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.491
+  lon: 40.751
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Check current venue usage locally.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب تشرين بالحسكة في محافظة Al-Hasakah (النطاق الشرقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tishreen Stadium Al-Hasakah in Al-Hasakah
+    Governorate (eastern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب رياضي بسعة 8,000 متفرج في مدينة الحسكة.
+  summary_en: 8,000-capacity football venue in Al-Hasakah.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hsk_qamishli_7_april
+  name_ar: ملعب 7 نيسان في القامشلي
+  name_en: 7 April Stadium Qamishli
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.048
+  lon: 41.224
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: 'BORDER ADVISORY: Near Turkish border; verify matchday access locally.'
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب 7 نيسان في القامشلي في محافظة Al-Hasakah (النطاق
+    الشرقي) بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for 7 April Stadium Qamishli in Al-Hasakah
+    Governorate (eastern region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم بسعة 10,000 متفرج في القامشلي (معقل نادي الجهاد).
+  summary_en: 10,000-seat football stadium serving Al-Jehad SC in Qamishli.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hsk_khabur_park_run
+  name_ar: مسار الجري الصباحي في حديقة الحسكة
+  name_en: Al-Hasakah Central Park Running Loop
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.495
+  lon: 40.746
+  category: running_route
+  activity_type: running
+  setting: urban_park
+  difficulty: easy
+  surface_or_terrain: paved_path
+  distance_km: 2.4
+  lighting_at_night: false
+  season_months:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  safety_uxo_border_advisory: Stay on inner paths; hot midday summers favor dawn runs.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم مسار الجري الصباحي في حديقة الحسكة في محافظة Al-Hasakah
+    (النطاق الشرقي) بسوريا، ضمن فئة running_route. هذا السجل مسار جري ومشي رياضي خارجي وليس مركزاً تجارياً أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Hasakah Central Park Running Loop
+    in Al-Hasakah Governorate (eastern region cluster), Syria (category: running_route). It is an outdoor running/jogging
+    route, NOT a restaurant, shopping mall, or hotel.'
+  summary_ar: مسار جري ومشي صباحي محلي في قلب الحسكة.
+  summary_en: Local park path used for early-morning running in Al-Hasakah.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_hsk_jazira_stargazing
+  name_ar: نقطة رصد النجوم في سهول الجزيرة
+  name_en: Al-Jazira Steppe Dark-Sky Spot
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.652
+  lon: 40.955
+  category: night_nature
+  activity_type: stargazing
+  setting: countryside
+  difficulty: easy
+  surface_or_terrain: compacted_dirt
+  distance_km: 2.0
+  lighting_at_night: false
+  season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  safety_uxo_border_advisory: Avoid straying onto private farmland or border roads after dark.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم نقطة رصد النجوم في سهول الجزيرة في محافظة Al-Hasakah (النطاق
+    الشرقي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Jazira Steppe Dark-Sky Spot in Al-Hasakah
+    Governorate (eastern region cluster), Syria (category: night_nature). It is a night-nature, stargazing, or evening promenade
+    spot, NOT a nightclub, restaurant, or hotel.'
+  summary_ar: سماء واسعة ومنخفضة التلوث الضوئي في ريف الجزيرة الشمالي الشرقي.
+  summary_en: Expansive dark-sky site across the flat Al-Jazira steppe.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah_Governorate
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_dam_al_majd_stadium
+  name_ar: ملعب المجد الرياضي
+  name_en: Al-Majd Stadium Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.498
+  lon: 36.311
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Verify local fixture times before visiting.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب المجد الرياضي في محافظة Damascus (النطاق الدمشقي)
+    بسوريا، ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Majd Stadium Damascus in Damascus
+    Governorate (damascene region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب نادي المجد بسعة 1,500 متفرج في دمشق.
+  summary_en: 1,500-seat neighborhood football venue in Damascus.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL
+- id: act_trt_municipal_stadium
+  name_ar: ملعب طرطوس البلدي
+  name_en: Tartus Municipal Stadium
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.887
+  lon: 35.89
+  category: stadium_arena
+  activity_type: football
+  setting: urban_sports
+  difficulty: all_levels
+  surface_or_terrain: grass
+  distance_km: null
+  lighting_at_night: false
+  season_months:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  safety_uxo_border_advisory: Check local training schedule.
+  contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ملعب طرطوس البلدي في محافظة Tartus (النطاق الساحلي) بسوريا،
+    ضمن فئة stadium_arena. هذا السجل منشأة رياضية/ملعب كرة قدم وألعاب قوى وليس مطعماً أو فندقاً.
+  contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Tartus Municipal Stadium in Tartus
+    Governorate (coastal region cluster), Syria (category: stadium_arena). It is a sports stadium/arena venue, NOT a restaurant,
+    café, or hotel.'
+  summary_ar: ملعب كرة قدم محلي بسعة 1,300 متفرج في طرطوس.
+  summary_en: 1,300-capacity municipal stadium in Tartus.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-02-24'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Syria
+  source_attribution: Wikipedia, OpenStreetMap ODbL

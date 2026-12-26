@@ -1,0 +1,2569 @@
+cultural_events:
+- id: mce-dam-001
+  name_ar: دار الأوبرا في دمشق (دار الأسد للثقافة والفنون)
+  name_en: Damascus Opera House (Dar al-Assad for Culture and Arts)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51222
+  lon: 36.27861
+  category: opera_theater
+  sub_genre: National opera house, symphony & performing arts
+  seasonal_window: Year-round (peak autumn–spring season)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: تُعلن الحفلات والعروض عبر شباك التذاكر والموسم الثقافي الرسمي؛ يُنصح بالتحقق قبل الزيارة.
+  live_schedule_note_en: Concerts and performances follow the seasonal program; confirm schedules and box office
+    availability locally.
+  contextual_header_ar: دار الأوبرا في دمشق (دار الأسد للثقافة والفنون) هو دار الأوبرا الوطنية في ساحة الأمويين
+    ومقر الفرقة السيمفونية الوطنية السورية، وتضم مسرح الأوبرا ومسرح الدراما يقع في محافظة Damascus في سوريا، ويندرج
+    ضمن فئة الثقافة والفنون (National opera house, symphony & performing arts). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascus Opera House (Dar al-Assad for Culture and Arts) is Syria's national opera house
+    on Umayyad Square, home to the Syrian National Symphony Orchestra with opera and drama halls in Damascus Governorate,
+    Syria, classified under cultural heritage and arts (National opera house, symphony & performing arts). This
+    record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging
+    facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Damascus_Opera_House
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-dam-002
+  name_ar: المعهد العالي للموسيقا في دمشق
+  name_en: Higher Institute of Music (Damascus)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51205
+  lon: 36.27915
+  category: music_tarab
+  sub_genre: Classical Arabic & Western conservatory, oud, qanun, nay
+  seasonal_window: Academic year (October–June)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تُقام الأمسيات الطلابية والحفلات الكلاسيكية وفق التقويم الأكاديمي للمعهد؛ يُرجى التأكد
+    من المواعيد محلياً.
+  live_schedule_note_en: Student recitals and classical concerts follow the academic calendar; verify public entry
+    locally.
+  contextual_header_ar: المعهد العالي للموسيقا في دمشق هو معهد موسيقي أكاديمي رائد مجاور لدار الأوبرا يُدرّس العزف
+    على العود والقانون والناي والموسيقا الكلاسيكية يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Classical Arabic & Western conservatory, oud, qanun, nay). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Higher Institute of Music (Damascus) is Syria's premier music conservatory adjacent to the
+    Opera House, teaching oud, qanun, nay, and classical performance in Damascus Governorate, Syria, classified
+    under cultural heritage and arts (Classical Arabic & Western conservatory, oud, qanun, nay). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Higher_Institute_of_Music_(Damascus)
+  source_attribution: Wikipedia; UNESCO ICH reference
+  unesco_ich_ref: 01867
+- id: mce-dam-003
+  name_ar: معهد الموسيقا العربية (المعهد الموسيقي الشرقي)
+  name_en: Arabic Music Institute of Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5135
+  lon: 36.2892
+  category: music_tarab
+  sub_genre: Damascene muwashahat, tarab & maqam training
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تختلف مواعيد الفصول والأمسيات التراثية؛ يُنصح بالتنسيق المسبق مع إدارة المعهد.
+  live_schedule_note_en: Classes and heritage recitals vary by term; coordinate directly with the institute before
+    visiting.
+  contextual_header_ar: معهد الموسيقا العربية (المعهد الموسيقي الشرقي) هو مؤسسة تعليمية موسيقية عريقة تُعنى بحفظ
+    الموشحات الشامية والمقامات الشرقية والآلات الوترية التراثية يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (Damascene muwashahat, tarab & maqam training). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Arabic Music Institute of Damascus is a historic music institute dedicated to preserving
+    Damascene muwashahat, Arabic maqam theory, and traditional string instruments in Damascus Governorate, Syria,
+    classified under cultural heritage and arts (Damascene muwashahat, tarab & maqam training). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867
+  source_attribution: UNESCO ICH; public cultural registries
+  unesco_ich_ref: 01867
+- id: mce-dam-004
+  name_ar: مقهى وقاعة أمسيات التراث الدمشقي (خان ومحيط النوفرة)
+  name_en: Old Damascus Traditional Tarab & Hakawati Evening Circle (Al-Nofara Quarter)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51178
+  lon: 36.30852
+  category: music_tarab
+  sub_genre: Hakawati storytelling, Damascene tarab & shadow play
+  seasonal_window: Year-round (peak Ramadan & summer evenings)
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تُقام الأمسيات المسائية عادة بعد الغروب وتزداد في شهر رمضان؛ يُنصح بالتأكد من البرنامج
+    اليومي.
+  live_schedule_note_en: Evening storytelling and tarab gatherings run mainly after sunset with heightened activity
+    during Ramadan; verify locally.
+  contextual_header_ar: مقهى وقاعة أمسيات التراث الدمشقي (خان ومحيط النوفرة) هو تجمع ثقافي تراثي يحيي فنون الحكواتي
+    وخيال الظل والطرب الدمشقي الأصيل في قلب دمشق القديمة يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Hakawati storytelling, Damascene tarab & shadow play). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Old Damascus Traditional Tarab & Hakawati Evening Circle (Al-Nofara Quarter) is a heritage
+    storytelling and musical gathering spot in Old Damascus reviving hakawati narration, tarab, and shadow-play
+    culture in Damascus Governorate, Syria, classified under cultural heritage and arts (Hakawati storytelling,
+    Damascene tarab & shadow play). This record documents a cultural venue, festival, or craft tradition, NOT a
+    hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/USL/shadow-play-01368
+  source_attribution: UNESCO ICH; Wikivoyage CC-BY-SA
+  unesco_ich_ref: 01368
+- id: mce-dam-005
+  name_ar: مسرح الحمراء في دمشق
+  name_en: Al-Hamra Theatre
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5152
+  lon: 36.2869
+  category: opera_theater
+  sub_genre: National drama & contemporary Syrian stage
+  seasonal_window: Year-round (autumn–spring peak)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: يفتح المسرح في أمسيات العروض فقط ويُغلق غالباً نهاراً؛ يُرجى التأكد من شباك التذاكر.
+  live_schedule_note_en: Open on performance evenings and often closed during the day; verify showtimes at the box
+    office.
+  contextual_header_ar: مسرح الحمراء في دمشق هو مسرح وطني تاريخي وسط دمشق افتُتح في ستينيات القرن العشرين ويُعد
+    من أعرق خشبات المسرح العربي يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (National drama
+    & contemporary Syrian stage). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة
+    سكنية.
+  contextual_header_en: Al-Hamra Theatre is a landmark 1960s state theater in central Damascus serving as a core
+    stage for Syrian and Arab dramatic productions in Damascus Governorate, Syria, classified under cultural heritage
+    and arts (National drama & contemporary Syrian stage). This record documents a cultural venue, festival, or
+    craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Abu_Khalil_al-Qabbani
+  - https://www.dailysabah.com/arts/syrias-theaters-return-to-life-as-cultural-revival-gathers-pace/news
+  source_attribution: Wikipedia; Daily Sabah cultural reporting (Dec 2026)
+- id: mce-dam-006
+  name_ar: مسرح أبو خليل القباني
+  name_en: Abu Khalil al-Qabbani Theatre
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51495
+  lon: 36.2921
+  category: opera_theater
+  sub_genre: Classical Arabic drama & muwashah theater
+  seasonal_window: Year-round (seasonal ministry calendar)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: العروض باللغة العربية دون ترجمة فورية؛ يُنصح بمراجعة إعلانات الموسم في شباك التذاكر.
+  live_schedule_note_en: Performances are staged in Arabic without subtitles; check seasonal ministry announcements
+    at the box office.
+  contextual_header_ar: مسرح أبو خليل القباني هو مسرح تاريخي في حي ساروجة بشارع 29 أيار افتُتح عام 1962 ويحمل اسم
+    رائد المسرح العربي يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Classical Arabic drama &
+    muwashah theater). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Abu Khalil al-Qabbani Theatre is a working repertory theater opened in 1962 on 29 May Street
+    in Sarouja, named after the pioneer of Arab theater in Damascus Governorate, Syria, classified under cultural
+    heritage and arts (Classical Arabic drama & muwashah theater). This record documents a cultural venue, festival,
+    or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/places/al-qabbani-theatre-damascus
+  source_attribution: ComeSyria (verified Sep 2026); OpenStreetMap ODbL
+- id: mce-dam-007
+  name_ar: المعهد العالي للفنون المسرحية في دمشق
+  name_en: Higher Institute of Dramatic Arts (Damascus)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5119
+  lon: 36.2781
+  category: opera_theater
+  sub_genre: Dramatic arts conservatory, stage design & experimental theater
+  seasonal_window: Academic year (October–June)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تُتاح عروض التخرج والأعمال التجريبية لفترات محددة؛ تحقق من مواعيد القبول محلياً.
+  live_schedule_note_en: Graduation plays and experimental studio stagings run on limited academic dates; confirm
+    public access locally.
+  contextual_header_ar: المعهد العالي للفنون المسرحية في دمشق هو أبرز أكاديمية لتعليم التمثيل والإخراج وتصميم المناظر
+    المسرحية في سوريا قرب ساحة الأمويين يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Dramatic
+    arts conservatory, stage design & experimental theater). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس
+    فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Higher Institute of Dramatic Arts (Damascus) is Syria's flagship academy for acting, directing,
+    scenography, and theater criticism near Umayyad Square in Damascus Governorate, Syria, classified under cultural
+    heritage and arts (Dramatic arts conservatory, stage design & experimental theater). This record documents a
+    cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Damascus_Opera_House
+  source_attribution: Wikipedia; public cultural registries
+- id: mce-dam-008
+  name_ar: سينما الكندي في دمشق
+  name_en: Al-Kindi Cinema (Damascus)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5159
+  lon: 36.2862
+  category: film_cinema
+  sub_genre: Repertory cinema, Syrian film festivals & independent screenings
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تُعرض الأفلام السورية والدولية وفق برامج المؤسسة العامة للسينما؛ تأكد من أوقات العروض أسبوعياً.
+  live_schedule_note_en: Screenings of Syrian and international cinema follow the National Film Organization schedule;
+    confirm weekly showtimes locally.
+  contextual_header_ar: سينما الكندي في دمشق هو دار سينما ثقافية عريقة في دمشق مخصصة للأفلام المستقلة والكلاسيكية
+    وفعاليات الأندية السينمائية يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Repertory cinema,
+    Syrian film festivals & independent screenings). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً
+    أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Kindi Cinema (Damascus) is a historic cultural cinema in Damascus dedicated to independent,
+    repertory, and festival film screenings in Damascus Governorate, Syria, classified under cultural heritage and
+    arts (Repertory cinema, Syrian film festivals & independent screenings). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Cinema_of_Syria
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-dam-009
+  name_ar: سينما شام (فندق ومركز شام الثقافي)
+  name_en: Cinema Sham (Damascus)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5163
+  lon: 36.2908
+  category: film_cinema
+  sub_genre: Historic cinema hall & premiere screenings
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: أوقات العروض متغيرة حسب الموسم والإنتاجات الجديدة؛ تحقق من الجدول قبل الحضور.
+  live_schedule_note_en: Screening hours vary by release calendar and season; verify current showtimes before attending.
+  contextual_header_ar: سينما شام (فندق ومركز شام الثقافي) هو إحدى أشهر صالات العرض السينمائي في وسط دمشق وتستضيف
+    عروضاً أولية وأمسيات سينمائية محلية يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Historic
+    cinema hall & premiere screenings). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: Cinema Sham (Damascus) is one of central Damascus's well-known movie theaters hosting regional
+    premieres and general film screenings in Damascus Governorate, Syria, classified under cultural heritage and
+    arts (Historic cinema hall & premiere screenings). This record documents a cultural venue, festival, or craft
+    tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Cinema_of_Syria
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-dam-010
+  name_ar: صالة مصطفى علي للفنون
+  name_en: Mustafa Ali Art Gallery
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.50895
+  lon: 36.31035
+  category: art_gallery
+  sub_genre: Contemporary sculpture, painting & artist house
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تُقام المعارض والورش الفنية بمواعيد متغيرة؛ يُنصح بالتنسيق المسبق قبل الزيارة.
+  live_schedule_note_en: Exhibitions and workshops run on rotating schedules; confirm opening hours before visiting.
+  contextual_header_ar: صالة مصطفى علي للفنون هو بيت دمشقي قديم في حي الأمين يضم مرسم ومعرض النحات السوري المعاصر
+    مصطفى علي يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Contemporary sculpture, painting
+    & artist house). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Mustafa Ali Art Gallery is a restored Old Damascus courtyard house in Al-Amin serving as
+    the studio and gallery of Syrian sculptor Mustafa Ali in Damascus Governorate, Syria, classified under cultural
+    heritage and arts (Contemporary sculpture, painting & artist house). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mustafa_Ali
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-dam-011
+  name_ar: دار الفنون البصرية (آرت هاوس دمشق)
+  name_en: Art House Damascus (Historical Contemporary Space)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5131
+  lon: 36.2839
+  category: art_gallery
+  sub_genre: Contemporary Syrian visual art & photography exhibitions
+  seasonal_window: Year-round (verify current reopening status)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: شهدت الصالات الخاصة تغيرات تشغيلية في السنوات الأخيرة؛ تحقق ميدانياً من ساعات الفتح الحالية.
+  live_schedule_note_en: Independent galleries experienced operational shifts in recent years; verify active exhibition
+    status locally.
+  contextual_header_ar: دار الفنون البصرية (آرت هاوس دمشق) هو مساحة فنية دمشقية معاصرة استضافت معارض للفن التشكيلي
+    والتصوير الفوتوغرافي وملتقيات الفنانين يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Contemporary
+    Syrian visual art & photography exhibitions). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً
+    أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Art House Damascus (Historical Contemporary Space) is a contemporary Damascus art venue
+    recognized for hosting visual art, photography exhibitions, and artist dialogues in Damascus Governorate, Syria,
+    classified under cultural heritage and arts (Contemporary Syrian visual art & photography exhibitions). This
+    record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging
+    facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.ayyamgallery.com/
+  source_attribution: Contemporary art registry; field check required
+- id: mce-dam-012
+  name_ar: مركز أدهم إسماعيل للفنون التشكيلية
+  name_en: Adham Ismail Center for Fine Arts
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5142
+  lon: 36.2994
+  category: art_gallery
+  sub_genre: Fine arts training, painting & traditional calligraphy exhibits
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: يعمل المركز خلال أيام الدوام الرسمي عادة؛ يُرجى التأكد من مواعيد المعارض المفتوحة للجمهور.
+  live_schedule_note_en: The center typically operates on weekday studio hours; confirm public exhibition access
+    locally.
+  contextual_header_ar: مركز أدهم إسماعيل للفنون التشكيلية هو مؤسسة فنية وتعليمية عريقة في دمشق تحمل اسم الفنان
+    الرائد أدهم إسماعيل وتستضيف معارض وورش رسم يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Fine
+    arts training, painting & traditional calligraphy exhibits). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Adham Ismail Center for Fine Arts is a historic fine-arts training center and gallery in
+    Damascus named after pioneering painter Adham Ismail in Damascus Governorate, Syria, classified under cultural
+    heritage and arts (Fine arts training, painting & traditional calligraphy exhibits). This record documents a
+    cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.heritageforpeace.org/syria-culture-and-heritage/museums/
+  source_attribution: Heritage for Peace Syria Cultural Registry
+- id: mce-dam-013
+  name_ar: معرض دمشق الدولي للكتاب
+  name_en: Damascus International Book Fair
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5112
+  lon: 36.2715
+  category: festival
+  sub_genre: International book fair, literary salons & poetry evenings
+  seasonal_window: Early–Mid February (annual window; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تواريخ دورة 2027 غير معلنة بعد؛ تحقق من الإعلانات الرسمية قبل التخطيط للسفر.
+  live_schedule_note_en: Official 2027 dates are not yet confirmed; verify announcements from the Ministry of Culture
+    prior to travel.
+  contextual_header_ar: معرض دمشق الدولي للكتاب هو تظاهرة ثقافية وأدبية سنوية تجمع دور النشر العربية والسورية وتستضيف
+    ندوات فكرية وأمسيات شعرية يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون (International book
+    fair, literary salons & poetry evenings). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: Damascus International Book Fair is an annual literary and publishing fair hosting Syrian
+    and Arab publishers alongside readings and cultural panels in Damascus Governorate, Syria, classified under
+    cultural heritage and arts (International book fair, literary salons & poetry evenings). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syria-fairs-and-festivals-calendar
+  source_attribution: ComeSyria Festivals Calendar (cross-ref Folder 21)
+  folder21_cross_ref: cult_damascus_book_fair
+- id: mce-dam-014
+  name_ar: أسبوع التراث اللامادي في دمشق
+  name_en: Intangible Heritage Week (Damascus Edition)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5105
+  lon: 36.3068
+  category: festival
+  sub_genre: Shadow play, hakawati, oud music & living craft showcase
+  seasonal_window: June (approximate annual window; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: انطلقت نسخة 2026 في بداية حزيران؛ يُرجى متابعة الإعلان الرسمي لمواعيد 2027.
+  live_schedule_note_en: The 2026 edition opened in early June; verify official 2027 dates closer to summer.
+  contextual_header_ar: أسبوع التراث اللامادي في دمشق هو مهرجان تراثي سنوي يحتفي بخيال الظل والحكواتي وصناعة العود
+    والحرف التقليدية السورية المدرجة في اليونسكو يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Shadow play, hakawati, oud music & living craft showcase). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Intangible Heritage Week (Damascus Edition) is an annual heritage showcase presenting shadow
+    play, storytelling, oud music, and living crafts linked to UNESCO ICH in Damascus Governorate, Syria, classified
+    under cultural heritage and arts (Shadow play, hakawati, oud music & living craft showcase). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syria-fairs-and-festivals-calendar
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: ComeSyria; UNESCO ICH (cross-ref Folder 21)
+  folder21_cross_ref: cult_intangible_heritage_week
+  unesco_ich_ref: 01368
+- id: mce-dam-015
+  name_ar: حي التكية السليمانية للحرف اليدوية الدمشقية
+  name_en: Sulaymaniyah Takiyya Handicrafts & Artisan Market
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51264
+  lon: 36.29139
+  category: craft_workshop
+  sub_genre: Wood mosaic, brocade, calligraphy, glassblowing & brassware
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  - mid_range
+  live_schedule_note_ar: الورش والمتاجر مفتوحة عادة نهاراً ما عدا يوم الجمعة لدى بعض الحرفيين؛ يُنصح بالتأكد محلياً.
+  live_schedule_note_en: Workshops typically open during daylight hours with partial Friday closures; verify individual
+    artisan hours.
+  contextual_header_ar: حي التكية السليمانية للحرف اليدوية الدمشقية هو سوق حرفي تاريخي داخل أروقة التكية السليمانية
+    يضم ورش الموزاييك الدمشقي والزجاج المنفوخ والبروكار والصدف يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Wood mosaic, brocade, calligraphy, glassblowing & brassware). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Sulaymaniyah Takiyya Handicrafts & Artisan Market is a historic artisan arcade within the
+    Ottoman Takiyya complex housing wood-mosaic, glassblowing, brocade, and brass workshops in Damascus Governorate,
+    Syria, classified under cultural heritage and arts (Wood mosaic, brocade, calligraphy, glassblowing & brassware).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://damascusbox.com/blogs/mosaic-blog/crafts-of-damascus
+  - https://whc.unesco.org/en/list/20/
+  source_attribution: UNESCO WHC; Damascus Box craft documentation
+  unesco_ich_ref: 01956
+- id: mce-dam-016
+  name_ar: ورش نفخ الزجاج التقليدي في باب شرقي
+  name_en: Bab Sharqi Traditional Glassblowing District
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5094
+  lon: 36.3168
+  category: craft_workshop
+  sub_genre: UNESCO USL hand-blown recycled glass & gilded lamps
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: تعمل الأفران في أوقات متقطعة حسب الطلب؛ يُفضل الاستئذان قبل التصوير داخل الورش.
+  live_schedule_note_en: Furnaces operate intermittently depending on orders; ask permission before photographing
+    artisans at work.
+  contextual_header_ar: ورش نفخ الزجاج التقليدي في باب شرقي هو تجمع ورش عائلية عريقة قرب باب شرقي تمارس حرفة الزجاج
+    المنفوخ يدوياً المدرجة على قائمة اليونسكو للصون العاجل يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (UNESCO USL hand-blown recycled glass & gilded lamps). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Bab Sharqi Traditional Glassblowing District is a cluster of family-run workshops near Bab
+    Sharqi practicing UNESCO Urgent Safeguarding List hand-blown Syrian glassmaking in Damascus Governorate, Syria,
+    classified under cultural heritage and arts (UNESCO USL hand-blown recycled glass & gilded lamps). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956
+  source_attribution: UNESCO ICH (USL 01956); OpenStreetMap ODbL
+  unesco_ich_ref: 01956
+- id: mce-dam-017
+  name_ar: ورش صناعة العود وتطعيم الصدف في دمشق القديمة
+  name_en: Old Damascus Oud-Making & Marquetry Workshops (Al-Qaymariyya / Bab Touma)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5113
+  lon: 36.3112
+  category: craft_workshop
+  sub_genre: Artisanal oud luthiery, walnut wood mosaic & mother-of-pearl inlay
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - mid_range
+  - upscale
+  live_schedule_note_ar: ورش حرفية خاصة؛ يُنصح بزيارتها صباحاً أو عصراً دون إعاقة عمل الحرفيين.
+  live_schedule_note_en: Independent luthier and marquetry workshops; visit mid-morning or afternoon and coordinate
+    custom demonstrations ahead.
+  contextual_header_ar: ورش صناعة العود وتطعيم الصدف في دمشق القديمة هو ورش حرفية متوارثة لصناعة آلة العود الدمشقي
+    وتطعيم الخشب بالصدف الطبيعي في أزقة دمشق القديمة يقع في محافظة Damascus في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Artisanal oud luthiery, walnut wood mosaic & mother-of-pearl inlay). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Old Damascus Oud-Making & Marquetry Workshops (Al-Qaymariyya / Bab Touma) is traditional
+    family workshops crafting acoustic ouds and mother-of-pearl wood mosaic pieces inside Old Damascus alleys in
+    Damascus Governorate, Syria, classified under cultural heritage and arts (Artisanal oud luthiery, walnut wood
+    mosaic & mother-of-pearl inlay). This record documents a cultural venue, festival, or craft tradition, NOT a
+    hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867
+  - https://yoursyrianguide.com/blog/damascene-brocade-and-mosaic-guilds
+  source_attribution: UNESCO ICH (RL 01867); Damascus heritage guides
+  unesco_ich_ref: 01867
+- id: mce-rif-001
+  name_ar: مهرجان ومدينة معرض دمشق الدولي (ريف دمشق)
+  name_en: Damascus International Fairgrounds (Annual Fair & Concerts)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.4319
+  lon: 36.4258
+  category: festival
+  sub_genre: Flagship trade fair, cultural pavilions & evening open-air concerts
+  seasonal_window: Late August – Early September (2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تُعلن مواعيد الدخول والفعاليات المسائية سنوياً؛ لا توجد مواعيد مؤكدة لدورة 2027 بعد.
+  live_schedule_note_en: Annual opening dates and evening concert lineups are announced each summer; 2027 dates
+    are unconfirmed.
+  contextual_header_ar: مهرجان ومدينة معرض دمشق الدولي (ريف دمشق) هو أقدم معرض دولي ومهرجان حفلات مسائية في الشرق
+    الأوسط ويُقام في مدينة المعارض على طريق مطار دمشق يقع في محافظة Rif Dimashq في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Flagship trade fair, cultural pavilions & evening open-air concerts). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascus International Fairgrounds (Annual Fair & Concerts) is Syria's historic flagship
+    trade fair and evening public concert festival at the Exhibition City on the Airport Road in Rif Dimashq Governorate,
+    Syria, classified under cultural heritage and arts (Flagship trade fair, cultural pavilions & evening open-air
+    concerts). This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or
+    residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syria-fairs-and-festivals-calendar
+  source_attribution: ComeSyria Festivals Calendar (cross-ref Folder 21)
+  folder21_cross_ref: cult_damascus_intl_fair
+- id: mce-rif-002
+  name_ar: موسم ومهرجان الوردة الشامية في المراح
+  name_en: Damascene Rose Harvest & Cultural Festival (Al-Mrah)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.9136
+  lon: 36.6889
+  category: festival
+  sub_genre: UNESCO ICH harvest celebration, rose distillation & village folklore
+  seasonal_window: May (shifts 1–2 weeks by spring weather)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: يبدأ القطاف فجراً خلال شهر أيار/مايو؛ يُنصح بالتأكد من أسبوع ذروة الإزهار محلياً.
+  live_schedule_note_en: Dawn picking peaks in May depending on mountain temperatures; verify the exact festival
+    weekend locally.
+  contextual_header_ar: موسم ومهرجان الوردة الشامية في المراح هو احتفال قروي موسمي في جبال القلمون مخصص لقطاف وتقطير
+    الوردة الشامية المدرجة في قائمة اليونسكو للتراث اللامادي يقع في محافظة Rif Dimashq في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (UNESCO ICH harvest celebration, rose distillation & village folklore). هذا السجل يوثّق موقعاً
+    أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascene Rose Harvest & Cultural Festival (Al-Mrah) is an annual Qalamoun village harvest
+    festival celebrating dawn picking and distillation of the UNESCO-inscribed Damascene rose in Rif Dimashq Governorate,
+    Syria, classified under cultural heritage and arts (UNESCO ICH harvest celebration, rose distillation & village
+    folklore). This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or
+    residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/practices-and-craftsmanship-associated-with-the-damascene-rose-in-al-mrah-01369
+  source_attribution: UNESCO ICH (RL 01369); Folder 21 cross-ref
+  unesco_ich_ref: 01369
+  folder21_cross_ref: agri_damascene_rose_mrah
+- id: mce-rif-003
+  name_ar: احتفالية معلولا التراثية واللغوية (عيد الصليب والأنشطة الآرامية)
+  name_en: Maaloula Aramaic Heritage & Cross Festival Gathering
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.8453
+  lon: 36.5481
+  category: festival
+  sub_genre: Aramaic oral heritage, sacred chant & village mountain celebration
+  seasonal_window: Mid-September (approximate traditional window)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تختلف الأنشطة الثقافية المصاحبة من عام لآخر؛ تحقق محلياً قبل السفر.
+  live_schedule_note_en: Supporting cultural programs vary yearly; confirm dates and community schedule locally
+    before traveling.
+  contextual_header_ar: احتفالية معلولا التراثية واللغوية (عيد الصليب والأنشطة الآرامية) هو مناسبة تراثية في بلدة
+    معلولا الجبلية تحتفي باللغة الآرامية الغربية الحية والترانيم والموسيقى الكنسية العريقة يقع في محافظة Rif Dimashq
+    في سوريا، ويندرج ضمن فئة الثقافة والفنون (Aramaic oral heritage, sacred chant & village mountain celebration).
+    هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Maaloula Aramaic Heritage & Cross Festival Gathering is a mountain village cultural gathering
+    in Maaloula highlighting living Western Aramaic heritage and sacred chant traditions in Rif Dimashq Governorate,
+    Syria, classified under cultural heritage and arts (Aramaic oral heritage, sacred chant & village mountain celebration).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Maaloula
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-rif-004
+  name_ar: مشاغل التطريز والأغباني والبروكار في ريف دمشق (دوما وضواحيها)
+  name_en: Rif Dimashq Aghabani Embroidery & Textile Weaving Guilds
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.5718
+  lon: 36.4027
+  category: craft_workshop
+  sub_genre: Traditional silk-cotton Aghabani embroidery & loom weaving
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: تعتمد الورش على الطلبات المنزلية والأسواق؛ يُنصح بالتنسيق عبر مرشد محلي قبل الزيارة.
+  live_schedule_note_en: Most looms operate inside family workshops; arrange visits through local artisans or cultural
+    guides.
+  contextual_header_ar: مشاغل التطريز والأغباني والبروكار في ريف دمشق (دوما وضواحيها) هو تقاليد تطريز ونسيج متوارثة
+    لإنتاج مفارش وأقمشة الأغباني الشهيرة في ريف دمشق الشرقي يقع في محافظة Rif Dimashq في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Traditional silk-cotton Aghabani embroidery & loom weaving). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Rif Dimashq Aghabani Embroidery & Textile Weaving Guilds is traditional family-run embroidery
+    and weaving workshops known for Syrian Aghabani silk-on-cotton textiles in Rif Dimashq in Rif Dimashq Governorate,
+    Syria, classified under cultural heritage and arts (Traditional silk-cotton Aghabani embroidery & loom weaving).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Aghabani
+  source_attribution: Wikipedia; regional craft registries
+- id: mce-rif-005
+  name_ar: المركز الثقافي في الزبداني وموسم الأمسيات الصيفية
+  name_en: Al-Zabadani Cultural Center & Summer Mountain Evenings
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.725
+  lon: 36.0969
+  category: opera_theater
+  sub_genre: Regional cultural hall, poetry readings & community performances
+  seasonal_window: Summer (June–September peak)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تُعقد الفعاليات الصيفية بشكل موسمي؛ تحقق من حالة المبنى والبرنامج محلياً.
+  live_schedule_note_en: Summer events are scheduled seasonally; verify facility status and programming locally.
+  contextual_header_ar: المركز الثقافي في الزبداني وموسم الأمسيات الصيفية هو مركز ثقافي جبلي في وادي الزبداني يستضيف
+    تقليدياً أمسيات شعرية وعروضاً مسرحية صيفية للمصطافين يقع في محافظة Rif Dimashq في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Regional cultural hall, poetry readings & community performances). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Zabadani Cultural Center & Summer Mountain Evenings is a mountain cultural hall in Al-Zabadani
+    historically hosting summer poetry nights and regional community performances in Rif Dimashq Governorate, Syria,
+    classified under cultural heritage and arts (Regional cultural hall, poetry readings & community performances).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Zabadani
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-rif-006
+  name_ar: ورش السجاد والصوف اليدوي في منطقة القلمون (يبرود والنبك)
+  name_en: Qalamoun Traditional Carpet & Kilim Weaving Workshops
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.9667
+  lon: 36.6667
+  category: craft_workshop
+  sub_genre: Hand-woven wool kilims, natural dyes & desert-mountain crafts
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: الورش موزعة بين المنازل والجمعيات الحرفية؛ يُنصح بالتنسيق المسبق.
+  live_schedule_note_en: Workshops are dispersed across homes and cooperatives; coordinate visits in advance.
+  contextual_header_ar: ورش السجاد والصوف اليدوي في منطقة القلمون (يبرود والنبك) هو مشاغل حرفية جبلية في القلمون
+    لصناعة السجاد اليدوي والبسط الصوفية المصبوغة بألوان طبيعية يقع في محافظة Rif Dimashq في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (Hand-woven wool kilims, natural dyes & desert-mountain crafts). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Qalamoun Traditional Carpet & Kilim Weaving Workshops is mountain textile cooperatives across
+    the Qalamoun range weaving traditional wool carpets and flat-woven kilims in Rif Dimashq Governorate, Syria,
+    classified under cultural heritage and arts (Hand-woven wool kilims, natural dyes & desert-mountain crafts).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qalamoun_Mountains
+  source_attribution: Wikipedia; regional heritage documentation
+- id: mce-alp-001
+  name_ar: معهد صباح فخري للموسيقا العربية في حلب
+  name_en: Sabah Fakhri Music Institute (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2088
+  lon: 37.1525
+  category: music_tarab
+  sub_genre: Aleppine Qudud Halabiya, muwashahat & classical oud/vocal conservatory
+  seasonal_window: Academic year (year-round outreach)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تستمر أنشطة المعهد التعليمية والموسيقية؛ تحقق من مواعيد الحفلات المفتوحة محلياً.
+  live_schedule_note_en: Instruction and heritage performances continue seasonally; verify public recital dates
+    locally.
+  contextual_header_ar: معهد صباح فخري للموسيقا العربية في حلب هو معهد موسيقي عريق في حلب يحمل اسم أسطورة الطرب
+    صباح فخري ويحفظ فنون القدود الحلبية والموشحات يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Aleppine Qudud Halabiya, muwashahat & classical oud/vocal conservatory). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Sabah Fakhri Music Institute (Aleppo) is a renowned music institute in Aleppo bearing the
+    name of master tenor Sabah Fakhri, teaching Qudud Halabiya and maqam arts in Aleppo Governorate, Syria, classified
+    under cultural heritage and arts (Aleppine Qudud Halabiya, muwashahat & classical oud/vocal conservatory). This
+    record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging
+    facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.youtube.com/watch?v=oKk53NHGEZ4
+  - https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578
+  source_attribution: Syria TV report (Dec 2026); UNESCO ICH (RL 01578)
+  unesco_ich_ref: 01578
+- id: mce-alp-002
+  name_ar: أمسيات القدود الحلبية والموشحات في أحياء حلب القديمة
+  name_en: Al-Qudud al-Halabiya Traditional Vocal & Tarab Salons
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2072
+  lon: 37.1583
+  category: music_tarab
+  sub_genre: UNESCO RL Qudud Halabiya vocal ensemble, qanun & riqq
+  seasonal_window: Year-round (peak Ramadan & autumn–spring)
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: تُقام الأمسيات في مجالس ثقافية ومطاعم تراثية مختارة؛ يُنصح بالحجز المسبق في عطلة نهاية
+    الأسبوع.
+  live_schedule_note_en: Live sessions are hosted in select heritage halls and cultural salons; reserve ahead on
+    weekends.
+  contextual_header_ar: أمسيات القدود الحلبية والموشحات في أحياء حلب القديمة هو تقاليد غنائية حلبية أصيلة مدرجة
+    في قائمة اليونسكو تجمع الموشحات الكلاسيكية والأناشيد التراثية يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (UNESCO RL Qudud Halabiya vocal ensemble, qanun & riqq). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Qudud al-Halabiya Traditional Vocal & Tarab Salons is Aleppo's signature UNESCO-inscribed
+    vocal-musical tradition pairing classical muwashahat melodies with improvised Arabic poetry in Aleppo Governorate,
+    Syria, classified under cultural heritage and arts (UNESCO RL Qudud Halabiya vocal ensemble, qanun & riqq).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578
+  source_attribution: UNESCO ICH (RL 01578); OpenStreetMap ODbL
+  unesco_ich_ref: 01578
+- id: mce-alp-003
+  name_ar: مسرح نقابة الفنانين في حلب (المسرح المركزي)
+  name_en: Aleppo Artists' Syndicate Stage (National Theatre Venue)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2059
+  lon: 37.1489
+  category: opera_theater
+  sub_genre: State & syndicate drama stage, festival host venue
+  seasonal_window: Year-round (peak September festival)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تُقام العروض وفق جدول النقابة والمهرجانات السنوية؛ يُرجى التأكد من شباك التذاكر.
+  live_schedule_note_en: Performances follow the Artists' Syndicate seasonal schedule; confirm showtimes locally.
+  contextual_header_ar: مسرح نقابة الفنانين في حلب (المسرح المركزي) هو خشبة مسرحية رئيسية في حلب تستضيف العروض المسرحية
+    السورية والفعاليات التنافسية للمهرجان المركزي يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (State & syndicate drama stage, festival host venue). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس
+    فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppo Artists' Syndicate Stage (National Theatre Venue) is a primary working theater stage
+    in Aleppo hosting Syrian dramatic troupes and annual competitive theater productions in Aleppo Governorate,
+    Syria, classified under cultural heritage and arts (State & syndicate drama stage, festival host venue). This
+    record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging
+    facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syria-fairs-and-festivals-calendar
+  source_attribution: ComeSyria Festivals Calendar
+- id: mce-alp-004
+  name_ar: مهرجان المسرح المركزي في حلب
+  name_en: Syria Central Theatre Festival (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2059
+  lon: 37.1489
+  category: festival
+  sub_genre: National competitive theater festival
+  seasonal_window: September (2026 ran Sep 5–12; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: دورة 2026 أقيمت في أيلول؛ مواعيد 2027 لم تُعلن بعد.
+  live_schedule_note_en: The 2026 edition ran in September; official 2027 dates have not yet been announced.
+  contextual_header_ar: مهرجان المسرح المركزي في حلب هو مهرجان مسرحي وطني سنوي يجمع فرق التمثيل من مختلف المحافظات
+    السورية على خشبة مسرح حلب يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون (National competitive
+    theater festival). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Syria Central Theatre Festival (Aleppo) is an annual national theater competition held on
+    Aleppo's main stage featuring troupes from across Syria in Aleppo Governorate, Syria, classified under cultural
+    heritage and arts (National competitive theater festival). This record documents a cultural venue, festival,
+    or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syria-fairs-and-festivals-calendar
+  source_attribution: ComeSyria Festivals Calendar (cross-ref Folder 21)
+  folder21_cross_ref: cult_aleppo_theatre_festival
+- id: mce-alp-005
+  name_ar: سينما الزهراء في حلب
+  name_en: Cinema Al-Zahra (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2064
+  lon: 37.1456
+  category: film_cinema
+  sub_genre: Active commercial & regional cinema screenings
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تتغير العروض أسبوعياً؛ تحقق من أوقات العرض الحالية والأسعار الرسمية مباشرة في الصالة.
+  live_schedule_note_en: Showtimes rotate weekly; confirm current screenings and official new-SYP box office prices
+    on site.
+  contextual_header_ar: سينما الزهراء في حلب هو إحدى دور السينما العاملة في شارع بنسلفانيا بحلب لعرض الأفلام العربية
+    والعالمية الحديثة يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون (Active commercial & regional
+    cinema screenings). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Cinema Al-Zahra (Aleppo) is an operating movie theater on Pennsylvania Avenue in Aleppo
+    screening contemporary Arabic and international films in Aleppo Governorate, Syria, classified under cultural
+    heritage and arts (Active commercial & regional cinema screenings). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://cinema-alzahra.com/
+  - https://elcinema.com/en/theater/3101584/
+  source_attribution: Cinema Al-Zahra official site; elCinema
+- id: mce-alp-006
+  name_ar: دار الكتب الوطنية في حلب (قاعة المعارض والأنشطة الثقافية)
+  name_en: Aleppo National Library Cultural & Exhibition Hall
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2038
+  lon: 37.1502
+  category: art_gallery
+  sub_genre: Literary archive, book launches & fine art exhibitions
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تُفتح القاعات خلال ساعات الدوام الرسمي؛ يُنصح بالتأكد من جدول المعارض والندوات.
+  live_schedule_note_en: Galleries and reading halls operate on official daytime hours; confirm scheduled lectures
+    locally.
+  contextual_header_ar: دار الكتب الوطنية في حلب (قاعة المعارض والأنشطة الثقافية) هو مؤسسة ثقافية ومعرفية تاريخية
+    قرب ساحة باب الفرج تستضيف ندوات أدبية ومعارض فن تشكيلي يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Literary archive, book launches & fine art exhibitions). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو
+    تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppo National Library Cultural & Exhibition Hall is a landmark public library and exhibition
+    space near Bab al-Faraj hosting lectures, literary events, and art shows in Aleppo Governorate, Syria, classified
+    under cultural heritage and arts (Literary archive, book launches & fine art exhibitions). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Aleppo_National_Library
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-alp-007
+  name_ar: فضاءات الفنون والحرف في حي الجديدة بحلب
+  name_en: Al-Jdeideh Heritage Quarter Artisan Galleries
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2079
+  lon: 37.1558
+  category: art_gallery
+  sub_genre: Historic courtyard art spaces, photography & local crafts
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تختلف جاهزية البيوت والغاليريهات حسب أعمال الترميم الجارية في الحي.
+  live_schedule_note_en: Opening status varies by house depending on ongoing heritage restoration works in Al-Jdeideh.
+  contextual_header_ar: فضاءات الفنون والحرف في حي الجديدة بحلب هو حي تراثي عثماني يضم بيوتاً حجرية مستعادة تحتضن
+    معارض فنية وورش إبداعية صغيرة يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون (Historic courtyard
+    art spaces, photography & local crafts). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: Al-Jdeideh Heritage Quarter Artisan Galleries is a historic Ottoman-era quarter featuring
+    restored courtyard houses hosting independent art displays and craft studios in Aleppo Governorate, Syria, classified
+    under cultural heritage and arts (Historic courtyard art spaces, photography & local crafts). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jdeideh_(Aleppo)
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-alp-008
+  name_ar: خان الصابون (ورش صناعة صابون الغار الحلبي)
+  name_en: Khan al-Saboun (Aleppo Ghar Soap Production Center)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1984
+  lon: 37.1589
+  category: craft_workshop
+  sub_genre: UNESCO RL Aleppo laurel & olive oil soapmaking
+  seasonal_window: Year-round (cooking season November–March)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  - mid_range
+  live_schedule_note_ar: أُعيد افتتاح الخان للعمل بعد الترميم؛ يُفضل زيارته صباحاً واستئذان الحرفيين قبل التصوير.
+  live_schedule_note_en: Reopened following restoration; visit late morning while stacking and cutting are active,
+    and ask before filming.
+  contextual_header_ar: خان الصابون (ورش صناعة صابون الغار الحلبي) هو خان مملوكي تاريخي في سوق المدينة يشكّل مركزاً
+    حياً لصناعة صابون الغار الحلبي المدرج في اليونسكو يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (UNESCO RL Aleppo laurel & olive oil soapmaking). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً
+    أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Khan al-Saboun (Aleppo Ghar Soap Production Center) is a restored Mamluk caravanserai in
+    Aleppo's Old Souq operating as a live center for UNESCO-inscribed Ghar soapmaking in Aleppo Governorate, Syria,
+    classified under cultural heritage and arts (UNESCO RL Aleppo laurel & olive oil soapmaking). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132
+  - https://comesyria.com/en/places/khan-al-saboun-aleppo
+  source_attribution: UNESCO ICH (RL 02132); ComeSyria (Sep 2026)
+  unesco_ich_ref: '02132'
+- id: mce-alp-009
+  name_ar: سوق النحاسين في حلب القديمة
+  name_en: Souq al-Nahhasin (Aleppo Coppersmiths District)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1977
+  lon: 37.1597
+  category: craft_workshop
+  sub_genre: Hammered copperware, engraving & traditional metalwork
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  - mid_range
+  live_schedule_note_ar: تنشط الورش نهاراً من السبت إلى الخميس وتُغلق بعض المحلات يوم الجمعة.
+  live_schedule_note_en: Workshops operate during daylight hours Saturday–Thursday with partial Friday closures.
+  contextual_header_ar: سوق النحاسين في حلب القديمة هو أحد أعرق أسواق الحرف المعدنية في حلب القديمة حيث تُطرق وتُنقش
+    الأواني والصواني النحاسية يدوياً يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون (Hammered copperware,
+    engraving & traditional metalwork). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: Souq al-Nahhasin (Aleppo Coppersmiths District) is a centuries-old metalworking souq in
+    Old Aleppo where artisans hand-hammer and engrave copper trays and vessels in Aleppo Governorate, Syria, classified
+    under cultural heritage and arts (Hammered copperware, engraving & traditional metalwork). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  source_attribution: UNESCO WHC; OpenStreetMap ODbL
+- id: mce-alp-010
+  name_ar: ورش الحياكة والبروكار والحرير في حلب (محيط خان الجمرك)
+  name_en: Aleppo Historic Silk & Textile Weaving Quarter (Khan al-Jumruk)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1981
+  lon: 37.1573
+  category: craft_workshop
+  sub_genre: Traditional textile looms, brocade & ceremonial bisht trims
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: تشهد بعض أجزاء السوق القديم أعمال ترميم؛ تحقق من الممرات المفتوحة محلياً.
+  live_schedule_note_en: Portions of the historic souq remain under phased restoration; verify open alleys locally.
+  contextual_header_ar: ورش الحياكة والبروكار والحرير في حلب (محيط خان الجمرك) هو تجمع تجاري وحرفي تاريخي في قلب
+    حلب يشتهر بالأقمشة التقليدية وحياكة الحرير والمنسوجات التراثية يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (Traditional textile looms, brocade & ceremonial bisht trims). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppo Historic Silk & Textile Weaving Quarter (Khan al-Jumruk) is a historic textile and
+    trading caravanserai zone in Old Aleppo known for silk, woven fabrics, and traditional garments in Aleppo Governorate,
+    Syria, classified under cultural heritage and arts (Traditional textile looms, brocade & ceremonial bisht trims).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/bisht-men-s-abaa-skills-and-practices-02233
+  source_attribution: UNESCO ICH (RL 02233); UNESCO WHC
+  unesco_ich_ref: '02233'
+- id: mce-alp-011
+  name_ar: ورش صناعة العود الحلبي التقليدي
+  name_en: Aleppo Traditional Oud Luthiery Workshops
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2015
+  lon: 37.161
+  category: craft_workshop
+  sub_genre: UNESCO RL artisanal oud building & acoustic restoration
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - mid_range
+  - upscale
+  live_schedule_note_ar: ورش خاصة محدودة العدد؛ يُنصح بالتنسيق المسبق لزيارة الصنّاع.
+  live_schedule_note_en: Small independent workshops; arrange visits ahead with local musical guides.
+  contextual_header_ar: ورش صناعة العود الحلبي التقليدي هو ورش حرفية حلبية عريقة تواصل تقاليد صناعة العود الشرقي
+    ذي الصدى الحلبي المميز يقع في محافظة Aleppo في سوريا، ويندرج ضمن فئة الثقافة والفنون (UNESCO RL artisanal oud
+    building & acoustic restoration). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو
+    منشأة سكنية.
+  contextual_header_en: Aleppo Traditional Oud Luthiery Workshops is specialist Aleppine luthiery workshops preserving
+    the UNESCO-inscribed art of Syrian oud construction in Aleppo Governorate, Syria, classified under cultural
+    heritage and arts (UNESCO RL artisanal oud building & acoustic restoration). This record documents a cultural
+    venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867
+  source_attribution: UNESCO ICH (RL 01867)
+  unesco_ich_ref: 01867
+- id: mce-idl-001
+  name_ar: معرض إدلب للكتاب
+  name_en: Idlib Book Fair
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9306
+  lon: 36.6339
+  category: festival
+  sub_genre: Regional book fair, publishing showcase & cultural talks
+  seasonal_window: Mid-September (2026 opened Sep 12; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: دورة 2026 افتُتحت في منتصف أيلول؛ مواعيد 2027 قيد الإعلان الرسمي.
+  live_schedule_note_en: The 2026 edition opened mid-September; 2027 schedule awaits local announcement.
+  contextual_header_ar: معرض إدلب للكتاب هو معرض كتب سنوي في مدينة إدلب يستقطب دور نشر محلية وندوات أدبية وشعرية
+    يقع في محافظة Idlib في سوريا، ويندرج ضمن فئة الثقافة والفنون (Regional book fair, publishing showcase & cultural
+    talks). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Idlib Book Fair is an annual regional publishing and literary event in Idlib city featuring
+    local book houses and readings in Idlib Governorate, Syria, classified under cultural heritage and arts (Regional
+    book fair, publishing showcase & cultural talks). This record documents a cultural venue, festival, or craft
+    tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/syria-fairs-and-festivals-calendar
+  source_attribution: ComeSyria Festivals Calendar (cross-ref Folder 21)
+  folder21_cross_ref: cult_idlib_book_fair
+- id: mce-idl-002
+  name_ar: المركز الثقافي العربي في إدلب
+  name_en: Idlib Arabic Cultural Center
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9312
+  lon: 36.6315
+  category: opera_theater
+  sub_genre: Public auditorium, lectures & community stage
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: يعتمد الجدول على الفعاليات الثقافية المحلية؛ تحقق من أوقات الدوام محلياً.
+  live_schedule_note_en: Programming follows local cultural announcements; verify daytime access and events locally.
+  contextual_header_ar: المركز الثقافي العربي في إدلب هو صرح ثقافي عام في وسط إدلب يستضيف الندوات الفكرية والأمسيات
+    الشعرية والأنشطة المسرحية المحلية يقع في محافظة Idlib في سوريا، ويندرج ضمن فئة الثقافة والفنون (Public auditorium,
+    lectures & community stage). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة
+    سكنية.
+  contextual_header_en: Idlib Arabic Cultural Center is a public cultural hall in central Idlib hosting literary
+    seminars, poetry evenings, and community theater in Idlib Governorate, Syria, classified under cultural heritage
+    and arts (Public auditorium, lectures & community stage). This record documents a cultural venue, festival,
+    or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Idlib
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-idl-003
+  name_ar: معرة النعمان - ملتقى تراث أبي العلاء المعري الأدبي
+  name_en: Ma'arrat al-Nu'man Literary Heritage & Al-Ma'arri Circle
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6476
+  lon: 36.6746
+  category: music_tarab
+  sub_genre: Classical Arabic poetry, oral recitation & literary heritage
+  seasonal_window: Year-round (autumn cultural gatherings)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: مرافق المدينة التاريخية متضررة وتحتاج إلى فحص ميداني قبل التخطيط للزيارة.
+  live_schedule_note_en: Historic sites in Ma'arrat al-Nu'man sustained damage; confirm local access and cultural
+    activity prior to visiting.
+  contextual_header_ar: معرة النعمان - ملتقى تراث أبي العلاء المعري الأدبي هو مركز تراث أدبي وشعري عريق ارتبط باسم
+    الشاعر والفيلسوف أبو العلاء المعري في ريف إدلب الجنوبي يقع في محافظة Idlib في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Classical Arabic poetry, oral recitation & literary heritage). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Ma'arrat al-Nu'man Literary Heritage & Al-Ma'arri Circle is a historic literary heritage
+    center associated with classical poet-philosopher Abu al-Ala al-Ma'arri in Idlib Governorate, Syria, classified
+    under cultural heritage and arts (Classical Arabic poetry, oral recitation & literary heritage). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Ma%27arri
+  source_attribution: Wikipedia; regional heritage documentation
+- id: mce-idl-004
+  name_ar: ورش الحرف الزيتونية والصابون التقليدي في ريف إدلب (حارم وأريحا)
+  name_en: Rural Idlib Olive Oil Press & Artisan Soapmaking Workshops
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.8142
+  lon: 36.6094
+  category: craft_workshop
+  sub_genre: Traditional stone-press olive oil & rural laurel soapmaking
+  seasonal_window: October–December harvest season
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تبلغ الورش ذروتها خلال موسم قطاف الزيتون في الخريف والشتاء.
+  live_schedule_note_en: Workshops peak during the October–December olive harvest and pressing season.
+  contextual_header_ar: ورش الحرف الزيتونية والصابون التقليدي في ريف إدلب (حارم وأريحا) هو معاصر تقليدية وورش صابون
+    ريفية تعتمد على زيت الزيتون البكر في تلال إدلب يقع في محافظة Idlib في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Traditional stone-press olive oil & rural laurel soapmaking). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Rural Idlib Olive Oil Press & Artisan Soapmaking Workshops is traditional olive presses
+    and rural soap workshops across Idlib's olive-growing hills in Idlib Governorate, Syria, classified under cultural
+    heritage and arts (Traditional stone-press olive oil & rural laurel soapmaking). This record documents a cultural
+    venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/farming-year-and-seasons-in-syria
+  source_attribution: ComeSyria Agricultural Calendar; Folder 21 cross-ref
+  folder21_cross_ref: agri_olive_harvest
+  unesco_ich_ref: '02132'
+- id: mce-hms-001
+  name_ar: مهرجان وكرنفال مرمريتا (وادي النصارى)
+  name_en: Marmarita Carnival (Wadi al-Nasara)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.8125
+  lon: 36.2569
+  category: festival
+  sub_genre: Annual costume parade, folk music & valley cultural carnival
+  seasonal_window: Mid-August (traditionally starting Aug 14; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: يتزامن تقليدياً مع منتصف آب/أغسطس؛ تحقق من الترتيبات الأمنية والمرورية والإقامة مسبقاً.
+  live_schedule_note_en: Traditionally starts around August 14; verify annual schedule, transport, and lodging well
+    ahead.
+  contextual_header_ar: مهرجان وكرنفال مرمريتا (وادي النصارى) هو أحد أكبر الكرنفالات الشعبية الصيفية في سوريا وتحييه
+    بلدة مرمريتا في وادي النصارى بمسيرات وموسيقا ورقص يقع في محافظة Homs في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Annual costume parade, folk music & valley cultural carnival). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Marmarita Carnival (Wadi al-Nasara) is one of Syria's largest annual summer street carnivals
+    in Wadi al-Nasara featuring costumed parades and folk music in Homs Governorate, Syria, classified under cultural
+    heritage and arts (Annual costume parade, folk music & valley cultural carnival). This record documents a cultural
+    venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.saigatours.com/article/what-is-the-marmarita-festival-in-syria
+  source_attribution: Saiga Tours cultural reporting; OpenStreetMap ODbL
+- id: mce-hms-002
+  name_ar: المركز الثقافي العربي في حمص (دار الثقافة)
+  name_en: Homs Arabic Cultural Center & Theatre
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7289
+  lon: 36.7158
+  category: opera_theater
+  sub_genre: Public theater hall, concerts, book fairs & art exhibitions
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: يستضيف المركز أنشطة موسيقية ومسرحية دورية؛ تحقق من البرنامج الشهري محلياً.
+  live_schedule_note_en: Hosts rotating theater, music, and seminar programs; confirm monthly listings on site.
+  contextual_header_ar: المركز الثقافي العربي في حمص (دار الثقافة) هو المجمع الثقافي الرئيسي في مدينة حمص ويضم مسرحاً
+    وقاعات محاضرات ومعارض فن تشكيلي يقع في محافظة Homs في سوريا، ويندرج ضمن فئة الثقافة والفنون (Public theater
+    hall, concerts, book fairs & art exhibitions). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً
+    أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs Arabic Cultural Center & Theatre is Homs's principal municipal cultural center housing
+    a main performance auditorium, lecture rooms, and exhibition halls in Homs Governorate, Syria, classified under
+    cultural heritage and arts (Public theater hall, concerts, book fairs & art exhibitions). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.heritageforpeace.org/syria-culture-and-heritage/museums/
+  source_attribution: Heritage for Peace; OpenStreetMap ODbL
+- id: mce-hms-003
+  name_ar: مهرجان تدمر الثقافي والتراثي (المسرح الروماني)
+  name_en: Palmyra Cultural & Heritage Festival (Historic Venue)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.5503
+  lon: 38.2689
+  category: festival
+  sub_genre: Historic archaeological amphitheater festival (suspended/seasonal)
+  seasonal_window: Spring/Autumn (historic window; 2027 status unconfirmed)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: حالة المسرح الروماني وإقامة الفعاليات تخضع للتقييم الميداني والتصاريح؛ لا توجد مواعيد 2027
+    مؤكدة.
+  live_schedule_note_en: Venue access and festival resumption depend on conservation and field checks; 2027 status
+    is unconfirmed.
+  contextual_header_ar: مهرجان تدمر الثقافي والتراثي (المسرح الروماني) هو مهرجان ثقافي تاريخي ارتبط بأطلال تدمر
+    ومسرحها الأثري في البادية السورية يقع في محافظة Homs في سوريا، ويندرج ضمن فئة الثقافة والفنون (Historic archaeological
+    amphitheater festival (suspended/seasonal)). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو
+    مطعماً أو منشأة سكنية.
+  contextual_header_en: Palmyra Cultural & Heritage Festival (Historic Venue) is a historic desert heritage festival
+    traditionally staged amidst Palmyra's ancient Roman ruins and theater in Homs Governorate, Syria, classified
+    under cultural heritage and arts (Historic archaeological amphitheater festival (suspended/seasonal)). This
+    record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging
+    facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/23/
+  source_attribution: UNESCO WHC; OpenStreetMap ODbL
+- id: mce-hms-004
+  name_ar: محافل الطرب والعود والتراث الموسيقي الحمصي
+  name_en: Homs Traditional Music, Oud & Maqam Heritage Circles
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7315
+  lon: 36.7138
+  category: music_tarab
+  sub_genre: Central Syrian folk songs, oud accompaniment & poetic mawwal
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تُقام الأمسيات غير الرسمية في المقاهي الثقافية والجمعيات المحلية؛ تحقق محلياً.
+  live_schedule_note_en: Informal music evenings occur in cultural cafes and community halls; verify locally.
+  contextual_header_ar: محافل الطرب والعود والتراث الموسيقي الحمصي هو تجمعات موسيقية محلية تحافظ على الموشحات والأغاني
+    التراثية الحمصية وموسيقى العود والقانون يقع في محافظة Homs في سوريا، ويندرج ضمن فئة الثقافة والفنون (Central
+    Syrian folk songs, oud accompaniment & poetic mawwal). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس
+    فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs Traditional Music, Oud & Maqam Heritage Circles is local musical gatherings preserving
+    central Syrian folk songs, classical maqam, and acoustic oud performance in Homs Governorate, Syria, classified
+    under cultural heritage and arts (Central Syrian folk songs, oud accompaniment & poetic mawwal). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867
+  source_attribution: UNESCO ICH (RL 01867); regional cultural sources
+  unesco_ich_ref: 01867
+- id: mce-hms-005
+  name_ar: ورش الحرف النسيجية والعباءات (الحمصيّات) في أسواق حمص القديمة
+  name_en: Homs Old Souq Traditional Textile & Abaya Weaving District
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7299
+  lon: 36.7165
+  category: craft_workshop
+  sub_genre: Traditional striped silk-cotton weaving, wool cloaks & upholstery
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  - mid_range
+  live_schedule_note_ar: شهد السوق القديم أعمال إعادة تأهيل متدرجة؛ يُنصح بالتجول صباحاً.
+  live_schedule_note_en: Parts of the Old Souq have undergone phased rehabilitation; visit during morning trade
+    hours.
+  contextual_header_ar: ورش الحرف النسيجية والعباءات (الحمصيّات) في أسواق حمص القديمة هو أسواق حرفية وتجارية تاريخية
+    وسط حمص تُعرف بصناعة المنسوجات التقليدية والعباءات الحمصية يقع في محافظة Homs في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Traditional striped silk-cotton weaving, wool cloaks & upholstery). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs Old Souq Traditional Textile & Abaya Weaving District is historic covered market alleys
+    in Old Homs known for traditional woven fabrics and regional cloaks in Homs Governorate, Syria, classified under
+    cultural heritage and arts (Traditional striped silk-cotton weaving, wool cloaks & upholstery). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/bisht-men-s-abaa-skills-and-practices-02233
+  source_attribution: UNESCO ICH (RL 02233); OpenStreetMap ODbL
+  unesco_ich_ref: '02233'
+- id: mce-hms-006
+  name_ar: نادي السينما والأنشطة البصرية في حمص
+  name_en: Homs Film Club & Community Screening Space
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7305
+  lon: 36.7112
+  category: film_cinema
+  sub_genre: Independent documentary & repertory film club screenings
+  seasonal_window: Autumn–Spring
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: العروض موسمية وغير يومية؛ يُرجى متابعة إعلانات النادي محلياً.
+  live_schedule_note_en: Screenings are periodic rather than daily; check local club announcements before attending.
+  contextual_header_ar: نادي السينما والأنشطة البصرية في حمص هو مبادرة سينمائية ثقافية في مدينة حمص تنظم عروض أفلام
+    وثائقية وسينمائية مستقلة وحوارات مفتوحة يقع في محافظة Homs في سوريا، ويندرج ضمن فئة الثقافة والفنون (Independent
+    documentary & repertory film club screenings). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً
+    أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs Film Club & Community Screening Space is a community cinema initiative in Homs organizing
+    documentary screenings and post-film discussions in Homs Governorate, Syria, classified under cultural heritage
+    and arts (Independent documentary & repertory film club screenings). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Cinema_of_Syria
+  source_attribution: Wikipedia; Syrian film community references
+- id: mce-ham-001
+  name_ar: مهرجان ربيع حماة الثقافي والسياحي
+  name_en: Hama Spring Festival (Cultural & Trade Fair)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1318
+  lon: 36.7578
+  category: festival
+  sub_genre: Large regional exhibition, folk concerts & cultural pavilion fair
+  seasonal_window: Spring/Autumn (2026 edition opened Sep 2026; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: شهدت دورة 2026 مشاركة أكثر من 560 عارضاً؛ مواعيد 2027 قيد الإعلان الرسمي.
+  live_schedule_note_en: The 2026 edition featured over 560 exhibitors in September; confirm official 2027 dates
+    closer to the season.
+  contextual_header_ar: مهرجان ربيع حماة الثقافي والسياحي هو مهرجان ثقافي وتجاري وسياحي سنوي كبير في مدينة حماة
+    يجمع معارض حرفية وعروضاً فنية وترفيهية يقع في محافظة Hama في سوريا، ويندرج ضمن فئة الثقافة والفنون (Large regional
+    exhibition, folk concerts & cultural pavilion fair). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس
+    فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hama Spring Festival (Cultural & Trade Fair) is a major regional festival in Hama combining
+    cultural programming, artisan pavilions, and commercial exhibitions in Hama Governorate, Syria, classified under
+    cultural heritage and arts (Large regional exhibition, folk concerts & cultural pavilion fair). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://sana.sy/en/culture-and-arts/2340669/
+  source_attribution: SANA News Agency (Sep 2026)
+- id: mce-ham-002
+  name_ar: قصر العظم في حماة (ساحة الأنشطة الثقافية والتراثية)
+  name_en: Azm Palace of Hama (Museum & Cultural Courtyard)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1339
+  lon: 36.7525
+  category: art_gallery
+  sub_genre: Ottoman palace heritage museum, folk textiles & cultural exhibits
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: يفتح القصر خلال النهار عادة؛ تأكد من أوقات الدخول وأي معارض مؤقتة محلياً.
+  live_schedule_note_en: Typically open during daylight hours; confirm entry hours and temporary cultural exhibits
+    locally.
+  contextual_header_ar: قصر العظم في حماة (ساحة الأنشطة الثقافية والتراثية) هو قصر عثماني بديع على ضفة العاصي يضم
+    معروضات التراث الشعبي والأزياء والفنون الزخرفية التقليدية يقع في محافظة Hama في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Ottoman palace heritage museum, folk textiles & cultural exhibits). هذا السجل يوثّق موقعاً أو فعالية
+    ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Azm Palace of Hama (Museum & Cultural Courtyard) is an 18th-century Ottoman palace on the
+    Orontes River showcasing folk heritage, textiles, and architectural arts in Hama Governorate, Syria, classified
+    under cultural heritage and arts (Ottoman palace heritage museum, folk textiles & cultural exhibits). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Azm_Palace_(Hama)
+  - https://www.heritageforpeace.org/syria-culture-and-heritage/museums/
+  source_attribution: Wikipedia; Heritage for Peace
+- id: mce-ham-003
+  name_ar: المركز الثقافي العربي في حماة
+  name_en: Hama Arabic Cultural Center
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1312
+  lon: 36.7495
+  category: opera_theater
+  sub_genre: Public auditorium, poetry nights & local theater stage
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تُعلن الأمسيات الشعرية والعروض المسرحية في لوحات المركز وإعلاناته الرسمية.
+  live_schedule_note_en: Poetry readings and stage plays follow the center's published calendar; verify locally.
+  contextual_header_ar: المركز الثقافي العربي في حماة هو المركز الثقافي الرسمي الرئيسي في حماة ويحتضن فعاليات المسرح
+    والمحاضرات ومعارض الكتب المحلية يقع في محافظة Hama في سوريا، ويندرج ضمن فئة الثقافة والفنون (Public auditorium,
+    poetry nights & local theater stage). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: Hama Arabic Cultural Center is Hama's central public cultural center hosting dramatic performances,
+    lectures, and regional book events in Hama Governorate, Syria, classified under cultural heritage and arts (Public
+    auditorium, poetry nights & local theater stage). This record documents a cultural venue, festival, or craft
+    tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hama
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-ham-004
+  name_ar: ورش نجارة وصيانة نواعير حماة الخشبية
+  name_en: Hama Traditional Noria (Waterwheel) Carpentry Guild
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1352
+  lon: 36.7532
+  category: craft_workshop
+  sub_genre: Traditional timber waterwheel carpentry (UNESCO 2027 nomination)
+  seasonal_window: Year-round (maintenance peaks in dry low-water months)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تتركز أعمال الصيانة والتجميع حول النواعير الكبرى عند تدني منسوب نهر العاصي.
+  live_schedule_note_en: Active restoration and timber assembly intensify during lower-water maintenance seasons
+    along the Orontes.
+  contextual_header_ar: ورش نجارة وصيانة نواعير حماة الخشبية هو حرفة نجارة تراثية فريدة في حماة لصناعة وترميم النواعير
+    الخشبية الضخمة المرشحة للتراث اللامادي لليونسكو 2027 يقع في محافظة Hama في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Traditional timber waterwheel carpentry (UNESCO 2027 nomination)). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hama Traditional Noria (Waterwheel) Carpentry Guild is Hama's iconic master-carpentry tradition
+    constructing and maintaining monumental wooden Orontes waterwheels (2027 ICH nominee) in Hama Governorate, Syria,
+    classified under cultural heritage and arts (Traditional timber waterwheel carpentry (UNESCO 2027 nomination)).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1291/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO Tentative List (1291); UNESCO ICH 2027 nomination
+  unesco_ich_ref: nomination_2027_noria
+- id: mce-ham-005
+  name_ar: الأمسيات الشعبية والموسيقا التراثية حول النواعير (حماة)
+  name_en: Orontes Riverbank Folk Music & Summer Gatherings (Hama)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1348
+  lon: 36.7521
+  category: music_tarab
+  sub_genre: Central Syrian folk music, evening tarab & storytelling
+  seasonal_window: May–September evenings
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تنشط السهرات الصيفية على ضفاف العاصي مساءً؛ تحقق من الفعاليات المنظمة محلياً.
+  live_schedule_note_en: Open-air summer evenings thrive along the Orontes riverbanks; verify organized performances
+    locally.
+  contextual_header_ar: الأمسيات الشعبية والموسيقا التراثية حول النواعير (حماة) هو مجالس موسيقية وشعبية موسمية في
+    محيط نواعير حماة تحتفي بالأغاني التراثية لوسط سوريا يقع في محافظة Hama في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Central Syrian folk music, evening tarab & storytelling). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Orontes Riverbank Folk Music & Summer Gatherings (Hama) is seasonal riverside musical gatherings
+    near Hama's norias celebrating central Syrian folk and tarab repertoire in Hama Governorate, Syria, classified
+    under cultural heritage and arts (Central Syrian folk music, evening tarab & storytelling). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Norias_of_Hama
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-lat-001
+  name_ar: مهرجان المحبة في اللاذقية
+  name_en: Al-Mahabba Festival (Latakia)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5186
+  lon: 35.7831
+  category: festival
+  sub_genre: Major Mediterranean summer music, sports & cultural festival
+  seasonal_window: August (historic summer window; 2027 status TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: أُقيم المهرجان تاريخياً في شهر آب؛ يُرجى التأكد من إقامة نسخة 2027 ومواقع الفعاليات.
+  live_schedule_note_en: Historically held in August; verify whether a 2027 edition is officially confirmed before
+    booking travel.
+  contextual_header_ar: مهرجان المحبة في اللاذقية هو أحد أشهر المهرجانات الصيفية الساحلية في سوريا ويضم حفلات موسيقية
+    وعروضاً مسرحية ورياضية وفنية يقع في محافظة Latakia في سوريا، ويندرج ضمن فئة الثقافة والفنون (Major Mediterranean
+    summer music, sports & cultural festival). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو
+    مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Mahabba Festival (Latakia) is a flagship Syrian coastal summer festival historically
+    featuring concerts, theater, visual arts, and sports events in Latakia Governorate, Syria, classified under
+    cultural heritage and arts (Major Mediterranean summer music, sports & cultural festival). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Mahabba_Festival
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-lat-002
+  name_ar: المركز الثقافي العربي في اللاذقية (قصر الثقافة)
+  name_en: Latakia Arabic Cultural Center (Qasr al-Thaqafa)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5257
+  lon: 35.78547
+  category: opera_theater
+  sub_genre: Main coastal auditorium, symphony/chamber concerts & theater
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: يستضيف عروضاً مسرحية وموسيقية ومعارض كتب دورية؛ تأكد من البرنامج في المركز.
+  live_schedule_note_en: Hosts rotating theater, music, and lecture series; check the current monthly schedule locally.
+  contextual_header_ar: المركز الثقافي العربي في اللاذقية (قصر الثقافة) هو دار الثقافة الرئيسية في اللاذقية وتضم
+    مسرحاً كبيراً وقاعات للمعارض والأنشطة الأدبية والموسيقية يقع في محافظة Latakia في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Main coastal auditorium, symphony/chamber concerts & theater). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Latakia Arabic Cultural Center (Qasr al-Thaqafa) is Latakia's primary public cultural center
+    featuring a main performance stage, exhibition rooms, and lecture halls in Latakia Governorate, Syria, classified
+    under cultural heritage and arts (Main coastal auditorium, symphony/chamber concerts & theater). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mapcarta.com/29232896
+  source_attribution: Mapcarta / GeoNames (8443609); OpenStreetMap ODbL
+- id: mce-lat-003
+  name_ar: المدرج الروماني في جبلة (مسرح العروض المفتوحة)
+  name_en: Roman Theatre of Jableh (Open-Air Performance Venue)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.3619
+  lon: 35.9234
+  category: opera_theater
+  sub_genre: Ancient Roman amphitheater used for summer cultural concerts
+  seasonal_window: Spring–Autumn (seasonal open-air events)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: يُستخدم المدرج لاستضافة أمسيات موسيقية صيفية؛ تحقق من أوقات الدخول والعروض محلياً.
+  live_schedule_note_en: Periodically hosts open-air summer concerts and cultural nights; confirm daytime entry
+    and event dates locally.
+  contextual_header_ar: المدرج الروماني في جبلة (مسرح العروض المفتوحة) هو مسرح روماني أثري محفوظ جيداً في مدينة
+    جبلة الساحلية ويستضيف فعاليات موسيقية وفنية مفتوحة يقع في محافظة Latakia في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Ancient Roman amphitheater used for summer cultural concerts). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Roman Theatre of Jableh (Open-Air Performance Venue) is a well-preserved Roman amphitheater
+    in coastal Jableh serving as a historic setting for open-air cultural performances in Latakia Governorate, Syria,
+    classified under cultural heritage and arts (Ancient Roman amphitheater used for summer cultural concerts).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Roman_Theatre_of_Jableh
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-lat-004
+  name_ar: غاليري وملتقى الفنون المعاصرة في اللاذقية (حي الأميركان والزراعة)
+  name_en: Latakia Contemporary Art & Coastal Music Collectives
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5245
+  lon: 35.7921
+  category: art_gallery
+  sub_genre: Coastal painting, photography exhibitions & acoustic nights
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تختلف المواعيد حسب المعارض الفردية والجماعية المستضافة؛ يُنصح بالتأكد عبر الصفحات المحلية.
+  live_schedule_note_en: Exhibition dates vary by collective; verify active gallery shows locally.
+  contextual_header_ar: غاليري وملتقى الفنون المعاصرة في اللاذقية (حي الأميركان والزراعة) هو مجموعات ومعارض فنية
+    ساحلية في اللاذقية تعرض أعمال الرسم المعاصر والتصوير والموسيقا المستقلة يقع في محافظة Latakia في سوريا، ويندرج
+    ضمن فئة الثقافة والفنون (Coastal painting, photography exhibitions & acoustic nights). هذا السجل يوثّق موقعاً
+    أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Latakia Contemporary Art & Coastal Music Collectives is independent coastal visual art collectives
+    and exhibition spaces in Latakia showcasing painting, photography, and acoustic music in Latakia Governorate,
+    Syria, classified under cultural heritage and arts (Coastal painting, photography exhibitions & acoustic nights).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia
+  source_attribution: Wikipedia; regional cultural references
+- id: mce-lat-005
+  name_ar: صالة السينما والعروض الثقافية في اللاذقية (سينما الكندي / أوغاريت)
+  name_en: Latakia Cultural Cinema & Film Club (Al-Kindi / Ugarit Hall)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5194
+  lon: 35.7785
+  category: film_cinema
+  sub_genre: Regional cinema screenings & coastal film club talks
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: تحقق من أوقات العروض السينمائية وجاهزية الصالة قبل الزيارة.
+  live_schedule_note_en: Confirm active screening schedules and hall status locally before visiting.
+  contextual_header_ar: صالة السينما والعروض الثقافية في اللاذقية (سينما الكندي / أوغاريت) هو مساحة عرض سينمائي
+    ثقافية في وسط اللاذقية تقدم أفلاماً عربية ودولية وأمسيات حوارية يقع في محافظة Latakia في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (Regional cinema screenings & coastal film club talks). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Latakia Cultural Cinema & Film Club (Al-Kindi / Ugarit Hall) is a central Latakia film-screening
+    venue hosting regional cinema, classics, and occasional film club discussions in Latakia Governorate, Syria,
+    classified under cultural heritage and arts (Regional cinema screenings & coastal film club talks). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Cinema_of_Syria
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-tar-001
+  name_ar: ورش صناعة القوارب الخشبية التقليدية في جزيرة أرواد
+  name_en: Arwad Island Traditional Wooden Boatbuilding Workshops
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8569
+  lon: 35.8586
+  category: craft_workshop
+  sub_genre: Ancestral wooden boatbuilding (UNESCO 2027 ICH nomination)
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تقع الورش مباشرة على الواجهة البحرية للجزيرة وتصل إليها عبر قارب من ميناء طرطوس؛ استأذن
+    قبل التصوير.
+  live_schedule_note_en: Active seafront shipyards accessible by ferry from Tartus port; ask craftsmen permission
+    before photographing.
+  contextual_header_ar: ورش صناعة القوارب الخشبية التقليدية في جزيرة أرواد هو حرفة بناء السفن والقوارب الخشبية الفريدة
+    في جزيرة أرواد (محافظة طرطوس) المرشحة للتراث اللامادي لليونسكو 2027 يقع في محافظة Tartus في سوريا، ويندرج ضمن
+    فئة الثقافة والفنون (Ancestral wooden boatbuilding (UNESCO 2027 ICH nomination)). هذا السجل يوثّق موقعاً أو
+    فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Arwad Island Traditional Wooden Boatbuilding Workshops is Syria's sole remaining traditional
+    wooden shipwright yards on Arwad Island (Tartus, NOT Latakia), a 2027 UNESCO ICH nominee in Tartus Governorate,
+    Syria, classified under cultural heritage and arts (Ancestral wooden boatbuilding (UNESCO 2027 ICH nomination)).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://newlinesmag.com/spotlight/how-the-shipwrights-of-arwad-weathered-syrias-war/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: New Lines Magazine (2025); UNESCO ICH 2027 nomination
+  unesco_ich_ref: nomination_2027_arwad_boats
+- id: mce-tar-002
+  name_ar: المركز الثقافي العربي في طرطوس
+  name_en: Tartus Arabic Cultural Center
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8891
+  lon: 35.8866
+  category: opera_theater
+  sub_genre: Coastal theater stage, literary forums & art shows
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: يستضيف فعاليات ثقافية وموسيقية دورية؛ تحقق من الجدول الشهري في المركز.
+  live_schedule_note_en: Hosts periodic performances, lectures, and art shows; verify monthly listings locally.
+  contextual_header_ar: المركز الثقافي العربي في طرطوس هو المركز الثقافي الرسمي في مدينة طرطوس ويضم مسرحاً وقاعات
+    للعروض الفنية والندوات يقع في محافظة Tartus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Coastal theater stage,
+    literary forums & art shows). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة
+    سكنية.
+  contextual_header_en: Tartus Arabic Cultural Center is Tartus's main public cultural center housing a performance
+    auditorium and galleries for visual arts and lectures in Tartus Governorate, Syria, classified under cultural
+    heritage and arts (Coastal theater stage, literary forums & art shows). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tartus
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-tar-003
+  name_ar: مهرجان صافيتا الثقافي والفني الصيفي
+  name_en: Safita Summer Cultural & Heritage Gathering
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8211
+  lon: 36.1181
+  category: festival
+  sub_genre: Mountain-coastal summer arts, music & craft festival
+  seasonal_window: July–August (approximate summer window; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تُعلن الفعاليات الصيفية محلياً قبل موسم الصيف.
+  live_schedule_note_en: Summer program dates are announced locally each year; verify ahead of travel.
+  contextual_header_ar: مهرجان صافيتا الثقافي والفني الصيفي هو تجمعات ثقافية وموسيقية صيفية في مدينة صافيتا التاريخية
+    المطلة على الجبال والساحل يقع في محافظة Tartus في سوريا، ويندرج ضمن فئة الثقافة والفنون (Mountain-coastal summer
+    arts, music & craft festival). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة
+    سكنية.
+  contextual_header_en: Safita Summer Cultural & Heritage Gathering is seasonal summer music, arts, and craft gatherings
+    set around Safita's historic tower and hillside town in Tartus Governorate, Syria, classified under cultural
+    heritage and arts (Mountain-coastal summer arts, music & craft festival). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Safita
+  source_attribution: Wikipedia; regional cultural references
+- id: mce-tar-004
+  name_ar: معارض الفنون والحرف الساحلية في محيط قلعة طرطوس القديمة
+  name_en: Old Tartus Citadel Quarter Craft & Pottery Market
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8926
+  lon: 35.8794
+  category: craft_workshop
+  sub_genre: Handmade pottery (2027 ICH nominee) & maritime crafts
+  seasonal_window: Year-round (summer peak)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تنشط الأكشاك والورش بشكل أكبر خلال عطلة الصيف وعطلات نهاية الأسبوع.
+  live_schedule_note_en: Artisan stalls and studios are liveliest in summer and on weekends.
+  contextual_header_ar: معارض الفنون والحرف الساحلية في محيط قلعة طرطوس القديمة هو حي تراثي داخل أسوار قلعة طرطوس
+    القديمة يحتضن حرف الخزف والفخار والتحف البحرية اليدوية يقع في محافظة Tartus في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Handmade pottery (2027 ICH nominee) & maritime crafts). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو
+    تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Old Tartus Citadel Quarter Craft & Pottery Market is an old walled-quarter craft zone in
+    Tartus showcasing handmade pottery and coastal maritime handicrafts in Tartus Governorate, Syria, classified
+    under cultural heritage and arts (Handmade pottery (2027 ICH nominee) & maritime crafts). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH 2027 pottery nomination; OpenStreetMap ODbL
+  unesco_ich_ref: nomination_2027_pottery
+- id: mce-dar-001
+  name_ar: مهرجان بصرى الدولي (المسرح الروماني في بصرى الشام)
+  name_en: Bosra International Festival (Roman Theatre of Bosra al-Sham)
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.51778
+  lon: 36.48172
+  category: festival
+  sub_genre: Historic international music & folklore festival at Roman theater
+  seasonal_window: Summer–Autumn (historic window; 2027 status TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: المهرجان يُقام في بصرى الشام بمحافظة درعا (وليس البصرة في العراق)؛ حالة دورة 2027 قيد التأكيد
+    الرسمي.
+  live_schedule_note_en: Located in Bosra al-Sham, Daraa Governorate, Syria (NOT Basra, Iraq); official 2027 edition
+    status is unconfirmed.
+  contextual_header_ar: مهرجان بصرى الدولي (المسرح الروماني في بصرى الشام) هو مهرجان موسيقي وتراثي دولي شهير ارتبط
+    تاريخياً بالمدرج الروماني الضخم في مدينة بصرى الشام (وليس البصرة بالعراق) يقع في محافظة Daraa في سوريا، ويندرج
+    ضمن فئة الثقافة والفنون (Historic international music & folklore festival at Roman theater). هذا السجل يوثّق
+    موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Bosra International Festival (Roman Theatre of Bosra al-Sham) is Syria's historic international
+    music and folklore festival at the Roman Theatre of Bosra al-Sham (NOT Basra, Iraq) in Daraa Governorate, Syria,
+    classified under cultural heritage and arts (Historic international music & folklore festival at Roman theater).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  - https://en.wikivoyage.org/wiki/Syria
+  source_attribution: UNESCO WHC; Wikivoyage CC-BY-SA (cross-ref Folder 21)
+  folder21_cross_ref: cult_bosra_festival
+- id: mce-dar-002
+  name_ar: المركز الثقافي العربي في درعا
+  name_en: Daraa Arabic Cultural Center
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6189
+  lon: 36.1021
+  category: opera_theater
+  sub_genre: Provincial cultural auditorium, lectures & community theater
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تختلف الأنشطة حسب إعادة التأهيل والبرنامج المحلي؛ يُنصح بالتأكد قبل الزيارة.
+  live_schedule_note_en: Active programming depends on local restoration and scheduling; confirm prior to visiting.
+  contextual_header_ar: المركز الثقافي العربي في درعا هو المركز الثقافي العام في مدينة درعا والمخصص للمسرحيات والندوات
+    الأدبية ومعارض الكتب المحلية يقع في محافظة Daraa في سوريا، ويندرج ضمن فئة الثقافة والفنون (Provincial cultural
+    auditorium, lectures & community theater). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو
+    مطعماً أو منشأة سكنية.
+  contextual_header_en: Daraa Arabic Cultural Center is Daraa's main public cultural center hosting regional talks,
+    poetry readings, and community performances in Daraa Governorate, Syria, classified under cultural heritage
+    and arts (Provincial cultural auditorium, lectures & community theater). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Daraa
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-dar-003
+  name_ar: محافل الربابة والموسيقا الشعبية الحورانية (درعا)
+  name_en: Hauran Folk Music, Rababa & Nabati Poetry Circles
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.615
+  lon: 36.105
+  category: music_tarab
+  sub_genre: Southern rababa, shabbaba flute & Nabati oral poetry (2027 ICH nominee)
+  seasonal_window: Year-round (peak weddings & spring/autumn gatherings)
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - free
+  live_schedule_note_ar: تُؤدى هذه الفنون في المناسبات الاجتماعية والمجالس الثقافية المحلية.
+  live_schedule_note_en: Performed primarily at community celebrations, weddings, and cultural heritage gatherings.
+  contextual_header_ar: محافل الربابة والموسيقا الشعبية الحورانية (درعا) هو تقاليد غنائية وشعرية جنوبية حيّة تعتمد
+    على آلة الربابة والشبابة والشعر النبطي المرشح لليونسكو 2027 يقع في محافظة Daraa في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Southern rababa, shabbaba flute & Nabati oral poetry (2027 ICH nominee)). هذا السجل يوثّق موقعاً أو
+    فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hauran Folk Music, Rababa & Nabati Poetry Circles is living southern Syrian oral-music traditions
+    featuring rababa fiddle, shabbaba flute, and Nabati poetry (2027 ICH nominee) in Daraa Governorate, Syria, classified
+    under cultural heritage and arts (Southern rababa, shabbaba flute & Nabati oral poetry (2027 ICH nominee)).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH 2027 nomination (Nabati poetry)
+  unesco_ich_ref: nomination_2027_nabati_poetry
+- id: mce-dar-004
+  name_ar: ورش نحت حجر البازلت والحرف التقليدية في حوران وبصرى
+  name_en: Hauran Basalt Stonecraft & Rural Weaving Workshops
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.519
+  lon: 36.4835
+  category: craft_workshop
+  sub_genre: Traditional basalt stone masonry, rugs & rural handcrafts
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: الورش الحرفية موزعة في القرى التاريخية؛ يُنصح بالتنسيق مع مرشد محلي.
+  live_schedule_note_en: Craftspeople work out of local village yards; coordinate visits through community guides.
+  contextual_header_ar: ورش نحت حجر البازلت والحرف التقليدية في حوران وبصرى هو تقاليد حورانية عريقة في نحت الحجر
+    البازلتي الأسود وصناعة البسط والمنتجات الصوفية اليدوية يقع في محافظة Daraa في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Traditional basalt stone masonry, rugs & rural handcrafts). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hauran Basalt Stonecraft & Rural Weaving Workshops is southern Syrian basalt stone-carving
+    and traditional village weaving crafts across Bosra and the Hauran plain in Daraa Governorate, Syria, classified
+    under cultural heritage and arts (Traditional basalt stone masonry, rugs & rural handcrafts). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-swd-001
+  name_ar: متحف السويداء الوطني وحديقته الثقافية المفتوحة
+  name_en: As-Suwayda National Museum & Cultural Garden
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.72116
+  lon: 36.58051
+  category: art_gallery
+  sub_genre: Basalt sculpture, Roman mosaics & folk heritage collection
+  seasonal_window: Year-round (verify live opening status)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تشير تقارير 2026 إلى ضرورة التحقق الميداني من حالة الفتح والوصول قبل التوجه إلى المتحف.
+  live_schedule_note_en: Field reports from 2026 advise confirming current opening status and local access conditions
+    before visiting.
+  contextual_header_ar: متحف السويداء الوطني وحديقته الثقافية المفتوحة هو متحف إقليمي مبني من البازلت الأسود يضم
+    فسيفساء شهبا الرومانية ومنحوتات جبل العرب وقاعة التراث الشعبي يقع في محافظة As-Suwayda في سوريا، ويندرج ضمن
+    فئة الثقافة والفنون (Basalt sculpture, Roman mosaics & folk heritage collection). هذا السجل يوثّق موقعاً أو
+    فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: As-Suwayda National Museum & Cultural Garden is a regional basalt museum housing Roman mosaics
+    from Shahba, Nabataean sculptures, and Jabal al-Arab folk exhibits in As-Suwayda Governorate, Syria, classified
+    under cultural heritage and arts (Basalt sculpture, Roman mosaics & folk heritage collection). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Suwayda_National_Museum
+  - https://virtual-museum-syria.org/as-suwayda/
+  source_attribution: Wikipedia; Virtual Museum of Syria (Dec 2026)
+- id: mce-swd-002
+  name_ar: المركز الثقافي العربي في السويداء
+  name_en: As-Suwayda Arabic Cultural Center
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7088
+  lon: 36.5695
+  category: opera_theater
+  sub_genre: Theater hall, literary lectures & visual arts exhibitions
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تحقق من الأوضاع الميدانية والبرنامج المحلي قبل السفر.
+  live_schedule_note_en: Verify current access and local programming prior to travel.
+  contextual_header_ar: المركز الثقافي العربي في السويداء هو قاعة عامة للمسرح والأدب والمعارض الفنية في مركز مدينة
+    السويداء بجبل العرب يقع في محافظة As-Suwayda في سوريا، ويندرج ضمن فئة الثقافة والفنون (Theater hall, literary
+    lectures & visual arts exhibitions). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: As-Suwayda Arabic Cultural Center is As-Suwayda's main public cultural center for dramatic
+    arts, poetry readings, and local exhibitions in As-Suwayda Governorate, Syria, classified under cultural heritage
+    and arts (Theater hall, literary lectures & visual arts exhibitions). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-swd-003
+  name_ar: مواسم ومهرجانات العنب والتفاح والتراث في جبل العرب
+  name_en: Jabal al-Arab Harvest & Cultural Traditions (Grape & Apple Season)
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.71
+  lon: 36.572
+  category: festival
+  sub_genre: Autumn agricultural harvest gatherings & mountain folk music
+  seasonal_window: August–October (approximate harvest window)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تختلف الاحتفالات المحلية السنوية حسب الموسم والظروف الميدانية.
+  live_schedule_note_en: Community harvest gatherings vary each autumn depending on local conditions.
+  contextual_header_ar: مواسم ومهرجانات العنب والتفاح والتراث في جبل العرب هو تقاليد موسمية في جبل العرب ترتبط بقطاف
+    العنب والتفاح وصناعة الدبس والأنشطة الفلكلورية المحلية يقع في محافظة As-Suwayda في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Autumn agricultural harvest gatherings & mountain folk music). هذا السجل يوثّق موقعاً أو فعالية ثقافية
+    أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Jabal al-Arab Harvest & Cultural Traditions (Grape & Apple Season) is seasonal autumn harvest
+    gatherings across As-Suwayda's orchards celebrating grape, apple, and folk traditions in As-Suwayda Governorate,
+    Syria, classified under cultural heritage and arts (Autumn agricultural harvest gatherings & mountain folk music).
+    This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential
+    lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/As-Suwayda_Governorate
+  source_attribution: Wikipedia; regional agricultural references
+- id: mce-swd-004
+  name_ar: أمسيات الشعر والموسيقا الجبلية التقليدية في السويداء
+  name_en: Jabal al-Arab Traditional Poetry & Music Salons
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7125
+  lon: 36.568
+  category: music_tarab
+  sub_genre: Southern oral poetry, ataba, mejana & oud gatherings
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - free
+  live_schedule_note_ar: مبادرات مجتمعية ومجالس خاصة؛ يُنصح بالتنسيق عبر المعارف المحليين.
+  live_schedule_note_en: Community-hosted heritage circles; arrange attendance locally.
+  contextual_header_ar: أمسيات الشعر والموسيقا الجبلية التقليدية في السويداء هو أمسيات ثقافية في السويداء وشهبا
+    تحيي شعر العتابا والميجانا والألحان الجبلية الأصيلة يقع في محافظة As-Suwayda في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Southern oral poetry, ataba, mejana & oud gatherings). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Jabal al-Arab Traditional Poetry & Music Salons is regional musical and oral-poetry salons
+    celebrating southern ataba, mejana, and acoustic folk music in As-Suwayda Governorate, Syria, classified under
+    cultural heritage and arts (Southern oral poetry, ataba, mejana & oud gatherings). This record documents a cultural
+    venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  source_attribution: Wikipedia; regional cultural references
+- id: mce-qun-001
+  name_ar: المركز الثقافي في القنيطرة (خان أرنبة)
+  name_en: Quneitra Cultural Center (Khan Arnabah)
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1785
+  lon: 35.8878
+  category: opera_theater
+  sub_genre: Community cultural hall, lectures & heritage exhibitions
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: قرب المنطقة العازلة؛ يُشترط التحقق من التصاريح وحالة التشغيل الميداني قبل الزيارة.
+  live_schedule_note_en: Near the buffer zone; confirm access permits and active programming before planning a visit.
+  contextual_header_ar: المركز الثقافي في القنيطرة (خان أرنبة) هو مركز ثقافي مجتمعي يخدم سكان ريف القنيطرة بفعاليات
+    أدبية ومعارض تراثية محدودة يقع في محافظة Quneitra في سوريا، ويندرج ضمن فئة الثقافة والفنون (Community cultural
+    hall, lectures & heritage exhibitions). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً
+    أو منشأة سكنية.
+  contextual_header_en: Quneitra Cultural Center (Khan Arnabah) is a small provincial cultural center in Khan Arnabah
+    serving Quneitra communities with talks and local heritage displays in Quneitra Governorate, Syria, classified
+    under cultural heritage and arts (Community cultural hall, lectures & heritage exhibitions). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra_Governorate
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-qun-002
+  name_ar: تقاليد الحكاية والموسيقا الشعبية في الجولان وحوض القنيطرة
+  name_en: Golan & Quneitra Oral Storytelling & Folk Music Tradition
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1802
+  lon: 35.8901
+  category: music_tarab
+  sub_genre: Southern rural oral storytelling, dabke music & rababa
+  seasonal_window: Seasonal community gatherings
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: نشاط تراثي غير مؤسسي يتطلب تنسيقاً مع المجتمعات المحلية.
+  live_schedule_note_en: Community-based living heritage requiring local coordination and permits where applicable.
+  contextual_header_ar: تقاليد الحكاية والموسيقا الشعبية في الجولان وحوض القنيطرة هو تراث شفهي وموسيقي شعبي محفوظ
+    بين أهالي القنيطرة يضم الدبكة والربابة ورواية الحكايات يقع في محافظة Quneitra في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (Southern rural oral storytelling, dabke music & rababa). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو
+    تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Golan & Quneitra Oral Storytelling & Folk Music Tradition is community-preserved southern
+    oral storytelling, rababa music, and dabke folk dance heritage in Quneitra Governorate, Syria, classified under
+    cultural heritage and arts (Southern rural oral storytelling, dabke music & rababa). This record documents a
+    cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra_Governorate
+  source_attribution: Wikipedia; regional heritage documentation
+- id: mce-dez-001
+  name_ar: المركز الثقافي العربي في دير الزور
+  name_en: Deir ez-Zor Arabic Cultural Center
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3359
+  lon: 40.1408
+  category: opera_theater
+  sub_genre: Provincial theater hall, poetry nights & public lectures
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تحقق من جاهزية المبنى وبرنامج الأنشطة الثقافية محلياً.
+  live_schedule_note_en: Verify building readiness and active cultural schedules locally.
+  contextual_header_ar: المركز الثقافي العربي في دير الزور هو المقر الثقافي الرئيسي في مدينة دير الزور لاستضافة
+    الندوات الأدبية والأمسيات الفنية الفراتية يقع في محافظة Deir ez-Zor في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Provincial theater hall, poetry nights & public lectures). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Deir ez-Zor Arabic Cultural Center is Deir ez-Zor's principal public cultural venue hosting
+    lectures, literary events, and regional stage performances in Deir ez-Zor Governorate, Syria, classified under
+    cultural heritage and arts (Provincial theater hall, poetry nights & public lectures). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-dez-002
+  name_ar: أمسيات الموال والغناء الفراتي الأصيل (دير الزور)
+  name_en: Euphrates (Al-Furat) Mawal, Nail & Folk Music Tradition
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3372
+  lon: 40.1455
+  category: music_tarab
+  sub_genre: Eastern Syrian Euphrates mawal, oud & nail vocal traditions
+  seasonal_window: Year-round (peak evening riverside gatherings)
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - free
+  - budget
+  live_schedule_note_ar: تُقام الأمسيات في مجالس ثقافية ومقاهٍ شعبية على ضفة الفرات.
+  live_schedule_note_en: Held informally at riverside gathering halls and local cultural celebrations.
+  contextual_header_ar: أمسيات الموال والغناء الفراتي الأصيل (دير الزور) هو فن الغناء والموال الفراتي المتجذر في
+    دير الزور ووادي الفرات بمرافقة العود والناي يقع في محافظة Deir ez-Zor في سوريا، ويندرج ضمن فئة الثقافة والفنون
+    (Eastern Syrian Euphrates mawal, oud & nail vocal traditions). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية
+    وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Euphrates (Al-Furat) Mawal, Nail & Folk Music Tradition is eastern Syria's distinctive Euphrates
+    mawal and folk vocal tradition accompanied by oud and nay in Deir ez-Zor Governorate, Syria, classified under
+    cultural heritage and arts (Eastern Syrian Euphrates mawal, oud & nail vocal traditions). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor_Governorate
+  source_attribution: Wikipedia; regional musicology sources
+- id: mce-dez-003
+  name_ar: حرفة السعفيات والألياف النباتية في دير الزور
+  name_en: Deir ez-Zor Palm-Frond & Al-Saafiyat Craft Workshops
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3325
+  lon: 40.1489
+  category: craft_workshop
+  sub_genre: UNESCO RL 2026 palm-frond weaving, baskets & reed mats
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: حرفة منزلية وريفية متواصلة؛ يُنصح بالتنسيق مع الحرفيات المحليات قبل الزيارة.
+  live_schedule_note_en: Largely practiced in household and rural cooperatives; coordinate visits through local
+    guides.
+  contextual_header_ar: حرفة السعفيات والألياف النباتية في دير الزور هو حرفة تقليدية عريقة في وادي الفرات لجدل سعف
+    النخيل والألياف النباتية المدرجة في اليونسكو عام 2026 يقع في محافظة Deir ez-Zor في سوريا، ويندرج ضمن فئة الثقافة
+    والفنون (UNESCO RL 2026 palm-frond weaving, baskets & reed mats). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو
+    تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Deir ez-Zor Palm-Frond & Al-Saafiyat Craft Workshops is traditional Euphrates Valley weaving
+    of palm fronds and plant fibers inscribed on UNESCO ICH (2026 RL) in Deir ez-Zor Governorate, Syria, classified
+    under cultural heritage and arts (UNESCO RL 2026 palm-frond weaving, baskets & reed mats). This record documents
+    a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/al-saafiyat-and-plant-fibers-craft-and-social-traditions-02282
+  source_attribution: UNESCO ICH (RL 02282, 2026)
+  unesco_ich_ref: 02282
+- id: mce-dez-004
+  name_ar: ملتقى التراث الشعبي الفراتي ومهرجان دير الزور الثقافي
+  name_en: Euphrates Cultural & Heritage Gathering (Deir ez-Zor)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.339
+  lon: 40.139
+  category: festival
+  sub_genre: Regional poetry, folk dance & heritage showcase
+  seasonal_window: Spring / Autumn (variable; 2027 dates TBD)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: الفعاليات الموسمية تخضع للإعلانات المحلية السنوية؛ لا توجد مواعيد 2027 مؤكدة.
+  live_schedule_note_en: Periodic seasonal gatherings depend on local announcements; no confirmed 2027 dates exist.
+  contextual_header_ar: ملتقى التراث الشعبي الفراتي ومهرجان دير الزور الثقافي هو مناسبة ثقافية فراتية تجمع الشعراء
+    الشعبيين وفرق الفلكلور وعروض الحرف التراثية في شرق سوريا يقع في محافظة Deir ez-Zor في سوريا، ويندرج ضمن فئة
+    الثقافة والفنون (Regional poetry, folk dance & heritage showcase). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو
+    تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Euphrates Cultural & Heritage Gathering (Deir ez-Zor) is a regional cultural gathering showcasing
+    Euphrates poetry, folk dance, and traditional crafts in Deir ez-Zor Governorate, Syria, classified under cultural
+    heritage and arts (Regional poetry, folk dance & heritage showcase). This record documents a cultural venue,
+    festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikipedia; regional cultural references
+- id: mce-raq-001
+  name_ar: المركز الثقافي في الرقة
+  name_en: Raqqa Cultural Center
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9506
+  lon: 39.0094
+  category: opera_theater
+  sub_genre: Public auditorium, literary readings & community stage
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تحقق من إمكانية الوصول وجدول الفعاليات المحلي قبل السفر.
+  live_schedule_note_en: Verify current access, facility status, and event schedule locally.
+  contextual_header_ar: المركز الثقافي في الرقة هو مساحة ثقافية عامة في مدينة الرقة لاستضافة الندوات الأدبية والعروض
+    المجتمعية والمسرحية يقع في محافظة Raqqa في سوريا، ويندرج ضمن فئة الثقافة والفنون (Public auditorium, literary
+    readings & community stage). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة
+    سكنية.
+  contextual_header_en: Raqqa Cultural Center is a public cultural hall in Raqqa city hosting community readings,
+    talks, and local stage events in Raqqa Governorate, Syria, classified under cultural heritage and arts (Public
+    auditorium, literary readings & community stage). This record documents a cultural venue, festival, or craft
+    tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Raqqa
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-raq-002
+  name_ar: حرفة الفخار والخزف الفراتي التقليدي في الرقة
+  name_en: Raqqa Traditional Pottery & Ceramic Heritage Workshops
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9522
+  lon: 39.0185
+  category: craft_workshop
+  sub_genre: Handmade pottery (UNESCO 2027 ICH nominee) & historic ceramic tradition
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - budget
+  live_schedule_note_ar: ترتبط المنطقة تاريخياً بخزف الرقة العباسي؛ تحقق من الورش العاملة محلياً.
+  live_schedule_note_en: Known historically for Abbasid Raqqa ware; confirm active artisan pottery workshops locally.
+  contextual_header_ar: حرفة الفخار والخزف الفراتي التقليدي في الرقة هو إرث خزفي وفخاري عريق في الرقة يُعد امتداداً
+    لصناعة الفخار اليدوي المرشحة لليونسكو 2027 يقع في محافظة Raqqa في سوريا، ويندرج ضمن فئة الثقافة والفنون (Handmade
+    pottery (UNESCO 2027 ICH nominee) & historic ceramic tradition). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو
+    تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Raqqa Traditional Pottery & Ceramic Heritage Workshops is a historic pottery and ceramic
+    craft heritage in Raqqa linked to Syria's 2027 UNESCO ICH Handmade Pottery nomination in Raqqa Governorate,
+    Syria, classified under cultural heritage and arts (Handmade pottery (UNESCO 2027 ICH nominee) & historic ceramic
+    tradition). This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or
+    residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  - https://en.wikipedia.org/wiki/Raqqa
+  source_attribution: UNESCO ICH 2027 nomination; Wikipedia
+  unesco_ich_ref: nomination_2027_pottery
+- id: mce-raq-003
+  name_ar: مجالس الشعر الشعبي والغناء الفراتي في الرقة
+  name_en: Raqqa Oral Poetry & Euphrates Music Circles
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9488
+  lon: 39.0112
+  category: music_tarab
+  sub_genre: Eastern oral poetry, Nabati verse & acoustic rababa/oud
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: false
+  budget_tier:
+  - free
+  live_schedule_note_ar: أمسيات مجتمعية غير منتظمة؛ يُنصح بالتنسيق المحلي.
+  live_schedule_note_en: Informal community gatherings; coordinate attendance locally.
+  contextual_header_ar: مجالس الشعر الشعبي والغناء الفراتي في الرقة هو أمسيات شفوية وموسيقية في الرقة تحفظ الشعر
+    النبطي والمواويل الفراتية التقليدية يقع في محافظة Raqqa في سوريا، ويندرج ضمن فئة الثقافة والفنون (Eastern oral
+    poetry, Nabati verse & acoustic rababa/oud). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو
+    مطعماً أو منشأة سكنية.
+  contextual_header_en: Raqqa Oral Poetry & Euphrates Music Circles is traditional oral-poetry and acoustic music
+    circles preserving Nabati verse and Euphrates song in Raqqa in Raqqa Governorate, Syria, classified under cultural
+    heritage and arts (Eastern oral poetry, Nabati verse & acoustic rababa/oud). This record documents a cultural
+    venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH 2027 nomination (Nabati poetry)
+  unesco_ich_ref: nomination_2027_nabati_poetry
+- id: mce-has-001
+  name_ar: احتفالات ومهرجانات نوروز الثقافية والموسيقية في القامشلي والحسكة
+  name_en: Newroz Spring Music & Cultural Celebrations (Qamishli / Al-Hasakah)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0522
+  lon: 41.2314
+  category: festival
+  sub_genre: Spring New Year music, dance & official national holiday festival
+  seasonal_window: March 21 (official public holiday recognized Jan 2026)
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: عيد رسمي معتمد بموجب مرسوم كانون الثاني 2026؛ تُعلن مواقع التجمعات الموسيقية محلياً.
+  live_schedule_note_en: Recognized as an official Syrian public holiday in January 2026; local concert venues are
+    announced annually.
+  contextual_header_ar: احتفالات ومهرجانات نوروز الثقافية والموسيقية في القامشلي والحسكة هو أكبر احتفالية ربيعية
+    ثقافية وموسيقية في شمال شرق سوريا وتجمع الرقص الشعبي والأغاني التراثية يقع في محافظة Al-Hasakah في سوريا، ويندرج
+    ضمن فئة الثقافة والفنون (Spring New Year music, dance & official national holiday festival). هذا السجل يوثّق
+    موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Newroz Spring Music & Cultural Celebrations (Qamishli / Al-Hasakah) is northeastern Syria's
+    flagship spring cultural and music celebration marking Newroz with traditional dance and songs in Al-Hasakah
+    Governorate, Syria, classified under cultural heritage and arts (Spring New Year music, dance & official national
+    holiday festival). This record documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant,
+    or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Public_holidays_in_Syria
+  source_attribution: Wikipedia (cross-ref Folder 21 hol_newroz_2027)
+  folder21_cross_ref: hol_newroz_2027
+- id: mce-has-002
+  name_ar: المركز الثقافي العربي في الحسكة
+  name_en: Al-Hasakah Arabic Cultural Center
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.5024
+  lon: 40.7477
+  category: opera_theater
+  sub_genre: Provincial theater hall, exhibitions & literary events
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - free
+  live_schedule_note_ar: تحقق من جاهزية المركز ومواعيد الفعاليات المحلية مسبقاً.
+  live_schedule_note_en: Verify current access and event schedule locally before visiting.
+  contextual_header_ar: المركز الثقافي العربي في الحسكة هو مركز ثقافي عام في مدينة الحسكة مخصص للعروض الأدبية والمسرحية
+    والأنشطة التراثية بالجزيرة السورية يقع في محافظة Al-Hasakah في سوريا، ويندرج ضمن فئة الثقافة والفنون (Provincial
+    theater hall, exhibitions & literary events). هذا السجل يوثّق موقعاً أو فعالية ثقافية أو تراثية وليس فندقاً
+    أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Hasakah Arabic Cultural Center is Al-Hasakah's public cultural hall hosting literary
+    gatherings, theater, and Jazira heritage exhibitions in Al-Hasakah Governorate, Syria, classified under cultural
+    heritage and arts (Provincial theater hall, exhibitions & literary events). This record documents a cultural
+    venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah
+  source_attribution: Wikipedia; OpenStreetMap ODbL
+- id: mce-has-003
+  name_ar: ورش حياكة البشت والعباءة الرجالية والصوف في الجزيرة السورية
+  name_en: Jazira Traditional Bisht (Abaa) & Wool Weaving Workshops
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.505
+  lon: 40.752
+  category: craft_workshop
+  sub_genre: UNESCO RL 2025 ceremonial cloak tailoring & camel-hair weaving
+  seasonal_window: Year-round
+  family_friendly: true
+  smoke_free_options: true
+  budget_tier:
+  - mid_range
+  - upscale
+  live_schedule_note_ar: حرفة متوارثة لدى مشاغل الخياطة التراثية في الحسكة والقامشلي؛ يُنصح بالتنسيق المسبق.
+  live_schedule_note_en: Practiced in specialist heritage tailoring workshops; coordinate visits in advance.
+  contextual_header_ar: ورش حياكة البشت والعباءة الرجالية والصوف في الجزيرة السورية هو حرفة خياطة وتطريز البشت والعباءة
+    الرجالية التقليدية بالخيوط المعدنية المدرجة في اليونسكو عام 2025 يقع في محافظة Al-Hasakah في سوريا، ويندرج ضمن
+    فئة الثقافة والفنون (UNESCO RL 2025 ceremonial cloak tailoring & camel-hair weaving). هذا السجل يوثّق موقعاً
+    أو فعالية ثقافية أو تراثية وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Jazira Traditional Bisht (Abaa) & Wool Weaving Workshops is traditional tailoring and metallic-thread
+    embroidery of the ceremonial men's bisht/abaa (UNESCO ICH 2025 RL) in Al-Hasakah Governorate, Syria, classified
+    under cultural heritage and arts (UNESCO RL 2025 ceremonial cloak tailoring & camel-hair weaving). This record
+    documents a cultural venue, festival, or craft tradition, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/bisht-men-s-abaa-skills-and-practices-02233
+  source_attribution: UNESCO ICH (RL 02233, 2025)
+  unesco_ich_ref: '02233'

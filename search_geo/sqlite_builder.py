@@ -2537,6 +2537,82 @@ def build_offline_sqlite_db(
                 expires_at TEXT,
                 verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
             );
+
+            CREATE TABLE nature_trails (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                setting TEXT,
+                activity_type TEXT,
+                distance_km REAL,
+                elevation_m REAL,
+                difficulty TEXT,
+                water_source TEXT,
+                cell_signal TEXT,
+                guide_required INTEGER,
+                season_months_json TEXT,
+                safety_advisory TEXT,
+                leave_no_trace_ar TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_trails_gov ON nature_trails(governorate_id);
+
+            CREATE TABLE activities (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                category TEXT,
+                activity_type TEXT,
+                setting TEXT,
+                difficulty TEXT,
+                distance_km REAL,
+                lighting_at_night TEXT,
+                safety_advisory TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                summary_ar TEXT,
+                summary_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_activities_gov ON activities(governorate_id);
+
+            CREATE TABLE cultural_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                category TEXT,
+                sub_genre TEXT,
+                seasonal_window TEXT,
+                family_friendly INTEGER,
+                smoke_free_options INTEGER,
+                budget_tier_json TEXT,
+                live_schedule_note_ar TEXT,
+                live_schedule_note_en TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_events_gov ON cultural_events(governorate_id);
             """
         )
 
@@ -3382,6 +3458,121 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 14. Insert Batch P2 curated YAML packs (nature_trails, activities, cultural_events)
+        trails_path = REPO_ROOT / "data" / "content" / "nature_trails_camping_v2.yaml"
+        if trails_path.exists():
+            tdata = _yaml.safe_load(trails_path.read_text(encoding="utf-8")) or {}
+            for r in tdata.get("trails", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO nature_trails (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        setting, activity_type, distance_km, elevation_m, difficulty,
+                        water_source, cell_signal, guide_required, season_months_json,
+                        safety_advisory, leave_no_trace_ar, contextual_header_ar,
+                        contextual_header_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        str(r.get("setting") or ""),
+                        str(r.get("activity_type") or ""),
+                        r.get("distance_km"),
+                        r.get("elevation_m"),
+                        str(r.get("difficulty") or ""),
+                        str(r.get("water_source") or ""),
+                        str(r.get("cell_signal") or ""),
+                        1 if r.get("guide_required") else 0,
+                        json.dumps(r.get("season_months", []), ensure_ascii=False),
+                        str(r.get("safety_uxo_border_advisory") or ""),
+                        str(r.get("leave_no_trace_ar") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        act_path = REPO_ROOT / "data" / "content" / "activities_sports_running_night_nature_v1.yaml"
+        if act_path.exists():
+            adata = _yaml.safe_load(act_path.read_text(encoding="utf-8")) or {}
+            for r in adata.get("activities", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO activities (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        category, activity_type, setting, difficulty, distance_km,
+                        lighting_at_night, safety_advisory, contextual_header_ar,
+                        contextual_header_en, summary_ar, summary_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        str(r.get("category") or ""),
+                        str(r.get("activity_type") or ""),
+                        str(r.get("setting") or ""),
+                        str(r.get("difficulty") or ""),
+                        r.get("distance_km"),
+                        str(r.get("lighting_at_night") or ""),
+                        str(r.get("safety_uxo_border_advisory") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("summary_ar") or ""),
+                        str(r.get("summary_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        ev_path = REPO_ROOT / "data" / "content" / "music_and_cultural_events_v1.yaml"
+        if ev_path.exists():
+            edata = _yaml.safe_load(ev_path.read_text(encoding="utf-8")) or {}
+            for r in edata.get("cultural_events", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO cultural_events (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        category, sub_genre, seasonal_window, family_friendly,
+                        smoke_free_options, budget_tier_json, live_schedule_note_ar,
+                        live_schedule_note_en, contextual_header_ar, contextual_header_en,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        str(r.get("category") or ""),
+                        str(r.get("sub_genre") or ""),
+                        str(r.get("seasonal_window") or ""),
+                        None if r.get("family_friendly") is None else (1 if r.get("family_friendly") else 0),
+                        None if r.get("smoke_free_options") is None else (1 if r.get("smoke_free_options") else 0),
+                        json.dumps(r.get("budget_tier", []), ensure_ascii=False),
+                        str(r.get("live_schedule_note_ar") or ""),
+                        str(r.get("live_schedule_note_en") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.commit()
@@ -3407,6 +3598,9 @@ def build_offline_sqlite_db(
             "medical_logistics",
             "stays_v2",
             "inter_city_corridors",
+            "nature_trails",
+            "activities",
+            "cultural_events",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])
