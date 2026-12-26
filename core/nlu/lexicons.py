@@ -58,6 +58,8 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "حلب": "aleppo", "الشهباء": "aleppo", "الشهبا": "aleppo", "شهباء": "aleppo",
     "حلبية": "aleppo", "حلبي": "aleppo",
     "aleppo": "aleppo", "alep": "aleppo", "halep": "aleppo", "عفرين": "aleppo",
+    "7alab": "aleppo", "halab": "aleppo", "3afrin": "aleppo",
+    "ma3lula": "rif_dimashq", "7oms": "homs", "7ama": "hama", "dimashq": "damascus",
     # Homs
     "حمص": "homs", "homs": "homs", "humus": "homs", "تدمر": "homs", "palmyra": "homs",
     "palmyre": "homs", "palmira": "homs", "الحصن": "homs", "مرمريتا": "homs",
@@ -177,6 +179,7 @@ FOOD_CATEGORY_MAP: Dict[str, str] = {
     "بوظه": "ice_cream",
     "بكداش": "ice_cream",
     "بطرش": "traditional_syrian",
+    "باطرش": "traditional_syrian",
     "محمرة": "traditional_syrian",
     "شاكرية": "traditional_syrian",
     "حراق": "traditional_syrian",

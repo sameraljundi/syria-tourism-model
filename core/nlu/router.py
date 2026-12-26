@@ -430,7 +430,9 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     if primary_intent == "city_commute" and entity_type != "NAMED_ENTITY" and not govs and not neighborhoods:
         missing_slots.append("city_or_governorate")
     if primary_intent == "dining_discovery" and entity_type == "CATEGORY_QUERY" and not govs and not neighborhoods and turn.lat is None:
-        missing_slots.append("city_or_governorate")
+        # Specific named traditional dishes (e.g. الباطرش, الكبة الحلبية, المامونية) can be answered directly without forcing a city!
+        if not food_categories or _contains_any_phrase(norm, ("مطعم", "مطاعم", "محل", "محلات", "وين اكل", "restaurant", "restaurants")):
+            missing_slots.append("city_or_governorate")
 
     # 6. Build hard constraints dict (kept separate from soft persona deltas)
     hard_constraints: Dict[str, Any] = {}
