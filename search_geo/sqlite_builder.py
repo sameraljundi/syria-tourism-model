@@ -2888,6 +2888,24 @@ def build_offline_sqlite_db(
             CREATE INDEX idx_catalog_gov ON catalog_index(governorate_id);
             CREATE INDEX idx_catalog_table ON catalog_index(source_table);
 
+            CREATE TABLE syrian_lexicon (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                category TEXT NOT NULL,
+                canonical_ar TEXT NOT NULL,
+                canonical_en TEXT NOT NULL DEFAULT '',
+                target_table TEXT NOT NULL DEFAULT '',
+                governorate_id TEXT NOT NULL DEFAULT '',
+                region_cluster TEXT NOT NULL DEFAULT '',
+                variants_json TEXT NOT NULL DEFAULT '[]',
+                intent_hint TEXT NOT NULL DEFAULT '',
+                notes_ar TEXT NOT NULL DEFAULT '',
+                verification_status TEXT NOT NULL DEFAULT 'source_verified'
+            );
+
+            CREATE INDEX idx_lexicon_cat ON syrian_lexicon(category);
+            CREATE INDEX idx_lexicon_gov ON syrian_lexicon(governorate_id);
+
             CREATE VIRTUAL TABLE catalog_fts USING fts5(
                 domain_group UNINDEXED,
                 source_table UNINDEXED,
@@ -4280,6 +4298,42 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 15b. Insert Batch P5 Syrian Lexicon & Dialect Aliases (964 entries, 6,529 variants)
+        lex_path = REPO_ROOT / "data" / "registry" / "syrian_lexicon_and_aliases_v1.yaml"
+        if lex_path.exists():
+            lex_data = _yaml.safe_load(lex_path.read_text(encoding="utf-8")) or {}
+            for e in lex_data.get("entries", []):
+                raw_g = str(e.get("governorate") or "National")
+                gid = "nationwide" if raw_g.lower() in ("national", "nationwide", "") else _gov_to_id.get(raw_g, raw_g.lower())
+                all_vars = (
+                    list(e.get("dialect_variants_ar") or [])
+                    + list(e.get("stt_variants_ar") or [])
+                    + list(e.get("arabizi_variants") or [])
+                    + list(e.get("en_fr_tr_variants") or [])
+                )
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO syrian_lexicon (
+                        slug, category, canonical_ar, canonical_en, target_table,
+                        governorate_id, region_cluster, variants_json, intent_hint,
+                        notes_ar, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(e.get("id", "")),
+                        str(e.get("category", "")),
+                        str(e.get("canonical_ar", "")),
+                        str(e.get("canonical_en") or ""),
+                        str(e.get("target_table") or ""),
+                        gid,
+                        str(e.get("region_cluster") or ""),
+                        json.dumps(all_vars, ensure_ascii=False),
+                        str(e.get("intent_hint") or ""),
+                        str(e.get("notes_ar") or ""),
+                        str(e.get("verification_status") or "source_verified"),
+                    ),
+                )
+
         # 16. Build unified cross-table catalog_index + catalog_fts across all 20 curated tables
         #     (strictly excludes held social accounts & unverified medical clinics!)
         conn.row_factory = sqlite3.Row
@@ -4586,6 +4640,32 @@ def build_offline_sqlite_db(
                 gov_label="Syria",
             )
 
+        # syrian_lexicon (964 canonical entries + 6,529 dialect/STT/Arabizi variants!)
+        for r in conn.execute("SELECT * FROM syrian_lexicon;").fetchall():
+            rd = dict(r)
+            cat_l = str(rd.get("category") or "")
+            dom = "dining_food" if cat_l == "food_dish" else (
+                "transit" if cat_l == "logistics_currency" else "heritage_landmark"
+            )
+            vars_list = json.loads(rd.get("variants_json") or "[]")
+            _index_catalog_row(
+                dom,
+                "syrian_lexicon",
+                str(rd["slug"]),
+                str(rd.get("governorate_id") or "nationwide"),
+                str(rd["canonical_ar"]),
+                str(rd.get("canonical_en") or ""),
+                cat_l,
+                "none",
+                None,
+                None,
+                None,
+                aliases=" ".join(str(v) for v in vars_list),
+                summary_ar=str(rd.get("notes_ar") or ""),
+                summary_en=str(rd.get("canonical_en") or ""),
+                gov_label=str(rd.get("region_cluster") or "Syria"),
+            )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('optimize');")
@@ -4629,6 +4709,7 @@ def build_offline_sqlite_db(
             "crowd_overlays",
             "catalog_index",
             "catalog_fts",
+            "syrian_lexicon",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])
