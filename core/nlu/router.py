@@ -18,6 +18,7 @@ from core.nlu.lexicons import (
     BUDGET_CUES,
     CITY_COMMUTE_TERMS,
     COMPLAINT_TERMS,
+    CULTURAL_EVENT_TERMS,
     DINING_TERMS,
     EVENING_CAFE_TERMS,
     FAITH_TERMS,
@@ -233,6 +234,9 @@ def _extract_named_entity_candidate(
         return None
 
     head_and_tail = m.group(0).strip()
+    # Never misparse the governorate name "دير الزور" as a monastery/venue named "الزور"!
+    if head_and_tail.startswith(("دير الزور", "دير زور")):
+        return None
     tail_raw = m.group(1).strip()
     tail_tokens: List[str] = []
     for tok in tail_raw.split():
@@ -276,9 +280,15 @@ def _extract_named_entity_candidate(
         ):
             return None
 
+    # Guard: "مطعم هادي" / "مطعم شعبي" / "مطعم نظيف" are category adjectives, not venue names
+    _FOOD_WORDS_EXTRA = {"هادي", "هادئ", "هادية", "هادئة", "نظيف", "مرتب", "حلو", "لطيف", "قديم", "جديد", "مفتوح"}
+    if primary_intent in ("dining_discovery", "specialty_coffee", "stays") and all(
+        (t in _FOOD_WORDS_SET or t in _FOOD_WORDS_EXTRA or (t[2:] if t.startswith("ال") else t) in _FOOD_WORDS_SET)
+        for t in tail_tokens
+    ):
+        return None
+
     head_word = head_and_tail.split()[0]
-    if head_word not in NAMED_VENUE_HEADS:
-        head_word = head_and_tail.split()[0]
     return f"{head_word} {' '.join(tail_tokens)}".strip()
 
 
@@ -346,8 +356,12 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     norm_for_outdoor = norm.replace("جبل العرب", " ").replace("جبل حوران", " ")
     if _contains_any_phrase(norm_for_outdoor, OUTDOOR_TERMS):
         intents.append(("outdoor_activity", 0.87, "outdoor_hiking_camping_nature_terms"))
-    if faith_traditions:
+    if _contains_any_phrase(norm, CULTURAL_EVENT_TERMS):
+        intents.append(("cultural_music_events", 0.90, "music_theater_festival_terms"))
+    if faith_traditions and not _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
         intents.append(("religious_heritage", 0.89, f"faith_traditions={faith_traditions}"))
+    elif _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
+        intents.append(("heritage_places", 0.91, "unesco_heritage_verification_terms"))
     if _contains_any_phrase(norm, EVENING_CAFE_TERMS) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("evening_culture", 0.85, "evening_cafe_social_terms"))
     if food_categories or _contains_any_phrase(norm, DINING_TERMS):

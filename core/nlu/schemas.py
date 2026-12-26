@@ -17,6 +17,7 @@ QueryIntent = Literal[
     "intercity_transit",
     "trip_planning",
     "outdoor_activity",
+    "cultural_music_events",
     "medical_wellness",
     "complaints_audit",
     "official_contacts",

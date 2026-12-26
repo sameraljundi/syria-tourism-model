@@ -73,6 +73,20 @@
         <div id="chatAudioWrap" style="margin-top:8px; display:none;">
           <audio id="chatAudioPlayer" controls style="width:100%;"></audio>
         </div>
+        <details id="personaDrawer" style="margin-top:12px; border-top:1px solid #d7e2dd; padding-top:8px;">
+          <summary style="cursor:pointer; font-weight:600; font-size:0.9rem;">تفضيلات المسافر والخصوصية (محلي فقط / PrivacyLens)</summary>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; font-size:0.85rem;">
+            <label class="checkbox-inline"><input type="checkbox" id="prefFamily" /> عائلي / أطفال</label>
+            <label class="checkbox-inline"><input type="checkbox" id="prefSmokeFree" /> بدون أرجيلة</label>
+            <label class="checkbox-inline"><input type="checkbox" id="prefSolar" /> طاقة شمسية 24h</label>
+            <label class="checkbox-inline"><input type="checkbox" id="prefAccessible" /> ميسّر الحركة</label>
+            <label class="checkbox-inline"><input type="checkbox" id="prefCoffee" /> قهوة مختصة</label>
+            <label class="checkbox-inline"><input type="checkbox" id="prefFaithOptIn" /> تراث ديني متنوع (اختياري محلي)</label>
+            <label class="checkbox-inline"><input type="checkbox" id="prefMedOptIn" /> سياحة علاجية (اختياري محلي)</label>
+            <button id="wipePersonaBtn" class="btn-ghost" type="button" style="font-size:0.8rem;">مسح البيانات الحساسة</button>
+          </div>
+          <p class="muted" style="margin:6px 0 0; font-size:0.78rem;">تُحفظ التفضيلات محلياً على جهازك فقط (لا تُرسل لخوادم خارجية).</p>
+        </details>
       </div>
     </section>
 

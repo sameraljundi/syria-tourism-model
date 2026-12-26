@@ -1077,6 +1077,43 @@ function boot() {
   document.getElementById("flushOutboxBtn").addEventListener("click", flushOutbox);
   document.getElementById("auditReceiptBtn").addEventListener("click", auditReceipt);
 
+  // Local-only Traveler GUM & PrivacyLens preferences (zero server telemetry)
+  const prefIds = ["prefFamily", "prefSmokeFree", "prefSolar", "prefAccessible", "prefCoffee", "prefFaithOptIn", "prefMedOptIn"];
+  const loadLocalPrefs = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("syria_traveler_gum_v1") || "{}");
+      prefIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(saved[id]);
+      });
+    } catch {}
+  };
+  const saveLocalPrefs = () => {
+    const obj = {};
+    prefIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obj[id] = Boolean(el.checked);
+    });
+    try {
+      localStorage.setItem("syria_traveler_gum_v1", JSON.stringify(obj));
+    } catch {}
+  };
+  prefIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", saveLocalPrefs);
+  });
+  const wipeBtn = document.getElementById("wipePersonaBtn");
+  if (wipeBtn) {
+    wipeBtn.addEventListener("click", () => {
+      ["prefFaithOptIn", "prefMedOptIn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      saveLocalPrefs();
+    });
+  }
+  loadLocalPrefs();
+
   window.addEventListener("online", () => {
     updateNetworkBadge();
     flushOutbox();

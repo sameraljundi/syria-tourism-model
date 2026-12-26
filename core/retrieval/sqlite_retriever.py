@@ -609,7 +609,37 @@ def retrieve_for_frame(
         if intent == "city_commute":
             return _retrieve_transit_routes(conn, frame, limit=limit)
 
+        if intent == "cultural_music_events":
+            ev_hits = _retrieve_cultural_events(conn, frame, limit=limit)
+            if ev_hits:
+                return ev_hits
+
         if intent == "intercity_transit":
+            corridors: List[RetrievedCandidate] = []
+            try:
+                rows = [dict(r) for r in conn.execute("SELECT * FROM inter_city_corridors LIMIT 64;").fetchall()]
+                for c in rows:
+                    blob = f"{c.get('origin','')} {c.get('destination','')} {c.get('contextual_header_ar','')}"
+                    if not frame.governorate_ids or any(g.replace("_", " ") in blob.lower() or g in blob.lower() for g in frame.governorate_ids):
+                        corridors.append(
+                            RetrievedCandidate(
+                                source_table="inter_city_corridors",
+                                slug=str(c.get("slug", "")),
+                                name_ar=f"{c.get('origin','')} ↔ {c.get('destination','')}",
+                                name_en=f"{c.get('origin','')} <-> {c.get('destination','')}",
+                                governorate_id="nationwide",
+                                governorate_label="Syria",
+                                category="inter_city_corridor",
+                                summary_ar=str(c.get("contextual_header_ar") or c.get("route_note") or ""),
+                                summary_en=str(c.get("contextual_header_en") or ""),
+                                score=8.2,
+                                matched_subject_tokens=["corridor"],
+                            )
+                        )
+            except sqlite3.OperationalError:
+                pass
+            if corridors:
+                return corridors[:limit]
             for tr in db.get_transit_and_ecosystem(category=turn.clean_text)[:limit]:
                 candidates.append(
                     RetrievedCandidate(

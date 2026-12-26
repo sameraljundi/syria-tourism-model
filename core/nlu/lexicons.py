@@ -248,6 +248,7 @@ MEDICAL_WELLNESS_TERMS: Tuple[str, ...] = (
     "سياحة علاجية", "علاجية", "زراعة اسنان", "تبييض اسنان", "اسنان", "تقويم",
     "ليزك", "عيون", "تجميل", "فحص شامل", "مشفى", "مستشفى", "عيادة", "طبيب",
     "دكتور", "استشفاء", "ينابيع كبريتية", "حمامات معدنية", "مياه معدنية",
+    "حمامات شعبية", "سبا", "حمام تركي",
     "علاج", "medical tourism", "dental", "ophthalmology", "lasik", "clinic",
     "hospital", "thermal", "wellness", "spa",
 )
@@ -281,8 +282,17 @@ OUTDOOR_TERMS: Tuple[str, ...] = (
     "هايكنغ", "هايكنج", "مشي جبلي", "مسير", "مسار", "مسارات", "تخييم",
     "مخيم", "كامبنغ", "نجوم", "خيل", "فروسية", "اسطبل", "محمية", "غابات",
     "شلال", "شلالات", "نهر", "بحيرة", "جبل", "شاطئ", "مبادرة", "تطوع بيئي",
+    "جري", "ركض", "ماراثون", "رياضة", "سباحة", "دراجات", "رصد نجوم",
     "hiking", "trekking", "camping", "stargazing", "horseback", "beach",
-    "mountain", "trail", "eco",
+    "mountain", "trail", "eco", "running", "cycling", "sports",
+)
+
+CULTURAL_EVENT_TERMS: Tuple[str, ...] = (
+    "حفلة موسيقية", "موسيقى", "موسيقي", "قدود", "موشحات", "طرب", "عود",
+    "دار الاوبرا", "اوبرا", "أوبرا", "مسرح", "مسرحية", "سينما", "فيلم",
+    "معرض فن", "معرض كتاب", "مهرجان", "ندوة", "صالون ادبي", "امسية موسيقية",
+    "concert", "opera", "music", "theater", "theatre", "cinema", "festival",
+    "gallery", "art exhibition", "book fair", "qudud", "oud",
 )
 
 # Pluralistic religious & faith heritage lexicons
