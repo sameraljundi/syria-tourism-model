@@ -3145,6 +3145,15 @@ def build_offline_sqlite_db(
                 if not eid or eid in seen_ent:
                     continue
                 socials = ent.get("socials") or {}
+                _off_gov_map = {
+                    "rural-damascus": "rif_dimashq",
+                    "rural damascus": "rif_dimashq",
+                    "deir-ez-zor": "deir_ez_zor",
+                    "sweida": "as_suwayda",
+                    "hasakah": "al_hasakah",
+                }
+                raw_ogov = str(ent.get("governorate_id") or "national")
+                norm_ogov = _off_gov_map.get(raw_ogov.lower(), raw_ogov)
                 conn.execute(
                     """
                     INSERT INTO official_accounts (
@@ -3158,7 +3167,7 @@ def build_offline_sqlite_db(
                         str(ent.get("name_ar") or ""),
                         str(ent.get("name_en") or ""),
                         str(ent.get("category_id") or ""),
-                        str(ent.get("governorate_id") or "national"),
+                        norm_ogov,
                         json.dumps(socials, ensure_ascii=False),
                         int(ent.get("platforms_count") or len(socials)),
                         "syrian.zone/syofficial (المساحة السورية)",
@@ -3202,6 +3211,9 @@ def build_offline_sqlite_db(
         _gov_to_id = {
             "Damascus": "damascus",
             "Rif Dimashq": "rif_dimashq",
+            "Rural Damascus": "rif_dimashq",
+            "rural-damascus": "rif_dimashq",
+            "rural damascus": "rif_dimashq",
             "Aleppo": "aleppo",
             "Homs": "homs",
             "Hama": "hama",
@@ -3209,10 +3221,15 @@ def build_offline_sqlite_db(
             "Tartus": "tartus",
             "Idlib": "idlib",
             "Deir ez-Zor": "deir_ez_zor",
+            "deir-ez-zor": "deir_ez_zor",
             "Raqqa": "raqqa",
             "Al-Hasakah": "al_hasakah",
+            "Hasakah": "al_hasakah",
+            "hasakah": "al_hasakah",
             "Daraa": "daraa",
             "As-Suwayda": "as_suwayda",
+            "Sweida": "as_suwayda",
+            "sweida": "as_suwayda",
             "Quneitra": "quneitra",
         }
 
