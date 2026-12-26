@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional
 from content.schema import RichPlaceContent
 from content.validate import load_content_dir
 from core.persona import TravelerProfile, score_item_alignment
+from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from planner.schemas import TripDay, TripPlan, TripRequest, TripStayOption, TripStop
 from planner.travel_time import OfflineRoadMatrixRouter, RoutingPort
 from planner.validate import validate_itinerary
@@ -190,6 +191,21 @@ class JourneyPlanner:
                     dwell = rich.recommended_dwell_minutes if rich else 75
                     notes_ar = rich.etiquette_ar if rich else ""
                     notes_en = rich.etiquette_en if rich else ""
+
+                    # Batch P4: Enrich stop with offline crowd-window timing note (Fri-Sat weekend / Sunday liturgy)
+                    overlay = lookup_crowd_overlay(
+                        db._conn,  # noqa: SLF001
+                        cand_gov,
+                        str(cand["name_en"]),
+                        str(cand["name_ar"]),
+                        str(cand.get("category", "")),
+                    )
+                    if overlay:
+                        c_ar, c_en = format_crowd_advisory(overlay, weekday=weekday)
+                        if c_ar:
+                            notes_ar = f"{notes_ar} {c_ar}".strip()
+                        if c_en:
+                            notes_en = f"{notes_en} {c_en}".strip()
 
                     if ("palmyra" in slug.lower() or "tadmur" in slug.lower()) and not any(
                         "guide" in a.lower() for a in advisories
