@@ -148,15 +148,19 @@ def evaluate_evidence(
             reason="category_query_no_live_commercial_ranking",
         )
 
-    # 6. Named entity verification gate (e.g. "وين صاير مطعم القمر الأزرق بحلب؟")
+    # 6. Named entity verification gate (e.g. "وين صاير مطعم القمر الأزرق بحلب؟", "قهوه النوفره")
     if frame.entity_resolution_type == "NAMED_ENTITY" and frame.named_entity_candidate:
-        # Distinctive tokens from the named entity itself (excluding head noun like مطعم/فندق/مقهى)
+        # Distinctive tokens from the named entity itself (excluding head noun like مطعم/فندق/مقهى/قهوه/حمام/خان/سوق/كراج)
         entity_words = [
             w for w in frame.named_entity_candidate.split()
             if w not in _GENERIC_DINING_TOKENS and len(w) >= 3
         ]
-        # Skip leading landmark head noun if additional distinctive words exist
-        _HEAD_NOUNS = {"مطعم", "مقهى", "مقهي", "كافيه", "فندق", "اوتيل", "قلعة", "قصر", "جامع", "مسجد", "دير", "كنيسة", "كنيس", "متحف"}
+        _HEAD_NOUNS = {
+            "مطعم", "مقهى", "مقهي", "كافيه", "قهوة", "قهوه", "فندق", "اوتيل", "نزل",
+            "قلعة", "قلعه", "قصر", "جامع", "مسجد", "دير", "كنيسة", "كنيسه", "كنيس",
+            "متحف", "حمام", "خان", "سوق", "كراج", "تكية", "تكيه", "بيمارستان", "برج",
+            "نبع", "تل", "معبد", "مسرح", "ضريح", "جزيرة", "جزيره", "شلال", "شلالات",
+        }
         distinctive = [w for w in entity_words if w not in _HEAD_NOUNS] or entity_words
         needed = 1 if len(distinctive) <= 1 else min(2, len(distinctive))
 
@@ -165,12 +169,12 @@ def evaluate_evidence(
         verified: List[RetrievedCandidate] = []
         for c in candidates:
             # A dish recipe (e.g. قمر الدين) NEVER proves a named restaurant (e.g. مطعم القمر الأزرق) exists!
-            if intent in ("dining_discovery", "specialty_coffee", "stays") and c.source_table == "dishes":
+            if intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays") and c.source_table == "dishes":
                 continue
-            name_blob = normalize_arabic(f"{c.name_ar} {c.name_en}")
+            name_blob = normalize_arabic(f"{c.name_ar} {c.name_en}", unify_teh_marbuta=True)
             hits = 0
             for w in distinctive:
-                nw = normalize_arabic(w)
+                nw = normalize_arabic(w, unify_teh_marbuta=True)
                 nb = nw[2:] if nw.startswith("ال") and len(nw) >= 4 else nw
                 if nw in name_blob or (len(nb) >= 3 and nb in name_blob):
                     hits += 1

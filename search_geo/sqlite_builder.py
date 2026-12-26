@@ -2864,6 +2864,40 @@ def build_offline_sqlite_db(
 
             CREATE INDEX idx_crowd_gov ON crowd_overlays(governorate_id);
             CREATE INDEX idx_crowd_arch ON crowd_overlays(archetype);
+
+            CREATE TABLE catalog_index (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                domain_group TEXT NOT NULL,
+                source_table TEXT NOT NULL,
+                slug TEXT NOT NULL,
+                governorate_id TEXT NOT NULL,
+                governorate_label TEXT NOT NULL DEFAULT '',
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL DEFAULT '',
+                category TEXT NOT NULL DEFAULT '',
+                unesco_status TEXT NOT NULL DEFAULT 'none',
+                unesco_year INTEGER,
+                lat REAL,
+                lon REAL,
+                summary_ar TEXT NOT NULL DEFAULT '',
+                summary_en TEXT NOT NULL DEFAULT '',
+                UNIQUE(source_table, slug)
+            );
+
+            CREATE INDEX idx_catalog_domain ON catalog_index(domain_group);
+            CREATE INDEX idx_catalog_gov ON catalog_index(governorate_id);
+            CREATE INDEX idx_catalog_table ON catalog_index(source_table);
+
+            CREATE VIRTUAL TABLE catalog_fts USING fts5(
+                domain_group UNINDEXED,
+                source_table UNINDEXED,
+                slug UNINDEXED,
+                governorate_id UNINDEXED,
+                name_norm,
+                aliases_norm,
+                summary_norm,
+                tokenize='unicode61'
+            );
             """
         )
 
@@ -4246,8 +4280,315 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 16. Build unified cross-table catalog_index + catalog_fts across all 20 curated tables
+        #     (strictly excludes held social accounts & unverified medical clinics!)
+        conn.row_factory = sqlite3.Row
+        gov_en_map = {gid: g["name_en"] for gid, g in gov_lookup.items()}
+
+        def _index_catalog_row(
+            domain_group: str,
+            source_table: str,
+            slug: str,
+            gov_id: str,
+            name_ar: str,
+            name_en: str = "",
+            category: str = "",
+            unesco_status: str = "none",
+            unesco_year: Optional[int] = None,
+            lat: Optional[float] = None,
+            lon: Optional[float] = None,
+            aliases: str = "",
+            summary_ar: str = "",
+            summary_en: str = "",
+            gov_label: str = "",
+        ) -> None:
+            if not slug or not (name_ar or name_en):
+                return
+            gl = gov_label or gov_en_map.get(gov_id, gov_id)
+            cur = conn.execute(
+                """
+                INSERT OR IGNORE INTO catalog_index (
+                    domain_group, source_table, slug, governorate_id, governorate_label,
+                    name_ar, name_en, category, unesco_status, unesco_year,
+                    lat, lon, summary_ar, summary_en
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                (
+                    domain_group, source_table, slug, gov_id, gl,
+                    name_ar, name_en, category, unesco_status or "none", unesco_year,
+                    lat, lon, summary_ar, summary_en,
+                ),
+            )
+            if cur.rowcount == 0:
+                return
+            rid = cur.lastrowid
+            conn.execute(
+                """
+                INSERT INTO catalog_fts (
+                    rowid, domain_group, source_table, slug, governorate_id,
+                    name_norm, aliases_norm, summary_norm
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                (
+                    rid,
+                    domain_group,
+                    source_table,
+                    slug,
+                    gov_id,
+                    normalize_for_fts(f"{name_ar} {name_en}", expand_dialect=True),
+                    normalize_for_fts(f"{aliases} {gl} {category}", expand_dialect=True),
+                    normalize_for_fts(f"{summary_ar} {summary_en}", expand_dialect=False),
+                ),
+            )
+
+        # places (keep governorate_hub out of default name boosts? keep tagged cleanly)
+        for r in conn.execute("SELECT * FROM places;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "heritage_landmark", "places", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd["category"]),
+                str(rd["unesco_status"]), rd["unesco_year"], rd["lat"], rd["lon"],
+                aliases=f"{rd.get('aliases_ar','')} {rd.get('city_ar','')}",
+                summary_ar=str(rd.get("summary_ar") or ""), summary_en=str(rd.get("summary_en") or ""),
+            )
+
+        # historic_hammams
+        for r in conn.execute("SELECT * FROM historic_hammams;").fetchall():
+            rd = dict(r)
+            st_note = f" [{rd['conservation_access_status']}]" if rd.get("conservation_access_status") else ""
+            sc_note = f" — {rd['gender_schedule_note_ar']}" if rd.get("gender_schedule_note_ar") else ""
+            _index_catalog_row(
+                "heritage_landmark", "historic_hammams", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), "historic_hammam",
+                "inscribed" if rd.get("unesco_status") == "inscribed" else "none", None,
+                rd["lat"], rd["lon"],
+                aliases=f"حمام حمامات السوق hammam bathhouse {rd.get('era_founded','')}",
+                summary_ar=f"{rd.get('summary_ar') or rd.get('contextual_header_ar') or ''}{st_note}{sc_note}",
+                summary_en=str(rd.get("summary_en") or rd.get("contextual_header_en") or ""),
+            )
+
+        # evening_zones (historic cafes like مقهى النوفرة التراثي + specialty coffee + evening spots!)
+        for r in conn.execute("SELECT * FROM evening_zones;").fetchall():
+            rd = dict(r)
+            safe_ar = f" — النقل الآمن: {rd['safe_return_transit_note_ar']}" if rd.get("safe_return_transit_note_ar") else ""
+            _index_catalog_row(
+                "evening_cafe", "evening_zones", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("record_subtype") or "evening_zone"),
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"قهوة قهوه مقهى كافيه {rd.get('record_subtype','')} {rd.get('region_cluster','')}",
+                summary_ar=f"{rd.get('summary_ar') or rd.get('contextual_header_ar') or ''}{safe_ar}",
+                summary_en=str(rd.get("summary_en") or rd.get("contextual_header_en") or ""),
+            )
+
+        # culinary_districts & dishes
+        for r in conn.execute("SELECT * FROM culinary_districts;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "dining_food", "culinary_districts", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), "culinary_district",
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"{rd.get('specialties_json','')} {rd.get('region_cluster','')}",
+                summary_ar=str(rd.get("summary_ar") or rd.get("contextual_header_ar") or ""),
+                summary_en=str(rd.get("summary_en") or rd.get("contextual_header_en") or ""),
+            )
+        for r in conn.execute("SELECT * FROM dishes;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "dining_food", "dishes", str(rd["slug"]), "",
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("category") or "dish"),
+                "none", None, None, None,
+                aliases=str(rd.get("region_cluster") or ""),
+                summary_ar=str(rd.get("description_ar") or ""),
+                summary_en=str(rd.get("description_en") or ""),
+                gov_label=str(rd.get("region_cluster") or "Syria"),
+            )
+
+        # faith_sites
+        for r in conn.execute("SELECT * FROM faith_sites;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "faith", "faith_sites", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), f"faith_{rd.get('faith_tradition','')}",
+                str(rd.get("unesco_status") or "none"), None, rd["lat"], rd["lon"],
+                aliases=f"{rd.get('faith_tradition','')} {rd.get('sub_tradition','')}",
+                summary_ar=str(rd.get("summary_ar") or rd.get("contextual_header_ar") or ""),
+                summary_en=str(rd.get("summary_en") or rd.get("contextual_header_en") or ""),
+            )
+
+        # museums, artisan_crafts, souqs_and_khans, archaeological_sites
+        for tbl, cat, extra_aliases in (
+            ("museums", "museum", "متحف متاحف museum"),
+            ("artisan_crafts", "artisan_craft", "حرفة حرف craft artisan"),
+            ("souqs_and_khans", "souq_or_khan", "سوق اسواق خان خانات souq khan"),
+            ("archaeological_sites", "archaeological_site", "قلعة قلاع حصن تل اثار آثار citadel castle tell"),
+        ):
+            for r in conn.execute(f"SELECT * FROM {tbl};").fetchall():
+                rd = dict(r)
+                _index_catalog_row(
+                    "heritage_landmark", tbl, str(rd["slug"]), str(rd["governorate_id"]),
+                    str(rd["name_ar"]), str(rd["name_en"]), cat,
+                    str(rd.get("unesco_status") or "none"), None, rd["lat"], rd["lon"],
+                    aliases=extra_aliases,
+                    summary_ar=str(rd.get("contextual_header_ar") or rd.get("access_note_ar") or ""),
+                    summary_en=str(rd.get("contextual_header_en") or rd.get("access_note_en") or ""),
+                )
+
+        # governorate_icons, editorial_stories, walking_tours, multi_day_itineraries
+        for r in conn.execute("SELECT * FROM governorate_icons;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "heritage_landmark", "governorate_icons", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["signature_icon_ar"]), str(rd["signature_icon_en"]), "governorate_icon",
+                str(rd.get("unesco_status") or "none"), None, rd["lat"], rd["lon"],
+                aliases=f"أيقونة معلم signature icon {rd.get('icon_key','')}",
+                summary_ar=f"{rd.get('motto_tagline_ar') or ''} {rd.get('disambiguation_note_ar') or ''}".strip(),
+                summary_en=f"{rd.get('motto_tagline_en') or ''} {rd.get('disambiguation_note_en') or ''}".strip(),
+            )
+        for r in conn.execute("SELECT * FROM editorial_stories;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "heritage_landmark", "editorial_stories", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["title_ar"]), str(rd["title_en"]), f"story_{rd.get('category','')}",
+                "none", None, None, None,
+                aliases=f"قصة حكاية {rd.get('tags_json','')}",
+                summary_ar=str(rd.get("contextual_header_ar") or rd.get("story_ar") or "")[:360],
+                summary_en=str(rd.get("contextual_header_en") or rd.get("story_en") or "")[:360],
+            )
+        for r in conn.execute("SELECT * FROM walking_tours;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "heritage_landmark", "walking_tours", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), "walking_tour",
+                str(rd.get("unesco_status") or "none"), None, None, None,
+                aliases="جولة مشي walking tour",
+                summary_ar=str(rd.get("contextual_header_ar") or rd.get("safety_advisory_ar") or ""),
+                summary_en=str(rd.get("contextual_header_en") or rd.get("safety_advisory_en") or ""),
+            )
+        for r in conn.execute("SELECT * FROM multi_day_itineraries;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "itinerary", "multi_day_itineraries", str(rd["slug"]), "nationwide",
+                str(rd["title_ar"]), str(rd["title_en"]), "multi_day_itinerary",
+                "none", None, None, None,
+                aliases=f"برنامج خطة رحلة itinerary {rd.get('theme','')} {rd.get('governorates_json','')}",
+                summary_ar=str(rd.get("contextual_header_ar") or ""),
+                summary_en=str(rd.get("contextual_header_en") or ""),
+                gov_label="Syria",
+            )
+
+        # stays_v2 & stays_guide
+        for r in conn.execute("SELECT * FROM stays_v2;").fetchall():
+            rd = dict(r)
+            solar_lbl = "نعم" if rd.get("power_24h_solar") == 1 else "قيد التحقق"
+            cash_lbl = "نعم" if rd.get("pay_on_arrival_cash") == 1 else "حسب المنصة"
+            _index_catalog_row(
+                "stay", "stays_v2", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("stay_type") or "stay"),
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"فندق اوتيل بيت عربي نزل {rd.get('stay_type','')}",
+                summary_ar=f"طاقة شمسية: {solar_lbl} | الدفع عند الوصول: {cash_lbl} | {rd.get('contextual_header_ar') or ''}",
+                summary_en=str(rd.get("contextual_header_en") or ""),
+            )
+        for r in conn.execute("SELECT * FROM stays_guide;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "stay", "stays_guide", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("stay_type") or "stay"),
+                "none", None, None, None,
+                aliases=f"فندق اوتيل إقامة {rd.get('locality_ar','')}",
+                summary_ar=str(rd.get("notes_ar") or ""),
+                summary_en=str(rd.get("booking_platform") or ""),
+            )
+
+        # nature_trails, activities, initiatives, cultural_events
+        for r in conn.execute("SELECT * FROM nature_trails;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "outdoor", "nature_trails", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("activity_type") or "nature_trail"),
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"مسار هايكنغ تخييم طبيعة {rd.get('setting','')} {rd.get('activity_type','')}",
+                summary_ar=str(rd.get("contextual_header_ar") or rd.get("safety_advisory") or ""),
+                summary_en=str(rd.get("contextual_header_en") or ""),
+            )
+        for r in conn.execute("SELECT * FROM activities;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "outdoor", "activities", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("activity_type") or "activity"),
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"نشاط رياضة جري تخييم {rd.get('category','')} {rd.get('activity_type','')}",
+                summary_ar=str(rd.get("summary_ar") or rd.get("contextual_header_ar") or ""),
+                summary_en=str(rd.get("summary_en") or rd.get("contextual_header_en") or ""),
+            )
+        for r in conn.execute("SELECT * FROM initiatives;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "outdoor", "initiatives", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("activity_type") or "initiative"),
+                "none", None, None, None,
+                aliases=f"مبادرة {rd.get('regions_ar','')} {rd.get('activity_type','')}",
+                summary_ar=str(rd.get("summary_ar") or ""),
+                summary_en="",
+            )
+        for r in conn.execute("SELECT * FROM cultural_events;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "culture_event", "cultural_events", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("category") or "cultural_event"),
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"موسيقى مسرح مهرجان اوبرا {rd.get('sub_genre','')}",
+                summary_ar=str(rd.get("live_schedule_note_ar") or rd.get("contextual_header_ar") or ""),
+                summary_en=str(rd.get("live_schedule_note_en") or rd.get("contextual_header_en") or ""),
+            )
+
+        # pullman_terminals, city_transit_routes, inter_city_corridors, transit_and_crossings
+        for r in conn.execute("SELECT * FROM pullman_terminals;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "transit", "pullman_terminals", str(rd["slug"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("terminal_type") or "pullman_terminal"),
+                "none", None, rd["lat"], rd["lon"],
+                aliases=f"كراج بولمان محطة {rd.get('dialect_aliases_json','')}",
+                summary_ar=str(rd.get("contextual_header_ar") or rd.get("notes") or ""),
+                summary_en=str(rd.get("contextual_header_en") or ""),
+            )
+        for r in conn.execute("SELECT * FROM city_transit_routes;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "transit", "city_transit_routes", str(rd["route_id"]), str(rd["governorate_id"]),
+                str(rd["name_ar"]), str(rd["name_en"]), "city_transit_route",
+                "none", None, None, None,
+                aliases=f"سرفيس نقل داخلي باص {rd.get('city_id','')}",
+                summary_ar=f"خط نقل داخلي ({rd.get('stops_count', 0)} موقف)",
+                summary_en=f"Intra-city transit route ({rd.get('stops_count', 0)} stops)",
+            )
+        for r in conn.execute("SELECT * FROM inter_city_corridors;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "transit", "inter_city_corridors", str(rd["slug"]), "nationwide",
+                f"{rd['origin']} ↔ {rd['destination']}", f"{rd['origin']} <-> {rd['destination']}",
+                "inter_city_corridor", "none", None, None, None,
+                aliases=f"بولمان سفر {rd.get('pullman_terminal_ar','')}",
+                summary_ar=str(rd.get("contextual_header_ar") or rd.get("route_note") or ""),
+                summary_en=str(rd.get("contextual_header_en") or ""),
+                gov_label="Syria",
+            )
+        for r in conn.execute("SELECT * FROM transit_and_crossings;").fetchall():
+            rd = dict(r)
+            _index_catalog_row(
+                "transit", "transit_and_crossings", str(rd["slug"]), "nationwide",
+                str(rd["name_ar"]), str(rd["name_en"]), str(rd.get("category") or "transit"),
+                "none", None, None, None,
+                aliases=str(rd.get("corridor_or_scope_ar") or ""),
+                summary_ar=str(rd.get("details_ar") or ""),
+                summary_en=str(rd.get("details_en") or ""),
+                gov_label="Syria",
+            )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
+        conn.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('optimize');")
         conn.commit()
         conn.execute("VACUUM;")
         conn.commit()
@@ -4286,6 +4627,8 @@ def build_offline_sqlite_db(
             "multi_day_itineraries",
             "social_directory_v4",
             "crowd_overlays",
+            "catalog_index",
+            "catalog_fts",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])

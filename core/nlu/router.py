@@ -47,8 +47,11 @@ _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=r
 _FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
     "شعبي", "شعبية", "تقليدي", "تقليدية", "محلي", "محلية", "رخيص", "رخيصة",
     "عائلي", "عائلية", "فاخر", "فاخرة", "سريع", "سريعة", "حلال", "نباتي",
-    "نباتية", "مفتوح", "قريب", "حولي", "عربي", "عربية", "تركي", "ايطالي",
-    "مطاعم", "مطعم", "محل", "محلات", "اسمه", "باسم",
+    "نباتية", "مفتوح", "قريب", "حولي", "عربي", "عربية", "تركي", "تركية", "ايطالي",
+    "فرنسي", "فرنسية", "مختص", "مختصة", "مختصه", "مقطر", "مقطرة", "تراثي", "تراثية",
+    "قديم", "قديمة", "مسائي", "مسائية", "تاريخي", "تاريخية", "سوقي", "سوقية",
+    "مطاعم", "مطعم", "محل", "محلات", "مقاهي", "مقهى", "مقهي", "كافيه", "كافيهات",
+    "قهوة", "قهوه", "اسمه", "باسم",
 }
 
 _NAMED_VENUE_EN_RE = re.compile(
@@ -58,7 +61,7 @@ _EN_VENUE_SUFFIX_RE = re.compile(
     r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}\s+(?:Bistro|Inn|Restaurant|Cafe|Coffee|Hotel|Lounge|Bakery|Diner|Eatery|Grill|Pizzeria|Suites|Resort))\b"
 )
 _AR_NAMED_VENUE_RE = re.compile(
-    r"(?:(?:مطعم|مقهى|مقهي|كافيه|فندق|اوتيل|نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح)\s+)"
+    r"(?:(?:مطعم|مقهى|مقهي|كافيه|قهوة|قهوه|فندق|اوتيل|نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح|حمام|خان|سوق|كراج|تكية|تكيه|بيمارستان|برج|نبع|تل)\s+)"
     r"((?:[\u0621-\u064A\u0671-\u06D3]+(?:\s+[\u0621-\u064A\u0671-\u06D3]+){0,2}))"
 )
 
@@ -271,7 +274,7 @@ def _extract_named_entity_candidate(
             continue
         non_food_tail.append(tok)
 
-    if primary_intent in ("dining_discovery", "specialty_coffee", "stays") and not non_food_tail:
+    if primary_intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays") and not non_food_tail:
         return None
     if primary_intent == "dining_discovery" and food_categories and not has_explicit_name_marker:
         # e.g. "مطعم شاورما بحلب" -> CATEGORY_QUERY, never "restaurant named Shawarma"
@@ -282,12 +285,21 @@ def _extract_named_entity_candidate(
         ):
             return None
 
-    # Guard: "مطعم هادي" / "مطعم شعبي" / "مطعم نظيف" are category adjectives, not venue names
-    _FOOD_WORDS_EXTRA = {"هادي", "هادئ", "هادية", "هادئة", "نظيف", "مرتب", "حلو", "لطيف", "قديم", "جديد", "مفتوح"}
-    if primary_intent in ("dining_discovery", "specialty_coffee", "stays") and all(
-        (t in _FOOD_WORDS_SET or t in _FOOD_WORDS_EXTRA or (t[2:] if t.startswith("ال") else t) in _FOOD_WORDS_SET)
+    # Guard: "مطعم هادي" / "مطعم شعبي" / "مقهى قديم" / "قهوة مختصة" / "سوق شعبي" are category adjectives, not venue names
+    _FOOD_WORDS_EXTRA = {
+        "هادي", "هادئ", "هادية", "هادئة", "نظيف", "مرتب", "حلو", "لطيف",
+        "قديم", "قديمة", "جديد", "جديدة", "مفتوح", "للمشي", "مسقوف", "مغطى",
+        "مرخص", "مرخصة", "معدني", "معدنية", "كبريتي", "كبريتية", "بولمان",
+        "سرافيس", "سرفيس", "للعمل", "لابتوب", "السوق", "سوق", "المدينة",
+        "سوريا", "للشباب", "للعائلات", "بنات", "شباب", "سيدات", "رجال",
+    }
+    if primary_intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays", "general_syria", "heritage_places") and all(
+        (t in _FOOD_WORDS_SET or t in _FOOD_WORDS_EXTRA or (t[2:] if t.startswith("ال") else t) in (_FOOD_WORDS_SET | _FOOD_WORDS_EXTRA))
         for t in tail_tokens
     ):
+        return None
+    # Guard: "قهوة على الفحم" / "كراج البولمان" (generic descriptors) remain category/route queries
+    if tail_tokens[0] in ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول"):
         return None
 
     head_word = head_and_tail.split()[0]
@@ -395,6 +407,9 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     named_entity: Optional[str] = None
     if primary_intent in ("complaints_audit", "official_contacts", "out_of_scope"):
         entity_type: EntityResolutionType = "ACTION_OR_SAFETY"
+    elif primary_intent == "city_commute" and _contains_any_phrase(norm, ("كراج", "محطة", "موقف")):
+        named_entity = _extract_named_entity_candidate(turn, primary_intent, food_categories, loc_tokens)
+        entity_type = "NAMED_ENTITY" if named_entity else "ROUTE_OR_PLAN"
     elif primary_intent in ("city_commute", "intercity_transit", "trip_planning"):
         entity_type = "ROUTE_OR_PLAN"
     elif primary_intent == "general_syria" and (govs or neighborhoods) and not subject_tokens:
@@ -412,7 +427,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
 
     # 5. Missing required slot check (prevents Laban et al. +112% underspecified multi-turn drift!)
     missing_slots: List[str] = []
-    if primary_intent == "city_commute" and not govs and not neighborhoods:
+    if primary_intent == "city_commute" and entity_type != "NAMED_ENTITY" and not govs and not neighborhoods:
         missing_slots.append("city_or_governorate")
     if primary_intent == "dining_discovery" and entity_type == "CATEGORY_QUERY" and not govs and not neighborhoods and turn.lat is None:
         missing_slots.append("city_or_governorate")

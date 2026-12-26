@@ -15,7 +15,8 @@ from pydantic import BaseModel, Field
 
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
-from search_geo.arabic_normalizer import normalize_arabic
+from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
+from search_geo.arabic_normalizer import normalize_arabic, normalize_query
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
 
 # Map canonical governorate_id -> region_cluster used in `dishes` table
@@ -77,14 +78,156 @@ class RetrievedCandidate(BaseModel):
 
 
 def _match_tokens(text_blob: str, tokens: List[str]) -> List[str]:
-    norm_blob = normalize_arabic(text_blob)
+    norm_blob = normalize_arabic(text_blob, unify_teh_marbuta=True)
     hits: List[str] = []
     for tok in tokens:
-        nt = normalize_arabic(tok)
+        nt = normalize_arabic(tok, unify_teh_marbuta=True)
         bare = nt[2:] if nt.startswith("ال") and len(nt) >= 4 else nt
         if len(bare) >= 2 and (nt in norm_blob or bare in norm_blob):
             hits.append(tok)
     return hits
+
+
+_DOMAIN_BOOST_BY_INTENT: Dict[str, tuple[str, ...]] = {
+    "evening_culture": ("evening_cafe", "culture_event"),
+    "specialty_coffee": ("evening_cafe", "dining_food"),
+    "dining_discovery": ("dining_food",),
+    "religious_heritage": ("faith", "heritage_landmark"),
+    "stays": ("stay",),
+    "outdoor_activity": ("outdoor",),
+    "cultural_music_events": ("culture_event", "evening_cafe"),
+    "city_commute": ("transit",),
+    "intercity_transit": ("transit",),
+    "heritage_places": ("heritage_landmark", "faith"),
+    "trip_planning": ("itinerary", "heritage_landmark"),
+}
+
+
+def _safe_fts_terms(query_text: str) -> List[str]:
+    """Extract safe, quoted FTS5 OR-terms with normalized ة/ه and bare stems."""
+    import re as _re
+
+    nq = normalize_query(query_text)
+    terms: List[str] = []
+    seen: Set[str] = set()
+    for raw_tok in nq["fts_tokens"]:
+        for variant in (raw_tok, normalize_arabic(raw_tok, unify_teh_marbuta=True)):
+            cleaned = _re.sub(r"[^\w\u0621-\u064A\u0671-\u06D3]+", "", variant, flags=_re.UNICODE)
+            if len(cleaned) < 2:
+                continue
+            for cand in (cleaned, cleaned[2:] if cleaned.startswith("ال") and len(cleaned) >= 5 else ""):
+                if len(cand) >= 2 and cand not in seen:
+                    seen.add(cand)
+                    terms.append(cand)
+    return terms[:18]
+
+
+def _search_catalog_fts(
+    conn: sqlite3.Connection,
+    query_text: str,
+    frame: QueryFrame,
+    *,
+    allowed_domains: Optional[tuple[str, ...]] = None,
+    exclude_tables: tuple[str, ...] = (),
+    limit: int = 8,
+) -> List[RetrievedCandidate]:
+    """Cross-table FTS5 search over `catalog_index` + `catalog_fts` (all 20 curated tables)."""
+    terms = _safe_fts_terms(query_text)
+    if not terms:
+        return []
+    match_expr = " OR ".join(f'"{t}"' for t in terms)
+    clauses = ["catalog_fts MATCH ?"]
+    params: List[Any] = [match_expr]
+    if len(frame.governorate_ids) == 1:
+        clauses.append("(c.governorate_id = ? OR c.governorate_id = 'nationwide' OR c.governorate_id = '')")
+        params.append(frame.governorate_ids[0])
+    if allowed_domains:
+        ph = ", ".join("?" for _ in allowed_domains)
+        clauses.append(f"c.domain_group IN ({ph})")
+        params.extend(allowed_domains)
+    if exclude_tables:
+        ph = ", ".join("?" for _ in exclude_tables)
+        clauses.append(f"c.source_table NOT IN ({ph})")
+        params.extend(exclude_tables)
+    sql = f"""
+        SELECT c.*, (-bm25(catalog_fts, 12.0, 6.0, 1.5)) AS bm25_score
+        FROM catalog_fts
+        JOIN catalog_index c ON c.id = catalog_fts.rowid
+        WHERE {' AND '.join(clauses)}
+        ORDER BY bm25_score DESC
+        LIMIT ?;
+    """
+    params.append(max(limit * 3, 20))
+    try:
+        rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
+    except sqlite3.OperationalError:
+        return []
+
+    preferred_domains = _DOMAIN_BOOST_BY_INTENT.get(frame.primary_intent, ())
+    out: List[RetrievedCandidate] = []
+    for r in rows:
+        blob = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('summary_ar','')}"
+        matched = _match_tokens(blob, frame.subject_tokens)
+        score = float(r.get("bm25_score") or 0.0)
+        # Domain-aware tie-breaker & priority boost (e.g. قهوه النوفره -> evening_zones #1!)
+        if r.get("domain_group") in preferred_domains:
+            score += 8.0
+            if preferred_domains and r.get("domain_group") == preferred_domains[0]:
+                score += 4.0
+        # Exact name match boost over summary-only mention
+        name_matched = _match_tokens(f"{r.get('name_ar','')} {r.get('name_en','')}", frame.subject_tokens)
+        score += 5.0 * len(name_matched)
+        # Keep governorate_hubs below specific landmarks when subject tokens exist
+        if r.get("category") == "governorate_hub" and frame.subject_tokens:
+            score -= 6.0
+        out.append(
+            RetrievedCandidate(
+                source_table=str(r.get("source_table") or "catalog_index"),
+                slug=str(r.get("slug") or ""),
+                name_ar=str(r.get("name_ar") or ""),
+                name_en=str(r.get("name_en") or ""),
+                governorate_id=str(r.get("governorate_id") or ""),
+                governorate_label=str(r.get("governorate_label") or r.get("governorate_id") or ""),
+                category=str(r.get("category") or ""),
+                summary_ar=str(r.get("summary_ar") or ""),
+                summary_en=str(r.get("summary_en") or ""),
+                lat=r.get("lat"),
+                lon=r.get("lon"),
+                unesco_status=str(r.get("unesco_status") or "none"),
+                unesco_year=r.get("unesco_year"),
+                score=round(score, 3),
+                matched_subject_tokens=matched,
+            )
+        )
+    out.sort(key=lambda c: (-len(c.matched_subject_tokens), -c.score, c.slug))
+    return out[:limit]
+
+
+def _attach_crowd_hints(
+    conn: sqlite3.Connection,
+    candidates: List[RetrievedCandidate],
+    *,
+    max_items: int = 3,
+) -> List[RetrievedCandidate]:
+    """Attach compact offline crowd-window timing metadata to top candidates."""
+    for cand in candidates[:max_items]:
+        if not cand.governorate_id or cand.governorate_id in ("nationwide", "national"):
+            continue
+        ov = lookup_crowd_overlay(
+            conn,
+            cand.governorate_id,
+            cand.name_en,
+            cand.name_ar,
+            cand.category,
+        )
+        if not ov:
+            continue
+        c_ar, c_en = format_crowd_advisory(ov, weekday=None)
+        if c_ar:
+            cand.extra["crowd_hint_ar"] = c_ar
+        if c_en:
+            cand.extra["crowd_hint_en"] = c_en
+    return candidates
 
 
 def _retrieve_culinary_districts(
@@ -168,7 +311,7 @@ def _retrieve_evening_zones(
                 ).fetchall()
             ]
         else:
-            rows = [dict(r) for r in conn.execute("SELECT * FROM evening_zones LIMIT 20;").fetchall()]
+            rows = [dict(r) for r in conn.execute("SELECT * FROM evening_zones LIMIT 100;").fetchall()]
     except sqlite3.OperationalError:
         return []
 
@@ -179,7 +322,9 @@ def _retrieve_evening_zones(
         if frame.hard_constraints.get("family_kids") and r.get("family_friendly") == 0:
             continue
         subtype = str(r.get("record_subtype", "evening_zone"))
-        score = 6.0
+        name_blob = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('summary_ar','')}"
+        subj_hits = _match_tokens(name_blob, [t for t in frame.subject_tokens if t not in ("قهوه", "قهوة", "مقهى", "مقهي", "كافيه")])
+        score = 6.0 + (12.0 * len(subj_hits))
         if frame.primary_intent == "specialty_coffee" and "coffee" in subtype:
             score += 7.0
         if frame.hard_constraints.get("smoke_free_required") and r.get("smoke_free_family_section") == 1:
@@ -571,6 +716,19 @@ def retrieve_for_frame(
         if intent in ("complaints_audit", "official_contacts"):
             return _retrieve_contacts(db, turn, frame, limit=limit)
 
+        # Cross-table NAMED_ENTITY resolution via unified catalog_fts (all 20 curated tables!)
+        if frame.entity_resolution_type == "NAMED_ENTITY" and frame.named_entity_candidate:
+            exclude: tuple[str, ...] = ("dishes",) if intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays") else ()
+            named_hits = _search_catalog_fts(
+                conn,
+                frame.named_entity_candidate,
+                frame,
+                exclude_tables=exclude,
+                limit=limit,
+            )
+            if named_hits:
+                return _attach_crowd_hints(conn, named_hits, max_items=3)
+
         if intent == "stays":
             v2_stays = _retrieve_stays_v2(conn, frame, limit=limit)
             if v2_stays:
@@ -607,7 +765,18 @@ def retrieve_for_frame(
             return candidates
 
         if intent == "city_commute":
-            return _retrieve_transit_routes(conn, frame, limit=limit)
+            commute_hits = _retrieve_transit_routes(conn, frame, limit=limit)
+            if any(k in turn.normalized_ar for k in ("كراج", "بولمان", "محطة", "terminal", "garage")):
+                term_hits = _search_catalog_fts(
+                    conn,
+                    turn.clean_text,
+                    frame,
+                    allowed_domains=("transit",),
+                    limit=limit,
+                )
+                seen_s = {c.slug for c in term_hits}
+                return (term_hits + [c for c in commute_hits if c.slug not in seen_s])[:limit]
+            return commute_hits
 
         if intent == "cultural_music_events":
             ev_hits = _retrieve_cultural_events(conn, frame, limit=limit)
@@ -925,4 +1094,11 @@ def retrieve_for_frame(
             except sqlite3.OperationalError:
                 pass
         candidates.sort(key=lambda c: (-len(c.matched_subject_tokens), -c.score, c.slug))
-        return candidates[:limit]
+        # Merge cross-table catalog_fts hits so any entity in any of the 20 curated tables is discoverable!
+        existing_keys = {(c.source_table, c.slug) for c in candidates}
+        for fc in _search_catalog_fts(conn, turn.clean_text, frame, limit=limit):
+            if (fc.source_table, fc.slug) not in existing_keys:
+                candidates.append(fc)
+                existing_keys.add((fc.source_table, fc.slug))
+        candidates.sort(key=lambda c: (-len(c.matched_subject_tokens), -c.score, c.slug))
+        return _attach_crowd_hints(conn, candidates[:limit], max_items=3)
