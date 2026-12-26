@@ -123,8 +123,10 @@ def _extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], L
             st = strip_proclitic_token(raw_tok)
             for cand in (raw_tok, st):
                 if cand in TOKEN_GOVERNORATE_ALIASES:
-                    # Skip "الشام" when it is part of "بصرى الشام"
+                    # Skip "الشام" when it is part of "بصرى الشام", and skip "دمشق" when only "ريف دمشق" was named
                     if cand == "الشام" and "بصري" in norm_text:
+                        continue
+                    if cand == "دمشق" and "ريف دمشق" in norm_text and "دمشق القديمة" not in norm_text:
                         continue
                     # Disambiguate "حمص" (Homs city vs hummus dish in food context)
                     if cand == "حمص" and _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "مطعم")):
