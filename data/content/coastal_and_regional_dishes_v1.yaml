@@ -1,0 +1,2211 @@
+metadata:
+  dataset: coastal_and_regional_dishes_v1
+  batch: SAWWAH-Syria Batch P3 — Folder 34
+  generated_at: '2026-12-26'
+  total_dishes: 64
+  governorates_covered: 14
+  canonical_region_clusters:
+  - aleppine
+  - central
+  - coastal
+  - damascene
+  - eastern
+  - southern
+  dedup_checked_against:
+  - SAWWAH-Syria-08-Stays-Food-Transport/syrian_food_catalog_staging.yaml (30 dishes)
+  - SAWWAH-Syria-13-Wasfatna-Syofficial-Ingest/wasfatna_recipes_staging.csv (92 Wasfatna MIT recipes)
+  region_cluster_counts:
+    aleppine: 8
+    central: 10
+    coastal: 16
+    damascene: 5
+    eastern: 13
+    southern: 12
+  governorate_counts:
+    Al-Hasakah: 4
+    Aleppo: 4
+    As-Suwayda: 5
+    Damascus: 3
+    Daraa: 4
+    Deir ez-Zor: 6
+    Hama: 5
+    Homs: 5
+    Idlib: 4
+    Latakia: 9
+    Quneitra: 3
+    Raqqa: 3
+    Rif Dimashq: 2
+    Tartus: 7
+  dish_category_counts:
+    beverage: 5
+    bread_pastry: 7
+    cheese_dairy: 7
+    main: 14
+    mezze: 6
+    mouneh_preserve: 10
+    seafood: 8
+    sweet: 7
+  verification_status_counts:
+    needs_field_check: 29
+    source_verified: 35
+  trust_tier: verified_t2
+  expires_at: '2027-12-26'
+dishes:
+- id: dish_cst_001
+  name_ar: سمكة حرة لاذقانية
+  name_en: Samke Harra (Latakia Spiced Baked Fish)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  - gluten_free
+  key_ingredients_ar:
+  - سمك بحري طازج (أجاج أو لقس)
+  - فليفلة حلبية حارة
+  - كزبرة خضراء
+  - ثوم
+  - جوز
+  - عصير ليمون
+  - زيت زيتون
+  - كمون
+  key_ingredients_en:
+  - Fresh sea bass or grouper
+  - Aleppo chili pepper
+  - Fresh cilantro
+  - Garlic
+  - Walnuts
+  - Lemon juice
+  - Olive oil
+  - Cumin
+  serving_context_ar: يُقدّم ساخناً في صوانٍ فخارية أو معدنية مع الأرز المبهر والسلطات الساحلية.
+  serving_context_en: Served hot in baking trays alongside spiced rice and coastal salads.
+  contextual_header_ar: «سمكة حرة لاذقانية» طبق مأكولات بحرية تقليدي وتراث غذائي ساحلي في محافظة اللاذقية، وليس مطعماً أو منشأة ضيافة. يُحضّر بشواء السمك البحري الطازج مع تتبيلة الفليفلة الحارة والكزبرة والثوم والجوز وزيت الزيتون والليمون في الفرن.
+  contextual_header_en: Samke Harra (Latakia style) is a traditional coastal seafood dish and culinary heritage item from Latakia Governorate, not a restaurant or venue. It features fresh Mediterranean white fish baked in a spiced crust of chili pepper, cilantro, garlic, walnuts, lemon juice, and olive oil.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine & Syrian cuisine)
+- id: dish_cst_002
+  name_ar: صينية سمك بالطحينة
+  name_en: Siniya Samak bil-Tahina (Fish in Tahini Bake)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  - gluten_free
+  key_ingredients_ar:
+  - سمك بحري فيليه أو كامل
+  - طحينة
+  - عصير ليمون
+  - بصل جوانح
+  - ثوم
+  - صنوبر محمص
+  - كزبرة
+  - زيت زيتون
+  key_ingredients_en:
+  - Mediterranean sea fish
+  - Tahini sesame paste
+  - Lemon juice
+  - Sliced onions
+  - Garlic
+  - Toasted pine nuts
+  - Cilantro
+  - Olive oil
+  serving_context_ar: يُقدّم كطبق رئيسي في الولائم العائلية الساحلية مع الخبز العربي والبطاطا المقلية.
+  serving_context_en: Served as a centerpiece main dish at coastal family gatherings with Arabic flatbread and fried potatoes.
+  contextual_header_ar: «صينية سمك بالطحينة» طبق رئيسي تقليدي وتراث غذائي من الساحل السوري في محافظة اللاذقية، وليس مطعماً أو مكاناً سياحياً. يُخبز السمك مع صلصة الطحينة والليمون والبصل المكرمل والصنوبر المحمص، وتُعد من أشهر طرق طهي السمك بالصينية على الساحل.
+  contextual_header_en: Siniya Samak bil-Tahina is a traditional baked seafood dish from Latakia Governorate on the Syrian coast, not a restaurant or dining venue. Whole or filleted sea fish is oven-baked in a tangy tahini and lemon sauce topped with caramelized onions and toasted pine nuts.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine & Syrian cuisine)
+- id: dish_cst_003
+  name_ar: برمة بالفستق الساحلية
+  name_en: Burma bil-Fustuq (Coastal Pistachio Kunafa Roll)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - عجينة كنافة شعر (عثملية)
+  - فستق حلبي كامل
+  - سمن بلدي
+  - قطر السكر بماء الزهر
+  key_ingredients_en:
+  - Shredded kataifi pastry
+  - Whole green pistachios
+  - Clarified butter (samneh)
+  - Orange-blossom sugar syrup
+  serving_context_ar: تُقطّع إلى حلقات وتُقدّم باردة أو دافئة مع القهوة العربية في المناسبات والأعياد.
+  serving_context_en: Sliced into crisp rings and served alongside Arabic coffee during holidays and celebrations.
+  contextual_header_ar: «برمة بالفستق الساحلية» حلوى سورية تقليدية وتراث مطبخي في محافظة اللاذقية، وليست متجراً أو مطعماً. تُحضّر بلفّ عجينة الكنافة الشعرية حول حشوة كثيفة من الفستق الحلبي وتُحمّر بالسمن البلدي ثم تُسقى بالقطر العطري.
+  contextual_header_en: Burma bil-Fustuq is a traditional Syrian sweet pastry and culinary tradition associated with Latakia, not a shop or venue. Shredded kataifi dough is tightly rolled around whole green pistachios, baked crisp in clarified butter, and finished with fragrant sugar syrup.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian & Levantine cuisine)
+- id: dish_cst_004
+  name_ar: كشك الساحل
+  name_en: Kishk al-Sahel (Coastal Fermented Bulgur-Yogurt Soup)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: main
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  key_ingredients_ar:
+  - كشك بلدي مطحون
+  - ثوم مهروس
+  - بصل مفروم
+  - زيت زيتون
+  - نعنع يابس
+  - جوز (اختياري)
+  key_ingredients_en:
+  - Sun-dried fermented kishk powder
+  - Crushed garlic
+  - Diced onion
+  - Olive oil
+  - Dried mint
+  - Walnuts (optional)
+  serving_context_ar: يُؤكل ساخناً في صباحات الشتاء الساحلية مع الخبز المحمص أو الفجل والبصل الأخضر.
+  serving_context_en: Eaten steaming hot on winter mornings along the coast with toasted flatbread, radishes, and scallions.
+  contextual_header_ar: «كشك الساحل» طبق شتوي تقليدي وتقليد غذائي ريفي في اللاذقية وجبالها الساحلية، وليس مطعماً أو منشأة. يُطهى مسحوق الكشك المخمّر من البرغل واللبن مع البصل والثوم والنعنع اليابس وزيت الزيتون ليمنح حساءً دافئاً وغنياً.
+  contextual_header_en: Kishk al-Sahel is a traditional winter soup and rural food heritage item from Latakia Governorate, not a restaurant or venue. Made by simmering sun-dried fermented bulgur-and-yogurt powder with sautéed onions, garlic, dried mint, and coastal olive oil, it is a cold-weather staple.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kashk
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Kashk & Syrian cuisine)
+- id: dish_cst_005
+  name_ar: هندباء برية بالزيت والليمون
+  name_en: Hindbeh bil-Zayt (Coastal Dandelion Greens)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: mezze
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - هندباء برية
+  - بصل شرائح مقلي
+  - زيت زيتون بكر
+  - عصير ليمون
+  - ثوم
+  - ملح
+  key_ingredients_en:
+  - Wild chicory/dandelion greens
+  - Caramelized sliced onions
+  - Extra-virgin olive oil
+  - Lemon juice
+  - Garlic
+  - Salt
+  serving_context_ar: تُقدّم كمقبلات باردة أو فاترة على مائدة المازة الساحلية مع الخبز الطازج.
+  serving_context_en: Served cold or at room temperature as a coastal mezze dish with fresh flatbread.
+  contextual_header_ar: «هندباء برية بالزيت والليمون» مقبّل تقليدي ومونة موسمية من أعشاب ريف اللاذقية، وليست مطعماً أو مكاناً. تُسلق أوراق الهندباء البرية وتُقلّب بزيت الزيتون والثوم والليمون وتُزيّن بالبصل المقلي المقرمش، وتنتشر بكثافة في فصلي الشتاء والربيع.
+  contextual_header_en: Hindbeh bil-Zayt is a traditional wild-greens mezze dish from rural Latakia Governorate, not a restaurant or venue. Foraged chicory or dandelion greens are blanched, sautéed in garlic and extra-virgin olive oil, dressed with lemon juice, and topped with crispy caramelized onions.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine) — regional variant
+- id: dish_cst_006
+  name_ar: كبة السمك الساحلية
+  name_en: Kibbeh al-Samak (Coastal Fish Kibbeh)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  key_ingredients_ar:
+  - فيليه سمك أبيض
+  - برغل ناعم
+  - جوز مفروم
+  - فليفلة حمراء
+  - بصل
+  - كمون
+  - كزبرة
+  - زيت زيتون
+  key_ingredients_en:
+  - White sea fish fillet
+  - Fine bulgur wheat
+  - Chopped walnuts
+  - Red chili pepper
+  - Onion
+  - Cumin
+  - Coriander
+  - Olive oil
+  serving_context_ar: تُخبز بالصينية أو تُقلى أقراصاً وتُقدّم مع صلصة الطراطور بالطحينة والليمون.
+  serving_context_en: Baked in a tray or fried as patties and served with lemon-tahini tarator sauce.
+  contextual_header_ar: «كبة السمك الساحلية» طبق بحري تقليدي وتراث مطبخي في الساحل السوري (اللاذقية)، وليست مطعماً أو منشأة. تُعجن هبرة السمك الأبيض مع البرغل الناعم والكمون وتُحشى بالبصل والجوز والفليفلة الحمراء كبديل ساحلي مميز لكبة اللحم.
+  contextual_header_en: Kibbeh al-Samak is a traditional coastal seafood variation of Syrian kibbeh from Latakia Governorate, not a restaurant or venue. Finely ground white fish replaces lamb in the bulgur shell, stuffed with spiced caramelized onions, walnuts, and red pepper before baking or frying.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kibbeh
+  source_attribution: Wikipedia CC-BY-SA (Kibbeh)
+- id: dish_cst_007
+  name_ar: دبس الخروب الساحلي
+  name_en: Dibis al-Kharoub (Coastal Carob Molasses)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - قرون خروب برية ناضجة
+  - ماء
+  key_ingredients_en:
+  - Ripe wild carob pods
+  - Water
+  serving_context_ar: يُؤكل مخلوطاً بالطحينة على الفطور أو كشراب بارد مرطب في الصيف.
+  serving_context_en: Enjoyed swirled with tahini for breakfast or diluted in cold water as a summer drink.
+  contextual_header_ar: «دبس الخروب الساحلي» منتج مونة سوري تقليدي من جبال اللاذقية الساحلية، وليس متجراً أو مطعماً. يُستخلص بغلي قرون الخروب البرية وتصفية عصيرها ثم تركيزه على نار هادئة ليصبح دبساً داكناً طبيعياً حلو المذاق يشبه الكاكاو.
+  contextual_header_en: Dibis al-Kharoub is a traditional Syrian mouneh preserve from the coastal hills of Latakia, not a shop or venue. Ripe carob pods are simmered, strained, and slowly reduced into a naturally sweet, dark molasses prized at breakfast alongside tahini or diluted as a chilled drink.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Carob
+  source_attribution: Wikipedia CC-BY-SA (Carob)
+- id: dish_cst_008
+  name_ar: سردين مشوي ساحلي
+  name_en: Sardine Mashwi al-Shate' (Grilled Coastal Sardines)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - سردين متوسطي طازج
+  - ثوم
+  - ليمون
+  - كمون
+  - زيت زيتون
+  - فلفل أحمر
+  key_ingredients_en:
+  - Fresh Mediterranean sardines
+  - Garlic
+  - Lemon
+  - Cumin
+  - Olive oil
+  - Red pepper
+  serving_context_ar: يُشوى على الفحم أو الصاج ويُقدّم فوراً مع خبز التنور وسلطة البندورة والبصل.
+  serving_context_en: Char-grilled and served immediately with tannour bread and simple tomato-onion salad.
+  contextual_header_ar: «سردين مشوي ساحلي» طبق شعبي بحري وتراث طهي يومي في موانئ اللاذقية، وليس مطعماً أو منشأة. يُتبّل السردين الطازج بالكمون والثوم والليمون وزيت الزيتون ويُشوى سريعاً على الجمر محتفظاً بنكهته البحرية البسيطة.
+  contextual_header_en: Sardine Mashwi al-Shate' is an everyday coastal seafood tradition from Latakia's harbor communities, not a restaurant or venue. Fresh Mediterranean sardines are lightly dressed with cumin, garlic, lemon, and olive oil and char-grilled whole for simple, fresh seaside dining.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — coastal tradition
+- id: dish_cst_009
+  name_ar: زيتون مكبوس بالليمون والفليفلة
+  name_en: Zeitoun Makbous bil-Laymoun (Coastal Brined Olives)
+  governorate: Latakia
+  region_cluster: coastal
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - زيتون أخضر رصيع
+  - شرائح ليمون
+  - فليفلة حمراء مجروشة
+  - ماء وملح بحري
+  - زيت زيتون
+  - أوراق غار
+  key_ingredients_en:
+  - Cracked green coastal olives
+  - Lemon slices
+  - Crushed red chili pepper
+  - Sea salt brine
+  - Olive oil
+  - Bay leaves
+  serving_context_ar: يُقدّم كعنصر أساسي على مائدة الفطور الساحلي والعشاء مع الجبن البلدي والخبز.
+  serving_context_en: A daily fixture on the coastal Syrian breakfast and supper table beside white cheese and flatbread.
+  contextual_header_ar: «زيتون مكبوس بالليمون والفليفلة» مونة سورية تقليدية وتراث حفظ غذائي في ريف اللاذقية، وليس متجراً أو مكاناً. يُرصع الزيتون الأخضر المحلي ويُكبس بالمحلول الملحي مع شرائح الليمون والفليفلة الحمراء وزيت الزيتون لحفظه طوال العام.
+  contextual_header_en: Zeitoun Makbous bil-Laymoun is a traditional Syrian mouneh preserve from olive-growing villages in Latakia, not a shop or venue. Early-harvest green olives are cracked and cured in sea-salt brine layered with lemon slices, crushed red chili, bay leaves, and olive oil.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine) — coastal mouneh
+- id: dish_cst_010
+  name_ar: قريدس بالثوم والليمون (أرواد)
+  name_en: Kraydes bil-Thoum wal-Laymoun (Arwad Garlic-Lemon Shrimp)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - قريدس متوسطي طازج
+  - ثوم مهروس
+  - عصير ليمون
+  - كزبرة خضراء
+  - زيت زيتون
+  - كمون
+  - ملح بحري
+  key_ingredients_en:
+  - Fresh Mediterranean shrimp
+  - Crushed garlic
+  - Fresh lemon juice
+  - Cilantro
+  - Olive oil
+  - Cumin
+  - Sea salt
+  serving_context_ar: يُقدّم ساخناً في مقلاة التقديم مع الخبز العربي لغموس الصلصة وسلطة الفتة البحرية.
+  serving_context_en: Served sizzling with warm flatbread for dipping into the garlicky lemon-oil sauce.
+  contextual_header_ar: «قريدس بالثوم والليمون» طبق مأكولات بحرية تقليدي يرتبط بتراث جزيرة أرواد ومحافظة طرطوس، وليس مطعماً أو منشأة سياحية. يُقلّى القريدس الطازج سريعاً بزيت الزيتون مع الثوم والكزبرة وعصير الليمون والكمون.
+  contextual_header_en: Kraydes bil-Thoum wal-Laymoun is a classic seafood preparation rooted in the fishing heritage of Arwad Island and Tartus Governorate, not a restaurant or venue. Fresh Mediterranean shrimp are flash-sautéed in olive oil with generous crushed garlic, cilantro, cumin, and lemon juice.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — Arwad/Tartus coastal tradition
+- id: dish_cst_011
+  name_ar: سمك سلطان إبراهيم مقلي
+  name_en: Samak Sultan Ibrahim Maqli (Fried Coastal Red Mullet)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  key_ingredients_ar:
+  - سمك سلطان إبراهيم طازج
+  - طحين متبل
+  - كمون
+  - ليمون
+  - ملح
+  - زيت للقلي
+  key_ingredients_en:
+  - Fresh red mullet
+  - Seasoned flour
+  - Cumin
+  - Lemon wedges
+  - Salt
+  - Frying oil
+  serving_context_ar: يُقدّم مقرمشاً وساخناً مع شرائح الليمون وصلصة الطحينة والبطاطا المقلية.
+  serving_context_en: Served crispy and hot with lemon wedges, tahini dip, and coastal salads.
+  contextual_header_ar: «سمك سلطان إبراهيم مقلي» طبق بحري تقليدي شائع في تراث الصيادين بطرطوس، وليس مطعماً أو وجهة تجارية. يُنظف سمك سلطان إبراهيم الصغير ويُغمس بالطحين المتبل بالكمون ويُقلى حتى يصبح ذهبياً ومقرمشاً ويُقدّم مع الليمون.
+  contextual_header_en: Samak Sultan Ibrahim Maqli is a beloved coastal dish in Tartus Governorate's maritime tradition, not a restaurant or venue. Small Mediterranean red mullets are dusted in cumin-seasoned flour and shallow-fried until crisp, finished generously with fresh lemon juice.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine) — Tartus fishing heritage
+- id: dish_cst_012
+  name_ar: جبنة بلدية ساحلية مملحة
+  name_en: Jibneh Baladiyeh Sahiliyyeh (Coastal Brined White Cheese)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - حليب بقر أو غنم طازج
+  - منفحة
+  - ملح بحري
+  - محلب (اختياري)
+  key_ingredients_en:
+  - Fresh cow or sheep milk
+  - Rennet
+  - Sea salt
+  - Mahlab (optional)
+  serving_context_ar: تُقدّم على الفطور مع البندورة والخيار وزيت الزيتون، أو تُغلى وتحشى بها الفطائر.
+  serving_context_en: Served at breakfast with tomatoes, cucumbers, and olive oil, or melted into baked flatbreads.
+  contextual_header_ar: «جبنة بلدية ساحلية مملحة» منتج ألبان وتراث غذائي تقليدي في ريف طرطوس، وليست متجراً أو مطعماً. تُصنع من الحليب الطازج وتُحفظ في محلول ملحي مركز، وتُعدّ ركيزة يومية لمائدة الفطور الساحلي والحشوات التقليدية.
+  contextual_header_en: Jibneh Baladiyeh Sahiliyyeh is a traditional dairy staple from rural Tartus Governorate, not a shop or venue. This firm, brined white cheese made from fresh cow's or sheep's milk is preserved in sea-salt brine and eaten fresh at breakfast or baked into pastries.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  - https://en.wikipedia.org/wiki/Shanklish
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine & cheese traditions)
+- id: dish_cst_013
+  name_ar: خبز تنور ساحلي
+  name_en: Khubz Tannour al-Sahel (Coastal Clay-Oven Flatbread)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  key_ingredients_ar:
+  - طحين قمح كامل أو أبيض
+  - ماء
+  - ملح
+  - خميرة طبيعية
+  key_ingredients_en:
+  - Whole-wheat or white flour
+  - Water
+  - Salt
+  - Natural yeast starter
+  serving_context_ar: يُؤكل طازجاً مع السمك المشوي والمازة الساحلية واللبنة والزيت والزعتر.
+  serving_context_en: Eaten warm alongside grilled fish, mezze, labneh, olive oil, and za'atar.
+  contextual_header_ar: «خبز تنور ساحلي» خبز ريفي تقليدي وتراث مخابز منزلية في قرى طرطوس، وليس مخبزاً أو متجراً محدداً. يُرقّ العجين ويُلصق على الجدران الداخلية لفرن التنور الطيني الساخن لينضج سريعاً بحواف محمّرة وقوام طري.
+  contextual_header_en: Khubz Tannour al-Sahel is a traditional village flatbread baked in Tartus Governorate, not a specific bakery or venue. Thin rounds of leavened wheat dough are slapped directly onto the hot interior walls of a clay tannour oven, emerging blistered, smoky, and chewy.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_cst_014
+  name_ar: مربى النارنج (الخشخاش) الساحلي
+  name_en: Murabba al-Narinj (Coastal Bitter Orange Preserve)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - قشور نارنج ساحلي
+  - سكر
+  - ماء
+  - عصير ليمون
+  - ماء زهر
+  key_ingredients_en:
+  - Coastal bitter orange (Seville orange) peel
+  - Sugar
+  - Water
+  - Lemon juice
+  - Orange-blossom water
+  serving_context_ar: يُقدّم على الفطور أو كحلوى ضيافة مع الجوز والجبنة البلدية.
+  serving_context_en: Served for breakfast or as a hospitable sweet preserve beside walnuts and white cheese.
+  contextual_header_ar: «مربى النارنج الساحلي» مونة سورية عريقة وتراث حفظ موسمي في بساتين الحمضيات بطرطوس، وليس متجراً أو مطعماً. تُلفّ قشور النارنج المرّ وتُسلق لإزالة مرارتها ثم تُطهى ببطء في القطر العطري لإعداد مربى شتوي مميز.
+  contextual_header_en: Murabba al-Narinj is a traditional Syrian mouneh preserve from the citrus groves of Tartus Governorate, not a shop or venue. Rolled bitter-orange peels are repeatedly soaked to soften bitterness, then gently simmered in lemony syrup scented with orange-blossom water.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — coastal citrus mouneh
+- id: dish_cst_015
+  name_ar: زعتر بري ساحلي
+  name_en: Za'atar al-Sahel (Coastal Wild Thyme & Sumac Blend)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - زعتر بري مجفف
+  - سماق أحمر
+  - سمسم محمص
+  - ملح بحري
+  key_ingredients_en:
+  - Dried wild coastal thyme
+  - Ground red sumac
+  - Toasted sesame seeds
+  - Sea salt
+  serving_context_ar: يُغمس بالزيت والخبز على الفطور أو يُخبز فوق المناقيش الساحلية.
+  serving_context_en: Dipped with olive oil and flatbread at breakfast or baked over coastal manakish.
+  contextual_header_ar: «زعتر بري ساحلي» خلطة بهارات ومونة منزلية تقليدية من تلال طرطوس، وليس متجراً أو علامة تجارية. يُجمع الزعتر البري العطري من الساحل ويُجفف ويُمزج بالسماق الحامض والسمسم المحمص ليكون رفيق زيت الزيتون اليومي.
+  contextual_header_en: Za'atar al-Sahel is a traditional herb-and-spice mouneh blend from the coastal hills of Tartus, not a shop or commercial brand. Wild coastal thyme is sun-dried and rubbed with tangy sumac, toasted sesame seeds, and sea salt for daily dipping in olive oil.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_cst_016
+  name_ar: حبار محشي طرطوسي
+  name_en: Habbar Mahshi Tartusi (Stuffed Coastal Squid)
+  governorate: Tartus
+  region_cluster: coastal
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - حبار طازج
+  - أرز مصري
+  - بقدونس
+  - ثوم
+  - بصل
+  - كمون
+  - عصير ليمون
+  - زيت زيتون
+  key_ingredients_en:
+  - Whole fresh squid
+  - Short-grain rice
+  - Parsley
+  - Garlic
+  - Onion
+  - Cumin
+  - Lemon juice
+  - Olive oil
+  serving_context_ar: يُطهى ببطء في صلصة البندورة أو الزيت والليمون ويُقدّم دافئاً كمقبل رئيسي بحري.
+  serving_context_en: Braised gently in tomato or lemon-olive-oil sauce and served warm as a coastal seafood main.
+  contextual_header_ar: «حبار محشي طرطوسي» طبق مأكولات بحرية تقليدي وتراث صيد ساحلي في طرطوس، وليس مطعماً أو منشأة. تُحشى جيوب الحبار الطازج بالأرز المتبل بالبقدونس والثوم والكمون ثم تُطهى بهدوء حتى تنضج في صلصة البندورة والليمون.
+  contextual_header_en: Habbar Mahshi Tartusi is a traditional coastal seafood dish from Tartus Governorate, not a restaurant or venue. Whole fresh squid tubes are stuffed with herb-and-cumin spiced rice, garlic, and parsley, then braised until tender in a light tomato-and-lemon sauce.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — Tartus coastal tradition
+- id: dish_sth_001
+  name_ar: بازركان حوراني
+  name_en: Bazargan (Hawrani Spiced Bulgur Salad)
+  governorate: Daraa
+  region_cluster: southern
+  dish_category: mezze
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - contains_nuts
+  key_ingredients_ar:
+  - برغل خشن
+  - دبس رمان
+  - تمر هندي
+  - جوز مفروم
+  - فليفلة حمراء
+  - بصل أخضر
+  - زيت زيتون
+  - بقدونس
+  key_ingredients_en:
+  - Coarse bulgur wheat
+  - Pomegranate molasses
+  - Tamarind paste
+  - Chopped walnuts
+  - Red pepper paste
+  - Scallions
+  - Olive oil
+  - Parsley
+  serving_context_ar: يُقدّم بارداً كسلطة غنية أو مقبّل في الولائم الحورانية وجنوب سورية.
+  serving_context_en: Served chilled as a tangy, nutty mezze salad at Hawrani gatherings in southern Syria.
+  contextual_header_ar: «بازركان حوراني» طبق مقبلات تقليدي وتراث غذائي جنوبي في سهل حوران بمحافظة درعا، وليس مطعماً أو مكاناً. يُحضّر من البرغل المنقوع بدبس الرمان والتمر الهندي ودبس الفليفلة مع الجوز والأعشاب الطازجة وزيت الزيتون.
+  contextual_header_en: Bazargan is a traditional southern Syrian bulgur salad and culinary heritage item in the Hawran plain of Daraa Governorate, not a restaurant or venue. Coarse bulgur is dressed in tart pomegranate molasses, tamarind, red pepper paste, olive oil, herbs, and crunchy walnuts.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  - https://en.wikipedia.org/wiki/Pomegranate_molasses
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine & pomegranate molasses)
+- id: dish_sth_002
+  name_ar: رشوف حوراني بالعدس والجميد
+  name_en: Roshof Hawrani (Lentil & Jameed Stew)
+  governorate: Daraa
+  region_cluster: southern
+  dish_category: main
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  key_ingredients_ar:
+  - عدس حب بني
+  - جميد حوراني مروس
+  - جريشة قمح أو برغل
+  - سمن بلدي
+  - بصل مقلي
+  key_ingredients_en:
+  - Brown whole lentils
+  - Dissolved Hawrani jameed
+  - Cracked wheat (jarisheh) or bulgur
+  - Clarified butter (samneh)
+  - Fried caramelized onions
+  serving_context_ar: يُقدّم ساخناً في ليالي الشتاء الحورانية ويُزيّن بالسمن البلدي والبصل المقرمش.
+  serving_context_en: Served piping hot on chilly Hawrani winter evenings topped with sizzling samneh and crispy onions.
+  contextual_header_ar: «رشوف حوراني» طبق شتوي شعبي وتراث غذائي زراعي في محافظة درعا، وليس مطعماً أو منشأة ضيافة. يجمع بين العدس البلدي وجريشة القمح المطبوخين في لبن الجميد الحوراني، ويُزيّن بالبصل المقلي والسمن البلدي الحار.
+  contextual_header_en: Roshof Hawrani is a traditional winter comfort dish from Daraa Governorate in southern Syria, not a restaurant or venue. Whole brown lentils and cracked wheat are simmered gently in tangy dissolved jameed yogurt broth, finished with golden fried onions and local samneh.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kashk
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Kashk/Jameed & Syrian cuisine)
+- id: dish_sth_003
+  name_ar: جميد حوراني
+  name_en: Jameed Hawrani (Sun-Dried Fermented Yogurt Stones)
+  governorate: Daraa
+  region_cluster: southern
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - لبن غنم طازج مصفّى
+  - ملح
+  key_ingredients_en:
+  - Strained fresh sheep's-milk yogurt
+  - Salt
+  serving_context_ar: يُحفظ جافاً طوال العام ويُمرس بالماء الدافئ لتحضير المليحي والرشوف والمنسف.
+  serving_context_en: Stored dry year-round and rehydrated with warm water as the broth base for stews like mlihi and roshof.
+  contextual_header_ar: «جميد حوراني» منتج ألبان مجفف ومونة أساسية في التراث الريفي لمحافظة درعا وسهل حوران، وليس متجراً أو مطعماً. يُشكّل اللبن المصفّى المملح إلى كرات تُجفف تحت الشمس لتدوم طويلاً وتشكل قاعدة الطبخ الجنوبي التقليدي.
+  contextual_header_en: Jameed Hawrani is a traditional sun-dried dairy preserve from the Hawran plain of Daraa Governorate, not a shop or venue. Heavily salted, strained sheep's-milk yogurt is shaped into dense spheres and sun-dried, serving as the year-round tangy broth base for southern Syrian stews.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kashk
+  source_attribution: Wikipedia CC-BY-SA (Kashk/Jameed)
+- id: dish_sth_004
+  name_ar: خبز شراك (صاج) حوراني
+  name_en: Khubz Shrak / Saj Hawrani (Paper-Thin Griddle Bread)
+  governorate: Daraa
+  region_cluster: southern
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  key_ingredients_ar:
+  - طحين قمح حوراني
+  - ماء
+  - ملح
+  key_ingredients_en:
+  - Hawrani wheat flour
+  - Water
+  - Salt
+  serving_context_ar: يُفرش أسفل المنسف والمليحي ليتشرب المرق أو يُلفّ به الطعام اليومي.
+  serving_context_en: Layered beneath mansaf and mlihi to soak up broth, or rolled around everyday savory fillings.
+  contextual_header_ar: «خبز شراك حوراني» خبز رقيق تقليدي وتراث غذائي مرتبط بزراعة القمح في سهل حوران بدرعا، وليس مخبزاً محدداً. يُفرد العجين غير المختمر باليد ليصبح شفافاً ويُخبز ثوانٍ فوق صاج حديدي محدّب ساخن.
+  contextual_header_en: Khubz Shrak (Saj) Hawrani is an unleavened flatbread heritage item tied to the wheat-growing plains of Daraa, not a specific bakery or venue. Dough is hand-tossed until paper-thin and baked briefly over a domed iron saj griddle, forming the foundation for regional stews.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_sth_005
+  name_ar: قيمق جبل العرب
+  name_en: Qaymaq Jabal al-Arab (Mountain Clotted Cream)
+  governorate: As-Suwayda
+  region_cluster: southern
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - حليب بقر أو جاموس كامل الدسم
+  key_ingredients_en:
+  - Whole cow or buffalo milk
+  serving_context_ar: يُقدّم صباحاً على الفطور مع العسل الجبلي أو دبس العنب والخبز الدافئ.
+  serving_context_en: Served at breakfast drizzled with mountain honey or grape molasses alongside warm bread.
+  contextual_header_ar: «قيمق جبل العرب» قشطة بلدية تقليدية وتراث ألبان في محافظة السويداء جنوب سورية، وليس متجراً أو مطعماً. يُغلى الحليب الكامل الدسم ببطء وتُجمع طبقة الدسم الكثيفة المتماسكة بعد تبريده لتُؤكل مع الدبس أو العسل.
+  contextual_header_en: Qaymaq Jabal al-Arab is a rich traditional clotted cream from As-Suwayda Governorate in southern Syria, not a shop or venue. Whole milk is gently simmered and slowly cooled so a thick, velvety cream crust forms, served on breakfast spreads with mountain honey or grape molasses.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kaymak
+  source_attribution: Wikipedia CC-BY-SA (Kaymak)
+- id: dish_sth_006
+  name_ar: ملبن الجوز (سجق العنب)
+  name_en: Malban bil-Jawz (As-Suwayda Grape & Walnut Leather)
+  governorate: As-Suwayda
+  region_cluster: southern
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - contains_nuts
+  key_ingredients_ar:
+  - عصير عنب طازج
+  - جوز بلدي منظم بالخيط
+  - نشا أو طحين قمح
+  - شمر ويانسون (اختياري)
+  key_ingredients_en:
+  - Fresh grape juice
+  - Strung walnut halves
+  - Wheat flour or starch
+  - Fennel & anise seeds (optional)
+  serving_context_ar: يُقطع إلى شرائح ويُقدّم في ضيافة الشتاء والمناسبات الجبلية مع المكسرات.
+  serving_context_en: Sliced into chewy rounds and offered as winter hospitality in As-Suwayda mountain homes.
+  contextual_header_ar: «ملبن الجوز» حلوى ومونة تراثية شهيرة في كروم العنب بمحافظة السويداء، وليست متجراً أو مطعماً. تُغمر خيوط الجوز البلدية في عصير العنب المطبوخ بالنشا ثم تُعلّق لتجف في الهواء الطلق وتُحفظ لشتاء الجبل.
+  contextual_header_en: Malban bil-Jawz is a traditional sweet and autumn mouneh preserve from the vineyards of As-Suwayda, not a shop or venue. Strings of local walnut halves are dipped repeatedly in thickened grape must and hung to air-dry into glossy, chewy ribbons for winter hospitality.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — As-Suwayda grape heritage
+- id: dish_sth_007
+  name_ar: دبس عنب السويداء
+  name_en: Dibis al-Inab (As-Suwayda Grape Molasses)
+  governorate: As-Suwayda
+  region_cluster: southern
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - عنب أسود أو أبيض جبلي ناضج
+  key_ingredients_en:
+  - Ripe mountain black or white grapes
+  serving_context_ar: يُمزج مع الطحينة أو القيمق في فطور الشتاء أو يُستخدم لتحلية المأكولات التقليدية.
+  serving_context_en: Swirled with tahini or qaymaq cream for winter breakfasts or used to sweeten traditional snacks.
+  contextual_header_ar: «دبس عنب السويداء» مونة غذائية تقليدية وتراث كروم في جبل العرب بمحافظة السويداء، وليس متجراً أو علامة تجارية. يُعصر العنب الطازج ويُصفّى ويُغلى ببطء لساعات حتى يتركز إلى دبس حلو كثيف يُحفظ طوال السنة.
+  contextual_header_en: Dibis al-Inab is a traditional grape molasses preserve rooted in As-Suwayda's volcanic vineyard heritage, not a shop or brand. Freshly pressed mountain grape juice is clarified and slowly simmered down into a thick, dark syrup eaten year-round with tahini or clotted cream.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — As-Suwayda mouneh
+- id: dish_sth_008
+  name_ar: خبيزة بالزيت والليمون
+  name_en: Khbeizeh bi-Zayt (Foraged Wild Mallow Greens)
+  governorate: As-Suwayda
+  region_cluster: southern
+  dish_category: mezze
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - أوراق خبيزة برية
+  - بصل مفروم
+  - زيت زيتون
+  - ثوم
+  - عصير ليمون
+  - فلفل أسود
+  key_ingredients_en:
+  - Foraged wild mallow leaves
+  - Chopped onions
+  - Olive oil
+  - Garlic
+  - Lemon juice
+  - Black pepper
+  serving_context_ar: تُؤكل دافئة أو فاترة بغمس الخبز العربي فيها مع الزيتون والمخللات المنزلية.
+  serving_context_en: Scooped warm or at room temperature with flatbread beside olives and homemade pickles.
+  contextual_header_ar: «خبيزة بالزيت والليمون» أكلة نباتية موسمية وتراث جمع أعشاب برية في ريف السويداء والجنوب، وليست مطعماً أو منشأة. تُقلّب أوراق الخبيزة الغضة مع البصل المكرمل والثوم وزيت الزيتون وتُعصر فوقها ليمونة طازجة عند التقديم.
+  contextual_header_en: Khbeizeh bi-Zayt is a seasonal wild-greens dish rooted in foraging traditions of As-Suwayda Governorate, not a restaurant or venue. Tender wild mallow leaves are wilted down with caramelized onions, garlic, and olive oil, finished with fresh lemon juice and served with flatbread.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine) — wild greens heritage
+- id: dish_sth_009
+  name_ar: عصير الحصرم الجبلي
+  name_en: Sharab al-Husrm (Mountain Verjuice Drink & Seasoning)
+  governorate: As-Suwayda
+  region_cluster: southern
+  dish_category: beverage
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - عنب أخضر غير ناضج (حصرم)
+  - ملح خفيف
+  - ماء (للتمديد عند الشرب)
+  key_ingredients_en:
+  - Unripe green grapes (verjuice)
+  - Light salt
+  - Water (for serving chilled)
+  serving_context_ar: يُستخدم حامضاً طبيعياً في الطبخ أو ممدداً بالماء البارد والسكر كشراب صيفي منعش.
+  serving_context_en: Used as a bright souring agent in cooking or diluted chilled as a refreshing non-alcoholic summer drink.
+  contextual_header_ar: «عصير الحصرم الجبلي» مونة ومشروب تقليدي غير كحولي في قرى العنب بمحافظة السويداء، وليس متجراً أو مطعماً. يُعصر العنب الأخضر قبل نضجه لإنتاج عصير لاذع صافٍ يُحفظ في القوارير لتتبيل الأطعمة أو التبريد صيفاً.
+  contextual_header_en: Sharab al-Husrm is a traditional non-alcoholic verjuice preserve and beverage from As-Suwayda's vineyards, not a shop or venue. Tart juice pressed from unripe green grapes is bottled as a bright cooking acid and diluted cold with water and sweetener during hot summers.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — As-Suwayda verjuice tradition
+- id: dish_sth_010
+  name_ar: لبنة مكبوبة (مدعبلة) بزيت الزيتون
+  name_en: Labneh Makboubeh (Oil-Preserved Labneh Balls)
+  governorate: Quneitra
+  region_cluster: southern
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - لبن غنم أو بقر مصفّى
+  - ملح
+  - زيت زيتون بكر
+  - فليفلة أو نعنع يابس (اختياري)
+  key_ingredients_en:
+  - Thick strained yogurt (labneh)
+  - Salt
+  - Extra-virgin olive oil
+  - Chili flakes or dried mint (optional)
+  serving_context_ar: تُقدّم على الفطور والعشاء فوق صحن مدهون بزيت الزيتون مع الخبز والزعتر.
+  serving_context_en: Served on breakfast and supper plates drizzled with olive oil beside flatbread and wild thyme.
+  contextual_header_ar: «لبنة مكبوبة بزيت الزيتون» منتج ألبان ومونة منزلية تقليدية في محافظة القنيطرة وريف الجنوب، وليست متجراً أو مطعماً. يُصفّى اللبن جيداً ويُملّح ويُدعبل كراتٍ متماسكة تُغمر في مرطبانات زيت الزيتون البكر لحفظها أشهراً.
+  contextual_header_en: Labneh Makboubeh is a classic Syrian dairy preserve and mouneh staple in Quneitra Governorate, not a shop or venue. Heavily strained, salted yogurt is rolled into firm bite-sized spheres and submerged in jars of extra-virgin olive oil for long-term preservation.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_sth_011
+  name_ar: جبنة بيضاء بلدي (الجولان)
+  name_en: Jibneh Baida Golan (Golan White Sheep Cheese)
+  governorate: Quneitra
+  region_cluster: southern
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - حليب غنم جبلي
+  - منفحة
+  - ملح خشن
+  - حبة البركة (اختياري)
+  key_ingredients_en:
+  - Mountain sheep's milk
+  - Rennet
+  - Coarse sea salt
+  - Nigella seeds (optional)
+  serving_context_ar: تُؤكل طازجة على الفطور أو مسلوقة ومشوية مع الخضار الموسمية والخبز البلدي.
+  serving_context_en: Eaten fresh at breakfast or lightly warmed/grilled with seasonal vegetables and bread.
+  contextual_header_ar: «جبنة بيضاء بلدي (الجولان)» تراث ألبان رعوي تقليدي في محافظة القنيطرة، وليست مصنعاً أو متجراً محدداً. تُحضّر من حليب الأغنام الرعوية وتُملّح لحفظها وتُقدّم ركيزةً يومية لمائدة الفطور التقليدية في قرى الجنوب.
+  contextual_header_en: Jibneh Baida Golan is a traditional pastoral white cheese associated with Quneitra Governorate's highland herding culture, not a shop or brand. Made from fresh sheep's milk and cured in brine, it anchors morning spreads across southern Syrian households.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_sth_012
+  name_ar: مربى التين الجبلي
+  name_en: Murabba al-Teen al-Jabal (Golan Wild Fig Preserve)
+  governorate: Quneitra
+  region_cluster: southern
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - contains_nuts
+  - gluten_free
+  key_ingredients_ar:
+  - تين جبلي صغير ناضج
+  - سكر
+  - سمسم محمص
+  - جوز مفروم
+  - يانسون
+  - عصير ليمون
+  key_ingredients_en:
+  - Small ripe mountain figs
+  - Sugar
+  - Toasted sesame seeds
+  - Chopped walnuts
+  - Anise seeds
+  - Lemon juice
+  serving_context_ar: يُقدّم صباحاً مع اللبنة والقشطة والخبز الريفي خلال فصل الشتاء.
+  serving_context_en: Served on winter mornings alongside labneh, fresh cream, and village flatbread.
+  contextual_header_ar: «مربى التين الجبلي» مونة حلوة تقليدية وتراث حفظ فواكه في القنيطرة والمنطقة الجنوبية، وليس متجراً أو مطعماً. يُطهى التين الصغير الكامل في القطر مع السمسم المحمص واليانسون والجوز ليُحفظ طوال فصل الشتاء.
+  contextual_header_en: Murabba al-Teen al-Jabal is a traditional fig preserve from Quneitra Governorate and the southern highlands, not a shop or venue. Whole small ripe figs are simmered in light citrus syrup with anise, toasted sesame seeds, and walnuts for winter breakfast tables.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — southern mouneh heritage
+- id: dish_est_001
+  name_ar: قاورمة الفرات (لحم مقدد بالسمن)
+  name_en: Qawarma al-Furat (Confited Spiced Lamb)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - لحم ضأن مقطع
+  - لية ضأن أو سمن بلدي
+  - ملح بحري
+  - بهارات سبعة
+  key_ingredients_en:
+  - Diced lamb shoulder/leg
+  - Rendered lamb tail fat (leyeh) or samneh
+  - Sea salt
+  - Seven-spice blend
+  serving_context_ar: تُستخدم محفوظة لإعداد البيض بالقاورمة أو تضاف ساخنة فوق الثريد والحمص واليخنات.
+  serving_context_en: Stored as a winter pantry staple for frying with eggs or enriching stews, hummus, and thareed.
+  contextual_header_ar: «قاورمة الفرات» طريقة حفظ لحم ومونة سورية تقليدية عريقة في دير الزور ووادي الفرات، وليست مطعماً أو متجراً. يُطهى لحم الضأن المملح ببطء داخل دهنه المذاب حتى تتبخر الرطوبة فيُحفظ في أوانٍ محكمة طوال الشتاء.
+  contextual_header_en: Qawarma al-Furat is a traditional meat-preservation technique and mouneh staple from Deir ez-Zor along the Euphrates, not a restaurant or venue. Salted diced lamb is slowly confited in rendered tail fat until moisture evaporates, keeping richly flavorful through winter.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kavurma
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Kavurma & Levantine cuisine)
+- id: dish_est_002
+  name_ar: بامية ديرية باللحم والثوم
+  name_en: Bamiya Deiriyyeh (Euphrates Lamb & Okra Stew)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - بامية فراتية صغيرة
+  - لحم ضأن بعظمه
+  - عصير بندورة
+  - فصوص ثوم كاملة
+  - سمن بلدي
+  - كزبرة يابسة
+  - دبس رمان أو ليمون
+  key_ingredients_en:
+  - Small Euphrates okra
+  - Bone-in lamb chunks
+  - Tomato sauce
+  - Whole garlic cloves
+  - Clarified butter (samneh)
+  - Ground coriander
+  - Pomegranate molasses or lemon
+  serving_context_ar: تُقدّم ساخنة كطبق رئيسي فوق الأرز المفلفل أو كمرقة فوق خبز الثريد الديري.
+  serving_context_en: Served steaming over fluffy rice or ladled generously over torn flatbread in Euphrates style.
+  contextual_header_ar: «بامية ديرية باللحم والثوم» طبق رئيسي تقليدي وتراث مطبخي في دير الزور، وليست مطعماً أو منشأة. تختلف عن البامية بالصينية بكونها يخنة قدر غنية تُطهى فيها البامية الصغيرة مع لحم الضأن والثوم الكامل والكزبرة ومرق البندورة الحامض.
+  contextual_header_en: Bamiya Deiriyyeh is a classic Euphrates pot stew from Deir ez-Zor Governorate, not a restaurant or venue. Distinct from southern tray-baked okra, tender baby okra is simmered slowly with bone-in lamb, whole garlic cloves, coriander, and tangy tomato broth.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — distinct from Wasfatna Daraa tray okra
+- id: dish_est_003
+  name_ar: كبة السرايا
+  name_en: Kubbat al-Saraya (Deiri Semolina-Syrup Cream Dessert)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - سميد ناعم أو خبز محمص مطحون
+  - قطر مكرمل
+  - قشطة بلدية
+  - فستق حلبي
+  - ماء زهر
+  key_ingredients_en:
+  - Fine semolina or toasted crumbs
+  - Caramelized sugar syrup
+  - Fresh clotted cream (qishta)
+  - Crushed pistachios
+  - Orange-blossom water
+  serving_context_ar: تُقدّم باردة ومقطّعة مربعات في الضيافات والمناسبات الديرية مع القهوة المرة.
+  serving_context_en: Served chilled in neat squares garnished with pistachios during eastern Syrian festivities.
+  contextual_header_ar: «كبة السرايا» حلوى سورية تقليدية وتراث ضيافة في محافظة دير الزور والمنطقة الشرقية، وليست متجراً أو مطعماً. تتكون من طبقة سميد أو خبز مسقية بالقطر المكرمل تعلوها قشطة بلدية كثيفة وفستق حلبي مجروش.
+  contextual_header_en: Kubbat al-Saraya is a traditional festive dessert from Deir ez-Zor and eastern Syria, not a shop or venue. A rich base of toasted breadcrumbs or semolina soaked in lightly caramelized blossom syrup is crowned with thick qishta cream and crushed pistachios.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — eastern sweet tradition
+- id: dish_est_004
+  name_ar: مفتقة شرقية
+  name_en: Mufataka (Eastern Spiced Turmeric Rice-Nut Pudding)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - gluten_free
+  key_ingredients_ar:
+  - أرز قصير الحبة
+  - كركم (عقدة صفراء)
+  - سكر
+  - صنوبر محمص
+  - جوز
+  - سمن بلدي
+  key_ingredients_en:
+  - Short-grain rice
+  - Turmeric
+  - Sugar
+  - Toasted pine nuts
+  - Walnuts
+  - Clarified butter (samneh)
+  serving_context_ar: تُؤكل دافئة أو فاترة كحلوى شتوية مغذية ومميزة بلونها الذهبي الزاهي.
+  serving_context_en: Eaten warm or at room temperature as a golden, warming winter pudding.
+  contextual_header_ar: «مفتقة شرقية» حلوى شتوية تراثية معروفة في دير الزور وعموم شرق سورية وبلاد الشام، وليست متجراً أو مكاناً. يُطهى الأرز مع الكركم والسكر والسمن البلدي حتى يتماسك بلونه الأصفر الذهبي ثم يُزيّن بالصنوبر والجوز المحمص.
+  contextual_header_en: Mufataka is a traditional golden rice pudding enjoyed across Deir ez-Zor and eastern Syria during winter, not a shop or venue. Short-grain rice is slowly cooked with turmeric, sugar, and clarified butter until creamy, then finished with toasted pine nuts and walnuts.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine) — eastern variant
+- id: dish_est_005
+  name_ar: سمك مسقوف فراتي (شبوط)
+  name_en: Samak Masgouf al-Furat (Euphrates Open-Fire Grilled Carp)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  dish_category: seafood
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - سمك شبوط فراتي طازج
+  - ملح بحري
+  - ليمون
+  - كركم خفيف
+  - صلصة بندورة وبصل حارة
+  key_ingredients_en:
+  - Fresh Euphrates river carp (shabout)
+  - Coarse salt
+  - Lemon
+  - Pinch of turmeric
+  - Spiced tomato-onion glaze
+  serving_context_ar: يُشوى عمودياً أمام حطب مشتعل ويُقدّم مع خبز التنور الحار والبصل الأخضر والمخللات.
+  serving_context_en: Grilled upright beside an open wood fire and served with hot tannour bread, scallions, and pickles.
+  contextual_header_ar: «سمك مسقوف فراتي» تقليد شواء نهري عريق على ضفاف الفرات في محافظة دير الزور، وليس مطعماً محدداً. يُفتح سمك الشبوط النهري من الظهر ويُثبّت على أوتاد خشبية أمام جمر الحطب حتى ينضج ببطء ويكتسب نكهة دخانية مميزة.
+  contextual_header_en: Samak Masgouf al-Furat is a celebrated river-fish grilling tradition along the Euphrates in Deir ez-Zor Governorate, not a specific restaurant. Freshly caught river carp is butterflied, staked upright before an open wood fire, and slow-roasted with salt, lemon, and spiced tomato glaze.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Masgouf
+  source_attribution: Wikipedia CC-BY-SA (Masgouf)
+- id: dish_est_006
+  name_ar: كليجة ديرية بالتمر والهيل
+  name_en: Kuleicheh Deiriyyeh (Deiri Date & Cardamom Pastry)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  key_ingredients_ar:
+  - طحين قمح
+  - عجوة تمر فراتي
+  - سمن بلدي
+  - هيل مطحون
+  - محلب
+  - حبة البركة
+  - سمسم
+  key_ingredients_en:
+  - Wheat flour
+  - Euphrates date paste
+  - Clarified butter (samneh)
+  - Ground cardamom
+  - Mahlab
+  - Nigella seeds
+  - Sesame seeds
+  serving_context_ar: تُحضّر بكميات كبيرة في الأعياد وتُقدّم مع الشاي الأسود والقهوة العربية.
+  serving_context_en: Baked in generous batches for Eid and family visits, served alongside black tea or Arabic coffee.
+  contextual_header_ar: «كليجة ديرية» معجنات عيد تراثية وتقليد مخبوزات منزلية في محافظة دير الزور، وليست مخبزاً أو متجراً. تُحشى عجينة الطحين المعطرة بالهيل والمحلب والسمن البلدي بالتمر الفراتي أو الجوز وتُنقش بقوالب خشبية قبل الخبز.
+  contextual_header_en: Kuleicheh Deiriyyeh is a traditional festive filled pastry from Deir ez-Zor Governorate, not a bakery or shop. Cardamom- and mahlab-scented pastry dough enriched with samneh is wrapped around sweet Euphrates date paste, pressed in wooden molds, and baked golden for Eid.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — eastern Euphrates Eid pastry
+- id: dish_est_007
+  name_ar: ملفوف رقاوي
+  name_en: Malfouf Raqqawi (Raqqawi Spiced Stuffed Cabbage Rolls)
+  governorate: Raqqa
+  region_cluster: eastern
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - أوراق ملفوف مسلوقة
+  - أرز قصير
+  - لحم ضأن مفروم
+  - ثوم كامل
+  - كمون
+  - عصير ليمون
+  - نعنع يابس
+  key_ingredients_en:
+  - Blanched cabbage leaves
+  - Short-grain rice
+  - Minced lamb
+  - Whole garlic cloves
+  - Cumin
+  - Lemon juice
+  - Dried mint
+  serving_context_ar: يُقدّم ساخناً في صوانٍ عائلية مع فصوص الثوم المسلوق والليمون واللبن الرائب.
+  serving_context_en: Served warm in generous family platters alongside tender garlic cloves, lemon wedges, and yogurt.
+  contextual_header_ar: «ملفوف رقاوي» طبق منزلي تقليدي في محافظة الرقة، وليس مطعماً أو منشأة ضيافة. تُلفّ أوراق الملفوف حول الأرز ولحم الضأن المتبل بالكمون والثوم، وتُطهى في مرق حامض بالليمون والنعنع اليابس لتدفئة الموائد الشتوية.
+  contextual_header_en: Malfouf Raqqawi is a traditional family main dish from Raqqa Governorate, not a restaurant or venue. Blanched cabbage leaves are rolled around spiced rice and minced lamb, stacked with whole garlic cloves, and simmered gently in a lemony cumin-and-mint broth.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_est_008
+  name_ar: رغيف التنور الرقاوي
+  name_en: Raghif al-Tannour al-Raqqawi (Raqqawi Sesame Tandoor Bread)
+  governorate: Raqqa
+  region_cluster: eastern
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  key_ingredients_ar:
+  - طحين قمح كامل
+  - ماء
+  - ملح
+  - خميرة
+  - سمسم وحبة البركة
+  key_ingredients_en:
+  - Whole-wheat flour
+  - Water
+  - Salt
+  - Yeast
+  - Sesame and nigella seeds
+  serving_context_ar: يُؤكل طازجاً مع الثريد والبامية والفطور الفراتي اليومي.
+  serving_context_en: Eaten warm daily with thareed, okra stew, and Euphrates breakfast spreads.
+  contextual_header_ar: «رغيف التنور الرقاوي» خبز يومي وتراث فرن طيني منزلي في محافظة الرقة، وليس مخبزاً أو متجراً. يُخبز العجين القمحي المرشوش بالسمسم وحبة البركة على جدران التنور الفراتي الساخن ليكتسب قواماً رقيقاً ورائحة قمح أصيلة.
+  contextual_header_en: Raghif al-Tannour al-Raqqawi is a traditional clay-oven flatbread from Raqqa Governorate, not a specific bakery or venue. Whole-wheat rounds dusted lightly with sesame and nigella seeds are baked against the blazing interior walls of a household tannour oven.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_est_009
+  name_ar: دبس التمر الفراتي
+  name_en: Dibis al-Tamr al-Furat (Euphrates Date Molasses)
+  governorate: Raqqa
+  region_cluster: eastern
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - تمر فراتي ناضج
+  - ماء
+  key_ingredients_en:
+  - Ripe Euphrates dates
+  - Water
+  serving_context_ar: يُخلط مع الطحينة (دبس وراشي) في الفطور أو يُستخدم لتحلية الكليجة والحلويات.
+  serving_context_en: Blended with tahini for classic eastern breakfasts or used as a sweetener for pastries.
+  contextual_header_ar: «دبس التمر الفراتي» منتج مونة وتراث غذائي أصيل في الرقة وشرق سورية، وليس متجراً أو مطعماً. يُستخلص بغلي التمر الناضج وتصفية عصارته ثم تكثيفها على نار هادئة للحصول على شراب غني بالطاقة والمعادن الطبيعية.
+  contextual_header_en: Dibis al-Tamr al-Furat is a traditional date-molasses preserve from Raqqa and the Euphrates valley, not a shop or brand. Ripe dates are simmered, pressed, and reduced slowly into a deep caramel-like syrup commonly swirled with tahini on eastern breakfast tables.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — eastern date mouneh
+- id: dish_est_010
+  name_ar: دولمة جزراوية
+  name_en: Dolma Jazrawiyyeh (Jazira Spiced Stuffed Vegetables)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - ورق عنب وبصل وكوسا وباذنجان
+  - أرز قصير
+  - لحم ضأن مفروم
+  - دبس رمان
+  - سماق
+  - بهارات جزراوية
+  key_ingredients_en:
+  - Grape leaves, onions, zucchini & eggplant
+  - Short-grain rice
+  - Minced lamb
+  - Pomegranate molasses
+  - Sumac
+  - Jazira spice blend
+  serving_context_ar: تُقلب كاملة في صينية كبيرة وسط الوليمة وتُقدّم مع اللبن الرائب وخبز التنور.
+  serving_context_en: Unmolded dramatically onto a large communal platter and served with yogurt and tannour bread.
+  contextual_header_ar: «دولمة جزراوية» طبق ولائم تقليدي وتراث مطبخي متعدد المكونات في محافظة الحسكة (الجزيرة السورية)، وليست مطعماً أو منشأة. تُحشى تشكيلة من البصل وورق العنب والكوسا والباذنجان بالأرز واللحم المتبل بالسماق ودبس الرمان.
+  contextual_header_en: Dolma Jazrawiyyeh is a celebratory communal dish reflecting the diverse culinary heritage of Al-Hasakah Governorate in the Syrian Jazira, not a restaurant or venue. Onions, grape leaves, zucchini, and eggplant are stuffed with rice and lamb spiced with sumac and pomegranate molasses.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — Jazira tradition
+- id: dish_est_011
+  name_ar: قشطة (قيمق) الجزيرة
+  name_en: Qishda / Qaymaq al-Jazira (Jazira Rich Clotted Cream)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - حليب جاموس أو بقر طازج كامل الدسم
+  key_ingredients_en:
+  - Fresh whole buffalo or cow milk
+  serving_context_ar: تُؤكل صباحاً مع العسل أو دبس التمر والخبز الساخن (الكاهي أو الفطير).
+  serving_context_en: Enjoyed at breakfast with honey or date molasses alongside warm layered flatbread.
+  contextual_header_ar: «قشطة (قيمق) الجزيرة» منتج ألبان ريفي وتراث غذائي في محافظة الحسكة شمال شرق سورية، وليست متجراً أو مطعماً. تُحضّر بتسخين الحليب الكامل الدسم وتبريده ببطء لاستخلاص طبقة قشطة كثيفة ذات نكهة طبيعية غنية.
+  contextual_header_en: Qaymaq al-Jazira is a rich traditional clotted cream produced across rural Al-Hasakah Governorate in northeastern Syria, not a shop or venue. Whole milk is gently simmered and slowly cooled to gather a velvety cream layer served with honey or date syrup.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kaymak
+  source_attribution: Wikipedia CC-BY-SA (Kaymak)
+- id: dish_est_012
+  name_ar: شنينة (عيران) الجزيرة
+  name_en: Shinina / Ayran al-Jazira (Chilled Salted Yogurt Drink)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  dish_category: beverage
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - لبن غنم أو بقر حامض
+  - ماء بارد
+  - ملح بحري
+  - نعنع يابس (اختياري)
+  key_ingredients_en:
+  - Tangy sheep or cow yogurt
+  - Cold water
+  - Sea salt
+  - Dried mint (optional)
+  serving_context_ar: تُقدّم باردة جداً برغوة خفيفة مع المناسف والمشاوي ووجبات الصيف الحار.
+  serving_context_en: Served icy cold with a light froth beside grilled meats, rice platters, and hot-weather meals.
+  contextual_header_ar: «شنينة (عيران) الجزيرة» مشروب ألبان تقليدي ومنعش في تراث بادية وريف الحسكة، وليست مقهى أو مطعماً. تُخفق بخفة من اللبن الطازج والماء البارد والملح البحري لتكون رفيقاً أساسياً لموائد الصيف في الجزيرة السورية.
+  contextual_header_en: Shinina (Ayran) al-Jazira is a traditional chilled savory yogurt drink from Al-Hasakah Governorate, not a café or venue. Tart fresh yogurt is whisked briskly with cold water and sea salt until lightly frothy, offering cooling relief beside hearty eastern dishes.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ayran
+  source_attribution: Wikipedia CC-BY-SA (Ayran)
+- id: dish_est_013
+  name_ar: فطير جزراوي
+  name_en: Fatir Jazrawi (Layered Flaky Jazira Griddle Bread)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  key_ingredients_ar:
+  - طحين قمح جزراوي
+  - سمن بلدي
+  - ماء
+  - ملح
+  key_ingredients_en:
+  - Jazira wheat flour
+  - Clarified butter (samneh)
+  - Water
+  - Salt
+  serving_context_ar: يُقدّم دافئاً على الفطور مع القيمق والعسل أو دبس التمر والشاي.
+  serving_context_en: Served warm for breakfast torn alongside qaymaq cream, honey, or date molasses.
+  contextual_header_ar: «فطير جزراوي» خبز مورق تقليدي وتراث فطور في محافظة الحسكة (سلة قمح سورية)، وليس مخبزاً أو متجراً. تُفرد طبقات العجين مع السمن البلدي وتُطوى ثم تُخبز على الصاج حتى تنتفخ وتصبح مقرمشة من الخارج وطرية من الداخل.
+  contextual_header_en: Fatir Jazrawi is a traditional flaky layered flatbread from Al-Hasakah Governorate, Syria's wheat heartland, not a bakery or shop. Wheat dough is rolled thin, brushed with local samneh, folded repeatedly, and griddled golden to accompany breakfast cream and honey.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — Jazira wheat heritage
+- id: dish_ctr_001
+  name_ar: مبطنة حمصية
+  name_en: Mubattana Homsiyyeh (Battered Meat-Stuffed Eggplant)
+  governorate: Homs
+  region_cluster: central
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  key_ingredients_ar:
+  - شرائح باذنجان
+  - لحم ضأن مفروم متبل
+  - بقدونس وبصل
+  - طحين وبيض (للغطاء)
+  - بهارات حمصية
+  - زيت للقلي
+  key_ingredients_en:
+  - Sliced eggplant
+  - Spiced minced lamb
+  - Parsley & onion
+  - Flour & egg batter
+  - Homsi spices
+  - Frying oil
+  serving_context_ar: تُقدّم ساخنة كمقبل ثقيل أو طبق رئيسي مع اللبن بالخيار والنعنع والخبز العربي.
+  serving_context_en: Served hot as a hearty appetizer or main alongside cucumber-mint yogurt and Arabic flatbread.
+  contextual_header_ar: «مبطنة حمصية» طبق تقليدي عريق وتراث مطبخي مميز في محافظة حمص وسط سورية، وليست مطعماً أو منشأة ضيافة. تُحشى شرائح الباذنجان بلحم الضأن المتبل ثم تُغطس في مزيج الطحين والبيض وتُقلى حتى تكتسب قشرة ذهبية مقرمشة.
+  contextual_header_en: Mubattana Homsiyyeh is a beloved traditional dish from Homs Governorate in central Syria, not a restaurant or venue. Slices of eggplant are sandwiched around spiced minced lamb, dipped in light egg-and-flour batter, and fried until crisp and golden outside.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — Homsi classic
+- id: dish_ctr_002
+  name_ar: رز بفول حمصي
+  name_en: Ruz bi-Fool Homsi (Homsi Fava Bean & Dill Rice)
+  governorate: Homs
+  region_cluster: central
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - فول أخضر مقشّر
+  - أرز قصير الحبة
+  - لحم ضأن أو دجاج
+  - سمن بلدي
+  - كزبرة خضراء أو شبت
+  - بهارات ناعمة
+  key_ingredients_en:
+  - Fresh green fava beans
+  - Short-grain rice
+  - Lamb chunks or chicken
+  - Clarified butter (samneh)
+  - Cilantro or dill
+  - Warm ground spices
+  serving_context_ar: يُقدّم ساخناً في موسم الفول الربيعي مع اللبن الرائب والسلطة العربية.
+  serving_context_en: Served steaming during the spring fava harvest alongside plain yogurt and chopped salad.
+  contextual_header_ar: «رز بفول حمصي» طبق ربيعي تقليدي وتراث منزلي في محافظة حمص، وليس مطعماً أو مكاناً سياحياً. يُطهى الفول الأخضر الطري مع الأرز ولحم الضأن أو الدجاج والسمن البلدي والأعشاب الخضراء ليُشكّل وجبة عائلية دافئة وعطرة.
+  contextual_header_en: Ruz bi-Fool Homsi is a seasonal spring comfort dish from Homs Governorate, not a restaurant or venue. Tender green fava beans are cooked together with short-grain rice, lamb or chicken, aromatic spices, fresh herbs, and local samneh, traditionally served with cooling yogurt.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — central Syrian spring classic
+- id: dish_ctr_003
+  name_ar: كبة حمصية بالسماق
+  name_en: Kibbeh Homsiyyeh bil-Samaq (Sumac-Broth Kibbeh)
+  governorate: Homs
+  region_cluster: central
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  key_ingredients_ar:
+  - أقراص كبة مشوية أو مسلوقة
+  - منقوع سماق بلدي
+  - لحم ضأن
+  - ثوم مهروس
+  - نعنع يابس
+  - جوز أو صنوبر
+  key_ingredients_en:
+  - Bulgur-and-lamb kibbeh dumplings
+  - Steeped tangy sumac infusion
+  - Lamb chunks
+  - Crushed garlic
+  - Dried mint
+  - Walnuts or pine nuts
+  serving_context_ar: تُقدّم ساخنة في أطباق عميقة كوجبة غداء شتوية مميزة بمذاقها الحامض الغني.
+  serving_context_en: Ladled hot into deep bowls as a tart, warming central Syrian winter lunch.
+  contextual_header_ar: «كبة حمصية بالسماق» أحد أصناف الكبة التراثية في محافظة حمص، وليست مطعماً أو منشأة. تُسلق أقراص الكبة في مرق السماق الأحمر الحامض المنكّه بالثوم والنعنع اليابس لتجمع بين قرمشة الحشوة ونكهة المرق اللاذع.
+  contextual_header_en: Kibbeh Homsiyyeh bil-Samaq is a regional kibbeh variation from Homs Governorate in central Syria, not a restaurant or venue. Stuffed bulgur-and-lamb dumplings are gently simmered in a vivid, tart red sumac broth scented with garlic and dried mint.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kibbeh
+  source_attribution: Wikipedia CC-BY-SA (Kibbeh)
+- id: dish_ctr_004
+  name_ar: مفروكة حمصية بالقشطة
+  name_en: Mafroukeh Homsiyyeh (Pistachio-Semolina Cream Dessert)
+  governorate: Homs
+  region_cluster: central
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - سميد ناعم محمّص
+  - فستق حلبي مطحون
+  - سمن بلدي
+  - قطر بماء الورد
+  - قشطة بلدية طازجة
+  key_ingredients_en:
+  - Toasted fine semolina
+  - Ground pistachios
+  - Clarified butter (samneh)
+  - Rose-water sugar syrup
+  - Fresh clotted cream (qishta)
+  serving_context_ar: تُقدّم في المناسبات والأعياد باردةً أو بدرجة الغرفة مزيّنة بالمكسرات المحمصة.
+  serving_context_en: Served at celebrations and holidays garnished with crisp roasted nuts and blossom syrup.
+  contextual_header_ar: «مفروكة حمصية بالقشطة» حلوى سورية تقليدية وتراث ضيافة راقٍ في محافظة حمص، وليست متجراً أو مطعماً. تُفرك عجينة السميد والفستق الحلبي بالسمن البلدي والقطر ثم تُغطّى بطبقة وفيرة من القشطة البلدية الطازجة والمكسرات.
+  contextual_header_en: Mafroukeh Homsiyyeh is a refined celebratory sweet from Homs Governorate, not a shop or venue. Fine semolina toasted in clarified butter is blended with fragrant syrup and ground pistachios, shaped into a green base, and crowned with fresh qishta cream.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — central Syrian confectionery
+- id: dish_ctr_005
+  name_ar: حلاوة الرز الحمصية
+  name_en: Halawet al-Ruz (Homsi Sweet Rice-Cheese Dough)
+  governorate: Homs
+  region_cluster: central
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - طحين أرز
+  - جبنة عكاوي محلاة
+  - سكر
+  - ماء زهر
+  - قشطة بلدية
+  - فستق حلبي
+  key_ingredients_en:
+  - Rice flour
+  - Desalted sweet akkawi cheese
+  - Sugar
+  - Orange-blossom water
+  - Fresh qishta cream
+  - Crushed pistachios
+  serving_context_ar: تُؤكل باردة أو فاترة مزيّنة بالفستق والقطر، خصوصاً في رمضان والمناسبات.
+  serving_context_en: Served chilled or slightly warm drizzled with syrup during Ramadan and festive gatherings.
+  contextual_header_ar: «حلاوة الرز الحمصية» حلوى تقليدية لطيفة القوام تنتمي لموروث الحلويات في وسط سورية وحمص، وليست متجراً أو منشأة. تُعجن فيها طحين الأرز مع الجبنة المحلاة وتُعطر بماء الزهر ثم تُقدّم مع القشطة والفستق الحلبي.
+  contextual_header_en: Halawet al-Ruz is a delicate traditional sweet pastry of central Syria and Homs, not a shop or venue. Rice flour is cooked gently with desalted white cheese into a soft, stretchy dough scented with orange-blossom water and served with cream and pistachios.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_ctr_006
+  name_ar: بترش حموي
+  name_en: Batrsh Hamawi (Hama Roasted Eggplant & Yogurt-Lamb Mezze)
+  governorate: Hama
+  region_cluster: central
+  dish_category: mezze
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - باذنجان مشوي على النار
+  - لبن زبادي
+  - طحينة
+  - ثوم
+  - لحم ضأن مفروم متبل
+  - دبس فليفلة
+  - صنوبر محمص
+  key_ingredients_en:
+  - Fire-roasted eggplant
+  - Yogurt
+  - Tahini
+  - Garlic
+  - Spiced minced lamb
+  - Red pepper paste
+  - Toasted pine nuts
+  serving_context_ar: يُقدّم طبقاً دافئاً في مقدمة المائدة الحموية ويُغمس بالخبز العربي الطازج.
+  serving_context_en: Served warm as a signature centerpiece mezze in Hama, scooped up with fresh flatbread.
+  contextual_header_ar: «بترش حموي» طبق مقبلات أيقوني وتراث مطبخي أصيل في محافظة حماة وسط سورية، وليس مطعماً أو منشأة سياحية. يتكون من طبقة باذنجان مشوي مدخّن باللبن والطحينة تعلوها تقليّة لحم ضأن حار مع البندورة ودبس الفليفلة والصنوبر.
+  contextual_header_en: Batrsh Hamawi is the signature traditional mezze of Hama Governorate in central Syria, not a restaurant or venue. Smoky fire-roasted mashed eggplant blended with garlicky yogurt and tahini is crowned with warm spiced minced lamb, tomato, red pepper paste, and pine nuts.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — iconic Hama specialty
+- id: dish_ctr_007
+  name_ar: جبنة حموية بالمحلب
+  name_en: Jibneh Hamawiyyeh (Hama Brined White Cheese with Mahlab)
+  governorate: Hama
+  region_cluster: central
+  dish_category: cheese_dairy
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_dairy
+  - gluten_free
+  key_ingredients_ar:
+  - حليب غنم طازج
+  - منفحة
+  - ملح
+  - محلب مطحون
+  - حبة البركة (اختياري)
+  key_ingredients_en:
+  - Fresh sheep's milk
+  - Rennet
+  - Salt
+  - Ground mahlab
+  - Nigella seeds (optional)
+  serving_context_ar: تُقدّم باردة مع الفواكه الصيفية (البطيخ) أو الخبز وزيت الزيتون على الفطور.
+  serving_context_en: Served fresh with summer melon or alongside flatbread and olive oil on breakfast tables.
+  contextual_header_ar: «جبنة حموية بالمحلب» منتج ألبان تقليدي وتراث غذائي معروف في محافظة حماة، وليست متجراً أو مصنعاً. تُحضّر من حليب الغنم الطازج وتُغلى وتُنكّه بالمحلب العطري وحبة البركة وتُحفظ في محلول ملحي لطيف.
+  contextual_header_en: Jibneh Hamawiyyeh is a classic brined white cheese associated with Hama Governorate, not a shop or brand. Made from fresh sheep's milk gently poached and subtly perfumed with aromatic mahlab and nigella seeds, it pairs with bread or sweet summer melon.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_ctr_008
+  name_ar: طباخ روحو حموي
+  name_en: Tabbakh Rouhou Hamawi (Hama Summer Vegetable & Lamb Stew)
+  governorate: Hama
+  region_cluster: central
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - باذنجان
+  - كوسا
+  - بندورة
+  - لحم ضأن مقطع
+  - ثوم مهروس
+  - نعنع يابس
+  - حامض الليمون
+  key_ingredients_en:
+  - Eggplant
+  - Zucchini
+  - Tomatoes
+  - Diced lamb
+  - Crushed garlic
+  - Dried mint
+  - Lemon juice
+  serving_context_ar: يُؤكل دافئاً مع الخبز العربي والمخللات المنزلية كوجبة صيفية متوازنة.
+  serving_context_en: Eaten warm with Arabic flatbread and homemade pickles as a wholesome summer meal.
+  contextual_header_ar: «طباخ روحو حموي» طبق خضار تقليدي وتراث مطبخي يومي في محافظة حماة، وليس مطعماً أو منشأة. تُرتّب فيه مكعبات الباذنجان والكوسا والبندورة مع لحم الضأن والثوم وتُطهى ببطء على نار هادئة في عصارتها الطبيعية مع النعنع اليابس.
+  contextual_header_en: Tabbakh Rouhou Hamawi is a traditional summer slow-cooked stew from Hama Governorate, not a restaurant or venue. Cubes of eggplant, zucchini, ripe tomatoes, and lamb simmer gently together in their own juices with garlic, dried mint, and a bright squeeze of lemon.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — central Syrian stew
+- id: dish_ctr_009
+  name_ar: شعيبيات حموية
+  name_en: Shuaibiyyat Hamawiyyeh (Hama Crisp Cream-Filled Pastries)
+  governorate: Hama
+  region_cluster: central
+  dish_category: sweet
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - رقائق عجين مورق
+  - قشطة بلدية أو جوز
+  - سمن بلدي
+  - قطر السكر
+  - فستق حلبي
+  key_ingredients_en:
+  - Paper-thin layered pastry sheets
+  - Fresh qishta cream or walnuts
+  - Clarified butter (samneh)
+  - Sugar syrup
+  - Crushed pistachios
+  serving_context_ar: تُقدّم دافئة ومقرمشة صباحاً أو بعد الغداء مع القهوة أو الشاي في حماة.
+  serving_context_en: Served warm and flaky in the morning or after lunch alongside tea or coffee.
+  contextual_header_ar: «شعيبيات حموية» حلوى عجين مورق تقليدية وتراث حلويات في محافظة حماة، وليست متجراً أو مطعماً. تُطوى رقائق العجين الرقيقة على شكل مثلثات محشوة بالقشطة البلدية أو الجوز وتُخبز بالسمن البلدي ثم تُسقى بالقطر الدافئ.
+  contextual_header_en: Shuaibiyyat Hamawiyyeh are crisp, triangular layered pastries rooted in Hama Governorate's confectionery tradition, not a shop or venue. Thin phyllo sheets are filled with rich qishta cream or walnuts, baked golden in clarified butter, and finished with warm syrup and pistachios.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine / Warbat)
+- id: dish_ctr_010
+  name_ar: شراب التوت الشامي
+  name_en: Sharab al-Tout al-Shami (Central Mulberry Syrup Drink)
+  governorate: Hama
+  region_cluster: central
+  dish_category: beverage
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - توت شامي أسود ناضج
+  - سكر
+  - عصير ليمون
+  - ماء بارد
+  key_ingredients_en:
+  - Ripe dark Levantine mulberries
+  - Sugar
+  - Lemon juice
+  - Cold water
+  serving_context_ar: يُقدّم بارداً جداً مع الثلج في أمسيات الصيف وضيافات الأعياد.
+  serving_context_en: Served icy cold over ice on warm summer evenings and festive hospitality trays.
+  contextual_header_ar: «شراب التوت الشامي» مشروب ومونة صيفية تقليدية في وسط سورية (حماة) ودمشق، وليس مقهى أو متجراً. يُستخلص من التوت الشامي الداكن الحلو والحامض ويُحفظ مركزاً ليُمدد بالماء البارد عند التقديم.
+  contextual_header_en: Sharab al-Tout al-Shami is a traditional non-alcoholic mulberry syrup drink from central Syria and Damascus, not a café or venue. Concentrated juice from ripe dark sweet-tart mulberries is preserved in bottles and diluted with icy water for refreshing summer hospitality.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — seasonal berry syrup
+- id: dish_alp_001
+  name_ar: كبة سفرجلية حلبية
+  name_en: Kibbeh Safarjaliyyeh (Aleppine Quince-Broth Kibbeh)
+  governorate: Aleppo
+  region_cluster: aleppine
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  key_ingredients_ar:
+  - كبة لحم وبرغل
+  - سفرجل مقطع
+  - لحم ضأن
+  - دبس رمان
+  - معجون بندورة
+  - ثوم
+  - نعنع يابس
+  - صنوبر
+  key_ingredients_en:
+  - Bulgur-and-lamb kibbeh dumplings
+  - Peeled quince chunks
+  - Lamb stew meat
+  - Pomegranate molasses
+  - Tomato paste
+  - Garlic
+  - Dried mint
+  - Pine nuts
+  serving_context_ar: تُقدّم ساخنة كطبق خريفي وشتوي فاخر يميز المطبخ الحلبي الكلاسيكي.
+  serving_context_en: Served piping hot as an autumn and winter delicacy distinctive to classic Aleppine kitchens.
+  contextual_header_ar: «كبة سفرجلية حلبية» طبق تراثي نادر ومميز من مطبخ محافظة حلب، وليست مطعماً أو منشأة ضيافة. تُطهى كرات الكبة المحشوة في مرق السفرجل ودبس الرمان والبندورة والثوم والنعنع اليابس لتجمع بين الحلاوة الخفيفة والحموضة العميقة.
+  contextual_header_en: Kibbeh Safarjaliyyeh is a classic seasonal dish uniquely associated with Aleppo Governorate, not a restaurant or venue. Savory bulgur-and-lamb kibbeh dumplings are simmered with chunks of golden quince, lamb, pomegranate molasses, tomato, garlic, and dried mint in a sweet-sour stew.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Kibbeh_safarjaliyeh
+  source_attribution: Wikipedia CC-BY-SA (Kibbeh safarjaliyeh)
+- id: dish_alp_002
+  name_ar: يالانجي حلبي
+  name_en: Yalanji Halabi (Aleppine Sour-Sweet Stuffed Grape Leaves)
+  governorate: Aleppo
+  region_cluster: aleppine
+  dish_category: mezze
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - ورق عنب
+  - أرز قصير
+  - بندورة مفرومة
+  - بقدونس ونعنع
+  - دبس رمان
+  - قهوة تركية (لمسة حلبية)
+  - زيت زيتون
+  key_ingredients_en:
+  - Grape leaves
+  - Short-grain rice
+  - Diced tomatoes
+  - Parsley & fresh mint
+  - Pomegranate molasses
+  - Pinch of Arabic coffee
+  - Olive oil
+  serving_context_ar: يُقدّم بارداً كمقبّل رئيسي على موائد المازة الحلبية مع شرائح الليمون.
+  serving_context_en: Served chilled as a jewel of the Aleppine mezze table garnished with lemon wedges.
+  contextual_header_ar: «يالانجي حلبي» مقبّل نباتي تقليدي وتراث مطبخي في حلب، وليس مطعماً أو مكاناً. تُحشى أوراق العنب بالأرز والخضار المتبلة بدبس الرمان وزيت الزيتون ولمسة تقليدية من القهوة المطحونة لتعزيز نكهته اللاذعة.
+  contextual_header_en: Yalanji Halabi is a classic vegetarian cold mezze dish from Aleppo Governorate, not a restaurant or venue. Tender grape leaves are stuffed with rice, herbs, tomatoes, olive oil, and tart pomegranate molasses, sometimes accented with a hint of finely ground coffee.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_alp_003
+  name_ar: سجق حلبي
+  name_en: Sujouq Halabi (Aleppine Spiced Beef Sausage)
+  governorate: Aleppo
+  region_cluster: aleppine
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - لحم بقر أو ضأن مفروم
+  - دهن
+  - فليفلة حلبية حارة
+  - كمون
+  - كزبرة
+  - ثوم
+  - حلبة ناعمة
+  key_ingredients_en:
+  - Ground beef or lamb
+  - Suet/tail fat
+  - Aleppo red pepper
+  - Cumin
+  - Coriander
+  - Garlic
+  - Ground fenugreek
+  serving_context_ar: يُشوى على الفحم أو يُقلى في السندويش والبيض ويُقدّم مع الليمون والبندورة.
+  serving_context_en: Grilled over charcoal or pan-seared into sandwiches and breakfast eggs with tomato and lemon.
+  contextual_header_ar: «سجق حلبي» منتج لحم متبل تقليدي وتراث مطبخي عريق في محافظة حلب، وليس متجراً أو مطعماً. يُحشى اللحم المفروم بالكمون والثوم والفليفلة الحلبية والحلبة ويُجفف قليلاً ليمنح نكهة حارة عطرية قوية.
+  contextual_header_en: Sujouq Halabi is a richly spiced traditional sausage from Aleppo Governorate, not a butcher shop or restaurant. Ground beef or lamb seasoned with Aleppo pepper, cumin, coriander, garlic, and fenugreek is stuffed into casings and lightly cured before grilling or pan-frying.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Sujuk
+  source_attribution: Wikipedia CC-BY-SA (Sujuk)
+- id: dish_alp_004
+  name_ar: كعك حلبي باليانسون
+  name_en: Kaak Halabi bil-Yansoon (Aleppine Anise Ring Cookies)
+  governorate: Aleppo
+  region_cluster: aleppine
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  key_ingredients_ar:
+  - طحين
+  - سمسم محمص
+  - يانسون وشمر
+  - محلب
+  - سمن أو زيت زيتون
+  - سكر خفيف
+  key_ingredients_en:
+  - Wheat flour
+  - Toasted sesame seeds
+  - Anise & fennel seeds
+  - Mahlab
+  - Samneh or olive oil
+  - Light sugar
+  serving_context_ar: يُقدّم صباحاً ومساءً مغمساً بالشاي الأسود أو الحليب كسناك يومي وفي الأعياد.
+  serving_context_en: Dipped into hot black tea or milk morning and evening as an everyday Aleppine snack.
+  contextual_header_ar: «كعك حلبي باليانسون» مخبوزات تقليدية وتراث أفران شعبية في حلب وريفها، وليس مخبزاً محدداً. يُشكّل العجين العطري المنكّه باليانسون والمحلب والسمسم إلى حلقات مقرمشة تبقى صالحة لأيام طويلة في العلب المنزلية.
+  contextual_header_en: Kaak Halabi bil-Yansoon are crisp traditional ring cookies from Aleppo and its countryside, not a specific bakery. Dough perfumed with anise, fennel, and mahlab is shaped into rings, rolled in toasted sesame seeds, and baked golden for pairing with tea.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_alp_005
+  name_ar: شيش برك إدلبي
+  name_en: Shushbarak Idlibi (Idlib Yogurt-Cooked Meat Dumplings)
+  governorate: Idlib
+  region_cluster: aleppine
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - contains_dairy
+  - contains_nuts
+  key_ingredients_ar:
+  - رقائق عجين محشوة لحم ضأن وبصل
+  - لبن زبادي مطبوخ
+  - ثوم مهروس
+  - كزبرة خضراء
+  - سمن بلدي
+  - صنوبر
+  key_ingredients_en:
+  - Hand-folded meat-stuffed dough dumplings
+  - Cooked yogurt sauce
+  - Crushed garlic
+  - Fresh cilantro
+  - Clarified butter (samneh)
+  - Pine nuts
+  serving_context_ar: يُقدّم ساخناً مع الأرز بالشعيرية وتقليّة الثوم والكزبرة على الوجه.
+  serving_context_en: Served steaming over vermicelli rice, finished with sizzling garlic-cilantro samneh.
+  contextual_header_ar: «شيش برك إدلبي» طبق رئيسي تقليدي وتراث مطبخي في محافظة إدلب وشمال غرب سورية، وليس مطعماً أو منشأة. تُشكّل أقراص عجين صغيرة محشوة باللحم المتبل وتُطهى في اللبن المطبوخ بالنشا مع تقليّة الثوم والكزبرة الخضراء.
+  contextual_header_en: Shushbarak Idlibi is a comforting traditional dish from Idlib Governorate in northwestern Syria, not a restaurant or venue. Tiny hat-shaped dough dumplings filled with spiced lamb and onion are simmered in tangy cooked yogurt and topped with sizzling garlic and cilantro.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_alp_006
+  name_ar: سلطة الزيتون الإدلبي بالجوز
+  name_en: Salatet al-Zaytun al-Idlibi (Idlib Green Olive & Walnut Salad)
+  governorate: Idlib
+  region_cluster: aleppine
+  dish_category: mezze
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - contains_nuts
+  - gluten_free
+  key_ingredients_ar:
+  - زيتون أخضر محزّز أو مقطع
+  - جوز مجروش
+  - دبس رمان
+  - بقدونس
+  - فليفلة حمراء مفرومة
+  - زيت زيتون إدلبي
+  key_ingredients_en:
+  - Sliced green olives
+  - Crushed walnuts
+  - Pomegranate molasses
+  - Parsley
+  - Diced red bell pepper
+  - Idlib extra-virgin olive oil
+  serving_context_ar: تُقدّم كمقبلات باردة على الفطور والعشاء مع الخبز العربي والمكدوس والجبنة.
+  serving_context_en: Served chilled as a bright breakfast or mezze salad beside flatbread and local cheeses.
+  contextual_header_ar: «سلطة الزيتون الإدلبي بالجوز» مقبّل تقليدي يحتفي بتراث الزيتون في محافظة إدلب، وليست مطعماً أو متجراً. يُمزج الزيتون الأخضر الإدلبي بالجوز المجروش ودبس الرمان والفليفلة الحمراء وزيت الزيتون البكر لطبق غني بالنكهة.
+  contextual_header_en: Salatet al-Zaytun al-Idlibi is a traditional mezze salad celebrating Idlib Governorate's renowned olive groves, not a restaurant or venue. Sliced green olives are tossed with crushed walnuts, red pepper, fresh parsley, tangy pomegranate molasses, and local extra-virgin olive oil.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Pomegranate_molasses
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Pomegranate molasses & Syrian cuisine)
+- id: dish_alp_007
+  name_ar: زيتون حلحلي إدلبي
+  name_en: Zeitoun Halhali Idlibi (Crushed Early-Harvest Idlib Olives)
+  governorate: Idlib
+  region_cluster: aleppine
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - زيتون أخضر إدلبي مبكر
+  - ملح خشن
+  - ماء
+  - شرائح ليمون
+  - فلفل أحمر
+  key_ingredients_en:
+  - Early-harvest green Idlib olives
+  - Coarse salt
+  - Water
+  - Lemon slices
+  - Crushed red chili
+  serving_context_ar: يُؤكل مع زيت الزيتون والزعتر البري والخبز الساخن على مائدة الفطور اليومية.
+  serving_context_en: Enjoyed daily at breakfast drizzled with olive oil beside wild thyme and warm bread.
+  contextual_header_ar: «زيتون حلحلي إدلبي» مونة موسمية شهيرة وتراث زراعي في ريف محافظة إدلب، وليس متجراً أو مصنعاً. يُدقّ الزيتون الأخضر في بداية موسم القطاف ويُكبس بالماء والملح وشرائح الليمون ليصبح جاهزاً للأكل طوال العام.
+  contextual_header_en: Zeitoun Halhali Idlibi is a prized seasonal mouneh preserve from the olive-growing countryside of Idlib Governorate, not a shop or brand. Early-harvest green olives are lightly cracked and cured in simple salt brine with lemon slices and chili.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine) — Idlib olive mouneh
+- id: dish_alp_008
+  name_ar: دبس الرمان الإدلبي
+  name_en: Dibis al-Ruman Idlibi (Idlib Sour Pomegranate Molasses)
+  governorate: Idlib
+  region_cluster: aleppine
+  dish_category: mouneh_preserve
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - رمان حامض محلي (من بساتين إدلب وأريحا)
+  key_ingredients_en:
+  - Local sour pomegranates (Idlib/Ariha orchards)
+  serving_context_ar: يُستخدم في تتبيل اليالانجي والمحمرة والفتوش والمشاوي واليخنات الشمالية.
+  serving_context_en: Used generously to glaze grilled meats and season yalanji, muhammara, fattoush, and stews.
+  contextual_header_ar: «دبس الرمان الإدلبي» مونة أساسية وتراث بساتين في محافظة إدلب، وليس متجراً أو علامة تجارية. يُعصر الرمان الحامض الطبيعي ويُصفّى ويُغلى ببطء دون سكر مضاف حتى يثخن ويصبح أساس الحموضة في المطبخ الشمالي.
+  contextual_header_en: Dibis al-Ruman Idlibi is a celebrated northern Syrian mouneh preserve from the orchards of Idlib and Ariha, not a shop or brand. Fresh sour pomegranate juice is slowly reduced without added sugar into a glossy, intensely tangy culinary staple.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Pomegranate_molasses
+  source_attribution: Wikipedia CC-BY-SA (Pomegranate molasses)
+- id: dish_dam_001
+  name_ar: تسقية شامية
+  name_en: Tasqiyeh Shamiyeh (Damascene Chickpea & Broth Bread)
+  governorate: Damascus
+  region_cluster: damascene
+  dish_category: main
+  dietary_tags:
+  - vegetarian_friendly
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - خبز عربي مقطع
+  - حمص مسلوق ساخن
+  - مرق الحمص بالكمون
+  - سمن بلدي
+  - صنوبر محمص
+  - ليمون وثوم
+  key_ingredients_en:
+  - Torn Arabic flatbread
+  - Steaming boiled chickpeas
+  - Cumin-spiced chickpea broth
+  - Clarified butter (samneh)
+  - Toasted pine nuts
+  - Lemon & garlic
+  serving_context_ar: تُؤكل صباحاً كفطور دمشقي دافئ مع المخللات والبندورة والنعنع الطازج.
+  serving_context_en: Eaten early as a hearty Damascene breakfast alongside pickles, tomatoes, and fresh mint.
+  contextual_header_ar: «تسقية شامية» طبق فطور دمشقي تقليدي وتراث شعبي قديم في أحياء دمشق، وليست مطعماً أو منشأة ضيافة. تختلف عن الفتة بتشريب الخبز بمرق الحمص الساخن والكمون والسمن البلدي الحار مع طبقة خفيفة أو اختيارية من اللبن.
+  contextual_header_en: Tasqiyeh Shamiyeh is an iconic early-morning breakfast dish from Old Damascus, not a restaurant or venue. Distinct from thicker yogurt-laden fatteh, torn flatbread is soaked directly in steaming cumin-scented chickpea broth, topped with warm chickpeas, pine nuts, and sizzling samneh.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_dam_002
+  name_ar: أوزي شامي
+  name_en: Ouzi Shami (Damascene Spiced Rice & Pea Phyllo Parcels)
+  governorate: Damascus
+  region_cluster: damascene
+  dish_category: main
+  dietary_tags:
+  - halal_strict
+  - contains_nuts
+  - contains_dairy
+  key_ingredients_ar:
+  - رقائق عجين فيلو أو جلاش
+  - أرز متبل بالبهارات السبعة
+  - بازلاء خضراء
+  - لحم ضأن مفروم
+  - لوز وصنوبر
+  - سمن بلدي
+  key_ingredients_en:
+  - Crisp phyllo pastry sheets
+  - Seven-spice aromatic rice
+  - Green peas
+  - Minced lamb
+  - Almonds & pine nuts
+  - Clarified butter (samneh)
+  serving_context_ar: تُقدّم ساخنة كطبق رئيسي في الولائم والمناسبات الدمشقية مع اللبن بالخيار.
+  serving_context_en: Served golden and steaming at Damascene feasts alongside cooling cucumber yogurt.
+  contextual_header_ar: «أوزي شامي» طبق ولائم تقليدي وتراث ضيافة في محافظة دمشق، وليس مطعماً أو قاعة مناسبات. تُحشى رقائق العجين الرقيقة بالأرز المبهر والبازلاء واللحم المفروم والمكسرات المحمصة ثم تُخبز حتى تصبح ذهبية ومقرمشة.
+  contextual_header_en: Ouzi Shami is a festive centerpiece dish of Damascene hospitality, not a restaurant or venue. Crisp phyllo pastry parcels are generously filled with aromatic seven-spice rice, tender green peas, minced lamb, toasted almonds, and pine nuts, baked golden and served with yogurt.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_dam_003
+  name_ar: تمر هندي شامي
+  name_en: Tamr Hindi (Damascene Chilled Tamarind Drink)
+  governorate: Damascus
+  region_cluster: damascene
+  dish_category: beverage
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - لب تمر هندي طبيعي
+  - سكر
+  - ماء ورد أو ماء زهر
+  - ماء بارد وثلج
+  key_ingredients_en:
+  - Natural tamarind pulp
+  - Sugar
+  - Rose or orange-blossom water
+  - Chilled water & ice
+  serving_context_ar: يُقدّم مثلجاً في أسواق دمشق القديمة وعلى موائد الإفطار الرمضانية.
+  serving_context_en: Served icy cold on hot afternoons and across Damascene Ramadan iftar tables.
+  contextual_header_ar: «تمر هندي شامي» مشروب تراثي غير كحولي ورمز صيفي في شوارع دمشق القديمة، وليس متجراً أو مقهى. يُنقع لب التمر الهندي الحامض ويُصفّى ويُحلّى مع لمسة خفيفة من ماء الورد ليُقدّم بارداً ومُنعشاً.
+  contextual_header_en: Tamr Hindi is a beloved non-alcoholic heritage beverage sold across historic Damascus, not a specific shop or café. Steeped tart tamarind pulp is strained, lightly sweetened, and scented with rose water before being poured icy cold during summer and Ramadan.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine)
+- id: dish_dam_004
+  name_ar: خبز مرقق قلموني
+  name_en: Khubz M'raqqaq al-Qalamoun (Qalamoun Thin Mountain Bread)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  dish_category: bread_pastry
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  key_ingredients_ar:
+  - طحين قمح كامل
+  - ماء
+  - ملح
+  - خميرة خفيفة
+  key_ingredients_en:
+  - Whole-wheat flour
+  - Water
+  - Salt
+  - Light yeast
+  serving_context_ar: يُطوى ويُحفظ جافاً أو يُؤكل طازجاً مع اللبنة البلدية والمكدوس والزيت والزعتر.
+  serving_context_en: Folded for storage or eaten fresh with village labneh, makdous, olive oil, and za'atar.
+  contextual_header_ar: «خبز مرقق قلموني» خبز جبلي تقليدي وتراث أفران ريفية في جبال القلمون بريف دمشق، وليس مخبزاً محدداً. يُفرد العجين القمحي رقيقاً جداً ويُخبز على الصاج الساخن ليُرافق موائد الفطور الجبلي والمونة الريفية.
+  contextual_header_en: Khubz M'raqqaq al-Qalamoun is a traditional thin mountain flatbread from the Qalamoun highlands of Rif Dimashq, not a specific bakery. Whole-wheat dough is stretched thin and griddled quickly, pairing naturally with local labneh, olive oil, and mountain preserves.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Levantine_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Levantine cuisine)
+- id: dish_dam_005
+  name_ar: شراب الورد الشامي
+  name_en: Sharab al-Ward al-Shami (Damask Rose Petal Syrup)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  dish_category: beverage
+  dietary_tags:
+  - vegetarian_friendly
+  - vegan
+  - halal_strict
+  - gluten_free
+  key_ingredients_ar:
+  - بتلات الورد الشامي (الجوري)
+  - سكر
+  - عصير ليمون
+  - ماء
+  key_ingredients_en:
+  - Fresh Damask rose petals (Rosa damascena)
+  - Sugar
+  - Lemon juice
+  - Water
+  serving_context_ar: يُمزج بالماء البارد والثلج كمشروب ضيافة عطري وردي اللون في الصيف والأعياد.
+  serving_context_en: Diluted with cold water and ice as a fragrant ruby-pink hospitality drink in summer.
+  contextual_header_ar: «شراب الورد الشامي» مشروب ومونة تراثية مرتبطة بزراعة الورد الجوري في قرى ريف دمشق، وليس متجراً أو مصنعاً. تُنقع بتلات الورد الشامي العطرية وتُطهى بلطف مع السكر وعصير الليمون لتحتفظ بلونها الوردي وعبيرها المميز.
+  contextual_header_en: Sharab al-Ward al-Shami is a fragrant floral syrup heritage item linked to Damask rose cultivation in Rif Dimashq villages like Al-Mrah, not a shop or brand. Fresh rose petals are gently steeped with sugar and lemon juice into a ruby-pink drink served chilled.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_cuisine
+  source_attribution: Wikipedia CC-BY-SA (Syrian cuisine) — Damask rose heritage

@@ -1,0 +1,598 @@
+schema_target: sameraljundi/syria-tourism-model:content/schema.py#WalkingTour
+batch_id: walking_tours_parity_v1
+folder_name: SAWWAH-Syria-35-P3-Walking-Tours-Parity
+curated_date: '2026-12-25'
+tour_count: 11
+walking_tours:
+- id: arwad_island_maritime_walk
+  name_ar: جولة جزيرة أرواد البحرية والأسوار الفينيقية
+  name_en: Arwad Island Maritime & Phoenician Sea Wall Walk
+  governorate: Tartus
+  region_cluster: coastal
+  sub_region_tag: coastal
+  unesco_status: tentative_list
+  unesco_ref: '1303'
+  duration_hours: 3.0
+  distance_km: 4.2
+  difficulty: easy
+  safety_advisory_ar: تتأثر رحلات القوارب اليومية بين مرفأ طرطوس وجزيرة أرواد بأحوال البحر والرياح. يُنصح بالتحقق من جداول
+    الإبحار الرسمية وتفادي الأرصفة الرطبة قرب الأسوار الصخرية.
+  safety_advisory_en: Daily passenger boat crossings between Tartus port and Arwad Island depend on sea state and wind conditions.
+    Confirm official ferry schedules locally and watch footing along wet rocks near the sea wall.
+  contextual_header_ar: محافظة طرطوس — الجزيرة السورية المأهولة الوحيدة (القائمة التمهيدية لليونسكو 1303)
+  contextual_header_en: Tartus Governorate — Syria's only inhabited island (UNESCO Tentative List 1303)
+  stops:
+  - order: 1
+    lat: 34.88917
+    lon: 35.87583
+    stop_name_ar: رصيف انطلاق القوارب في مرفأ طرطوس
+    stop_name_en: Tartus Harbor Ferry Departure Jetty
+    audio_script_ar: تبدأ رحلتنا البحرية من مرفأ طرطوس باتجاه جزيرة أرواد على بُعد نحو ثلاثة كيلومترات قبالة الساحل. تأملوا
+      حركة قوارب الصيد التقليدية قبل الإبحار نحو أقدم مرفأ جزري فينيقي في شرق المتوسط.
+    audio_script_en: Our maritime walk begins at Tartus harbor, boarding a short boat crossing to Arwad Island roughly 3 km
+      offshore. Observe the working fishing fleet before sailing toward one of the eastern Mediterranean's oldest Phoenician
+      island ports.
+  - order: 2
+    lat: 34.85611
+    lon: 35.85889
+    stop_name_ar: مرفأ أرواد وأحواض صناعة السفن التقليدية
+    stop_name_en: Arwad Harbor & Traditional Boatyards
+    audio_script_ar: عند الوصول إلى أرواد ستلاحظون فوراً غياب السيارات تماماً؛ فالحركة هنا سيراً على الأقدام بين أزقة ضيقة
+      تطل على أحواض بناء وترميم القوارب الخشبية التي توارثها حرفيو الجزيرة جيلاً بعد جيل.
+    audio_script_en: Stepping ashore on Arwad, notice the complete absence of cars. Narrow coastal lanes open onto traditional
+      wooden boatyards where island shipwrights continue centuries-old maritime crafts.
+  - order: 3
+    lat: 34.85681
+    lon: 35.85722
+    stop_name_ar: قلعة أرواد الساحلية
+    stop_name_en: Arwad Citadel (Ayyubid-Ottoman Sea Fort)
+    audio_script_ar: تنتصب قلعة أرواد في وسط الجزيرة بأبراجها الحجرية الدفاعية التي تعاقبت عليها فترات تاريخية مختلفة من الأيوبيين
+      والمماليك حتى العثمانيين. تحققوا محلياً من ساعات الدخول قبل الزيارة.
+    audio_script_en: At the heart of the island rises Arwad Citadel, a stone coastal stronghold layered with Ayyubid, Mamluk,
+      and Ottoman defensive architecture. Confirm current opening hours on site before entering.
+  - order: 4
+    lat: 34.85681
+    lon: 35.85611
+    stop_name_ar: السور الفينيقي الضخم ومنارة أرواد
+    stop_name_en: Phoenician Cyclopean Sea Wall & Lighthouse
+    audio_script_ar: نختتم المسار على الواجهة البحرية الغربية عند بقايا السور الفينيقي المبني من كتل حجرية هائلة صمدت آلاف
+      السنين أمام أمواج البحر المتوسط، بالقرب من منارة الجزيرة التاريخية.
+    audio_script_en: Conclude along the western shoreline beside surviving blocks of the monumental Phoenician sea wall—built
+      to withstand millennia of Mediterranean surf—near the historic Arwad lighthouse.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1303/
+  - https://en.wikipedia.org/wiki/Arwad
+  - https://en.wikipedia.org/wiki/List_of_lighthouses_in_Syria
+  source_attribution: 'UNESCO Tentative List (Syria #1303); Wikipedia — Arwad & List of lighthouses in Syria'
+- id: rif_dimashq_maaloula_saidnaya_loop
+  name_ar: 'جولة جبال القلمون: صيدنايا ومعلولا'
+  name_en: 'Qalamoun Mountains Loop: Saidnaya & Maaloula'
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  sub_region_tag: damascus_rif
+  unesco_status: tentative_list
+  unesco_ref: tentative_maaloula_1999
+  duration_hours: 4.5
+  distance_km: 48.0
+  difficulty: moderate
+  safety_advisory_ar: تتضمن الجولة طرقاً جبلية مرتفعة على علو يقارب 1500 متر مع درجات حجرية حادة داخل معلولا. راعوا اللباس
+    المحتشم داخل الأديرة وتحققوا من حالة الطرق شتاءً بسبب الضباب أو الثلوج.
+  safety_advisory_en: Involves mountain driving near 1,500 m elevation and steep stone staircases inside Maaloula. Observe
+    modest dress inside active monasteries and verify winter road conditions for fog or snow.
+  contextual_header_ar: ريف دمشق — التراث الآرامي والرهباني الحي في جبال القلمون
+  contextual_header_en: Rif Dimashq — Living Aramaic & monastic heritage in the Qalamoun Mountains
+  stops:
+  - order: 1
+    lat: 33.69667
+    lon: 36.37389
+    stop_name_ar: دير سيدة صيدنايا
+    stop_name_en: Convent of Our Lady of Saidnaya
+    audio_script_ar: نبدأ من بلدة صيدنايا المرتفعة في جبال القلمون عند دير سيدة صيدنايا التاريخي، أحد أبرز مراكز الحج المسيحي
+      في المشرق العربي منذ القرن السادس الميلادي.
+    audio_script_en: Start in the highland town of Saidnaya at its historic cliffside convent, one of the Levant's most revered
+      Christian pilgrimage landmarks since the 6th century CE.
+  - order: 2
+    lat: 33.84417
+    lon: 36.54667
+    stop_name_ar: قرية معلولا القديمة ومضيق الصخور
+    stop_name_en: Maaloula Old Cliffside Village & Gorge
+    audio_script_ar: نتجه شمال شرق نحو معلولا المنحوتة في الجرف الصخري على ارتفاع 1500 متر، حيث لا تزال اللغة الآرامية الغربية
+      تُنطق في الحياة اليومية بين بيوتها المتدرجة وأزقتها الهادئة.
+    audio_script_en: Continue northeast to Maaloula, perched in a dramatic limestone cliff at 1,500 m elevation where Western
+      Aramaic remains a living spoken heritage among terraced lanes.
+  - order: 3
+    lat: 33.84472
+    lon: 36.54889
+    stop_name_ar: دير مار سركيس وباخوس
+    stop_name_en: Monastery of Saints Sergius & Bacchus (Mar Sarkis)
+    audio_script_ar: فوق المرتفع الصخري المطل على معلولا يقع دير مار سركيس الذي يحتفظ بمذبح قديم وطابع معماري هادئ يعكس عمق
+      التقاليد المسيحية المبكرة في القلمون.
+    audio_script_en: Above the rock cleft overlooks Mar Sarkis, a serene monastery preserving early Christian architectural
+      heritage and sweeping vistas across the Qalamoun cliffs.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/Maaloula
+  - https://en.wikipedia.org/wiki/Saidnaya
+  source_attribution: UNESCO Tentative List (Syria); Wikipedia — Maaloula & Saidnaya
+- id: idlib_dead_cities_al_bara_serjilla_loop
+  name_ar: 'مسار المدن المنسية في إدلب: البارة وبعودا وسرجيلا'
+  name_en: 'Idlib Dead Cities Loop: Al-Bara, Bauda & Serjilla'
+  governorate: Idlib
+  region_cluster: aleppine
+  sub_region_tag: northwest_idlib
+  unesco_status: world_heritage_in_danger
+  unesco_ref: '1348'
+  duration_hours: 4.0
+  distance_km: 9.5
+  difficulty: moderate
+  safety_advisory_ar: المدن المنسية مدرجة ضمن قائمة التراث العالمي المعرض للخطر. يُنصح بالبقاء على المسارات الواضحة وتجنب
+    الجدران المتصدعة والتحقق المسبق من إمكانية الوصول والسلامة الميدانية مع دليل محلي.
+  safety_advisory_en: Part of the UNESCO-listed Ancient Villages of Northern Syria (In Danger). Stay strictly on cleared paths,
+    keep clear of unstable masonry, and confirm current access and safety with a local guide.
+  contextual_header_ar: محافظة إدلب — جبل الزاوية والقرى الأثرية في شمال سوريا (اليونسكو 1348)
+  contextual_header_en: Idlib Governorate — Jabal al-Zawiya Limestone Massif (UNESCO World Heritage Site 1348)
+  stops:
+  - order: 1
+    lat: 35.68333
+    lon: 36.53333
+    stop_name_ar: آثار البارة البيزنطية
+    stop_name_en: Al-Bara Byzantine Ruins
+    audio_script_ar: نبدأ من البارة في جبل الزاوية، إحدى أوسع المدن المنسية في شمال سوريا، حيث تنتشر الكنائس الحجرية والأضرحة
+      الهرمية ومعاصر الزيتون وسط بساتين الزيتون والرمان.
+    audio_script_en: Begin at al-Bara in Jabal al-Zawiya, one of the largest Dead Cities in northwestern Syria, marked by
+      limestone basilicas, pyramidal tombs, and olive presses set among orchards.
+  - order: 2
+    lat: 35.6705
+    lon: 36.56903
+    stop_name_ar: محطة بعودا الحجرية بين البارة وسرجيلا
+    stop_name_en: Bauda (Bawda) Limestone Waypoint
+    audio_script_ar: على الطريق الواصل بين البارة وسرجيلا تمرون بقرية بعودا الأثرية التي تحافظ على واجهات منازل ومبانٍ جنائزية
+      من العصر البيزنطي المبكر.
+    audio_script_en: Between al-Bara and Serjilla lies the smaller ruined settlement of Bauda, preserving weathered limestone
+      facades and funerary structures from the early Byzantine period.
+  - order: 3
+    lat: 35.67152
+    lon: 36.5845
+    stop_name_ar: قرية سرجيلا الأثرية
+    stop_name_en: Serjilla Archaeological Village
+    audio_script_ar: نصل إلى سرجيلا، من أفضل القرى المنسية حفظاً، وتضم بقايا حمامات عامة ومنزل ضيافة وكنيسة وصهاريج مياه تروي
+      قصة الازدهار الزراعي في القرنين الخامس والسادس.
+    audio_script_en: Finish at Serjilla, among the best-preserved Dead Cities, featuring a public bathhouse, meeting hall,
+      church, and rock-cut cisterns illustrating 5th–6th century rural prosperity.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  - https://en.wikipedia.org/wiki/Dead_Cities
+  - https://en.wikipedia.org/wiki/Bara,_Syria
+  source_attribution: UNESCO World Heritage List (#1348); Wikipedia — Dead Cities & Bara, Syria
+- id: suwayda_jabal_al_arab_shahba_loop
+  name_ar: 'جولة جبل العرب والبازلت: شهبا والسويداء'
+  name_en: 'Jabal al-Arab Basalt Heritage Loop: Shahba & As-Suwayda'
+  governorate: As-Suwayda
+  region_cluster: southern
+  sub_region_tag: southern
+  unesco_status: none
+  unesco_ref: null
+  duration_hours: 3.5
+  distance_km: 22.0
+  difficulty: easy
+  safety_advisory_ar: تحققوا من ساعات دوام متحف شهبا للفسيفساء ومتحف السويداء الوطني وحالة الطرق المحلية قبل الانطلاق.
+  safety_advisory_en: Verify opening hours for the Shahba Mosaic Museum and As-Suwayda National Museum and confirm local road
+    conditions prior to departure.
+  contextual_header_ar: محافظة السويداء — مسار مكمل لجولة بصرى وقنوات دون تكرار محطاتها
+  contextual_header_en: As-Suwayda Governorate — Complements southern_bosra_qanawat_loop with zero stop overlap
+  stops:
+  - order: 1
+    lat: 32.85417
+    lon: 36.62917
+    stop_name_ar: مسرح شهبا الروماني والشارع المعمد
+    stop_name_en: Shahba Roman Theatre & Cardo Maximus
+    audio_script_ar: في شهبا، المعروفة قديماً باسم فيليبوبوليس، استكشفوا مخطط المدينة الرومانية المنتظم ومسرحها المبني بالكامل
+      من حجر البازلت الأسود المحلي في عهد الإمبراطور فيليب العربي.
+    audio_script_en: In Shahba—ancient Philippopolis—explore the regular Roman grid plan and black basalt theatre commissioned
+      in the 3rd century CE by Emperor Philip the Arab.
+  - order: 2
+    lat: 32.85389
+    lon: 36.62944
+    stop_name_ar: الفيليبيون ومتحف فسيفساء شهبا
+    stop_name_en: Philippeion & Shahba Mosaic Museum
+    audio_script_ar: على مقربة من الساحة المركزية يقع نصب الفيليبيون ومتحف الفسيفساء الذي يعرض لوحات نادرة تُجسّد الأساطير
+      الكلاسيكية بدقة لافتة.
+    audio_script_en: Nearby stands the Philippeion memorial and mosaic museum housing well-preserved mythological floor mosaics
+      excavated from Roman villas in the town.
+  - order: 3
+    lat: 32.70889
+    lon: 36.56944
+    stop_name_ar: المتحف الوطني في السويداء وحي البازلت
+    stop_name_en: As-Suwayda National Museum & Basalt Quarter
+    audio_script_ar: نتجه جنوباً إلى مدينة السويداء لاكتشاف مقتنيات المتحف الوطني من المنحوتات البازلتية والآثار النبطية والرومانية
+      التي تؤرخ لهضبة حوران.
+    audio_script_en: Drive south to As-Suwayda to view basalt sculptures, Nabataean finds, and Roman artifacts chronicling
+      the Hauran highlands.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Shahba
+  - https://sco.wikipedia.org/wiki/Shahba
+  source_attribution: Wikipedia — Shahba (Philippopolis in Arabia)
+- id: daraa_old_city_haran_loop
+  name_ar: جولة درعا القديمة وسهل حوران التاريخي وإزرع
+  name_en: Daraa Old City & Hauran Heritage Loop (with Izra)
+  governorate: Daraa
+  region_cluster: southern
+  sub_region_tag: southern
+  unesco_status: none
+  unesco_ref: null
+  duration_hours: 3.5
+  distance_km: 34.0
+  difficulty: easy
+  safety_advisory_ar: تحققوا من حالة الطرق بين درعا وإزرع وأوقات فتح المواقع الدينية والتاريخية قبل السفر، مع احترام خصوصية
+    الأحياء السكنية والمصلين.
+  safety_advisory_en: Check current road conditions between Daraa and Izra and confirm visiting hours for historic religious
+    sites while respecting worshippers and residential neighborhoods.
+  contextual_header_ar: محافظة درعا — مسار مخصص لقلب سهل حوران دون تكرار محطات بصرى
+  contextual_header_en: Daraa Governorate — Dedicated Hauran loop complementing Bosra stops in southern_bosra_qanawat_loop
+  stops:
+  - order: 1
+    lat: 32.62528
+    lon: 36.10611
+    stop_name_ar: درعا البلد والحي التاريخي القديم
+    stop_name_en: Daraa Old City (Daraa al-Balad Historic Quarter)
+    audio_script_ar: تقع درعا في قلب سهل حوران الخصب عند تقاطع طرق القوافل التاريخية بين دمشق والبادية والأردن. خصصوا وقتاً
+      للتعرف على نسيج الأحياء الحجرية البازلتية في درعا البلد.
+    audio_script_en: Situated in the fertile Hauran plain along ancient caravan routes linking Damascus to Jordan, Daraa's
+      old quarter reflects centuries of basalt stone vernacular architecture.
+  - order: 2
+    lat: 32.85667
+    lon: 36.24694
+    stop_name_ar: كاتدرائية مار جرجس في إزرع
+    stop_name_en: Basilica of Saint George (Izra)
+    audio_script_ar: في مدينة إزرع شمال شرق درعا، تزورون واحدة من أقدم الكنائس البازلتية العاملة في العالم، والتي تعود نقوشها
+      التأسيسية إلى عام 515 للميلاد.
+    audio_script_en: Northeast in Izra stands the basalt Basilica of Saint George, one of the world's oldest continuously
+      active churches with dedicatory inscriptions dating to 515 CE.
+  - order: 3
+    lat: 32.85
+    lon: 36.25
+    stop_name_ar: مشارف إزرع وسهل حوران الزراعي
+    stop_name_en: Izra Hauran Plain Approach
+    audio_script_ar: تُختتم الجولة بإطلالة هادئة على سهول القمح والحجارة البركانية السوداء التي ميّزت تاريخ منطقة حوران عبر
+      العصور.
+    audio_script_en: Conclude with views across the black-basalt farmland and wheat plains that defined the Hauran's economic
+      importance for millennia.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Daraa
+  - https://en.wikipedia.org/wiki/Izraa
+  source_attribution: Wikipedia — Daraa & Izraa
+- id: quneitra_golan_viewpoint_route
+  name_ar: مسار القنيطرة ومطلات هضبة الجولان
+  name_en: Quneitra & Golan Heights Viewpoint Route
+  governorate: Quneitra
+  region_cluster: southern
+  sub_region_tag: southern_border
+  unesco_status: none
+  unesco_ref: null
+  duration_hours: 3.0
+  distance_km: 16.0
+  difficulty: moderate
+  safety_advisory_ar: 'تنبيه حدودي وأمني مهم: تقع مدينة القنيطرة القديمة ضمن المنطقة العازلة لقوات حفظ السلام الدولية (UNDOF)
+    وتخضع لتصاريح دخول أمنية مسبقة وإشراف رسمي صارم. لا تقتربوا من خطوط فصل القوات أو المناطق غير المصرح بها.'
+  safety_advisory_en: 'CRITICAL UNDOF/BORDER PERMIT ADVISORY: Old Quneitra sits inside the UN Disengagement Observer Force
+    (UNDOF) buffer zone and requires prior official security permits and authorized escort. Do not approach separation lines,
+    fenced zones, or restricted areas.'
+  contextual_header_ar: محافظة القنيطرة — مسار إطلالات تاريخية خاضع للتصاريح الرسمية
+  contextual_header_en: Quneitra Governorate — Permit-regulated viewpoint route in the UNDOF buffer zone
+  stops:
+  - order: 1
+    lat: 33.17
+    lon: 35.87
+    stop_name_ar: مدينة السلام (القنيطرة الجديدة) — نقطة التحقق من التصاريح
+    stop_name_en: Madinat al-Salam (New Quneitra) Administrative Approach
+    audio_script_ar: تُعد مدينة السلام المركز الإداري لمحافظة القنيطرة منذ ثمانينيات القرن الماضي. يجب إتمام كافة التصاريح
+      الرسمية والتحقق من الوضع الأمني المحلي هنا قبل متابعة الطريق غرباً.
+    audio_script_en: Madinat al-Salam has served as the administrative seat of Quneitra Governorate since 1986. Complete all
+      required official permit verifications and local safety checks here before proceeding west.
+  - order: 2
+    lat: 33.126
+    lon: 35.824
+    stop_name_ar: مطل القنيطرة القديمة (للحاصلين على تصريح رسمي فقط)
+    stop_name_en: Old Quneitra Memorial Overlook (Permit-Only)
+    audio_script_ar: تقع أطلال مدينة القنيطرة القديمة على ارتفاع نحو 1010 أمتار داخل منطقة فصل القوات، وتوثق تاريخاً مؤلماً
+      من الدمار عام 1974. الدخول متاح فقط ضمن الجولات المصرح بها رسمياً.
+    audio_script_en: Lying at 1,010 m elevation inside the disengagement zone, the ruined shell of Old Quneitra stands as
+      a somber historical memorial to its 1974 destruction. Entry is strictly restricted to officially permitted visits.
+  - order: 3
+    lat: 33.11667
+    lon: 35.81667
+    stop_name_ar: مطل الحافة الشرقية لهضبة الجولان
+    stop_name_en: Golan Heights Eastern Ridge Viewpoint
+    audio_script_ar: من المرتفعات البركانية المحيطة تنكشف جغرافيا هضبة الجولان وتربتها الخصبة على حدود الريف الغربي. حافظوا
+      دائماً على الالتزام الكامل بتعليمات المرافقة الميدانية.
+    audio_script_en: From authorized vantage points along the volcanic plateau, observe the geography of the Golan Heights
+      and surrounding highland plain. Always follow escort and signage instructions strictly.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra
+  - https://en.wikipedia.org/wiki/Quneitra_Governorate
+  - https://en.wikipedia.org/wiki/Madinat_al-Salam_(Syria)
+  source_attribution: Wikipedia — Quneitra, Quneitra Governorate & Madinat al-Salam
+- id: deir_ez_zor_euphrates_heritage_walk
+  name_ar: جولة كورنيش الفرات وتراث دير الزور
+  name_en: Deir ez-Zor Euphrates Riverfront Heritage Walk
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  sub_region_tag: eastern_euphrates
+  unesco_status: none
+  unesco_ref: null
+  duration_hours: 2.5
+  distance_km: 3.8
+  difficulty: easy
+  safety_advisory_ar: 'تنبيه سلامة: انهار جسر دير الزور المعلق التاريخي عام 2013؛ تجنبوا الاقتراب من الأرصفة المتضررة أو الأنقاض
+    غير المؤمّنة، وتحققوا محلياً من الأوضاع الأمنية وفتح الكورنيش قبل الزيارة.'
+  safety_advisory_en: 'SAFETY NOTICE: The historic 1927 Deir ez-Zor suspension bridge collapsed in 2013. Stay well clear of
+    damaged abutments or unsecured ruins, and confirm local access conditions before walking the riverfront.'
+  contextual_header_ar: محافظة دير الزور — ذاكرة ضفاف الفرات بين الشام والجزيرة الفراتية
+  contextual_header_en: Deir ez-Zor Governorate — Euphrates riverfront heritage linking the Levant & Upper Mesopotamia
+  stops:
+  - order: 1
+    lat: 35.33333
+    lon: 40.15
+    stop_name_ar: كورنيش الفرات وحافة المدينة القديمة
+    stop_name_en: Euphrates Corniche & Old City Edge
+    audio_script_ar: يمتد كورنيش دير الزور على الضفة الجنوبية لنهر الفرات، حيث التقت عبر القرون طرق القوافل الصحراوية والنهْرية
+      القادمة من تدمر وحلب باتجاه العراق.
+    audio_script_en: Deir ez-Zor's riverfront curves along the southern bank of the Euphrates, where desert caravan routes
+      and river trade have linked Syria and Mesopotamia for centuries.
+  - order: 2
+    lat: 35.345
+    lon: 40.15111
+    stop_name_ar: موقع جسر دير الزور المعلق التاريخي (1927–2013)
+    stop_name_en: Former Deir ez-Zor Suspension Bridge Site
+    audio_script_ar: هنا كان ينتصب جسر دير الزور المعلق الشهير الذي اكتمل بناؤه عام 1927 بطول 500 متر ليصل الشام بالجزيرة
+      الفراتية قبل تدميره عام 2013. حافظوا على مسافة آمنة أثناء المعاينة من الكورنيش.
+    audio_script_en: Here once stood the iconic 500-meter pedestrian suspension bridge completed in 1927 connecting the Levant
+      bank with Upper Mesopotamia before its destruction in 2013. Observe from safe cleared viewpoints only.
+  - order: 3
+    lat: 35.33611
+    lon: 40.14583
+    stop_name_ar: حي متحف دير الزور الإقليمي
+    stop_name_en: Deir ez-Zor Regional Heritage Museum District
+    audio_script_ar: استكشفوا المحيط الثقافي الذي ارتبط تاريخياً بمعروضات مملكة ماري ودورا أوروبوس، مع التحقق الميداني المسبق
+      من ساعات عمل المرافق الثقافية.
+    audio_script_en: Pass the cultural district long associated with archaeological collections from Mari and Dura-Europos;
+      verify locally whether museum galleries are open.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor_suspension_bridge
+  source_attribution: Wikipedia — Deir ez-Zor & Deir ez-Zor suspension bridge
+- id: raqqa_abbasid_walls_mosque_loop
+  name_ar: 'جولة الرقة العباسية: الجامع الكبير وباب بغداد وقصر البنات'
+  name_en: 'Raqqa Abbasid Heritage Loop: Great Mosque, Baghdad Gate & Qasr al-Banat'
+  governorate: Raqqa
+  region_cluster: eastern
+  sub_region_tag: euphrates_raqqa
+  unesco_status: tentative_list
+  unesco_ref: tentative_raqqa_rafiqa_1999
+  duration_hours: 3.0
+  distance_km: 4.0
+  difficulty: easy
+  safety_advisory_ar: المواقع الطينية والآجرية العباسية هشة للغاية. التزموا بالمسارات المفتوحة، لا تتسلقوا الأسوار أو الأقواس
+    القديمة، وتحققوا من السلامة المحلية وإزالة المخلفات قبل الزيارة.
+  safety_advisory_en: Historic mudbrick and baked-brick Abbasid structures are fragile. Stay on open footpaths, never climb
+    ancient walls or arches, and confirm local security and UXO clearance before visiting.
+  contextual_header_ar: محافظة الرقة — الرافقة العباسية عاصمة هارون الرشيد (القائمة التمهيدية لليونسكو)
+  contextual_header_en: Raqqa Governorate — Abbasid al-Rafiqa heritage (UNESCO Tentative List)
+  stops:
+  - order: 1
+    lat: 35.95194
+    lon: 39.02083
+    stop_name_ar: الجامع الكبير في الرقة (772 م)
+    stop_name_en: Great Mosque of Raqqa (772 CE)
+    audio_script_ar: تأسس الجامع الكبير في الرافقة عام 772 ميلادي في عهد الخليفة المنصور باستخدام الطوب اللبن والآجر، ولا
+      يزال تخطيطه العباسي المبكر شاهداً على عصر ازدهار الرقة.
+    audio_script_en: Founded in 772 CE under Abbasid Caliph al-Mansur, the Great Mosque of Raqqa preserves early mudbrick
+      and stucco mosque architecture on the northern bank of the Euphrates.
+  - order: 2
+    lat: 35.94889
+    lon: 39.02694
+    stop_name_ar: باب بغداد العباسي
+    stop_name_en: Bab Baghdad (Baghdad Gate)
+    audio_script_ar: يُعد باب بغداد أحد أبرز البقايا المعمارية لأسوار مدينة الرافقة العباسية، بأقواسه المدببة وزخارفه الآجرية
+      البديعة التي استقبلت المسافرين من الشرق.
+    audio_script_en: Bab Baghdad is the most iconic surviving gateway of Abbasid al-Rafiqa's brick walls, famed for its decorative
+      brickwork and pointed arches welcoming travelers from the east.
+  - order: 3
+    lat: 35.95
+    lon: 39.01667
+    stop_name_ar: أطلال قصر البنات
+    stop_name_en: Qasr al-Banat (12th-Century Palace Ruins)
+    audio_script_ar: نختم المسار عند قصر البنات، القصر التاريخي المبني من الآجر والذي يعكس رقي العمارة المدنية على ضفاف الفرات
+      في العصور الوسطى.
+    audio_script_en: Conclude at Qasr al-Banat, the storied medieval brick palace complex showcasing the civic craftsmanship
+      of historic Raqqa.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/Raqqa
+  - https://en.wikipedia.org/wiki/Great_Mosque_of_Raqqa
+  source_attribution: UNESCO Tentative List (Syria); Wikipedia — Raqqa & Great Mosque of Raqqa
+- id: hasakah_qamishli_khabur_heritage_loop
+  name_ar: 'مسار الجزيرة والخابور: القامشلي والحسكة وتل حلف'
+  name_en: 'Jazira & Khabur Heritage Loop: Qamishli, Al-Hasakah & Tell Halaf'
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  sub_region_tag: jazira_northeast
+  unesco_status: none
+  unesco_ref: null
+  duration_hours: 5.5
+  distance_km: 118.0
+  difficulty: moderate
+  safety_advisory_ar: مسار بري طويل عبر محافظة الحسكة بالقرب من المناطق الحدودية الشمالية. يجب التحقق من الأوضاع الأمنية الميدانية
+    وتصاريح التنقل بين القامشلي والحسكة ورأس العين قبل الانطلاق.
+  safety_advisory_en: Long regional driving loop across Al-Hasakah near northern border zones. Confirm current security conditions,
+    road checkpoints, and travel permits between Qamishli, Al-Hasakah, and Ras al-Ayn before departing.
+  contextual_header_ar: محافظة الحسكة — تنوع ثقافي وآثاري عريق في أعالي بلاد ما بين النهرين
+  contextual_header_en: Al-Hasakah Governorate — Multicultural & ancient Khabur Valley heritage in Upper Mesopotamia
+  stops:
+  - order: 1
+    lat: 37.05472
+    lon: 41.22806
+    stop_name_ar: السوق التاريخي والحي التراثي في القامشلي
+    stop_name_en: Qamishli Historic Market & Multicultural Quarter
+    audio_script_ar: تأسست مدينة القامشلي في مطلع القرن العشرين وتتميز بنسيجها الاجتماعي المتنوع من العرب والكرد والسريان
+      والأرمن، والذي يظهر جلياً في أسواقها وكنائسها ومساجدها.
+    audio_script_en: Established in the early 20th century, Qamishli reflects Upper Mesopotamia's rich coexistence of Arab,
+      Kurdish, Assyrian/Syriac, and Armenian communities across its markets and historic quarters.
+  - order: 2
+    lat: 36.49861
+    lon: 40.74583
+    stop_name_ar: ضفاف نهر الخابور في مدينة الحسكة
+    stop_name_en: Al-Hasakah City Khabur Riverfront
+    audio_script_ar: نتجه جنوباً إلى الحسكة عند التقاء روافد نهر الخابور، أكبر روافد الفرات في سوريا، والذي شكّل شريان الحياة
+      للزراعة والحضارات القديمة في المنطقة.
+    audio_script_en: Drive south to Al-Hasakah along the Khabur River—the Euphrates' largest tributary in Syria—whose fertile
+      banks sustained early Mesopotamian settlements for millennia.
+  - order: 3
+    lat: 36.85028
+    lon: 40.07056
+    stop_name_ar: مدخل رأس العين وتل حلف الأثري (أعالي الخابور)
+    stop_name_en: Ras al-Ayn & Tell Halaf Upper Khabur Approach
+    audio_script_ar: في أقصى الشمال الغربي من المحافظة يقع موقع تل حلف قرب رأس العين، المشتهر بحضارة الألفية السادسة قبل الميلاد
+      وبمنحوتاته البازلتية الآرامية الفريدة. تحققوا محلياً من صلاحية الوصول قبل التوجه للموقع الحدودي.
+    audio_script_en: Near Ras al-Ayn lies the prehistoric and Aramaean site of Tell Halaf, famous for Neolithic painted pottery
+      and basalt reliefs. Verify current border-zone access locally before traveling.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qamishli
+  - https://en.wikipedia.org/wiki/Hasakah_Governorate
+  - https://en.wikipedia.org/wiki/Ras_al-Ayn
+  source_attribution: Wikipedia — Qamishli, Hasakah Governorate & Ras al-Ayn
+- id: palmyra_oasis_and_ruins_corridor
+  name_ar: ممر واحة تدمر والأطلال الرومانية والقلعة
+  name_en: Palmyra Oasis, Great Colonnade & Citadel Corridor
+  governorate: Homs
+  region_cluster: central
+  sub_region_tag: central_desert
+  unesco_status: world_heritage_in_danger
+  unesco_ref: '23'
+  duration_hours: 4.0
+  distance_km: 6.5
+  difficulty: moderate
+  safety_advisory_ar: 'تحذير شديد من الذخائر غير المنفجرة (UXO) وأعمال الترميم: موقع تدمر مدرج على قائمة التراث العالمي المعرض
+    للخطر. يُحظر تماماً مغادرة الطرق الممسوحة والمعلّمة أو دخول الأنقاض المتضررة دون مرافقة مختصة.'
+  safety_advisory_en: 'UXO & CONSERVATION CAUTION: Palmyra is a UNESCO World Heritage Site in Danger. Never leave cleared,
+    marked tracks or enter damaged/collapsed ruins; unexploded ordnance risks persist around desert approaches. Confirm official
+    clearance before visiting.'
+  contextual_header_ar: محافظة حمص (البادية السورية) — عروس الصحراء (اليونسكو 23 - معرض للخطر)
+  contextual_header_en: Homs Governorate (Syrian Desert) — Site of Palmyra (UNESCO World Heritage Site 23, In Danger)
+  stops:
+  - order: 1
+    lat: 34.56
+    lon: 38.26722
+    stop_name_ar: بوابة مدينة تدمر الحديثة وواحة النخيل
+    stop_name_en: Palmyra Oasis & Modern Tadmur Gateway
+    audio_script_ar: تبدأ الجولة عند أطراف واحة تدمر الخضراء التي وفّرت المياه والظل لقوافل طريق الحرير منذ الألفية الثالثة
+      قبل الميلاد. تأكدوا هنا من تعليمات السلامة المحلية والمسارات المسموحة.
+    audio_script_en: Begin at the edge of Palmyra's palm oasis, the desert spring that sustained Silk Road caravans since
+      the 3rd millennium BCE. Confirm cleared walking routes and safety instructions locally here.
+  - order: 2
+    lat: 34.55139
+    lon: 38.26806
+    stop_name_ar: الشارع المستقيم المعمد والأطلال الرئيسية لتدمر
+    stop_name_en: Great Colonnade & Ancient City Ruins (Site of Palmyra)
+    audio_script_ar: يمتد الشارع المعمد كشريان أثري يربط معالم تدمر الرومانية والتدمرية، حيث امتزجت العمارة اليونانية والرومانية
+      بالتقاليد الشرقية المحلية. التزموا بالبقاء على الممرات المفتوحة حفاظاً على سلامتكم وحماية الموقع.
+    audio_script_en: The Great Colonnade forms the monumental spine of ancient Tadmur, blending Greco-Roman urban design with
+      local Palmyrene traditions. Remain strictly on cleared paths for both personal safety and site conservation.
+  - order: 3
+    lat: 34.56083
+    lon: 38.25722
+    stop_name_ar: إطلالة قلعة فخر الدين المعني
+    stop_name_en: Fakhr-al-Din al-Ma'ani Castle Overlook
+    audio_script_ar: تطل قلعة تدمر من القمة الصخرية غرب المدينة الأثرية على بانوراما مهيبة للأعمدة والواحة والبادية. تحققوا
+      من استقرار المسار الصاعد وسلامة الأسوار قبل الاقتراب.
+    audio_script_en: Crowning the rocky hill west of the ruins, Palmyra Castle commands sweeping views across the colonnade,
+      oasis, and desert horizon. Verify trail stability and open access before ascending.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/23/
+  - https://en.wikipedia.org/wiki/Palmyra
+  - https://en.wikipedia.org/wiki/Palmyra_(modern_city)
+  source_attribution: UNESCO World Heritage List (#23, In Danger); Wikipedia — Palmyra
+- id: ugarit_ras_shamra_coastal_walk
+  name_ar: 'جولة أوغاريت (رأس شمرا): مهد الأبجدية الأولى'
+  name_en: Ugarit (Ras Shamra) Coastal Archaeological Walk
+  governorate: Latakia
+  region_cluster: coastal
+  sub_region_tag: coastal
+  unesco_status: tentative_list
+  unesco_ref: tentative_ugarit_1999
+  duration_hours: 2.5
+  distance_km: 2.8
+  difficulty: easy
+  safety_advisory_ar: أوغاريت موقع مُدرج في القائمة التمهيدية لليونسكو (وليس في قائمة التراث العالمي الدائمة). حافظوا على
+    عدم لمس الجدران الحجرية الهشة والبقاء على الممرات المخصصة للزوار.
+  safety_advisory_en: Ugarit is strictly on the UNESCO Tentative List (not yet inscribed on the main World Heritage List).
+    Stay on designated visitor walkways and avoid stepping on excavated stone walls.
+  contextual_header_ar: محافظة اللاذقية — مملكة أوغاريت القديمة (القائمة التمهيدية لليونسكو فقط)
+  contextual_header_en: Latakia Governorate — Ancient Kingdom of Ugarit (UNESCO Tentative List ONLY)
+  stops:
+  - order: 1
+    lat: 35.602
+    lon: 35.782
+    stop_name_ar: مدخل تل رأس شمرا (أوغاريت)
+    stop_name_en: Ugarit (Ras Shamra) Archaeological Tell Entrance
+    audio_script_ar: على بُعد عشرة كيلومترات شمال مدينة اللاذقية تقع أطلال مملكة أوغاريت العائدة إلى العصر البرونزي، والتي
+      اشتُهرت باكتشاف إحدى أقدم الأبجديات المسمارية في تاريخ البشرية.
+    audio_script_en: Just 10 km north of Latakia rise the Bronze Age ruins of Ugarit—famed for the discovery of one of humanity's
+      earliest cuneiform alphabets.
+  - order: 2
+    lat: 35.60194
+    lon: 35.78056
+    stop_name_ar: قطاع القصر الملكي وأرشيف الرقم المسمارية
+    stop_name_en: Royal Palace & Cuneiform Archive Sector
+    audio_script_ar: استكشفوا بقايا القصر الملكي الضخم الذي ضم غرفاً للأرشيف الدبلوماسي والتجاري، حيث كُشفت ألواح طينية مكتوبة
+      باللغة الأوغاريتية والأكادية.
+    audio_script_en: Walk past the excavated foundations of the Royal Palace where diplomatic and commercial clay tablets
+      written in Ugaritic and Akkadian cuneiform were unearthed.
+  - order: 3
+    lat: 35.603
+    lon: 35.783
+    stop_name_ar: شرفة الأكروبوليس والمعابد المطلة على الساحل
+    stop_name_en: Acropolis Sanctuary Terrace & Coastal Approach
+    audio_script_ar: نختم الجولة عند مرتفع الأكروبوليس الذي يضم بقايا المعابد القديمة المطلة باتجاه السهل الساحلي وميناء مينة
+      البيضاء التاريخي.
+    audio_script_en: Finish on the elevated Acropolis terrace overlooking the coastal plain and the direction of ancient Ugarit's
+      port at Minet el-Beida.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/Ugarit
+  source_attribution: UNESCO Tentative List (Syria); Wikipedia — Ugarit (Ras Shamra)
+schema_patch_note: region_cluster mapped to canonical governorate dialect/region clusters (damascene, aleppine, coastal, central,
+  southern, eastern).

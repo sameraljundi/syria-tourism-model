@@ -1,0 +1,1376 @@
+schema_version: 1.0.0
+dataset_name: 'SAWWAH-Syria Batch P3 — Folder 32: Pullman Terminals & Inter-City Garages'
+generated_at: '2026-12-26'
+expires_at: '2027-01-25'
+ttl_policy: 30d TTL on fares and operating windows
+hygiene_policy:
+  live_fares_included: false
+  fare_status_default: needs_field_check
+  personal_mobile_pii: false
+  region_cluster_spelling: aleppine
+  raw_html_allowed: false
+counts:
+  total_terminals: 40
+  governorates_covered: 14
+  by_terminal_type:
+    pullman_intercity: 14
+    regional_microbus_garage: 20
+    border_transit_hub: 6
+  by_region_cluster:
+    damascene: 7
+    aleppine: 7
+    central: 6
+    coastal: 6
+    southern: 7
+    eastern: 7
+  by_governorate:
+    Al-Hasakah: 2
+    Aleppo: 3
+    As-Suwayda: 2
+    Damascus: 4
+    Daraa: 3
+    Deir ez-Zor: 3
+    Hama: 3
+    Homs: 3
+    Idlib: 4
+    Latakia: 2
+    Quneitra: 2
+    Raqqa: 2
+    Rif Dimashq: 3
+    Tartus: 4
+  enriches_folder08_hubs: 9
+terminals:
+- id: term_dam_harasta_pullman
+  name_ar: مركز انطلاق بولمان دمشق (حرستا / القابون)
+  name_en: Damascus Pullman Departure Centre (Harasta–Qaboun)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5386
+  lon: 36.3378
+  coord_precision: osm_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_homs
+  - damascus_hama
+  - damascus_aleppo
+  - damascus_latakia
+  - damascus_tartus
+  - damascus_palmyra
+  dialect_aliases:
+  - كراج البولمان
+  - بولمان حرستا
+  - كراج القابون
+  - مركز الانطلاق الشمالي
+  - Harasta Pullman
+  operating_window: 05:00-23:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: مركز انطلاق بولمان دمشق في منطقة حرستا والقابون هو محطة حافلات وبولمان بين المحافظات في دمشق، وليس
+    فندقاً أو مطعماً أو متحفاً. يخدم الرحلات الطويلة إلى حمص وحماة وحلب واللاذقية وطرطوس وتدمر. الأسعار والمواعيد قيد التحقق
+    الميداني.
+  contextual_header_en: Damascus Pullman Departure Centre (Harasta-Qaboun) is an inter-city bus and Pullman terminal in Damascus,
+    NOT a hotel, restaurant, or museum. It serves long-distance highway corridors to Homs, Hama, Aleppo, Latakia, Tartus,
+    and Palmyra. Live fares and departure times require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://sy.geoview.info/kraj_albwlman_qabwn_whrsta,1183628790w
+  - http://wikimapia.org/6684607/ar/%D9%83%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%A7%D8%A8%D9%88%D9%86
+  source_attribution: OpenStreetMap (way 1183628790 via GeoView) / Wikimapia
+  enriches_folder08_hub_id: hub_bus_dam_pullman
+  notes: Resolves missing lat/lon from Folder 08 hub_bus_dam_pullman (33°32'19"N, 36°20'16"E).
+- id: term_dam_sumariyeh
+  name_ar: كراج السومرية (مركز الانطلاق الغربي)
+  name_en: Al-Sumariyeh Bus Station (Western Terminal)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.4808
+  lon: 36.2092
+  coord_precision: wikimapia_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_quneitra
+  - damascus_zabadani
+  - damascus_daraa
+  - damascus_latakia
+  - damascus_tartus
+  dialect_aliases:
+  - كراج السومرية
+  - كراجات السومرية
+  - الانطلاق الغربي
+  - Somariyeh Garage
+  - Al-Sumariyeh
+  operating_window: 05:00-22:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج السومرية هو محطة حافلات وبولمان وسرافيس رئيسية غرب دمشق على طريق دمشق بيروت، وليس فندقاً أو مطعماً
+    أو متحفاً. يخدم خطوط ريف دمشق الغربي والزبداني والقنيطرة وبعض الرحلات الساحلية والجنوبية. الأجور والمواعيد قيد التحقق
+    الميداني.
+  contextual_header_en: Al-Sumariyeh Bus Station is a major western inter-city bus and Pullman terminal in Damascus on the
+    Beirut highway, NOT a hotel, restaurant, or museum. It serves western Rif Dimashq, Zabadani, Quneitra, and selected coastal
+    and southern routes. Fares and timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - http://wikimapia.org/6668270/ar/%D9%83%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D8%B3%D9%88%D9%85%D8%B1%D9%8A%D8%A9
+  - https://mapcarta.com/ar/N10024072063
+  source_attribution: Wikimapia (6668270) / Mapcarta
+  enriches_folder08_hub_id: hub_bus_dam_sumariyeh
+  notes: Matches Folder 08 coordinates (33°28'51"N, 36°12'33"E).
+- id: term_dam_abbasiyyin
+  name_ar: كراج العباسيين (كراج الشمال)
+  name_en: Abbasiyeen Garage (Northern / Aleppo Garage)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5297
+  lon: 36.325
+  coord_precision: wikimapia_exact
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - damascus_maaloula
+  - damascus_yabroud
+  - damascus_homs
+  - damascus_aleppo
+  dialect_aliases:
+  - كراج العباسيين
+  - كراجات حلب
+  - كراجات الشمال
+  - Abbasiyyin Garage
+  operating_window: 05:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج العباسيين في دمشق هو كراج حافلات وميكروباصات وبولمان درجة ثانية باتجاه الشمال وريف دمشق الشرقي،
+    وليس فندقاً أو مطعماً أو متحفاً. يخدم خطوط معلولا ويبرود ودوما وبعض الخطوط الشمالية. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Abbasiyeen Garage in Damascus is a regional microbus and secondary Pullman bus terminal serving northern
+    corridors and eastern Rif Dimashq, NOT a hotel, restaurant, or museum. It connects destinations such as Maaloula and Yabroud.
+    Fares and live schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://wikimapia.org/2481384/ar/%D9%83%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D9%8A%D9%86
+  source_attribution: Wikimapia (2481384)
+  enriches_folder08_hub_id: hub_bus_dam_abbasiyyin
+  notes: Resolves missing lat/lon from Folder 08 hub_bus_dam_abbasiyyin (33°31'47"N, 36°19'30"E).
+- id: term_dam_daraa_suwayda
+  name_ar: كراج درعا والسويداء (باب مصلى / الميدان)
+  name_en: Daraa & As-Suwayda Garage (Bab Musalla / Al-Midan)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.4968
+  lon: 36.3025
+  coord_precision: osm_exact
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - damascus_daraa
+  - damascus_as_suwayda
+  dialect_aliases:
+  - كراج درعا والسويداء
+  - كراج المنطقة الجنوبية
+  - كراج باب مصلى
+  - Southern Garage Damascus
+  operating_window: 06:00-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج درعا والسويداء قرب باب مصلى والميدان في دمشق هو كراج ميكروباصات وحافلات للخطوط الجنوبية، وليس
+    فندقاً أو مطعماً أو متحفاً. يربط العاصمة بمحافظتي درعا والسويداء والقرى الجنوبية. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Daraa & As-Suwayda Garage near Bab Musalla in Damascus is a regional bus and microbus terminal for
+    southern Syria, NOT a hotel, restaurant, or museum. It serves inter-city travel toward Daraa and As-Suwayda. Live fares
+    and schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://mapcarta.com/W167516589
+  - https://mapcarta.com/ar/W1562619616
+  source_attribution: OpenStreetMap (way 167516589 via Mapcarta)
+  notes: Distinct from Al-Sumariyeh; dedicated southern Syria microbus/bus hub in inner Damascus.
+- id: term_rif_jdeidet_yabous
+  name_ar: معبر جديدة يابوس الحدودي (محطة العبور)
+  name_en: Jdeidet Yabous Border Transit Hub
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.6539
+  lon: 35.9717
+  coord_precision: folder08_verified
+  terminal_type: border_transit_hub
+  corridors_served:
+  - damascus_zabadani
+  dialect_aliases:
+  - جديدة يابوس
+  - حدود لبنان
+  - معبر المصنع
+  - Jdeidet Yabous
+  operating_window: 00:00-24:00 (subject to border procedures; verify live status)
+  fare_status: needs_field_check
+  contextual_header_ar: معبر جديدة يابوس الحدودي في ريف دمشق هو محطة عبور حدودية ونقل دولي بين سوريا ولبنان، وليس فندقاً أو
+    مطعماً أو متحفاً. تمر عبره حافلات السفر الدولي وسيارات الأجرة المتجهة إلى بيروت. الأجور والرسوم قيد التحقق الميداني.
+  contextual_header_en: Jdeidet Yabous Border Transit Hub in Rif Dimashq is an international land border crossing and transit
+    point between Syria and Lebanon, NOT a hotel, restaurant, or museum. Cross-border coaches and shared taxis operate on
+    this corridor. Fees and operating status require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jdeidet_Yabous
+  source_attribution: Folder 08 baseline / Wikipedia
+  enriches_folder08_hub_id: hub_brd_jdeidet_yabous
+- id: term_rif_douma
+  name_ar: كراج دوما الإقليمي
+  name_en: Douma Regional Microbus Garage
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.5711
+  lon: 36.4011
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - damascus_maaloula
+  - damascus_yabroud
+  dialect_aliases:
+  - كراج دوما
+  - موقف دوما
+  - سرفيس الغوطة
+  - Douma Garage
+  operating_window: 06:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج دوما هو موقف ميكروباصات وسرافيس إقليمي في مدينة دوما بريف دمشق، وليس فندقاً أو مطعماً أو متحفاً.
+    يربط دوما وبلدات الغوطة الشرقية بمراكز النقل في دمشق. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Douma Regional Microbus Garage is a local and regional microbus hub in Douma, Rif Dimashq, NOT a hotel,
+    restaurant, or museum. It links Eastern Ghouta towns to Damascus transit hubs. Live fares and frequencies require field
+    verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Douma,_Syria
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_rif_yabroud
+  name_ar: كراج يبرود (القلمون)
+  name_en: Yabroud Qalamoun Microbus Garage
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.9667
+  lon: 36.6667
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - damascus_yabroud
+  - damascus_maaloula
+  dialect_aliases:
+  - كراج يبرود
+  - كراج القلمون
+  - موقف يبرود
+  - Yabroud Garage
+  operating_window: 06:00-19:30 (estimated; winter mountain weather may affect departures)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج يبرود في منطقة القلمون بريف دمشق هو كراج ميكروباصات وحافلات إقليمي، وليس فندقاً أو مطعماً أو
+    متحفاً. يخدم الخطوط الجبلية بين يبرود ومعلولا والنبك ودمشق. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Yabroud Qalamoun Microbus Garage is a regional bus and microbus hub in the Qalamoun mountains of Rif
+    Dimashq, NOT a hotel, restaurant, or museum. It connects Yabroud with Maaloula, An-Nabek, and Damascus. Fares and winter
+    schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Yabroud
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_alp_ramouseh
+  name_ar: كراج الراموسة الموحد (بولمان حلب)
+  name_en: Aleppo Ramouseh Unified Pullman Garage
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1653
+  lon: 37.1269
+  coord_precision: osm_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_aleppo
+  - homs_aleppo
+  - hama_aleppo
+  - aleppo_latakia
+  - aleppo_tartus
+  - aleppo_idlib
+  - aleppo_raqqa
+  - aleppo_deir_ez_zor
+  dialect_aliases:
+  - كراج الراموسة
+  - بولمان حلب
+  - الكراج الموحد
+  - Ramouseh Garage
+  - Ramousa
+  operating_window: 05:00-23:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج الراموسة الموحد في جنوب حلب هو المحطة الرئيسية لحافلات البولمان بين المحافظات، وليس فندقاً أو
+    مطعماً أو متحفاً. تنطلق منه الرحلات إلى دمشق وحمص وحماة واللاذقية وطرطوس وإدلب والرقة ودير الزور. الأجور قيد التحقق الميداني.
+  contextual_header_en: Aleppo Ramouseh Unified Pullman Garage is the main inter-city Pullman bus terminal in southern Aleppo,
+    NOT a hotel, restaurant, or museum. It serves highway coaches to Damascus, Homs, Hama, Latakia, Tartus, Idlib, Raqqa,
+    and Deir ez-Zor. Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://mapcarta.com/W234891609
+  - https://sy.geoview.info/kraj_alramwst,20234891609w
+  source_attribution: OpenStreetMap (way 234891609 via Mapcarta / GeoView)
+  notes: Referenced by intra-city route-aleppo-1a0f8bca in Folder 27.
+- id: term_alp_al_bab
+  name_ar: كراج الباب الإقليمي
+  name_en: Al-Bab Regional Microbus Garage
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.3725
+  lon: 37.5178
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - aleppo_al_bab
+  dialect_aliases:
+  - كراج الباب
+  - موقف الباب
+  - كراج ريف حلب الشرقي
+  - Al-Bab Garage
+  operating_window: 06:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج الباب هو موقف ميكروباصات وحافلات إقليمي في مدينة الباب شرق حلب، وليس فندقاً أو مطعماً أو متحفاً.
+    يربط المدينة بحلب والقرى المجاورة ومحاور الشمال الشرقي. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Al-Bab Regional Microbus Garage is a regional bus and microbus terminal in Al-Bab, eastern Aleppo
+    Governorate, NOT a hotel, restaurant, or museum. It links Al-Bab to Aleppo city and nearby northern towns. Fares and operating
+    windows require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Bab
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_alp_manbij
+  name_ar: كراج منبج الإقليمي
+  name_en: Manbij Regional Microbus Garage
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.5281
+  lon: 37.9547
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - aleppo_manbij
+  dialect_aliases:
+  - كراج منبج
+  - موقف منبج
+  - كراج الفرات حلب
+  - Manbij Garage
+  operating_window: 06:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج منبج هو كراج ميكروباصات ونقل إقليمي في مدينة منبج بريف حلب الشرقي، وليس فندقاً أو مطعماً أو متحفاً.
+    يخدم الخطوط المتجهة إلى حلب والباب ومحور نهر الفرات. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Manbij Regional Microbus Garage is a regional microbus and coach hub in Manbij, Aleppo Governorate,
+    NOT a hotel, restaurant, or museum. It serves routes toward Aleppo city, Al-Bab, and the Euphrates corridor. Live fares
+    and schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Manbij
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_hms_new_south
+  name_ar: كراج حمص الجديد (الكراج الجنوبي / طريق تدمر)
+  name_en: Homs New Southern Pullman Garage (Tadmor Road)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.6968
+  lon: 36.7135
+  coord_precision: osm_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_homs
+  - homs_hama
+  - homs_aleppo
+  - tartus_homs
+  - homs_palmyra
+  - homs_deir_ez_zor
+  - homs_masyaf
+  - homs_salamiyah
+  dialect_aliases:
+  - الكراج الجنوبي حمص
+  - كراج حمص الجديد
+  - كراج البولمان حمص
+  - كراج تدمر حمص
+  - Homs South Station
+  operating_window: 05:00-23:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: الكراج الجنوبي (كراج حمص الجديد) على طريق تدمر هو المحطة الرئيسية لحافلات البولمان في حمص، وليس فندقاً
+    أو مطعماً أو متحفاً. يخدم خطوط دمشق وحماة وحلب وطرطوس وتدمر ودير الزور. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Homs New Southern Pullman Garage on Tadmor Road is the primary inter-city bus terminal in Homs, NOT
+    a hotel, restaurant, or museum. It serves corridors to Damascus, Hama, Aleppo, Tartus, Palmyra, and Deir ez-Zor. Live
+    fares and schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://mapcarta.com/W150370599
+  - http://wikimapia.org/20670979/ar/%D8%A7%D9%84%D9%83%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%A8%D9%8A
+  source_attribution: OpenStreetMap (way 150370599 via Mapcarta) / Wikimapia (20670979)
+- id: term_hms_palmyra
+  name_ar: كراج تدمر الإقليمي
+  name_en: Palmyra (Tadmur) Bus Garage
+  governorate: Homs
+  region_cluster: central
+  lat: 34.56
+  lon: 38.2672
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - homs_palmyra
+  - damascus_palmyra
+  - palmyra_al_sukhnah_dez_split
+  - palmyra_raqqa
+  dialect_aliases:
+  - كراج تدمر
+  - موقف تدمر
+  - كراج البادية
+  - Palmyra Garage
+  - Tadmur
+  operating_window: 06:00-18:00 (estimated; desert highway daylight travel recommended)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج تدمر هو محطة حافلات وميكروباصات إقليمية في مدينة تدمر الحديثة شرق حمص، وليس فندقاً أو مطعماً
+    أو متحفاً. يربط تدمر بحمص ودمشق والسخنة ومحاور البادية نحو دير الزور والرقة. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Palmyra (Tadmur) Bus Garage is a regional bus and microbus hub in modern Palmyra, Homs Governorate,
+    NOT a hotel, restaurant, or museum. It connects Palmyra with Homs, Damascus, Al-Sukhnah, Deir ez-Zor, and Raqqa corridors.
+    Fares and desert road status require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Palmyra_(modern_city)
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_hms_al_tanf
+  name_ar: معبر التنف الحدودي (محطة العبور)
+  name_en: Al-Tanf Border Transit Hub
+  governorate: Homs
+  region_cluster: central
+  lat: 33.495
+  lon: 38.61
+  coord_precision: folder08_verified
+  terminal_type: border_transit_hub
+  corridors_served:
+  - damascus_palmyra
+  dialect_aliases:
+  - معبر التنف
+  - حدود العراق
+  - التنف
+  - Al-Tanf
+  operating_window: Restricted / verify live operational and security status before travel
+  fare_status: needs_field_check
+  contextual_header_ar: معبر التنف الحدودي في البادية الشرقية لمحافظة حمص هو نقطة عبور حدودية برية، وليس فندقاً أو مطعماً
+    أو متحفاً. يخضع تشغيله وحركة النقل عبره للوضع الأمني والإجراءات الحدودية الميدانية. الأجور والمواعيد غير متاحة وتحتاج
+    تحققاً.
+  contextual_header_en: Al-Tanf Border Transit Hub in eastern Homs Governorate is a desert land border crossing point, NOT
+    a hotel, restaurant, or museum. Transit access and coach operations are subject to live security and border status. Verify
+    access strictly before travel.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Tanf
+  source_attribution: Folder 08 baseline / Wikipedia
+  enriches_folder08_hub_id: hub_brd_al_tanf
+- id: term_ham_central
+  name_ar: كراج حماة المركزي (مركز النقل العام)
+  name_en: Hama Central Public Transport Garage
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1203
+  lon: 36.7481
+  coord_precision: wikimapia_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - homs_hama
+  - hama_aleppo
+  - damascus_hama
+  - idlib_hama
+  - hama_masyaf
+  - hama_salamiyah
+  dialect_aliases:
+  - كراج حماة
+  - كراجات حماة
+  - الكراج الغربي حماة
+  - كراج حماة الشرقي
+  - Hama Garage
+  operating_window: 05:30-22:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج حماة المركزي هو محطة حافلات بولمان وميكروباصات رئيسية في مدينة حماة، وليس فندقاً أو مطعماً أو
+    متحفاً. يخدم الخطوط بين المحافظات إلى حمص وحلب ودمشق وإدلب وريف حماة الغربي والشرقي. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Hama Central Public Transport Garage is the primary inter-city bus and microbus terminal in Hama,
+    NOT a hotel, restaurant, or museum. It connects Hama to Homs, Aleppo, Damascus, Idlib, Masyaf, and Salamiyah. Fares and
+    timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - http://wikimapia.org/6668945/ar/%D9%83%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA-%D8%AD%D9%85%D8%A7%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85
+  source_attribution: Wikimapia (6668945; 35°7'13"N, 36°44'53"E)
+- id: term_ham_masyaf
+  name_ar: كراج مصياف الإقليمي
+  name_en: Masyaf Regional Microbus Garage
+  governorate: Hama
+  region_cluster: central
+  lat: 35.0653
+  lon: 36.3422
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - hama_masyaf
+  - homs_masyaf
+  - safita_masyaf
+  dialect_aliases:
+  - كراج مصياف
+  - موقف مصياف
+  - كراج الجبل
+  - Masyaf Garage
+  operating_window: 06:00-20:00 (estimated; verify winter mountain road conditions)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج مصياف هو موقف ميكروباصات إقليمي في مدينة مصياف غرب حماة، وليس فندقاً أو مطعماً أو متحفاً. يربط
+    مصياف بحماة وحمص وصافيتا وقرى الجبال الساحلية. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Masyaf Regional Microbus Garage is a regional microbus hub in Masyaf, western Hama Governorate, NOT
+    a hotel, restaurant, or museum. It links Masyaf with Hama, Homs, Safita, and coastal mountain towns. Fares and winter
+    schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Masyaf
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_ham_salamiyah
+  name_ar: كراج سلمية الإقليمي
+  name_en: Salamiyah Regional Microbus Garage
+  governorate: Hama
+  region_cluster: central
+  lat: 35.0117
+  lon: 37.0525
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - hama_salamiyah
+  - homs_salamiyah
+  dialect_aliases:
+  - كراج سلمية
+  - موقف سلمية
+  - كراج الشرق حماة
+  - Salamiyah Garage
+  operating_window: 06:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج سلمية هو كراج ميكروباصات وحافلات إقليمي في مدينة سلمية جنوب شرق حماة، وليس فندقاً أو مطعماً أو
+    متحفاً. يخدم الخطوط المتجهة إلى حماة وحمص وقرى البادية الشرقية. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Salamiyah Regional Microbus Garage is a regional bus and microbus hub in Salamiyah, southeastern Hama
+    Governorate, NOT a hotel, restaurant, or museum. It serves routes to Hama, Homs, and eastern steppe villages. Fares and
+    schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salamiyah
+  source_attribution: Wikipedia (city center reference; exact bay GPS needs field check)
+- id: term_ltk_new_pullman
+  name_ar: محطة انطلاق البولمان (الكراج الجديد - اللاذقية)
+  name_en: Latakia Pullman Departure Terminal (Al-Karaj Al-Jadid)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5153
+  lon: 35.7908
+  coord_precision: wikimapia_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_latakia
+  - aleppo_latakia
+  - latakia_tartus
+  - latakia_idlib
+  - latakia_jableh
+  - latakia_slinfeh
+  - latakia_qardaha
+  - latakia_kassab_border
+  dialect_aliases:
+  - الكراج الجديد اللاذقية
+  - بولمان اللاذقية
+  - كراج الهوب هوب
+  - Latakia Pullman Terminal
+  operating_window: 05:00-23:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: محطة انطلاق البولمان (الكراج الجديد) في اللاذقية هي المحطة الساحلية الرئيسية للحافلات بين المحافظات،
+    وليس فندقاً أو مطعماً أو متحفاً. تخدم خطوط دمشق وحلب وطرطوس وإدلب وجبلة وصلنفة وكسب. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Latakia Pullman Departure Terminal (Al-Karaj Al-Jadid) is the primary inter-city bus terminal on the
+    Syrian coast in Latakia, NOT a hotel, restaurant, or museum. It serves routes to Damascus, Aleppo, Tartus, Idlib, Jableh,
+    Slinfeh, Qardaha, and Kassab. Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - http://wikimapia.org/5970016/ar/%D9%85%D8%AD%D8%B7%D8%A9-%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D8%A8%D9%88%D9%84%D9%85%D8%A7%D9%86
+  source_attribution: Wikimapia (5970016; 35°30'55"N, 35°47'27"E)
+- id: term_ltk_jableh
+  name_ar: كراج جبلة الجديد
+  name_en: Jableh New Bus Garage
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.3656
+  lon: 35.9392
+  coord_precision: wikimapia_exact
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - latakia_jableh
+  - jableh_baniyas
+  dialect_aliases:
+  - كراج جبلة
+  - كراج جبلة الجديد
+  - موقف جبلة
+  - Jableh Garage
+  operating_window: 06:00-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج جبلة الجديد هو محطة ميكروباصات وحافلات إقليمية في مدينة جبلة بمحافظة اللاذقية، وليس فندقاً أو
+    مطعماً أو متحفاً. يخدم التنقل الساحلي بين اللاذقية وجبلة وبانياس وريفها. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Jableh New Bus Garage is a regional bus and microbus terminal in Jableh, Latakia Governorate, NOT
+    a hotel, restaurant, or museum. It serves coastal routes linking Latakia, Jableh, Baniyas, and surrounding towns. Fares
+    and schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://wikimapia.org/13771470/ar/%D9%83%D8%B1%D8%A7%D8%AC-%D8%AC%D8%A8%D9%84%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF
+  source_attribution: Wikimapia (13771470; 35°21'56"N, 35°56'21"E)
+- id: term_tar_new_rif
+  name_ar: كراج طرطوس الجديد (كراج الريف الجديد)
+  name_en: Tartus New Garage (Karaj al-Rif al-Jadid)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8714
+  lon: 35.895
+  coord_precision: wikimapia_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_tartus
+  - aleppo_tartus
+  - latakia_tartus
+  - tartus_homs
+  - baniyas_tartus
+  - tartus_safita
+  - tartus_al_hasn
+  dialect_aliases:
+  - كراج طرطوس الجديد
+  - كراج الريف الجديد
+  - بولمان طرطوس
+  - Tartus New Garage
+  operating_window: 05:00-23:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج طرطوس الجديد (كراج الريف الجديد) هو المحطة الرئيسية لحافلات البولمان والميكروباصات في طرطوس،
+    وليس فندقاً أو مطعماً أو متحفاً. يخدم خطوط دمشق وحمص وحلب واللاذقية وبانياس وصافيتا. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Tartus New Garage (Karaj al-Rif al-Jadid) is the primary inter-city Pullman and regional bus terminal
+    in Tartus, NOT a hotel, restaurant, or museum. It connects Tartus with Damascus, Homs, Aleppo, Latakia, Baniyas, Safita,
+    and Al-Hasn. Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - http://wikimapia.org/6684520/ar/%D9%83%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D8%B1%D9%8A%D9%81-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF
+  - http://wikimapia.org/2702620/ar/%D8%A7%D9%84%D9%83%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85
+  source_attribution: Wikimapia (6684520; 34°52'17"N, 35°53'42"E)
+- id: term_tar_baniyas
+  name_ar: كراج بانياس
+  name_en: Baniyas Bus Station (Karaj Baniyas)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.1809
+  lon: 35.9489
+  coord_precision: osm_exact
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - jableh_baniyas
+  - baniyas_tartus
+  dialect_aliases:
+  - كراج بانياس
+  - كراجات بانياس
+  - موقف بانياس
+  - Baniyas Garage
+  operating_window: 06:00-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج بانياس هو محطة ميكروباصات وحافلات ساحلية في مدينة بانياس بمحافظة طرطوس، وليس فندقاً أو مطعماً
+    أو متحفاً. يخدم الخط الساحلي بين طرطوس وجبلة واللاذقية وقرى ريف بانياس. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Baniyas Bus Station (Karaj Baniyas) is a coastal regional bus and microbus hub in Baniyas, Tartus
+    Governorate, NOT a hotel, restaurant, or museum. It serves routes linking Tartus, Jableh, Latakia, and rural Baniyas.
+    Fares and timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://mapcarta.com/N5149647221
+  - https://sy.geoview.info/kraj_banyas,5149647221n
+  source_attribution: OpenStreetMap (node 5149647221 via Mapcarta / GeoView)
+- id: term_tar_safita
+  name_ar: كراجات صافيتا
+  name_en: Safita Regional Bus Garage
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.817
+  lon: 36.117
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - tartus_safita
+  - safita_masyaf
+  dialect_aliases:
+  - كراج صافيتا
+  - كراجات صافيتا
+  - موقف صافيتا
+  - Safita Garage
+  operating_window: 06:00-20:00 (estimated; verify winter mountain road conditions)
+  fare_status: needs_field_check
+  contextual_header_ar: كراجات صافيتا هو موقف ميكروباصات وحافلات إقليمي في مدينة صافيتا الجبلية بمحافظة طرطوس، وليس فندقاً
+    أو مطعماً أو متحفاً. يربط صافيتا بطرطوس ومصياف والقرى الجبلية المحيطة. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Safita Regional Bus Garage is a mountain-town microbus and regional bus hub in Safita, Tartus Governorate,
+    NOT a hotel, restaurant, or museum. It connects Safita with Tartus, Masyaf, and nearby coastal hills. Fares and schedules
+    require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://mapcarta.com/ar/N5495859790
+  - https://en.wikipedia.org/wiki/Safita
+  source_attribution: Mapcarta (OSM node 5495859790) / Wikipedia (city center ref)
+- id: term_tar_arida
+  name_ar: معبر العريضة الحدودي (محطة العبور الساحلي)
+  name_en: Arida Coastal Border Transit Hub
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.6469
+  lon: 35.9906
+  coord_precision: folder08_verified
+  terminal_type: border_transit_hub
+  corridors_served:
+  - damascus_tartus
+  - tartus_homs
+  dialect_aliases:
+  - معبر العريضة
+  - حدود طرابلس
+  - العريضة
+  - Arida Crossing
+  operating_window: Subject to live border hours and operational status; verify before travel
+  fare_status: needs_field_check
+  contextual_header_ar: معبر العريضة الحدودي جنوب محافظة طرطوس هو محطة عبور برية ساحلية بين سوريا ولبنان، وليس فندقاً أو مطعماً
+    أو متحفاً. يخدم حركة النقل الدولية باتجاه طرابلس وشمال لبنان. الرسوم والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Arida Coastal Border Transit Hub in southern Tartus Governorate is a coastal land border crossing
+    between Syria and Lebanon, NOT a hotel, restaurant, or museum. It serves cross-border transit toward Tripoli and northern
+    Lebanon. Live status and fees require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Arida_Border_Crossing
+  source_attribution: Folder 08 baseline / Wikipedia
+  enriches_folder08_hub_id: hub_brd_arida
+- id: term_idl_central
+  name_ar: كراج إدلب المركزي (كراج البولمان)
+  name_en: Idlib Central Pullman Garage
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9333
+  lon: 36.6333
+  coord_precision: city_center_ref
+  terminal_type: pullman_intercity
+  corridors_served:
+  - aleppo_idlib
+  - latakia_idlib
+  - idlib_hama
+  - idlib_maarat_al_numan
+  - idlib_jisr_ash_shughur
+  - idlib_bab_al_hawa
+  dialect_aliases:
+  - كراج إدلب
+  - كراج البولمان إدلب
+  - موقف إدلب المركزي
+  - Idlib Garage
+  operating_window: 06:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج إدلب المركزي هو محطة حافلات وبولمان وميكروباصات رئيسية في مدينة إدلب، وليس فندقاً أو مطعماً أو
+    متحفاً. يخدم الخطوط نحو حلب وحماة واللاذقية ومعرة النعمان وجسر الشغور وسرمدا. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Idlib Central Pullman Garage is the main inter-city bus and microbus terminal in Idlib city, NOT a
+    hotel, restaurant, or museum. It serves routes to Aleppo, Hama, Latakia, Maarat al-Numan, Jisr ash-Shughur, and Sarmada.
+    Fares and timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Idlib
+  - https://sy.geoview.info/pullman_garage_rd_kraj_albwlman,10115508264w
+  source_attribution: Wikipedia (city center reference) / GeoView (Pullman Garage Rd)
+- id: term_idl_sarmada
+  name_ar: كراج سرمدا الإقليمي
+  name_en: Sarmada Regional Bus Garage
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.1833
+  lon: 36.7167
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - idlib_bab_al_hawa
+  - aleppo_idlib
+  dialect_aliases:
+  - كراج سرمدا
+  - موقف سرمدا
+  - كراج الدانا
+  - Sarmada Garage
+  operating_window: 06:00-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج سرمدا في ريف إدلب الشمالي هو موقف ميكروباصات ونقل إقليمي قرب محور باب الهوى، وليس فندقاً أو مطعماً
+    أو متحفاً. يربط سرمدا بإدلب وحلب ومعبر باب الهوى الحدودي. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Sarmada Regional Bus Garage in northern Idlib Governorate is a regional microbus and coach hub near
+    the Bab al-Hawa corridor, NOT a hotel, restaurant, or museum. It connects Sarmada to Idlib, Aleppo, and Bab al-Hawa crossing.
+    Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Sarmada
+  - https://www.wikidata.org/wiki/Q7424272
+  source_attribution: Wikipedia / Wikidata (town center reference)
+- id: term_idl_jisr
+  name_ar: كراج جسر الشغور الإقليمي
+  name_en: Jisr ash-Shughur Regional Garage
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.8126
+  lon: 36.3176
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - idlib_jisr_ash_shughur
+  - latakia_idlib
+  dialect_aliases:
+  - كراج جسر الشغور
+  - موقف الجسر
+  - كراج العاصي
+  - Jisr ash-Shughur Garage
+  operating_window: 06:00-19:30 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج جسر الشغور هو موقف ميكروباصات وحافلات إقليمي غرب محافظة إدلب على طريق اللاذقية، وليس فندقاً أو
+    مطعماً أو متحفاً. يخدم الخطوط بين جسر الشغور وإدلب واللاذقية وسهل الغاب. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Jisr ash-Shughur Regional Garage is a regional bus and microbus hub in western Idlib Governorate along
+    the Latakia road, NOT a hotel, restaurant, or museum. It connects Jisr ash-Shughur with Idlib, Latakia, and the Ghab plain.
+    Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jisr_ash-Shughur
+  source_attribution: Wikipedia (town center reference; exact bay GPS needs field check)
+- id: term_idl_bab_al_hawa
+  name_ar: معبر باب الهوى الحدودي (محطة العبور)
+  name_en: Bab al-Hawa Border Transit Hub
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.2306
+  lon: 36.6926
+  coord_precision: folder08_verified
+  terminal_type: border_transit_hub
+  corridors_served:
+  - idlib_bab_al_hawa
+  dialect_aliases:
+  - باب الهوى
+  - معبر باب الهوى
+  - حدود تركيا
+  - Bab al-Hawa
+  operating_window: Subject to border crossing hours and live operational status
+  fare_status: needs_field_check
+  contextual_header_ar: معبر باب الهوى الحدودي شمال إدلب هو محطة عبور برية دولية بين سوريا وتركيا، وليس فندقاً أو مطعماً أو
+    متحفاً. يربط شمال غرب سوريا بولاية هاتاي التركية عبر سرمدا. الرسوم والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Bab al-Hawa Border Transit Hub in northern Idlib is a major international land border crossing between
+    Syria and Turkey, NOT a hotel, restaurant, or museum. It serves cross-border transit via Sarmada toward Hatay. Verify
+    live crossing hours and requirements.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bab_al-Hawa_Border_Crossing
+  source_attribution: Folder 08 baseline / Wikipedia
+  enriches_folder08_hub_id: hub_brd_bab_al_hawa
+- id: term_dar_panorama
+  name_ar: كراج درعا الرئيسي (البانوراما)
+  name_en: Daraa Panorama Main Bus Garage
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6253
+  lon: 36.1061
+  coord_precision: city_center_ref
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_daraa
+  - daraa_nasib_border
+  - daraa_as_suwayda
+  - daraa_bosra
+  - quneitra_daraa
+  dialect_aliases:
+  - كراج درعا
+  - كراج البانوراما
+  - الكراج الغربي درعا
+  - Daraa Panorama Garage
+  operating_window: 05:30-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج درعا الرئيسي (منطقة البانوراما) هو محطة حافلات وبولمان وميكروباصات رئيسية في محافظة درعا، وليس
+    فندقاً أو مطعماً أو متحفاً. يخدم خطوط دمشق والسويداء وبصرى الشام والقنيطرة ومعبر نصيب. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Daraa Panorama Main Bus Garage is the primary inter-city bus and microbus terminal in Daraa, NOT a
+    hotel, restaurant, or museum. It connects Daraa with Damascus, As-Suwayda, Bosra, Quneitra, and Nasib border crossing.
+    Fares and timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Daraa
+  - http://dara.wikimapia.org/streets/
+  source_attribution: Wikipedia (city center reference) / Wikimapia
+- id: term_dar_bosra
+  name_ar: كراج بصرى الشام الإقليمي
+  name_en: Bosra al-Sham Regional Bus Garage
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5183
+  lon: 36.4806
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - daraa_bosra
+  dialect_aliases:
+  - كراج بصرى
+  - موقف بصرى الشام
+  - كراج حوران الشرقي
+  - Bosra Garage
+  operating_window: 06:00-19:30 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج بصرى الشام هو موقف ميكروباصات وحافلات إقليمي في مدينة بصرى الأثرية شرق درعا، وليس فندقاً أو مطعماً
+    أو متحفاً. يربط بصرى بمدينة درعا والقرى الشرقية ومحافظة السويداء. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Bosra al-Sham Regional Bus Garage is a regional microbus hub in historic Bosra, eastern Daraa Governorate,
+    NOT a hotel, restaurant, or museum. It links Bosra to Daraa city and neighboring southern villages. Fares and schedules
+    require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: Wikipedia (town center reference; exact bay GPS needs field check)
+- id: term_dar_nasib
+  name_ar: مركز نصيب الحدودي (محطة العبور إلى الأردن)
+  name_en: Nasib Border Transit Hub (Jordan Crossing)
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5286
+  lon: 36.2008
+  coord_precision: folder08_verified
+  terminal_type: border_transit_hub
+  corridors_served:
+  - daraa_nasib_border
+  - damascus_daraa
+  dialect_aliases:
+  - معبر نصيب
+  - مركز نصيب
+  - حدود الأردن
+  - جابر نصيب
+  - Nasib Crossing
+  operating_window: 00:00-24:00 (subject to border procedures; verify live status)
+  fare_status: needs_field_check
+  contextual_header_ar: مركز نصيب الحدودي جنوب درعا هو معبر حدودي دولي ومحطة عبور برية بين سوريا والأردن، وليس فندقاً أو مطعماً
+    أو متحفاً. تمر عبره حافلات دمشق عمّان والنقل الدولي. الرسوم والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Nasib Border Transit Hub south of Daraa is the primary international land border crossing between
+    Syria and Jordan, NOT a hotel, restaurant, or museum. Cross-border coaches and taxis operate on the Damascus-Amman corridor.
+    Live status and fees require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Nasib_Border_Crossing
+  source_attribution: Folder 08 baseline / Wikipedia
+  enriches_folder08_hub_id: hub_brd_nasib
+- id: term_suw_new
+  name_ar: كراج السويداء الجديد (كراج البولمان)
+  name_en: As-Suwayda New Pullman Garage
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7125
+  lon: 36.5667
+  coord_precision: city_center_ref
+  terminal_type: pullman_intercity
+  corridors_served:
+  - damascus_as_suwayda
+  - daraa_as_suwayda
+  - as_suwayda_salkhad
+  dialect_aliases:
+  - كراج السويداء
+  - كراج السويداء الجديد
+  - كراجات السويداء
+  - Suwayda Garage
+  operating_window: 05:30-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج السويداء الجديد هو محطة حافلات وبولمان وميكروباصات رئيسية في مدينة السويداء، وليس فندقاً أو مطعماً
+    أو متحفاً. يخدم خطوط دمشق ودرعا وصلخد وشهبا وقرى الجبل. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: As-Suwayda New Pullman Garage is the main inter-city bus and microbus terminal in As-Suwayda, NOT
+    a hotel, restaurant, or museum. It connects As-Suwayda with Damascus, Daraa, Salkhad, and Jabal al-Druze towns. Fares
+    and timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Suwayda
+  - http://wikimapia.org/16276572/ar/%D9%83%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D8%A1
+  source_attribution: Wikipedia (city center reference) / Wikimapia (16276572)
+- id: term_suw_salkhad
+  name_ar: كراج صلخد الإقليمي
+  name_en: Salkhad Regional Microbus Garage
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.4917
+  lon: 36.7111
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - as_suwayda_salkhad
+  dialect_aliases:
+  - كراج صلخد
+  - موقف صلخد
+  - كراج الجبل الجنوبي
+  - Salkhad Garage
+  operating_window: 06:00-19:00 (estimated; winter mountain weather may affect departures)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج صلخد هو موقف ميكروباصات وحافلات إقليمي في مدينة صلخد جنوب السويداء، وليس فندقاً أو مطعماً أو
+    متحفاً. يخدم التنقل بين صلخد ومركز محافظة السويداء والقرى الجبلية الجنوبية. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Salkhad Regional Microbus Garage is a regional microbus hub in highland Salkhad, southern As-Suwayda
+    Governorate, NOT a hotel, restaurant, or museum. It connects Salkhad to As-Suwayda city and southern mountain villages.
+    Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Salkhad
+  source_attribution: Wikipedia (town center reference; exact bay GPS needs field check)
+- id: term_qun_khan_arnabeh
+  name_ar: كراج خان أرنبة الإقليمي
+  name_en: Khan Arnabeh Regional Bus Garage
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.18
+  lon: 35.89
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - damascus_quneitra
+  - quneitra_daraa
+  dialect_aliases:
+  - كراج خان أرنبة
+  - موقف خان أرنبة
+  - كراج القنيطرة
+  - Khan Arnabeh Garage
+  operating_window: 06:00-18:30 (estimated; subject to local security and access status)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج خان أرنبة في محافظة القنيطرة هو موقف ميكروباصات وحافلات إقليمي، وليس فندقاً أو مطعماً أو متحفاً.
+    يربط بلدات ريف القنيطرة بمحوري دمشق (السومرية) ودرعا. يرجى التحقق الميداني من وضع الوصول والأجور.
+  contextual_header_en: Khan Arnabeh Regional Bus Garage in Quneitra Governorate is a regional microbus and bus stop, NOT
+    a hotel, restaurant, or museum. It links Quneitra towns with Damascus (Al-Sumariyeh) and Daraa. Live access status and
+    fares require strict field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Arnabah
+  - https://www.wikidata.org/wiki/Q15236107
+  source_attribution: Wikipedia / Wikidata (town center reference)
+- id: term_qun_madinat_al_salam
+  name_ar: موقف مدينة السلام (القنيطرة الجديدة / مدينة البعث سابقاً)
+  name_en: Madinat al-Salam (New Quneitra) Transit Hub
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.126
+  lon: 35.824
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - damascus_quneitra
+  - quneitra_daraa
+  dialect_aliases:
+  - كراج مدينة السلام
+  - كراج مدينة البعث
+  - موقف القنيطرة الجديدة
+  - Quneitra Hub
+  operating_window: 06:30-18:00 (estimated; subject to local security and access status)
+  fare_status: needs_field_check
+  contextual_header_ar: موقف مدينة السلام (القنيطرة الجديدة) هو نقطة تجمع ميكروباصات إقليمية تخدم المركز الإداري لمحافظة القنيطرة،
+    وليس فندقاً أو مطعماً أو متحفاً. يربط المنطقة بدمشق وخان أرنبة ودرعا. وضع التشغيل والأجور قيد التحقق الميداني.
+  contextual_header_en: Madinat al-Salam (New Quneitra) Transit Hub is a regional microbus point serving the administrative
+    center of Quneitra Governorate, NOT a hotel, restaurant, or museum. It connects toward Khan Arnabeh, Damascus, and Daraa.
+    Access and fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra
+  - https://en.wikipedia.org/wiki/Quneitra_Governorate
+  source_attribution: Wikipedia (administrative center reference)
+- id: term_dez_main
+  name_ar: كراج دير الزور الرئيسي (الانطلاق القديم / البولمان)
+  name_en: Deir ez-Zor Main Pullman Garage (Al-Intilaq al-Qadim)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3278
+  lon: 40.14
+  coord_precision: wikimapia_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - homs_deir_ez_zor
+  - aleppo_deir_ez_zor
+  - raqqa_deir_ez_zor
+  - deir_ez_zor_al_hasakah
+  - deir_ez_zor_al_mayadin
+  - deir_ez_zor_al_bukamal
+  - deir_ez_zor_qamishli
+  dialect_aliases:
+  - كراج دير الزور
+  - كراج البولمان دير الزور
+  - الانطلاق القديم
+  - Deir ez-Zor Garage
+  operating_window: 05:00-20:00 (estimated; desert/Euphrates daylight travel recommended)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج دير الزور الرئيسي هو محطة حافلات البولمان والميكروباصات في مدينة دير الزور، وليس فندقاً أو مطعماً
+    أو متحفاً. يخدم الخطوط نحو حمص وحلب والرقة والحسكة والميادين والبوكمال. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Deir ez-Zor Main Pullman Garage is the primary inter-city bus terminal in Deir ez-Zor city, NOT a
+    hotel, restaurant, or museum. It serves routes to Homs, Aleppo, Raqqa, Al-Hasakah, Al-Mayadin, and Al-Bukamal. Fares and
+    timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - http://wikimapia.org/6068600/ar/%D8%A7%D9%84%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85
+  source_attribution: Wikimapia (6068600; 35°19'40"N, 40°08'24"E)
+- id: term_dez_mayadin
+  name_ar: كراج الميادين الإقليمي
+  name_en: Al-Mayadin Regional Bus Garage
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.0183
+  lon: 40.4533
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - deir_ez_zor_al_mayadin
+  - al_mayadin_al_bukamal
+  dialect_aliases:
+  - كراج الميادين
+  - موقف الميادين
+  - كراج الفرات الشرقي
+  - Al-Mayadin Garage
+  operating_window: 06:00-19:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج الميادين هو موقف ميكروباصات وحافلات إقليمي في مدينة الميادين على نهر الفرات، وليس فندقاً أو مطعماً
+    أو متحفاً. يربط المدينة بدير الزور والبوكمال وبلدات حوض الفرات. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Al-Mayadin Regional Bus Garage is a regional microbus hub in Al-Mayadin along the Euphrates valley,
+    Deir ez-Zor Governorate, NOT a hotel, restaurant, or museum. It connects Al-Mayadin with Deir ez-Zor and Al-Bukamal. Fares
+    and schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mayadin
+  source_attribution: Wikipedia (town center reference; exact bay GPS needs field check)
+- id: term_dez_al_bukamal
+  name_ar: معبر البوكمال / القائم الحدودي (محطة العبور)
+  name_en: Al-Bukamal / Al-Qa'im Border Transit Hub
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.4
+  lon: 40.9833
+  coord_precision: folder08_verified
+  terminal_type: border_transit_hub
+  corridors_served:
+  - deir_ez_zor_al_bukamal
+  - al_mayadin_al_bukamal
+  dialect_aliases:
+  - معبر البوكمال
+  - معبر القائم
+  - حدود العراق الشرقية
+  - Al-Bukamal Crossing
+  operating_window: Subject to live border hours and operational status; verify before travel
+  fare_status: needs_field_check
+  contextual_header_ar: معبر البوكمال / القائم الحدودي شرق محافظة دير الزور هو نقطة عبور برية دولية بين سوريا والعراق، وليس
+    فندقاً أو مطعماً أو متحفاً. يخدم حركة النقل الدولية على محور الفرات. الرسوم والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Al-Bukamal / Al-Qa'im Border Transit Hub in eastern Deir ez-Zor Governorate is an international land
+    border crossing between Syria and Iraq, NOT a hotel, restaurant, or museum. Transit schedules and entry rules require
+    live field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Qaim_border_crossing
+  source_attribution: Folder 08 baseline / Wikipedia
+  enriches_folder08_hub_id: hub_brd_al_qaim
+- id: term_raq_pullman
+  name_ar: كراج البولمان (الرقة)
+  name_en: Raqqa Pullman Bus Garage
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.95
+  lon: 39.0167
+  coord_precision: city_center_ref
+  terminal_type: pullman_intercity
+  corridors_served:
+  - aleppo_raqqa
+  - raqqa_deir_ez_zor
+  - raqqa_al_hasakah
+  - palmyra_raqqa
+  - raqqa_tabqa
+  - raqqa_tell_abyad
+  dialect_aliases:
+  - كراج الرقة
+  - كراج البولمان الرقة
+  - كراج الميكروباص الرقة
+  - Raqqa Garage
+  operating_window: 05:30-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج البولمان في مدينة الرقة هو المحطة الرئيسية لحافلات السفر بين المحافظات والميكروباصات، وليس فندقاً
+    أو مطعماً أو متحفاً. يخدم خطوط حلب ودير الزور والحسكة والطبقة وتدمر. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Raqqa Pullman Bus Garage is the main inter-city coach and microbus terminal in Raqqa city, NOT a hotel,
+    restaurant, or museum. It connects Raqqa to Aleppo, Deir ez-Zor, Al-Hasakah, Tabqa, and Palmyra corridors. Fares and timetables
+    require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Raqqa
+  - http://wikimapia.org/6678661/ar/%D9%85%D9%88%D9%82%D9%81-%D8%A8%D8%A7%D8%B5%D8%A7%D8%AA-%D9%83%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D8%A8%D9%88%D9%84%D9%85%D8%A7%D9%86
+  source_attribution: Wikipedia (city center reference) / Wikimapia (6678661)
+- id: term_raq_tabqa
+  name_ar: كراج الطبقة (الثورة) الإقليمي
+  name_en: Tabqa (Al-Thawrah) Regional Garage
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.8367
+  lon: 38.5481
+  coord_precision: city_center_ref
+  terminal_type: regional_microbus_garage
+  corridors_served:
+  - raqqa_tabqa
+  - aleppo_raqqa
+  dialect_aliases:
+  - كراج الطبقة
+  - كراج الثورة
+  - موقف الطبقة
+  - Tabqa Garage
+  operating_window: 06:00-20:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج الطبقة (الثورة سابقاً) هو موقف ميكروباصات وحافلات إقليمي غرب محافظة الرقة قرب سد الفرات، وليس
+    فندقاً أو مطعماً أو متحفاً. يخدم الخطوط بين الطبقة والرقة وحلب. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Tabqa (Al-Thawrah) Regional Garage is a regional microbus and coach hub in western Raqqa Governorate
+    near the Euphrates Dam, NOT a hotel, restaurant, or museum. It serves routes linking Tabqa with Raqqa city and Aleppo.
+    Fares require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tabqa
+  source_attribution: Wikipedia (town center reference; exact bay GPS needs field check)
+- id: term_has_main
+  name_ar: كراج البولمان (الحسكة)
+  name_en: Al-Hasakah Main Bus Garage
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.5117
+  lon: 40.7422
+  coord_precision: city_center_ref
+  terminal_type: pullman_intercity
+  corridors_served:
+  - deir_ez_zor_al_hasakah
+  - raqqa_al_hasakah
+  - al_hasakah_qamishli
+  - al_hasakah_ras_al_ayn
+  - al_hasakah_shaddadi
+  dialect_aliases:
+  - كراج الحسكة
+  - كراجات الحسكة
+  - كراج غويران
+  - Al-Hasakah Garage
+  operating_window: 05:30-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج البولمان في الحسكة هو المحطة الرئيسية لحافلات السفر والميكروباصات في عاصمة المحافظة، وليس فندقاً
+    أو مطعماً أو متحفاً. يخدم الخطوط إلى القامشلي ودير الزور والرقة والشدادي ورأس العين. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Al-Hasakah Main Bus Garage is the primary inter-city bus and microbus terminal in Al-Hasakah city,
+    NOT a hotel, restaurant, or museum. It serves corridors to Qamishli, Deir ez-Zor, Raqqa, Al-Shaddadi, and Ras al-Ayn.
+    Fares and timetables require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hasakah
+  - http://wikimapia.org/1546704/ar/%D8%A7%D9%84%D9%83%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA
+  source_attribution: Wikipedia (city center reference) / Wikimapia (1546704)
+- id: term_has_qamishli
+  name_ar: كراج القامشلي (دوار العنترية)
+  name_en: Qamishli Garage (Al-Antariyah Roundabout)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.06
+  lon: 41.2478
+  coord_precision: wikimapia_exact
+  terminal_type: pullman_intercity
+  corridors_served:
+  - al_hasakah_qamishli
+  - deir_ez_zor_qamishli
+  dialect_aliases:
+  - كراج القامشلي
+  - كراج العنترية
+  - كراج قامشلو
+  - Qamishli Garage
+  - Al-Hasakah Bus Station Qamishli
+  operating_window: 05:30-21:00 (estimated; verify seasonally and on Fridays/holidays)
+  fare_status: needs_field_check
+  contextual_header_ar: كراج القامشلي قرب دوار العنترية هو محطة حافلات البولمان والميكروباصات الرئيسية في شمال شرق سوريا،
+    وليس فندقاً أو مطعماً أو متحفاً. يخدم خطوط الحسكة ودير الزور وريف الجزيرة. الأجور والمواعيد قيد التحقق الميداني.
+  contextual_header_en: Qamishli Garage near Al-Antariyah Roundabout is the primary inter-city bus and microbus terminal in
+    northeastern Syria, NOT a hotel, restaurant, or museum. It connects Qamishli with Al-Hasakah, Deir ez-Zor, and Jazira
+    towns. Fares and schedules require field verification.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-01-25'
+  source_urls:
+  - https://wikimapia.org/35363442/ar/%D8%AF%D9%88%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%86%D8%AA%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%83%D8%B1%D8%A7%D8%AC
+  - https://mapcarta.com/W114345460
+  source_attribution: Wikimapia (35363442; 37°3'36"N, 41°14'52"E) / Mapcarta

@@ -1,0 +1,1477 @@
+itineraries:
+- id: itn_01_classic_spine_7d
+  title_ar: محور دمشق – حمص – حماة – حلب الكلاسيكي (٧ أيام)
+  title_en: Classic Damascus–Homs–Hama–Aleppo Spine (7 Days)
+  duration_days: 7
+  pace: balanced
+  theme: classic_damascus_aleppo_homs_spine
+  region_clusters:
+  - damascene
+  - central
+  - aleppine
+  governorates:
+  - Damascus
+  - Homs
+  - Hama
+  - Idlib
+  - Aleppo
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  persona_tags:
+  - first_time_visitor
+  - history_buff
+  - culture_seeker
+  budget_tier:
+  - budget
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: 'Old City pedestrian loop covering the Umayyad Mosque (UNESCO Inscribed: Ancient City of Damascus, 1979) and Al-Hamidiyah Souq corridor.'
+    afternoon_anchor: Azem Palace courtyard architecture and Khan As'ad Pasha interior heritage overview.
+    evening_anchor: Sunset viewpoint along Mount Qasioun ridge overlooking the oasis basin.
+    dining_district_hint: Al-Qaymariyah and Bab Touma heritage lanes.
+    transit_corridor_note: Pedestrian-only exploration inside Old Damascus walls; urban taxi or walk to Qasioun base.
+    safety_field_check_note: Verify active entry rules for religious sites and dress-code expectations locally; respect photography etiquette.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: Straight Street (Via Recta), Bab Sharqi, and the House of Ananias heritage quarter.
+    afternoon_anchor: National Museum of Damascus gardens and archaeological wing overview.
+    evening_anchor: Traditional courtyard tea house gathering in Al-Midan or Al-Qaymariyah.
+    dining_district_hint: Al-Midan historic culinary corridor.
+    transit_corridor_note: Local intra-city surface transit between Old City gates and central museum district.
+    safety_field_check_note: Confirm museum section accessibility and current operating days directly on arrival.
+  - day_number: 3
+    base_city: Homs
+    morning_anchor: Northward departure to Homs; Al-Nouri Mosque quarter and Khaled ibn al-Walid Mosque district walk.
+    afternoon_anchor: 'Excursion west to Crac des Chevaliers (UNESCO Inscribed: Crac des Chevaliers and Qal''at Salah El-Din, 2006) ramparts and courtyard.'
+    evening_anchor: Quiet evening stroll around Homs Old Souq restored alleys.
+    dining_district_hint: Al-Hamidiyah and Clock Tower district.
+    transit_corridor_note: M5 inland highway corridor Damascus–Homs, then western spur toward Wadi al-Nasara.
+    safety_field_check_note: Check regional road checkpoints and weather visibility on the elevated castle ridge.
+  - day_number: 4
+    base_city: Hama
+    morning_anchor: Orontes River promenade viewing the historic Norias of Hama (UNESCO Tentative List, 1999 — not inscribed).
+    afternoon_anchor: Al-Azm Palace of Hama and Old Al-Hader neighborhood water-front lanes.
+    evening_anchor: Riverside shaded cafe pause overlooking the turning wooden wheels when seasonally active.
+    dining_district_hint: Corniche al-Asi and central Al-Murabet.
+    transit_corridor_note: Short M5 inland corridor transfer Homs–Hama.
+    safety_field_check_note: Waterwheel operation depends on river level and seasonal maintenance; verify before promising active motion.
+  - day_number: 5
+    base_city: Aleppo
+    morning_anchor: Northward journey with optional roadside viewpoint toward Ebla / Tell Mardikh (UNESCO Tentative List, 1999 — not inscribed) subject to access.
+    afternoon_anchor: 'Arrival in Aleppo; Citadel perimeter walk and historic moat overview (UNESCO Inscribed: Ancient City of Aleppo, 1986).'
+    evening_anchor: Evening tea and heritage stroll along Al-Jdaydeh district lanes.
+    dining_district_hint: Al-Jdaydeh historic dining quarter.
+    transit_corridor_note: M5 corridor Hama–Idlib–Aleppo; allow flexible buffer for inter-city road conditions.
+    safety_field_check_note: Confirm current structural stabilization and safe pedestrian zones around Old Aleppo markets before entering.
+  - day_number: 6
+    base_city: Aleppo
+    morning_anchor: Ancient City of Aleppo heritage walk covering the Great Mosque exterior/courtyard restoration zones and surviving vaulted souq sections.
+    afternoon_anchor: Khan al-Wazir, soap-making heritage lanes, and Al-Shibani cultural space exterior.
+    evening_anchor: Traditional Aleppine musical heritage evening inquiry at local cultural venues.
+    dining_district_hint: Aziziyeh and Al-Jdaydeh districts.
+    transit_corridor_note: On-foot exploration in central Aleppo; licensed local guide recommended for restored vs. closed alleys.
+    safety_field_check_note: Stay strictly inside marked safe pathways and avoid unrestored structures; check field status daily.
+  - day_number: 7
+    base_city: Aleppo
+    morning_anchor: Morning market stroll for olive oil soap heritage, pistachios, and spice stalls.
+    afternoon_anchor: Public park pause in Aleppo central garden district and artisan workshop observation.
+    evening_anchor: Farewell evening reflection along the lit Citadel esplanade perimeter.
+    dining_district_hint: Mogambo or Aziziyeh neighborhood cafes.
+    transit_corridor_note: Intra-city transit within Aleppo; onward corridor back south via M5 when departing.
+    safety_field_check_note: Reconfirm return highway transport scheduling locally without relying on fixed timetable assumptions.
+  contextual_header_ar: مسار تخطيطي مرجعي يربط المدن الكبرى على المحور الداخلي؛ يرجى التحقق الميداني من حالة الطرق والمواقع قبل التنقل.
+  contextual_header_en: Planning skeleton connecting Syria's primary inland spine; verify road conditions, site access, and local guidance on the ground before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  - https://whc.unesco.org/en/list/1229/
+  - https://whc.unesco.org/en/list/21/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P3 regional skeleton synthesis.
+- id: itn_02_spine_express_5d
+  title_ar: 'رحلة المحور السريع: دمشق وحمص وحماة وحلب (٥ أيام)'
+  title_en: 'Express Inland Spine: Damascus, Homs, Hama & Aleppo (5 Days)'
+  duration_days: 5
+  pace: packed
+  theme: classic_damascus_aleppo_homs_spine
+  region_clusters:
+  - damascene
+  - central
+  - aleppine
+  governorates:
+  - Damascus
+  - Homs
+  - Hama
+  - Aleppo
+  best_season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  persona_tags:
+  - short_break
+  - history_buff
+  - solo_traveler
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: 'Ancient City of Damascus (UNESCO Inscribed, 1979): Umayyad Mosque, Al-Hamidiyah Souq, and Azem Palace.'
+    afternoon_anchor: Straight Street, Bab Touma, and Bab Sharqi heritage walk.
+    evening_anchor: Quick skyline viewpoint along Mount Qasioun road.
+    dining_district_hint: Al-Qaymariyah heritage lanes.
+    transit_corridor_note: Walkable Old City core; brief local ride to Qasioun.
+    safety_field_check_note: Confirm site dress guidelines and active prayer-time pauses at the mosque.
+  - day_number: 2
+    base_city: Homs
+    morning_anchor: Early departure from Damascus to Homs; brief stop at Homs Old Quarter mosques and market lanes.
+    afternoon_anchor: Afternoon drive to Crac des Chevaliers (UNESCO Inscribed, 2006) fortress courtyards.
+    evening_anchor: Return to Homs city center for evening promenade.
+    dining_district_hint: Central Al-Hamidiyah and Clock Tower area.
+    transit_corridor_note: M5 corridor Damascus–Homs plus regional spur to the fortress.
+    safety_field_check_note: Allow daylight travel margin returning from the elevated fortress road.
+  - day_number: 3
+    base_city: Hama
+    morning_anchor: Morning transfer to Hama; walk along the Orontes River past the Norias of Hama (UNESCO Tentative List, 1999).
+    afternoon_anchor: Visit Hama Azm Palace district and historic stone bridges.
+    evening_anchor: Late-afternoon continuation northward toward Aleppo.
+    dining_district_hint: Orontes riverside district before departure.
+    transit_corridor_note: M5 corridor Homs–Hama–Aleppo split into two daylight legs.
+    safety_field_check_note: Avoid night driving on unfamiliar inter-city segments; verify road status before departure.
+  - day_number: 4
+    base_city: Aleppo
+    morning_anchor: Citadel of Aleppo perimeter and accessible sections (UNESCO Inscribed, 1986).
+    afternoon_anchor: Restored Old Souq passages, Umayyad Mosque area, and Al-Jdaydeh historic facades.
+    evening_anchor: Aleppine evening coffee and pastry stop in Aziziyeh.
+    dining_district_hint: Al-Jdaydeh and Aziziyeh quarters.
+    transit_corridor_note: Walk-first inside Old Aleppo heritage buffer.
+    safety_field_check_note: Follow local municipal signage regarding ongoing reconstruction zones.
+  - day_number: 5
+    base_city: Aleppo
+    morning_anchor: Morning artisan spice and soap market walk.
+    afternoon_anchor: National Museum of Aleppo exterior/accessible galleries check before departure.
+    evening_anchor: Departure transfer or onward southern connection.
+    dining_district_hint: Central Aleppo neighborhood bakeries.
+    transit_corridor_note: Local transit to bus/coach departure point.
+    safety_field_check_note: Leave ample schedule buffer for inter-city departures.
+  contextual_header_ar: مسار مكثف مخصص للمسافرين بمدة محدودة عبر المحور الداخلي مع تنويه واضح بضرورة التحقق الميداني.
+  contextual_header_en: Fast-paced inland spine skeleton for shorter trips; field verification of roads and site access is required prior to travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  - https://whc.unesco.org/en/list/1229/
+  - https://whc.unesco.org/en/list/21/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P3 regional skeleton synthesis.
+- id: itn_03_reverse_spine_6d
+  title_ar: 'المحور العكسي: من حلب إلى دمشق عبر القلاع والأنهار (٦ أيام)'
+  title_en: 'Reverse Spine: Aleppo to Damascus via Castles & Rivers (6 Days)'
+  duration_days: 6
+  pace: balanced
+  theme: classic_damascus_aleppo_homs_spine
+  region_clusters:
+  - aleppine
+  - central
+  - damascene
+  governorates:
+  - Aleppo
+  - Hama
+  - Homs
+  - Damascus
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  persona_tags:
+  - repeat_visitor
+  - architecture_lover
+  - photographer
+  budget_tier:
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Aleppo
+    morning_anchor: Orientation walk around Aleppo Citadel base and stone glacis (UNESCO Inscribed, 1986).
+    afternoon_anchor: Al-Jdaydeh courtyard houses and traditional stonework details.
+    evening_anchor: Golden-hour photography of historic minarets from public viewpoints.
+    dining_district_hint: Al-Jdaydeh traditional quarter.
+    transit_corridor_note: Compact walkable perimeter around the Citadel.
+    safety_field_check_note: Verify photography rules near restored heritage sites and public buildings.
+  - day_number: 2
+    base_city: Aleppo
+    morning_anchor: Historic khans, soap-making heritage streets, and covered souq spine.
+    afternoon_anchor: Slow afternoon around Aleppo Public Park and university neighborhood.
+    evening_anchor: Evening tea house stop in Aziziyeh.
+    dining_district_hint: Aziziyeh culinary strip.
+    transit_corridor_note: Short local rides between Old City and modern park district.
+    safety_field_check_note: Confirm accessible alleyways with local guides before entering quiet market branches.
+  - day_number: 3
+    base_city: Hama
+    morning_anchor: Southbound transfer to Hama; architectural overview of the Norias of Hama (UNESCO Tentative List, 1999).
+    afternoon_anchor: Walk between Al-Nuriya Mosque quarter and riverside gardens.
+    evening_anchor: Quiet dusk along the Orontes riverbanks.
+    dining_district_hint: Corniche al-Asi.
+    transit_corridor_note: M5 corridor Aleppo–Hama.
+    safety_field_check_note: Check daylight arrival margin and road surface conditions.
+  - day_number: 4
+    base_city: Homs
+    morning_anchor: Transfer south via Homs to the western limestone ridge for Crac des Chevaliers (UNESCO Inscribed, 2006).
+    afternoon_anchor: Deep architectural exploration of inner towers, vaulted halls, and aqueduct systems.
+    evening_anchor: Overnight base in Homs center.
+    dining_district_hint: Homs Al-Hamidiyah lanes.
+    transit_corridor_note: Hama–Homs M5 leg plus western castle spur.
+    safety_field_check_note: Wear sturdy footwear for uneven Crusader-era stone stairs.
+  - day_number: 5
+    base_city: Damascus
+    morning_anchor: Southbound drive to Damascus; arrival and gentle walk from Hijaz Station heritage facade into Al-Hamidiyah.
+    afternoon_anchor: Umayyad Mosque courtyard and Al-Nofara cultural corner (UNESCO Inscribed, 1979).
+    evening_anchor: Lantern-lit stroll through Bab Touma and Al-Qaymariyah.
+    dining_district_hint: Bab Touma and Al-Qaymariyah.
+    transit_corridor_note: M5 corridor Homs–Damascus.
+    safety_field_check_note: Confirm active access rules inside historic courtyards and mosque grounds.
+  - day_number: 6
+    base_city: Damascus
+    morning_anchor: Tekkiye Mosque complex and Barada riverfront walk near the National Museum district.
+    afternoon_anchor: Old Damascus artisan courtyards, brassware, and inlaid wood workshops.
+    evening_anchor: Farewell evening overlooking Damascus oasis lights from Qasioun.
+    dining_district_hint: Al-Midan or Abu Rummaneh.
+    transit_corridor_note: Local urban transit across central Damascus.
+    safety_field_check_note: Avoid carrying valuables openly in crowded market passages.
+  contextual_header_ar: مسار ينطلق شمالاً من حلب جنوباً نحو دمشق لإبراز التحولات المعمارية والتاريخية بين الأقاليم.
+  contextual_header_en: Southbound spine reversing the classic route from Aleppo to Damascus to emphasize architectural shifts across regions.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/21/
+  - https://whc.unesco.org/en/list/1229/
+  - https://whc.unesco.org/en/list/20/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P3 regional skeleton synthesis.
+- id: itn_04_unesco_six_inscribed_7d
+  title_ar: جولة مواقع التراث العالمي الستة المدرجة (٧ أيام)
+  title_en: The Six Inscribed UNESCO World Heritage Sites Survey (7 Days)
+  duration_days: 7
+  pace: packed
+  theme: ancient_heritage_unesco
+  region_clusters:
+  - damascene
+  - southern
+  - central
+  - coastal
+  - aleppine
+  governorates:
+  - Damascus
+  - Daraa
+  - Homs
+  - Latakia
+  - Idlib
+  - Aleppo
+  best_season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  persona_tags:
+  - unesco_enthusiast
+  - archaeology_buff
+  - history_buff
+  budget_tier:
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: 'Inscribed Site 1/6: Ancient City of Damascus (1979) — Umayyad Mosque, Straight Street, and Azem Palace.'
+    afternoon_anchor: Historical gates loop (Bab Touma, Bab Sharqi, Bab Kisan) and Roman arch remnants.
+    evening_anchor: Reflection walk along old city walls at dusk.
+    dining_district_hint: Al-Qaymariyah heritage district.
+    transit_corridor_note: Pedestrian loop inside Old Damascus.
+    safety_field_check_note: All 6 inscribed sites carry UNESCO In-Danger status; verify conservation closures locally.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: 'Day trip south to Inscribed Site 2/6: Ancient City of Bosra (1980) — Roman theatre inside Ayyubid citadel fortifications.'
+    afternoon_anchor: Walk Nabataean archways, basalt streets, and historic mosque/cathedral remains in Bosra.
+    evening_anchor: Return drive to Damascus for overnight rest.
+    dining_district_hint: Local Bosra lunch lane; Damascus Bab Touma evening.
+    transit_corridor_note: Southern highway corridor Damascus–Daraa–Bosra.
+    safety_field_check_note: Verify southern corridor field safety and daylight return schedule before departure.
+  - day_number: 3
+    base_city: Homs
+    morning_anchor: 'Eastern desert-edge briefing and feasibility-dependent visit to Inscribed Site 3/6: Site of Palmyra (1980) — colonnade and oasis context.'
+    afternoon_anchor: Observe conservation perimeter and archaeological setting respecting all fenced recovery zones.
+    evening_anchor: Return west to Homs base before nightfall.
+    dining_district_hint: Homs Clock Tower and Al-Hamidiyah.
+    transit_corridor_note: Homs–Palmyra highway; desert corridor requires strict current field clearance.
+    safety_field_check_note: Only attempt Palmyra if active local safety clearance is verified; respect unexploded-ordnance warnings strictly.
+  - day_number: 4
+    base_city: Homs
+    morning_anchor: 'Inscribed Site 4/6 (Part A): Crac des Chevaliers (2006) — western Homs highlands Crusader fortress complex.'
+    afternoon_anchor: Continue west toward the coastal range for Latakia base preparation.
+    evening_anchor: Coastal corniche evening air in Latakia.
+    dining_district_hint: Latakia portside and Zira'a quarters.
+    transit_corridor_note: Homs–Wadi al-Nasara–Tartus–Latakia cross-mountain/coastal highway.
+    safety_field_check_note: Check mountain fog and road conditions across the coastal gap.
+  - day_number: 5
+    base_city: Latakia
+    morning_anchor: 'Inscribed Site 4/6 (Part B): Qal''at Salah El-Din (2006) — Byzantine and Islamic hilltop fortress East of Latakia.'
+    afternoon_anchor: Return along the coastal corridor and plan northern inland transfer toward Aleppo.
+    evening_anchor: Evening rest in Latakia or inland hub.
+    dining_district_hint: Latakia Old City waterfront.
+    transit_corridor_note: Latakia–Haffeh mountain spur road.
+    safety_field_check_note: Wear trail footwear; steep rock-cut moat and cliff paths require caution.
+  - day_number: 6
+    base_city: Aleppo
+    morning_anchor: 'Inscribed Site 5/6: Ancient Villages of Northern Syria (2011) — accessible selected limestone villages (e.g., Dead Cities park clusters depending on access).'
+    afternoon_anchor: Transfer back to Aleppo city for orientation around Citadel ramparts.
+    evening_anchor: Quiet dinner in Al-Jdaydeh.
+    dining_district_hint: Al-Jdaydeh quarter.
+    transit_corridor_note: Northern rural road network; verify which of the 8 parks are safely accessible.
+    safety_field_check_note: Do not enter unverified rural ruins off main roads; engage vetted local heritage guides.
+  - day_number: 7
+    base_city: Aleppo
+    morning_anchor: 'Inscribed Site 6/6: Ancient City of Aleppo (1986) — Citadel perimeter, Umayyad Mosque restoration context, and historic khans.'
+    afternoon_anchor: Final synthesis walk comparing urban vs. rural limestone heritage across northern Syria.
+    evening_anchor: Evening wrap-up near the illuminated Citadel base.
+    dining_district_hint: Aziziyeh neighborhood.
+    transit_corridor_note: On-foot exploration in central Aleppo.
+    safety_field_check_note: Check active structural cordons daily.
+  contextual_header_ar: يميز هذا المسار بصرامة بين مواقع التراث العالمي الستة المدرجة رسمياً (وجميعها على قائمة التراث العالمي المعرض للخطر) ومواقع القائمة الإرشادية الـ ١٢.
+  contextual_header_en: Strictly focuses on Syria's 6 officially inscribed UNESCO World Heritage Sites (all currently on the List of World Heritage in Danger), distinct from the 12 Tentative List sites.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  - https://whc.unesco.org/en/list/22/
+  - https://whc.unesco.org/en/list/23/
+  - https://whc.unesco.org/en/list/1229/
+  - https://whc.unesco.org/en/list/21/
+  - https://whc.unesco.org/en/list/1348/
+  source_attribution: UNESCO World Heritage Centre — Syrian Arab Republic (6 inscribed properties vs. 12 tentative sites).
+- id: itn_05_northern_unesco_compare_4d
+  title_ar: 'دراسة الشمال: المدرج مقابل القائمة الإرشادية (٤ أيام)'
+  title_en: 'Northern Syria Heritage: Inscribed vs. Tentative List (4 Days)'
+  duration_days: 4
+  pace: balanced
+  theme: ancient_heritage_unesco
+  region_clusters:
+  - aleppine
+  - central
+  governorates:
+  - Aleppo
+  - Idlib
+  - Hama
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  persona_tags:
+  - archaeology_buff
+  - academic_traveler
+  - unesco_enthusiast
+  budget_tier:
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Aleppo
+    morning_anchor: 'Inscribed Site: Ancient City of Aleppo (1986) — overview of Citadel masonry and historic urban fabric.'
+    afternoon_anchor: Old Souq khans and courtyard typology walk.
+    evening_anchor: Evening notebook session in a heritage cafe.
+    dining_district_hint: Al-Jdaydeh quarter.
+    transit_corridor_note: Central Aleppo pedestrian route.
+    safety_field_check_note: Observe reconstruction boundaries and avoid closed galleries.
+  - day_number: 2
+    base_city: Aleppo
+    morning_anchor: 'Inscribed Site: Ancient Villages of Northern Syria (2011) — selected accessible limestone basilicas and olive-press villages.'
+    afternoon_anchor: Study transition from Roman rural villas to Byzantine monastic architecture.
+    evening_anchor: Return to Aleppo before dusk.
+    dining_district_hint: Aziziyeh evening dining.
+    transit_corridor_note: Regional spur west/northwest of Aleppo.
+    safety_field_check_note: Access to specific Dead Cities parks fluctuates; confirm clearance with local heritage authorities.
+  - day_number: 3
+    base_city: Hama
+    morning_anchor: Southbound transfer past Ebla / Tell Mardikh (Tentative List, 1999 — NOT inscribed) — Bronze Age mudbrick tell perimeter.
+    afternoon_anchor: Continue to Apamea / Afamia (Tentative List, 1999 — NOT inscribed) — Great Colonnade perspective.
+    evening_anchor: Overnight in Hama near the riverfront.
+    dining_district_hint: Hama Orontes riverside.
+    transit_corridor_note: M5 inland spine plus western Orontes ridge spur to Apamea.
+    safety_field_check_note: Verify rural access near archaeological tells; remain on designated dirt tracks.
+  - day_number: 4
+    base_city: Hama
+    morning_anchor: Morning walk among the Norias of Hama (Tentative List, 1999 — NOT inscribed).
+    afternoon_anchor: Comparative synthesis of hydraulic engineering vs. urban stone conservation before onward travel.
+    evening_anchor: Departure leg south or north.
+    dining_district_hint: Central Al-Hader district.
+    transit_corridor_note: Walkable Hama riverfront.
+    safety_field_check_note: Confirm river conditions and local walkway safety after heavy rains.
+  contextual_header_ar: مسار تعليمي يوضح الفرق الرسمي بين مواقع التراث العالمي المدرجة ومواقع القائمة الإرشادية في شمال ووسط سوريا.
+  contextual_header_en: Educational skeleton explicitly separating UNESCO Inscribed sites from Tentative List sites across northern and central Syria.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/21/
+  - https://whc.unesco.org/en/list/1348/
+  source_attribution: UNESCO World Heritage Centre — Syrian Arab Republic.
+- id: itn_06_tentative_coast_central_5d
+  title_ar: 'مسار القائمة الإرشادية: الساحل والوسط (٥ أيام)'
+  title_en: 'UNESCO Tentative List Trail: Coast & Central Plains (5 Days)'
+  duration_days: 5
+  pace: balanced
+  theme: ancient_heritage_unesco
+  region_clusters:
+  - coastal
+  - central
+  - damascene
+  governorates:
+  - Latakia
+  - Tartus
+  - Hama
+  - Rif Dimashq
+  best_season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  persona_tags:
+  - archaeology_buff
+  - offbeat_explorer
+  - history_buff
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Latakia
+    morning_anchor: 'Ugarit / Tell Shamra (Tentative List, 1999 — NOT inscribed): Bronze Age palace walls and early alphabet heritage context.'
+    afternoon_anchor: Latakia National Museum district check and waterfront promenade.
+    evening_anchor: Evening sea breeze walk near the northern corniche.
+    dining_district_hint: Latakia Zira'a and corniche.
+    transit_corridor_note: Short northern coastal drive Latakia–Tell Shamra.
+    safety_field_check_note: Check site opening access locally before driving to the tell.
+  - day_number: 2
+    base_city: Tartus
+    morning_anchor: 'Coastal drive south to Tartus: La Cité-Citadelle des Croisés (Tentative List, 1999 — NOT inscribed) — medieval walls and cathedral heritage.'
+    afternoon_anchor: Harbor walk overlooking the eastern Mediterranean.
+    evening_anchor: Calm waterfront evening in Tartus.
+    dining_district_hint: Tartus coastal promenade.
+    transit_corridor_note: M1 coastal highway Latakia–Tartus.
+    safety_field_check_note: Observe pedestrian edges along historic waterfront stonework.
+  - day_number: 3
+    base_city: Tartus
+    morning_anchor: 'Boat crossing to L''île d''Arwad (Tentative List, 1999 — NOT inscribed): historic island citadel lanes and traditional boatyard heritage.'
+    afternoon_anchor: Circumnavigate the island promenade on foot.
+    evening_anchor: Return crossing to Tartus before dusk.
+    dining_district_hint: Arwad harborfront midday; Tartus evening.
+    transit_corridor_note: Public maritime ferry crossing from Tartus harbor.
+    safety_field_check_note: Monitor wind and sea conditions; cancel crossing if coastal swells are high.
+  - day_number: 4
+    base_city: Hama
+    morning_anchor: Inland transfer to Hama; walk along the Norias of Hama (Tentative List, 1999 — NOT inscribed).
+    afternoon_anchor: Afternoon detour to Apamea / Afamia (Tentative List, 1999 — NOT inscribed) overlooking the Al-Ghab plain.
+    evening_anchor: Return to Hama for evening rest.
+    dining_district_hint: Orontes Corniche.
+    transit_corridor_note: Tartus–Homs–Hama inland link plus western spur.
+    safety_field_check_note: Plan daylight travel across the Al-Ghab escarpment.
+  - day_number: 5
+    base_city: Rif Dimashq
+    morning_anchor: 'Southbound transfer to Maaloula (Tentative List, 1999 — NOT inscribed): dramatic cliffside village, Western Aramaic living heritage, and monastic gorges.'
+    afternoon_anchor: Gentle walk through the upper cliff paths with respectful observation of active religious spaces.
+    evening_anchor: Continue to Damascus for evening conclusion.
+    dining_district_hint: Maaloula terrace lunch; Damascus Al-Qaymariyah evening.
+    transit_corridor_note: M5 corridor south with Qalamoun mountain turn-off.
+    safety_field_check_note: Confirm current status and respectful dress codes for monasteries.
+  contextual_header_ar: يجمع المسار خمسة مواقع مدرجة حصراً على القائمة الإرشادية لليونسكو (ليست مواقع تراث عالمي مدرجة حالياً).
+  contextual_header_en: Curated around five sites currently on UNESCO's Tentative List (1999) — strictly NOT inscribed World Heritage properties.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre — Syrian Arab Republic Tentative List (12 properties).
+- id: itn_07_culinary_damascus_homs_4d
+  title_ar: 'درب النكهات والقهوة: دمشق وحمص (٤ أيام)'
+  title_en: 'Culinary & Coffee Trail: Damascus & Homs (4 Days)'
+  duration_days: 4
+  pace: relaxed
+  theme: culinary_coffee_trail
+  region_clusters:
+  - damascene
+  - central
+  governorates:
+  - Damascus
+  - Homs
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  persona_tags:
+  - foodie
+  - coffee_lover
+  - couple
+  budget_tier:
+  - budget
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: Old Damascus breakfast trail through Al-Buzuriyah spice market and fresh flatbread bakeries.
+    afternoon_anchor: Afternoon cardamom-scented Arabic coffee pause in a restored courtyard khan.
+    evening_anchor: Slow dinner walk through Al-Qaymariyah lantern lanes.
+    dining_district_hint: Al-Buzuriyah and Al-Qaymariyah.
+    transit_corridor_note: Fully walkable Old City food loop.
+    safety_field_check_note: Verify food-handling freshness visually and ask about allergens directly.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: Al-Midan sweet-making heritage street exploring pistachio baklava and traditional pastries.
+    afternoon_anchor: Specialty coffee roasting & modern cafe crawl across Shaalan and Malki neighborhoods.
+    evening_anchor: Seasonal fruit juice and evening ice-cream stroll in Al-Hamidiyah.
+    dining_district_hint: Al-Midan midday; Shaalan evening.
+    transit_corridor_note: Local taxi or short transit between Old City and Shaalan.
+    safety_field_check_note: Check current evening ambiance and pedestrian lighting in commercial streets.
+  - day_number: 3
+    base_city: Homs
+    morning_anchor: Morning transfer to Homs; local savory breakfast pastries and Homsi halvah tasting.
+    afternoon_anchor: Historic souq spice stalls and traditional afternoon tea break.
+    evening_anchor: Evening dessert crawl known for Homsi sweet cheese pastries.
+    dining_district_hint: Clock Tower and Al-Hamidiyah lanes.
+    transit_corridor_note: M5 corridor Damascus–Homs.
+    safety_field_check_note: Keep hydrated during inland warmer months.
+  - day_number: 4
+    base_city: Homs
+    morning_anchor: Morning specialty coffee stop near Al-Hamra commercial street.
+    afternoon_anchor: Daytime market browse for pickled preserves, olives, and regional olive oils.
+    evening_anchor: Return southward to Damascus or onward northward.
+    dining_district_hint: Al-Hamra and Al-Inshaat districts.
+    transit_corridor_note: Walkable central Homs loop.
+    safety_field_check_note: Confirm sealed food-packaging rules if carrying goods internationally.
+  contextual_header_ar: استكشاف الأسواق الغذائية والأحياء التاريخية ومقاهي القهوة المختصة والتقليدية دون ذكر أسعار حية أو ساعات عمل مضمونة.
+  contextual_header_en: Explores historic food markets, regional kitchens, and traditional-to-specialty coffee zones without invented prices or guaranteed opening hours.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P0/P3 culinary & coffee framing.
+- id: itn_08_culinary_aleppo_idlib_4d
+  title_ar: 'درب الفستق والتوابل والقهوة: حلب وإدلب (٤ أيام)'
+  title_en: 'Pistachio, Spice & Qahwa Trail: Aleppo & Idlib (4 Days)'
+  duration_days: 4
+  pace: relaxed
+  theme: culinary_coffee_trail
+  region_clusters:
+  - aleppine
+  governorates:
+  - Aleppo
+  - Idlib
+  best_season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  persona_tags:
+  - foodie
+  - coffee_lover
+  - culture_seeker
+  budget_tier:
+  - budget
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Aleppo
+    morning_anchor: Morning visit to traditional Aleppo bakeries and breakfast platters in Aziziyeh.
+    afternoon_anchor: Explore accessible spice merchant lanes around the historic souq fringe (Aleppo pepper, sumac, pomegranate molasses).
+    evening_anchor: Evening traditional grilled dishes and mezze traditions in Al-Jdaydeh.
+    dining_district_hint: Al-Jdaydeh courtyard restaurants.
+    transit_corridor_note: Walkable core between Aziziyeh and Al-Jdaydeh.
+    safety_field_check_note: Verify active market alleys and respect merchant photography preferences.
+  - day_number: 2
+    base_city: Aleppo
+    morning_anchor: Morning specialty coffee and roasted pistachio tasting across central Aleppo cafes.
+    afternoon_anchor: Learn about traditional Aleppine sweet-making (mabrouma, knafeh, candied fruits) along historic patisserie streets.
+    evening_anchor: Quiet dusk tea house gathering with traditional music atmosphere where hosted.
+    dining_district_hint: Al-Sabil and Aziziyeh.
+    transit_corridor_note: Short intra-city taxi transfers.
+    safety_field_check_note: Ask clearly about nut allergens if sensitive; pistachios are ubiquitous.
+  - day_number: 3
+    base_city: Idlib
+    morning_anchor: Daytime regional excursion into northern olive-grove country to understand harvest traditions and pressed olive oil heritage.
+    afternoon_anchor: Stop at traditional village bakeries for local flatbreads and seasonal dairy.
+    evening_anchor: Return to Aleppo for evening rest.
+    dining_district_hint: Local rural family-style dining; Aleppo evening.
+    transit_corridor_note: Aleppo–Idlib regional corridor; confirm safe rural access before heading out.
+    safety_field_check_note: Seasonal harvest visits depend on active local field clearance and road status.
+  - day_number: 4
+    base_city: Aleppo
+    morning_anchor: Relaxed morning cafe culture and local herbal infusion blends.
+    afternoon_anchor: Final souq browse for packaged Aleppo pepper, dried thyme, and olive oil soap gifts.
+    evening_anchor: Farewell evening meal overlooking the Citadel perimeter.
+    dining_district_hint: Mogambo or Aziziyeh.
+    transit_corridor_note: Local urban transit.
+    safety_field_check_note: Check customs rules for exporting spices and agricultural products.
+  contextual_header_ar: مسار تذوق يسلط الضوء على تقاليد المطبخ الحلبي وتراث القهوة والتوابل في الإقليم الشمالي.
+  contextual_header_en: Tasting-led skeleton celebrating Aleppine culinary heritage, spice craft, and northern coffee traditions.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/21/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P0/P3 culinary & coffee framing.
+- id: itn_09_faith_damascus_maaloula_4d
+  title_ar: 'فسيفساء الإيمان: دمشق ومعلولا والقلمون (٤ أيام)'
+  title_en: 'Sacred Mosaic: Damascus, Maaloula & Qalamoun (4 Days)'
+  duration_days: 4
+  pace: relaxed
+  theme: faith_pluralism_heritage
+  region_clusters:
+  - damascene
+  governorates:
+  - Damascus
+  - Rif Dimashq
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  persona_tags:
+  - faith_heritage
+  - culture_seeker
+  - respectful_traveler
+  budget_tier:
+  - budget
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: Umayyad Mosque (UNESCO Inscribed, 1979) — architectural dialogue between early Islamic, Byzantine, and Roman sacred layers.
+    afternoon_anchor: Mausoleum of Saladin and Al-Adiliyah historic scholarly district.
+    evening_anchor: Quiet dusk walk along Al-Qaymariyah.
+    dining_district_hint: Al-Qaymariyah quarter.
+    transit_corridor_note: Old Damascus pedestrian loop.
+    safety_field_check_note: Observe modest dress, quiet conduct during prayer times, and local photography guidance.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: 'Christian Heritage Quarter: Mariamite Cathedral, House of Ananias, and Straight Street historic churches.'
+    afternoon_anchor: Historic Jewish Quarter (Harat al-Yahud) architectural walk noting Al-Faranj Synagogue heritage exterior and historic courtyard houses.
+    evening_anchor: Interfaith neighborhood stroll connecting Bab Sharqi and Al-Amin streets.
+    dining_district_hint: Bab Touma and Bab Sharqi.
+    transit_corridor_note: Walkable inside eastern Old City walls.
+    safety_field_check_note: Verify active custodian access for historic synagogues and churches; never disturb worship services.
+  - day_number: 3
+    base_city: Rif Dimashq
+    morning_anchor: 'Northward trip to Maaloula (UNESCO Tentative List, 1999): Mar Sarkis and Mar Takla monastic heritage and cliff gorge.'
+    afternoon_anchor: Continue to Saidnaya hillside monastery heritage district overlooking the Qalamoun range.
+    evening_anchor: Return to Damascus before evening.
+    dining_district_hint: Saidnaya or Maaloula village terraces.
+    transit_corridor_note: Damascus–Qalamoun highland loop.
+    safety_field_check_note: Respect monastic silence zones and verify road conditions in winter months.
+  - day_number: 4
+    base_city: Damascus
+    morning_anchor: Sayyida Zeinab heritage district perimeter awareness or Al-Salihiyah historic scholar shrines (Ibn Arabi quarter on Qasioun slope).
+    afternoon_anchor: Tekkiye Mosque complex and calm riverside garden pause.
+    evening_anchor: Evening reflection overlooking the Damascus basin.
+    dining_district_hint: Al-Salihiyah and Abu Rummaneh.
+    transit_corridor_note: Urban transit across central and northern Damascus.
+    safety_field_check_note: Check local entry policies for shrines and maintain respectful attire.
+  contextual_header_ar: مسار متعدد الأديان يكرّم التراث الإسلامي والمسيحي واليهودي التاريخي في دمشق والقلمون بأسلوب محترم وتعايشي.
+  contextual_header_en: Pluralistic heritage skeleton honoring Islamic, Christian, and historic Jewish sacred heritage in Damascus and Qalamoun with respectful protocol.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P0/P3 pluralistic faith heritage.
+- id: itn_10_faith_pluralism_grand_5d
+  title_ar: 'التراث الديني التعددي: من جبل العرب إلى حلب (٥ أيام)'
+  title_en: 'Pluralistic Faith Heritage: Jabal al-Arab to Aleppo (5 Days)'
+  duration_days: 5
+  pace: balanced
+  theme: faith_pluralism_heritage
+  region_clusters:
+  - southern
+  - damascene
+  - central
+  - aleppine
+  governorates:
+  - As-Suwayda
+  - Damascus
+  - Homs
+  - Aleppo
+  best_season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  persona_tags:
+  - faith_heritage
+  - history_buff
+  - academic_traveler
+  budget_tier:
+  - midrange
+  days:
+  - day_number: 1
+    base_city: As-Suwayda
+    morning_anchor: 'Druze heritage and hospitality introduction in Jabal al-Arab: traditional village stone madafa (guest hall) etiquette and basalt heritage.'
+    afternoon_anchor: Explore historic religious shrines and basalt churches/temples in Shahba and Qanawat.
+    evening_anchor: Drive north to Damascus for evening base.
+    dining_district_hint: As-Suwayda local hospitality table; Damascus evening.
+    transit_corridor_note: Southern corridor As-Suwayda–Damascus.
+    safety_field_check_note: Ask permission before photographing Druze elders or religious spaces; respect modesty.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: Old City pluralistic walk linking the Umayyad Mosque, Mariamite Cathedral, and historic Al-Amin / Harat al-Yahud quarters.
+    afternoon_anchor: Courtyard reflections on centuries of coexistence across Damascus's urban fabric.
+    evening_anchor: Quiet evening stroll near Bab Sharqi.
+    dining_district_hint: Bab Touma and Al-Qaymariyah.
+    transit_corridor_note: Walkable Old Damascus loop.
+    safety_field_check_note: Confirm active access with local custodians for smaller historic chapels and synagogues.
+  - day_number: 3
+    base_city: Homs
+    morning_anchor: Transfer north to Homs; visit Al-Zunnar (Belt of the Virgin) Church heritage district.
+    afternoon_anchor: Khaled ibn al-Walid Mosque district and historic market reconciliation spaces.
+    evening_anchor: Evening rest in Homs center.
+    dining_district_hint: Al-Hamidiyah district.
+    transit_corridor_note: M5 corridor Damascus–Homs.
+    safety_field_check_note: Confirm ongoing restoration zones at religious sites.
+  - day_number: 4
+    base_city: Aleppo
+    morning_anchor: Northward journey to Aleppo; Great Mosque of Aleppo restoration perimeter and historic madrasas.
+    afternoon_anchor: Al-Jdaydeh historic churches (Armenian, Syriac, Maronite heritage facades) and Al-Bandara district.
+    evening_anchor: Reflective evening in Al-Jdaydeh.
+    dining_district_hint: Al-Jdaydeh heritage quarter.
+    transit_corridor_note: M5 corridor Homs–Aleppo.
+    safety_field_check_note: Verify which churches and mosques are actively open to respectful visitors.
+  - day_number: 5
+    base_city: Aleppo
+    morning_anchor: Exterior heritage walk acknowledging Aleppo's historic Central Synagogue district context in Old Aleppo.
+    afternoon_anchor: Final visit to civic spaces and community artisan workshops.
+    evening_anchor: Closing afternoon reflection before departure.
+    dining_district_hint: Aziziyeh cafes.
+    transit_corridor_note: On-foot exploration in central Aleppo.
+    safety_field_check_note: Always prioritize community dignity and avoid intrusive questioning.
+  contextual_header_ar: مسار شامل يغطي التنوع الديني والثقافي في سوريا (الإسلامي، المسيحي، الدرزي، والإرث اليهودي التاريخي) مع احترام كامل لخصوصية المجتمعات المحلية.
+  contextual_header_en: Cross-regional skeleton honoring Syria's pluralistic heritage — Islamic, Christian, Druze, and historic Jewish sites — with strict community respect.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  - https://whc.unesco.org/en/list/21/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P0/P3 pluralistic faith heritage.
+- id: itn_11_latakia_pine_ridge_3d
+  title_ar: غابات اللاذقية وصلنفة وكسب (٣ أيام)
+  title_en: 'Latakia Pine Ridge: Slinfeh, Kassab & Coast (3 Days)'
+  duration_days: 3
+  pace: balanced
+  theme: coast_mountains_hiking
+  region_clusters:
+  - coastal
+  governorates:
+  - Latakia
+  best_season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  persona_tags:
+  - hiker
+  - nature_lover
+  - weekend_escape
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Latakia
+    morning_anchor: Drive inland to Slinfeh mountain ridge; morning pine-forest day walk along established village lanes.
+    afternoon_anchor: Picnic overlook across the eastern rift valley escarpment (Al-Ghab plain).
+    evening_anchor: Return to Latakia coast or cool mountain stay.
+    dining_district_hint: Slinfeh hillside terraces or Latakia waterfront.
+    transit_corridor_note: Latakia–Haffeh–Slinfeh winding mountain road.
+    safety_field_check_note: Check fog density and seasonal wildfire advisories before hiking in pine zones.
+  - day_number: 2
+    base_city: Latakia
+    morning_anchor: Visit Qal'at Salah El-Din (UNESCO Inscribed, 2006) — dramatic spur fortress surrounded by forested ravines.
+    afternoon_anchor: Gentle afternoon ridge walk and stone village heritage pause around Al-Haffeh.
+    evening_anchor: Sunset along Latakia coastal promenade.
+    dining_district_hint: Latakia corniche.
+    transit_corridor_note: Regional mountain road network east of Latakia.
+    safety_field_check_note: Wear grippy footwear for steep limestone slopes; carry your own water.
+  - day_number: 3
+    base_city: Latakia
+    morning_anchor: Northward coastal drive to Kassab forested slopes; panoramic walk toward Mount Aqra views.
+    afternoon_anchor: Brief pause along Ras al-Bassit shoreline pine bays.
+    evening_anchor: Return south to Latakia for evening departure.
+    dining_district_hint: Kassab village grills; Ras al-Bassit coast.
+    transit_corridor_note: Northern coastal highway Latakia–Kassab.
+    safety_field_check_note: Stay clear of restricted border zones near the northern frontier; follow local signage.
+  contextual_header_ar: مسار طبيعي وجبلي في ريف اللاذقية يركز على المشي النهاري وإطلالات الجبال والبحر دون افتراض مسارات مجهزة بشكل كامل.
+  contextual_header_en: Nature and day-hike skeleton in Latakia's pine-covered mountains; verify trail clearance, weather, and fire-season closures locally.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/1229/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P2/P3 nature & coastal skeleton.
+- id: itn_12_tartus_arwad_wadi_3d
+  title_ar: طرطوس وأرواد وتلال وادي النصارى (٣ أيام)
+  title_en: Tartus, Arwad Island & Wadi al-Nasara Hills (3 Days)
+  duration_days: 3
+  pace: relaxed
+  theme: coast_mountains_hiking
+  region_clusters:
+  - coastal
+  - central
+  governorates:
+  - Tartus
+  - Homs
+  best_season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  persona_tags:
+  - nature_lover
+  - slow_travel
+  - hiker
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Tartus
+    morning_anchor: Morning harbor ferry to L'île d'Arwad (UNESCO Tentative List, 1999 — NOT inscribed); full shoreline loop walk.
+    afternoon_anchor: Observe historic wooden boatbuilding heritage and narrow car-free alleys.
+    evening_anchor: Return to Tartus Old Crusader quarter (Tentative List, 1999 — NOT inscribed) at dusk.
+    dining_district_hint: Arwad harborfront midday; Tartus corniche evening.
+    transit_corridor_note: Short public ferry crossing between Tartus and Arwad.
+    safety_field_check_note: Verify sea state and last ferry return window at the harbor kiosk.
+  - day_number: 2
+    base_city: Tartus
+    morning_anchor: Inland climb to Wadi al-Nasara hills; gentle walk among olive groves and terraced valleys near Marmarita.
+    afternoon_anchor: Visit St. George Monastery (Mar Jirjis) valley overlook and terraced footpaths.
+    evening_anchor: Evening hill breeze in local village guesthouse area.
+    dining_district_hint: Wadi al-Nasara village dining terraces.
+    transit_corridor_note: Tartus–Safita–Wadi al-Nasara hill road.
+    safety_field_check_note: Bring layered clothing; evening hill temperatures drop sharply compared to the coast.
+  - day_number: 3
+    base_city: Tartus
+    morning_anchor: Morning viewpoint hike linking hills below Crac des Chevaliers (UNESCO Inscribed, 2006) ramparts.
+    afternoon_anchor: Return via Safita white-tower hilltop village for panoramic coastal views.
+    evening_anchor: Evening return to Tartus waterfront.
+    dining_district_hint: Safita hillside cafes; Tartus seafood lanes.
+    transit_corridor_note: Circular loop Safita–Wadi al-Nasara–Tartus.
+    safety_field_check_note: Confirm daylight return timing across winding rural bends.
+  contextual_header_ar: يجمع هذا المسار بين نسيم جزيرة أرواد والمشي الخفيف في تلال وادي النصارى الخضراء.
+  contextual_header_en: Blends sea air on Arwad Island with gentle ridge walks through the green hills of Wadi al-Nasara.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/1229/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P2/P3 coastal skeleton.
+- id: itn_13_full_coastal_ridge_5d
+  title_ar: 'عبور الساحل الكامل: الجبال والقلاع والبحر (٥ أيام)'
+  title_en: Full Coastal Escarpment & Castle Ridge Trek (5 Days)
+  duration_days: 5
+  pace: packed
+  theme: coast_mountains_hiking
+  region_clusters:
+  - coastal
+  governorates:
+  - Latakia
+  - Tartus
+  best_season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  persona_tags:
+  - hiker
+  - adventure_seeker
+  - photographer
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Latakia
+    morning_anchor: Northern shoreline hike near Ras al-Bassit coves and pine-backed headlands.
+    afternoon_anchor: Ugarit / Tell Shamra (Tentative List, 1999) afternoon coastal plains check.
+    evening_anchor: Evening base in Latakia.
+    dining_district_hint: Latakia portside.
+    transit_corridor_note: M1 coastal highway north of Latakia.
+    safety_field_check_note: Respect restricted coastal/border areas; carry sun protection and water.
+  - day_number: 2
+    base_city: Latakia
+    morning_anchor: Forested mountain drive and ridge day hike around Slinfeh.
+    afternoon_anchor: Afternoon descent to Qal'at Salah El-Din (UNESCO Inscribed, 2006) canyon trails.
+    evening_anchor: Return to Latakia coast for rest.
+    dining_district_hint: Mountain village lunch; Latakia evening.
+    transit_corridor_note: Latakia–Slinfeh–Al-Haffeh loop.
+    safety_field_check_note: Verify wet-weather trail slipperiness inside rocky gorge sections.
+  - day_number: 3
+    base_city: Tartus
+    morning_anchor: Drive south along the coast via Jableh amphitheatre perimeter to Baniyas.
+    afternoon_anchor: Climb inland to Al-Marqab (Margat) black-basalt fortress overlooking the Mediterranean.
+    evening_anchor: Continue to Tartus for overnight.
+    dining_district_hint: Baniyas harbor or Tartus promenade.
+    transit_corridor_note: M1 coastal highway Latakia–Jableh–Baniyas–Tartus.
+    safety_field_check_note: Basalt steps at Al-Marqab can be uneven and windswept.
+  - day_number: 4
+    base_city: Tartus
+    morning_anchor: Day trip to Safita ridge walk and olive-terrace viewpoints toward the central plains.
+    afternoon_anchor: Quiet afternoon back in Tartus Old Citadel lanes (Tentative List, 1999).
+    evening_anchor: Sunset waterfront walk.
+    dining_district_hint: Tartus old town waterfront.
+    transit_corridor_note: Tartus–Safita spur road.
+    safety_field_check_note: Start hill walks early to avoid midday coastal humidity.
+  - day_number: 5
+    base_city: Tartus
+    morning_anchor: Relaxed morning ferry and pedestrian circuit of Arwad Island (Tentative List, 1999).
+    afternoon_anchor: Final seaside pause before inland or onward transit.
+    evening_anchor: Departure transfer.
+    dining_district_hint: Arwad harbor cafes.
+    transit_corridor_note: Public ferry crossing from Tartus.
+    safety_field_check_note: Plan transit buffer around maritime weather variability.
+  contextual_header_ar: مسار نشط يغطي المرتفعات الساحلية من شمال اللاذقية إلى جنوب طرطوس عبر قلاع وغابات متوسطية.
+  contextual_header_en: Active 5-day ridge-and-coast skeleton linking Latakia and Tartus pine mountains, medieval citadels, and Mediterranean shorelines.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/1229/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P2/P3 nature & coastal skeleton.
+- id: itn_14_family_damascus_ghouta_3d
+  title_ar: 'إقامة عائلية هادئة خالية من التدخين: دمشق والغوطة (٣ أيام)'
+  title_en: 'Smoke-Free Family Slow Travel: Old Damascus & Gardens (3 Days)'
+  duration_days: 3
+  pace: relaxed
+  theme: family_slow_travel
+  region_clusters:
+  - damascene
+  governorates:
+  - Damascus
+  - Rif Dimashq
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 11
+  persona_tags:
+  - family_kids
+  - smoke_free
+  - slow_travel
+  - senior_friendly
+  budget_tier:
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: Gentle morning courtyard visit to Azem Palace and open-air Umayyad Mosque marble esplanade (UNESCO Inscribed, 1979).
+    afternoon_anchor: Long shaded midday rest and family-friendly courtyard lunch away from heavy shisha zones.
+    evening_anchor: Early evening stroll past Al-Hamidiyah traditional ice-cream stalls.
+    dining_district_hint: Family-oriented non-smoking courtyard venues in Al-Qaymariyah.
+    transit_corridor_note: Short flat pedestrian walks; stroller care needed on uneven cobblestones.
+    safety_field_check_note: Confirm smoke-free seating areas explicitly when choosing indoor dining venues.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: Open-air morning walk in Tishreen Park green lawns and shaded walkways.
+    afternoon_anchor: National Museum of Damascus gardens and kid-friendly sculptural highlights.
+    evening_anchor: Calm early dinner in Abu Rummaneh or Malki leafy avenues.
+    dining_district_hint: Malki and Abu Rummaneh family cafes.
+    transit_corridor_note: Direct urban taxi transfers avoiding peak-hour traffic.
+    safety_field_check_note: Keep afternoon hydration breaks regular in warmer spring/autumn days.
+  - day_number: 3
+    base_city: Rif Dimashq
+    morning_anchor: Short daylight outing to Barada Valley (Zabadani / Bloudan foothills) for crisp mountain air and orchard views.
+    afternoon_anchor: Relaxed family orchard lunch outdoors with open space for children.
+    evening_anchor: Return to Damascus well before dark.
+    dining_district_hint: Outdoor mountain terraces in Bloudan/Zabadani foothills.
+    transit_corridor_note: Damascus–Barada Valley road corridor.
+    safety_field_check_note: Verify seasonal road status and pack light jackets for higher elevation.
+  contextual_header_ar: مسار عائلي متوازن بوتيرة مريحة يركز على الساحات المفتوحة والحدائق والمناطق الأقل ازدحاماً بالدخان.
+  contextual_header_en: Balanced, smoke-free-focused family pace prioritizing open courtyards, gardens, short walks, and restful midday breaks.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/20/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P3 family slow-travel skeleton.
+- id: itn_15_family_coast_orontes_4d
+  title_ar: 'رحلة عائلية مريحة: الساحل والعاصي (٤ أيام)'
+  title_en: 'Gentle Family Pace: Coast & Orontes Gardens (4 Days)'
+  duration_days: 4
+  pace: relaxed
+  theme: family_slow_travel
+  region_clusters:
+  - coastal
+  - central
+  governorates:
+  - Tartus
+  - Hama
+  best_season_months:
+  - 4
+  - 5
+  - 6
+  - 9
+  - 10
+  persona_tags:
+  - family_kids
+  - smoke_free
+  - senior_friendly
+  budget_tier:
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Tartus
+    morning_anchor: Easy morning walk along Tartus wide coastal corniche lawns.
+    afternoon_anchor: Midday hotel rest followed by gentle sand-and-pebble shoreline play.
+    evening_anchor: Early family dinner in open-air sea-breeze seating.
+    dining_district_hint: Tartus corniche family restaurants.
+    transit_corridor_note: Flat, stroller-friendly waterfront promenade.
+    safety_field_check_note: Ask for outdoor smoke-free tables upwind from hookah seating.
+  - day_number: 2
+    base_city: Tartus
+    morning_anchor: Morning boat ride across calm water to Arwad Island (Tentative List, 1999) — car-free walking experience.
+    afternoon_anchor: Return to Tartus by early afternoon for rest.
+    evening_anchor: Relaxed gelato and sunset stroll.
+    dining_district_hint: Arwad harborfront midday; Tartus evening.
+    transit_corridor_note: Short public ferry crossing.
+    safety_field_check_note: Bring life-vest verification for young children and check sea calm before boarding.
+  - day_number: 3
+    base_city: Hama
+    morning_anchor: Leisurely inland transfer to Hama; afternoon viewing of the Norias of Hama (Tentative List, 1999) from riverside park benches.
+    afternoon_anchor: Stroll through Umm al-Hassan shaded gardens along the Orontes.
+    evening_anchor: Early family meal overlooking the water.
+    dining_district_hint: Orontes riverside open-air gardens.
+    transit_corridor_note: Direct Tartus–Homs–Hama highway leg.
+    safety_field_check_note: Supervise children closely along unfenced riverbanks and waterwheel channels.
+  - day_number: 4
+    base_city: Hama
+    morning_anchor: Easy morning visit to Hama Azm Palace spacious courtyards.
+    afternoon_anchor: Final park pause and local pastry stop before departure.
+    evening_anchor: Departure transfer in daylight.
+    dining_district_hint: Central Hama family bakeries.
+    transit_corridor_note: Short flat central Hama walks.
+    safety_field_check_note: Allow rest stops every couple of hours on onward drives.
+  contextual_header_ar: مسار عائلي هادئ يجمع الحدائق النهرية والكورنيش البحري مع استراحات طويلة ومسافات تنقل قصيرة.
+  contextual_header_en: Unrushed, smoke-free-conscious family itinerary pairing Mediterranean waterfront lawns with Hama's shady riverside parks.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P3 family slow-travel skeleton.
+- id: itn_16_eastern_deir_mari_dura_4d
+  title_ar: 'اكتشاف الفرات الشرقي: دير الزور وماري ودورا أوروبوس (٤ أيام)'
+  title_en: 'Eastern Euphrates Discovery: Deir ez-Zor, Mari & Dura-Europos (4 Days)'
+  duration_days: 4
+  pace: balanced
+  theme: eastern_euphrates_discovery
+  region_clusters:
+  - eastern
+  governorates:
+  - Deir ez-Zor
+  best_season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  persona_tags:
+  - offbeat_explorer
+  - archaeology_buff
+  - history_buff
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Deir ez-Zor
+    morning_anchor: Orientation walk along the Euphrates riverfront and historic Deir ez-Zor suspension bridge heritage site.
+    afternoon_anchor: Overview of river-valley agricultural traditions and local craft markets.
+    evening_anchor: Quiet dusk along the western Euphrates corniche.
+    dining_district_hint: Deir ez-Zor riverfront district.
+    transit_corridor_note: Check active bridge and riverbank crossings with local authorities.
+    safety_field_check_note: Mandatory field-safety check required across all eastern Euphrates roads prior to travel.
+  - day_number: 2
+    base_city: Deir ez-Zor
+    morning_anchor: Southward valley drive toward Dura-Europos (Tentative List, 1999/2011 — NOT inscribed) — cliffside Euphrates fortress overview.
+    afternoon_anchor: Observe multicultural ancient ruins context (Greek, Roman, Parthian, early Christian, Jewish heritage history).
+    evening_anchor: Return to Deir ez-Zor base in daylight.
+    dining_district_hint: Local valley town midday; Deir ez-Zor evening.
+    transit_corridor_note: Euphrates valley highway toward Abu Kamal corridor.
+    safety_field_check_note: Do not leave paved roads; obtain verified local escort/clearance before approaching eastern tells.
+  - day_number: 3
+    base_city: Deir ez-Zor
+    morning_anchor: Feasibility-dependent visit to Mari / Tell Hariri (Tentative List, 1999/2011 — NOT inscribed) — Bronze Age Euphrates urban center.
+    afternoon_anchor: Reflect on ancient Mesopotamian trade links connecting Mediterranean to Euphrates.
+    evening_anchor: Return northwest to Deir ez-Zor before dusk.
+    dining_district_hint: Deir ez-Zor central eateries.
+    transit_corridor_note: Eastern Euphrates valley road.
+    safety_field_check_note: Unexploded ordnance and border-proximity checks are strictly mandatory.
+  - day_number: 4
+    base_city: Deir ez-Zor
+    morning_anchor: Morning visit to local Euphrates palm-fiber and basketry heritage workshops.
+    afternoon_anchor: Explore historic central souq lanes before departing westward or northward.
+    evening_anchor: Daylight departure corridor.
+    dining_district_hint: Central Deir ez-Zor.
+    transit_corridor_note: Plan fuel and daylight buffers on long desert-margin highways.
+    safety_field_check_note: Never travel eastern steppe roads after dark.
+  contextual_header_ar: مسار استكشافي للمنطقة الشرقية يركز على وادي الفرات ومواقع ماري ودورا أوروبوس المدرجة على القائمة الإرشادية لليونسكو؛ التحقق الميداني الأمني إلزامي قبل أي سفر.
+  contextual_header_en: Eastern Euphrates heritage skeleton highlighting Mari and Dura-Europos (UNESCO Tentative List, 1999 & 2011 — NOT inscribed); strict live field clearance is mandatory before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre — Tentative List (Mari, Dura-Europos, and combined 2011 listing).
+- id: itn_17_eastern_raqqa_jazira_4d
+  title_ar: 'آفاق الجزيرة والفرات: الرقة وقلعة جعبر (٤ أيام)'
+  title_en: 'Jazira Horizons: Raqqa-Rafiqa & Qal''at Ja''bar (4 Days)'
+  duration_days: 4
+  pace: balanced
+  theme: eastern_euphrates_discovery
+  region_clusters:
+  - eastern
+  governorates:
+  - Raqqa
+  - Al-Hasakah
+  best_season_months:
+  - 3
+  - 4
+  - 10
+  - 11
+  persona_tags:
+  - offbeat_explorer
+  - history_buff
+  - photographer
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Raqqa
+    morning_anchor: Visit Qal'at Ja'bar lakeside brick fortress overlooking Lake Assad reservoir.
+    afternoon_anchor: Continue east to Raqqa; overview of historic Abbasid wall lines and Baghdad Gate heritage.
+    evening_anchor: Quiet evening along Euphrates riverbank.
+    dining_district_hint: Raqqa riverfront district.
+    transit_corridor_note: Northern Euphrates approach corridor via Aleppo/Tabqa.
+    safety_field_check_note: Confirm active administrative permissions and road status before departing toward Raqqa.
+  - day_number: 2
+    base_city: Raqqa
+    morning_anchor: 'Raqqa-Ràfiqa: la cité abbasside (Tentative List, 1999 — NOT inscribed) — Abbasid urban planning remnants and Great Mosque courtyard perimeter.'
+    afternoon_anchor: Local craft and traditional textile context inside central markets.
+    evening_anchor: Sunset over Euphrates agricultural plain.
+    dining_district_hint: Central Raqqa dining corridor.
+    transit_corridor_note: Local intra-city surface transit.
+    safety_field_check_note: Follow municipal safety guidance around damaged heritage perimeters.
+  - day_number: 3
+    base_city: Al-Hasakah
+    morning_anchor: Feasibility-dependent eastward drive across Jazira plains toward Al-Hasakah / Khabur basin cultural horizon.
+    afternoon_anchor: Overview of diverse Jazira community traditions and steppe-edge agriculture.
+    evening_anchor: Evening rest in regional base town.
+    dining_district_hint: Al-Hasakah central district.
+    transit_corridor_note: Long northern highway Raqqa–Al-Hasakah; verify route status daily.
+    safety_field_check_note: Mandatory live regional clearance check before crossing Jazira corridors.
+  - day_number: 4
+    base_city: Al-Hasakah
+    morning_anchor: Morning overview of historic grain-trade heritage and local spice/cheese markets.
+    afternoon_anchor: Daytime departure planning west toward Aleppo or south toward Deir ez-Zor.
+    evening_anchor: Daylight return segment.
+    dining_district_hint: Regional bakeries and tea stops.
+    transit_corridor_note: Ensure reliable daylight transit logistics.
+    safety_field_check_note: Avoid night highway travel across open steppe zones.
+  contextual_header_ar: مسار استطلاعي شمال شرق سوريا يشمل الرقة–الرافقة (القائمة الإرشادية، ١٩٩٩) وقلعة جعبر؛ يخضع بالكامل لظروف الأمان والطرق الفعلية.
+  contextual_header_en: Northeast Syria exploration skeleton featuring Raqqa-Rafiqa (UNESCO Tentative List, 1999 — NOT inscribed) and Qal'at Ja'bar; strictly subject to live access and security clearance.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre — Raqqa-Ràfiqa Tentative List (1999).
+- id: itn_18_southern_bosra_daraa_2d
+  title_ar: 'حجر البازلت: بصرى ودرعا (يومان)'
+  title_en: 'Basalt Heritage: Bosra & Daraa Express (2 Days)'
+  duration_days: 2
+  pace: balanced
+  theme: southern_hawran_jabal_arab
+  region_clusters:
+  - southern
+  governorates:
+  - Daraa
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  persona_tags:
+  - short_break
+  - history_buff
+  - unesco_enthusiast
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: Daraa
+    morning_anchor: Early departure south from Damascus toward Daraa; brief heritage orientation across old basalt Hawran lanes.
+    afternoon_anchor: Transfer east to Ancient City of Bosra (UNESCO Inscribed, 1980) — Roman Theatre inside medieval fortress walls.
+    evening_anchor: Sunset glow over black basalt colonnades.
+    dining_district_hint: Bosra historic village corridor.
+    transit_corridor_note: Damascus–Daraa southern corridor then eastern spur to Bosra.
+    safety_field_check_note: Verify live southern road clearance and local checkpoint status before travel.
+  - day_number: 2
+    base_city: Daraa
+    morning_anchor: Morning deep walk of Bosra's Nabataean Gate, Al-Omari Mosque heritage, and historic cathedral ruins.
+    afternoon_anchor: Short village hospitality pause celebrating Hawran wheat and dairy traditions.
+    evening_anchor: Daylight return north to Damascus.
+    dining_district_hint: Local Bosra hospitality kitchen.
+    transit_corridor_note: Bosra–Damascus daylight return route.
+    safety_field_check_note: Wear sturdy footwear on uneven basalt paving blocks.
+  contextual_header_ar: رحلة قصيرة جنوب سوريا تركز على مدينة بصرى القديمة المدرجة رسمياً في التراث العالمي عام ١٩٨٠.
+  contextual_header_en: Compact 2-day southern skeleton centered on the Ancient City of Bosra (UNESCO Inscribed, 1980) and Hawran basalt landscapes.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://whc.unesco.org/en/list/22/
+  source_attribution: UNESCO World Heritage Centre — Ancient City of Bosra (inscribed 1980).
+- id: itn_19_southern_jabal_arab_3d
+  title_ar: جبل العرب والسويداء وفسيفساء شهبا (٣ أيام)
+  title_en: Jabal al-Arab, As-Suwayda & Shahba Mosaics (3 Days)
+  duration_days: 3
+  pace: relaxed
+  theme: southern_hawran_jabal_arab
+  region_clusters:
+  - southern
+  governorates:
+  - As-Suwayda
+  best_season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  persona_tags:
+  - culture_seeker
+  - nature_lover
+  - history_buff
+  budget_tier:
+  - budget
+  - midrange
+  days:
+  - day_number: 1
+    base_city: As-Suwayda
+    morning_anchor: Southbound drive from Damascus to Shahba (ancient Philippopolis); explore preserved Roman mosaic heritage and basalt theatre.
+    afternoon_anchor: Continue to As-Suwayda town center and local museum/heritage plaza overview.
+    evening_anchor: Evening tea in cool volcanic-highland air.
+    dining_district_hint: As-Suwayda central promenade.
+    transit_corridor_note: Direct Damascus–Shahba–As-Suwayda highway.
+    safety_field_check_note: Check live southern highway conditions and arrive before dusk.
+  - day_number: 2
+    base_city: As-Suwayda
+    morning_anchor: Morning excursion to Qanawat (ancient Canatha) — forested hill ruins of basalt temples and Byzantine basilicas.
+    afternoon_anchor: Village hospitality walk around nearby Druze highland orchards and traditional stone homes.
+    evening_anchor: Quiet sunset overlook across the Hawran plain.
+    dining_district_hint: Highland village hospitality dining.
+    transit_corridor_note: Short paved mountain loops east of As-Suwayda.
+    safety_field_check_note: Ask permission before photographing local residents or religious elders.
+  - day_number: 3
+    base_city: As-Suwayda
+    morning_anchor: Gentle morning loop through volcanic crater hills and vineyard terraces of Jabal al-Arab.
+    afternoon_anchor: Souq browse for local grape molasses, jams, and stone-milled grains.
+    evening_anchor: Afternoon daylight return to Damascus.
+    dining_district_hint: As-Suwayda local cafes.
+    transit_corridor_note: As-Suwayda–Damascus daylight corridor.
+    safety_field_check_note: Carry water and layers; elevation creates crisp morning and evening swings.
+  contextual_header_ar: استكشاف هادئ لتراث جبل العرب والضيافة الدرزية والمواقع البازلتية في شهبا وقنوات والسويداء.
+  contextual_header_en: Unhurried southern highland skeleton exploring Jabal al-Arab basalt villages, Druze hospitality, and Roman mosaics.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre; SAWWAH-Syria Batch P3 southern highland skeleton.
+- id: itn_20_ich_damascus_crafts_3d
+  title_ar: 'التراث الثقافي اللامادي: وردة دمشق والزجاج وخيال الظل (٣ أيام)'
+  title_en: 'Damascus Living Crafts (ICH): Rose, Glass & Shadow Play (3 Days)'
+  duration_days: 3
+  pace: relaxed
+  theme: artisan_crafts_ich
+  region_clusters:
+  - damascene
+  governorates:
+  - Damascus
+  - Rif Dimashq
+  best_season_months:
+  - 4
+  - 5
+  - 9
+  - 10
+  persona_tags:
+  - artisan_lover
+  - culture_seeker
+  - ich_enthusiast
+  budget_tier:
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Damascus
+    morning_anchor: 'Old Damascus artisan lanes: observe wooden marquetry (mosaic inlaid boxes) and brocade textile looms.'
+    afternoon_anchor: Visit traditional luthiers crafting the Oud (UNESCO ICH Representative List, 2022).
+    evening_anchor: Evening cultural inquiry for Shadow Play / Khayal al-Zill storytelling performances (UNESCO ICH Urgent Safeguarding List, 2018).
+    dining_district_hint: Al-Qaymariyah and Bab Touma.
+    transit_corridor_note: Walkable Old Damascus artisan loop.
+    safety_field_check_note: Performance schedules for shadow play are irregular; verify locally in advance.
+  - day_number: 2
+    base_city: Damascus
+    morning_anchor: Morning stop at traditional Syrian glassblowing heritage workshops (UNESCO ICH Urgent Safeguarding List, 2023) to watch recycled-glass furnace craft.
+    afternoon_anchor: Brass hammering and calligraphy studio observation inside Al-Hamidiyah off-streets.
+    evening_anchor: Slow tea pause in a historic courtyard house.
+    dining_district_hint: Al-Buzuriyah and Al-Midan.
+    transit_corridor_note: Short taxi or walk to historic glassblowing quarters.
+    safety_field_check_note: Keep safe distance from active glass furnaces and hot metal rods.
+  - day_number: 3
+    base_city: Rif Dimashq
+    morning_anchor: Seasonal excursion to Al-Mrah village (Qalamoun) celebrating Practices and craftsmanship associated with the Damascene rose (UNESCO ICH RL, 2019).
+    afternoon_anchor: Learn distillation heritage and family harvest rhythms (peak bloom typically May).
+    evening_anchor: Return to Damascus before dusk.
+    dining_district_hint: Village hospitality; Damascus evening.
+    transit_corridor_note: Damascus–Al-Mrah highland day-trip road.
+    safety_field_check_note: Bloom and harvest are strictly seasonal; verify active festival/harvest window locally.
+  contextual_header_ar: مسار مخصص لعناصر التراث الثقافي غير المادي المسجلة في اليونسكو (الوردة الدمشقية، نفخ الزجاج التقليدي، خيال الظل، وصناعة العود).
+  contextual_header_en: 'Dedicated to UNESCO-inscribed Intangible Cultural Heritage elements in Damascus: Damascene rose (2019), glassblowing (2023 USL), shadow play (2018 USL), and oud crafting (2022).'
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  - https://whc.unesco.org/en/list/20/
+  source_attribution: UNESCO Intangible Cultural Heritage — Syrian Arab Republic (10 inscribed elements as of 2026).
+- id: itn_21_ich_aleppo_soap_qudoud_3d
+  title_ar: 'حرف حلب اللامادية: صابون الغار والقدود الحلبية (٣ أيام)'
+  title_en: 'Aleppo Living Heritage (ICH): Ghar Soap & Qudoud Music (3 Days)'
+  duration_days: 3
+  pace: relaxed
+  theme: artisan_crafts_ich
+  region_clusters:
+  - aleppine
+  governorates:
+  - Aleppo
+  best_season_months:
+  - 3
+  - 4
+  - 5
+  - 10
+  - 11
+  persona_tags:
+  - artisan_lover
+  - music_lover
+  - ich_enthusiast
+  budget_tier:
+  - midrange
+  - comfort
+  days:
+  - day_number: 1
+    base_city: Aleppo
+    morning_anchor: Morning walk through historic Aleppo soap-making quarters exploring the Craftsmanship of Aleppo Ghar soap (UNESCO ICH RL, 2024).
+    afternoon_anchor: Observe olive-and-laurel-oil block curing stacks where workshops welcome respectful visitors.
+    evening_anchor: Relaxed evening coffee in Al-Jdaydeh.
+    dining_district_hint: Al-Jdaydeh courtyard dining.
+    transit_corridor_note: Central Old Aleppo pedestrian walk.
+    safety_field_check_note: Ask workshop owners before stepping onto wet curing floors or photographing workers.
+  - day_number: 2
+    base_city: Aleppo
+    morning_anchor: Visit local musical-instrument makers and cultural centers preserving Crafting and playing the Oud (UNESCO ICH RL, 2022).
+    afternoon_anchor: Explore woven textile heritage including Bisht (men's Abaa) skills (UNESCO ICH RL, 2025).
+    evening_anchor: Evening cultural listening session featuring Al-Qudoud al-Halabiya (UNESCO ICH RL, 2021) when hosted.
+    dining_district_hint: Aziziyeh and Al-Jdaydeh.
+    transit_corridor_note: Short local rides around central Aleppo.
+    safety_field_check_note: Live music evenings depend on local venue calendars; never assume nightly shows.
+  - day_number: 3
+    base_city: Aleppo
+    morning_anchor: Morning browse of plant-fiber crafts (Al Saafiyat, UNESCO ICH RL, 2026) and traditional market goods.
+    afternoon_anchor: Final Citadel perimeter architectural walk synthesizing tangible and intangible heritage.
+    evening_anchor: Departure wrap-up.
+    dining_district_hint: Mogambo neighborhood cafes.
+    transit_corridor_note: Walkable central districts.
+    safety_field_check_note: Verify customs rules before packing artisanal oils or soap batches.
+  contextual_header_ar: يحتفي هذا المسار بتسجيل صناعة صابون الغار الحلبي (٢٠٢٤) والقدود الحلبية (٢٠٢١) إضافةً إلى الحرف النسيجية والعود.
+  contextual_header_en: 'Highlights Aleppo''s UNESCO-inscribed Intangible Cultural Heritage: Aleppo Ghar soap craftsmanship (2024 RL), Al-Qudoud al-Halabiya (2021 RL), and oud traditions (2022 RL).'
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  - https://whc.unesco.org/en/list/21/
+  source_attribution: UNESCO Intangible Cultural Heritage — Syrian Arab Republic (10 inscribed elements as of 2026).

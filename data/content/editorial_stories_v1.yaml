@@ -1,0 +1,969 @@
+editorial_stories:
+- id: story_damascus_01
+  governorate: Damascus
+  region_cluster: damascene
+  category: craftsmanship
+  title_ar: نفخ الزجاج الدمشقي بين اللهب والنَّفَس
+  title_en: 'Damascene Glassblowing: Fire, Breath, and Patience'
+  contextual_header_ar: حرفة مهددة بالزوال — التراث الثقافي غير المادي
+  contextual_header_en: Endangered Craft — Intangible Cultural Heritage
+  story_ar: في ورش دمشق القديمة، يُشكّل الحرفيون الزجاج المعاد تدويره باستخدام أنابيب حديدية طويلة وأفران طينية متوهجة. أُدرجت حرفة نفخ الزجاج السوري التقليدي على قائمة اليونسكو للصون العاجل عام 2023، لأنها تنتقل شفهياً وبالممارسة المباشرة بين المعلم وتلميذه، حيث يحدد توقيت النفخ لون القطعة وشفافيتها وسمكها.
+  story_en: In workshops of Old Damascus, artisans shape recycled glass using long iron blowpipes and glowing clay furnaces. Inscribed on UNESCO's List of Intangible Cultural Heritage in Need of Urgent Safeguarding in 2023, the craft is passed down through direct apprenticeship, where timing every breath defines each vessel's clarity and color.
+  read_time_minutes: 2
+  tags:
+  - glassblowing
+  - unesco_ich
+  - old_damascus
+  - craft
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Traditional Syrian glassblowing, 2023 USL)
+- id: story_damascus_02
+  governorate: Damascus
+  region_cluster: damascene
+  category: living_heritage
+  title_ar: خيال الظل وكراكوز وعيواظ في مقاهي الشام
+  title_en: 'Shadow Play: Karagoz and Eiwaz in Old Damascus'
+  contextual_header_ar: مسرح الظل والحكاية الشامية
+  contextual_header_en: Shadow Theatre & Damascene Storytelling
+  story_ar: كان مسرح خيال الظل الدمشقي يجمع العائلات مساءً حول ستارة بيضاء مضاءة من الخلف، لتروي دمى الجلد الملوّن حكايات فكاهية وحكم شعبية على لسان شخصيتي كراكوز وعيواظ. أدرجت اليونسكو هذا الفن المسرحي التقليدي على قائمة الصون العاجل عام 2018 تقديراً لقيمته اللغوية والموسيقية.
+  story_en: Damascene shadow play once gathered families in the evening before a backlit white screen, where painted leather puppets staged witty folktales voiced by Karagoz and Eiwaz. UNESCO inscribed this traditional performing art on the Urgent Safeguarding List in 2018 for its poetic humor and musical heritage.
+  read_time_minutes: 2
+  tags:
+  - shadow_play
+  - unesco_ich
+  - storytelling
+  - damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Shadow play, 2018 USL)
+- id: story_damascus_03
+  governorate: Damascus
+  region_cluster: damascene
+  category: culinary_tradition
+  title_ar: سرُّ النَّفس في صناعة العود الدمشقي
+  title_en: 'Crafting the Damascene Oud: Wood That Remembers Song'
+  contextual_header_ar: آلة العود بين النجارة الدقيقة والمقام
+  contextual_header_en: The Oud Between Joinery and Maqam
+  story_ar: يعتمد صانعو العود في دمشق على أخشاب الجوز والمشمش والليمون المجففة لسنوات طويلة، ثم تُجمع أضلاع الصندوق الرقيقة بدقة هندسية وتُزيَّن بالصدف المخرّم. أُدرجت صناعة العود والعزف عليه عام 2022 على القائمة التمثيلية للتراث الثقافي غير المادي لليونسكو كملف مشترك.
+  story_en: Damascene luthiers select walnut, apricot, and lemonwood seasoned for years before bending thin ribs into a resonant bowl inlaid with mother-of-pearl. Crafting and playing the oud was inscribed on UNESCO's Representative List of Intangible Cultural Heritage in 2022 as a shared heritage element.
+  read_time_minutes: 2
+  tags:
+  - oud
+  - music
+  - unesco_ich
+  - craft
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Crafting and playing the Oud, 2022 RL)
+- id: story_rif_dimashq_01
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  category: living_heritage
+  title_ar: موسم الوردة الشامية في قرية المراح
+  title_en: Harvesting the Damask Rose in Al-Mrah
+  contextual_header_ar: قطاف الفجر في سفوح القلمون
+  contextual_header_en: Dawn Harvest in the Qalamoun Foothills
+  story_ar: في شهر أيار من كل عام، تستيقظ عائلات قرية المراح في القلمون قبل شروق الشمس لقطف الوردة الشامية قبل أن تتبخر زيوتها العطرية. تُقطَّر البتلات في أوانٍ نحاسية لإنتاج ماء الورد وزيته والمربى، وقد أُدرجت هذه الممارسات والحرف على القائمة التمثيلية لليونسكو عام 2019.
+  story_en: Each May, families in the Qalamoun village of Al-Mrah wake before sunrise to pick Damask roses while morning dew preserves their essential oils. The petals are distilled in copper alembics for rose water, oil, and preserves—a living tradition inscribed on UNESCO's Representative List in 2019.
+  read_time_minutes: 2
+  tags:
+  - damask_rose
+  - al_mrah
+  - unesco_ich
+  - qalamoun
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Practices and craftsmanship associated with the Damascene rose in Al-Mrah, 2019 RL)
+- id: story_rif_dimashq_02
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  category: dialect_folklore
+  title_ar: صدى الآرامية الغربية في أزقة معلولا
+  title_en: Echoes of Western Aramaic in Maaloula's Lanes
+  contextual_header_ar: لغة حيّة محفورة في الصخر
+  contextual_header_en: A Living Language Carved in Rock
+  story_ar: تشتهر بلدة معلولا في جبال القلمون بحفاظ أهلها على التحدث بالآرامية الغربية، إحدى أقدم اللغات السامية المحكية حتى اليوم، إلى جانب اللغة العربية. وتمتزج بيوتها الملونة بالصخور الجيرية الشاهقة التي تخفي فجوة صخرية ضيقة تمنح البلدة ملامحها المعمارية الفريدة.
+  story_en: Maaloula in the Qalamoun mountains is renowned for preserving Western Aramaic, one of the oldest continuously spoken Semitic languages, alongside Arabic. Its terraced homes cling to pale limestone cliffs carved with a narrow natural gorge that shapes the town's unmistakable silhouette.
+  read_time_minutes: 2
+  tags:
+  - maaloula
+  - aramaic
+  - language
+  - tentative_list
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Maaloula, 1999)
+- id: story_rif_dimashq_03
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  category: culinary_tradition
+  title_ar: مشمش الغوطة وطقوس القمردين الصيفية
+  title_en: Ghouta Apricots and the Summer Qamar al-Din Ritual
+  contextual_header_ar: مؤونة الصيف ورائحة البساتين
+  contextual_header_en: Summer Pantry and Orchard Scents
+  story_ar: لطالما ارتبطت بساتين غوطة دمشق بمواسم المشمش البلدي، حيث يُعصر الثمر الناضج ويُفرد على ألواح خشبية مدهونة بزيت الزيتون ليجف تحت الشمس ويتحول إلى رقائق القمردين. تُعد هذه الطريقة التقليدية في الحفظ جزءاً من ذاكرة المطبخ الشامي ومؤونة الشتاء ورمضان.
+  story_en: The orchards surrounding Damascus have long been associated with seasonal apricot harvests. Ripe fruit is pressed and spread across olive-oiled wooden boards to dry under the summer sun into supple sheets of Qamar al-Din, a classic preservation craft central to Levantine pantries.
+  read_time_minutes: 2
+  tags:
+  - apricot
+  - qamar_al_din
+  - ghouta
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria culinary heritage archive; field harvest status requires verification
+- id: story_aleppo_01
+  governorate: Aleppo
+  region_cluster: aleppine
+  category: craftsmanship
+  title_ar: 'مكعبات الغار والزيتون: صابون حلب الأصيل'
+  title_en: 'Laurel and Olive: The Craft of Aleppo Ghar Soap'
+  contextual_header_ar: مصانع الصابون الحجرية والخَتم اليدوي
+  contextual_header_en: Stone Soap Factories & Hand Stamping
+  story_ar: يُطبخ زيت الزيتون وزيت الغار في قدور حجرية ضخمة ثم يُمدُّ الخليط الساخن فوق أرضية المصبنة ليبرد ويُقطَّع يدوياً إلى مكعبات تُختم باسم الحرفي وتُرصَّ في أبراج مثقوبة لتجف لأشهر طويلة. أُدرجت حرفة صابون الغار الحلبي على القائمة التمثيلية لليونسكو عام 2024.
+  story_en: Olive and laurel oils are slow-cooked in deep vats, poured flat across stone floors to cool, hand-cut into cubes, stamped with the maker's mark, and stacked in airy towers to cure for months. The craftsmanship of Aleppo Ghar soap joined UNESCO's Representative List in 2024.
+  read_time_minutes: 2
+  tags:
+  - ghar_soap
+  - unesco_ich
+  - aleppo
+  - craft
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Craftsmanship of Aleppo Ghar soap, 2024 RL)
+- id: story_aleppo_02
+  governorate: Aleppo
+  region_cluster: aleppine
+  category: living_heritage
+  title_ar: 'القدود الحلبية: شعرٌ يلتقي بالمقام'
+  title_en: 'Al-Qudoud al-Halabiya: Where Poetry Meets Maqam'
+  contextual_header_ar: ليالي الطرب الأصيل في حلب الشهباء
+  contextual_header_en: Evenings of Classical Song in Aleppo
+  story_ar: تُعد القدود الحلبية شكلاً موسيقياً وشعرياً فريداً تُركَّب فيه كلمات عربية على ألحان متوارثة تتنوع بين المديح والغزل والحكمة. وتحتفظ مجالس السماع بإيقاع تفاعلي يشارك فيه الجمهور مع المنشد، وقد أُدرجت على القائمة التمثيلية لليونسكو عام 2021.
+  story_en: Al-Qudoud al-Halabiya is a distinct poetic and musical tradition in which Arabic lyrics are fitted to enduring classical melodies spanning devotional and lyrical themes. In intimate gatherings, listeners respond in rhythm with the singer—a heritage inscribed by UNESCO in 2021.
+  read_time_minutes: 2
+  tags:
+  - qudoud
+  - music
+  - unesco_ich
+  - aleppo
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Al-Qudoud al-Halabiya, 2021 RL)
+- id: story_aleppo_03
+  governorate: Aleppo
+  region_cluster: aleppine
+  category: dialect_folklore
+  title_ar: دفء اللهجة الحلبية وفن الترحيب بالضيف
+  title_en: Warmth of the Aleppine Dialect and Hospitality
+  contextual_header_ar: إيقاع الكلام الحلبي ومفرداته المحببة
+  contextual_header_en: Cadence and Warmth of Aleppine Speech
+  story_ar: تتميز اللهجة الحلبية (aleppine) بإيقاعها الموسيقي وإمالة بعض حروف العلة ومفرداتها القريبة من القلب مثل «شلونك خيو» و«الله يديمك». ولا يكتمل الاستقبال في حلب دون فنجان القهوة المرة أو الشاي بالنعناع مع ضيافة الفستق والحلويات المتوارثة.
+  story_en: The Aleppine dialect (aleppine) carries a warm, melodic cadence known for its gentle vowel shifts and affectionate greetings such as 'shlonak khayyo'. Hospitality naturally unfolds over small cups of cardamom coffee or tea alongside pistachios and heritage sweets.
+  read_time_minutes: 1
+  tags:
+  - dialect
+  - aleppine
+  - hospitality
+  - aleppo
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: 'SAWWAH-Syria linguistic & cultural notes (canonical cluster: aleppine)'
+- id: story_homs_01
+  governorate: Homs
+  region_cluster: central
+  category: historical_anecdote
+  title_ar: نداء الحجر في قلعة الحصن بوادي النصارى
+  title_en: Stone and Wind at Krak des Chevaliers
+  contextual_header_ar: أيقونة العمارة الدفاعية في القرون الوسطى
+  contextual_header_en: An Icon of Medieval Defensive Architecture
+  story_ar: تتربع قلعة الحصن على تلة بركانية تشرف على ممر حمص بين الساحل والداخل، وتجمع جدرانها المزدوجة وقاعاتها القوطية وخندقها المائي بين تقنيات البناء الشرقية والأوروبية. أُدرجت القلعة مع قلعة صلاح الدين على قائمة التراث العالمي لليونسكو عام 2006.
+  story_en: Perched on a volcanic ridge commanding the Homs gap between coast and interior, Krak des Chevaliers combines concentric basalt ramparts, vaulted halls, and an inner cistern that blend Levantine and medieval European fortification craft. It was inscribed jointly with Qal'at Salah El-Din in 2006.
+  read_time_minutes: 2
+  tags:
+  - krak_des_chevaliers
+  - unesco_whs
+  - architecture
+  - homs
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1229/
+  source_attribution: UNESCO World Heritage Centre (C 1229)
+- id: story_homs_02
+  governorate: Homs
+  region_cluster: central
+  category: culinary_tradition
+  title_ar: 'حلاوة الجبن الحمصية: خيط الحليب وماء الزهر'
+  title_en: 'Halawet al-Jibn: Stretched Cheese and Blossom Water'
+  contextual_header_ar: حلوى المائدة الوسطى بين المهارة والذوق
+  contextual_header_en: A Signature Sweet of Central Syria
+  story_ar: تُصنع حلاوة الجبن بتقليب الجبن الطري والسميد على نار هادئة حتى يمتدّ العجين كالحرير، ثم يُفرد ويُعطّر بماء الزهر أو الورد ويُحشى بالقشطة الطازجة ويُزيّن بالفستق الحلبي. تبقى هذه الحلوى علامة ضيافة حمصية أصيلة تُطلب خصيصاً في المناسبات والأعياد.
+  story_en: Halawet al-Jibn begins by gently folding fresh cheese and semolina over low heat until the dough stretches like silk. Scented with orange-blossom water, rolled around clotted cream, and topped with crushed pistachios, it remains a signature gift of Homs hospitality.
+  read_time_minutes: 2
+  tags:
+  - halawet_al_jibn
+  - food_heritage
+  - homs
+  - central
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria culinary archive; current artisan shops require field check
+- id: story_homs_03
+  governorate: Homs
+  region_cluster: central
+  category: dialect_folklore
+  title_ar: نكتة الأربعاء وروح الدعابة الحمصية
+  title_en: Wednesday Lore and the Gentle Wit of Homs
+  contextual_header_ar: ذاكرة اجتماعية تحتفي بالمرح
+  contextual_header_en: Social Memory Shaped by Good Humor
+  story_ar: تشتهر حمص في الذاكرة الشعبية السورية بروح الدعابة الخفيفة وقدرة أهلها على سرد النوادر الذكية بابتسامة واسعة، وكثيراً ما تُستحضر حكاية «يوم الأربعاء» رمزاً للبهجة وكسر الروتين اليومي في جلسات المقاهي والأهل.
+  story_en: Across Syrian folklore, Homs is fondly known for its light-hearted wit and self-deprecating storytelling. Traditional jokes celebrating 'Wednesday' reflect a long-standing urban culture that prizes warmth, laughter, and ease in neighborhood cafés and family gatherings.
+  read_time_minutes: 1
+  tags:
+  - folklore
+  - humor
+  - homs
+  - dialect
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria oral heritage & dialect notes
+- id: story_hama_01
+  governorate: Hama
+  region_cluster: central
+  category: craftsmanship
+  title_ar: النجارون الذين يصغون لصوت الناعورة
+  title_en: Master Carpenters Who Tune the Turning Noria
+  contextual_header_ar: هندسة الخشب والماء دون محرك
+  contextual_header_en: Timber and Water Engineering Without Motors
+  story_ar: تُبنى نواعير حماة العملاقة من أخشاب الجوز والمشمش والصفصاف، وتعمل بقوة تيار نهر العاصي لرفع المياه إلى القنوات الحجرية العالية. ولا يقتصر دور حرفيي النواعير على الترميم، بل يميزون بأذنهم أي تغير في «أنين» الدوران ليعالجوا الوصلة المتآكلة قبل انقطاعها.
+  story_en: Hama's towering norias are crafted from walnut, apricot, and poplar timber, using the natural current of the Orontes River to lift water into elevated stone aqueducts. Master carpenters read the wheel's wooden creak by ear, pinpointing worn pegs before a single spoke gives way.
+  read_time_minutes: 2
+  tags:
+  - norias
+  - carpentry
+  - orontes
+  - tentative_list
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO Tentative List (Norias of Hama, 1999); ICH 2027 irrigation nomination
+- id: story_hama_02
+  governorate: Hama
+  region_cluster: central
+  category: heritage_landscape
+  title_ar: شارع الأعمدة والفسيفساء في أفاميا القديمة
+  title_en: Apamea's Grand Colonnade and Mosaics
+  contextual_header_ar: أفق سهل الغاب وآثار العصر الروماني
+  contextual_header_en: Al-Ghab Plain Horizons & Roman Ruins
+  story_ar: يطل موقع أفاميا الأثري على سهل الغاب الخصيب من فوق هضبة مرتفعة، ويُعرف بشارعه المعمد الطويل الذي اصطفت أعمدته الملتفة كالحبال لقرون طويلة. كما كشفت التنقيبات فيه عن فسيفساء نادرة تصوّر مشاهد الصيد والموسيقى والنواعير القديمة.
+  story_en: Overlooking the fertile Al-Ghab plain from a broad ridge, ancient Apamea (Afamia) is celebrated for its monumental colonnaded avenue lined with distinctive spiral-fluted columns. Excavated mosaics from the site depict hunting scenes, musicians, and early waterwheels.
+  read_time_minutes: 2
+  tags:
+  - apamea
+  - mosaics
+  - tentative_list
+  - hama
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Apamea, 1999)
+- id: story_hama_03
+  governorate: Hama
+  region_cluster: central
+  category: culinary_tradition
+  title_ar: حلاوة الجبن والشمّيسة الحموية
+  title_en: 'Hama''s Culinary Pride: Fresh Cream and River Breezes'
+  contextual_header_ar: جلسات المساء قرب بساتين العاصي
+  contextual_header_en: Evening Tables Beside Orontes Gardens
+  story_ar: تحمل مائدة حماة طابعاً يوازن بين الدسمة الخفيفة والعطور الزهرية، وتبرز فيها أطباق مثل الكبة المشوية وحلاوة الجبن بالقشطة البلدية والمهلبية المطيّبة بالمسكة، وغالباً ما تُقدَّم في أمسيات الصيف الهادئة قرب صوت الماء المتدفق.
+  story_en: Hama's table balances gentle richness with floral aromatics, showcasing dishes like grilled kibbeh, sweet cheese rolls with fresh clotted cream, and mastic-scented milk puddings—traditionally enjoyed on mild summer evenings beside the sound of flowing Orontes water.
+  read_time_minutes: 1
+  tags:
+  - food_heritage
+  - hama
+  - orontes
+  - central
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria culinary archive; current venue hours require field check
+- id: story_latakia_01
+  governorate: Latakia
+  region_cluster: coastal
+  category: historical_anecdote
+  title_ar: الرقيم الصغير في أوغاريت الذي علّم العالم الكتابة
+  title_en: The Tiny Clay Tablet of Ugarit That Changed Writing
+  contextual_header_ar: رأس شمرا — فجر الأبجدية الصوتية
+  contextual_header_en: Ras Shamra — Dawn of the Phonetic Alphabet
+  story_ar: في القرن الرابع عشر قبل الميلاد، طوّر كتّاب مملكة أوغاريت الساحلية في رأس شمرا أبجدية مسمارية من نحو ثلاثين حرفاً صوتياً نُقشت على ألواح طينية صغيرة. يُعد هذا الابتكار من أقدم النظم الأبجدية المعروفة في تاريخ البشرية، وتُحفظ أوغاريت اليوم على القائمة المؤقتة لليونسكو.
+  story_en: In the 14th century BCE, scribes at coastal Ugarit (Tell Shamra) developed a cuneiform abjad of roughly thirty phonetic letters pressed onto palm-sized clay tablets. Among humanity's earliest known alphabets, Ugarit stands today on Syria's UNESCO Tentative List.
+  read_time_minutes: 2
+  tags:
+  - ugarit
+  - alphabet
+  - history
+  - tentative_list
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Ugarit, 1999)
+- id: story_latakia_02
+  governorate: Latakia
+  region_cluster: coastal
+  category: culinary_tradition
+  title_ar: ثقافة المتّة الساحلية بين البحر والجبل
+  title_en: The Coastal Mate Ritual Between Sea and Pine Forest
+  contextual_header_ar: جلسة المَصافاة والمشاركة اليومية
+  contextual_header_en: A Daily Ritual of Sharing and Pause
+  story_ar: في قرى الساحل واللاذقية وطرطوس، تحوّلت المتّة القادمة عبر المغتربين في أمريكا الجنوبية مطلع القرن العشرين إلى طقس اجتماعي أصيل. لا تُشرب وحدها على عجل، بل تُمرَّر الكأس الفضية والقرعة ببطء بين الأصدقاء في الشرفات المطلة على البحر أو تحت أشجار الزيتون.
+  story_en: Introduced by returning emigrants from South America in the early 20th century, yerba mate became a deeply rooted coastal ritual across Latakia and Tartus. Rather than a hurried drink, it marks a slow, shared pause on sunlit balconies overlooking the sea or olive groves.
+  read_time_minutes: 2
+  tags:
+  - mate
+  - coastal
+  - social_ritual
+  - latakia
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria coastal living heritage notes
+- id: story_latakia_03
+  governorate: Latakia
+  region_cluster: coastal
+  category: heritage_landscape
+  title_ar: أشجار الصنوبر الحلبي وغابات كسب وفرنلق
+  title_en: Pine Canopies of Kassab and Fronloq Forests
+  contextual_header_ar: التقاء خضرة الجبل بزرقة المتوسط
+  contextual_header_en: Where Mountain Green Meets Mediterranean Blue
+  story_ar: ترتفع جبال الساحل السوري خلف مدينة اللاذقية فتتشكل مناخات مصغرة تنمو فيها غابات الصنوبر والسنديان والغار. وفي قرى مثل كسب، ينسج الهواء الجبلي العليل مع رائحة البحر تجربة طبيعية تجمع بين التنزه الهادئ وتقاليد الحفاظ على البساتين المدرّجة.
+  story_en: Coastal mountains rise swiftly behind Latakia, creating lush microclimates carpeted in pine, oak, and wild laurel. Around villages such as Kassab, cool highland air mingles with the scent of the sea, inviting quiet forest walks past stone-walled fruit terraces.
+  read_time_minutes: 2
+  tags:
+  - kassab
+  - nature
+  - forest
+  - latakia
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria nature & trails archive; seasonal trail access needs field check
+- id: story_tartus_01
+  governorate: Tartus
+  region_cluster: coastal
+  category: craftsmanship
+  title_ar: صناعة السفن الخشبية على شواطئ جزيرة أرواد
+  title_en: Wooden Boatbuilding on the Shores of Arwad Island
+  contextual_header_ar: تراث الملاحة المتوارث أباً عن جد
+  contextual_header_en: Maritime Craft Passed Through Generations
+  story_ar: تتبع جزيرة أرواد محافظة طرطوس وتحتفظ بورش تقليدية لبناء القوارب والسفن الخشبية دون مخططات ورقية حديثة، إذ يعتمد البنّاؤون على الخبرة البصرية وأخشاب الصنوبر والتوت والبلوط المنحنية طبيعياً. أدرجت سوريا هذا الملف ضمن ترشيحاتها القادمة لليونسكو لعام 2027.
+  story_en: Administratively part of Tartus Governorate, Arwad Island preserves traditional boatyards where craftsmen construct wooden fishing and cargo vessels largely by eye, selecting naturally curved pine, mulberry, and oak timbers. This heritage is nominated for UNESCO's 2027 ICH cycle.
+  read_time_minutes: 2
+  tags:
+  - arwad
+  - boatbuilding
+  - tartus
+  - unesco_ich_nomination
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO ICH (2027 nomination); UNESCO Tentative List (Arwad Island, 1999)
+- id: story_tartus_02
+  governorate: Tartus
+  region_cluster: coastal
+  category: heritage_landscape
+  title_ar: الأزقة الملاحية الضيقة في أرواد الخالية من السيارات
+  title_en: Car-Free Maritime Lanes of Arwad
+  contextual_header_ar: جزيرة البحر الصغيرة بقلب طرطوس
+  contextual_header_en: Syria's Compact Island Quarter
+  story_ar: تمنح قلة المساحة وغياب السيارات جزيرة أرواد إيقاعاً هادئاً يختلف عن المدن البرية؛ إذ تنساب خطوات السكان والزوار بين بيوت حجرية ملتصقة ومقاهٍ مطلة على المرفأ حيث تُجفَّف شباك الصيد وتُرتَّب القوارب الصغيرة كل صباح.
+  story_en: Compact and car-free, Arwad moves to a quieter coastal rhythm than mainland cities. Footsteps wind past tightly clustered stone homes toward harborfront cafés, where fishermen mend nets and ready wooden skiffs each morning.
+  read_time_minutes: 2
+  tags:
+  - arwad
+  - island
+  - tartus
+  - coastal
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Island of Arwad, 1999)
+- id: story_tartus_03
+  governorate: Tartus
+  region_cluster: coastal
+  category: culinary_tradition
+  title_ar: زيت الزيتون البكر والمربيات الريفية في جبال طرطوس
+  title_en: First-Press Olive Oil and Village Preserves in Tartus
+  contextual_header_ar: مواسم القطاف على المدرجات الساحلية
+  contextual_header_en: Autumn Harvest Along Coastal Terraces
+  story_ar: تمتد بساتين الزيتون في ريف طرطوس على مدرجات جبلية تتنفس رطوبة البحر، ويحوّل أهل القرى موسم القطاف الخريفي إلى تعاون عائلي يُتبع بعصر الزيت البكر وإعداد الزيتون المكبوس ومربيات التين والجوز واليقطين.
+  story_en: Olive groves cascade across sea-misted terraces in the Tartus highlands. Each autumn, families gather for the harvest—pressing green oil and preparing cured olives alongside small-batch preserves of fig, walnut, and pumpkin.
+  read_time_minutes: 1
+  tags:
+  - olive_oil
+  - harvest
+  - tartus
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria rural culinary archive; seasonal mill visits require field check
+- id: story_idlib_01
+  governorate: Idlib
+  region_cluster: aleppine
+  category: historical_anecdote
+  title_ar: 'المكتبة الملكية في إيبلا: آلاف الألواح الطينية'
+  title_en: 'The Royal Archives of Ebla: Thousands of Clay Tablets'
+  contextual_header_ar: تل مرديخ — ذاكرة الألف الثالث قبل الميلاد
+  contextual_header_en: Tell Mardikh — Memory of the 3rd Millennium BCE
+  story_ar: اكتُشف في موقع إيبلا الأثري (تل مرديخ) بريف إدلب أرشيف ملكي ضخم يضم آلاف الألواح الطينية المسمارية العائدة إلى الألف الثالث قبل الميلاد، توثق العقود التجارية والرسائل الدبلوماسية وأسماء الحرف والمنسوجات وقوائم الطعام في واحدة من أقدم حواضر الشام.
+  story_en: Excavations at Ebla (Tell Mardikh) in Idlib uncovered a monumental royal archive containing thousands of cuneiform clay tablets from the third millennium BCE. They record trade treaties, textile lists, and daily commerce from one of the Levant's earliest urban civilizations.
+  read_time_minutes: 2
+  tags:
+  - ebla
+  - archaeology
+  - idlib
+  - tentative_list
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Ebla / Tell Mardikh, 1999)
+- id: story_idlib_02
+  governorate: Idlib
+  region_cluster: aleppine
+  category: heritage_landscape
+  title_ar: 'القرى القديمة في شمال سوريا: حياة الريف البيزنطي'
+  title_en: 'Ancient Villages of Northern Syria: Rural Stone Heritage'
+  contextual_header_ar: بيوت الحجر ومعاصر الزيتون القديمة
+  contextual_header_en: Limestone Villages & Ancient Olive Presses
+  story_ar: تنتشر عشرات القرى الحجرية المتروكة بين هضاب إدلب وريف حلب، وكانت تشكل في العصور القديمة المتأخرة والعصر البيزنطي مجتمعات زراعية مزدهرة تعتمد على الزيتون والكروم. تُعد هذه «المدن المنسية» شاهداً فريداً على العمارة الريفية وأدرجتها اليونسكو على قائمة التراث العالمي عام 2011.
+  story_en: Dozens of remarkably preserved limestone villages dot the hills of Idlib and western Aleppo, reflecting thriving Late Antique rural communities built around olive oil and viticulture. Inscribed on UNESCO's World Heritage List in 2011, they capture everyday stone architecture across centuries.
+  read_time_minutes: 2
+  tags:
+  - dead_cities
+  - unesco_whs
+  - idlib
+  - architecture
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  source_attribution: UNESCO World Heritage Centre (C 1348, inscribed 2011; In Danger 2013)
+- id: story_idlib_03
+  governorate: Idlib
+  region_cluster: aleppine
+  category: culinary_tradition
+  title_ar: مواسم الزيتون والشعيبيات في ريف إدلب
+  title_en: Olive Harvest Traditions and Layered Pastries of Idlib
+  contextual_header_ar: نكهة السمن البلدي والفستق والزيت الأخضر
+  contextual_header_en: Fresh Olive Oil, Pistachio, and Crisp Pastry
+  story_ar: يرتبط ريف إدلب بذاكرة زراعية غنية تتصدرها أشجار الزيتون والتين والفستق الحلبي، وتحتفظ بلداته بوصفات حلويات شهيرة مثل الشعيبيات المحشوة بالقشطة أو الجوز، والتي تُخبز في أفران حجرية حتى تكتسب طبقاتها قرمشة ذهبية رقيقة.
+  story_en: Idlib's countryside carries a deep agricultural heritage anchored in olive groves, figs, and pistachios. Its towns are equally proud of crisp, multi-layered shuaibiyat pastries filled with cream or walnuts, baked until golden and lightly drizzled with fragrant syrup.
+  read_time_minutes: 1
+  tags:
+  - shuaibiyat
+  - olives
+  - idlib
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria culinary archive; current bakeries require field check
+- id: story_daraa_01
+  governorate: Daraa
+  region_cluster: southern
+  category: heritage_landscape
+  title_ar: صوت همسة واحدة في مدرج بصرى الشام البازلتي
+  title_en: A Single Whisper in Bosra al-Sham's Basalt Theatre
+  contextual_header_ar: التراث العالمي في سهل حوران
+  contextual_header_en: World Heritage in the Hauran Plain
+  story_ar: بُني مسرح بصرى الشام الروماني في القرن الثاني الميلادي من حجر البازلت الأسود المحلي، وظل محفوظاً عبر العصور داخل أسوار القلعة الأيوبية التي شُيدت حوله لاحقاً. وبفضل هندسته الدقيقة، يصل صوت الهمسة من منتصف المنصة إلى آخر صف من المدرجات.
+  story_en: Constructed in the 2nd century CE from local black basalt, the Roman theatre of Bosra al-Sham owes much of its extraordinary preservation to the Ayyubid citadel walls later built around it. Its precise acoustics carry a quiet whisper from stage center to the uppermost stone tier.
+  read_time_minutes: 2
+  tags:
+  - bosra
+  - roman_theatre
+  - unesco_whs
+  - daraa
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  source_attribution: UNESCO World Heritage Centre (C 22 Ancient City of Bosra, 1980)
+- id: story_daraa_02
+  governorate: Daraa
+  region_cluster: southern
+  category: culinary_tradition
+  title_ar: خبز الصاج والمنسف الحوراني في جلسات الكرم
+  title_en: Saj Bread and Haurani Mansaf in Gatherings of Generosity
+  contextual_header_ar: مطبخ سهل القمح والبادية الجنوبية
+  contextual_header_en: Cuisine of the Southern Wheat Plain
+  story_ar: يحتفي سهل حوران بقمحه الذهبي ومنتجات الألبان البلدية، فتغلب على موائد المناسبات أطباق المنسف الحوراني المطهو بلبن الجميد أو اللبن البلدي والبرغل الخشن مع خبز الصاج الرقيق الذي يُفرد على نار الحطب.
+  story_en: The Hauran plain celebrates its golden wheat and heritage dairy craft. Festive gatherings feature Haurani mansaf simmered in tangy fermented yogurt sauce over coarse bulgur or rice, accompanied by paper-thin saj flatbread baked over a domed iron griddle.
+  read_time_minutes: 2
+  tags:
+  - hauran
+  - mansaf
+  - food_heritage
+  - daraa
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria culinary archive
+- id: story_daraa_03
+  governorate: Daraa
+  region_cluster: southern
+  category: dialect_folklore
+  title_ar: دلال القهوة المرة وآداب الديوان في حوران
+  title_en: Brass Coffee Pots and Diwan Etiquette in Hauran
+  contextual_header_ar: تقاليد المجالس الجنوبية في الترحيب
+  contextual_header_en: Southern Hospitality & Coffee Rituals
+  story_ar: 'في مضافات حوران ودرعا، تُقدَّم القهوة العربية المرة بالهيل من دلال نحاسية على ثلاثة فناجين رمزية: أولها للضيف، وثانيها للكيف، وثالثها للأصالة. ولهزّ الفنجان بلطف لغة مهذبة تعني الاكتفاء مع الشكر، مما يعكس دقة آداب المجالس التقليدية.'
+  story_en: In traditional Haurani guesthouses, cardamom-scented Arabic coffee is poured from brass pots in small, deliberate measures. Gently tilting the empty cup signals satisfied thanks—a quiet etiquette reflecting centuries of communal hospitality and respect.
+  read_time_minutes: 1
+  tags:
+  - coffee_ritual
+  - hospitality
+  - hauran
+  - daraa
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria intangible social customs archive
+- id: story_suwayda_01
+  governorate: As-Suwayda
+  region_cluster: southern
+  category: heritage_landscape
+  title_ar: لوحات الفسيفساء الرومانية في شهبا (فيليبوبوليس)
+  title_en: Roman Mosaics of Shahba (Philippopolis)
+  contextual_header_ar: ألوان الحجر الطبيعي في جبل العرب
+  contextual_header_en: Natural Stone Colors in Jabal al-Arab
+  story_ar: تحتضن مدينة شهبا في محافظة السويداء متحفاً شهيراً للفسيفساء أُقيم فوق أنقاض دارة رومانية من القرن الثالث الميلادي. وتحافظ لوحاته المصنوعة من حجارة ملونة طبيعية على تفاصيل دقيقة لمشاهد أسطورية وزراعية تعكس براعة الحرفيين القدماء في المنطقة.
+  story_en: Shahba in As-Suwayda Governorate houses a celebrated mosaic museum built directly over a 3rd-century Roman residence. Its floors, assembled from naturally colored local stone tesserae, retain remarkable detail depicting classical myths and seasonal motifs.
+  read_time_minutes: 2
+  tags:
+  - shahba
+  - mosaics
+  - suwayda
+  - heritage
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria heritage & museum reference
+- id: story_suwayda_02
+  governorate: As-Suwayda
+  region_cluster: southern
+  category: culinary_tradition
+  title_ar: عنب الجبل ودبس العنب وتقاليد القطاف
+  title_en: Mountain Vineyards and Grape Molasses in As-Suwayda
+  contextual_header_ar: خصوبة التربة البركانية السوداء
+  contextual_header_en: Fertility of Volcanic Basalt Soil
+  story_ar: تمنح التربة البركانية الغنية بالمعادن والمرتفعات الباردة كروم العنب في السويداء نكهة مميزة. وفي نهاية الصيف تُعصر عناقيد العنب وتُغلى ببطء لتحضير دبس العنب الكثيف والملبن المحشو بالجوز ليكونا جزءاً من مؤونة الشتاء.
+  story_en: Mineral-rich volcanic soil and crisp mountain elevation give As-Suwayda's vineyards a distinctive character. By late summer, harvested grapes are pressed and slowly simmered into dark grape molasses and walnut-filled malban ribbons for the winter pantry.
+  read_time_minutes: 2
+  tags:
+  - vineyards
+  - grape_molasses
+  - suwayda
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria seasonal agricultural heritage archive
+- id: story_suwayda_03
+  governorate: As-Suwayda
+  region_cluster: southern
+  category: dialect_folklore
+  title_ar: الشعر الشعبي النبطي وإيقاع الربابة في السهرات
+  title_en: Oral Poetry and the Rababa in Mountain Evenings
+  contextual_header_ar: فن الكلام الموزون والذاكرة الجمعية
+  contextual_header_en: Spoken Verse & Collective Memory
+  story_ar: تحفظ مجالس جبل العرب تقاليد الشعر الشعبي والميجانا والعتابا إلى جانب أنغام الربابة ذات الوتر الواحد، التي تروي قصص الطبيعة والحنين والكرم. وقد رشّحت سوريا فن الشعر النبطي العربي لقائمة اليونسكو للتراث الثقافي غير المادي لعام 2027.
+  story_en: Evening gatherings in Jabal al-Arab preserve oral folk poetry—ataba, mijana, and Nabati verse—often accompanied by the bowed single-string rababa celebrating nature, longing, and generosity. Nabati Arabic poetry is part of Syria's 2027 UNESCO ICH nomination slate.
+  read_time_minutes: 2
+  tags:
+  - poetry
+  - rababa
+  - unesco_ich_nomination
+  - suwayda
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (2027 Nabati Arabic poetry nomination)
+- id: story_quneitra_01
+  governorate: Quneitra
+  region_cluster: southern
+  category: heritage_landscape
+  title_ar: غابات السنديان والملول في جباتا الخشب
+  title_en: Oak and Holm Woodlands of Jubata al-Khashab
+  contextual_header_ar: محمية بيئية في أعالي الجنوب
+  contextual_header_en: A Highland Woodland Reserve
+  story_ar: تتميز محمية جباتا الخشب في القنيطرة بتنوع أشجارها الحرجية من السنديان والملول والبطم، وتشكل ملاذاً هادئاً للطيور المحلية ومساحات تنزه موسمية تبرز جمال الطبيعة الجبلية في جنوب غرب سوريا.
+  story_en: The Jubata al-Khashab woodland in Quneitra stands out for its mature oak and pistachio canopy, offering a cool highland refuge for native birds and seasonal walks through southwestern Syria's terraced landscape.
+  read_time_minutes: 2
+  tags:
+  - jubata_al_khashab
+  - nature
+  - oak_forest
+  - quneitra
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria nature archive (access requires field verification)
+- id: story_quneitra_02
+  governorate: Quneitra
+  region_cluster: southern
+  category: culinary_tradition
+  title_ar: تفاح المرتفعات والعسل البري في الريف الغربي
+  title_en: Highland Apples and Wild Blossom Honey
+  contextual_header_ar: نكهات المواسم الباردة والينابيع
+  contextual_header_en: Flavors of Cool Elevation and Springs
+  story_ar: يسهم اعتدال الصيف وبرودة الشتاء في المرتفعات القريبة من القنيطرة في نضوج أصناف عطرة من التفاح والكرز، إلى جانب إنتاج العسل البري من مراعي الزعتر والقصعين التي تزهر في الربيع.
+  story_en: Mild summers and crisp winters in the highlands around Quneitra yield aromatic apples and cherries, alongside wildflower honey harvested by local beekeepers from spring blooms of wild thyme and sage.
+  read_time_minutes: 1
+  tags:
+  - apples
+  - honey
+  - quneitra
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria rural culinary notes
+- id: story_quneitra_03
+  governorate: Quneitra
+  region_cluster: southern
+  category: dialect_folklore
+  title_ar: تنوع الحكايات الزراعية حول ينابيع الهضبة
+  title_en: Farming Lore Around the Highland Springs
+  contextual_header_ar: تراث شفهي يجمع البيئة والزراعة
+  contextual_header_en: Oral Lore Connecting Water and Farming
+  story_ar: تحمل الأمثال الشعبية المتوارثة في قرى الهضبة حكماً مرتبطة بمواعيد المطر ونسيم الفجر وحراسة الكروم، وتعكس صلة وثيقة بين الناس والموارد المائية العذبة وتقاسم العمل الزراعي في مواسم الجني.
+  story_en: Proverbs passed down across highland villages capture observations on seasonal rain, dawn winds, and orchard care—reflecting a close bond between communities, freshwater springs, and cooperative harvest traditions.
+  read_time_minutes: 1
+  tags:
+  - folklore
+  - agriculture
+  - quneitra
+  - springs
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria intangible heritage notes
+- id: story_deir_ez_zor_01
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  category: historical_anecdote
+  title_ar: 'ماري ودورة أوروبوس: مدن الفرات التجارية'
+  title_en: 'Mari and Dura-Europos: Caravan Cities of the Euphrates'
+  contextual_header_ar: قائمة اليونسكو المؤقتة لوادي الفرات
+  contextual_header_en: UNESCO Tentative List — Euphrates Valley
+  story_ar: كشفت حفريات مملكة ماري (تل حريري) على ضفاف الفرات عن قصور طينية متقنة وآلاف الألواح التي تحكي عن طرق التجارة والقوافل والموسيقى في الألف الثاني قبل الميلاد، بينما عُرفت دورة أوروبوس المجاورة بتعدد ثقافاتها ومعابدها وأسواقها. وكلاهما مدرج على القائمة المؤقتة لليونسكو.
+  story_en: On the Euphrates banks, excavations at Mari (Tell Hariri) unearthed mudbrick palaces and thousands of tablets chronicling caravan trade and diplomacy in the 2nd millennium BCE, while nearby Dura-Europos stood out for its diverse markets and sanctuaries. Both remain on Syria's UNESCO Tentative List.
+  read_time_minutes: 2
+  tags:
+  - mari
+  - dura_europos
+  - deir_ez_zor
+  - tentative_list
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Mari 1999; Dura-Europos 1999; combined 2011)
+- id: story_deir_ez_zor_02
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  category: craftsmanship
+  title_ar: السعفيات وضفر جريد النخل في ضفاف الفرات
+  title_en: 'Al-Saafiyat: Palm-Frond Weaving Along the Euphrates'
+  contextual_header_ar: حرفة بيئية تراثية — اليونسكو 2026
+  contextual_header_en: Sustainable Living Craft — UNESCO 2026
+  story_ar: تُستخدم سعف النخيل والألياف النباتية في حوض الفرات لضفر السلال وأطباق التقديم والحصائر الملوّنة بمهارة يدوية متوارثة. وقد أُدرجت حرفة السعفيات والألياف النباتية عام 2026 على القائمة التمثيلية للتراث الثقافي غير المادي لليونسكو كملف عربي مشترك تشارك فيه سوريا.
+  story_en: Along the Euphrates, palm fronds and plant fibers are braided into patterned baskets, serving trays, and woven mats. Al Saafiyat and plant-fiber crafts were inscribed in 2026 on UNESCO's Representative List of Intangible Cultural Heritage as a shared regional tradition including Syria.
+  read_time_minutes: 2
+  tags:
+  - saafiyat
+  - unesco_ich
+  - deir_ez_zor
+  - craft
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Al Saafiyat and plant fibers, 2026 RL)
+- id: story_deir_ez_zor_03
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  category: culinary_tradition
+  title_ar: ثريد الفرات والعباءة (البشت) في تقاليد الضيافة
+  title_en: Euphrates Tharid and the Bisht in Eastern Hospitality
+  contextual_header_ar: نكهة الخبز المغموس وأصالة الزي التراثي
+  contextual_header_en: Shared Table and Woven Mantle Traditions
+  story_ar: تتميز مائدة دير الزور بأطباق دافئة مثل الثريد والكليجة بالتمر والهيل والأسماك النهرية المشوية، فيما يرمز ارتداء العباءة الرجالية التقليدية (البشت) — التي أُدرجت على القائمة التمثيلية لليونسكو عام 2025 — إلى الوقار والمناسبات الاحتفالية والضيافة.
+  story_en: Euphrates hospitality pairs comforting dishes like tharid, date-filled kleicha, and grilled river fish with enduring dress traditions. The finely woven men's bisht (abaa)—inscribed on UNESCO's Representative List in 2025—symbolizes honor, celebration, and warm welcome.
+  read_time_minutes: 2
+  tags:
+  - bisht
+  - unesco_ich
+  - deir_ez_zor
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Bisht men's Abaa, 2025 RL)
+- id: story_raqqa_01
+  governorate: Raqqa
+  region_cluster: eastern
+  category: historical_anecdote
+  title_ar: باب بغداد وتخطيط الرافقة العباسية على شكل حدوة حصان
+  title_en: Bab Baghdad and the Horseshoe Plan of Abbasid Al-Rafiqa
+  contextual_header_ar: عمارة الآجر الطيني في العصر العباسي
+  contextual_header_en: Abbasid Mudbrick Architecture
+  story_ar: بُنيت مدينة الرافقة بجوار الرقة القديمة في القرن الثامن الميلادي بتخطيط نصف دائري يحاكي حدوة الحصان وأسوار مزدوجة من الآجر. ولا يزال باب بغداد بقوسه المحاريب المتناظرة وزخارفه الآجرية رمزاً معمارياً للمدينة المدرجة على القائمة المؤقتة لليونسكو.
+  story_en: Founded beside older Raqqa in the 8th century CE, Al-Rafiqa featured a distinctive horseshoe-shaped plan enclosed by double mudbrick walls. Its surviving Bab Baghdad gate, framed with rhythmic brick niches and arches, anchors the site on Syria's UNESCO Tentative List.
+  read_time_minutes: 2
+  tags:
+  - bab_baghdad
+  - al_rafiqa
+  - raqqa
+  - tentative_list
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Raqqa-Rafiqa, 1999)
+- id: story_raqqa_02
+  governorate: Raqqa
+  region_cluster: eastern
+  category: craftsmanship
+  title_ar: الخزف الرقّي ذو البريق الفيروزي
+  title_en: Turquoise-Glazed Raqqa Pottery Traditions
+  contextual_header_ar: تراث الألوان المعدنية على الفخار
+  contextual_header_en: Mineral Glazes on Classic Earthenware
+  story_ar: اشتُهرت الرقة في العصور الإسلامية الوسطى بإنتاج الخزف المزجج بألوان الفيروز والكوبالت واللون الأسود المرسوم تحت الطلاء الشفاف، وزُيِّنت أطباقه بالخط الكوفي والنباتات المتشابكة. ولا تزال هذه الألوان تلهم أعمال الفخار اليدوي في المنطقة حتى اليوم.
+  story_en: Medieval Raqqa won acclaim across the region for lustrous earthenware glazed in deep turquoise and cobalt beneath clear glass-like finishes, painted with rhythmic botanical scrolls and calligraphy. Those signature hues continue to inspire handmade pottery traditions today.
+  read_time_minutes: 2
+  tags:
+  - pottery
+  - ceramics
+  - raqqa
+  - unesco_ich_nomination
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (2027 Handmade Pottery nomination); museum archive context
+- id: story_raqqa_03
+  governorate: Raqqa
+  region_cluster: eastern
+  category: dialect_folklore
+  title_ar: الأغاني الفراتية والمواويل على ضفاف النهر
+  title_en: Euphrates Songs and Mawaweel by the Riverbanks
+  contextual_header_ar: إيقاع النهر في الغناء الشرقي
+  contextual_header_en: The River's Cadence in Eastern Song
+  story_ar: تعكس أغاني الرقة والفرات اتساع السهل وبطء جريان الماء، فتجمع بين الموال المرتجل الذي يتدفق بشجن دافئ وبين الإيقاعات الشعبية الراقصة في حفلات الحصاد والأعراس العائلية.
+  story_en: Songs along the Euphrates mirror the wide plains and steady river current, pairing soulful improvised mawaweel with lively rhythmic refrains sung during harvest evenings and family weddings.
+  read_time_minutes: 1
+  tags:
+  - music
+  - mawal
+  - euphrates
+  - raqqa
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria musical & oral heritage notes
+- id: story_hasakah_01
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  category: historical_anecdote
+  title_ar: 'التلال الأثرية في الجزيرة: تل حلف وتل براك'
+  title_en: 'Ancient Tells of the Jazira: Tell Halaf and Tell Brak'
+  contextual_header_ar: طبقات الحضارة في شمال شرق سوريا
+  contextual_header_en: Layers of Civilization in Northeastern Syria
+  story_ar: ترتفع في سهول الحسكة والجزيرة تلال أثرية عريقة مثل تل حلف وتل براك وتل موزان، حفظت عبر آلاف السنين بقايا منحوتات البازلت والفخار الملون والأختام الأسطوانية التي تؤرخ لولادة أقدم المجتمعات الزراعية والمدينية في الهلال الخصيب.
+  story_en: Across Al-Hasakah's broad plains rise ancient tells—including Tell Halaf, Tell Brak, and Tell Mozan—preserving basalt reliefs, painted pottery, and cylinder seals that illuminate the earliest farming villages and urban centers of the Fertile Crescent.
+  read_time_minutes: 2
+  tags:
+  - tell_halaf
+  - tell_brak
+  - hasakah
+  - archaeology
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria archaeological & open heritage archives
+- id: story_hasakah_02
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  category: culinary_tradition
+  title_ar: خبز التنور وتراث القمح في سلة غذاء الجزيرة
+  title_en: Tannour Flatbread and the Grain Heritage of the Jazira
+  contextual_header_ar: طقوس الخبز اليومي في القرى الشرقية
+  contextual_header_en: Daily Bread Rituals of Eastern Villages
+  story_ar: تُعد سهول الجزيرة المصدر الأبرز للقمح في سوريا، ويتجلى ذلك في حضور خبز التنور الطازج المخبوز على جدران فرن الطين الدائري. وفي القرى الريفية يُتقن الأهل خلط القمح البلدي والماء وقليل من الملح ليخرج الرغيف برائحة دافئة لا تُنسى.
+  story_en: As Syria's historic breadbasket, the Jazira celebrates wheat through daily tannour baking. Round clay ovens lined with glowing embers crisp hand-slapped loaves of local flour, water, and salt—an aroma woven into mornings across Al-Hasakah's villages.
+  read_time_minutes: 2
+  tags:
+  - tannour
+  - wheat
+  - hasakah
+  - food_heritage
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: SAWWAH-Syria culinary heritage notes
+- id: story_hasakah_03
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  category: living_heritage
+  title_ar: الكحل العربي والألعاب الشعبية اللوحية في مجالس الجزيرة
+  title_en: Arabic Kohl and Traditional Board Games of the Jazira
+  contextual_header_ar: تقاليد الزينة والتآلف الاجتماعي
+  contextual_header_en: Shared Adornment & Social Pastimes
+  story_ar: تحتفظ مجالس الحسكة والجزيرة بعادات اجتماعية مشتركة تشمل إعداد الكحل العربي الطبيعي (المدرج على القائمة التمثيلية لليونسكو عام 2025) وممارسة الألعاب اللوحية الذهنية التقليدية مثل السيجا والمنقلة والداما، والتي تجمع الأجيال في أمسيات السمر الهادئة.
+  story_en: Gatherings across Al-Hasakah preserve shared social traditions ranging from the preparation of natural Arabic kohl—inscribed on UNESCO's Representative List in 2025—to classic strategy board games like Al-Sija, Al-Minqala, and Ad-Dama that unite generations on quiet evenings.
+  read_time_minutes: 2
+  tags:
+  - arabic_kohl
+  - unesco_ich
+  - board_games
+  - hasakah
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-12-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH (Arabic Kohl 2025 RL; traditional board games 2027 nomination)

@@ -2613,6 +2613,257 @@ def build_offline_sqlite_db(
             );
 
             CREATE INDEX idx_events_gov ON cultural_events(governorate_id);
+
+            CREATE TABLE historic_hammams (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                era_founded TEXT,
+                unesco_status TEXT,
+                conservation_access_status TEXT,
+                gender_schedule_note_ar TEXT,
+                gender_schedule_note_en TEXT,
+                etiquette_ar TEXT,
+                etiquette_en TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                summary_ar TEXT,
+                summary_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_hammams_gov ON historic_hammams(governorate_id);
+
+            CREATE TABLE pullman_terminals (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                terminal_type TEXT,
+                corridors_served_json TEXT,
+                dialect_aliases_json TEXT,
+                operating_window TEXT,
+                fare_status TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                notes TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_terminals_gov ON pullman_terminals(governorate_id);
+
+            CREATE TABLE museums (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                museum_type TEXT,
+                conservation_access_status TEXT,
+                unesco_status TEXT,
+                access_note_ar TEXT,
+                access_note_en TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_museums_gov ON museums(governorate_id);
+
+            CREATE TABLE artisan_crafts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                craft_category TEXT,
+                archetype_type TEXT,
+                unesco_ich_ref TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_crafts_gov ON artisan_crafts(governorate_id);
+
+            CREATE TABLE souqs_and_khans (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                archetype TEXT,
+                era_founded TEXT,
+                unesco_status TEXT,
+                conservation_access_status TEXT,
+                traditional_goods_json TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_souqs_gov ON souqs_and_khans(governorate_id);
+
+            CREATE TABLE archaeological_sites (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                archetype TEXT,
+                era_period TEXT,
+                unesco_status TEXT,
+                conservation_access_status TEXT,
+                safety_advisory TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_arch_gov ON archaeological_sites(governorate_id);
+
+            CREATE TABLE governorate_icons (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                signature_icon_ar TEXT NOT NULL,
+                signature_icon_en TEXT NOT NULL,
+                icon_key TEXT,
+                motto_tagline_ar TEXT,
+                motto_tagline_en TEXT,
+                landmark_anchor_id TEXT,
+                lat REAL,
+                lon REAL,
+                palette_hint_hex TEXT,
+                unesco_status TEXT,
+                disambiguation_note_ar TEXT,
+                disambiguation_note_en TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT
+            );
+
+            CREATE INDEX idx_gov_icons_gov ON governorate_icons(governorate_id);
+
+            CREATE TABLE editorial_stories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                category TEXT,
+                title_ar TEXT NOT NULL,
+                title_en TEXT NOT NULL,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                story_ar TEXT,
+                story_en TEXT,
+                read_time_minutes INTEGER,
+                tags_json TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_stories_gov ON editorial_stories(governorate_id);
+
+            CREATE TABLE walking_tours (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                unesco_status TEXT,
+                duration_hours REAL,
+                distance_km REAL,
+                difficulty TEXT,
+                safety_advisory_ar TEXT,
+                safety_advisory_en TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                stops_json TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_wtours_gov ON walking_tours(governorate_id);
+
+            CREATE TABLE multi_day_itineraries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                title_ar TEXT NOT NULL,
+                title_en TEXT NOT NULL,
+                duration_days INTEGER,
+                pace TEXT,
+                theme TEXT,
+                region_clusters_json TEXT,
+                governorates_json TEXT,
+                best_season_months_json TEXT,
+                persona_tags_json TEXT,
+                budget_tier TEXT,
+                days_json TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE TABLE social_directory_v4 (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                platform TEXT NOT NULL,
+                handle TEXT,
+                org_name TEXT,
+                org_name_ar TEXT,
+                profile_url TEXT,
+                evidence_url TEXT,
+                governorate_id TEXT,
+                region_cluster TEXT,
+                trust_tier TEXT,
+                verdict TEXT,
+                editorial_status TEXT,
+                cohort TEXT,
+                cohort_secondary TEXT,
+                bias_warning_json TEXT,
+                review_flags_json TEXT,
+                media_policy TEXT
+            );
+
+            CREATE INDEX idx_soc4_gov ON social_directory_v4(governorate_id);
+            CREATE INDEX idx_soc4_cohort ON social_directory_v4(cohort);
+
+            CREATE TABLE crowd_overlays (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                dialect TEXT,
+                place_name_or_archetype TEXT NOT NULL,
+                archetype TEXT,
+                day_crowd_windows_json TEXT,
+                demographic_consensus_json TEXT,
+                sentiment_signal TEXT,
+                confidence TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_crowd_gov ON crowd_overlays(governorate_id);
+            CREATE INDEX idx_crowd_arch ON crowd_overlays(archetype);
             """
         )
 
@@ -3590,6 +3841,411 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 15. Insert Batch P3 (Folders 31-40) & Batch P4 (Folder 43) packs
+        ham_path = REPO_ROOT / "data" / "content" / "historic_hammams_v1.yaml"
+        if ham_path.exists():
+            hdata = _yaml.safe_load(ham_path.read_text(encoding="utf-8")) or {}
+            for r in hdata.get("historic_hammams", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO historic_hammams (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        era_founded, unesco_status, conservation_access_status,
+                        gender_schedule_note_ar, gender_schedule_note_en, etiquette_ar,
+                        etiquette_en, contextual_header_ar, contextual_header_en,
+                        summary_ar, summary_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("era_founded") or ""),
+                        str(r.get("unesco_status") or "none"),
+                        str(r.get("conservation_access_status") or ""),
+                        str(r.get("gender_schedule_note_ar") or ""),
+                        str(r.get("gender_schedule_note_en") or ""),
+                        str(r.get("etiquette_ar") or ""), str(r.get("etiquette_en") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("summary_ar") or ""), str(r.get("summary_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        pt_path = REPO_ROOT / "data" / "content" / "pullman_terminals_and_garages_v1.yaml"
+        if pt_path.exists():
+            ptdata = _yaml.safe_load(pt_path.read_text(encoding="utf-8")) or {}
+            for r in ptdata.get("terminals", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO pullman_terminals (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        terminal_type, corridors_served_json, dialect_aliases_json,
+                        operating_window, fare_status, contextual_header_ar,
+                        contextual_header_en, notes, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("terminal_type") or ""),
+                        json.dumps(r.get("corridors_served", []), ensure_ascii=False),
+                        json.dumps(r.get("dialect_aliases", []), ensure_ascii=False),
+                        str(r.get("operating_window") or ""),
+                        str(r.get("fare_status") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("notes") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        mus_path = REPO_ROOT / "data" / "content" / "museums_archetype_parity_v1.yaml"
+        if mus_path.exists():
+            msdata = _yaml.safe_load(mus_path.read_text(encoding="utf-8")) or {}
+            for r in msdata.get("museums", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO museums (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        museum_type, conservation_access_status, unesco_status,
+                        access_note_ar, access_note_en, contextual_header_ar,
+                        contextual_header_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("museum_type") or ""),
+                        str(r.get("conservation_access_status") or ""),
+                        str(r.get("unesco_status") or "none"),
+                        str(r.get("access_note_ar") or ""), str(r.get("access_note_en") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        crf_path = REPO_ROOT / "data" / "content" / "artisan_crafts_parity_v1.yaml"
+        if crf_path.exists():
+            crdata = _yaml.safe_load(crf_path.read_text(encoding="utf-8")) or {}
+            for r in crdata.get("artisan_crafts", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO artisan_crafts (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        craft_category, archetype_type, unesco_ich_ref,
+                        contextual_header_ar, contextual_header_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("craft_category") or ""),
+                        str(r.get("archetype_type") or ""),
+                        str(r.get("unesco_ich_ref") or "none"),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        crd_path = REPO_ROOT / "data" / "content" / "coastal_and_regional_dishes_v1.yaml"
+        if crd_path.exists():
+            cddata = _yaml.safe_load(crd_path.read_text(encoding="utf-8")) or {}
+            for r in cddata.get("dishes", []):
+                slug = str(r.get("id", ""))
+                if not slug:
+                    continue
+                dtags = r.get("dietary_tags") or []
+                veg = 1 if ("vegetarian" in dtags or "vegan" in dtags) else 0
+                urls = r.get("source_urls") or []
+                ing_ar = "، ".join(r.get("key_ingredients_ar") or [])
+                desc_ar = f"{r.get('serving_context_ar') or ''} — المكونات: {ing_ar}".strip(" —")
+                desc_en = str(r.get("serving_context_en") or r.get("contextual_header_en") or "")
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO dishes (
+                        slug, name_ar, name_en, region_cluster, category, vegetarian_friendly,
+                        description_ar, description_en, author_credit, source, source_url,
+                        license, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, 'CC-BY-4.0-Curated', ?);
+                    """,
+                    (
+                        slug, str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        str(r.get("region_cluster") or "national"),
+                        str(r.get("dish_category") or "dish"),
+                        veg, desc_ar, desc_en,
+                        str(r.get("source_attribution") or "SAWWAH Batch P3"),
+                        str(urls[0]) if urls else "",
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        sgp_path = REPO_ROOT / "data" / "content" / "stays_gap_parity_v1.yaml"
+        if sgp_path.exists():
+            spdata = _yaml.safe_load(sgp_path.read_text(encoding="utf-8")) or {}
+            for r in spdata.get("stays", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO stays_v2 (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        stay_type, budget_tier, power_24h_solar, hot_water_24h,
+                        pay_on_arrival_cash, car_alley_access, family_suitable, quiet_vs_night,
+                        booking_platform, booking_url, contextual_header_ar, contextual_header_en,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("stay_type", "stay")),
+                        str(r.get("budget_tier") or ""),
+                        None if r.get("power_24h_solar") is None else (1 if r.get("power_24h_solar") else 0),
+                        None if r.get("hot_water_24h") is None else (1 if r.get("hot_water_24h") else 0),
+                        None if r.get("pay_on_arrival_cash") is None else (1 if r.get("pay_on_arrival_cash") else 0),
+                        None if r.get("car_alley_access") is None else (1 if r.get("car_alley_access") else 0),
+                        None if r.get("family_suitable") is None else (1 if r.get("family_suitable") else 0),
+                        str(r.get("quiet_vs_night") or ""),
+                        str(r.get("booking_platform") or ""),
+                        str(r.get("booking_url") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        sk_path = REPO_ROOT / "data" / "content" / "souqs_and_khans_v1.yaml"
+        if sk_path.exists():
+            skdata = _yaml.safe_load(sk_path.read_text(encoding="utf-8")) or {}
+            for r in skdata.get("souqs_and_khans", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO souqs_and_khans (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        archetype, era_founded, unesco_status, conservation_access_status,
+                        traditional_goods_json, contextual_header_ar, contextual_header_en,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("archetype") or ""),
+                        str(r.get("era_founded") or ""),
+                        str(r.get("unesco_status") or "none"),
+                        str(r.get("conservation_access_status") or ""),
+                        json.dumps(r.get("traditional_goods", []), ensure_ascii=False),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        arch_path = REPO_ROOT / "data" / "content" / "citadels_castles_tells_v1.yaml"
+        if arch_path.exists():
+            ardata = _yaml.safe_load(arch_path.read_text(encoding="utf-8")) or {}
+            for r in ardata.get("archaeological_sites", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO archaeological_sites (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        archetype, era_period, unesco_status, conservation_access_status,
+                        safety_advisory, contextual_header_ar, contextual_header_en,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        r.get("lat"), r.get("lon"), str(r.get("archetype") or ""),
+                        str(r.get("era_period") or ""),
+                        str(r.get("unesco_status") or "none"),
+                        str(r.get("conservation_access_status") or ""),
+                        str(r.get("safety_uxo_border_advisory") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        gi_path = REPO_ROOT / "data" / "content" / "governorate_signature_icons_v1.yaml"
+        if gi_path.exists():
+            gidata = _yaml.safe_load(gi_path.read_text(encoding="utf-8")) or {}
+            for r in gidata.get("governorate_icons", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO governorate_icons (
+                        slug, governorate_id, region_cluster, signature_icon_ar,
+                        signature_icon_en, icon_key, motto_tagline_ar, motto_tagline_en,
+                        landmark_anchor_id, lat, lon, palette_hint_hex, unesco_status,
+                        disambiguation_note_ar, disambiguation_note_en,
+                        contextual_header_ar, contextual_header_en
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("signature_icon_ar", "")),
+                        str(r.get("signature_icon_en", "")),
+                        str(r.get("icon_key") or ""),
+                        str(r.get("motto_tagline_ar") or ""),
+                        str(r.get("motto_tagline_en") or ""),
+                        str(r.get("landmark_anchor_id") or ""),
+                        r.get("lat"), r.get("lon"),
+                        str(r.get("palette_hint_hex") or ""),
+                        str(r.get("unesco_status") or "none"),
+                        str(r.get("disambiguation_note_ar") or ""),
+                        str(r.get("disambiguation_note_en") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                    ),
+                )
+
+        es_path = REPO_ROOT / "data" / "content" / "editorial_stories_v1.yaml"
+        if es_path.exists():
+            esdata = _yaml.safe_load(es_path.read_text(encoding="utf-8")) or {}
+            for r in esdata.get("editorial_stories", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO editorial_stories (
+                        slug, governorate_id, region_cluster, category, title_ar, title_en,
+                        contextual_header_ar, contextual_header_en, story_ar, story_en,
+                        read_time_minutes, tags_json, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("category") or ""), str(r.get("title_ar", "")),
+                        str(r.get("title_en", "")),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("story_ar") or ""), str(r.get("story_en") or ""),
+                        r.get("read_time_minutes"),
+                        json.dumps(r.get("tags", []), ensure_ascii=False),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        wt_path = REPO_ROOT / "data" / "content" / "walking_tours_parity_v1.yaml"
+        if wt_path.exists():
+            wtdata = _yaml.safe_load(wt_path.read_text(encoding="utf-8")) or {}
+            for r in wtdata.get("walking_tours", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO walking_tours (
+                        slug, governorate_id, region_cluster, name_ar, name_en,
+                        unesco_status, duration_hours, distance_km, difficulty,
+                        safety_advisory_ar, safety_advisory_en, contextual_header_ar,
+                        contextual_header_en, stops_json, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")), str(r.get("name_en", "")),
+                        str(r.get("unesco_status") or "none"),
+                        r.get("duration_hours"), r.get("distance_km"),
+                        str(r.get("difficulty") or ""),
+                        str(r.get("safety_advisory_ar") or ""),
+                        str(r.get("safety_advisory_en") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        json.dumps(r.get("stops", []), ensure_ascii=False),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        itn_path = REPO_ROOT / "data" / "content" / "multi_day_itineraries_v1.yaml"
+        if itn_path.exists():
+            itndata = _yaml.safe_load(itn_path.read_text(encoding="utf-8")) or {}
+            for r in itndata.get("itineraries", []):
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO multi_day_itineraries (
+                        slug, title_ar, title_en, duration_days, pace, theme,
+                        region_clusters_json, governorates_json, best_season_months_json,
+                        persona_tags_json, budget_tier, days_json, contextual_header_ar,
+                        contextual_header_en, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), str(r.get("title_ar", "")),
+                        str(r.get("title_en", "")), r.get("duration_days"),
+                        str(r.get("pace") or ""), str(r.get("theme") or ""),
+                        json.dumps(r.get("region_clusters", []), ensure_ascii=False),
+                        json.dumps(r.get("governorates", []), ensure_ascii=False),
+                        json.dumps(r.get("best_season_months", []), ensure_ascii=False),
+                        json.dumps(r.get("persona_tags", []), ensure_ascii=False),
+                        str(r.get("budget_tier") or ""),
+                        json.dumps(r.get("days", []), ensure_ascii=False),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        soc4_path = REPO_ROOT / "data" / "registry" / "social_directory_v4_normalized.json"
+        if soc4_path.exists():
+            s4data = json.loads(soc4_path.read_text(encoding="utf-8"))
+            for r in s4data.get("records", []):
+                raw_g = str(r.get("governorate") or "")
+                gid = _gov_to_id.get(raw_g, raw_g.lower() if raw_g else "")
+                conn.execute(
+                    """
+                    INSERT INTO social_directory_v4 (
+                        platform, handle, org_name, org_name_ar, profile_url, evidence_url,
+                        governorate_id, region_cluster, trust_tier, verdict, editorial_status,
+                        cohort, cohort_secondary, bias_warning_json, review_flags_json, media_policy
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("platform") or ""), r.get("handle"),
+                        r.get("org_name"), r.get("org_name_ar"),
+                        r.get("profile_url"), r.get("evidence_url"),
+                        gid, str(r.get("region_cluster") or ""),
+                        str(r.get("trust_tier") or ""), str(r.get("verdict") or ""),
+                        str(r.get("editorial_status") or ""),
+                        str(r.get("cohort") or ""), str(r.get("cohort_secondary") or ""),
+                        json.dumps(r.get("bias_warning") or [], ensure_ascii=False),
+                        json.dumps(r.get("review_flags") or [], ensure_ascii=False),
+                        str(r.get("media_policy") or "link_only_no_rehost"),
+                    ),
+                )
+
+        crowd_path = REPO_ROOT / "data" / "registry" / "crowd_sentiment_overlays_v1_normalized.json"
+        if crowd_path.exists():
+            cwdata = json.loads(crowd_path.read_text(encoding="utf-8"))
+            for r in cwdata.get("records", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO crowd_overlays (
+                        slug, governorate_id, dialect, place_name_or_archetype, archetype,
+                        day_crowd_windows_json, demographic_consensus_json,
+                        sentiment_signal, confidence, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")), gid, str(r.get("dialect") or ""),
+                        str(r.get("place_name_or_archetype") or ""),
+                        str(r.get("archetype") or ""),
+                        json.dumps(r.get("day_crowd_windows") or [], ensure_ascii=False),
+                        json.dumps(r.get("demographic_consensus") or [], ensure_ascii=False),
+                        str(r.get("sentiment_signal") or ""),
+                        str(r.get("confidence") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.commit()
@@ -3618,6 +4274,18 @@ def build_offline_sqlite_db(
             "nature_trails",
             "activities",
             "cultural_events",
+            "historic_hammams",
+            "pullman_terminals",
+            "museums",
+            "artisan_crafts",
+            "souqs_and_khans",
+            "archaeological_sites",
+            "governorate_icons",
+            "editorial_stories",
+            "walking_tours",
+            "multi_day_itineraries",
+            "social_directory_v4",
+            "crowd_overlays",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])

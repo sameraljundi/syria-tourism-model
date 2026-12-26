@@ -1,0 +1,1553 @@
+archaeological_sites:
+- id: sy-arch-001
+  name_ar: قلعة حلب
+  name_en: Citadel of Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1992
+  lon: 37.1625
+  archetype: citadel
+  era_period: Bronze Age to Ayyubid and Mamluk eras (3rd millennium BCE–13th century CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Earthquake damage (2023) and prior conflict structural risks; follow local heritage barriers
+    and signage.
+  contextual_header_ar: قلعة حلب في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى العصر البرونزي حتى الفترتين
+    الأيوبية والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Citadel of Aleppo in Aleppo Governorate is a verified historical fortified citadel dating to the Bronze
+    Age to Ayyubid and Mamluk eras (3rd millennium BCE–13th century CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-002
+  name_ar: قلعة نجم
+  name_en: Qal'at Najm
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.555
+  lon: 38.2617
+  archetype: castle_fortress
+  era_period: Ayyubid and Mamluk periods (12th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Euphrates crossing proximity; verify regional security checkpoints and UXO clearance before
+    visiting.
+  contextual_header_ar: قلعة نجم في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى الفترتين الأيوبية
+    والمملوكية (القرنين 12–13 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qal'at Najm in Aleppo Governorate is a verified historical medieval castle and fortress dating to
+    the Ayyubid and Mamluk periods (12th–13th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-003
+  name_ar: قلعة سمعان (كنيسة مار سمعان العمودي)
+  name_en: Church of Saint Simeon Stylites (Qal'at Semaan)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.3342
+  lon: 36.8336
+  archetype: classical_ruin
+  era_period: Early Byzantine period (5th century CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Conflict and 2023 earthquake damage reported; remain on cleared paths and check UXO status.
+  contextual_header_ar: قلعة سمعان (كنيسة مار سمعان العمودي) في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية)
+    يعود إلى العصر البيزنطي المبكر (القرن 5 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Church of Saint Simeon Stylites (Qal'at Semaan) in Aleppo Governorate is a verified historical classical
+    archaeological ruin dating to the Early Byzantine period (5th century CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-004
+  name_ar: سيروس (النبي هوري)
+  name_en: Cyrrhus (Nabi Huri)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.7442
+  lon: 36.9592
+  archetype: classical_ruin
+  era_period: Hellenistic and Roman eras (3rd century BCE–4th century CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Northern border zone near Turkey; confirm transit permissions and local security advisories.
+  contextual_header_ar: سيروس (النبي هوري) في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصرين
+    الهلنستي والروماني. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Cyrrhus (Nabi Huri) in Aleppo Governorate is a verified historical classical archaeological ruin dating
+    to the Hellenistic and Roman eras (3rd century BCE–4th century CE). This record represents a heritage archaeological and
+    fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and
+    local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Dead_Cities
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-005
+  name_ar: الجسر الروماني على نهر الصابون
+  name_en: Roman Bridge over the Sabun River
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.7391
+  lon: 36.9724
+  archetype: roman_bridge_aqueduct
+  era_period: Roman Imperial period (2nd century CE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Northern rural border corridor; inspect structural load limits and avoid unstable masonry edges.
+  contextual_header_ar: الجسر الروماني على نهر الصابون في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة مائية
+    أثرية) يعود إلى العصر الروماني الإمبراطوري (القرن 2 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً
+    أو متجراً أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Roman Bridge over the Sabun River in Aleppo Governorate is a verified historical ancient Roman bridge
+    or hydraulic aqueduct dating to the Roman Imperial period (2nd century CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_bridges_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-006
+  name_ar: قلعة دمشق
+  name_en: Citadel of Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5117
+  lon: 36.3019
+  archetype: citadel
+  era_period: Seljuk, Ayyubid, and Mamluk eras (11th–13th centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Urban Old City setting; low UXO risk but interior galleries require field access verification.
+  contextual_header_ar: قلعة دمشق في محافظة دمشق هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى العصور السلجوقية والأيوبية
+    والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة
+    الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Citadel of Damascus in Damascus Governorate is a verified historical fortified citadel dating to the
+    Seljuk, Ayyubid, and Mamluk eras (11th–13th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-007
+  name_ar: أسوار دمشق القديمة وباب شرقي
+  name_en: Old Damascus City Walls & Bab Sharqi
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5094
+  lon: 36.3175
+  archetype: classical_ruin
+  era_period: Roman to Ayyubid fortification phases (2nd–13th centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  safety_uxo_border_advisory: Active historic urban gateway; standard pedestrian awareness advised, no active UXO hazard reported.
+  contextual_header_ar: أسوار دمشق القديمة وباب شرقي في محافظة دمشق هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية)
+    يعود إلى مراحل التحصين الرومانية حتى الأيوبية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Old Damascus City Walls & Bab Sharqi in Damascus Governorate is a verified historical classical archaeological
+    ruin dating to the Roman to Ayyubid fortification phases (2nd–13th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - OpenStreetMap ODbL
+- id: sy-arch-008
+  name_ar: قصر جبل سايس (قصر سيس)
+  name_en: Jabal Sais (Qasr Says)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.3031
+  lon: 37.3596
+  archetype: desert_palace
+  era_period: Umayyad period (707–715 CE)
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Remote eastern steppe near volcanic crater; verify desert route safety and escort requirements.
+  contextual_header_ar: قصر جبل سايس (قصر سيس) في محافظة ريف دمشق هو موقع أثري وتحصين تاريخي موثق (قصر صحراوي محصن) يعود إلى
+    العصر الأموي (707–715 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Jabal Sais (Qasr Says) in Rif Dimashq Governorate is a verified historical desert palace and fortified
+    complex dating to the Umayyad period (707–715 CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jabal_Sais
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-009
+  name_ar: معلولا - الموقع الأثري والمدافن الصخرية
+  name_en: Maaloula Ancient Cliffside Settlement
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.8453
+  lon: 36.5472
+  archetype: classical_ruin
+  era_period: Hellenistic, Roman, and Byzantine periods
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Qalamoun mountain gorge; verify road conditions and cliffside rockfall zones prior to visit.
+  contextual_header_ar: معلولا - الموقع الأثري والمدافن الصخرية في محافظة ريف دمشق هو موقع أثري وتحصين تاريخي موثق (موقع أطلال
+    كلاسيكية) يعود إلى العصور الهلنستية والرومانية والبيزنطية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو
+    مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Maaloula Ancient Cliffside Settlement in Rif Dimashq Governorate is a verified historical classical
+    archaeological ruin dating to the Hellenistic, Roman, and Byzantine periods. This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - OpenStreetMap ODbL
+- id: sy-arch-010
+  name_ar: تل أسود الأثري
+  name_en: Tell Aswad
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.4
+  lon: 36.55
+  archetype: ancient_tell
+  era_period: Pre-Pottery Neolithic period (9th–7th millennium BCE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Agricultural lowland east of Damascus; unexcavated earthen mound without visitor infrastructure.
+  contextual_header_ar: تل أسود الأثري في محافظة ريف دمشق هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر الحجري
+    الحديث ما قبل الفخار. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Tell Aswad in Rif Dimashq Governorate is a verified historical ancient archaeological tell dating
+    to the Pre-Pottery Neolithic period (9th–7th millennium BCE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_cities_of_the_ancient_Near_East
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-011
+  name_ar: قلعة بصرى
+  name_en: Citadel of Bosra
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5178
+  lon: 36.4817
+  archetype: citadel
+  era_period: Roman theatre fortified in Fatimid and Ayyubid eras (2nd–13th centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Southern Syria near Jordanian border; verify regional security and structural stability of vaults.
+  contextual_header_ar: قلعة بصرى في محافظة درعا هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى مسرح روماني محصن في
+    العصرين الفاطمي والأيوبي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Citadel of Bosra in Daraa Governorate is a verified historical fortified citadel dating to the Roman
+    theatre fortified in Fatimid and Ayyubid eras (2nd–13th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-012
+  name_ar: جسر خربا الروماني
+  name_en: Kharaba Roman Bridge
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5512
+  lon: 36.4333
+  archetype: roman_bridge_aqueduct
+  era_period: Roman Imperial period (2nd–3rd centuries CE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Rural crossing over Wadi Zeidi; verify local road safety and do not drive heavy vehicles across
+    masonry.
+  contextual_header_ar: جسر خربا الروماني في محافظة درعا هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة مائية أثرية)
+    يعود إلى العصر الروماني الإمبراطوري. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Kharaba Roman Bridge in Daraa Governorate is a verified historical ancient Roman bridge or hydraulic
+    aqueduct dating to the Roman Imperial period (2nd–3rd centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_bridges_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-013
+  name_ar: جسر جمرين الروماني
+  name_en: Gemarrin Roman Bridge
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5494
+  lon: 36.496
+  archetype: roman_bridge_aqueduct
+  era_period: Roman Imperial period (2nd–3rd centuries CE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Exposed basalt arch skeleton over Wadi Zeidi; avoid walking on unsupported arch crowns.
+  contextual_header_ar: جسر جمرين الروماني في محافظة درعا هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة مائية أثرية)
+    يعود إلى العصر الروماني الإمبراطوري. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Gemarrin Roman Bridge in Daraa Governorate is a verified historical ancient Roman bridge or hydraulic
+    aqueduct dating to the Roman Imperial period (2nd–3rd centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Gemarrin_Bridge
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-014
+  name_ar: قناة جدارا الرومانية (سد الدلي)
+  name_en: Gadara Aqueduct (Dilli Roman Dam)
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6808
+  lon: 35.8691
+  archetype: roman_bridge_aqueduct
+  era_period: Roman Imperial period (1st–2nd centuries CE)
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Southern borderland corridor; tunnel shafts pose severe fall hazards without specialized clearance.
+  contextual_header_ar: قناة جدارا الرومانية (سد الدلي) في محافظة درعا هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة
+    مائية أثرية) يعود إلى العصر الروماني الإمبراطوري. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو
+    متجراً أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Gadara Aqueduct (Dilli Roman Dam) in Daraa Governorate is a verified historical ancient Roman bridge
+    or hydraulic aqueduct dating to the Roman Imperial period (1st–2nd centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Gadara_Aqueduct
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-015
+  name_ar: ماري (تل حريري)
+  name_en: Mari (Tell Hariri)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.5494
+  lon: 40.89
+  archetype: ancient_tell
+  era_period: Early to Middle Bronze Age (c. 2900–1760 BCE)
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Near Iraqi border; severe looting and conflict exposure—UXO screening and security clearance
+    mandatory.
+  contextual_header_ar: ماري (تل حريري) في محافظة دير الزور هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر
+    البرونزي المبكر والمتوسط. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Mari (Tell Hariri) in Deir ez-Zor Governorate is a verified historical ancient archaeological tell
+    dating to the Early to Middle Bronze Age (c. 2900–1760 BCE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mari,_Syria
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-016
+  name_ar: دورا أوروبوس
+  name_en: Dura-Europos
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.7475
+  lon: 40.7272
+  archetype: classical_ruin
+  era_period: Hellenistic, Parthian, and Roman periods (c. 300 BCE–256 CE)
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Euphrates valley conflict zone; extensive pitting and unexploded ordnance risk—do not enter
+    unescorted.
+  contextual_header_ar: دورا أوروبوس في محافظة دير الزور هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصور
+    الهلنستية والفرثية والرومانية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Dura-Europos in Deir ez-Zor Governorate is a verified historical classical archaeological ruin dating
+    to the Hellenistic, Parthian, and Roman periods (c. 300 BCE–256 CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Dura-Europos_synagogue
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-017
+  name_ar: حلبية (زنوبيا)
+  name_en: Halabiye (Zenobia)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.6894
+  lon: 39.8189
+  archetype: castle_fortress
+  era_period: Palmyrene and Byzantine periods (3rd–6th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Euphrates gorge fortress; steep cliffs and potential remnants of war require field verification.
+  contextual_header_ar: حلبية (زنوبيا) في محافظة دير الزور هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصرين
+    التدمري والبيزنطي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Halabiye (Zenobia) in Deir ez-Zor Governorate is a verified historical medieval castle and fortress
+    dating to the Palmyrene and Byzantine periods (3rd–6th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-018
+  name_ar: قلعة الرحبة
+  name_en: Qal'at al-Rahba
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.005
+  lon: 40.4233
+  archetype: castle_fortress
+  era_period: Abbasid and Ayyubid periods (9th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Hilltop ruin near Al-Mayadin; confirm Euphrates valley security status and UXO clearance.
+  contextual_header_ar: قلعة الرحبة في محافظة دير الزور هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصرين
+    العباسي والأيوبي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qal'at al-Rahba in Deir ez-Zor Governorate is a verified historical medieval castle and fortress dating
+    to the Abbasid and Ayyubid periods (9th–13th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-019
+  name_ar: قلعة حماة
+  name_en: Citadel of Hama
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1361
+  lon: 36.7494
+  archetype: citadel
+  era_period: Bronze Age to Ayyubid eras
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  safety_uxo_border_advisory: Central urban park mound overlooking the Orontes; minimal visible stonework remains.
+  contextual_header_ar: قلعة حماة في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى العصر البرونزي حتى
+    الفترة الأيوبية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Citadel of Hama in Hama Governorate is a verified historical fortified citadel dating to the Bronze
+    Age to Ayyubid eras. This record represents a heritage archaeological and fortification site, not a hotel, restaurant,
+    retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances require field verification
+    before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-020
+  name_ar: قلعة المضيق
+  name_en: Qal'at al-Madiq
+  governorate: Hama
+  region_cluster: central
+  lat: 35.41
+  lon: 36.39
+  archetype: castle_fortress
+  era_period: Medieval Islamic fortress (12th century CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Ghab Plain frontline history; verify UXO clearance and structural integrity before entry.
+  contextual_header_ar: قلعة المضيق في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى حصن إسلامي
+    من العصور الوسطى (القرن 12 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qal'at al-Madiq in Hama Governorate is a verified historical medieval castle and fortress dating to
+    the Medieval Islamic fortress (12th century CE). This record represents a heritage archaeological and fortification site,
+    not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qalaat_al-Madiq
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-021
+  name_ar: أفاميا (أفامية)
+  name_en: Apamea (Afamia)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.4181
+  lon: 36.3981
+  archetype: classical_ruin
+  era_period: Hellenistic, Roman, and Byzantine periods (c. 300 BCE–6th century CE)
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Adjacent to Qal'at al-Madiq; extensive illicit excavation pits and potential UXO hazards reported.
+  contextual_header_ar: أفاميا (أفامية) في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصور
+    الهلنستية والرومانية والبيزنطية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Apamea (Afamia) in Hama Governorate is a verified historical classical archaeological ruin dating
+    to the Hellenistic, Roman, and Byzantine periods (c. 300 BCE–6th century CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Apamea,_Syria
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-022
+  name_ar: قلعة مصياف
+  name_en: Masyaf Castle
+  governorate: Hama
+  region_cluster: central
+  lat: 35.0661
+  lon: 36.3433
+  archetype: castle_fortress
+  era_period: Byzantine, Nizari Ismaili, and Mamluk periods (12th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Coastal range spur fortress; check structural masonry stabilization following regional earthquakes.
+  contextual_header_ar: قلعة مصياف في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور البيزنطية
+    والإسماعيلية والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Masyaf Castle in Hama Governorate is a verified historical medieval castle and fortress dating to
+    the Byzantine, Nizari Ismaili, and Mamluk periods (12th–13th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-023
+  name_ar: قلعة شيزر
+  name_en: Shaizar Castle
+  governorate: Hama
+  region_cluster: central
+  lat: 35.2653
+  lon: 36.5664
+  archetype: castle_fortress
+  era_period: Byzantine, Banu Munqidh, and Mamluk eras (11th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Steep limestone spur above the Orontes; fragile cliffside walkways require field verification.
+  contextual_header_ar: قلعة شيزر في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصر البيزنطي
+    وبنو منقذ والفترة المملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Shaizar Castle in Hama Governorate is a verified historical medieval castle and fortress dating to
+    the Byzantine, Banu Munqidh, and Mamluk eras (11th–13th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-024
+  name_ar: الجسر الروماني في محردة
+  name_en: Roman Bridge over the Orontes at Mahardah
+  governorate: Hama
+  region_cluster: central
+  lat: 35.2705
+  lon: 36.565
+  archetype: roman_bridge_aqueduct
+  era_period: Roman Imperial period
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Historic ten-arch river crossing near Shaizar; verify deck safety and river level conditions.
+  contextual_header_ar: الجسر الروماني في محردة في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة مائية أثرية)
+    يعود إلى العصر الروماني الإمبراطوري. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Roman Bridge over the Orontes at Mahardah in Hama Governorate is a verified historical ancient Roman
+    bridge or hydraulic aqueduct dating to the Roman Imperial period. This record represents a heritage archaeological and
+    fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and
+    local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_bridges_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-025
+  name_ar: تل براك (ناغار)
+  name_en: Tell Brak (Nagar)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.6676
+  lon: 41.0586
+  archetype: ancient_tell
+  era_period: Halaf, Uruk, Akkadian, and Mitanni periods (7th–2nd millennium BCE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Upper Khabur steppe; northeastern access and potential UXO/security restrictions require clearance.
+  contextual_header_ar: تل براك (ناغار) في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى عصور حلف
+    وأوروك وأكد وميتاني. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Tell Brak (Nagar) in Al-Hasakah Governorate is a verified historical ancient archaeological tell dating
+    to the Halaf, Uruk, Akkadian, and Mitanni periods (7th–2nd millennium BCE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tell_Brak
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-026
+  name_ar: تل موزان (أوركيش)
+  name_en: Tell Mozan (Urkesh)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0569
+  lon: 40.9972
+  archetype: ancient_tell
+  era_period: Early to Late Bronze Age Hurrian center (3rd–2nd millennium BCE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Near Turkish border in northeastern Syria; confirm regional access permissions before travel.
+  contextual_header_ar: تل موزان (أوركيش) في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر البرونزي
+    (المركز الحوري). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Tell Mozan (Urkesh) in Al-Hasakah Governorate is a verified historical ancient archaeological tell
+    dating to the Early to Late Bronze Age Hurrian center (3rd–2nd millennium BCE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Urkesh
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-027
+  name_ar: تل ليلان (شخنا / شوبات إنليل)
+  name_en: Tell Leilan (Shekhna / Shubat-Enlil)
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.9572
+  lon: 41.5053
+  archetype: ancient_tell
+  era_period: Neolithic to Old Assyrian periods (5th–2nd millennium BCE)
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Remote northeastern Khabur basin near border corridor; unstaffed mound requiring clearance.
+  contextual_header_ar: تل ليلان (شخنا / شوبات إنليل) في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود
+    إلى العصر الحجري الحديث حتى الآشوري القديم. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Tell Leilan (Shekhna / Shubat-Enlil) in Al-Hasakah Governorate is a verified historical ancient archaeological
+    tell dating to the Neolithic to Old Assyrian periods (5th–2nd millennium BCE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tell_Leilan
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-028
+  name_ar: تل حلف
+  name_en: Tell Halaf
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.8266
+  lon: 40.0396
+  archetype: ancient_tell
+  era_period: Halaf Neolithic to Aramean periods (6th–1st millennium BCE)
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Direct Turkish border zone near Ras al-Ayn; high border security and UXO advisory applies.
+  contextual_header_ar: تل حلف في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى عصر حلف الحجري الحديث
+    والفترة الآرامية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Tell Halaf in Al-Hasakah Governorate is a verified historical ancient archaeological tell dating to
+    the Halaf Neolithic to Aramean periods (6th–1st millennium BCE). This record represents a heritage archaeological and
+    fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and
+    local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_cities_of_the_ancient_Near_East
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-029
+  name_ar: جسر عين ديوار الروماني
+  name_en: Ain Diwar Roman Bridge
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.3145
+  lon: 42.2158
+  archetype: roman_bridge_aqueduct
+  era_period: Roman / Late Antique period
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Sensitive tri-border corner on the Tigris River; restricted military/border access applies.
+  contextual_header_ar: جسر عين ديوار الروماني في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة مائية
+    أثرية) يعود إلى العصر الروماني والمتأخر. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Ain Diwar Roman Bridge in Al-Hasakah Governorate is a verified historical ancient Roman bridge or
+    hydraulic aqueduct dating to the Roman / Late Antique period. This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_bridges_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-030
+  name_ar: قلعة الحصن
+  name_en: Crac des Chevaliers (Qal'at al-Hosn)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7569
+  lon: 36.2844
+  archetype: castle_fortress
+  era_period: Crusader Hospitaller and Mamluk periods (12th–13th centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: UNESCO site in danger; verify restored masonry zones and interior hall safety before entry.
+  contextual_header_ar: قلعة الحصن في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى الفترتين الصليبية
+    (الإسبتارية) والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Crac des Chevaliers (Qal'at al-Hosn) in Homs Governorate is a verified historical medieval castle
+    and fortress dating to the Crusader Hospitaller and Mamluk periods (12th–13th centuries CE). This record represents a
+    heritage archaeological and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition,
+    visitor access, and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-031
+  name_ar: قلعة حمص
+  name_en: Citadel of Homs
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7236
+  lon: 36.7144
+  archetype: citadel
+  era_period: Bronze Age tell with Ayyubid and Mamluk fortifications
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Urban mound in central Homs; surrounding walls and slopes require structural safety checks.
+  contextual_header_ar: قلعة حمص في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى تل من العصر البرونزي
+    مع تحصينات أيوبية ومملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Citadel of Homs in Homs Governorate is a verified historical fortified citadel dating to the Bronze
+    Age tell with Ayyubid and Mamluk fortifications. This record represents a heritage archaeological and fortification site,
+    not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-032
+  name_ar: قصر الحير الشرقي
+  name_en: Qasr al-Hayr al-Sharqi
+  governorate: Homs
+  region_cluster: central
+  lat: 35.0739
+  lon: 39.0711
+  archetype: desert_palace
+  era_period: Umayyad period (728–729 CE)
+  unesco_status: tentative_list
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Remote Syrian Desert (Badia) location; severe security and UXO risks—verify convoy clearance.
+  contextual_header_ar: قصر الحير الشرقي في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (قصر صحراوي محصن) يعود إلى العصر الأموي
+    (728–729 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة
+    الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qasr al-Hayr al-Sharqi in Homs Governorate is a verified historical desert palace and fortified complex
+    dating to the Umayyad period (728–729 CE). This record represents a heritage archaeological and fortification site, not
+    a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-033
+  name_ar: قطنا (تل المشرفة)
+  name_en: Qatna (Tell el-Mishrife)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.835
+  lon: 36.8658
+  archetype: ancient_tell
+  era_period: Bronze and Iron Ages (c. 3300–600 BCE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Earthen ramparts north of Homs; exposed excavation trenches require caution around edges.
+  contextual_header_ar: قطنا (تل المشرفة) في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصرين البرونزي
+    والحديدي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة الحفظ
+    وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qatna (Tell el-Mishrife) in Homs Governorate is a verified historical ancient archaeological tell
+    dating to the Bronze and Iron Ages (c. 3300–600 BCE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qatna
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-034
+  name_ar: الموقع الأثري في تدمر
+  name_en: Archaeological Site of Palmyra
+  governorate: Homs
+  region_cluster: central
+  lat: 34.5506
+  lon: 38.2689
+  archetype: classical_ruin
+  era_period: Roman and Palmyrene Imperial eras (1st–3rd centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Desert conflict site with extensive structural damage and documented UXO clearance history;
+    guide required.
+  contextual_header_ar: الموقع الأثري في تدمر في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى
+    العصرين الروماني والتدمري. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Archaeological Site of Palmyra in Homs Governorate is a verified historical classical archaeological
+    ruin dating to the Roman and Palmyrene Imperial eras (1st–3rd centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Pleiades CC-BY 3.0
+  - OpenStreetMap ODbL
+- id: sy-arch-035
+  name_ar: إبلا (تل مرديخ)
+  name_en: Ebla (Tell Mardikh)
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.798
+  lon: 36.798
+  archetype: ancient_tell
+  era_period: Early to Middle Bronze Age (3rd–2nd millennium BCE)
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Conflict-affected archaeological mound near Saraqib; check UXO clearance and looting pits.
+  contextual_header_ar: إبلا (تل مرديخ) في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر البرونزي
+    المبكر والمتوسط. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Ebla (Tell Mardikh) in Idlib Governorate is a verified historical ancient archaeological tell dating
+    to the Early to Middle Bronze Age (3rd–2nd millennium BCE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Dead_Cities
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-036
+  name_ar: قلعة حارم
+  name_en: Harem Castle
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.2075
+  lon: 36.5192
+  archetype: castle_fortress
+  era_period: Byzantine, Crusader, and Ayyubid periods (10th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Northwestern border area near Turkey; 2023 earthquake damage affects remaining curtain walls.
+  contextual_header_ar: قلعة حارم في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور البيزنطية
+    والصليبية والأيوبية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Harem Castle in Idlib Governorate is a verified historical medieval castle and fortress dating to
+    the Byzantine, Crusader, and Ayyubid periods (10th–13th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-037
+  name_ar: قلب لوزة
+  name_en: Qalb Lozeh
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 36.1692
+  lon: 36.5806
+  archetype: classical_ruin
+  era_period: Early Byzantine period (c. 460s CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Part of Ancient Villages of Northern Syria; verify local access permissions and fragile masonry.
+  contextual_header_ar: قلب لوزة في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصر البيزنطي
+    المبكر (نحو 460 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qalb Lozeh in Idlib Governorate is a verified historical classical archaeological ruin dating to the
+    Early Byzantine period (c. 460s CE). This record represents a heritage archaeological and fortification site, not a hotel,
+    restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances require field
+    verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qalb_Loze
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-038
+  name_ar: سرجيلا
+  name_en: Serjilla
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6715
+  lon: 36.5849
+  archetype: classical_ruin
+  era_period: Late Roman and Byzantine eras (4th–6th centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Jabal Zawiya plateau; verify road security, UXO clearance, and post-conflict structural safety.
+  contextual_header_ar: سرجيلا في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصرين الروماني
+    المتأخر والبيزنطي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Serjilla in Idlib Governorate is a verified historical classical archaeological ruin dating to the
+    Late Roman and Byzantine eras (4th–6th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Dead_Cities
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-039
+  name_ar: قلعة صلاح الدين
+  name_en: Qal'at Salah El-Din (Sahyun Castle)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5958
+  lon: 36.0572
+  archetype: castle_fortress
+  era_period: Byzantine, Crusader, and Ayyubid periods (10th–13th centuries CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Coastal mountain ridge; inspect bridge/trench railings and earthquake-affected masonry.
+  contextual_header_ar: قلعة صلاح الدين في محافظة اللاذقية هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور
+    البيزنطية والصليبية والأيوبية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qal'at Salah El-Din (Sahyun Castle) in Latakia Governorate is a verified historical medieval castle
+    and fortress dating to the Byzantine, Crusader, and Ayyubid periods (10th–13th centuries CE). This record represents a
+    heritage archaeological and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition,
+    visitor access, and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-040
+  name_ar: أوغاريت (رأس شمرا)
+  name_en: Ugarit (Tell Shamra)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.602
+  lon: 35.782
+  archetype: ancient_tell
+  era_period: Neolithic to Late Bronze Age (c. 7000–1185 BCE)
+  unesco_status: tentative_list
+  conservation_access_status: open_to_visitors
+  safety_uxo_border_advisory: Coastal archaeological park north of Latakia; watch exposed mudbrick trenches after rainfall.
+  contextual_header_ar: أوغاريت (رأس شمرا) في محافظة اللاذقية هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر
+    الحجري الحديث حتى البرونزي المتأخر. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Ugarit (Tell Shamra) in Latakia Governorate is a verified historical ancient archaeological tell dating
+    to the Neolithic to Late Bronze Age (c. 7000–1185 BCE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ugarit
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-041
+  name_ar: قلعة المهالبة
+  name_en: Mahalibeh Castle
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5078
+  lon: 36.0872
+  archetype: castle_fortress
+  era_period: Byzantine and Mamluk eras (11th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: High mountain spur; narrow unguarded paths and steep drops require sturdy footwear and daylight.
+  contextual_header_ar: قلعة المهالبة في محافظة اللاذقية هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصرين
+    البيزنطي والمملوكي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Mahalibeh Castle in Latakia Governorate is a verified historical medieval castle and fortress dating
+    to the Byzantine and Mamluk eras (11th–13th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-042
+  name_ar: قلعة نمرود (قلعة الصبيبة)
+  name_en: Nimrod Fortress (Qal'at al-Subayba)
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.2528
+  lon: 35.7147
+  archetype: castle_fortress
+  era_period: Ayyubid and Mamluk periods (13th century CE)
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Golan Heights / disengagement line area; active military and border access restrictions apply.
+  contextual_header_ar: قلعة نمرود (قلعة الصبيبة) في محافظة القنيطرة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود
+    إلى الفترتين الأيوبية والمملوكية (القرن 13 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Nimrod Fortress (Qal'at al-Subayba) in Quneitra Governorate is a verified historical medieval castle
+    and fortress dating to the Ayyubid and Mamluk periods (13th century CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-043
+  name_ar: قصر بردويل
+  name_en: Qasr Bardawil
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 32.8198
+  lon: 35.7424
+  archetype: castle_fortress
+  era_period: Crusader and medieval Islamic periods
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Southern Golan Heights border zone; strict access restrictions and potential UXO hazards.
+  contextual_header_ar: قصر بردويل في محافظة القنيطرة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصر الصليبي
+    والعصور الوسطى الإسلامية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qasr Bardawil in Quneitra Governorate is a verified historical medieval castle and fortress dating
+    to the Crusader and medieval Islamic periods. This record represents a heritage archaeological and fortification site,
+    not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-044
+  name_ar: قلعة جعبر
+  name_en: Qal'at Ja'bar
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.8975
+  lon: 38.4808
+  archetype: castle_fortress
+  era_period: Seljuk, Zengid, and Mamluk eras (11th–14th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Island fortress in Lake Assad; verify causeway access, security checkpoints, and UXO clearance.
+  contextual_header_ar: قلعة جعبر في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور السلجوقية
+    والزنكية والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
+    حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qal'at Ja'bar in Raqqa Governorate is a verified historical medieval castle and fortress dating to
+    the Seljuk, Zengid, and Mamluk eras (11th–14th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-045
+  name_ar: الرصافة (سرجيوبوليس)
+  name_en: Resafa (Sergiopolis)
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.6278
+  lon: 38.7564
+  archetype: classical_ruin
+  era_period: Roman, Byzantine, and Umayyad periods (4th–8th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Desert walled city southwest of Raqqa; UXO screening and Badia security clearance mandatory.
+  contextual_header_ar: الرصافة (سرجيوبوليس) في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى
+    العصور الرومانية والبيزنطية والأموية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو
+    ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Resafa (Sergiopolis) in Raqqa Governorate is a verified historical classical archaeological ruin dating
+    to the Roman, Byzantine, and Umayyad periods (4th–8th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Resafa
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-046
+  name_ar: الرقة - الرافقة (المدينة العباسية)
+  name_en: Raqqa-Rafiqa Abbasid City Walls & Gate
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9481
+  lon: 39.0189
+  archetype: classical_ruin
+  era_period: Abbasid period (8th century CE)
+  unesco_status: tentative_list
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Urban archaeological zone; conflict damage documented, confirm local municipal safety guidance.
+  contextual_header_ar: الرقة - الرافقة (المدينة العباسية) في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية)
+    يعود إلى العصر العباسي (القرن 8 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Raqqa-Rafiqa Abbasid City Walls & Gate in Raqqa Governorate is a verified historical classical archaeological
+    ruin dating to the Abbasid period (8th century CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution:
+  - UNESCO WHC
+  - OpenStreetMap ODbL
+- id: sy-arch-047
+  name_ar: تل صبي أبيض
+  name_en: Tell Sabi Abyad
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 36.504
+  lon: 39.093
+  archetype: ancient_tell
+  era_period: Neolithic Halaf and Middle Assyrian periods (7th–2nd millennium BCE)
+  unesco_status: none
+  conservation_access_status: restricted_access
+  safety_uxo_border_advisory: Northern Balikh valley near Turkish border; unstaffed mound requiring border security clearance.
+  contextual_header_ar: تل صبي أبيض في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر الحجري الحديث
+    (حلف) والآشوري الأوسط. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
+    تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Tell Sabi Abyad in Raqqa Governorate is a verified historical ancient archaeological tell dating to
+    the Neolithic Halaf and Middle Assyrian periods (7th–2nd millennium BCE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_cities_of_the_ancient_Near_East
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-048
+  name_ar: قلعة صلخد
+  name_en: Salkhad Castle
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.4939
+  lon: 36.71
+  archetype: castle_fortress
+  era_period: Nabataean, Roman, Ayyubid, and Mamluk eras
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Volcanic hilltop in Jabal al-Arab; uneven basalt rubble and steep slopes require caution.
+  contextual_header_ar: قلعة صلخد في محافظة السويداء هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور النبطية
+    والرومانية والأيوبية والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Salkhad Castle in As-Suwayda Governorate is a verified historical medieval castle and fortress dating
+    to the Nabataean, Roman, Ayyubid, and Mamluk eras. This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_castles_in_Syria
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-049
+  name_ar: جسر نمرة الروماني
+  name_en: Bridge at Nimreh
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.8333
+  lon: 36.6917
+  archetype: roman_bridge_aqueduct
+  era_period: Roman Imperial period (3rd–4th centuries CE)
+  unesco_status: none
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Rural basalt transversal-arch bridge over Wadi al-Liwa; avoid standing on broken spandrel walls.
+  contextual_header_ar: جسر نمرة الروماني في محافظة السويداء هو موقع أثري وتحصين تاريخي موثق (جسر روماني أو قناة مائية أثرية)
+    يعود إلى العصر الروماني الإمبراطوري (القرنين 3–4 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً
+    أو متجراً أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Bridge at Nimreh in As-Suwayda Governorate is a verified historical ancient Roman bridge or hydraulic
+    aqueduct dating to the Roman Imperial period (3rd–4th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Bridge_at_Nimreh
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-050
+  name_ar: قنوات الأثرية (كاناثا)
+  name_en: Qanawat (Canatha) Ancient Ruins
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7556
+  lon: 36.6186
+  archetype: classical_ruin
+  era_period: Hellenistic, Nabataean, and Roman Decapolis periods
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  safety_uxo_border_advisory: Basalt ruins integrated with modern town; verify local road access and fragile colonnade footings.
+  contextual_header_ar: قنوات الأثرية (كاناثا) في محافظة السويداء هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود
+    إلى العصور الهلنستية والنبطية والرومانية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Qanawat (Canatha) Ancient Ruins in As-Suwayda Governorate is a verified historical classical archaeological
+    ruin dating to the Hellenistic, Nabataean, and Roman Decapolis periods. This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_cities_of_the_ancient_Near_East
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - Pleiades CC-BY 3.0
+- id: sy-arch-051
+  name_ar: قلعة المرقب
+  name_en: Margat Castle (Qal'at al-Marqab)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 35.1511
+  lon: 35.9492
+  archetype: castle_fortress
+  era_period: Crusader Hospitaller and Mamluk periods (11th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  safety_uxo_border_advisory: Coastal basalt citadel damaged in 2023 earthquake; avoid cordoned towers and falling masonry.
+  contextual_header_ar: قلعة المرقب في محافظة طرطوس هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى الفترتين الصليبية
+    والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة
+    الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Margat Castle (Qal'at al-Marqab) in Tartus Governorate is a verified historical medieval castle and
+    fortress dating to the Crusader Hospitaller and Mamluk periods (11th–13th centuries CE). This record represents a heritage
+    archaeological and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor
+    access, and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Margat
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-052
+  name_ar: برج صافيتا (شاستيل بلان)
+  name_en: Chastel Blanc (Safita Tower)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8206
+  lon: 36.1169
+  archetype: castle_fortress
+  era_period: Knights Templar period (12th–13th centuries CE)
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  safety_uxo_border_advisory: Hilltop keep overlooking Safita; verify interior stairwell access and active church schedule.
+  contextual_header_ar: برج صافيتا (شاستيل بلان) في محافظة طرطوس هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى
+    عصر فرسان الهيكل (القرنين 12–13 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Chastel Blanc (Safita Tower) in Tartus Governorate is a verified historical medieval castle and fortress
+    dating to the Knights Templar period (12th–13th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Chastel_Blanc
+  source_attribution:
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-053
+  name_ar: قلعة طرطوس (المدينة الصليبية المحصنة)
+  name_en: Citadel of Tartus
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8925
+  lon: 35.8853
+  archetype: citadel
+  era_period: Crusader Templar coastal fortification (12th–13th centuries CE)
+  unesco_status: tentative_list
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Historic coastal bastion inhabited in parts; respect residential alleys and inspect sea walls.
+  contextual_header_ar: قلعة طرطوس (المدينة الصليبية المحصنة) في محافظة طرطوس هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة)
+    يعود إلى تحصين ساحلي صليبي (القرنين 12–13 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
+    أو ملعباً حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Citadel of Tartus in Tartus Governorate is a verified historical fortified citadel dating to the Crusader
+    Templar coastal fortification (12th–13th centuries CE). This record represents a heritage archaeological and fortification
+    site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access, and local safety clearances
+    require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/Tartus_Governorate
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL
+- id: sy-arch-054
+  name_ar: قلعة جزيرة أرواد
+  name_en: Island of Arwad Citadel
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8558
+  lon: 35.8594
+  archetype: citadel
+  era_period: Phoenician base with medieval/Ottoman citadel (13th–17th centuries CE)
+  unesco_status: tentative_list
+  conservation_access_status: exterior_only
+  safety_uxo_border_advisory: Island access via local ferry from Tartus; verify weather/sea conditions and interior restoration
+    status.
+  contextual_header_ar: قلعة جزيرة أرواد في محافظة طرطوس هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى قاعدة فينيقية
+    وقلعة من العصور الوسطى والعثمانية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
+    حديثاً. تتطلب حالة الحفظ وإمكانية الدخول والترتيبات الأمنية الميدانية تحققاً مباشراً قبل الزيارة.
+  contextual_header_en: Island of Arwad Citadel in Tartus Governorate is a verified historical fortified citadel dating to
+    the Phoenician base with medieval/Ottoman citadel (13th–17th centuries CE). This record represents a heritage archaeological
+    and fortification site, not a hotel, restaurant, retail venue, or modern stadium. Physical condition, visitor access,
+    and local safety clearances require field verification before travel.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://en.wikipedia.org/wiki/Tartus_Governorate
+  source_attribution:
+  - UNESCO WHC
+  - Wikipedia CC-BY-SA
+  - OpenStreetMap ODbL

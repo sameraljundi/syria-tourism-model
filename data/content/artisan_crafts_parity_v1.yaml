@@ -1,0 +1,823 @@
+artisan_crafts:
+- id: crf-dam-001
+  name_ar: البروكار الدمشقي (الديباج الحريري)
+  name_en: Damascene Brocade (Silk Brokar)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5112
+  lon: 36.3065
+  craft_category: textiles_weaving
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: البروكار الدمشقي (الديباج الحريري) يمثّل نسيج حريري فاخر منسوج بخيوط الذهب والفضة على أنوال يدوية تاريخية في محافظة Damascus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascene Brocade (Silk Brokar) represents luxury silk textile hand-woven with gold and silver threads on historic wooden looms in Damascus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Damascus_brocade
+  source_attribution: Wikipedia
+- id: crf-dam-002
+  name_ar: الموزاييك الدمشقي والتطعيم بالصدف
+  name_en: Damascene Mosaic Marquetry & Mother-of-Pearl Inlay
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5118
+  lon: 36.2913
+  craft_category: wood_inlay
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: الموزاييك الدمشقي والتطعيم بالصدف يمثّل حرفة التطعيم الخشبي الهندسي بالأخشاب النادرة والصدف البحري في دمشق القديمة في محافظة Damascus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascene Mosaic Marquetry & Mother-of-Pearl Inlay represents geometric wood marquetry and mother-of-pearl inlay practiced across Old Damascus workshops in Damascus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Marquetry
+  source_attribution: Wikipedia
+  folder29_related_id: mce-dam-017
+- id: crf-dam-003
+  name_ar: صناعة العود الدمشقي التقليدية
+  name_en: Damascene Oud Luthiery Tradition
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5105
+  lon: 36.3102
+  craft_category: musical_instruments
+  archetype_type: craft_tradition
+  unesco_ich_ref: 01867
+  contextual_header_ar: صناعة العود الدمشقي التقليدية يمثّل صناعة آلة العود الخشبية التقليدية المدرجة على القائمة التمثيلية للتراث الثقافي غير المادي لليونسكو في محافظة Damascus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascene Oud Luthiery Tradition represents traditional handmade wooden oud crafting inscribed on UNESCO's Representative List of Intangible Cultural Heritage in Damascus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867
+  source_attribution: UNESCO ICH (01867)
+  folder29_related_id: mce-dam-017
+- id: crf-dam-004
+  name_ar: نفخ الزجاج السوري التقليدي
+  name_en: Traditional Syrian Glassblowing (Bab Sharqi)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5094
+  lon: 36.3176
+  craft_category: glassblowing
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: 01956
+  contextual_header_ar: نفخ الزجاج السوري التقليدي يمثّل حرفة نفخ الزجاج اليدوي المدرجة على قائمة التراث الثقافي غير المادي الذي يحتاج إلى صون عاجل في محافظة Damascus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Traditional Syrian Glassblowing (Bab Sharqi) represents hand-blown recycled glass craft inscribed on UNESCO's List of Intangible Cultural Heritage in Need of Urgent Safeguarding in Damascus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956
+  source_attribution: UNESCO ICH (01956)
+  folder29_related_id: mce-dam-016
+- id: crf-dam-005
+  name_ar: صناعة دمى خيال الظل (كراكوز وعيواظ)
+  name_en: Shadow Play Puppetry Crafting (Karakoz & Iwaz)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5102
+  lon: 36.3069
+  craft_category: folk_puppetry
+  archetype_type: craft_tradition
+  unesco_ich_ref: 01368
+  contextual_header_ar: صناعة دمى خيال الظل (كراكوز وعيواظ) يمثّل صناعة دمى الجلد المثقّب لمسرح خيال الظل المدرجة على قائمة الصون العاجل لليونسكو في محافظة Damascus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Shadow Play Puppetry Crafting (Karakoz & Iwaz) represents perforated leather puppetry associated with Syrian shadow play, inscribed on UNESCO's Urgent Safeguarding List in Damascus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/USL/shadow-play-01368
+  source_attribution: UNESCO ICH (01368)
+- id: crf-dam-006
+  name_ar: سوق الحميدية وسوق مدحت باشا التاريخيان
+  name_en: Al-Hamidiyah & Midhat Pasha Historic Souqs
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5111
+  lon: 36.3025
+  craft_category: historic_bazaar
+  archetype_type: historic_souq
+  unesco_ich_ref: none
+  contextual_header_ar: سوق الحميدية وسوق مدحت باشا التاريخيان يمثّل أشهر الأسواق المسقوفة في دمشق القديمة وموطن الحرف والنسيج والتوابل والتحف في محافظة Damascus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Hamidiyah & Midhat Pasha Historic Souqs represents Damascus's iconic covered historic bazaars anchoring textile merchants, artisans, spice dealers, and traditional crafts in Damascus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20
+  source_attribution: UNESCO WHC (Ancient City of Damascus)
+- id: crf-rif-001
+  name_ar: تقطير وحرف الوردة الشامية في المراح
+  name_en: Damascene Rose Craftsmanship & Distillation (Al-Mrah)
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.9522
+  lon: 36.7376
+  craft_category: botanical_crafts
+  archetype_type: craft_tradition
+  unesco_ich_ref: 01369
+  contextual_header_ar: تقطير وحرف الوردة الشامية في المراح يمثّل الممارسات الزراعية والتقطيرية المرتبطة بالوردة الشامية المدرجة على قائمة اليونسكو للتراث غير المادي في محافظة Rif Dimashq في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascene Rose Craftsmanship & Distillation (Al-Mrah) represents agricultural and distillation traditions surrounding the Damascene rose in Al-Mrah, inscribed on UNESCO's Representative List in Rif Dimashq Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/practices-and-craftsmanship-associated-with-the-damascene-rose-in-al-mrah-01369
+  source_attribution: UNESCO ICH (01369)
+- id: crf-rif-002
+  name_ar: تطريز الأغاباني التقليدي
+  name_en: Aghabani Hand-Embroidered Linens
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.562
+  lon: 36.41
+  craft_category: embroidery
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: تطريز الأغاباني التقليدي يمثّل حرفة التطريز اليدوي بالخيوط الحريرية والقطنية على أقمشة المائدة في ريف دمشق في محافظة Rif Dimashq في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aghabani Hand-Embroidered Linens represents traditional silk- and cotton-thread embroidery on fine linen tablecloths historically practiced in Douma and Rural Damascus in Rif Dimashq Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Syrian_handicrafts
+  source_attribution: Wikipedia
+  folder29_related_id: mce-rif-004
+- id: crf-rif-003
+  name_ar: حياكة البسط والكليم القلموني
+  name_en: Qalamoun Hand-Woven Kilims & Wool Carpets
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 34.02
+  lon: 36.72
+  craft_category: rug_weaving
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: none
+  contextual_header_ar: حياكة البسط والكليم القلموني يمثّل حياكة البسط الصوفية التقليدية بالأنوال اليدوية في قرى جبال القلمون في محافظة Rif Dimashq في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Qalamoun Hand-Woven Kilims & Wool Carpets represents hand-loomed wool kilims and flat-weave carpets produced by artisan households across Qalamoun villages in Rif Dimashq Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qalamoun_Mountains
+  source_attribution: Wikipedia
+  folder29_related_id: mce-rif-006
+- id: crf-alp-001
+  name_ar: حرفة صناعة صابون الغار الحلبي
+  name_en: Craftsmanship of Aleppo Ghar (Laurel) Soap
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1972
+  lon: 37.1585
+  craft_category: soapmaking
+  archetype_type: craft_tradition
+  unesco_ich_ref: '02132'
+  contextual_header_ar: حرفة صناعة صابون الغار الحلبي يمثّل حرفة صناعة صابون الغار والزيتون التقليدية المدرجة عام 2024 على قائمة اليونسكو للتراث غير المادي في محافظة Aleppo في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Craftsmanship of Aleppo Ghar (Laurel) Soap represents centuries-old olive- and laurel-oil soapmaking inscribed on UNESCO's Representative List of Intangible Cultural Heritage in 2024 in Aleppo Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132
+  source_attribution: UNESCO ICH (02132)
+  folder29_related_id: mce-alp-008
+- id: crf-alp-002
+  name_ar: النحاسيات والطرق اليدوي (سوق النحاسين)
+  name_en: Aleppine Coppersmithing & Engraving (Souq al-Nahhasin)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1981
+  lon: 37.1574
+  craft_category: metalwork
+  archetype_type: historic_souq
+  unesco_ich_ref: none
+  contextual_header_ar: النحاسيات والطرق اليدوي (سوق النحاسين) يمثّل حرفة طرق ونقش النحاس والأواني المنزلية التقليدية في سوق النحاسين بحلب القديمة في محافظة Aleppo في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppine Coppersmithing & Engraving (Souq al-Nahhasin) represents hand-hammered copperware and intricate engraving anchored in Old Aleppo's historic coppersmiths souq in Aleppo Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://visittosyria.com/destinations/aleppo/
+  source_attribution: VisitToSyria (Oct 2026)
+  folder29_related_id: mce-alp-009
+- id: crf-alp-003
+  name_ar: نسيج الحرير والمنسوجات الحلبية
+  name_en: Aleppine Silk & Damask Textile Weaving
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1988
+  lon: 37.156
+  craft_category: textiles_weaving
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: نسيج الحرير والمنسوجات الحلبية يمثّل صناعة المنسوجات الحريرية والقطنية التقليدية في خانات وأسواق حلب التاريخية في محافظة Aleppo في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppine Silk & Damask Textile Weaving represents traditional silk and cotton jacquard weaving historically centered around Aleppo's khans and covered markets in Aleppo Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://visittosyria.com/destinations/aleppo/
+  source_attribution: VisitToSyria (Oct 2026)
+  folder29_related_id: mce-alp-010
+- id: crf-alp-004
+  name_ar: صناعة الآلات الوترية وتراث القدود الحلبية
+  name_en: Traditional Luthiery & Al-Qudoud al-Halabiya Craft Heritage
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2005
+  lon: 37.1582
+  craft_category: musical_instruments
+  archetype_type: craft_tradition
+  unesco_ich_ref: 01578
+  contextual_header_ar: صناعة الآلات الوترية وتراث القدود الحلبية يمثّل حرف صناعة العود والقانون المرتبطة بالتراث الموسيقي للقدود الحلبية المدرج على قائمة اليونسكو في محافظة Aleppo في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Traditional Luthiery & Al-Qudoud al-Halabiya Craft Heritage represents traditional oud crafting tied to the musical lineage of Al-Qudoud al-Halabiya, both inscribed on UNESCO's Representative List in Aleppo Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578
+  - https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867
+  source_attribution: UNESCO ICH (01578; 01867)
+  folder29_related_id: mce-alp-011
+- id: crf-alp-005
+  name_ar: خان الجمرك والأسواق المسقوفة في حلب القديمة
+  name_en: Khan al-Jumruk & Old Aleppo Covered Souqs
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1986
+  lon: 37.1558
+  craft_category: historic_bazaar
+  archetype_type: historic_souq
+  unesco_ich_ref: none
+  contextual_header_ar: خان الجمرك والأسواق المسقوفة في حلب القديمة يمثّل أكبر منظومة أسواق تاريخية مسقوفة في العالم العربي تشهد عمليات ترميم متواصلة في محافظة Aleppo في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Khan al-Jumruk & Old Aleppo Covered Souqs represents the historic vaulted bazaar and caravanserai complex of Old Aleppo undergoing multi-year restoration with over nine souqs reopened in Aleppo Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://visittosyria.com/destinations/aleppo/
+  - https://whc.unesco.org/en/list/21
+  source_attribution: VisitToSyria (Oct 2026); UNESCO WHC
+- id: crf-idl-001
+  name_ar: الفخار اليدوي التقليدي في ريف إدلب
+  name_en: Rural Idlib Handmade Pottery Tradition
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.931
+  lon: 36.633
+  craft_category: pottery_ceramics
+  archetype_type: craft_tradition
+  unesco_ich_ref: ongoing_nom_2027_handmade_pottery
+  contextual_header_ar: الفخار اليدوي التقليدي في ريف إدلب يمثّل حرفة صناعة الفخار اليدوي والأواني الفخارية المرتبطة بملف ترشيح اليونسكو لعام 2027 في محافظة Idlib في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Rural Idlib Handmade Pottery Tradition represents traditional wheel- and hand-formed earthenware pottery connected to Syria's 2027 UNESCO ICH nomination for Handmade Pottery in Idlib Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH 2027 Nominations
+- id: crf-idl-002
+  name_ar: عصر الزيتون وصناعة الصابون الريفي في إدلب
+  name_en: Idlib Olive Oil Pressing & Artisan Soapmaking
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.95
+  lon: 36.61
+  craft_category: soapmaking
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: '02132'
+  contextual_header_ar: عصر الزيتون وصناعة الصابون الريفي في إدلب يمثّل حرفة المعاصر التقليدية وصناعة الصابون بزيت الزيتون والغار في أرياف إدلب في محافظة Idlib في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Idlib Olive Oil Pressing & Artisan Soapmaking represents traditional rural olive-oil soapmaking and pressing workshops across Idlib's historic olive-growing hills in Idlib Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132
+  source_attribution: Regional craft context; UNESCO ICH (02132)
+  folder29_related_id: mce-idl-004
+- id: crf-idl-003
+  name_ar: النسيج اليدوي والتطريز الريفي في بنش وأريحا
+  name_en: Binnish & Ariha Traditional Loom Weaving & Embroidery
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.814
+  lon: 36.609
+  craft_category: textiles_weaving
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: النسيج اليدوي والتطريز الريفي في بنش وأريحا يمثّل حياكة الأقمشة القطنية والصوفية والتطريز الريفي المتوارث في بلدات ريف إدلب في محافظة Idlib في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Binnish & Ariha Traditional Loom Weaving & Embroidery represents household cotton/wool loom weaving and rural embroidery traditions preserved in northern and central Idlib towns in Idlib Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Idlib_Governorate
+  source_attribution: Wikipedia
+- id: crf-hms-001
+  name_ar: نسيج الحرير والديباج الحمصي
+  name_en: Homs Traditional Silk & Brocade Weaving
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7285
+  lon: 36.7155
+  craft_category: textiles_weaving
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: نسيج الحرير والديباج الحمصي يمثّل حرفة نسج الحرير الطبيعي والشالات التقليدية الحمصية على الأنوال الخشبية في محافظة Homs في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs Traditional Silk & Brocade Weaving represents historic wooden-loom weaving of silk shawls and patterned brocade fabrics in Old Homs in Homs Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Homs
+  source_attribution: Wikipedia
+  folder29_related_id: mce-hms-005
+- id: crf-hms-002
+  name_ar: حياكة العباءة الرجالية (البشت) في حمص
+  name_en: Homs Traditional Bisht (Men's Abaa) Tailoring
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7278
+  lon: 36.7168
+  craft_category: traditional_garments
+  archetype_type: artisan_guild
+  unesco_ich_ref: '02233'
+  contextual_header_ar: حياكة العباءة الرجالية (البشت) في حمص يمثّل حرفة حياكة وتطريز البشت والعباءة الرجالية المدرجة عام 2025 على قائمة اليونسكو للتراث غير المادي في محافظة Homs في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs Traditional Bisht (Men's Abaa) Tailoring represents skilled weaving and gold-braid edging of the traditional men's Bisht/Abaa, inscribed on UNESCO's Representative List in 2025 in Homs Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/bisht-men-s-abaa-skills-and-practices-02233
+  source_attribution: UNESCO ICH (02233)
+  folder29_related_id: mce-hms-005
+- id: crf-hms-003
+  name_ar: أسواق حمص القديمة التاريخية
+  name_en: Old Homs Historic Souqs & Wool Guilds
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7282
+  lon: 36.715
+  craft_category: historic_bazaar
+  archetype_type: historic_souq
+  unesco_ich_ref: none
+  contextual_header_ar: أسواق حمص القديمة التاريخية يمثّل منظومة الأسواق التاريخية في وسط حمص التي تجمع تجار الصوف والنسيج والحرف اليدوية في محافظة Homs في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Old Homs Historic Souqs & Wool Guilds represents the historic central souq network of Homs housing wool merchants, textile weavers, and traditional craftspeople in Homs Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Homs
+  source_attribution: Wikipedia
+- id: crf-ham-001
+  name_ar: نجارة النواعير الخشبية في حماة
+  name_en: Hama Wooden Noria Carpentry Guild
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1345
+  lon: 36.7535
+  craft_category: traditional_carpentry
+  archetype_type: artisan_guild
+  unesco_ich_ref: ongoing_nom_2027_noria_irrigation
+  contextual_header_ar: نجارة النواعير الخشبية في حماة يمثّل حرفة بناء وصيانة النواعير الخشبية الضخمة على نهر العاصي المرتبطة بترشيح اليونسكو لعام 2027 في محافظة Hama في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hama Wooden Noria Carpentry Guild represents specialized joinery and maintenance of Hama's monumental wooden waterwheels, part of Syria's 2027 UNESCO ICH irrigation nomination in Hama Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  - https://whc.unesco.org/en/tentativelists/1291/
+  source_attribution: UNESCO ICH 2027 Nominations; UNESCO Tentative List
+  folder29_related_id: mce-ham-004
+- id: crf-ham-002
+  name_ar: الطباعة اليدوية بالقوالب الخشبية على القماش
+  name_en: Hama Woodblock Textile Printing
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1332
+  lon: 36.7525
+  craft_category: textiles_weaving
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: الطباعة اليدوية بالقوالب الخشبية على القماش يمثّل حرفة طباعة النقوش التقليدية بالقوالب الخشبية المنحوتة والأصباغ الطبيعية على الأقمشة القطنية في حماة في محافظة Hama في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hama Woodblock Textile Printing represents traditional hand-carved woodblock printing using natural pigments on cotton fabrics and table linens in Hama in Hama Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hama
+  source_attribution: Wikipedia
+- id: crf-ham-003
+  name_ar: سوق النورية وحرف الخيزران والخشب في حماة
+  name_en: Hama Al-Nuriya Souq & Orontes Woodcraft
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1338
+  lon: 36.7541
+  craft_category: historic_bazaar
+  archetype_type: historic_souq
+  unesco_ich_ref: none
+  contextual_header_ar: سوق النورية وحرف الخيزران والخشب في حماة يمثّل السوق التاريخي المجاور لنواعير حماة ويضم ورش النجارة والأدوات الخشبية والحرف المحلية في محافظة Hama في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hama Al-Nuriya Souq & Orontes Woodcraft represents historic market quarter near the Orontes norias hosting woodworkers, turners, and traditional household craft stalls in Hama Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hama
+  source_attribution: Wikipedia
+- id: crf-lat-001
+  name_ar: نحت وتشكيل خشب الزيتون الساحلي
+  name_en: Latakia Olive-Wood Carving & Turnery
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.531
+  lon: 35.785
+  craft_category: wood_inlay
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: نحت وتشكيل خشب الزيتون الساحلي يمثّل حرفة نحت التحف والأدوات المنزلية من أخشاب الزيتون المعمرة في الساحل السوري في محافظة Latakia في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Latakia Olive-Wood Carving & Turnery represents hand-carving and turning of kitchenware and decorative heritage items from seasoned coastal olive wood in Latakia Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Latakia_Governorate
+  source_attribution: Wikipedia
+- id: crf-lat-002
+  name_ar: صناعة صابون الغار والزيوت العطرية الساحلية
+  name_en: Coastal Laurel Oil Extraction & Artisan Soapmaking
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.58
+  lon: 35.89
+  craft_category: soapmaking
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: '02132'
+  contextual_header_ar: صناعة صابون الغار والزيوت العطرية الساحلية يمثّل حرف استخلاص زيت الغار الطبيعي من غابات كسب والساحل وتوريده لصناعة الصابون التقليدي في محافظة Latakia في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Coastal Laurel Oil Extraction & Artisan Soapmaking represents traditional laurel-berry oil extraction in Latakia's coastal mountains supplying Syria's UNESCO-listed Ghar soap tradition in Latakia Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132
+  source_attribution: UNESCO ICH (02132) contextual link
+- id: crf-lat-003
+  name_ar: التطريز الساحلي التقليدي في جبلة وريف اللاذقية
+  name_en: Jableh & Rural Latakia Coastal Embroidery
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.362
+  lon: 35.927
+  craft_category: embroidery
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: التطريز الساحلي التقليدي في جبلة وريف اللاذقية يمثّل أشغال الإبرة والتطريز اليدوي بالألوان الزاهية على الأزياء التقليدية الساحلية في محافظة Latakia في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Jableh & Rural Latakia Coastal Embroidery represents coastal needlework and brightly patterned hand embroidery decorating traditional rural dress in Jableh and Latakia in Latakia Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jableh
+  source_attribution: Wikipedia
+- id: crf-tar-001
+  name_ar: صناعة السفن الخشبية التقليدية في جزيرة أرواد
+  name_en: Arwad Island Traditional Wooden Boatbuilding
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8558
+  lon: 35.8595
+  craft_category: maritime_boatbuilding
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: ongoing_nom_2027_arwad_wooden_boatbuilding
+  contextual_header_ar: صناعة السفن الخشبية التقليدية في جزيرة أرواد يمثّل حرفة بناء القوارب والمراكب الخشبية في جزيرة أرواد (محافظة طرطوس) والمرشّحة لقائمة اليونسكو لعام 2027 في محافظة Tartus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Arwad Island Traditional Wooden Boatbuilding represents traditional wooden shipbuilding skills on Arwad Island (Tartus Governorate, NOT Latakia), nominated for UNESCO ICH in 2027 in Tartus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO ICH 2027 Nominations
+  folder29_related_id: mce-tar-001
+- id: crf-tar-002
+  name_ar: حياكة شباك الصيد والحبال البحرية في أرواد وطرطوس
+  name_en: Coastal Fishing-Net & Maritime Rope Weaving
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.857
+  lon: 35.8588
+  craft_category: maritime_boatbuilding
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: حياكة شباك الصيد والحبال البحرية في أرواد وطرطوس يمثّل حرف يدوية متوارثة لصناعة وترميم شباك الصيد البحرية في جزيرة أرواد ومرفأ طرطوس في محافظة Tartus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Coastal Fishing-Net & Maritime Rope Weaving represents hereditary maritime skills of hand-tying and repairing fishing nets and cordage along the Tartus–Arwad waterfront in Tartus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Arwad
+  source_attribution: Wikipedia
+- id: crf-tar-003
+  name_ar: الفخار والنحت الحجري في طرطوس القديمة وصافيتا
+  name_en: Old Tartus & Safita Pottery and Stonecraft
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.892
+  lon: 35.8805
+  craft_category: pottery_ceramics
+  archetype_type: historic_souq
+  unesco_ich_ref: none
+  contextual_header_ar: الفخار والنحت الحجري في طرطوس القديمة وصافيتا يمثّل ورش الفخار والنحت الحجري الكلسي في أحياء طرطوس القديمة وبلدة صافيتا في محافظة Tartus في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Old Tartus & Safita Pottery and Stonecraft represents small-scale earthenware pottery and traditional limestone masonry workshops in Old Tartus and Safita in Tartus Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Safita
+  source_attribution: Wikipedia
+  folder29_related_id: mce-tar-004
+- id: crf-dar-001
+  name_ar: حرفة القش والسعفيات والسلال في حوران
+  name_en: Hauran Straw Weaving & Basketry (Al-Saafiyat)
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.619
+  lon: 36.105
+  craft_category: basketry_plant_fibers
+  archetype_type: craft_tradition
+  unesco_ich_ref: 02282
+  contextual_header_ar: حرفة القش والسعفيات والسلال في حوران يمثّل حرفة جدل القش والألياف النباتية لصناعة الأطباق والسلال المرتبطة بعنصر السعفيات المدرج لدى اليونسكو عام 2026 في محافظة Daraa في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hauran Straw Weaving & Basketry (Al-Saafiyat) represents traditional wheat-straw and plant-fiber weaving for platters and baskets linked to UNESCO's 2026 Al Saafiyat inscription in Daraa Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/al-saafiyat-and-plant-fibers-craft-and-social-traditions-02282
+  source_attribution: UNESCO ICH (02282)
+- id: crf-dar-002
+  name_ar: النحت المعماري على حجر البازلت في بصرى الشام
+  name_en: Bosra al-Sham Basalt Stonecraft & Masonry
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5175
+  lon: 36.482
+  craft_category: stone_carving
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: النحت المعماري على حجر البازلت في بصرى الشام يمثّل مهارات نحت وترميم حجر البازلت الأسود التقليدية في بصرى الشام (درعا، وليس البصرة العراقية) في محافظة Daraa في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Bosra al-Sham Basalt Stonecraft & Masonry represents traditional black-basalt dressing and masonry skills in Bosra al-Sham (Daraa Governorate, disambiguated from Basra, Iraq) in Daraa Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22
+  source_attribution: UNESCO WHC (Ancient City of Bosra)
+  folder29_related_id: mce-dar-004
+- id: crf-dar-003
+  name_ar: حياكة الصوف والبسط الريفية في حوران
+  name_en: Rural Hauran Wool Rug & Flat-Weave Tradition
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.65
+  lon: 36.15
+  craft_category: rug_weaving
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: حياكة الصوف والبسط الريفية في حوران يمثّل نسج البسط الصوفية والمفروشات الريفية التقليدية باستخدام الأنوال الأرضية في قرى حوران في محافظة Daraa في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Rural Hauran Wool Rug & Flat-Weave Tradition represents domestic flat-weave wool rug and floor-cushion weaving preserved across rural Hauran households in Daraa Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hauran
+  source_attribution: Wikipedia
+  folder29_related_id: mce-dar-004
+- id: crf-swd-001
+  name_ar: نحت حجر البازلت والأجران التقليدية في السويداء
+  name_en: As-Suwayda Basalt Carving & Millstone Craft
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.708
+  lon: 36.5655
+  craft_category: stone_carving
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: نحت حجر البازلت والأجران التقليدية في السويداء يمثّل حرفة نحت حجر البازلت الأسود لصناعة الأجران والطواحين الحجرية والواجهات في جبل العرب في محافظة As-Suwayda في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: As-Suwayda Basalt Carving & Millstone Craft represents traditional carving of local volcanic basalt into mortars, millstones, and architectural reliefs across Jabal al-Arab in As-Suwayda Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/As-Suwayda_Governorate
+  source_attribution: Wikipedia
+- id: crf-swd-002
+  name_ar: صناعة الفضيات التقليدية وتقاليد الكحل العربي
+  name_en: Jabal al-Arab Traditional Silverwork & Arabic Kohl Heritage
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7065
+  lon: 36.5635
+  craft_category: silver_jewelry
+  archetype_type: craft_tradition
+  unesco_ich_ref: '02261'
+  contextual_header_ar: صناعة الفضيات التقليدية وتقاليد الكحل العربي يمثّل حرفة صياغة الحلي الفضية ومكاحل الزينة المرتبطة بعنصر الكحل العربي المدرج على قائمة اليونسكو عام 2025 في محافظة As-Suwayda في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Jabal al-Arab Traditional Silverwork & Arabic Kohl Heritage represents traditional rural silverwork and ornate kohl vessels associated with Arabic Kohl, inscribed on UNESCO's Representative List in 2025 in As-Suwayda Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/arabic-kohl-02261
+  source_attribution: UNESCO ICH (02261)
+- id: crf-swd-003
+  name_ar: الحرف الصوفية والمنسوجات الريفية في جبل العرب
+  name_en: As-Suwayda Rural Wool Weaving & Handicrafts
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.72
+  lon: 36.59
+  craft_category: rug_weaving
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: الحرف الصوفية والمنسوجات الريفية في جبل العرب يمثّل حرف غزل الصوف وحياكة الأغطية والمنسوجات اليدوية التقليدية في قرى محافظة السويداء في محافظة As-Suwayda في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: As-Suwayda Rural Wool Weaving & Handicrafts represents community-based wool spinning, carpet weaving, and decorative handicrafts practiced in As-Suwayda's upland villages in As-Suwayda Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  source_attribution: Wikipedia
+- id: crf-qun-001
+  name_ar: حياكة الصوف والسلال الريفية في القنيطرة
+  name_en: Quneitra Rural Wool Weaving & Domestic Basketry
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.176
+  lon: 35.955
+  craft_category: basketry_plant_fibers
+  archetype_type: craft_tradition
+  unesco_ich_ref: none
+  contextual_header_ar: حياكة الصوف والسلال الريفية في القنيطرة يمثّل الحرف المنزلية الريفية من غزل الصوف وجدل القش في بلدات القنيطرة وريفها مثل خان أرنبة في محافظة Quneitra في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Quneitra Rural Wool Weaving & Domestic Basketry represents rural domestic crafts including wool weaving and straw basketry documented in Khan Arnabah and Quneitra communities in Quneitra Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra_Governorate
+  source_attribution: Wikipedia
+- id: crf-dez-001
+  name_ar: السعفيات وجدل جريد النخل في دير الزور
+  name_en: Deir ez-Zor Palm-Frond & Al-Saafiyat Crafts
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.336
+  lon: 40.142
+  craft_category: basketry_plant_fibers
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: 02282
+  contextual_header_ar: السعفيات وجدل جريد النخل في دير الزور يمثّل حرفة جدل سعف النخيل لصناعة السلال والحصر والمراوح اليدوية المدرجة لدى اليونسكو عام 2026 في محافظة Deir ez-Zor في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Deir ez-Zor Palm-Frond & Al-Saafiyat Crafts represents Euphrates palm-frond weaving for baskets, mats, and hand fans, inscribed on UNESCO's Representative List in 2026 in Deir ez-Zor Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/al-saafiyat-and-plant-fibers-craft-and-social-traditions-02282
+  source_attribution: UNESCO ICH (02282)
+  folder29_related_id: mce-dez-003
+- id: crf-dez-002
+  name_ar: حياكة السجاد الفراتي وصياغة الفضيات في دير الزور
+  name_en: Euphrates Rug Weaving & Traditional Silverwork
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3335
+  lon: 40.139
+  craft_category: silver_jewelry
+  archetype_type: artisan_guild
+  unesco_ich_ref: none
+  contextual_header_ar: حياكة السجاد الفراتي وصياغة الفضيات في دير الزور يمثّل صناعة البسط الصوفية الملونة وحلي الفضة الفراتية التقليدية في دير الزور في محافظة Deir ez-Zor في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Euphrates Rug Weaving & Traditional Silverwork represents traditional hand-woven Euphrates wool rugs and ornate Bedouin/riverine silver jewelry in Deir ez-Zor Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: Wikipedia
+- id: crf-raq-001
+  name_ar: الخزف والفخار المزجج التقليدي في الرقة
+  name_en: Raqqa Glazed Pottery & Ceramic Heritage
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9505
+  lon: 39.012
+  craft_category: pottery_ceramics
+  archetype_type: craft_tradition
+  unesco_ich_ref: ongoing_nom_2027_handmade_pottery
+  contextual_header_ar: الخزف والفخار المزجج التقليدي في الرقة يمثّل تراث الفخار والخزف الفيروزي المرتبط بتاريخ الرقة العباسي وبملف ترشيح اليونسكو للفخار اليدوي لعام 2027 في محافظة Raqqa في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Raqqa Glazed Pottery & Ceramic Heritage represents ceramic and turquoise-glazed pottery heritage echoing Abbasid Raqqa and Syria's 2027 UNESCO Handmade Pottery nomination in Raqqa Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  - https://en.wikipedia.org/wiki/Raqqa
+  source_attribution: UNESCO ICH 2027 Nominations; Wikipedia
+  folder29_related_id: mce-raq-002
+- id: crf-raq-002
+  name_ar: حياكة البشت والعباءة وبيوت الشعر في الرقة
+  name_en: Raqqa Bedouin Weaving & Bisht (Abaa) Craft
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9535
+  lon: 39.018
+  craft_category: traditional_garments
+  archetype_type: artisan_guild
+  unesco_ich_ref: '02233'
+  contextual_header_ar: حياكة البشت والعباءة وبيوت الشعر في الرقة يمثّل حرف حياكة العباءات الرجالية (البشت) والمنسوجات الصوفية التقليدية المرتبطة بعنصر اليونسكو لعام 2025 في محافظة Raqqa في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Raqqa Bedouin Weaving & Bisht (Abaa) Craft represents traditional weaving of wool tents, rugs, and the men's Bisht/Abaa, inscribed on UNESCO's Representative List in 2025 in Raqqa Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/bisht-men-s-abaa-skills-and-practices-02233
+  source_attribution: UNESCO ICH (02233)
+- id: crf-has-001
+  name_ar: نسيج البشت والعباءة والصوف في الجزيرة
+  name_en: Jazira Bisht (Abaa) & Wool Kilim Weaving
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.505
+  lon: 40.75
+  craft_category: traditional_garments
+  archetype_type: craft_tradition
+  unesco_ich_ref: '02233'
+  contextual_header_ar: نسيج البشت والعباءة والصوف في الجزيرة يمثّل حرف حياكة البشت والعباءات والبسط الصوفية في محافظة الحسكة المرتبطة بعنصر اليونسكو لعام 2025 في محافظة Al-Hasakah في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Jazira Bisht (Abaa) & Wool Kilim Weaving represents regional wool kilim weaving and men's Bisht/Abaa tailoring linked to UNESCO's 2025 Representative List inscription in Al-Hasakah Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://ich.unesco.org/en/RL/bisht-men-s-abaa-skills-and-practices-02233
+  source_attribution: UNESCO ICH (02233)
+  folder29_related_id: mce-has-003
+- id: crf-has-002
+  name_ar: الفضيات والتطريز التراثي المتنوع في القامشلي والحسكة
+  name_en: Khabur & Qamishli Silverwork & Multi-Community Embroidery
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0522
+  lon: 41.2269
+  craft_category: embroidery
+  archetype_type: living_workshop_cluster
+  unesco_ich_ref: none
+  contextual_header_ar: الفضيات والتطريز التراثي المتنوع في القامشلي والحسكة يمثّل صياغة الفضة والتطريز اليدوي الذي يعكس التنوع الثقافي للمكونات المحلية في شمال شرق سوريا في محافظة Al-Hasakah في سوريا. يوثّق هذا السجل حرفةً تقليدية أو سوقاً تاريخياً أو تجمعاً حرفياً حياً وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Khabur & Qamishli Silverwork & Multi-Community Embroidery represents traditional silver jewelry and hand-embroidery reflecting the shared Kurdish, Arab, Assyrian, and Armenian heritage of the Jazira in Al-Hasakah Governorate, Syria. This record documents a traditional artisan craft, historic souq, or living guild archetype, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hasakah_Governorate
+  source_attribution: Wikipedia

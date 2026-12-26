@@ -1,0 +1,1413 @@
+souqs_and_khans:
+- id: dam_souq_al_hamidiyah
+  name_ar: سوق الحميدية
+  name_en: Al-Hamidiyah Souq
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5108
+  lon: 36.3008
+  archetype: covered_souq
+  era_founded: Ottoman (c. 1780; iron roof 1884)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - brocade
+  - textiles
+  - copperware
+  - mosaic wood boxes
+  - handicrafts
+  - spices
+  contextual_header_ar: سوق الحميدية معلم تجاري ومعماري تاريخي مغطى في قلب مدينة دمشق القديمة بمحافظة دمشق، ضمن النطاق الحضري المصنف على لائحة التراث العالمي لليونسكو، يتميز بسقفه الحديدي المقوس ومدخله الأثري عند بقايا معبد جوبيتر. هذا الكيان سوق تاريخي تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Al-Hamidiyah Souq is a historic covered bazaar and architectural monument in the Old City of Damascus, Damascus Governorate, inside the inscribed UNESCO World Heritage boundary, known for its arched metal roof and Roman Temple of Jupiter entrance. This entity is a historic souq, not a hotel, hospital, or modern shopping mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: dam_hamidiyah_bzouriyah
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Hamidiyah_Souq
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: dam_souq_al_buzuriyah
+  name_ar: سوق البزورية
+  name_en: Al-Buzuriyah Souq
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5094
+  lon: 36.3063
+  archetype: covered_souq
+  era_founded: Ottoman (18th c. on Roman street axis)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - spices
+  - herbs
+  - laurel soap
+  - perfumes
+  - dried fruit
+  - seeds
+  contextual_header_ar: سوق البزورية سوق تاريخي مسقوف يمتد بطول نحو مئة وخمسين متراً جنوب الجامع الأموي في دمشق القديمة بمحافظة دمشق، داخل حدود موقع اليونسكو المسجل، ويضم خانات عثمانية مرموقة كخان أسعد باشا. هذا الكيان سوق تراثي للعطارة والتجارة وليس فندقاً ولا مستشفى ولا مجمعاً تجارياً حديثاً.
+  contextual_header_en: Al-Buzuriyah Souq is a historic covered market stretching roughly 150 meters south of the Umayyad Mosque in Old Damascus, Damascus Governorate, within the inscribed UNESCO World Heritage site and lined with Ottoman khans including Khan As'ad Pasha. This entity is a historic spice souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: dam_hamidiyah_bzouriyah
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Buzuriyah_Souq
+  - https://syrianguides.com/shop-like-a-local-in-the-colorful-buzuriyeh-souq/
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); Syrian Guides; UNESCO World Heritage Centre
+- id: dam_souq_medhat_pasha
+  name_ar: سوق مدحت باشا
+  name_en: Midhat Pasha Souq
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5087
+  lon: 36.3057
+  archetype: covered_souq
+  era_founded: Roman Straight Street / Ottoman reconstruction (1878)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - textiles
+  - clothing
+  - footwear
+  - leather goods
+  - spices
+  - housewares
+  contextual_header_ar: سوق مدحت باشا سوق تاريخي مغطى يمتد على القسم الغربي من الشارع المستقيم الروماني في دمشق القديمة بمحافظة دمشق، داخل نطاق موقع التراث العالمي لليونسكو، وقد سُمي باسم الوالي العثماني مدحت باشا عام 1878. هذا الكيان سوق أثري تقليدي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Midhat Pasha Souq is a historic covered bazaar occupying the western section of the Roman Straight Street in Old Damascus, Damascus Governorate, inside the inscribed UNESCO World Heritage zone and renamed for Ottoman governor Midhat Pasha in 1878. This entity is a historic souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Midhat_Pasha_Souq
+  - https://www.wikidata.org/wiki/Q6805344
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); Wikidata (CC0); UNESCO World Heritage Centre
+- id: dam_souq_al_silah
+  name_ar: سوق السلاح
+  name_en: Souq al-Silah
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5106
+  lon: 36.3049
+  archetype: artisan_market
+  era_founded: Mamluk / Ottoman (c. 15th-18th c.)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - antiques
+  - brassware
+  - copperware
+  - damascene blades
+  - traditional crafts
+  contextual_header_ar: سوق السلاح زقاق حرفي تاريخي يتفرع قرب الزاوية الجنوبية الغربية للجامع الأموي في دمشق القديمة بمحافظة دمشق، داخل حدود موقع التراث العالمي لليونسكو، وعُرف قديماً بصناعة الأسلحة التقليدية وحرف المعادن والآلات. هذا الكيان سوق حرفي تراثي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Silah is a historic artisan lane terminating near the southwestern corner of the Umayyad Mosque in Old Damascus, Damascus Governorate, inside the inscribed UNESCO World Heritage boundary, historically known for bladesmithing and metalwork. This entity is a traditional artisan market, not a hotel, hospital, or modern shopping mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://commons.wikimedia.org/wiki/File:Damascus_Suq_al-Silah_0455.jpg
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  source_attribution: Wikimedia Commons (CC-BY-SA); Wikipedia (CC-BY-SA); UNESCO World Heritage Centre
+- id: dam_souq_al_hibal
+  name_ar: سوق الحبال
+  name_en: Souq al-Hibal
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5091
+  lon: 36.3069
+  archetype: artisan_market
+  era_founded: Ottoman (18th-19th c.)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - ropes
+  - twine
+  - hemp cordage
+  - baskets
+  - saddle gear
+  - woven fibers
+  contextual_header_ar: سوق الحبال سوق حرفي متخصص في قلب دمشق القديمة بمحافظة دمشق، داخل النطاق المحمي لموقع التراث العالمي لليونسكو، اشتهر تاريخياً ببيع الحبال والألياف الطبيعية والسلال وأدوات القوافل التقليدية. هذا الكيان سوق حرفي تاريخي أصيل وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Hibal is a historic specialized craft market in Old Damascus, Damascus Governorate, within the inscribed UNESCO World Heritage site, traditionally dedicated to handmade ropes, natural fibers, baskets, and caravan supplies. This entity is a heritage artisan market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: dam_khan_asad_pasha
+  name_ar: خان أسعد باشا
+  name_en: Khan As'ad Pasha
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5093
+  lon: 36.3067
+  archetype: historic_khan
+  era_founded: Ottoman (1751-1752)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - silk
+  - carpets
+  - spices
+  - caravan merchandise
+  - heritage exhibitions
+  contextual_header_ar: خان أسعد باشا أكبر خان تاريخي في دمشق القديمة بمحافظة دمشق، يقع على محور سوق البزورية داخل حدود موقع التراث العالمي لليونسكو، شيده الوالي أسعد باشا العظم بين 1751 و1752 بحجارة الأبلق وقباب عثمانية، وفاز ترميمه بجائزة الآغا خان للعمارة. هذا الكيان خان معماري تاريخي وليس فندقاً تجارياً ولا مستشفى ولا مولاً.
+  contextual_header_en: Khan As'ad Pasha is the largest historic caravanserai in Old Damascus, Damascus Governorate, located along Al-Buzuriyah Souq within the inscribed UNESCO World Heritage zone. Built in 1751-1752 in ablaq stone with eight domes, its restoration won the Aga Khan Award for Architecture. This entity is a historic khan monument, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_As%27ad_Pasha
+  - https://artsandculture.google.com/story/khan-as-ad-pasha-syria-cyark/7wURe2K5YFf0IQ?hl=en
+  - https://commons.wikimedia.org/wiki/File:Khan_Asad_Pasha,_Damascus.jpg
+  source_attribution: Wikipedia (CC-BY-SA); Google Arts & Culture / CyArk; Wikimedia Commons
+- id: dam_khan_sulayman_pasha
+  name_ar: خان سليمان باشا
+  name_en: Khan Sulayman Pasha
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5084
+  lon: 36.3057
+  archetype: historic_khan
+  era_founded: Ottoman (1732-1736)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - silk
+  - textiles
+  - imported caravan goods
+  contextual_header_ar: خان سليمان باشا خان عثماني تاريخي في سوق البزورية بدمشق القديمة بمحافظة دمشق، داخل نطاق موقع اليونسكو المسجل، أسسه الوالي سليمان باشا العظم بين عامي 1732 و1736. رُمم الموقع في 2025 وتحول جزء منه للاستخدام الفندقي (خان واحود)، ويُوثَّق هنا كمعلم خان معماري تاريخي وليس مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Sulayman Pasha is a historic Ottoman khan on Al-Buzuriyah Souq in Old Damascus, Damascus Governorate, inside the inscribed UNESCO World Heritage zone, built between 1732 and 1736 by Sulayman Pasha al-Azm. Following 2025 adaptive-reuse renovation as Khan Wahoud hotel, this record documents its historic architectural khan monument, not a hospital or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Sulayman_Pasha
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: dam_khan_jaqmaq
+  name_ar: خان جقمق
+  name_en: Khan Jaqmaq
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5089
+  lon: 36.3065
+  archetype: historic_khan
+  era_founded: Mamluk (1419-1420; rebuilt 1601)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - carpets
+  - textiles
+  - copperware
+  - traditional trade goods
+  contextual_header_ar: خان جقمق أحد أقدم الخانات الباقية في دمشق القديمة بمحافظة دمشق، يقع قرب الشارع المستقيم داخل حدود موقع اليونسكو المسجل، شيده الأمير المملوكي سيف الدين جقمق عام 1419-1420 وأُعيد بناؤه بشكل واسع عام 1601 في العهد العثماني. هذا الكيان خان معماري تاريخي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Khan Jaqmaq is one of the oldest surviving urban khans in Old Damascus, Damascus Governorate, off Straight Street inside the inscribed UNESCO World Heritage site, originally built by Mamluk emir Sayf ad-Din Jaqmaq in 1419-1420 and substantially rebuilt in 1601. This entity is a historic khan monument, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Jaqmaq
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: dam_khan_al_harir
+  name_ar: خان الحرير (دمشق)
+  name_en: Khan al-Harir (Damascus)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5096
+  lon: 36.3069
+  archetype: historic_khan
+  era_founded: Ottoman (1574)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - raw silk
+  - woven fabrics
+  - brocade
+  - textiles
+  contextual_header_ar: خان الحرير خان عثماني تاريخي في دمشق القديمة بمحافظة دمشق، داخل النطاق الحضري المسجل على لائحة التراث العالمي لليونسكو، اكتمل بناؤه عام 1574 ليكون مركزاً رئيسياً لتجارة الحرير والمنسوجات الدمشقية عبر القوافل. هذا الكيان خان تجاري ومعماري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Harir is a historic Ottoman-era commercial khan in Old Damascus, Damascus Governorate, located inside the inscribed UNESCO World Heritage boundary and completed in 1574 as a major hub for silk and textile merchants. This entity is a historic silk khan monument, not a hotel, hospital, or modern shopping mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: dam_khan_al_zayt
+  name_ar: خان الزيت
+  name_en: Khan al-Zayt (Damascus)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5082
+  lon: 36.3061
+  archetype: historic_khan
+  era_founded: Ottoman (18th c.)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - olive oil
+  - laurel soap
+  - agricultural provisions
+  contextual_header_ar: خان الزيت خان تاريخي تقليدي في نطاق سوق مدحت باشا والبزورية بدمشق القديمة بمحافظة دمشق، داخل حدود موقع التراث العالمي لليونسكو، اشتهر تاريخياً بتخزين وتجارة زيت الزيتون ومنتجاته القروية الواردة إلى المدينة. هذا الكيان خان تراثي تجاري وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Zayt is a historic Ottoman-era commercial khan in the Old City of Damascus near the Midhat Pasha and Buzuriyah market axis, Damascus Governorate, inside the inscribed UNESCO World Heritage zone, historically linked to olive oil and soap trade. This entity is a historic khan, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: dam_souq_al_qabqabiyah
+  name_ar: سوق القبقابية
+  name_en: Souq al-Qabqabiyah
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5112
+  lon: 36.3065
+  archetype: artisan_market
+  era_founded: Ottoman (18th-19th c.)
+  unesco_status: inscribed
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - mother-of-pearl inlaid clogs (qabqab)
+  - woodwork
+  - musical instruments
+  - ouds
+  - handicrafts
+  contextual_header_ar: سوق القبقابية سوق حرفي تقليدي قرب الجامع الأموي في دمشق القديمة بمحافظة دمشق، ضمن حدود موقع التراث العالمي لليونسكو، سُمي نسبةً إلى حرفة صناعة القباقيب الخشبية المطعّمة بالصدف، ويضم ورش الأعواد والمصنوعات الخشبية. هذا الكيان سوق حرفي تراثي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Qabqabiyah is a traditional craft market near the Umayyad Mosque in Old Damascus, Damascus Governorate, inside the inscribed UNESCO World Heritage zone, named after artisans crafting mother-of-pearl inlaid wooden clogs (qabqab) and woodcrafts. This entity is a historic artisan market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Damascus)
+- id: rdm_khan_al_arous
+  name_ar: خان العروس
+  name_en: Khan al-Arous
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.7894
+  lon: 36.5714
+  archetype: caravanserai
+  era_founded: Ayyubid (1181)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - historical caravan waystation
+  - rest stop along Damascus-Homs road
+  contextual_header_ar: خان العروس خان ومحطة قوافل أيوبية تاريخية تقع في منطقة القطيفة بمحافظة ريف دمشق، خارج حدود مواقع اليونسكو المسجلة، يعود تأسيسها إلى عام 1181 على طريق القوافل التاريخي الواصل بين دمشق وحمص وحلب. هذا الكيان خان أثري تاريخي على طريق السفر وليس فندقاً عاملاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Khan al-Arous is a historic Ayyubid-era caravanserai located in Al-Qutayfah, Rif Dimashq Governorate, outside UNESCO World Heritage boundaries. Founded in 1181 on the overland trade road linking Damascus toward Homs and Aleppo, it is a historic waystation monument, not an operating hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_al-Arous
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: rdm_khan_dannun
+  name_ar: خان دنون
+  name_en: Khan Dannun Caravanserai
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.3319
+  lon: 36.3322
+  archetype: caravanserai
+  era_founded: Mamluk (14th c. / Hejaz corridor)
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  traditional_goods:
+  - historical Hajj caravan waystation
+  - grain and travel supplies
+  contextual_header_ar: خان دنون موقع خان تاريخي على طريق الحج الشامي والقوافل جنوب دمشق في محافظة ريف دمشق، خارج حدود مواقع اليونسكو المسجلة، عرف محطة توقف استراتيجية بين دمشق وحوران وارتبط لاحقاً بسكة حديد الحجاز. هذا الكيان موقع خان تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Dannun is a historic caravanserai site south of Damascus in Rif Dimashq Governorate, outside UNESCO World Heritage boundaries. Historically a stop on the Damascus-Hauran caravan and Hajj route and later a Hejaz Railway station, this entity is a historic waystation site, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Dannun
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: rdm_souq_douma_old
+  name_ar: سوق دوما القديم
+  name_en: Douma Old Traditional Souq
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.5718
+  lon: 36.4027
+  archetype: weekly_regional_market
+  era_founded: Ottoman / Traditional Ghouta hub
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - Ghouta orchard produce
+  - dried apricots
+  - textiles
+  - farm tools
+  - crafts
+  contextual_header_ar: سوق دوما القديم سوق إقليمي تقليدي في قلب مدينة دوما بمحافظة ريف دمشق، خارج حدود مواقع اليونسكو المسجلة، شكّل تاريخياً المركز التجاري الرئيسي لتصريف منتجات بساتين الغوطة الشرقية والسلع الريفية والحرفية. هذا الكيان سوق تقليدي محلي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Douma Old Traditional Souq is a historic regional market in central Douma, Rif Dimashq Governorate, outside UNESCO World Heritage boundaries, long serving as the commercial hub for Eastern Ghouta orchard produce, tools, and rural goods. This entity is a traditional regional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Douma,_Syria
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: alp_souq_al_madina
+  name_ar: سوق المدينة (حلب)
+  name_en: Al-Madina Souq (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1989
+  lon: 37.1578
+  archetype: covered_souq
+  era_founded: Mamluk (14th c.) / Ottoman expansions
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - Aleppo laurel soap
+  - silk
+  - spices
+  - raw wool
+  - textiles
+  - copperware
+  contextual_header_ar: سوق المدينة في حلب القديمة بمحافظة حلب مجمع أسواق تاريخية مغطاة داخل نطاق موقع التراث العالمي لليونسكو، يمتد على نحو 13 كيلومتراً من الأزقة المقبية ويضم أكثر من 40 سوقاً فرعياً يعود معظمها للقرن الرابع عشر. هذا الكيان سوق تاريخي أثري وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Al-Madina Souq in the Ancient City of Aleppo, Aleppo Governorate, is a historic covered market network inside the inscribed UNESCO World Heritage boundary, historically spanning roughly 13 kilometers of vaulted alleys and over 40 sub-souqs dating from the 14th century. This entity is a historic souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://www.researchgate.net/publication/399205270_Markets_as_Mechanisms_The_Role_of_Small_Shops_in_Post-War_Urban_Recovery
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre; ResearchGate / AKTC
+- id: alp_khan_al_gumruk
+  name_ar: خان الجمرك
+  name_en: Khan al-Gumruk (Customs Khan)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1981
+  lon: 37.1558
+  archetype: historic_khan
+  era_founded: Ottoman (1574)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - silk
+  - textiles
+  - European & Eastern trade imports
+  - spices
+  contextual_header_ar: خان الجمرك أكبر خان عثماني تاريخي في حلب القديمة بمحافظة حلب، يقع ضمن أسواق المدينة المسجلة على لائحة التراث العالمي لليونسكو، شُيد عام 1574 ليكون مركزاً للتجارة الدولية والقنصليات الأوروبية في القرن السادس عشر. هذا الكيان خان معماري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Gumruk is the largest historic Ottoman caravanserai in Ancient Aleppo, Aleppo Governorate, inside the inscribed UNESCO World Heritage boundary. Completed in 1574 as a major textile and customs hub hosting foreign consulates, this entity is a historic khan monument, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: alp_khan_al_jumruk
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  - https://en.wikipedia.org/wiki/Caravanserai
+  - https://wikimapia.org/10841757/Khan-al-Jumruk
+  source_attribution: Wikipedia (CC-BY-SA); Wikimapia; UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_khan_al_wazir
+  name_ar: خان الوزير
+  name_en: Khan al-Wazir
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2073
+  lon: 37.158
+  archetype: historic_khan
+  era_founded: Ottoman (1678-1682)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - silk
+  - textiles
+  - woven garments
+  - imported merchandise
+  contextual_header_ar: خان الوزير خان عثماني ضخم في حلب القديمة بمحافظة حلب، يقع بين القلعة والجامع الأموي الكبير داخل حدود موقع اليونسكو المسجل، بناه الوالي قره محمد باشا بين 1678 و1682 وتضرر في الحرب وزلزال شباط 2023. هذا الكيان خان معماري تاريخي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Khan al-Wazir is a grand 17th-century Ottoman caravanserai in Ancient Aleppo, Aleppo Governorate, situated between the Citadel and Great Mosque within the inscribed UNESCO World Heritage zone. Built in 1678-1682 and damaged during the conflict and 2023 earthquake, it is a historic khan, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://www.archnet.org/sites/2865
+  - https://www.wikidata.org/wiki/Q12210194
+  source_attribution: Archnet; Wikidata (CC0); UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_khan_al_saboun
+  name_ar: خان الصابون
+  name_en: Khan al-Saboun
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1998
+  lon: 37.158
+  archetype: historic_khan
+  era_founded: Mamluk / Early Ottoman (early 16th c.)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - Aleppo laurel soap
+  - olive oil
+  - aromatic oils
+  contextual_header_ar: خان الصابون خان تاريخي في حلب القديمة بمحافظة حلب، داخل حدود موقع التراث العالمي لليونسكو، شُيد في مطلع القرن السادس عشر وكان من أبرز مراكز صناعة وتجارة صابون الغار الحلبي الشهير وتصديره. هذا الكيان خان معماري تجاري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Saboun is a historic early 16th-century caravanserai in Ancient Aleppo, Aleppo Governorate, inside the inscribed UNESCO World Heritage boundary, long celebrated as a primary center for the production and trade of Aleppo laurel soap. This entity is a historic khan monument, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://www.wikidata.org/wiki/Q12210184
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  source_attribution: Wikidata (CC0); Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_khan_al_shouneh
+  name_ar: خان الشونة
+  name_en: Khan al-Shouneh
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1976
+  lon: 37.1609
+  archetype: historic_khan
+  era_founded: Ottoman (1546)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - traditional Aleppine handicrafts
+  - copperware
+  - woodwork
+  - calligraphy
+  - textiles
+  contextual_header_ar: خان الشونة خان عثماني تاريخي مقابل قلعة حلب في المدينة القديمة بمحافظة حلب، داخل حدود موقع اليونسكو المسجل، بُني عام 1546 وشغل في العقود الأخيرة سوقاً للمهن والحرف التقليدية الحلبية الأصيلة. هذا الكيان خان حرفي وتجاري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Shouneh is a historic Ottoman caravanserai facing the Citadel in Ancient Aleppo, Aleppo Governorate, inside the inscribed UNESCO World Heritage zone. Built in 1546 and later adapted as a market for traditional Aleppine handicrafts, this entity is a historic khan, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  - https://maps.google.com/maps/search/khan+al-shuna/data=!4m2!3m1!1s0x152ff864d468f3f9:0xb33a245a2526e523
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_khan_al_harir
+  name_ar: خان الحرير (حلب)
+  name_en: Khan al-Harir (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2007
+  lon: 37.1551
+  archetype: historic_khan
+  era_founded: Ottoman (16th c.; reconstructed 2020)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - silk
+  - brocade
+  - fine textiles
+  - woven garments
+  contextual_header_ar: خان الحرير في حلب القديمة بمحافظة حلب خان تاريخي يشكل أحد المداخل الشمالية لسوق المدينة داخل موقع التراث العالمي لليونسكو، وقد شهد أعمال ترميم وإعادة تأهيل عام 2020 بعد أضرار الحرب. هذا الكيان خان معماري تاريخي لتجارة الحرير وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Harir in Ancient Aleppo, Aleppo Governorate, is a historic silk khan forming a northern entrance to Al-Madina Souq inside the inscribed UNESCO World Heritage zone, undergoing partial reconstruction in 2020 following war damage. This entity is a historic khan monument, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  - https://www.researchgate.net/publication/399205270_Markets_as_Mechanisms_The_Role_of_Small_Shops_in_Post-War_Urban_Recovery
+  source_attribution: Wikipedia (CC-BY-SA); ResearchGate; UNESCO World Heritage Centre
+- id: alp_souq_khan_al_nahhasin
+  name_ar: سوق خان النحاسين
+  name_en: Souq Khan al-Nahhasin
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1992
+  lon: 37.1563
+  archetype: artisan_market
+  era_founded: Ottoman (1539)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - copperware
+  - traditional footwear
+  - leather shoes
+  - brass vessels
+  contextual_header_ar: سوق خان النحاسين سوق وخان تاريخي يعود لعام 1539 في حلب القديمة بمحافظة حلب، داخل حدود موقع اليونسكو المسجل، استضاف قديماً القنصلية البلجيكية واشتهر لاحقاً بصناعة وبيع الأحذية التقليدية والجلدية والنحاسيات. هذا الكيان سوق وخان تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq Khan al-Nahhasin is a historic coppersmiths' souq and khan built in 1539 in Ancient Aleppo, Aleppo Governorate, within the inscribed UNESCO World Heritage zone. Once hosting the Belgian consulate, it later specialized in traditional leather footwear and metalwork. This entity is a historic market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  - https://en.wikipedia.org/wiki/Aleppo
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_souq_al_saqatiyah
+  name_ar: سوق السقطية
+  name_en: Souq al-Saqatiyah
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1986
+  lon: 37.1552
+  archetype: covered_souq
+  era_founded: Mamluk / Ottoman (rehabilitated 2018-2020)
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - nuts
+  - spices
+  - traditional confections
+  - leather goods
+  - everyday provisions
+  contextual_header_ar: سوق السقطية زقاق مقبّى تاريخي يعود للعصرين المملوكي والعثماني على المحور الرئيسي لسوق المدينة في حلب القديمة بمحافظة حلب، داخل حدود موقع اليونسكو، وقد نُفذ فيه مشروع رائد للترميم مع مؤسسة الآغا خان للثقافة. هذا الكيان سوق تاريخي مرمم جزئياً وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Souq al-Saqatiyah is a vaulted Mamluk-Ottoman market alley along Al-Madina Souq's main spine in Ancient Aleppo, Aleppo Governorate, inside the inscribed UNESCO World Heritage zone. Rehabilitated as a pilot project by the Aga Khan Trust for Culture (2018-2020), this entity is a historic souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://presentations.thebestinheritage.com/2021/rehabilitation-of-souk-al-saqatiyya
+  - https://www.atlasobscura.com/places/souk-al-saqatiya
+  - https://ijaetjournal.com/index.php/ijaet/article/view/1694
+  source_attribution: The Best in Heritage / AKTC; Atlas Obscura; IJAET; UNESCO World Heritage Centre
+- id: alp_souq_al_attarin
+  name_ar: سوق العطارين (حلب)
+  name_en: Souq al-Attarin (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1984
+  lon: 37.157
+  archetype: covered_souq
+  era_founded: Mamluk / Ottoman
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - spices
+  - medicinal herbs
+  - textiles
+  - incense
+  contextual_header_ar: سوق العطارين سوق مسقوف تاريخي داخل سوق المدينة في حلب القديمة بمحافظة حلب، ضمن حدود موقع التراث العالمي لليونسكو، كان تاريخياً السوق الرئيسي للتوابل والأعشاب ثم تحول جزء واسع منه لتجارة الأقمشة والمنسوجات. هذا الكيان سوق أثري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Attarin is a historic covered herb and spice market inside Al-Madina Souq in Ancient Aleppo, Aleppo Governorate, within the inscribed UNESCO World Heritage zone, later incorporating extensive textile stalls alongside spice vendors. This entity is a historic souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_souq_al_haddadin
+  name_ar: سوق الحدادين (حلب)
+  name_en: Souq al-Haddadin (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2015
+  lon: 37.1566
+  archetype: artisan_market
+  era_founded: Mamluk / Ottoman
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - wrought ironwork
+  - forged tools
+  - agricultural blades
+  - traditional hardware
+  contextual_header_ar: سوق الحدادين سوق حرفي تاريخي عند أحد المداخل الشمالية للمدينة القديمة في حلب بمحافظة حلب، داخل حدود موقع التراث العالمي لليونسكو، عُرف تقليدياً بورش الحدادة وصناعة الأدوات المعدنية والزراعية اليدوية. هذا الكيان سوق حرفي تراثي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Haddadin is a historic blacksmiths' market at a northern entrance to Ancient Aleppo, Aleppo Governorate, inside the inscribed UNESCO World Heritage boundary, historically home to dozens of traditional metalworking workshops. This entity is a historic artisan market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_khan_khayr_bek
+  name_ar: خان خير بك
+  name_en: Khan Khayr Bek
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2022
+  lon: 37.1558
+  archetype: historic_khan
+  era_founded: Mamluk (1514)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - silk
+  - caravan merchandise
+  - regional trade goods
+  contextual_header_ar: خان خير بك خان مملوكي متطور معمارياً في حي السويقة داخل حلب القديمة بمحافظة حلب، ضمن حدود موقع التراث العالمي لليونسكو، بناه الأمير خير بك عام 1514 قبيل العهد العثماني. هذا الكيان خان معماري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Khayr Bek is a late Mamluk-era urban caravanserai in the Suwayqa quarter of Ancient Aleppo, Aleppo Governorate, inside the inscribed UNESCO World Heritage zone. Commissioned by Prince Khayr Bek in 1514, this entity is a historic khan monument, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://www.archnet.org/sites/2155
+  source_attribution: Archnet; UNESCO World Heritage Centre (Ancient City of Aleppo)
+- id: alp_khan_tuman
+  name_ar: خان طومان
+  name_en: Khan Tuman Caravanserai
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1175
+  lon: 37.0508
+  archetype: caravanserai
+  era_founded: Ayyubid (1189; Mamluk 1478; Ottoman 1652)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - historical overland caravan waystation
+  - rest stop south of Aleppo
+  contextual_header_ar: خان طومان خان ومحطة قوافل تاريخية تقع على الضفة الشرقية لنهر قويق جنوب مدينة حلب في محافظة حلب، خارج حدود موقع اليونسكو المسجل للمدينة القديمة، تعود نواته الأيوبية إلى عام 1189 مع إضافات مملوكية وعثمانية. هذا الكيان خان أثري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Tuman is a historic 12th-century caravanserai south of Aleppo near the Queiq River, Aleppo Governorate, outside the inscribed Ancient City of Aleppo UNESCO boundary. Originally built in 1189 with Mamluk (1478) and Ottoman (1652) additions, it is a historic waystation, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Tuman_(building)
+  - https://en.wikipedia.org/wiki/Khan_Tuman
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: hms_souq_al_masqouf
+  name_ar: السوق المسقوف (حمص)
+  name_en: Al-Souq al-Masqouf (Homs Covered Souq)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7289
+  lon: 36.7155
+  archetype: covered_souq
+  era_founded: Mamluk / Ottoman
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - cloth
+  - clothing
+  - leatherwork
+  - cobbling
+  - carpentry
+  - metalwork
+  contextual_header_ar: السوق المسقوف في حمص القديمة بمحافظة حمص شبكة تاريخية من الأزقة المغطاة تمتد جنوب وشرق جامع النوري الكبير باتجاه القلعة، خارج حدود مواقع اليونسكو المسجلة، وتضم ورش الحرفيين وتجار الأقمشة والملابس. هذا الكيان سوق تاريخي مسقوف وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Al-Souq al-Masqouf in Old Homs, Homs Governorate, is a historic network of vaulted covered lanes extending south and east from the Great Mosque of al-Nuri toward the citadel, outside UNESCO boundaries. Combining cloth merchants and craft workshops, this entity is a historic covered souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: hms_old_souq
+  source_urls:
+  - https://comesyria.com/en/places/covered-souqs-of-homs
+  - https://en.wikipedia.org/wiki/Homs
+  source_attribution: ComeSyria; Wikipedia (CC-BY-SA); OpenStreetMap ODbL
+- id: hms_souq_al_harir
+  name_ar: سوق الحرير (حمص)
+  name_en: Souq al-Harir (Homs)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7285
+  lon: 36.716
+  archetype: artisan_market
+  era_founded: Ottoman
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - silk
+  - woven textiles
+  - fabrics
+  - embroidery
+  contextual_header_ar: سوق الحرير أحد الأسواق التاريخية المتخصصة المتصلة بشبكة السوق المسقوف في حمص القديمة بمحافظة حمص، خارج حدود مواقع اليونسكو المسجلة، وعُرف تقليدياً بتجارة الحرير والأقمشة والمنسوجات التقليدية. هذا الكيان سوق حرفي وتجاري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Harir is a historic textile market lane within the Old Homs covered souq complex in Homs Governorate, outside UNESCO World Heritage boundaries, traditionally carrying the name of the silk trade. This entity is a heritage artisan market, not a hotel, hospital, or modern shopping mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://comesyria.com/en/places/covered-souqs-of-homs
+  source_attribution: ComeSyria; OpenStreetMap ODbL
+- id: hms_souq_al_khudra
+  name_ar: سوق الخضرة (حمص القديمة)
+  name_en: Souq al-Khudra (Old Homs Market)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7294
+  lon: 36.7166
+  archetype: weekly_regional_market
+  era_founded: Ottoman / Traditional urban market
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - regional produce
+  - spices
+  - dairy
+  - household sundries
+  contextual_header_ar: سوق الخضرة سوق تقليدي يومي يقع بمحاذاة جامع القاسمي قرب السوق المسقوف في حمص القديمة بمحافظة حمص، خارج حدود مواقع اليونسكو المسجلة، ويخدم سكان المدينة والريف المحيط بالمنتجات الزراعية والسلع اليومية. هذا الكيان سوق شعبي تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Khudra is a traditional daily market adjacent to the Qasimi Mosque and the covered souq in Old Homs, Homs Governorate, outside UNESCO World Heritage boundaries, supplying regional agricultural produce and everyday goods. This entity is a traditional regional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://comesyria.com/en/places/covered-souqs-of-homs
+  source_attribution: ComeSyria; OpenStreetMap ODbL
+- id: ham_khan_rustum_pasha
+  name_ar: خان رستم باشا
+  name_en: Khan Rustum Pasha
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1306
+  lon: 36.7523
+  archetype: historic_khan
+  era_founded: Ottoman (1556 / 964 AH)
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - handicrafts
+  - textiles
+  - caravan merchandise
+  contextual_header_ar: خان رستم باشا خان عثماني تاريخي في شارع المرابط بمدينة حماة بمحافظة حماة، خارج حدود مواقع اليونسكو المسجلة، شيده الصدر الأعظم رستم باشا عام 1556 حول فناء مكشوف تتوسطه قاعة صلاة مقببة. هذا الكيان خان معماري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Rustum Pasha is a historic Ottoman caravanserai on al-Murabit Street in Hama, Hama Governorate, outside UNESCO World Heritage boundaries. Built in 1556 by Grand Vizier Rustem Pasha around a courtyard with a domed prayer room, this entity is a historic khan, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://comesyria.com/en/places/khan-rustem-pasha-hama
+  - https://en.wikipedia.org/wiki/Hama
+  source_attribution: ComeSyria; Wikipedia (CC-BY-SA); OpenStreetMap ODbL
+- id: ham_khan_asad_pasha
+  name_ar: خان أسعد باشا (حماة)
+  name_en: Khan As'ad Pasha (Hama)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1272
+  lon: 36.751
+  archetype: historic_khan
+  era_founded: Ottoman (18th c.)
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - grain
+  - wool
+  - textiles
+  - caravan goods
+  contextual_header_ar: خان أسعد باشا في حماة بمحافظة حماة خان عثماني تاريخي يقع قرب السوق الطويل جنوب قلعة حماة، خارج حدود مواقع اليونسكو المسجلة، ويميز عن خان أسعد باشا الأشهر في دمشق. هذا الكيان معلم خان تجاري تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan As'ad Pasha in Hama, Hama Governorate, is a historic Ottoman-era khan and marketplace located near Souq al-Tawil south of Hama Citadel, outside UNESCO World Heritage boundaries (distinct from the namesake khan in Damascus). This entity is a historic khan, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://mapcarta.com/N14049297156
+  source_attribution: Mapcarta / OpenStreetMap ODbL
+- id: ham_souq_al_tawil
+  name_ar: السوق الطويل (حماة)
+  name_en: Souq al-Tawil (Hama)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1292
+  lon: 36.7516
+  archetype: covered_souq
+  era_founded: Ottoman
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - traditional textiles
+  - ablaq clothing
+  - spices
+  - housewares
+  - handicrafts
+  contextual_header_ar: السوق الطويل في حماة بمحافظة حماة محور تسوق تاريخي تقليدي يتصل مباشرة بخان رستم باشا على خط شارع المرابط، خارج حدود مواقع اليونسكو المسجلة، ويعد من أبرز الأسواق القديمة الحية في المدينة. هذا الكيان سوق تقليدي تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Tawil in Hama, Hama Governorate, is a historic market street directly connected to Khan Rustum Pasha along the al-Murabit axis, outside UNESCO World Heritage boundaries, serving as one of Hama's core traditional bazaars. This entity is a historic souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://comesyria.com/en/places/khan-rustem-pasha-hama
+  - https://mapcarta.com/N14049297156
+  source_attribution: ComeSyria; Mapcarta / OpenStreetMap ODbL
+- id: ltk_khan_al_dukhan
+  name_ar: خان الدخان (اللاذقية)
+  name_en: Khan al-Dukhan (Tobacco Khan, Latakia)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5159
+  lon: 35.7745
+  archetype: historic_khan
+  era_founded: Ottoman (16th c.)
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - Latakia smoked tobacco (historical)
+  - museum artifacts from Ugarit and Ebla
+  contextual_header_ar: خان الدخان خان عثماني تاريخي يعود للقرن السادس عشر مقابل ميناء اللاذقية في محافظة اللاذقية، خارج حدود مواقع اليونسكو المسجلة، سُمي باسم تجارة التبغ اللاذقاني ويضم اليوم المتحف الوطني باللاذقية. هذا الكيان خان معماري تاريخي ومتحف وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Dukhan is a 16th-century Ottoman caravanserai opposite the port in Latakia, Latakia Governorate, outside UNESCO World Heritage boundaries. Named for its historic role in the Latakia tobacco trade, it now houses the National Museum of Latakia (one hall reopened May 2026). This entity is a historic khan, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://comesyria.com/en/guides/syria-museums-what-is-where
+  - https://comesyria.com/en/routes/latakia-kamiliyah-quarter-walk
+  - https://lattakia.net/en/guide
+  source_attribution: ComeSyria; Lattakia Network; Wikipedia (CC-BY-SA)
+- id: ltk_old_souq
+  name_ar: السوق القديم (اللاذقية)
+  name_en: Latakia Old Souq & Bazaar Quarter
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.518
+  lon: 35.7785
+  archetype: covered_souq
+  era_founded: Ottoman
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - spices
+  - olive oil soap
+  - fabrics
+  - nuts
+  - coastal crafts
+  contextual_header_ar: السوق القديم في اللاذقية بمحافظة اللاذقية شبكة أزقة تجارية تاريخية تقع قرب الجامع الكبير والقوس الروماني، خارج حدود مواقع اليونسكو المسجلة، وتباع فيها التوابل والصابون والأقمشة والسلع اليومية بطابع الميناء المتوسطي. هذا الكيان سوق تقليدي قديم وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Latakia Old Souq in Latakia Governorate is a network of narrow historic bazaar lanes near the Great Mosque and Roman Arch, outside UNESCO World Heritage boundaries, selling spices, olive-oil soap, fabrics, and everyday goods. This entity is a historic coastal souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://www.takeyourbackpack.com/backpacking-in-syria/visit-latakia/
+  - https://syriagoapp.com/en/destinations/latakia
+  source_attribution: TakeYourBackpack; SyriaGO
+- id: ltk_souq_jableh_old
+  name_ar: سوق جبلة القديم
+  name_en: Jableh Old Traditional Souq
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.3621
+  lon: 35.9265
+  archetype: artisan_market
+  era_founded: Mamluk / Ottoman
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - olive oil
+  - coastal spices
+  - textiles
+  - copperware
+  - traditional crafts
+  contextual_header_ar: سوق جبلة القديم سوق تقليدي ساحلي يمتد بين المسرح الروماني وجامع السلطان إبراهيم بن أدهم في مدينة جبلة بمحافظة اللاذقية، خارج حدود مواقع اليونسكو المسجلة، ويعكس استمرارية التجارة المحلية منذ العهود الإسلامية. هذا الكيان سوق تقليدي حرفي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Jableh Old Traditional Souq is a historic coastal market running between the Roman Theatre and the Sultan Ibrahim ibn Adham Mosque in Jableh, Latakia Governorate, outside UNESCO World Heritage boundaries. This entity is a traditional coastal market, not a hotel, hospital, or modern shopping mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://syriagoapp.com/en/destinations/latakia
+  - https://en.wikipedia.org/wiki/Jableh
+  source_attribution: SyriaGO; Wikipedia (CC-BY-SA)
+- id: trt_souq_al_qadim
+  name_ar: السوق القديم (طرطوس)
+  name_en: Tartus Old Town Souq (Souq al-Qadim)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.892
+  lon: 35.878
+  archetype: covered_souq
+  era_founded: Medieval Crusader / Ottoman
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - textiles
+  - spices
+  - fishing supplies
+  - olive oil soap
+  - everyday goods
+  contextual_header_ar: السوق القديم في البلدة القديمة لطرطوس بمحافظة طرطوس سوق ساحلي تاريخي داخل النسيج الصليبي والعثماني قرب القلعة والكاتدرائية، خارج حدود مواقع اليونسكو المسجلة، ويميز بأنه في محافظة طرطوس لا اللاذقية. هذا الكيان سوق تقليدي قديم وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Tartus Old Town Souq (Souq al-Qadim) is a historic coastal market within the medieval Crusader and Ottoman urban fabric of Tartus, Tartus Governorate (distinct from Latakia), outside UNESCO World Heritage boundaries. This entity is a traditional old souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: trt_old_town
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tartus
+  - https://en.wikivoyage.org/wiki/Tartous
+  source_attribution: Wikipedia (CC-BY-SA); Wikivoyage
+- id: trt_safita_old_market
+  name_ar: سوق صافيتا القديم
+  name_en: Safita Old Hillside Market
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8194
+  lon: 36.117
+  archetype: weekly_regional_market
+  era_founded: Ottoman / Traditional mountain market
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - olive oil
+  - mountain herbs
+  - woven textiles
+  - household tools
+  - local crafts
+  contextual_header_ar: سوق صافيتا القديم سوق إقليمي تقليدي يمتد حول سفح برج صافيتا التاريخي في محافظة طرطوس، خارج حدود مواقع اليونسكو المسجلة، ويخدم قرى الجبال الساحلية بالمنتجات الريفية والزيت والأدوات التقليدية. هذا الكيان سوق جبلي تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Safita Old Hillside Market is a traditional regional market clustered around the historic Safita Tower in Tartus Governorate, outside UNESCO World Heritage boundaries, serving coastal mountain villages with olive oil, herbs, and tools. This entity is a traditional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tartus
+  - https://en.wikipedia.org/wiki/Safita
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: idl_khan_murad_pasha
+  name_ar: خان مراد باشا (معرة النعمان)
+  name_en: Khan Murad Pasha (Maarrat al-Nu'man)
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6476
+  lon: 36.6749
+  archetype: caravanserai
+  era_founded: Ottoman (1573-1574 / 981 AH)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - historical overland caravan waystation
+  - mosaic museum (post-1985 restoration)
+  contextual_header_ar: خان مراد باشا في معرة النعمان بمحافظة إدلب أكبر خان أثري في سوريا بمساحة تقارب سبعة آلاف متر مربع، خارج حدود مواقع اليونسكو المسجلة، شيده الدفتردار العثماني مراد جلبي عام 1573-1574 ورُمم متحفاً عام 1985 ثم تضرر عام 2015. هذا الكيان خان معماري تاريخي وليس فندقاً ولا مستشفى ولا مولاً.
+  contextual_header_en: Khan Murad Pasha in Maarrat al-Nu'man, Idlib Governorate, is Syria's largest caravanserai (~7,000 sq m), outside UNESCO World Heritage boundaries. Built in 1573-1574 by Ottoman treasurer Murad Celebi, restored as a museum in 1985, and damaged in 2015, this entity is a historic caravanserai, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://www.archnet.org/sites/4319
+  - https://www.archnet.org/authorities/6472
+  source_attribution: Archnet; Syrian Directorate-General of Antiquities and Museums (cited by Archnet)
+- id: idl_khan_al_sabil
+  name_ar: خان السبل
+  name_en: Khan al-Sabil Historic Waystation
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.7575
+  lon: 36.7564
+  archetype: caravanserai
+  era_founded: Medieval Islamic / Ottoman
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - historical Aleppo-Hama caravan stop
+  - basalt stone architecture
+  contextual_header_ar: خان السبل بلدة ومحطة قوافل تاريخية تقع على طريق حلب-حماة شمال معرة النعمان في محافظة إدلب، خارج حدود مواقع اليونسكو المسجلة، وتحتفظ بأبواب بازلتية أثرية وآثار معمارية قديمة توثق مسار التجارة التاريخي. هذا الكيان موقع خان تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan al-Sabil is a historic caravan waystation village on the Aleppo-Hama corridor north of Maarrat al-Nu'man in Idlib Governorate, outside UNESCO World Heritage boundaries, noted for ancient basalt doors and roadside ruins. This entity is a historic caravanserai site, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_al-Sabil
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: idl_khan_shaykhun
+  name_ar: خان شيخون التاريخي
+  name_en: Khan Shaykhun Historic Caravanserai Site
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.4389
+  lon: 36.6511
+  archetype: caravanserai
+  era_founded: Mamluk (14th c., Emir Shaykhu al-Umari)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - historical caravan waystation
+  - cereals
+  - cotton
+  - embroidery
+  contextual_header_ar: خان شيخون موقع تاريخي يستمد اسمه من خان أو كارافان سراي مملوكي من القرن الرابع عشر بناه الأمير سيف الدين شيخو العمري على طريق دمشق-حلب جنوب محافظة إدلب، خارج حدود مواقع اليونسكو المسجلة. هذا الكيان موقع خان تاريخي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Shaykhun in southern Idlib Governorate, outside UNESCO World Heritage boundaries, takes its name from a 14th-century Mamluk caravanserai founded by Emir Sayf al-Din Shaykhu al-Umari on the Damascus-Aleppo highway. This entity is a historic caravanserai site, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Shaykhun
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: dra_bosra_old_souq
+  name_ar: سوق بصرى الشام القديم
+  name_en: Bosra al-Sham Ancient Market Quarter
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5181
+  lon: 36.4817
+  archetype: covered_souq
+  era_founded: Roman / Islamic / Ottoman
+  unesco_status: inscribed
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - grain
+  - basalt crafts
+  - Hauran wool
+  - spices
+  - pilgrimage caravan supplies
+  contextual_header_ar: سوق بصرى الشام القديم نطاق تجاري أثري داخل مدينة بصرى الشام القديمة بمحافظة درعا في سوريا (وليس البصرة في العراق)، يقع ضمن حدود موقع التراث العالمي لليونسكو، وخدم تاريخياً قوافل الحج والتجارة عبر حوران. هذا الكيان سوق أثري تاريخي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Bosra al-Sham Ancient Market Quarter sits inside the inscribed UNESCO World Heritage site of Ancient Bosra in Daraa Governorate, Syria (NOT Basra, Iraq). Historically serving pilgrimage and Hauran trade caravans along Roman and medieval axes, this entity is a historic market quarter, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: dra_bosra_al_sham
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ancient_City_of_Bosra
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: Wikipedia (CC-BY-SA); UNESCO World Heritage Centre (Ancient City of Bosra)
+- id: dra_daraa_al_balad_souq
+  name_ar: سوق درعا البلد القديم
+  name_en: Daraa al-Balad Historic Souq
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6119
+  lon: 36.103
+  archetype: weekly_regional_market
+  era_founded: Ottoman / Traditional Hauran hub
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - Hauran wheat
+  - olive oil
+  - livestock supplies
+  - textiles
+  - everyday wares
+  contextual_header_ar: سوق درعا البلد القديم سوق إقليمي تقليدي في القسم التاريخي من مدينة درعا قرب الجامع العمري بمحافظة درعا، خارج حدود مواقع اليونسكو المسجلة، ويعد المركز التجاري الأقدم لتبادل غلال سهل حوران والسلع المحلية. هذا الكيان سوق تقليدي إقليمي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Daraa al-Balad Historic Souq is a traditional regional market in the older quarter of Daraa near the Omari Mosque, Daraa Governorate, outside UNESCO World Heritage boundaries, serving as a historic trading center for Hauran grain and local goods. This entity is a traditional souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: dra_al_balad
+  source_urls:
+  - https://en.wikipedia.org/wiki/Daraa
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: swd_old_central_souq
+  name_ar: السوق المركزي القديم (السويداء)
+  name_en: As-Suwayda Old Central Souq
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7089
+  lon: 36.5665
+  archetype: artisan_market
+  era_founded: Late Ottoman / Early 20th c.
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  traditional_goods:
+  - grape molasses (dibs)
+  - raisins
+  - basalt tools
+  - wool rugs
+  - local crafts
+  contextual_header_ar: السوق المركزي القديم في مدينة السويداء بمحافظة السويداء سوق تقليدي تاريخي خارج حدود مواقع اليونسكو المسجلة، عُرف بتجارة منتجات جبل العرب من الدبس والزبيب والمنسوجات الصوفية. نظراً للتوترات الأمنية في المحافظة منذ تموز 2025، يُصنف مغلقاً بانتظار التحقق الميداني وليس فندقاً ولا مستشفى ولا مولاً.
+  contextual_header_en: As-Suwayda Old Central Souq is a traditional bazaar in As-Suwayda city, As-Suwayda Governorate, outside UNESCO World Heritage boundaries, known for Jabal al-Arab grape molasses, raisins, and wool goods. Flagged closed_needs_field_check due to conflict conditions in the province since July 2025; it is a historic market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://comesyria.com/en/guides/syria-museums-what-is-where
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  source_attribution: ComeSyria; Wikipedia (CC-BY-SA)
+- id: swd_shahba_old_souq
+  name_ar: سوق شهبا التقليدي
+  name_en: Shahba Traditional Market
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.8551
+  lon: 36.6285
+  archetype: weekly_regional_market
+  era_founded: Roman urban footprint / Late Ottoman
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  traditional_goods:
+  - grain
+  - local dairy
+  - woven wool
+  - agricultural implements
+  contextual_header_ar: سوق شهبا التقليدي سوق محلي إقليمي يقوم على المخطط الحضري الروماني لمدينة فيليبوبوليس (شهبا) بمحافظة السويداء، خارج حدود مواقع اليونسكو المسجلة، ويُصنف مغلقاً بانتظار التحقق الميداني بعد أحداث تموز 2025 في المحافظة. هذا الكيان سوق تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Shahba Traditional Market is a regional market overlaying the Roman urban grid of Philippopolis (Shahba) in As-Suwayda Governorate, outside UNESCO World Heritage boundaries. Flagged closed_needs_field_check pending post-July 2025 security verification in the governorate, it is a traditional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: swd_shahba
+  source_urls:
+  - https://comesyria.com/en/guides/syria-museums-what-is-where
+  - https://en.wikipedia.org/wiki/Shahba
+  source_attribution: ComeSyria; Wikipedia (CC-BY-SA)
+- id: qnt_khan_arnabah
+  name_ar: سوق وخان أرنبة
+  name_en: Khan Arnabah Historic Waystation & Market
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1753
+  lon: 35.8931
+  archetype: caravanserai
+  era_founded: Ottoman / Traditional Golan corridor
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - agricultural produce
+  - apples
+  - dairy
+  - livestock supplies
+  - travel provisions
+  contextual_header_ar: خان أرنبة محطة قوافل تاريخية وسوق إقليمي في محافظة القنيطرة جنوب غرب سوريا، خارج حدود مواقع اليونسكو المسجلة، تقع على الطريق التاريخي الواصل بين دمشق وهضبة الجولان. هذا الكيان خان وسوق طريق تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Khan Arnabah is a historic waystation and regional market town in Quneitra Governorate, southwestern Syria, outside UNESCO World Heritage boundaries, positioned along the historic road linking Damascus to the Golan Heights. This entity is a traditional waystation market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: qnt_khan_arnabah
+  source_urls:
+  - https://en.wikipedia.org/wiki/Khan_Arnabah
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: qnt_madinat_al_salam_market
+  name_ar: سوق مدينة السلام الإقليمي
+  name_en: Madinat al-Salam Regional Market
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1892
+  lon: 35.8622
+  archetype: weekly_regional_market
+  era_founded: Late 20th c. (traditional regional successor)
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - seasonal produce
+  - household goods
+  - rural textiles
+  - dry provisions
+  contextual_header_ar: سوق مدينة السلام الإقليمي سوق محلي يخدم المركز الإداري الجديد لمحافظة القنيطرة (مدينة السلام / القنيطرة الجديدة) خارج حدود مواقع اليونسكو المسجلة، ويمثل امتداداً تجارياً للقرى المحيطة بالقنيطرة. هذا الكيان سوق إقليمي شعبي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Madinat al-Salam Regional Market serves the administrative center of Quneitra Governorate (New Quneitra / Madinat al-Salam), outside UNESCO World Heritage boundaries, functioning as the local weekly and daily exchange hub. This entity is a traditional regional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: qnt_madinat_al_salam
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: dez_al_souq_al_muqabbi
+  name_ar: السوق المقبّى (دير الزور)
+  name_en: Al-Souq al-Muqabbi (Seven Covered Souqs of Deir ez-Zor)
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3359
+  lon: 40.1408
+  archetype: covered_souq
+  era_founded: Late Ottoman (1865)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - spices
+  - tent ropes
+  - carpets
+  - blacksmith tools
+  - carved wooden chests
+  - wool
+  - wheat
+  contextual_header_ar: السوق المقبّى في وسط دير الزور بمحافظة دير الزور شبكة تاريخية من سبعة أسواق مسقوفة شُيدت عام 1865 خارج حدود مواقع اليونسكو المسجلة، وضمت أسواق العطارين والتجار والحدادين والخشابين والحبال، وتعرضت لدمار واسع عام 2012 مع مشاريع تأهيل لاحقة. هذا الكيان سوق أثري متضرر وليس فندقاً ولا مستشفى ولا مولاً.
+  contextual_header_en: Al-Souq al-Muqabbi in central Deir ez-Zor, Deir ez-Zor Governorate, is a late Ottoman network of seven vaulted covered markets built in 1865, outside UNESCO boundaries, serving spice, carpet, blacksmith, carpentry, and Bedouin rope trades. Largely destroyed in 2012 with ongoing UNDP rehabilitation, it is a historic souq, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: dez_old_market_euphrates
+  source_urls:
+  - https://comesyria.com/en/places/deir-ez-zor-old-souqs
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor
+  source_attribution: ComeSyria; Wikipedia (CC-BY-SA); Deir ez-Zor Chamber of Commerce / UNDP references
+- id: dez_al_mayadin_weekly_souq
+  name_ar: سوق الميادين الأسبوعي
+  name_en: Al-Mayadin Regional River Market
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.0186
+  lon: 40.4536
+  archetype: weekly_regional_market
+  era_founded: Ottoman / Traditional Euphrates hub
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - Euphrates valley grain
+  - livestock supplies
+  - wool
+  - spices
+  - traditional fabrics
+  contextual_header_ar: سوق الميادين الإقليمي سوق شعبي تقليدي على ضفاف نهر الفرات جنوب شرق دير الزور في محافظة دير الزور، خارج حدود مواقع اليونسكو المسجلة، ويعد نقطة تبادل تاريخية للمجتمعات الريفية والبدوية حول الحبوب والماشية والأقمشة. هذا الكيان سوق إقليمي تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Al-Mayadin Regional River Market is a traditional Euphrates valley market town bazaar southeast of Deir ez-Zor, Deir ez-Zor Governorate, outside UNESCO World Heritage boundaries, historically linking rural farmers and pastoralists. This entity is a traditional regional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Mayadin
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: rqq_old_souq_quarter
+  name_ar: السوق القديم والفردوس (الرقة)
+  name_en: Raqqa Old Souq & Al-Ferdous Market
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9502
+  lon: 39.0108
+  archetype: covered_souq
+  era_founded: Late Ottoman / Early 20th c.
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  traditional_goods:
+  - cotton
+  - wool
+  - spices
+  - traditional garments
+  - rural hardware
+  contextual_header_ar: السوق القديم والفردوس في مدينة الرقة بمحافظة الرقة منطقة أسواق تقليدية تاريخية خارج حدود مواقع اليونسكو المسجلة، تركزت فيها التجارة المحلية بالقطن والصوف والأقمشة والتوابل قبل أن تشهد أضراراً جسيمة خلال النزاع. هذا الكيان سوق تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Raqqa Old Souq and Al-Ferdous Market is a traditional bazaar quarter in Raqqa city, Raqqa Governorate, outside UNESCO World Heritage boundaries, historically trading cotton, wool, spices, and rural supplies before sustaining heavy conflict damage. This entity is a traditional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: rqq_al_ferdous_souq
+  source_urls:
+  - https://en.wikipedia.org/wiki/Raqqa
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: rqq_al_mansour_bazaar
+  name_ar: سوق المنصور (الرقة)
+  name_en: Souq al-Mansour (Raqqa)
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9522
+  lon: 39.0068
+  archetype: weekly_regional_market
+  era_founded: Mid-20th c. traditional market
+  unesco_status: none
+  conservation_access_status: partially_restored_needs_field_check
+  traditional_goods:
+  - textiles
+  - spices
+  - seasonal produce
+  - everyday wares
+  contextual_header_ar: سوق المنصور في وسط مدينة الرقة بمحافظة الرقة سوق شعبي إقليمي تقليدي خارج حدود مواقع اليونسكو المسجلة، يشكل شرياناً تجارياً يومياً لسكان المدينة والريف الفراتي المحيط. هذا الكيان سوق شعبي تقليدي وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Souq al-Mansour in central Raqqa, Raqqa Governorate, is a traditional regional market corridor outside UNESCO World Heritage boundaries, serving as an active daily trade hub for urban residents and the surrounding Euphrates countryside. This entity is a traditional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: rqq_23_february_mansour
+  source_urls:
+  - https://en.wikipedia.org/wiki/Raqqa
+  source_attribution: Wikipedia (CC-BY-SA)
+- id: hsk_qamishli_old_souq
+  name_ar: السوق القديم (القامشلي)
+  name_en: Qamishli Historic Old Souq
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0522
+  lon: 41.2292
+  archetype: covered_souq
+  era_founded: Early 20th c. (1920s-1930s Mandate era)
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - gold & silver filigree
+  - fabrics
+  - Kurdish/Assyrian/Arab attire
+  - spices
+  - tea
+  - crafts
+  contextual_header_ar: السوق القديم في مدينة القامشلي بمحافظة الحسكة سوق تاريخي متعدد الثقافات تأسس في مطلع القرن العشرين، خارج حدود مواقع اليونسكو المسجلة، وتلتقي فيه تجارة الأكراد والعرب والسريان والأرمن للأقمشة والتوابل والمصاغات. هذا الكيان سوق تقليدي قديم وليس فندقاً ولا مستشفى ولا مركز تسوق حديثاً.
+  contextual_header_en: Qamishli Historic Old Souq in Al-Hasakah Governorate is an early 20th-century multicultural bazaar, outside UNESCO World Heritage boundaries, where Kurdish, Arab, Assyrian, and Armenian merchants trade fabrics, spices, tea, and traditional attire. This entity is a historic market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: null
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qamishli
+  - https://www.takeyourbackpack.com/backpacking-in-syria/visit-latakia/
+  source_attribution: Wikipedia (CC-BY-SA); TakeYourBackpack
+- id: hsk_al_hasakah_central_souq
+  name_ar: السوق المركزي (الحسكة)
+  name_en: Al-Hasakah Central Working Market
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.5042
+  lon: 40.7458
+  archetype: weekly_regional_market
+  era_founded: Early 20th c. (traditional Jazira hub)
+  unesco_status: none
+  conservation_access_status: open_to_visitors
+  traditional_goods:
+  - Jazira grain
+  - wool
+  - spices
+  - traditional fabrics
+  - agricultural goods
+  contextual_header_ar: السوق المركزي في مدينة الحسكة بمحافظة الحسكة سوق إقليمي عامل متعدد اللغات والثقافات في قلب الجزيرة السورية، خارج حدود مواقع اليونسكو المسجلة، يجمع التجارة العربية والكردية والسريانية بالمنتجات الريفية والأقمشة. هذا الكيان سوق تقليدي إقليمي وليس فندقاً ولا مستشفى ولا مولاً حديثاً.
+  contextual_header_en: Al-Hasakah Central Working Market in Al-Hasakah Governorate is a multilingual regional market in Syria's Jazira, outside UNESCO World Heritage boundaries, blending Arabic, Kurdish, and Syriac trade in grains, wool, spices, and fabrics. This entity is a traditional regional market, not a hotel, hospital, or modern mall.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  folder22_cross_ref: hsk_city_center
+  source_urls:
+  - https://www.takeyourbackpack.com/backpacking-in-syria/visit-latakia/
+  - https://en.wikipedia.org/wiki/Al-Hasakah
+  source_attribution: TakeYourBackpack; Wikipedia (CC-BY-SA)

@@ -134,7 +134,39 @@ def load_content_dir(
 
         for idx, item in enumerate(raw.get("walking_tours", []) or []):
             try:
-                tours.append(WalkingTour.model_validate(item))
+                norm_item = item
+                if isinstance(item, dict) and "title_ar" not in item and "name_ar" in item:
+                    dur_min = int(round(float(item.get("duration_hours") or 2.0) * 60))
+                    raw_stops = item.get("stops") or []
+                    per_stop_dwell = max(15, dur_min // max(1, len(raw_stops)))
+                    norm_stops = []
+                    for s_idx, st in enumerate(raw_stops, start=1):
+                        if not isinstance(st, dict):
+                            continue
+                        norm_stops.append(
+                            {
+                                "order": int(st.get("order") or s_idx),
+                                "place_id": st.get("place_id") or f"{item.get('id', 'tour')}_stop_{s_idx}",
+                                "title_ar": st.get("title_ar") or st.get("stop_name_ar") or "",
+                                "title_en": st.get("title_en") or st.get("stop_name_en") or "",
+                                "lat": st.get("lat"),
+                                "lon": st.get("lon"),
+                                "dwell_minutes": int(st.get("dwell_minutes") or per_stop_dwell),
+                                "audio_script_ar": st.get("audio_script_ar") or "",
+                                "audio_script_en": st.get("audio_script_en") or "",
+                            }
+                        )
+                    norm_item = {
+                        "id": item.get("id", ""),
+                        "governorate": item.get("governorate", ""),
+                        "title_ar": item.get("name_ar", ""),
+                        "title_en": item.get("name_en", ""),
+                        "duration_minutes": dur_min,
+                        "distance_km": float(item.get("distance_km") or 0.0),
+                        "difficulty": item.get("difficulty") or "easy",
+                        "stops": norm_stops,
+                    }
+                tours.append(WalkingTour.model_validate(norm_item))
             except ValidationError as exc:
                 errors.append(f"{path.name}: walking_tours[{idx}] validation failed: {exc}")
 

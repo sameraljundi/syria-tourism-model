@@ -1,0 +1,318 @@
+governorate_icons:
+- id: sig_icon_damascus
+  governorate: Damascus
+  region_cluster: damascene
+  signature_icon_ar: ياسمينة دمشق والجامع الأموي
+  signature_icon_en: Damascus Jasmine & Umayyad Courtyard Minaret
+  icon_key: damascus_jasmine_umayyad_minaret
+  motto_tagline_ar: عراقة الياسمين ونبض أقدم عاصمة مأهولة
+  motto_tagline_en: Timeless jasmine and the pulse of an ancient capital
+  landmark_anchor_id: damascus_umayyad_mosque
+  lat: 33.5116
+  lon: 36.3064
+  palette_hint_hex: '#2B5B84'
+  unesco_status: inscribed_in_danger
+  dialect_sample_greeting_ar: يسعد صباحك شامي، كيفك اليوم؟ الله يعطيك العافية
+  dialect_sample_greeting_en: Good morning, Damascene friend — how are you today? May God grant you strength.
+  disambiguation_note_ar: محافظة دمشق تشمل المدينة القديمة والأحياء الحضرية المحيطة، وتُميَّز إدارياً عن محافظة ريف دمشق.
+  disambiguation_note_en: Damascus Governorate covers the Old City and urban core, administratively distinct from Rif Dimashq Governorate.
+  contextual_header_ar: دمشق — أيقونة المدينة القديمة وتراثها الحي
+  contextual_header_en: Damascus — Old City Icon & Living Heritage
+  source_urls:
+  - https://whc.unesco.org/en/list/20/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO World Heritage Centre (C 20, inscribed 1979; List in Danger 2013); UNESCO ICH; SAWWAH-Syria P3 curation
+- id: sig_icon_rif_dimashq
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  signature_icon_ar: الوردة الشامية ومدرجات معلولا
+  signature_icon_en: Damask Rose of Al-Mrah & Maaloula Cliffside Terraces
+  icon_key: rif_dimashq_rose_maaloula_terraces
+  motto_tagline_ar: عبير القلمون وحكايات الجبل والآرامية الحية
+  motto_tagline_en: Scent of Qalamoun roses and living mountain Aramaic
+  landmark_anchor_id: rif_dimashq_maaloula_village
+  lat: 33.8453
+  lon: 36.5472
+  palette_hint_hex: '#B84A62'
+  unesco_status: tentative_list
+  dialect_sample_greeting_ar: أهلاً وسهلاً فيك بجبال القلمون والغوطة
+  dialect_sample_greeting_en: Welcome warmly to the mountains of Qalamoun and the Ghouta oasis.
+  disambiguation_note_ar: ريف دمشق محافظة مستقلة تحيط بمدينة دمشق وتشمل معلولا وصيدنايا والزبداني وبردى والمراح.
+  disambiguation_note_en: Rif Dimashq is a separate governorate surrounding Damascus city, encompassing Maaloula, Saidnaya, Zabadani, and Al-Mrah.
+  contextual_header_ar: ريف دمشق — واحة الغوطة وجبال القلمون
+  contextual_header_en: Rif Dimashq — Ghouta Oasis & Qalamoun Peaks
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO Tentative List (Maaloula, 1999); UNESCO ICH (Damascene rose in Al-Mrah, 2019 RL); SAWWAH-Syria P3 curation
+- id: sig_icon_aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  signature_icon_ar: قلعة حلب وصابون الغار
+  signature_icon_en: Citadel of Aleppo & Ghar Laurel Soap Stamp
+  icon_key: aleppo_citadel_ghar_soap
+  motto_tagline_ar: حجر القلعة وعطر الغار ومقامات الطرب الحلبي
+  motto_tagline_en: Citadel stone, laurel scent, and the melodies of Qudoud
+  landmark_anchor_id: aleppo_citadel
+  lat: 36.1992
+  lon: 37.1628
+  palette_hint_hex: '#8B6F4E'
+  unesco_status: inscribed_in_danger
+  dialect_sample_greeting_ar: شلونك خيو، يا مية أهلاً وسهلاً فيك بحلب الشهباء
+  dialect_sample_greeting_en: How are you, my friend? A hundred welcomes to Aleppo the Grey-White City.
+  disambiguation_note_ar: التسمية المعتمدة لمجموعة اللهجة والمنطقة هي aleppine حصراً؛ والمدينة القديمة مُدرجة على قائمة التراث العالمي المعرض للخطر.
+  disambiguation_note_en: Canonical region/dialect spelling is strictly aleppine; Ancient City of Aleppo is inscribed on the UNESCO World Heritage List in Danger (1986; In Danger 2013).
+  contextual_header_ar: حلب — قلعة التاريخ وعاصمة الحرف والقدود
+  contextual_header_en: Aleppo — Citadel of History, Craft & Qudoud
+  source_urls:
+  - https://whc.unesco.org/en/list/21/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO World Heritage Centre (C 21, 1986; In Danger 2013); UNESCO ICH (Al-Qudoud al-Halabiya 2021 RL, Aleppo Ghar soap 2024 RL)
+- id: sig_icon_homs
+  governorate: Homs
+  region_cluster: central
+  signature_icon_ar: قلعة الحصن وأعمدة تدمر
+  signature_icon_en: Krak des Chevaliers & Palmyra Colonnade Arch
+  icon_key: homs_krak_palmyra_arch
+  motto_tagline_ar: قلب سوريا بين حجارة الحصن ورمال تدمر العريقة
+  motto_tagline_en: Heart of Syria linking Krak stone and Palmyra sands
+  landmark_anchor_id: homs_krak_des_chevaliers
+  lat: 34.7569
+  lon: 36.2947
+  palette_hint_hex: '#A67B5B'
+  unesco_status: inscribed_in_danger
+  dialect_sample_greeting_ar: كيفك خالي؟ منور حمص العدية
+  dialect_sample_greeting_en: How are you, friend? You brighten up Homs al-Adiyyah.
+  disambiguation_note_ar: 'محافظة حمص تضم موقعين مدرجين على قائمة التراث العالمي: تدمر (1980) وقلعة الحصن (ضمن موقع قلعة الحصن وقلعة صلاح الدين 2006)؛ وليست قريبة من محافظة حماة إلا بالحدود الإدارية.'
+  disambiguation_note_en: 'Homs Governorate hosts two UNESCO World Heritage properties: Palmyra (1980) and Krak des Chevaliers (jointly inscribed with Qal''at Salah El-Din in 2006). Qasr al-Hayr al-Sharqi (tentative list) is also in eastern Homs.'
+  contextual_header_ar: حمص — بوابة العاصي والبادية
+  contextual_header_en: Homs — Gateway to the Orontes & Badia
+  source_urls:
+  - https://whc.unesco.org/en/list/23/
+  - https://whc.unesco.org/en/list/1229/
+  source_attribution: UNESCO World Heritage Centre (C 23 Palmyra 1980; C 1229 Crac des Chevaliers 2006; both In Danger 2013)
+- id: sig_icon_hama
+  governorate: Hama
+  region_cluster: central
+  signature_icon_ar: ناعورة حماة الخشبية على العاصي
+  signature_icon_en: Wooden Noria Waterwheel on the Orontes
+  icon_key: hama_orontes_noria_wheel
+  motto_tagline_ar: أنين النواعير الخالدة وظلال بساتين العاصي
+  motto_tagline_en: The timeless song of turning norias above the Orontes
+  landmark_anchor_id: hama_al_muhammadiyya_noria
+  lat: 35.1353
+  lon: 36.7539
+  palette_hint_hex: '#5C4033'
+  unesco_status: tentative_list
+  dialect_sample_greeting_ar: يا هلا بالغالي، نورت ديار العاصي والنواعير
+  dialect_sample_greeting_en: Welcome, dear guest — you light up the land of the Orontes and norias.
+  disambiguation_note_ar: نواعير حماة وأفاميا مدرجتان على القائمة المؤقتة لليونسكو (1999) وليستا مدرجتين بعد على القائمة النهائية للتراث العالمي.
+  disambiguation_note_en: Norias of Hama and Apamea (Afamia) are on Syria's UNESCO Tentative List (1999), not yet inscribed on the final World Heritage List.
+  contextual_header_ar: حماة — إيقاع الماء والخشب التاريخي
+  contextual_header_en: Hama — Rhythm of Water and Ancient Timber
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO Tentative List (Norias of Hama 1999; Apamea 1999); UNESCO ICH 2027 irrigation nomination
+- id: sig_icon_latakia
+  governorate: Latakia
+  region_cluster: coastal
+  signature_icon_ar: أبجدية أوغاريت وموج الساحل
+  signature_icon_en: Ugaritic Alphabet Tablet & Mediterranean Pine Coast
+  icon_key: latakia_ugarit_tablet_coast
+  motto_tagline_ar: من هنا انطلقت أول أبجدية بين البحر وغابات الصنوبر
+  motto_tagline_en: Where the first alphabet met the sea and pine mountains
+  landmark_anchor_id: latakia_ugarit_tell_shamra
+  lat: 35.6019
+  lon: 35.7819
+  palette_hint_hex: '#1B6B93'
+  unesco_status: inscribed_in_danger
+  dialect_sample_greeting_ar: أهلين خيي، كيفك اليوم؟ الجو عالبحر بياخد العقل
+  dialect_sample_greeting_en: Hello, brother — how are you? The breeze by the sea is wonderful today.
+  disambiguation_note_ar: تضم محافظة اللاذقية قلعة صلاح الدين (مدرجة مع قلعة الحصن على قائمة التراث العالمي 2006) وموقع أوغاريت (قائمة مؤقتة 1999).
+  disambiguation_note_en: Latakia Governorate contains Qal'at Salah El-Din (inscribed jointly with Krak des Chevaliers, UNESCO 2006; In Danger 2013) and Ugarit/Tell Shamra (Tentative List, 1999).
+  contextual_header_ar: اللاذقية — مهد الأبجدية وجمال الساحل
+  contextual_header_en: Latakia — Cradle of the Alphabet & Coast
+  source_urls:
+  - https://whc.unesco.org/en/list/1229/
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre (C 1229 Qal'at Salah El-Din 2006); UNESCO Tentative List (Ugarit 1999)
+- id: sig_icon_tartus
+  governorate: Tartus
+  region_cluster: coastal
+  signature_icon_ar: شراع أرواد وقلعة طرطوس البحرية
+  signature_icon_en: Arwad Wooden Boat Sail & Sea Citadel
+  icon_key: tartus_arwad_wooden_boat
+  motto_tagline_ar: جزيرة البحر الوحيدة وحرفة السفن الخشبية العريقة
+  motto_tagline_en: Syria's sole inhabited island and wooden boatbuilding craft
+  landmark_anchor_id: tartus_arwad_island
+  lat: 34.8559
+  lon: 35.8594
+  palette_hint_hex: '#2A8C82'
+  unesco_status: tentative_list
+  dialect_sample_greeting_ar: يا مية أهلاً، نورت طرطوس وجزيرة أرواد
+  dialect_sample_greeting_en: A hundred welcomes — you brighten Tartus and Arwad Island.
+  disambiguation_note_ar: جزيرة أرواد تتبع إدارياً لمحافظة طرطوس (وليست لمحافظة اللاذقية)، وكل من طرطوس وأرواد على القائمة المؤقتة لليونسكو (1999).
+  disambiguation_note_en: Arwad Island belongs administratively to Tartus Governorate (NOT Latakia). Both Tartus fortress city and Arwad Island are on Syria's UNESCO Tentative List (1999).
+  contextual_header_ar: طرطوس — أرواد وتراث الملاحة الفينيقية
+  contextual_header_en: Tartus — Arwad & Maritime Heritage
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO Tentative List (Tartus & Arwad Island, 1999); UNESCO ICH 2027 wooden boatbuilding nomination
+- id: sig_icon_idlib
+  governorate: Idlib
+  region_cluster: aleppine
+  signature_icon_ar: غصن زيتون إدلب ورقيم إيبلا
+  signature_icon_en: Idlib Olive Branch & Ebla Royal Clay Tablet
+  icon_key: idlib_olive_branch_ebla_tablet
+  motto_tagline_ar: كنوز إيبلا الملكية وظلال الزيتون والمدن المنسية
+  motto_tagline_en: Royal archives of Ebla amid olive groves and Dead Cities
+  landmark_anchor_id: idlib_ebla_tell_mardikh
+  lat: 35.7983
+  lon: 36.7986
+  palette_hint_hex: '#6B8E23'
+  unesco_status: inscribed_in_danger
+  dialect_sample_greeting_ar: يا هلا خيو، حياك الله بديار الزيتون الخضرا
+  dialect_sample_greeting_en: Welcome, brother — may God bless you in the green land of olives.
+  disambiguation_note_ar: تضم إدلب عدة مجمعات من القرى القديمة في شمال سوريا (تراث عالمي 2011؛ معرض للخطر 2013)، فيما يقع موقع إيبلا (تل مرديخ) على القائمة المؤقتة (1999).
+  disambiguation_note_en: Idlib includes multiple parks of the Ancient Villages of Northern Syria (UNESCO inscribed 2011; In Danger 2013), while Ebla (Tell Mardikh) is on the Tentative List (1999).
+  contextual_header_ar: إدلب — أرض الزيتون وأرشيف إيبلا العريق
+  contextual_header_en: Idlib — Olive Highlands & Ancient Ebla
+  source_urls:
+  - https://whc.unesco.org/en/list/1348/
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre (C 1348 Ancient Villages of Northern Syria 2011; In Danger 2013); Tentative List (Ebla 1999)
+- id: sig_icon_daraa
+  governorate: Daraa
+  region_cluster: southern
+  signature_icon_ar: مدرج بصرى الشام البازلتي
+  signature_icon_en: Bosra al-Sham Basalt Roman Theatre
+  icon_key: daraa_bosra_basalt_theatre
+  motto_tagline_ar: حجر البازلت الأسود وصدى المسرح في سهل حوران
+  motto_tagline_en: Black basalt stone and theatre echoes across the Hauran plain
+  landmark_anchor_id: daraa_bosra_roman_theatre
+  lat: 32.5177
+  lon: 36.4816
+  palette_hint_hex: '#3B3B40'
+  unesco_status: inscribed_in_danger
+  dialect_sample_greeting_ar: هلا ومرحبا، حي الله الضيف بسهل حوران
+  dialect_sample_greeting_en: Hello and welcome — may God greet our guest in the Hauran plain.
+  disambiguation_note_ar: بصرى الشام في محافظة درعا السورية (بازلت أسود ومدرج روماني) وليست مدينة البصرة في جنوب العراق.
+  disambiguation_note_en: Bosra al-Sham is in Daraa Governorate, Syria (UNESCO 1980, basalt Roman theatre) — distinct from Basra in southern Iraq.
+  contextual_header_ar: درعا — بصرى الشام وسلة قمح حوران
+  contextual_header_en: Daraa — Bosra al-Sham & Hauran Grain Plain
+  source_urls:
+  - https://whc.unesco.org/en/list/22/
+  source_attribution: UNESCO World Heritage Centre (C 22 Ancient City of Bosra, inscribed 1980; List in Danger 2013)
+- id: sig_icon_as_suwayda
+  governorate: As-Suwayda
+  region_cluster: southern
+  signature_icon_ar: لوحة فسيفساء شهبا وكروم جبل العرب
+  signature_icon_en: Shahba Basalt Mosaic & Jabal al-Arab Grapevine
+  icon_key: suwayda_shahba_mosaic_vine
+  motto_tagline_ar: أصالة البازلت وكروم العنب وضيافة جبل العرب
+  motto_tagline_en: Basalt craftsmanship, mountain vineyards, and warm hospitality
+  landmark_anchor_id: suwayda_shahba_museum
+  lat: 32.855
+  lon: 36.6286
+  palette_hint_hex: '#6E3B6E'
+  unesco_status: none
+  dialect_sample_greeting_ar: أهلاً وسهلاً فيك بجبل العرب، الدار دارك
+  dialect_sample_greeting_en: Welcome warmly to Jabal al-Arab — consider this home your own.
+  disambiguation_note_ar: لا توجد مواقع في محافظة السويداء مدرجة حالياً على قائمة اليونسكو للتراث العالمي أو القائمة المؤقتة، وتتميز بآثار شهبا وقنوات والكروم.
+  disambiguation_note_en: As-Suwayda Governorate currently has no inscribed or tentative UNESCO World Heritage properties; its cultural anchors include Shahba (Philippopolis) and Qanawat.
+  contextual_header_ar: السويداء — فسيفساء شهبا وكروم البازلت
+  contextual_header_en: As-Suwayda — Shahba Mosaics & Basalt Vines
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre (status verification); SAWWAH-Syria P3 curation
+- id: sig_icon_quneitra
+  governorate: Quneitra
+  region_cluster: southern
+  signature_icon_ar: غابات جباتا الخشب ونبع الجولان
+  signature_icon_en: Jubata al-Khashab Oak Woods & Highland Spring
+  icon_key: quneitra_oak_highland_spring
+  motto_tagline_ar: سكون المرتفعات ونسيم السنديان وينابيع المياه العذبة
+  motto_tagline_en: Quiet highlands, oak canopies, and clear mountain springs
+  landmark_anchor_id: quneitra_jubata_al_khashab_reserve
+  lat: 33.2189
+  lon: 35.8294
+  palette_hint_hex: '#3F6A4F'
+  unesco_status: none
+  dialect_sample_greeting_ar: حياك الله بالهضبة، يا أهلاً وسهلاً
+  dialect_sample_greeting_en: May God welcome you to the highlands — glad to have you.
+  disambiguation_note_ar: لا توجد مواقع في محافظة القنيطرة مدرجة على قوائم اليونسكو؛ وتُعد طبيعة جباتا الخشب والمنطقة الحرجية أبرز معالمها التراثية والبيئية المتاحة حالياً.
+  disambiguation_note_en: Quneitra Governorate has no UNESCO inscribed or tentative sites; its heritage and eco-anchors center on Jubata al-Khashab forest reserve and highland springs.
+  contextual_header_ar: القنيطرة — مرتفعات السنديان والينابيع
+  contextual_header_en: Quneitra — Oak Highlands & Freshwater Springs
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO World Heritage Centre (status verification); SAWWAH-Syria P3 curation
+- id: sig_icon_deir_ez_zor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  signature_icon_ar: الجسر المعلق ومملكة ماري على الفرات
+  signature_icon_en: Euphrates Suspension Bridge & Mari Seal Emblem
+  icon_key: deir_ez_zor_euphrates_mari
+  motto_tagline_ar: نخيل الفرات وألواح ماري ودورة أوروبوس التاريخية
+  motto_tagline_en: Euphrates palms and ancient archives of Mari and Dura-Europos
+  landmark_anchor_id: deir_ez_zor_mari_tell_hariri
+  lat: 34.5494
+  lon: 40.8903
+  palette_hint_hex: '#C19A6B'
+  unesco_status: tentative_list
+  dialect_sample_greeting_ar: يا هلا ومرحبا بيك بديار الفرات، شلونك يا يبه؟
+  dialect_sample_greeting_en: Welcome warmly to the land of the Euphrates — how are you, friend?
+  disambiguation_note_ar: موقعا ماري (تل حريري) ودورة أوروبوس مدرجان على القائمة المؤقتة لليونسكو (1999 و2011) وليسا مدرجين بعد على القائمة النهائية. ماري في دير الزور شرق سوريا.
+  disambiguation_note_en: Mari (Tell Hariri) and Dura-Europos are on Syria's UNESCO Tentative List (1999; combined Euphrates nomination 2011), not yet inscribed on the final World Heritage List.
+  contextual_header_ar: دير الزور — نخيل الفرات وحضارة ماري
+  contextual_header_en: Deir ez-Zor — Euphrates Palms & Mari Heritage
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Mari 1999; Dura-Europos 1999; Mari & Europos-Dura 2011)
+- id: sig_icon_raqqa
+  governorate: Raqqa
+  region_cluster: eastern
+  signature_icon_ar: باب بغداد وقوس الرافقة العباسي
+  signature_icon_en: Bab Baghdad Brick Arch of Abbasid Al-Rafiqa
+  icon_key: raqqa_bab_baghdad_arch
+  motto_tagline_ar: أقواس الآجر العباسي ومرايا الفرات الساكنة
+  motto_tagline_en: Abbasid brick arches overlooking calm Euphrates waters
+  landmark_anchor_id: raqqa_bab_baghdad
+  lat: 35.9481
+  lon: 39.0269
+  palette_hint_hex: '#B5651D'
+  unesco_status: tentative_list
+  dialect_sample_greeting_ar: يا مية هلا ومراحب، نورت الرقة والرافقة
+  dialect_sample_greeting_en: A hundred warm welcomes — you brighten Raqqa and Al-Rafiqa.
+  disambiguation_note_ar: الرقة - الرافقة (المدينة العباسية) مدرجة على القائمة المؤقتة لليونسكو (1999) وليست مدرجة على القائمة النهائية.
+  disambiguation_note_en: Raqqa-Rafiqa (the Abbasid City) is on Syria's UNESCO Tentative List (1999), not yet inscribed on the final World Heritage List.
+  contextual_header_ar: الرقة — باب بغداد وتراث الرافقة
+  contextual_header_en: Raqqa — Bab Baghdad & Abbasid Al-Rafiqa
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  source_attribution: UNESCO Tentative List (Raqqa-Rafiqa, 1999)
+- id: sig_icon_al_hasakah
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  signature_icon_ar: سنابل الجزيرة وألوان السعفيات التراثية
+  signature_icon_en: Jazira Wheat Sheaf & Woven Al-Saafiyat Motif
+  icon_key: hasakah_jazira_wheat_saafiyat
+  motto_tagline_ar: سهول القمح الذهبية وفسيفساء اللغات والحرف العريقة
+  motto_tagline_en: Golden wheat plains and a mosaic of languages and crafts
+  landmark_anchor_id: hasakah_tell_halaf
+  lat: 36.8261
+  lon: 40.0408
+  palette_hint_hex: '#C89D28'
+  unesco_status: none
+  dialect_sample_greeting_ar: يا هلا بيك بالجزيرة، أهلاً وسهلاً وبخير دايماً
+  dialect_sample_greeting_en: Welcome to the Jazira — may you always be in good health.
+  disambiguation_note_ar: لا توجد مواقع في محافظة الحسكة مدرجة حالياً على قائمة اليونسكو للتراث العالمي أو المؤقتة، وتحتضن تلالاً أثرية عريقة مثل تل حلف وتل براك وتل موزان.
+  disambiguation_note_en: Al-Hasakah Governorate has no inscribed or tentative UNESCO World Heritage properties; its major archaeological tells include Tell Halaf, Tell Brak, and Tell Mozan.
+  contextual_header_ar: الحسكة — سنابل الجزيرة وتلالها الأثرية
+  contextual_header_en: Al-Hasakah — Jazira Wheat Plains & Ancient Tells
+  source_urls:
+  - https://whc.unesco.org/en/statesparties/sy/
+  - https://ich.unesco.org/en/state/syrian-arab-republic-SY
+  source_attribution: UNESCO World Heritage Centre (status verification); UNESCO ICH (Al Saafiyat 2026 RL)

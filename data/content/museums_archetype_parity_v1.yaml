@@ -1,0 +1,783 @@
+museums:
+- id: mus-dam-001
+  name_ar: المتحف الوطني بدمشق
+  name_en: National Museum of Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5125
+  lon: 36.2901
+  museum_type: national
+  conservation_access_status: open_to_visitors
+  unesco_status: buffer_zone_ancient_city_of_damascus
+  access_note_ar: أُعيد افتتاح المتحف في ديسمبر 2025 بعد إغلاق أمني مؤقت في نوفمبر 2025؛ يُنصح بالتحقق من ساعات الدوام الرسمية قبل الزيارة.
+  access_note_en: Reopened in December 2025 following a temporary November 2025 security closure; confirm current hours locally before visiting.
+  contextual_header_ar: المتحف الوطني بدمشق هو أقدم وأكبر متحف وطني في سوريا، تأسس عام 1919 ويضم مقتنيات أوغاريت وماري وإيبلا وكنيس دورا أوروبوس والتماثيل التدمرية. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: National Museum of Damascus is Syria's oldest and largest national museum (founded 1919), housing finds from Ugarit, Mari, Ebla, the Dura-Europos synagogue, and Palmyrene reliefs. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/places/national-museum-of-damascus
+  - https://en.wikipedia.org/wiki/National_Museum_of_Damascus
+  source_attribution: ComeSyria (Nov 2026); Wikipedia
+- id: mus-dam-002
+  name_ar: قصر العظم (متحف التقاليد الشعبية)
+  name_en: Azm Palace — Museum of Popular Arts and Traditions
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51018
+  lon: 36.30697
+  museum_type: folk_tradition
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_ancient_city_of_damascus
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: قصر العظم (متحف التقاليد الشعبية) هو قصر عثماني يعود للقرن الثامن عشر في قلب دمشق القديمة ويُعد متحفاً رئيسياً للتقاليد الشعبية والحرف الدمشقية. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Azm Palace — Museum of Popular Arts and Traditions is an 18th-century Ottoman palace in the heart of Old Damascus serving as Syria's flagship museum of popular arts, costumes, and traditional crafts. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Azm_Palace_(Damascus)
+  - https://whc.unesco.org/en/list/20
+  source_attribution: Wikipedia; UNESCO WHC (Ancient City of Damascus)
+- id: mus-dam-003
+  name_ar: متحف الخط العربي (المدرسة الجقمقية)
+  name_en: Museum of Arabic Calligraphy (Jaqmaqiyya Madrasa)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51253
+  lon: 36.3067
+  museum_type: specialized_historical
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_ancient_city_of_damascus
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف الخط العربي (المدرسة الجقمقية) هو متحف متخصص بالخط العربي يقع في المدرسة الجقمقية المملوكية شمال الجامع الأموي في دمشق القديمة. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Museum of Arabic Calligraphy (Jaqmaqiyya Madrasa) is a specialized museum of Arabic calligraphy housed in the Mamluk-era Jaqmaqiyya Madrasa just north of the Umayyad Mosque. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Jaqmaqiyya_Madrasa
+  - https://whc.unesco.org/en/list/20
+  source_attribution: Wikipedia; UNESCO WHC (Ancient City of Damascus)
+- id: mus-dam-004
+  name_ar: متحف الطب والعلوم عند العرب (البيمارستان النوري)
+  name_en: Museum of Medicine and Science in Syria (Bimaristan Nur al-Din)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.51094
+  lon: 36.3046
+  museum_type: specialized_historical
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_ancient_city_of_damascus
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف الطب والعلوم عند العرب (البيمارستان النوري) هو بيمارستان تاريخي من القرن الثاني عشر يوثّق تاريخ الطب والعلوم والصيدلة في التراث العربي والإسلامي. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Museum of Medicine and Science in Syria (Bimaristan Nur al-Din) is a 12th-century medieval hospital complex documenting the history of Arab and Islamic medicine, pharmacology, and science. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Nur_al-Din_Bimaristan
+  - https://whc.unesco.org/en/list/20
+  source_attribution: Wikipedia; UNESCO WHC (Ancient City of Damascus)
+- id: mus-dam-005
+  name_ar: متحف مدينة دمشق التاريخي (بيت العقاد)
+  name_en: Historical Museum of Damascus (Beit al-Aqad)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.50895
+  lon: 36.3059
+  museum_type: ethnographic
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_ancient_city_of_damascus
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف مدينة دمشق التاريخي (بيت العقاد) هو بيت دمشقي تقليدي مرمّم يستعرض التطور التاريخي والمعماري لمدينة دمشق عبر العصور. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Historical Museum of Damascus (Beit al-Aqad) is a restored traditional Damascene courtyard house displaying the urban, architectural, and historical evolution of Damascus. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20
+  - https://en.wikipedia.org/wiki/Old_City_of_Damascus
+  source_attribution: UNESCO WHC; Wikipedia
+- id: mus-dam-006
+  name_ar: المتحف الحربي بدمشق
+  name_en: Military Museum of Damascus
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5117
+  lon: 36.2882
+  museum_type: specialized_historical
+  conservation_access_status: restricted_access
+  unesco_status: none
+  access_note_ar: الدخول قد يتطلب تصريحاً مسبقاً؛ يُرجى التحقق من حالة الافتتاح الرسمية محلياً.
+  access_note_en: Entry may be restricted or require prior authorization; verify official opening status locally.
+  contextual_header_ar: المتحف الحربي بدمشق هو متحف عسكري تاريخي بجوار التكية السليمانية يضم أسلحة تاريخية ودروعاً ووثائق من تاريخ سوريا. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Military Museum of Damascus is a historical military museum next to the Sulaymaniyah Takiyya housing historic arms, armor, and archival exhibits. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Military_Museum_(Damascus)
+  source_attribution: Wikipedia
+- id: mus-dam-007
+  name_ar: متحف الزراعة بدمشق
+  name_en: Damascus Agriculture Museum
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5131
+  lon: 36.298
+  museum_type: specialized_historical
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف الزراعة بدمشق هو متحف متخصص بتاريخ الزراعة التقليدية وأدوات الفلاحة والمحاصيل السورية. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Damascus Agriculture Museum is a specialized museum documenting traditional Syrian agriculture, farming implements, and regional crops. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_museums_in_Syria
+  source_attribution: Wikipedia (List of museums in Syria)
+- id: mus-dam-008
+  name_ar: بيت السباعي (متحف الحرف والتقاليد)
+  name_en: Beit al-Sibai Heritage House & Craft Museum
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5082
+  lon: 36.3075
+  museum_type: ethnographic
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_ancient_city_of_damascus
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: بيت السباعي (متحف الحرف والتقاليد) هو دار دمشقية تاريخية في حي الشاغور مخصّصة لتوثيق الحرف اليدوية والمقتنيات المنزلية الدمشقية. يقع في محافظة Damascus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Beit al-Sibai Heritage House & Craft Museum is a historic Damascene courtyard residence in the Shaghour quarter dedicated to traditional household crafts and heritage displays. in Damascus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/20
+  source_attribution: UNESCO WHC (Ancient City of Damascus)
+- id: mus-rif-001
+  name_ar: متحف ومعرض دير مار موسى الحبشي للتراث
+  name_en: Deir Mar Musa Heritage & Conservation Exhibition
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 34.0279
+  lon: 36.7438
+  museum_type: specialized_historical
+  conservation_access_status: open_to_visitors
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف ومعرض دير مار موسى الحبشي للتراث هو معرض تراثي وديني قرب دير مار موسى في القلمون يوثّق الجداريات البيزنطية وترميم التراث المشترك. يقع في محافظة Rif Dimashq في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Deir Mar Musa Heritage & Conservation Exhibition is a monastic heritage and conservation exhibition near Nebek in the Qalamoun Mountains documenting medieval frescoes and restoration. in Rif Dimashq Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_Mar_Musa_al-Habashi
+  source_attribution: Wikipedia
+- id: mus-rif-002
+  name_ar: متحف معلولا للتراث والآرامية
+  name_en: Maaloula Heritage & Aramaic Culture Museum
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.8454
+  lon: 36.5481
+  museum_type: ethnographic
+  conservation_access_status: damaged_needs_field_check
+  unesco_status: none
+  access_note_ar: تضرر تراث البلدة خلال سنوات النزاع؛ يجب التحقق الميداني من حالة صالة المتحف وإعادة الافتتاح.
+  access_note_en: Town heritage suffered conflict damage; verify current gallery restoration and opening status on the ground.
+  contextual_header_ar: متحف معلولا للتراث والآرامية هو متحف إثنوغرافي محلي يوثّق التراث الآرامي الغربي والأزياء التقليدية وتاريخ بلدة معلولا في القلمون. يقع في محافظة Rif Dimashq في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Maaloula Heritage & Aramaic Culture Museum is a local ethnographic museum preserving Western Aramaic heritage, costumes, and historic traditions in Maaloula. in Rif Dimashq Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Maaloula
+  source_attribution: Wikipedia
+- id: mus-alp-001
+  name_ar: المتحف الوطني بحلب
+  name_en: National Museum of Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.20444
+  lon: 37.15167
+  museum_type: national
+  conservation_access_status: closed_needs_field_check
+  unesco_status: buffer_zone_ancient_city_of_aleppo
+  access_note_ar: مغلق أمام الجمهور حتى عام 2026 بسبب أضرار النزاع وزلزال 2023، مع استمرار أعمال الترميم والرقمنة بإشراف دولي.
+  access_note_en: Reported closed to the public through mid-2026 due to conflict and 2023 earthquake damage; conservation and digitization work ongoing.
+  contextual_header_ar: المتحف الوطني بحلب هو المتحف الوطني الرئيسي في شمال سوريا، ويضم لقى أثرية من إيبلا وتل حلف وأوغاريت وماري. يقع في محافظة Aleppo في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: National Museum of Aleppo is northern Syria's premier national museum, holding major collections from Ebla, Tell Halaf, Mari, and northern Mesopotamia. in Aleppo Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://visittosyria.com/destinations/aleppo/
+  - https://tuenews.de/en/national-museum-of-aleppo-shocking-reunion-after-twelve-years/
+  - https://en.wikipedia.org/wiki/National_Museum_of_Aleppo
+  source_attribution: VisitToSyria (Oct 2026); tueNews (Apr 2025); Wikipedia
+- id: mus-alp-002
+  name_ar: متحف التقاليد الشعبية بحلب (بيت أجقباش)
+  name_en: Aleppo Museum of Popular Traditions (Beit Achiqbash)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2082
+  lon: 37.1572
+  museum_type: folk_tradition
+  conservation_access_status: damaged_needs_field_check
+  unesco_status: inscribed_whs_ancient_city_of_aleppo
+  access_note_ar: متضرر ومغلق مؤقتاً وفق التحديثات الأخيرة؛ يتطلب تحققاً ميدانياً من حالة الترميم.
+  access_note_en: Temporarily closed and damaged following conflict and earthquake impacts; requires on-ground restoration verification.
+  contextual_header_ar: متحف التقاليد الشعبية بحلب (بيت أجقباش) هو بيت عثماني مزخرف في حي الجديدة بحلب القديمة يوثّق العمارة والحياة اليومية والتقاليد الشعبية الحلبية. يقع في محافظة Aleppo في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppo Museum of Popular Traditions (Beit Achiqbash) is an ornate Ottoman merchant house in the Al-Jdayde quarter of Old Aleppo illustrating traditional Aleppine domestic architecture and folk arts. in Aleppo Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Beit_Achiqbash
+  - https://whc.unesco.org/en/list/21
+  source_attribution: Wikipedia; UNESCO WHC (Ancient City of Aleppo)
+- id: mus-alp-003
+  name_ar: قاعة العرض الأثري في قلعة حلب
+  name_en: Aleppo Citadel Archaeological Exhibition Hall
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1992
+  lon: 37.1627
+  museum_type: archaeological
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_ancient_city_of_aleppo
+  access_note_ar: أُعيد افتتاح قلعة حلب في سبتمبر 2025؛ يُنصح بالتحقق من فتح القاعات الداخلية قبل الزيارة.
+  access_note_en: The Citadel reopened in September 2025; verify access to interior exhibition rooms locally.
+  contextual_header_ar: قاعة العرض الأثري في قلعة حلب هو قاعة عرض أثرية داخل قلعة حلب التاريخية توثّق طبقات الاستيطان والحقب الإسلامية والأيوبية في القلعة. يقع في محافظة Aleppo في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Aleppo Citadel Archaeological Exhibition Hall is an archaeological exhibition space inside the Citadel of Aleppo showcasing excavation finds from the citadel's multi-millennial strata. in Aleppo Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://visittosyria.com/destinations/aleppo/
+  - https://whc.unesco.org/en/list/21
+  source_attribution: VisitToSyria (Oct 2026); UNESCO WHC
+- id: mus-idl-001
+  name_ar: متحف إدلب الوطني
+  name_en: Idlib National Museum
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9299
+  lon: 36.6305
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يجب التحقق ميدانياً من حالة الحفظ والوصول إلى المجموعات الحالية قبل التخطيط للزيارة.
+  access_note_en: Verify current preservation status, collection custody, and public access on the ground before planning a visit.
+  contextual_header_ar: متحف إدلب الوطني هو متحف أثري إقليمي يشتهر بمقتنيات مملكة إيبلا والرقم الطينية المسمارية من شمال غرب سوريا. يقع في محافظة Idlib في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Idlib National Museum is a regional archaeological museum historically famed for its Ebla archive tablets and Bronze Age finds from northwestern Syria. in Idlib Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Idlib_Museum
+  source_attribution: Wikipedia
+- id: mus-idl-002
+  name_ar: متحف معرة النعمان للفسيفساء (خان مراد باشا)
+  name_en: Ma'arrat al-Nu'man Mosaic Museum (Khan Murad Pasha)
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.6476
+  lon: 36.6749
+  museum_type: mosaic
+  conservation_access_status: damaged_needs_field_check
+  unesco_status: none
+  access_note_ar: تعرّض المتحف وألواح الفسيفساء لأضرار جسيمة خلال النزاع؛ يتطلب تحققاً ميدانياً من حالة الترميم.
+  access_note_en: Museum building and mosaic panels sustained severe conflict damage; requires field verification of stabilization status.
+  contextual_header_ar: متحف معرة النعمان للفسيفساء (خان مراد باشا) هو خان عثماني يضم واحدة من أهم مجموعات الفسيفساء الرومانية والبيزنطية من المدن المنسية في شمال سوريا. يقع في محافظة Idlib في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Ma'arrat al-Nu'man Mosaic Museum (Khan Murad Pasha) is an Ottoman caravanserai housing one of Syria's most significant collections of Roman and Byzantine mosaics from the Dead Cities. in Idlib Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Maarrat_al-Numan_Museum
+  - https://www.researchgate.net/publication/370852198_Exploring_reasons_for_divergent_local_communities'_responses_to_antiquities_preservation_during_conflict_in_the_northwest_of_Syria_-_2014-2023
+  source_attribution: Wikipedia; UNESCO/ResearchGate reports
+- id: mus-hms-001
+  name_ar: متحف حمص الوطني
+  name_en: Homs National Museum
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7299
+  lon: 36.7131
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف حمص الوطني هو متحف إقليمي في وسط مدينة حمص يوثّق آثار تل مشرفة (قطنا) والعصور الكلاسيكية والإسلامية. يقع في محافظة Homs في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Homs National Museum is a regional museum in central Homs housing artifacts from Tell Mishrife (Qatna) and the Classical and Islamic periods. in Homs Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_museums_in_Syria
+  source_attribution: Wikipedia (List of museums in Syria)
+- id: mus-hms-002
+  name_ar: متحف تدمر الأثري
+  name_en: Palmyra Archaeological Museum
+  governorate: Homs
+  region_cluster: central
+  lat: 34.5579
+  lon: 38.2683
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: inscribed_whs_in_danger_site_of_palmyra
+  access_note_ar: المتحف مغلق وتُنفَّذ أعمال مسح ورقمنة ثلاثية الأبعاد وإزالة ألغام في أجزاء من الموقع الأثري المحيط.
+  access_note_en: Museum reported closed with 3D digitization ongoing; mine clearance active in parts of the surrounding archaeological site.
+  contextual_header_ar: متحف تدمر الأثري هو متحف الموقع الأثري لتدمر المدرج على قائمة التراث العالمي المعرض للخطر، وقد أُخلي جزء كبير من مقتنياته خلال النزاع. يقع في محافظة Homs في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Palmyra Archaeological Museum is the site museum for the UNESCO World Heritage Site of Palmyra (on the List in Danger); much of its surviving collection was evacuated to Damascus. in Homs Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/how-to-get-to-palmyra
+  - https://travel963.com/en/palmyra-travel-guide/
+  - https://whc.unesco.org/en/list/23
+  source_attribution: ComeSyria (Dec 2026); Travel963 (Sep 2026); UNESCO WHC
+- id: mus-hms-003
+  name_ar: متحف قلعة الحصن (كراك دي شوفالييه)
+  name_en: Krak des Chevaliers Site Museum (Qal'at al-Hosn)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7569
+  lon: 36.2947
+  museum_type: archaeological
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_in_danger_crac_des_chevaliers
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف قلعة الحصن (كراك دي شوفالييه) هو قاعات عرض تاريخية داخل قلعة الحصن المدرجة على قائمة التراث العالمي المعرض للخطر في ريف حمص الغربي. يقع في محافظة Homs في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Krak des Chevaliers Site Museum (Qal'at al-Hosn) is historic display galleries within Krak des Chevaliers, inscribed on the UNESCO World Heritage List in Danger in western Homs Governorate. in Homs Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/1229
+  - https://en.wikipedia.org/wiki/Krak_des_Chevaliers
+  source_attribution: UNESCO WHC; Wikipedia
+- id: mus-ham-001
+  name_ar: متحف حماة الوطني
+  name_en: Hama National Museum
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1342
+  lon: 36.7511
+  museum_type: archaeological
+  conservation_access_status: open_to_visitors
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف حماة الوطني هو متحف أثري إقليمي يضم مقتنيات من قلعة حماة وفسيفساء أم نير (أورفة/مريامين) والعصور الآرامية والإسلامية. يقع في محافظة Hama في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Hama National Museum is a regional archaeological museum displaying finds from the Hama Citadel alongside Roman mosaics and Aramean-era artifacts. in Hama Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hama_Museum
+  source_attribution: Wikipedia
+- id: mus-ham-002
+  name_ar: قصر العظم في حماة (متحف التقاليد الشعبية)
+  name_en: Azm Palace of Hama — Museum of Popular Traditions
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1337
+  lon: 36.7549
+  museum_type: folk_tradition
+  conservation_access_status: open_to_visitors
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: قصر العظم في حماة (متحف التقاليد الشعبية) هو قصر عثماني مطل على نهر العاصي يوثّق الحرف الشعبية والنواعير والحياة الاجتماعية في حماة. يقع في محافظة Hama في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Azm Palace of Hama — Museum of Popular Traditions is an Ottoman-era palace overlooking the Orontes River dedicated to Hama's folk traditions, textile crafts, and noria heritage. in Hama Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Azm_Palace_(Hama)
+  source_attribution: Wikipedia
+- id: mus-ham-003
+  name_ar: متحف أفاميا الأثري (قلعة المضيق)
+  name_en: Apamea Archaeological Museum (Qal'at al-Madiq)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.4216
+  lon: 36.3924
+  museum_type: mosaic
+  conservation_access_status: damaged_needs_field_check
+  unesco_status: tentative_list_apamee
+  access_note_ar: يتطلب تحققاً ميدانياً دقيقاً من حالة الحفظ والوصول بعد سنوات من النزاع والتنقيب غير الشرعي في المحيط.
+  access_note_en: Requires careful on-ground check of conservation status and access following conflict-era damage and looting nearby.
+  contextual_header_ar: متحف أفاميا الأثري (قلعة المضيق) هو متحف أثري في خان عثماني بقلعة المضيق يضم لوحات فسيفساء نادرة من مدينة أفاميا المدرجة على القائمة التمهيدية لليونسكو. يقع في محافظة Hama في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Apamea Archaeological Museum (Qal'at al-Madiq) is an archaeological and mosaic museum inside an Ottoman khan at Qal'at al-Madiq displaying finds from Apamea (UNESCO Tentative List). in Hama Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1297/
+  - https://en.wikipedia.org/wiki/Apamea,_Syria
+  source_attribution: UNESCO Tentative List; Wikipedia
+- id: mus-lat-001
+  name_ar: المتحف الوطني باللاذقية (خان الدخان)
+  name_en: National Museum of Latakia (Khan al-Dukhan)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.5186
+  lon: 35.7745
+  museum_type: national
+  conservation_access_status: open_to_visitors
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: المتحف الوطني باللاذقية (خان الدخان) هو متحف تأسس عام 1986 في خان عثماني من القرن السادس عشر مقابل المرفأ ويضم مقتنيات أوغاريت ورأس ابن هاني. يقع في محافظة Latakia في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: National Museum of Latakia (Khan al-Dukhan) is a coastal national museum established in 1986 inside a 16th-century Ottoman khan facing the port, featuring finds from Ugarit. in Latakia Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/museums-tickets-and-opening-hours-in-syria
+  - https://en.wikipedia.org/wiki/National_Museum_of_Latakia
+  source_attribution: ComeSyria (Dec 2026); Wikipedia
+- id: mus-lat-002
+  name_ar: متحف موقع أوغاريت (رأس شمرا)
+  name_en: Ugarit (Ras Shamra) Site Museum
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.602
+  lon: 35.785
+  museum_type: archaeological
+  conservation_access_status: restricted_access
+  unesco_status: tentative_list_ugarit
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف موقع أوغاريت (رأس شمرا) هو متحف موقع أثري قرب رأس شمرا يعرض سياق اكتشاف أول أبجدية أوغاريتية وتاريخ مملكة أوغاريت البرونزية. يقع في محافظة Latakia في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Ugarit (Ras Shamra) Site Museum is a site museum at Ras Shamra contextualizing the Bronze Age kingdom of Ugarit and the discovery of the Ugaritic alphabet. in Latakia Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1292/
+  - https://en.wikipedia.org/wiki/Ugarit
+  source_attribution: UNESCO Tentative List; Wikipedia
+- id: mus-tar-001
+  name_ar: متحف طرطوس الوطني (كاتدرائية السيدة)
+  name_en: Tartus National Museum (Former Crusader Cathedral)
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8926
+  lon: 35.8794
+  museum_type: archaeological
+  conservation_access_status: open_to_visitors
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف طرطوس الوطني (كاتدرائية السيدة) هو متحف أثري يقع داخل كاتدرائية السيدة الصليبية من القرن الثاني عشر ويضم آثار عمريت والجزيرة والساحل. يقع في محافظة Tartus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Tartus National Museum (Former Crusader Cathedral) is a regional museum housed inside the 12th-century Crusader Cathedral of Our Lady of Tortosa displaying finds from Amrit and the Syrian coast. in Tartus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_of_Tortosa
+  source_attribution: Wikipedia
+- id: mus-tar-002
+  name_ar: متحف قلعة جزيرة أرواد
+  name_en: Arwad Island Citadel Museum
+  governorate: Tartus
+  region_cluster: coastal
+  lat: 34.8565
+  lon: 35.8592
+  museum_type: ethnographic
+  conservation_access_status: open_to_visitors
+  unesco_status: tentative_list_ile_d_arouad
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف قلعة جزيرة أرواد هو متحف بحري وتاريخي داخل قلعة جزيرة أرواد (التابعة لمحافظة طرطوس) يوثّق تراث الملاحة وصناعة السفن الخشبية. يقع في محافظة Tartus في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Arwad Island Citadel Museum is a maritime and historical museum inside the citadel of Arwad Island (Tartus Governorate, NOT Latakia) highlighting seafaring and wooden boatbuilding. in Tartus Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1299/
+  - https://en.wikipedia.org/wiki/Arwad
+  source_attribution: UNESCO Tentative List; Wikipedia
+  unesco_ich_links:
+  - ongoing_nom_2027_arwad_wooden_boatbuilding
+- id: mus-dar-001
+  name_ar: متحف بصرى الشام الأثري
+  name_en: Bosra al-Sham Archaeological Museum
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5177
+  lon: 36.4813
+  museum_type: archaeological
+  conservation_access_status: open_to_visitors
+  unesco_status: inscribed_whs_in_danger_ancient_city_of_bosra
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف بصرى الشام الأثري هو متحف داخل قلعة بصرى الشام الأثرية في محافظة درعا (وليس البصرة في العراق) يعرض آثار حوران والنبطيين والرومان. يقع في محافظة Daraa في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Bosra al-Sham Archaeological Museum is an archaeological museum inside the citadel of Bosra al-Sham in Daraa Governorate (disambiguated from Basra, Iraq), covering Nabataean and Roman Hauran. in Daraa Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/list/22
+  - https://en.wikipedia.org/wiki/Bosra
+  source_attribution: UNESCO WHC; Wikipedia
+- id: mus-dar-002
+  name_ar: متحف درعا الوطني
+  name_en: Daraa National Museum
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6184
+  lon: 36.103
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف درعا الوطني هو متحف إقليمي يوثّق تاريخ سهل حوران ومستوطناته البازلتية عبر العصور البرونزية والكلاسيكية. يقع في محافظة Daraa في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Daraa National Museum is a regional museum covering the history and basalt-architecture settlements of the Hauran plain. in Daraa Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/List_of_museums_in_Syria
+  source_attribution: Wikipedia (List of museums in Syria)
+- id: mus-swd-001
+  name_ar: متحف السويداء الوطني
+  name_en: As-Suwayda National Museum
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7075
+  lon: 36.5646
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: حالة الافتتاح والوصول في محافظة السويداء تتطلب تحققاً ميدانياً وأمنياً حديثاً بسبب التوترات المحلية.
+  access_note_en: Opening status and access require up-to-date local verification due to ongoing security sensitivity in As-Suwayda Governorate.
+  contextual_header_ar: متحف السويداء الوطني هو متحف أثري يضم مجموعة هامة من التماثيل البازلتية والفسيفساء النبطية والرومانية من جبل العرب. يقع في محافظة As-Suwayda في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: As-Suwayda National Museum is a regional museum renowned for its black-basalt sculptures and Nabataean/Roman mosaics from Jabal al-Arab. in As-Suwayda Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/roman-and-byzantine-syria
+  - https://en.wikipedia.org/wiki/As-Suwayda
+  source_attribution: ComeSyria (Dec 2026); Wikipedia
+- id: mus-swd-002
+  name_ar: متحف شهبا (فيليبوبوليس) للفسيفساء
+  name_en: Shahba (Philippopolis) Mosaic Museum
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.8548
+  lon: 36.6285
+  museum_type: mosaic
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف شهبا (فيليبوبوليس) للفسيفساء هو متحف فسيفساء شهير يضم لوحات أسطورية رومانية نادرة من مسقط رأس الإمبراطور فيليب العربي. يقع في محافظة As-Suwayda في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Shahba (Philippopolis) Mosaic Museum is a celebrated mosaic museum housing rare Roman mythological floor mosaics in Philippopolis, birthplace of Emperor Philip the Arab. in As-Suwayda Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://comesyria.com/en/guides/roman-and-byzantine-syria
+  - https://en.wikipedia.org/wiki/Shahba
+  source_attribution: ComeSyria (Dec 2026); Wikipedia
+- id: mus-qun-001
+  name_ar: متحف القنيطرة (الخان العثماني)
+  name_en: Quneitra Museum (Former Ottoman Khan)
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.1257
+  lon: 35.824
+  museum_type: archaeological
+  conservation_access_status: restricted_access
+  unesco_status: none
+  access_note_ar: المنطقة خاضعة لقيود وصول وتصاريح حدودية؛ يجب التحقق رسمياً قبل أي سفر.
+  access_note_en: Subject to border/buffer-zone access restrictions and permits; verify officially prior to any travel.
+  contextual_header_ar: متحف القنيطرة (الخان العثماني) هو متحف آثار إقليمي أُنشئ في خان عثماني في مدينة القنيطرة القديمة داخل المنطقة الحدودية. يقع في محافظة Quneitra في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Quneitra Museum (Former Ottoman Khan) is a regional archaeological museum housed in a former Ottoman khan in the old city of Quneitra near the Golan buffer zone. in Quneitra Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Quneitra
+  source_attribution: Wikipedia
+- id: mus-dez-001
+  name_ar: متحف دير الزور الوطني
+  name_en: Deir ez-Zor Archaeological and Ethnographic Museum
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3358
+  lon: 40.1408
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف دير الزور الوطني هو المتحف الرئيسي لحوض الفرات الأوسط، ويضم لقى من ماري ودورا أوروبوس وحلبية والتقاليد الفراتية. يقع في محافظة Deir ez-Zor في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Deir ez-Zor Archaeological and Ethnographic Museum is the main museum of the Middle Euphrates, preserving collections from Mari, Dura-Europos, Halabiye, and Euphrates folk traditions. in Deir ez-Zor Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Deir_ez-Zor_Museum
+  source_attribution: Wikipedia
+- id: mus-dez-002
+  name_ar: جناح أرشيف ماري (تل حريري) ودورا أوروبوس الإقليمي
+  name_en: Mari (Tell Hariri) & Dura-Europos Regional Archive Exhibit
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.5495
+  lon: 40.8899
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: tentative_list_mari_and_dura_europos
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: جناح أرشيف ماري (تل حريري) ودورا أوروبوس الإقليمي هو عرض إقليمي مرتبط بموقعي ماري ودورا أوروبوس المدرجين على القائمة التمهيدية لليونسكو في ريف دير الزور. يقع في محافظة Deir ez-Zor في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Mari (Tell Hariri) & Dura-Europos Regional Archive Exhibit is a regional heritage exhibition connected to the Mari and Dura-Europos archaeological sites (UNESCO Tentative List) in Deir ez-Zor. in Deir ez-Zor Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://whc.unesco.org/en/tentativelists/1294/
+  - https://comesyria.com/en/guides/roman-and-byzantine-syria
+  source_attribution: UNESCO Tentative List; ComeSyria (Dec 2026)
+- id: mus-raq-001
+  name_ar: متحف الرقة الأثري
+  name_en: Raqqa Archaeological Museum
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9522
+  lon: 39.0135
+  museum_type: archaeological
+  conservation_access_status: damaged_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف الرقة الأثري هو متحف أثري إقليمي في مدينة الرقة يوثّق العصور العباسية والفراتية القديمة وقد تعرّض للنهب خلال النزاع. يقع في محافظة Raqqa في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Raqqa Archaeological Museum is a regional archaeological museum documenting Abbasid and ancient Euphrates heritage; its collection suffered severe wartime looting. in Raqqa Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.theartnewspaper.com/2026/02/12/syrias-hasakah-museum-occupied-by-military-for-more-than-a-decade-finally-open
+  - https://en.wikipedia.org/wiki/Raqqa_Museum
+  source_attribution: The Art Newspaper (Feb 2026); Wikipedia
+- id: mus-raq-002
+  name_ar: متحف قلعة جعبر
+  name_en: Qal'at Ja'bar Site Museum
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.8961
+  lon: 38.481
+  museum_type: archaeological
+  conservation_access_status: restricted_access
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: متحف قلعة جعبر هو عرض تاريخي وأثري داخل قلعة جعبر الإسلامية المطلة على بحيرة الأسد في غرب محافظة الرقة. يقع في محافظة Raqqa في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Qal'at Ja'bar Site Museum is a historical site museum housed inside the Islamic fortress of Qal'at Ja'bar overlooking Lake Assad in western Raqqa. in Raqqa Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Qal%27at_Ja%27bar
+  source_attribution: Wikipedia
+- id: mus-has-001
+  name_ar: متحف الحسكة الأثري
+  name_en: Al-Hasakah Archaeology Museum
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.5024
+  lon: 40.7477
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: لم يُفتتح رسمياً للزوار حتى عام 2026؛ لا تُبنَ خطة السفر على زيارته قبل تأكيد مديرية الآثار.
+  access_note_en: Not confirmed open to visitors as of December 2026; check with the local Antiquities Directorate before planning a visit.
+  contextual_header_ar: متحف الحسكة الأثري هو متحف أثري من ثلاثة طوابق بدأ بناؤه عام 2002 ولم يُفتتح بعد للجمهور، وتجري حالياً جهود تأهيل بدعم مؤسسة ALIPH. يقع في محافظة Al-Hasakah في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Al-Hasakah Archaeology Museum is a three-storey archaeology museum begun in 2002 that has never opened to the public; rehabilitation and collection protection are ongoing with ALIPH support. in Al-Hasakah Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.theartnewspaper.com/2026/02/12/syrias-hasakah-museum-occupied-by-military-for-more-than-a-decade-finally-open
+  - https://comesyria.com/en/places/hasakah-museum
+  source_attribution: The Art Newspaper (Feb 2026); ComeSyria (Dec 2026)
+- id: mus-has-002
+  name_ar: قاعة تراث تل حلف وحوض الخابور
+  name_en: Tell Halaf & Khabur Basin Heritage Collection Room
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.8266
+  lon: 40.0402
+  museum_type: archaeological
+  conservation_access_status: closed_needs_field_check
+  unesco_status: none
+  access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
+  access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
+  contextual_header_ar: قاعة تراث تل حلف وحوض الخابور هو مجموعة تراثية إقليمية مرتبطة بثقافة تل حلف وآثار حوض نهر الخابور في شمال شرق سوريا. يقع في محافظة Al-Hasakah في سوريا. يُصنّف هذا السجل ضمن المتاحف والتراث الثقافي وليس فندقاً أو مطعماً أو منشأة سكنية.
+  contextual_header_en: Tell Halaf & Khabur Basin Heritage Collection Room is a regional archaeological collection room connected to the Tell Halaf culture and Khabur River basin heritage of northeastern Syria. in Al-Hasakah Governorate, Syria. This record documents a museum or cultural heritage institution, NOT a hotel, restaurant, or residential lodging facility.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Tell_Halaf
+  - https://comesyria.com/en/places/hasakah-museum
+  source_attribution: Wikipedia; ComeSyria

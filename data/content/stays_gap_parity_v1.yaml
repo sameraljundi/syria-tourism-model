@@ -1,0 +1,1007 @@
+metadata:
+  dataset: stays_gap_parity_v1
+  batch: SAWWAH-Syria Batch P3 — Folder 37
+  total_records: 38
+  governorates_updated: 12
+  deduplicated_against: SAWWAH-Syria-08-Stays-Food-Transport (23) + SAWWAH-Syria-26-P1-Stays-Expansion-V2 (139)
+  combined_unique_stays_all_batches: 200
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  ttl_days: 90
+  anti_hallucination_policy: Zero fabricated stays; zero fabricated live nightly USD/SYP rates; zero personal mobile numbers (+963 9... / 09...).
+stays:
+- id: stay_v3_qnt_001
+  name_ar: فندق دار الضيافة القنيطرة
+  name_en: Dar Al-Diyafa Hotel Quneitra
+  governorate: Quneitra
+  region_cluster: southern
+  lat: 33.175
+  lon: 35.862
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: mots.gov.sy
+  booking_url: https://www.upclosesyria.com/cities/quneitra
+  contextual_header_ar: فندق دار الضيافة القنيطرة هو فندق إقامة سياحي في محافظة القنيطرة (مدينة البعث، الطريق العام) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Dar Al-Diyafa Hotel Quneitra is a city hotel in Quneitra Governorate (Madinat al-Baath, Main Road), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.upclosesyria.com/cities/quneitra
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy) via upclosesyria.com
+- id: stay_v3_dar_001
+  name_ar: فندق الوردة البيضاء درعا
+  name_en: Al-Warda Al-Baydaa (White Rose) Hotel Daraa
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6245
+  lon: 36.103
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/12/
+  contextual_header_ar: فندق الوردة البيضاء درعا هو فندق إقامة سياحي في محافظة درعا (درعا المحطة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Warda Al-Baydaa (White Rose) Hotel Daraa is a city hotel in Daraa Governorate (Daraa al-Mahatta), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 3-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/12/
+  - https://watan-syria.com/places/daraa/hotel
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy) / Watan Visit Syria
+- id: stay_v3_dar_002
+  name_ar: منتجع بوابة درعا السياحي
+  name_en: Bawabat Daraa Tourist Resort
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.632
+  lon: 36.11
+  stay_type: rural_farm
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/daraa/hotel
+  contextual_header_ar: منتجع بوابة درعا السياحي هو منتجع أو مزرعة ريفية سياحية في محافظة درعا (أطراف مدينة درعا) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Bawabat Daraa Tourist Resort is a rural resort/farm stay in Daraa Governorate (Outskirts of Daraa), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/daraa/hotel
+  source_attribution: Watan – Visit Syria
+- id: stay_v3_dar_003
+  name_ar: نزل محطة قطار درعا
+  name_en: Daraa Train Station Guesthouse
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.6255
+  lon: 36.1015
+  stay_type: city_hotel
+  budget_tier: shoestring
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: false
+  quiet_vs_night: moderate
+  booking_platform: syrianinn.com
+  booking_url: https://syrianinn.com/ar/s/daraa
+  contextual_header_ar: نزل محطة قطار درعا هو فندق إقامة سياحي في محافظة درعا (قرب محطة قطار درعا) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. خيار مبيت اقتصادي مدرج ضمن منصة سوريا إن. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Daraa Train Station Guesthouse is a city hotel in Daraa Governorate (Near Daraa Train Station), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Budget guesthouse listing indexed on Syria Inn. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://syrianinn.com/ar/s/daraa
+  source_attribution: Syria Inn
+- id: stay_v3_swd_001
+  name_ar: فيلات ووحدات ميلانا المفروشة
+  name_en: Melana Villas and Furnished Units
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7555
+  lon: 36.618
+  stay_type: mountain_guesthouse
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  contextual_header_ar: فيلات ووحدات ميلانا المفروشة هو منتجع أو نزل جبلي في محافظة السويداء (قنوات، ريف السويداء) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. وحدات مبيت وفيلات مفروشة مصنّفة ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Melana Villas and Furnished Units is a mountain hotel/guesthouse in As-Suwayda Governorate (Qanawat, As-Suwayda Countryside), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as 3-star furnished units/villas in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_swd_002
+  name_ar: فندق عشتار قنوات
+  name_en: Ishtar Hotel Qanawat
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.754
+  lon: 36.6165
+  stay_type: mountain_guesthouse
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  contextual_header_ar: فندق عشتار قنوات هو منتجع أو نزل جبلي في محافظة السويداء (قنوات، جبل العرب) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في بلدة قنوات الأثرية. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Ishtar Hotel Qanawat is a mountain hotel/guesthouse in As-Suwayda Governorate (Qanawat, Jabal al-Arab), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the historic town of Qanawat. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_swd_003
+  name_ar: فندق كركاس سويت قنوات
+  name_en: Karkas Suite Hotel Qanawat
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7565
+  lon: 36.6195
+  stay_type: mountain_guesthouse
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  contextual_header_ar: فندق كركاس سويت قنوات هو منتجع أو نزل جبلي في محافظة السويداء (قنوات، جبل العرب) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Karkas Suite Hotel Qanawat is a mountain hotel/guesthouse in As-Suwayda Governorate (Qanawat, Jabal al-Arab), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_swd_004
+  name_ar: فندق موود (مزاج) السويداء
+  name_en: Mood (Mizaj) Hotel As-Suwayda
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.7089
+  lon: 36.5692
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  contextual_header_ar: فندق موود (مزاج) السويداء هو فندق إقامة سياحي في محافظة السويداء (ساحة الشعلة، مركز المدينة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Mood (Mizaj) Hotel As-Suwayda is a city hotel in As-Suwayda Governorate (Al-Shula Square, City Center), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/?node=212&First=1&Last=39&CurrentPage=1&City=13&Kind=&Cat=&Star=&refBack=&orc=31
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_swd_005
+  name_ar: منتجع ومسبح عنوانك
+  name_en: Enwanak Resort and Pool As-Suwayda
+  governorate: As-Suwayda
+  region_cluster: southern
+  lat: 32.718
+  lon: 36.582
+  stay_type: rural_farm
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/?node=212&First=2&Last=2503&CurrentPage=493&City=&Kind=&Cat=&Star=&refBack=&orc=11
+  contextual_header_ar: منتجع ومسبح عنوانك هو منتجع أو مزرعة ريفية سياحية في محافظة السويداء (السويداء) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. منتجع ومسبح مصنّف ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Enwanak Resort and Pool As-Suwayda is a rural resort/farm stay in As-Suwayda Governorate (As-Suwayda), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 3-star resort and pool property in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/?node=212&First=2&Last=2503&CurrentPage=493&City=&Kind=&Cat=&Star=&refBack=&orc=11
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_dez_001
+  name_ar: فندق ومطعم ومسبح البستان دير الزور
+  name_en: Al-Bustan Hotel, Restaurant and Pool Deir ez-Zor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.3385
+  lon: 40.1455
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/9/
+  contextual_header_ar: فندق ومطعم ومسبح البستان دير الزور هو فندق إقامة سياحي في محافظة دير الزور (كورنيش الرئيس، شرق فندق فرات الشام) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. مصنّف ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Bustan Hotel, Restaurant and Pool Deir ez-Zor is a city hotel in Deir ez-Zor Governorate (Corniche Al-Rais, east of Furat Cham), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 3-star hotel, restaurant, and pool in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/9/
+  - https://www.upclosesyria.com/cities/deir-ez-zor
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy) / upclosesyria.com
+- id: stay_v3_dez_002
+  name_ar: فندق ومطعم السلامة (غولدن ستار)
+  name_en: Al-Salama (Golden Star) Hotel Deir ez-Zor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.341
+  lon: 40.139
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/9/
+  contextual_header_ar: فندق ومطعم السلامة (غولدن ستار) هو فندق إقامة سياحي في محافظة دير الزور (كورنيش الرئيس، مقابل مشفى الباسل لجراحة القلب) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. مصنّف ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Salama (Golden Star) Hotel Deir ez-Zor is a city hotel in Deir ez-Zor Governorate (Corniche Al-Rais, opposite Al-Bassel Heart Surgery Hospital), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 3-star hotel and restaurant in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/9/
+  - https://www.upclosesyria.com/cities/deir-ez-zor
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy) / upclosesyria.com
+- id: stay_v3_dez_003
+  name_ar: فندق السعيد دير الزور
+  name_en: Al Saeed Hotel Deir ez-Zor
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 35.334
+  lon: 40.1408
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: petitfute.com
+  booking_url: https://www.petitfute.com/v38621-deir-ez-zor/c1166-hebergement/c158-hotel/49790-al-saeed-hotel.html
+  contextual_header_ar: فندق السعيد دير الزور هو فندق إقامة سياحي في محافظة دير الزور (شارع أبو بكر الصديق) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al Saeed Hotel Deir ez-Zor is a city hotel in Deir ez-Zor Governorate (Abu Bakr Al-Siddiq Street), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.petitfute.com/v38621-deir-ez-zor/c1166-hebergement/c158-hotel/49790-al-saeed-hotel.html
+  source_attribution: Petit Futé
+- id: stay_v3_dez_004
+  name_ar: فندق وقصر البوكمال السياحي
+  name_en: Al-Bukamal Tourist Hotel
+  governorate: Deir ez-Zor
+  region_cluster: eastern
+  lat: 34.452
+  lon: 40.918
+  stay_type: city_hotel
+  budget_tier: cash_on_arrival_only
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: kassioun.org
+  booking_url: https://kassioun.org/syria/item/47822:21566
+  contextual_header_ar: فندق وقصر البوكمال السياحي هو فندق إقامة سياحي في محافظة دير الزور (البوكمال، ريف دير الزور الشرقي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. مرجع تاريخي/ميداني يحتاج تأكيداً فورياً لحالة الترميم والتشغيل. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Bukamal Tourist Hotel is a city hotel in Deir ez-Zor Governorate (Al-Bukamal, eastern Deir ez-Zor), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Historic/regional reference requiring urgent on-ground verification of rehabilitation and active rooms. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://kassioun.org/syria/item/47822:21566
+  source_attribution: Kassioun (Historic/Rehab Reference)
+- id: stay_v3_raq_001
+  name_ar: فندق السياحة الرقة
+  name_en: Al-Siyaha Hotel Raqqa
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.952
+  lon: 39.0125
+  stay_type: city_hotel
+  budget_tier: shoestring
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: false
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://www.upclosesyria.com/cities/raqqa
+  contextual_header_ar: فندق السياحة الرقة هو فندق إقامة سياحي في محافظة الرقة (مركز المدينة، شارع القوتلي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. مصنّف نجمة واحدة في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Siyaha Hotel Raqqa is a city hotel in Raqqa Governorate (City Center, Al-Quwatli Street), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 1-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.upclosesyria.com/cities/raqqa
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy) via upclosesyria.com
+- id: stay_v3_raq_002
+  name_ar: فندق عمار الرقة
+  name_en: Ammar Hotel Raqqa
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9535
+  lon: 39.0155
+  stay_type: city_hotel
+  budget_tier: shoestring
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://www.upclosesyria.com/cities/raqqa
+  contextual_header_ar: فندق عمار الرقة هو فندق إقامة سياحي في محافظة الرقة (مركز المدينة، حديقة الواحة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. مصنّف نجمة واحدة في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Ammar Hotel Raqqa is a city hotel in Raqqa Governorate (City Center, Al-Waha Park), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 1-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.upclosesyria.com/cities/raqqa
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy) via upclosesyria.com
+- id: stay_v3_raq_003
+  name_ar: فندق ليالي السمر الرقة
+  name_en: Layali Al-Samar Hotel Raqqa
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.951
+  lon: 39.0095
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: ethmaar.net
+  booking_url: https://www.ethmaar.net/tourism/layali-al-samar-hotel-raqqa
+  contextual_header_ar: فندق ليالي السمر الرقة هو فندق إقامة سياحي في محافظة الرقة (مركز مدينة الرقة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Layali Al-Samar Hotel Raqqa is a city hotel in Raqqa Governorate (Raqqa City Center), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.ethmaar.net/tourism/layali-al-samar-hotel-raqqa
+  source_attribution: Ethmaar Tourism Syria
+- id: stay_v3_raq_004
+  name_ar: فندق الساري الرقة
+  name_en: Al-Sari Hotel Raqqa
+  governorate: Raqqa
+  region_cluster: eastern
+  lat: 35.9502
+  lon: 39.007
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: ethmaar.net
+  booking_url: https://www.ethmaar.net/tourism/layali-al-samar-hotel-raqqa
+  contextual_header_ar: فندق الساري الرقة هو فندق إقامة سياحي في محافظة الرقة (مدينة الرقة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Sari Hotel Raqqa is a city hotel in Raqqa Governorate (Raqqa City), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.ethmaar.net/tourism/layali-al-samar-hotel-raqqa
+  source_attribution: Ethmaar Tourism Syria
+- id: stay_v3_hsk_001
+  name_ar: فندق البرج القامشلي
+  name_en: Al-Burj Hotel Qamishli
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0484
+  lon: 41.2253
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: easy.sy
+  booking_url: https://easy.sy/ar/hotels/qamishli/al-burj-hotel-qamishli
+  contextual_header_ar: فندق البرج القامشلي هو فندق إقامة سياحي في محافظة الحسكة (القامشلي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف ثلاث نجوم مدرج ضمن دليل easy.sy. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Burj Hotel Qamishli is a city hotel in Al-Hasakah Governorate (Qamishli), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. 3-star hotel listed in the easy.sy directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://easy.sy/ar/hotels/qamishli/al-burj-hotel-qamishli
+  source_attribution: easy.sy
+- id: stay_v3_hsk_002
+  name_ar: فندق النور القامشلي
+  name_en: Al-Noor Hotel Qamishli
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0545
+  lon: 41.2266
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: easy.sy
+  booking_url: https://easy.sy/ar/hotels/qamishli/noor-hotel-qamishli
+  contextual_header_ar: فندق النور القامشلي هو فندق إقامة سياحي في محافظة الحسكة (القامشلي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Noor Hotel Qamishli is a city hotel in Al-Hasakah Governorate (Qamishli), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://easy.sy/ar/hotels/qamishli/noor-hotel-qamishli
+  source_attribution: easy.sy
+- id: stay_v3_hsk_003
+  name_ar: فندق ديوان المالكية
+  name_en: Diwan Hotel Al-Malikiya
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.1765
+  lon: 42.138
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: ethmaar.net
+  booking_url: https://www.ethmaar.net/tourism/diwan-hotel-al-malikiya
+  contextual_header_ar: فندق ديوان المالكية هو فندق إقامة سياحي في محافظة الحسكة (المالكية (ديريك)) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Diwan Hotel Al-Malikiya is a city hotel in Al-Hasakah Governorate (Al-Malikiya (Derik)), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.ethmaar.net/tourism/diwan-hotel-al-malikiya
+  source_attribution: Ethmaar Tourism Syria
+- id: stay_v3_hsk_004
+  name_ar: فندق عين ديوار المالكية
+  name_en: Ain Diwar Hotel Al-Malikiya
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.245
+  lon: 42.192
+  stay_type: rural_farm
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: ethmaar.net
+  booking_url: https://www.ethmaar.net/tourism/diwan-hotel-al-malikiya
+  contextual_header_ar: فندق عين ديوار المالكية هو منتجع أو مزرعة ريفية سياحية في محافظة الحسكة (المالكية / عين ديوار) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Ain Diwar Hotel Al-Malikiya is a rural resort/farm stay in Al-Hasakah Governorate (Al-Malikiya / Ain Diwar area), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.ethmaar.net/tourism/diwan-hotel-al-malikiya
+  source_attribution: Ethmaar Tourism Syria
+- id: stay_v3_hsk_005
+  name_ar: فندق أرض ماري القامشلي
+  name_en: Ard Mari Hotel Qamishli
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.052
+  lon: 41.219
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/10/
+  contextual_header_ar: فندق أرض ماري القامشلي هو فندق إقامة سياحي في محافظة الحسكة (القامشلي، شارع شكري القوتلي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Ard Mari Hotel Qamishli is a city hotel in Al-Hasakah Governorate (Qamishli, Shukri al-Quwatli Street), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/10/
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_hsk_006
+  name_ar: فندق آسيا القامشلي
+  name_en: Asia Hotel Qamishli
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 37.0505
+  lon: 41.2165
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/10/
+  contextual_header_ar: فندق آسيا القامشلي هو فندق إقامة سياحي في محافظة الحسكة (القامشلي، تقاطع شارع الرئيس مع شارع دجلة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Asia Hotel Qamishli is a city hotel in Al-Hasakah Governorate (Qamishli, President St & Dijla St), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/10/
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_hsk_007
+  name_ar: فندق البستان الحسكة
+  name_en: Al-Bustan Hotel Al-Hasakah
+  governorate: Al-Hasakah
+  region_cluster: eastern
+  lat: 36.506
+  lon: 40.7485
+  stay_type: city_hotel
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/10/
+  contextual_header_ar: فندق البستان الحسكة هو فندق إقامة سياحي في محافظة الحسكة (الحسكة، قرب الملعب البلدي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Bustan Hotel Al-Hasakah is a city hotel in Al-Hasakah Governorate (Al-Hasakah, near Municipal Stadium), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/10/
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_idl_001
+  name_ar: فندق كارلتون إدلب
+  name_en: Carlton Hotel Idlib
+  governorate: Idlib
+  region_cluster: aleppine
+  lat: 35.9207
+  lon: 36.6349
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: easy.sy
+  booking_url: https://easy.sy/ar/hotels/idlib/carlton-hotel-idlib
+  contextual_header_ar: فندق كارلتون إدلب هو فندق إقامة سياحي في محافظة إدلب (مدينة إدلب) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف أربع نجوم مدرج ضمن دليل easy.sy. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Carlton Hotel Idlib is a city hotel in Idlib Governorate (Idlib City), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. 4-star hotel listed in the easy.sy directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://easy.sy/ar/hotels/idlib/carlton-hotel-idlib
+  source_attribution: easy.sy
+- id: stay_v3_hma_001
+  name_ar: فندق برج حماة
+  name_en: Hama Tower Hotel
+  governorate: Hama
+  region_cluster: central
+  lat: 35.134
+  lon: 36.751
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: syriabooking.sy
+  booking_url: https://www.syriabooking.sy/hotels/hama-tower-hotel--H00169
+  contextual_header_ar: فندق برج حماة هو فندق إقامة سياحي في محافظة حماة (مركز مدينة حماة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Hama Tower Hotel is a city hotel in Hama Governorate (Hama City Center), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.syriabooking.sy/hotels/hama-tower-hotel--H00169
+  - https://mots.gov.sy/?node=212&Last=97&CurrentPage=10&First=6&City=5&Kind=&Cat=&Star=&refBack=
+  source_attribution: Syria Booking / Syrian Ministry of Tourism
+- id: stay_v3_hma_002
+  name_ar: فندق إيماتا حماة
+  name_en: Imata Hotel Hama
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1312
+  lon: 36.7371
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: easy.sy
+  booking_url: https://easy.sy/ar/hotels/hama/imata-hotel
+  contextual_header_ar: فندق إيماتا حماة هو فندق إقامة سياحي في محافظة حماة (مدينة حماة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف ثلاث نجوم مدرج ضمن دليل easy.sy. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Imata Hotel Hama is a city hotel in Hama Governorate (Hama City), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. 3-star hotel listed in the easy.sy directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://easy.sy/ar/hotels/hama/imata-hotel
+  source_attribution: easy.sy
+- id: stay_v3_hma_003
+  name_ar: فندق ومطعم بيت الشرق حماة
+  name_en: Bayt al-Sharq Hotel and Restaurant Hama
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1318
+  lon: 36.7485
+  stay_type: beit_arabi_boutique
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/hama/hotel?lang=en
+  contextual_header_ar: فندق ومطعم بيت الشرق حماة هو فندق بوتيكي بيت عربي تقليدي في محافظة حماة (شارع الجلاء، حماة) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Bayt al-Sharq Hotel and Restaurant Hama is a traditional courtyard boutique hotel in Hama Governorate (Al-Jalaa Street, Hama), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 3-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/hama/hotel?lang=en
+  - https://mots.gov.sy/?node=212&First=6&Last=2503&CurrentPage=353&City=&Kind=&Cat=&Star=&refBack=&orc=11
+  source_attribution: Watan – Visit Syria / Syrian Ministry of Tourism
+- id: stay_v3_hma_004
+  name_ar: فندق مصياف السياحي
+  name_en: Masyaf Tourist Hotel
+  governorate: Hama
+  region_cluster: central
+  lat: 35.0645
+  lon: 36.3405
+  stay_type: mountain_guesthouse
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/hama/hotel?lang=en
+  contextual_header_ar: فندق مصياف السياحي هو منتجع أو نزل جبلي في محافظة حماة (مصياف، ريف حماة الغربي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Masyaf Tourist Hotel is a mountain hotel/guesthouse in Hama Governorate (Masyaf, western Hama countryside), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/hama/hotel?lang=en
+  source_attribution: Watan – Visit Syria
+- id: stay_v3_hma_005
+  name_ar: فندق سكاي نير مصياف
+  name_en: Sky Near Hotel Masyaf
+  governorate: Hama
+  region_cluster: central
+  lat: 35.066
+  lon: 36.3435
+  stay_type: mountain_guesthouse
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/hama/hotel?lang=en
+  contextual_header_ar: فندق سكاي نير مصياف هو منتجع أو نزل جبلي في محافظة حماة (مصياف، ريف حماة الغربي) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Sky Near Hotel Masyaf is a mountain hotel/guesthouse in Hama Governorate (Masyaf, western Hama countryside), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/hama/hotel?lang=en
+  source_attribution: Watan – Visit Syria
+- id: stay_v3_hms_001
+  name_ar: الأكواخ السويسرية حمص
+  name_en: Swiss Cottages Homs
+  governorate: Homs
+  region_cluster: central
+  lat: 34.772
+  lon: 36.268
+  stay_type: eco_camp
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/homs/hotel
+  contextual_header_ar: الأكواخ السويسرية حمص هو أكواخ ريفية ومخيم بيئي في محافظة حمص (ريف حمص / وادي النصارى) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Swiss Cottages Homs is a eco-lodge/cottage stay in Homs Governorate (Homs countryside / Wadi al-Nasara), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/homs/hotel
+  source_attribution: Watan – Visit Syria
+- id: stay_v3_hms_002
+  name_ar: منتجع أمواج السياحي (روتانا) الحواش
+  name_en: Amwaj Tourist Resort Rotana (Al-Hawash)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.765
+  lon: 36.283
+  stay_type: mountain_guesthouse
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: lively
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/homs/hotel
+  contextual_header_ar: منتجع أمواج السياحي (روتانا) الحواش هو منتجع أو نزل جبلي في محافظة حمص (الحواش، وادي النصارى، ريف حمص) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Amwaj Tourist Resort Rotana (Al-Hawash) is a mountain hotel/guesthouse in Homs Governorate (Al-Hawash, Wadi al-Nasara, Homs countryside), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/homs/hotel
+  source_attribution: Watan – Visit Syria
+- id: stay_v3_hms_003
+  name_ar: فندق أكاد السياحي ضهر القصير
+  name_en: Akad Tourist Hotel Dahr al-Qusayr
+  governorate: Homs
+  region_cluster: central
+  lat: 34.792
+  lon: 36.215
+  stay_type: rural_farm
+  budget_tier: budget
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/facilities/4/
+  contextual_header_ar: فندق أكاد السياحي ضهر القصير هو منتجع أو مزرعة ريفية سياحية في محافظة حمص (ضهر القصير، قرية المزرعة، ريف حمص) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف نجمتين في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Akad Tourist Hotel Dahr al-Qusayr is a rural resort/farm stay in Homs Governorate (Dahr al-Qusayr, Al-Mazraa village, Homs countryside), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 2-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/facilities/4/
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)
+- id: stay_v3_hms_004
+  name_ar: منتجع جوي لاند حمص
+  name_en: Joy Land Resort Homs
+  governorate: Homs
+  region_cluster: central
+  lat: 34.745
+  lon: 36.685
+  stay_type: rural_farm
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: lively
+  booking_platform: watan-syria.com
+  booking_url: https://watan-syria.com/places/homs/hotel
+  contextual_header_ar: منتجع جوي لاند حمص هو منتجع أو مزرعة ريفية سياحية في محافظة حمص (حمص) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Joy Land Resort Homs is a rural resort/farm stay in Homs Governorate (Homs), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://watan-syria.com/places/homs/hotel
+  source_attribution: Watan – Visit Syria
+- id: stay_v3_ltk_001
+  name_ar: منتجع الرائد العربي اللاذقية
+  name_en: Al-Raed Al-Arabi Resort Latakia
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.6192
+  lon: 35.7791
+  stay_type: rural_farm
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: easy.sy
+  booking_url: https://easy.sy/ar/hotels/latakia/al-raed-al-arabi-resort
+  contextual_header_ar: منتجع الرائد العربي اللاذقية هو منتجع أو مزرعة ريفية سياحية في محافظة اللاذقية (المقاطع، ريف اللاذقية) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Raed Al-Arabi Resort Latakia is a rural resort/farm stay in Latakia Governorate (Al-Maqatei, Latakia), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://easy.sy/ar/hotels/latakia/al-raed-al-arabi-resort
+  source_attribution: easy.sy
+- id: stay_v3_ltk_002
+  name_ar: منتجع نسمة جبل اللاذقية
+  name_en: Mountain Breeze Resort Latakia
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.588
+  lon: 36.048
+  stay_type: mountain_guesthouse
+  budget_tier: boutique_luxury
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: mudief.net
+  booking_url: https://www.mudief.net/hub/ar/hotels/latakia/mountain-breeze-resort
+  contextual_header_ar: منتجع نسمة جبل اللاذقية هو منتجع أو نزل جبلي في محافظة اللاذقية (مرتفعات ريف اللاذقية) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. منتجع جبلي مصنّف خمس نجوم. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Mountain Breeze Resort Latakia is a mountain hotel/guesthouse in Latakia Governorate (Latakia mountain highlands), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 5-star mountain resort. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://www.mudief.net/hub/ar/hotels/latakia/mountain-breeze-resort
+  source_attribution: Mudief (mudief.net)
+- id: stay_v3_rdm_001
+  name_ar: بيت ريفي في التكية (الزبداني)
+  name_en: Al-Tekiyeh Rural House Zabadani
+  governorate: Rif Dimashq
+  region_cluster: damascene
+  lat: 33.666
+  lon: 36.0825
+  stay_type: rural_farm
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: quiet
+  booking_platform: arhab.app
+  booking_url: https://arhab.app/listing/%D8%A8%D9%8A%D8%AA-%D8%B1%D9%8A%D9%81%D9%8A/
+  contextual_header_ar: بيت ريفي في التكية (الزبداني) هو منتجع أو مزرعة ريفية سياحية في محافظة ريف دمشق (التكية، الزبداني، ريف دمشق) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Al-Tekiyeh Rural House Zabadani is a rural resort/farm stay in Rif Dimashq Governorate (Al-Tekiyeh, Zabadani, Rif Dimashq), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://arhab.app/listing/%D8%A8%D9%8A%D8%AA-%D8%B1%D9%8A%D9%81%D9%8A/
+  source_attribution: Arhab (arhab.app)
+- id: stay_v3_alp_001
+  name_ar: فندق ورق الغار حلب
+  name_en: Waraq Al-Ghar (Laurel) Hotel Aleppo
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2085
+  lon: 37.1455
+  stay_type: city_hotel
+  budget_tier: mid_range
+  power_24h_solar: null
+  hot_water_24h: null
+  pay_on_arrival_cash: true
+  car_alley_access: true
+  family_suitable: true
+  quiet_vs_night: moderate
+  booking_platform: mots.gov.sy
+  booking_url: https://mots.gov.sy/en/?node=212&First=76&Last=2503&CurrentPage=77&City=&Kind=&Cat=&Star=&refBack=&orc=42
+  contextual_header_ar: فندق ورق الغار حلب هو فندق إقامة سياحي في محافظة حلب (مدينة حلب) مخصص للإقامة والمبيت الليلي للزوار والمسافرين. يُعدّ هذا السجل منشأة إيواء سياحية فعلية وليس مطعماً مستقلاً أو معلماً أثرياً أو متحفاً. فندق مصنّف ثلاث نجوم في دليل وزارة السياحة. يرجى التحقق الميداني من الجاهزية التشغيلية والأسعار قبل السفر.
+  contextual_header_en: Waraq Al-Ghar (Laurel) Hotel Aleppo is a city hotel in Aleppo Governorate (Aleppo City), Syria, providing overnight lodging for travelers. It is an accommodation property listed for stays, not a standalone restaurant, archaeological monument, or museum. Classified as a 3-star hotel in the Ministry of Tourism directory. Live operating status, room availability, and nightly rates require field verification before booking.
+  trust_tier: verified_t3
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-03-26'
+  source_urls:
+  - https://mots.gov.sy/en/?node=212&First=76&Last=2503&CurrentPage=77&City=&Kind=&Cat=&Star=&refBack=&orc=42
+  source_attribution: Syrian Ministry of Tourism (mots.gov.sy)

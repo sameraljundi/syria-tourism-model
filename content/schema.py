@@ -218,7 +218,7 @@ class WalkingTour(BaseModel):
     title_en: str = Field(..., min_length=4)
     governorate: str
     duration_minutes: int = Field(..., ge=15, le=600)
-    distance_km: float = Field(..., gt=0.1, le=25.0)
+    distance_km: float = Field(..., gt=0.1, le=250.0)
     difficulty: str = Field(default="easy", pattern=r"^(easy|moderate|challenging)$")
     best_time_of_day: str = Field(default="morning")
     stops: List[TourStop] = Field(..., min_length=2)

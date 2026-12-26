@@ -616,6 +616,40 @@ def retrieve_for_frame(
 
         if intent == "intercity_transit":
             corridors: List[RetrievedCandidate] = []
+            # Batch P3b: Pullman terminals & central microbus hubs (40 records, 14/14 govs)
+            if any(k in turn.normalized_ar for k in ("كراج", "بولمان", "محطة", "انطلاق", "pullman", "terminal", "garage")):
+                try:
+                    if frame.governorate_ids:
+                        ph = ", ".join("?" for _ in frame.governorate_ids)
+                        t_rows = [
+                            dict(r)
+                            for r in conn.execute(
+                                f"SELECT * FROM pullman_terminals WHERE governorate_id IN ({ph}) LIMIT 6;",
+                                frame.governorate_ids,
+                            ).fetchall()
+                        ]
+                    else:
+                        t_rows = [dict(r) for r in conn.execute("SELECT * FROM pullman_terminals LIMIT 8;").fetchall()]
+                    for t in t_rows:
+                        corridors.append(
+                            RetrievedCandidate(
+                                source_table="pullman_terminals",
+                                slug=str(t.get("slug", "")),
+                                name_ar=str(t.get("name_ar", "")),
+                                name_en=str(t.get("name_en", "")),
+                                governorate_id=str(t.get("governorate_id", "")),
+                                governorate_label=str(t.get("region_cluster", "")),
+                                category=str(t.get("terminal_type") or "pullman_terminal"),
+                                summary_ar=str(t.get("contextual_header_ar") or t.get("notes") or ""),
+                                summary_en=str(t.get("contextual_header_en") or ""),
+                                lat=t.get("lat"),
+                                lon=t.get("lon"),
+                                score=9.2,
+                                matched_subject_tokens=["terminal"],
+                            )
+                        )
+                except sqlite3.OperationalError:
+                    pass
             try:
                 rows = [dict(r) for r in conn.execute("SELECT * FROM inter_city_corridors LIMIT 64;").fetchall()]
                 for c in rows:
@@ -782,15 +816,48 @@ def retrieve_for_frame(
                     matched_subject_tokens=matched,
                 )
             )
-        # Also match singular stem "حمام" inside places when user asks plural "حمامات"
-        if any(t in ("حمامات", "حمام", "الحمامات", "الحمام") for t in frame.subject_tokens):
+        # Batch P3a: Query historic_hammams table directly when user asks about hammams/bathhouses
+        hammam_tok = next((t for t in frame.subject_tokens if t in ("حمامات", "حمام", "الحمامات", "الحمام", "hammam", "hammams", "bathhouse")), None)
+        if hammam_tok:
             try:
-                sql = "SELECT p.*, g.name_en AS governorate_en, g.name_ar AS governorate_ar FROM places p JOIN governorates g ON g.id = p.governorate_id WHERE (p.name_ar LIKE '%حمام%' OR p.name_en LIKE '%hammam%' OR p.name_en LIKE '%bath%')"
+                sql = "SELECT h.*, g.name_en AS governorate_en, g.name_ar AS governorate_ar FROM historic_hammams h LEFT JOIN governorates g ON g.id = h.governorate_id"
                 params_h: List[Any] = []
                 if gov_filter:
-                    sql += " AND p.governorate_id = ?"
+                    sql += " WHERE h.governorate_id = ?"
                     params_h.append(gov_filter)
-                for row in conn.execute(sql + " LIMIT 6;", params_h).fetchall():
+                sql += " ORDER BY CASE h.conservation_access_status WHEN 'operating_bathhouse' THEN 0 WHEN 'museum_or_cultural_venue' THEN 1 ELSE 2 END LIMIT 8;"
+                for row in conn.execute(sql, params_h).fetchall():
+                    hr = dict(row)
+                    status_note = f" [{hr['conservation_access_status']}]" if hr.get("conservation_access_status") else ""
+                    sched_note = f" — {hr['gender_schedule_note_ar']}" if hr.get("gender_schedule_note_ar") else ""
+                    candidates.append(
+                        RetrievedCandidate(
+                            source_table="historic_hammams",
+                            slug=str(hr.get("slug", "")),
+                            name_ar=str(hr.get("name_ar", "")),
+                            name_en=str(hr.get("name_en", "")),
+                            governorate_id=str(hr.get("governorate_id", "")),
+                            governorate_label=str(hr.get("governorate_en") or hr.get("governorate_ar") or ""),
+                            category="historic_hammam",
+                            summary_ar=f"{hr.get('summary_ar') or hr.get('contextual_header_ar') or ''}{status_note}{sched_note}",
+                            summary_en=str(hr.get("summary_en") or hr.get("contextual_header_en") or ""),
+                            lat=hr.get("lat"),
+                            lon=hr.get("lon"),
+                            unesco_status="inscribed" if hr.get("unesco_status") == "inscribed" else "none",
+                            score=24.0,
+                            matched_subject_tokens=[hammam_tok],
+                        )
+                    )
+            except sqlite3.OperationalError:
+                pass
+            # Also match singular stem "حمام" inside places when user asks plural "حمامات"
+            try:
+                sql = "SELECT p.*, g.name_en AS governorate_en, g.name_ar AS governorate_ar FROM places p JOIN governorates g ON g.id = p.governorate_id WHERE (p.name_ar LIKE '%حمام%' OR p.name_en LIKE '%hammam%' OR p.name_en LIKE '%bath%')"
+                params_p: List[Any] = []
+                if gov_filter:
+                    sql += " AND p.governorate_id = ?"
+                    params_p.append(gov_filter)
+                for row in conn.execute(sql + " LIMIT 4;", params_p).fetchall():
                     pr = dict(row)
                     if not any(c.slug == pr.get("slug") for c in candidates):
                         candidates.append(
@@ -808,9 +875,53 @@ def retrieve_for_frame(
                                 lon=pr.get("lon"),
                                 unesco_status=str(pr.get("unesco_status", "none")),
                                 score=20.0,
-                                matched_subject_tokens=["حمامات"],
+                                matched_subject_tokens=[hammam_tok],
                             )
                         )
+            except sqlite3.OperationalError:
+                pass
+
+        # Batch P3c/d/e: Direct lookup across museums, artisan_crafts, souqs_and_khans, archaeological_sites
+        _p3_table_triggers = (
+            ("museums", ("متحف", "متاحف", "museum", "museums"), "museum", 21.0),
+            ("artisan_crafts", ("حرف", "حرفة", "صناعة", "صابون", "بروكار", "نحاس", "فسيفساء", "craft", "artisan", "soap", "brocade"), "artisan_craft", 20.5),
+            ("souqs_and_khans", ("سوق", "اسواق", "أسواق", "خان", "خانات", "بازار", "souq", "souk", "khan", "bazaar"), "souq_or_khan", 20.5),
+            ("archaeological_sites", ("قلعة", "قلاع", "حصن", "تل", "اثار", "آثار", "citadel", "castle", "fortress", "archaeological"), "archaeological_site", 20.0),
+        )
+        for tbl_name, triggers, cat_label, base_score in _p3_table_triggers:
+            hit_tok = next((t for t in frame.subject_tokens if any(tr in t for tr in triggers)), None)
+            if not hit_tok:
+                continue
+            try:
+                sql = f"SELECT t.*, g.name_en AS governorate_en, g.name_ar AS governorate_ar FROM {tbl_name} t LEFT JOIN governorates g ON g.id = t.governorate_id"
+                params_t: List[Any] = []
+                if gov_filter:
+                    sql += " WHERE t.governorate_id = ?"
+                    params_t.append(gov_filter)
+                for row in conn.execute(sql + " LIMIT 6;", params_t).fetchall():
+                    tr = dict(row)
+                    if any(c.slug == tr.get("slug") for c in candidates):
+                        continue
+                    blob = f"{tr.get('name_ar','')} {tr.get('name_en','')} {tr.get('contextual_header_ar','')}"
+                    matched = _match_tokens(blob, frame.subject_tokens) or [hit_tok]
+                    candidates.append(
+                        RetrievedCandidate(
+                            source_table=tbl_name,
+                            slug=str(tr.get("slug", "")),
+                            name_ar=str(tr.get("name_ar", "")),
+                            name_en=str(tr.get("name_en", "")),
+                            governorate_id=str(tr.get("governorate_id", "")),
+                            governorate_label=str(tr.get("governorate_en") or tr.get("governorate_ar") or ""),
+                            category=cat_label,
+                            summary_ar=str(tr.get("contextual_header_ar") or tr.get("access_note_ar") or ""),
+                            summary_en=str(tr.get("contextual_header_en") or tr.get("access_note_en") or ""),
+                            lat=tr.get("lat"),
+                            lon=tr.get("lon"),
+                            unesco_status="inscribed" if tr.get("unesco_status") == "inscribed" else ("tentative" if tr.get("unesco_status") == "tentative" else "none"),
+                            score=base_score,
+                            matched_subject_tokens=matched,
+                        )
+                    )
             except sqlite3.OperationalError:
                 pass
         candidates.sort(key=lambda c: (-len(c.matched_subject_tokens), -c.score, c.slug))

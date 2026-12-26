@@ -1,0 +1,1037 @@
+historic_hammams:
+- id: hammam_nureddin_damascus
+  name_ar: حمام نور الدين الشهيد
+  name_en: Hammam Nureddin (al-Buzuriyah)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.50965
+  lon: 36.30659
+  record_subtype: historic_hammam
+  era_founded: Zengid (12th c., 1169 CE / 565 AH)
+  unesco_status: inscribed
+  conservation_access_status: operating_bathhouse
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - mid_range
+  - heritage_experience
+  recommended_dwell_minutes: 90
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام نور الدين الشهيد بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق القديمة
+    ضمن محافظة Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا
+    أو عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam Nureddin (al-Buzuriyah) as a historic traditional Syrian bathhouse (hammam)
+    in Old Damascus, Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: أحد أقدم الحمامات التراثية في سوق البزورية بدمشق القديمة قرب خان أسعد باشا، بناه السلطان نور الدين زنكي عام
+    1169م ورُمّم بإشراف المديرية العامة للآثار والمتاحف عام 1979م.
+  summary_en: One of the oldest surviving public bathhouses inside Al-Buzuriyah Souq in Old Damascus near Khan As'ad Pasha,
+    founded by Zengid ruler Nur al-Din Zengi in 1169 CE and restored under DGAM supervision in 1979.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D8%A7%D9%85_%D9%86%D9%88%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%AF
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  - https://aroundus.com/p/9591195-hammam-nur-al-din
+  source_attribution: UNESCO WHC (Old Damascus), Wikipedia CC-BY-SA, OpenStreetMap ODbL
+- id: hammam_al_malik_al_zahir_damascus
+  name_ar: حمام الملك الظاهر
+  name_en: Hammam al-Malik al-Zahir
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5125
+  lon: 36.30528
+  record_subtype: historic_hammam
+  era_founded: Fatimid (10th c., 985 CE) / Mamluk renovation (1277 CE)
+  unesco_status: inscribed
+  conservation_access_status: operating_bathhouse
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid_range
+  recommended_dwell_minutes: 90
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الملك الظاهر بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق القديمة ضمن
+    محافظة Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو
+    عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Malik al-Zahir as a historic traditional Syrian bathhouse (hammam)
+    in Old Damascus, Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام تاريخي في حي العمارة الجوانية قرب المدرسة الظاهرية بدمشق القديمة؛ تأسس عام 985م باسم حمام العقيقي ثم اشتراه
+    المملوكي السعيد ناصر الدين عام 1277م ونسبه لوالده الظاهر بيبرس.
+  summary_en: Historic bathhouse in al-Amara al-Juwaniyya beside al-Zahiriyya Madrasa in Old Damascus. Originally built in
+    985 CE as Hammam al-Aqiqi, it was purchased and renamed in 1277 CE after Mamluk Sultan al-Zahir Baybars.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D8%A7%D9%85_%D8%A7%D9%84%D9%85%D9%84%D9%83_%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1
+  - https://comesyria.com/en/places/hammam-al-malik-al-zahir-damascus
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  source_attribution: UNESCO WHC (Old Damascus), Wikipedia CC-BY-SA, ComeSyria
+- id: hammam_bakri_damascus
+  name_ar: حمام البكري
+  name_en: Hammam Bakri (al-Qaymariyah)
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5112
+  lon: 36.3105
+  record_subtype: historic_hammam
+  era_founded: Medieval / Mamluk-Ottoman layers (11th–14th c. traditions)
+  unesco_status: inscribed
+  conservation_access_status: operating_bathhouse
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid_range
+  recommended_dwell_minutes: 90
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام البكري بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق القديمة ضمن محافظة
+    Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam Bakri (al-Qaymariyah) as a historic traditional Syrian bathhouse (hammam)
+    in Old Damascus, Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام تقليدي عامل داخل أسوار دمشق القديمة في حي القيمرية (جادة النحوي باتجاه باب توما)، يتميز ببهو براني تعلوه
+    قبة ومناور زجاجية ملونة وتصميم رباعي الأقسام.
+  summary_en: A historic neighborhood bathhouse inside Old Damascus on Jaddat al-Nahwi in al-Qaymariyah (Bab Touma side),
+    featuring a domed barrani hall with colored glass skylights and a traditional multi-chamber layout.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://comesyria.com/en/places/hammam-al-bakri
+  - https://syrian-treasures.com/en/hammam-al-bakri-hammam-of-parviz-pasha/
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  source_attribution: UNESCO WHC (Old Damascus), ComeSyria, Syrian Treasures
+- id: hammam_al_qishani_damascus
+  name_ar: حمام القيشاني
+  name_en: Hammam al-Qishani
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5099
+  lon: 36.3048
+  record_subtype: historic_hammam
+  era_founded: Ottoman (16th c., Darwish Pasha)
+  unesco_status: inscribed
+  conservation_access_status: museum_or_cultural_venue
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 25
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام القيشاني بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق القديمة ضمن محافظة
+    Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Qishani as a historic traditional Syrian bathhouse (hammam) in Old
+    Damascus, Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام عثماني من النصف الثاني للقرن السادس عشر في سوق الخياطين قرب خان الزفرنجية؛ لم يعد يعمل كحمام بل قُسّمت
+    قاعاته الداخلية إلى سوق صغير مغطى تحت القبة التاريخية.
+  summary_en: Sixteenth-century Ottoman bathhouse on the east side of Souq al-Khayyatin opposite Khan al-Zafaranjiya. No longer
+    operating as a bathhouse, its domed interior was partitioned into a small covered souq.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://comesyria.com/en/places/hammam-al-qishani
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  source_attribution: UNESCO WHC (Old Damascus), ComeSyria, Syrian Treasures
+- id: hammam_al_nawfara_damascus
+  name_ar: حمام النوفرة
+  name_en: Hammam al-Nawfara
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5117
+  lon: 36.3086
+  record_subtype: historic_hammam
+  era_founded: Medieval / Ottoman restorations
+  unesco_status: inscribed
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - mid_range
+  recommended_dwell_minutes: 45
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام النوفرة بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق القديمة ضمن محافظة
+    Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Nawfara as a historic traditional Syrian bathhouse (hammam) in Old
+    Damascus, Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: أقرب حمام تاريخي باقٍ إلى الجامع الأموي الكبير، يقع بمحاذاة مقهى وساحة النوفرة في دمشق القديمة ويحافظ على جدرانه
+    السميكة وقبابه التقليدية.
+  summary_en: Located directly beside the famous al-Nawfara café and square in Old Damascus, this is the closest surviving
+    historic hammam to the Umayyad Mosque, retaining thick stone walls and traditional domes.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  source_attribution: UNESCO WHC (Old Damascus), Syrian Treasures
+- id: hammam_al_ward_damascus
+  name_ar: حمام الورد الأثري
+  name_en: Hammam al-Ward
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5159
+  lon: 36.3022
+  record_subtype: historic_hammam
+  era_founded: Mamluk (15th c.)
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - mid_range
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الورد الأثري بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق ضمن محافظة
+    Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Ward as a historic traditional Syrian bathhouse (hammam) in Damascus,
+    Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not a clinical
+    medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules and
+    current operating status.
+  summary_ar: حمام مملوكي يقع خلف جامع برسباي (جامع الورد) في حي سوق ساروجة خارج أسوار دمشق القديمة؛ يُعد من أبرز المعالم
+    التراثية للمنطقة ويحتاج التحقق من حالة استقباله الحالية.
+  summary_en: Mamluk-era bathhouse located behind the Barsbay (Ward) Mosque in Souq Sarouja just north of the walled Old City
+    of Damascus. Current public bathing status requires on-site field confirmation.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://comesyria.com/en/places/hammam-al-ward
+  - https://yalla-syria.com/posts/top-5-historic-bathhouses-in-damascus-the-ultimate-hammam-guide
+  source_attribution: ComeSyria, Yalla Syria
+- id: hammam_al_khayyatin_damascus
+  name_ar: حمام الخياطين
+  name_en: Hammam al-Khayyatin
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5096
+  lon: 36.3052
+  record_subtype: historic_hammam
+  era_founded: Ottoman (18th c.)
+  unesco_status: inscribed
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الخياطين بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق القديمة ضمن محافظة
+    Damascus في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Khayyatin as a historic traditional Syrian bathhouse (hammam) in
+    Old Damascus, Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام عثماني في سوق الخياطين داخل دمشق القديمة، يتميز بقبته الخارجية المزخرفة بالزجاج الملون والمقرنصات الداخلية
+    والأحواض الحجرية في القاعات الداخلية.
+  summary_en: Ottoman-era bathhouse inside Souq al-Khayyatin in Old Damascus, distinguished by a decorated outer dome with
+    stained-glass openings, double central hall with muqarnas, and stone basins in the inner chambers.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  - https://en.wikipedia.org/wiki/Old_city_of_Damascus
+  source_attribution: UNESCO WHC (Old Damascus), Syrian Treasures
+- id: hammam_al_rifai_damascus
+  name_ar: حمام الرفاعي
+  name_en: Hammam al-Rifai
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.4932
+  lon: 36.2981
+  record_subtype: historic_hammam
+  era_founded: Mamluk (15th c.)
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid_range
+  recommended_dwell_minutes: 60
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الرفاعي بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق ضمن محافظة Damascus
+    في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو فندقًا
+    أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Rifai as a historic traditional Syrian bathhouse (hammam) in Damascus,
+    Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not a clinical
+    medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules and
+    current operating status.
+  summary_ar: حمام تقليدي من القرن الخامس عشر في قلب حي الميدان الشعبي بدمشق خارج الأسوار، يجسد العمارة المملوكية لطقوس الاستحمام
+    الدمشقية التراثية.
+  summary_en: Fifteenth-century Mamluk-era bathhouse in the historic Al-Midan neighborhood of Damascus outside the walled
+    Old City, representing neighborhood Damascene bathing traditions.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  - https://en.wikipedia.org/wiki/Hammam
+  source_attribution: Syrian Treasures, Wikipedia CC-BY-SA
+- id: hammam_al_jawzah_damascus
+  name_ar: حمام الجوزة
+  name_en: Hammam al-Jawzah
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5141
+  lon: 36.3059
+  record_subtype: historic_hammam
+  era_founded: Mamluk (14th–15th c.)
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الجوزة بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق ضمن محافظة Damascus
+    في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو فندقًا
+    أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Jawzah as a historic traditional Syrian bathhouse (hammam) in Damascus,
+    Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not a clinical
+    medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules and
+    current operating status.
+  summary_ar: حمام مملوكي بواجهة أبلق من البازلت والحجر الكلسي، تضم قاعته البرانية ثلاث مصاطب حول بحرة رخامية مثمنة.
+  summary_en: Mamluk-era bathhouse in Damascus featuring an ablaq facade of basalt and limestone and a barrani hall with three
+    raised seating platforms surrounding an octagonal marble basin.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  source_attribution: Syrian Treasures
+- id: hammam_al_khanji_damascus
+  name_ar: حمام الخانجي
+  name_en: Hammam al-Khanji
+  governorate: Damascus
+  region_cluster: damascene
+  lat: 33.5105
+  lon: 36.3035
+  record_subtype: historic_hammam
+  era_founded: Mamluk (14th–15th c.)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الخانجي بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة دمشق ضمن محافظة Damascus
+    في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو فندقًا
+    أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Khanji as a historic traditional Syrian bathhouse (hammam) in Damascus,
+    Damascus Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not a clinical
+    medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules and
+    current operating status.
+  summary_ar: حمام من العصر المملوكي في دمشق بواجهة مزخرفة بالبازلت وسبيل رخامي وشرفة خشبية؛ تضررت أجزاء منه ويحتاج إلى فحص
+    ميداني قبل التخطيط لأي زيارة داخلية.
+  summary_en: Mamluk-era bathhouse in Damascus with a basalt-decorated facade, marble sabil, and wooden balcony. Partially
+    damaged; field verification is required before attempting interior access.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/damascus/traditional-public-baths-damascus/
+  source_attribution: Syrian Treasures
+- id: hammam_yalbougha_al_nasiri_aleppo
+  name_ar: حمام يلبغا الناصري
+  name_en: Hammam Yalbougha al-Nasiri
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.19767
+  lon: 37.16401
+  record_subtype: historic_hammam
+  era_founded: Mamluk (14th–15th c., restored 1985)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 30
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام يلبغا الناصري بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن
+    محافظة Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو
+    عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam Yalbougha al-Nasiri as a historic traditional Syrian bathhouse (hammam)
+    in Old Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: أحد أشهر الحمامات المملوكية في حلب القديمة مقابل مدخل القلعة، يتميز بواجهته الحجرية المزخرفة بتقنية الأبلق وإيوانه
+    الكبير. رُمم عام 1985م وتضرر خلال الحرب وزلزال 2023.
+  summary_en: Landmark Mamluk bathhouse in Old Aleppo opposite the Citadel entrance, renowned for its ablaq stonework and
+    grand arched entry iwan. Restored in 1985, it suffered damage during the conflict and the February 2023 earthquake.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://www.archnet.org/sites/17305
+  - https://www.archnet.org/sites/536
+  - https://en.wikipedia.org/wiki/Hammam_Yalbugha
+  - https://www.wikidata.org/wiki/Q5645550
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Archnet, Wikipedia CC-BY-SA, Wikidata CC0
+- id: hammam_al_nahhasin_aleppo
+  name_ar: حمام النحاسين
+  name_en: Hammam al-Nahhasin
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.19806
+  lon: 37.15722
+  record_subtype: historic_hammam
+  era_founded: Ayyubid (12th c., Aisha bint Salah al-Din) / Ottoman renovations
+  unesco_status: inscribed
+  conservation_access_status: operating_bathhouse
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - budget
+  - mid_range
+  recommended_dwell_minutes: 75
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام النحاسين بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن محافظة
+    Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Nahhasin as a historic traditional Syrian bathhouse (hammam) in Old
+    Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: من أقدم وأكبر حمامات سوق المدينة في حلب القديمة جنوب الجامع الأموي الكبير قرب خان النحاسين؛ يضم قسمًا منفصلًا
+    للنساء يُعرف بحمام الست. رُمم بين 2021 و2022م.
+  summary_en: One of the oldest and largest bathhouses in Aleppo's Al-Madina Souq south of the Great Mosque near Khan al-Nahhasin,
+    with a separate women's wing (Hammam as-Sitt). Restored by DGAM in 2021–2022; confirm current bathing schedule locally.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hammam_al-Nahhasin
+  - https://comesyria.com/en/places/hammam-al-nahhasin
+  - https://sana.sy/en/culture-and-arts/347062/
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Wikipedia CC-BY-SA, ComeSyria, SANA
+- id: hammam_al_sultan_aleppo
+  name_ar: حمام السلطان
+  name_en: Hammam al-Sultan (Aleppo)
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1989
+  lon: 37.1628
+  record_subtype: historic_hammam
+  era_founded: Ayyubid (1211 CE, Az-Zahir Ghazi)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام السلطان بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن محافظة
+    Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Sultan (Aleppo) as a historic traditional Syrian bathhouse (hammam)
+    in Old Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام أيوبي بارز في حلب القديمة بناه السلطان الظاهر غازي عام 1211م قرب محيط قلعة حلب؛ يتطلب التحقق الميداني من
+    حالته الإنشائية وإمكانية الدخول.
+  summary_en: Notable Ayyubid bathhouse in Old Aleppo built in 1211 CE by Az-Zahir Ghazi near the Citadel perimeter. Structural
+    condition and interior access require field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ancient_Aleppo
+  - https://en.wikipedia.org/wiki/Hammam
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Wikipedia CC-BY-SA
+- id: hammam_bab_al_ahmar_aleppo
+  name_ar: حمام الباب الأحمر
+  name_en: Hammam Bab al-Ahmar
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.19944
+  lon: 37.16722
+  record_subtype: historic_hammam
+  era_founded: Mamluk (15th c.) / Ottoman dome
+  unesco_status: inscribed
+  conservation_access_status: operating_bathhouse
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - mid_range
+  - heritage_experience
+  recommended_dwell_minutes: 90
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الباب الأحمر بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن
+    محافظة Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو
+    عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam Bab al-Ahmar as a historic traditional Syrian bathhouse (hammam) in
+    Old Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام تراثي قرب الباب الأحمر شرق قلعة حلب القديمة، يشتهر بقبته وزخارفه العثمانية. تضرر بين 2012 و2016 ثم أُعيد
+    ترميمه عام 2017م مع إضافة مقهى ومطعم مرافق.
+  summary_en: Historic bathhouse near Bab al-Ahmar east of Aleppo's Citadel, known for its Ottoman dome and interior ornament.
+    Damaged in 2012–2016 and renovated in 2017 with an adjoining café and restaurant.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://en.wikipedia.org/wiki/Hammam_Bab_al-Ahmar
+  - https://en.wikipedia.org/wiki/Bab_al-Ahmar
+  - https://syrian-treasures.com/en/category/aleppo/traditional-public-baths-aleppo/
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Wikipedia CC-BY-SA, Syrian Treasures
+- id: hammam_al_bayada_aleppo
+  name_ar: حمام البياضة
+  name_en: Hammam al-Bayada
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2015
+  lon: 37.1665
+  record_subtype: historic_hammam
+  era_founded: Mamluk (1450 CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام البياضة بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن محافظة
+    Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Bayada as a historic traditional Syrian bathhouse (hammam) in Old
+    Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام من العصر المملوكي بُني عام 1450م في حي البياضة بحلب القديمة ضمن حدود موقع التراث العالمي؛ يتطلب فحصًا ميدانيًا
+    للتأكد من وضعه الراهن بعد أضرار الصراع.
+  summary_en: Mamluk-era bathhouse built in 1450 CE in the al-Bayada quarter inside Old Aleppo's UNESCO World Heritage boundary.
+    Post-conflict structural condition requires field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ancient_Aleppo
+  - https://en.wikipedia.org/wiki/Hammam
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Wikipedia CC-BY-SA
+- id: hammam_al_jawhari_aleppo
+  name_ar: حمام الجوهري
+  name_en: Hammam al-Jawhari
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.1965
+  lon: 37.1558
+  record_subtype: historic_hammam
+  era_founded: Mamluk (late 14th c.)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الجوهري بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن محافظة
+    Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Jawhari as a historic traditional Syrian bathhouse (hammam) in Old
+    Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام مملوكي من النصف الثاني للقرن الرابع عشر قرب باب قنسرين في حلب القديمة؛ ارتبط بوقف أحد المساجد المجاورة
+    ويحتاج التحقق الميداني من حالة الوصول.
+  summary_en: Late 14th-century Mamluk bathhouse near Bab Qinnasrin inside Old Aleppo, historically serving as a revenue waqf
+    for a neighboring mosque. Conservation and access status require field confirmation.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://en.wikipedia.org/wiki/Ancient_Aleppo
+  - https://edit.gerda-henkel-stiftung.de/aleppo-heritage-catalogue/english/development-over-time_144663.html
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Gerda Henkel Stiftung / Aleppo Heritage Catalogue
+- id: hammam_al_qawwas_aleppo
+  name_ar: حمام القواس
+  name_en: Hammam al-Qawwas
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2032
+  lon: 37.1602
+  record_subtype: historic_hammam
+  era_founded: Mamluk (1393 CE / 814 AH)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام القواس بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن محافظة
+    Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Qawwas as a historic traditional Syrian bathhouse (hammam) in Old
+    Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام مملوكي يقع في منطقة باب النصر بمدينة حلب القديمة، يعود تاريخ إنشائه إلى أواخر القرن الرابع عشر الميلادي.
+  summary_en: Mamluk-era bathhouse in the Bab al-Nasr district of Old Aleppo, founded in the late 14th century CE (814 AH).
+    Current operating and conservation status require field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/aleppo/traditional-public-baths-aleppo/
+  - https://en.wikipedia.org/wiki/Ancient_Aleppo
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Syrian Treasures
+- id: hammam_al_salhiyah_aleppo
+  name_ar: حمام الصالحية
+  name_en: Hammam al-Salhiyah
+  governorate: Aleppo
+  region_cluster: aleppine
+  lat: 36.2008
+  lon: 37.1589
+  record_subtype: historic_hammam
+  era_founded: Mamluk (1485 CE)
+  unesco_status: inscribed
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الصالحية بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حلب القديمة ضمن محافظة
+    Aleppo في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Salhiyah as a historic traditional Syrian bathhouse (hammam) in Old
+    Aleppo, Aleppo Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: معلم تراثي من أواخر العصر المملوكي (1485م) في حلب القديمة، يتطلب التحقق الميداني من حالة الترميم والزيارة.
+  summary_en: Late Mamluk-era historic bathhouse (1485 CE) in Old Aleppo. Current structural condition and visiting status
+    require field confirmation.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/aleppo/traditional-public-baths-aleppo/
+  source_attribution: UNESCO WHC (Ancient City of Aleppo), Syrian Treasures
+- id: hammam_al_sultan_hama
+  name_ar: حمام السلطان (حماة)
+  name_en: Hammam al-Sultan (Hama)
+  governorate: Hama
+  region_cluster: central
+  lat: 35.1342
+  lon: 36.7525
+  record_subtype: historic_hammam
+  era_founded: Ottoman (16th c., Sultan Suleiman era)
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 25
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام السلطان (حماة) بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حماة ضمن محافظة
+    Hama في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة أو
+    فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Sultan (Hama) as a historic traditional Syrian bathhouse (hammam)
+    in Hama, Hama Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: من أقدم الحمامات العثمانية في مدينة حماة، شُيّد في القرن السادس عشر ونُسب تكريمًا للسلطان سليمان القانوني؛ يوثّق
+    الأرشيف التراثي السوري مكانته المعمارية.
+  summary_en: One of Hama's oldest Ottoman hammams, built in the 16th century and named in honor of Sultan Suleiman the Magnificent.
+    Referenced in the Syrian Heritage Archive; current access requires field check.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/hama/traditional-public-baths-hama/
+  - https://syrian-heritage.org/the-public-hammam-an-ancient-syrian-tradition/
+  - https://en.wikipedia.org/wiki/Hama
+  source_attribution: Syrian Heritage Archive, Syrian Treasures, Wikipedia CC-BY-SA
+- id: hammam_al_othmani_homs
+  name_ar: حمام العثماني (حمام السوق)
+  name_en: Hammam al-Othmani (Homs)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.7295
+  lon: 36.7145
+  record_subtype: historic_hammam
+  era_founded: Ottoman (1898 CE / 1315 AH)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام العثماني (حمام السوق) بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حمص القديمة
+    ضمن محافظة Homs في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو
+    عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Othmani (Homs) as a historic traditional Syrian bathhouse (hammam)
+    in Old Homs, Homs Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام عثماني بواجهة من حجر البازلت الأسود جنوب جامع البازرباشي وسوق الصاغة في حمص القديمة؛ عُرف سابقًا بحمام
+    السوق وتعرض لقصف خلال الحرب مع بقاء معظم عناصره المعمارية.
+  summary_en: Late Ottoman bathhouse with a black basalt facade south of Bazarbashi Mosque and the Goldsmiths' Souq in Old
+    Homs, historically known as Hammam al-Souq. Damaged during the conflict; current restoration/access requires field check.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://comesyria.com/en/places/hammam-al-othmani-homs
+  - https://syrian-heritage.org/the-public-hammam-an-ancient-syrian-tradition/
+  source_attribution: ComeSyria, Syrian Heritage Archive
+- id: hammam_al_basha_homs
+  name_ar: حمام الباشا (حمص)
+  name_en: Hammam al-Basha (Homs)
+  governorate: Homs
+  region_cluster: central
+  lat: 34.729
+  lon: 36.7155
+  record_subtype: historic_hammam
+  era_founded: Ottoman (19th c. heritage layer)
+  unesco_status: none
+  conservation_access_status: damaged_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام الباشا (حمص) بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة حمص القديمة ضمن
+    محافظة Homs في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Basha (Homs) as a historic traditional Syrian bathhouse (hammam)
+    in Old Homs, Homs Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: أحد الحمامات القليلة المتبقية ضمن النسيج التجاري المسقوف لمدينة حمص القديمة إلى جانب سوق الصاغة وخان الأمير.
+  summary_en: One of the few surviving historic hammams embedded in Old Homs' covered market fabric alongside the Goldsmiths'
+    Souq and Khan al-Amir. Field verification required for current status.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-heritage.org/the-public-hammam-an-ancient-syrian-tradition/
+  - https://travel963.com/en/krak-des-chevaliers-homs/
+  source_attribution: Syrian Heritage Archive, Travel963
+- id: hammam_al_jadid_latakia
+  name_ar: الحمام الجديد (اللاذقية)
+  name_en: Hammam al-Jadeed (Latakia)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.518
+  lon: 35.7785
+  record_subtype: historic_hammam
+  era_founded: Ottoman (18th c.)
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 25
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف الحمام الجديد (اللاذقية) بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة اللاذقية
+    القديمة ضمن محافظة Latakia في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا
+    سريريًا أو عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Jadeed (Latakia) as a historic traditional Syrian bathhouse (hammam)
+    in Old Latakia, Latakia Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام تاريخي في قلب اللاذقية القديمة تزامن بناؤه تقريبًا مع الجامع الجديد؛ يوثق تراث الاستحمام الساحلي في سوريا.
+  summary_en: Historic bathhouse in the heart of Old Latakia built around the same period as the city's Ottoman New Mosque
+    (al-Jadeed). Operating status and hours require field verification.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-treasures.com/en/category/latakia/traditional-public-baths-latakia/
+  source_attribution: Syrian Treasures
+- id: hammam_al_tasawir_jableh
+  name_ar: حمام التصاوير (جبلة)
+  name_en: Hammam al-Tasawir (Jableh)
+  governorate: Latakia
+  region_cluster: coastal
+  lat: 35.361
+  lon: 35.9255
+  record_subtype: historic_hammam
+  era_founded: Mamluk–Ottoman heritage layers
+  unesco_status: none
+  conservation_access_status: closed_needs_field_check
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 25
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام التصاوير (جبلة) بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة جبلة ضمن محافظة
+    Latakia في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا أو عيادة
+    أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Tasawir (Jableh) as a historic traditional Syrian bathhouse (hammam)
+    in Jableh, Latakia Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام تقليدي معروف في مدينة جبلة الساحلية، أورده مشروع أرشيف التراث السوري ضمن أبرز الحمامات التاريخية خارج دمشق
+    وحلب.
+  summary_en: Historic coastal bathhouse in Jableh (Latakia Governorate), highlighted by the Syrian Heritage Archive among
+    notable traditional hammams outside Damascus and Aleppo.
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-heritage.org/the-public-hammam-an-ancient-syrian-tradition/
+  - https://commons.wikimedia.org/wiki/Category:Hammams_in_Syria
+  source_attribution: Syrian Heritage Archive, Wikimedia Commons
+- id: hammam_al_manjak_bosra
+  name_ar: حمام منجك (بصرى الشام)
+  name_en: Hammam al-Manjak (Bosra)
+  governorate: Daraa
+  region_cluster: southern
+  lat: 32.5175
+  lon: 36.482
+  record_subtype: historic_hammam
+  era_founded: Mamluk (14th c.)
+  unesco_status: inscribed
+  conservation_access_status: exterior_only
+  gender_schedule_note_ar: تُخصَّص أوقات أو أيام منفصلة تقليديًا للرجال والنساء وتختلف حسب الموسم؛ لا يُنشر هنا جدول ساعات
+    مباشر ويجب التحقق ميدانيًا عند المدخل قبل الزيارة.
+  gender_schedule_note_en: Traditional schedules typically separate men's and women's sessions by day or time block and shift
+    seasonally; no live hours are listed here—confirm directly on site before visiting.
+  family_friendly: true
+  budget_tier:
+  - free_exterior
+  recommended_dwell_minutes: 20
+  etiquette_ar: يُستحسن إحضار مستلزمات العناية الشخصية أو الاستفسار عمّا هو متاح (الفوطة والمئزر والقبقاب)، واحترام قواعد
+    الخصوصية وعدم التصوير داخل قاعات الاستحمام، مع الحفاظ على الهدوء وشرب الماء بانتظام.
+  etiquette_en: Bring personal toiletries or check what is provided (towel, wrap, wooden clogs), respect strict privacy and
+    no-photography rules inside bathing halls, keep voices calm, and stay hydrated.
+  contextual_header_ar: هذا السجل يعرّف حمام منجك (بصرى الشام) بوصفه حمامًا تقليديًا وتراثيًا تاريخيًا في مدينة بصرى الشام
+    ضمن محافظة Daraa في سوريا. المكان معلم ثقافي ومعماري للاغتسال التراثي والاسترخاء الاجتماعي، وليس مرفقًا طبيًا سريريًا
+    أو عيادة أو فندقًا أو مطعمًا؛ ويجب التحقق ميدانيًا من أوقات الرجال والنساء وحالة التشغيل قبل الزيارة.
+  contextual_header_en: This record identifies Hammam al-Manjak (Bosra) as a historic traditional Syrian bathhouse (hammam)
+    in Bosra, Daraa Governorate. It is a cultural and architectural heritage venue for traditional bathing and relaxation—not
+    a clinical medical facility, clinic, hotel, or restaurant. Field verification is required for separate men's/women's schedules
+    and current operating status.
+  summary_ar: حمام مملوكي مبني من البازلت ضمن مدينة بصرى الشام الأثرية المدرجة على قائمة التراث العالمي لليونسكو؛ يُشاهد كمعلم
+    معماري وتراثي.
+  summary_en: Mamluk-era basalt bathhouse inside the UNESCO-inscribed Ancient City of Bosra (Daraa Governorate). Documented
+    by the Syrian Heritage Archive as an architectural heritage monument.
+  trust_tier: verified_t2
+  verification_status: source_verified
+  verified_at: '2026-12-26'
+  expires_at: '2027-06-26'
+  disclaimer_required: false
+  source_urls:
+  - https://syrian-heritage.org/the-public-hammam-an-ancient-syrian-tradition/
+  source_attribution: UNESCO WHC (Ancient City of Bosra), Syrian Heritage Archive
