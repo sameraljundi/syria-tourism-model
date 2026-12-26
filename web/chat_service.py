@@ -317,10 +317,18 @@ class SyriaChatService:
         lat: Optional[float] = None,
         lon: Optional[float] = None,
         top_k: int = 4,
+        context_governorate: Optional[str] = None,
     ) -> Dict[str, Any]:
         norm_dialect = dialect if dialect in DIALECT_LABELS else "msa"
         # Upstream Phase A–C pipeline: Ingress -> NLU -> Multi-table Retrieval -> CRAG -> EvidencePack
         turn, frame = analyze_message(message, dialect_hint=norm_dialect, lat=lat, lon=lon)
+        if (
+            not frame.governorate_ids
+            and context_governorate
+            and context_governorate not in ("nationwide", "national", "Syria")
+            and frame.primary_intent != "out_of_scope"
+        ):
+            frame.governorate_ids = [context_governorate.strip().lower().replace("-", "_").replace(" ", "_")]
         pack = compile_evidence_pack(turn, frame, db_path=self.db_path, limit=max(top_k, 6))
         effective_dialect = norm_dialect if norm_dialect in DIALECT_LABELS else turn.dialect
 
@@ -364,6 +372,11 @@ class SyriaChatService:
             "mode": mode if used_llm else "rag_deterministic",
             "crag_verdict": pack.crag_verdict,
             "intent": frame.primary_intent,
+            "active_governorate": (
+                pack.verified_records[0].governorate_id
+                if pack.verified_records and pack.verified_records[0].governorate_id not in ("", "nationwide", "national")
+                else (frame.governorate_ids[0] if frame.governorate_ids else None)
+            ),
             "sources": pack.filtered_ui_sources[:top_k],
         }
 
@@ -374,9 +387,17 @@ class SyriaChatService:
         lat: Optional[float] = None,
         lon: Optional[float] = None,
         top_k: int = 4,
+        context_governorate: Optional[str] = None,
     ) -> Generator[str, None, None]:
-        result = self.reply(message, dialect=dialect, lat=lat, lon=lon, top_k=top_k)
-        yield f"data: {json.dumps({'type': 'meta', 'mode': result['mode'], 'dialect': result['dialect'], 'sources': result['sources']}, ensure_ascii=False)}\n\n"
+        result = self.reply(
+            message,
+            dialect=dialect,
+            lat=lat,
+            lon=lon,
+            top_k=top_k,
+            context_governorate=context_governorate,
+        )
+        yield f"data: {json.dumps({'type': 'meta', 'mode': result['mode'], 'dialect': result['dialect'], 'active_governorate': result['active_governorate'], 'sources': result['sources']}, ensure_ascii=False)}\n\n"
         # Chunk by words for smooth progressive UI rendering without extra latency
         words = result["reply"].split(" ")
         for idx, word in enumerate(words):

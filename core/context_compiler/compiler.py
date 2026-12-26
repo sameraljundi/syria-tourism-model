@@ -80,13 +80,20 @@ def compile_evidence_pack(
         district_ar = get_curated_dining_district_note(frame.governorate_ids, is_en=False)
         district_en = get_curated_dining_district_note(frame.governorate_ids, is_en=True)
 
+    distinct_govs = list(dict.fromkeys(c.governorate_id for c in decision.accepted_candidates[:3] if c.governorate_id and c.governorate_id not in ("nationwide", "national")))
+    directives = list(decision.policy_directives)
+    if not frame.governorate_ids and len(distinct_govs) >= 2:
+        directives.append(
+            f"HOMONYM NOTICE: Matching landmarks exist in multiple governorates ({', '.join(distinct_govs)}). Briefly clarify both."
+        )
+
     return EvidencePack(
         turn=turn,
         query_frame=frame,
         crag_verdict=decision.verdict,
         verified_records=decision.accepted_candidates,
         filtered_ui_sources=[_to_ui_source(c) for c in decision.accepted_candidates],
-        policy_directives=decision.policy_directives,
+        policy_directives=directives,
         disclosures=decision.disclosures,
         live_handoff_links=decision.live_handoff_links,
         district_note_ar=district_ar,

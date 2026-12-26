@@ -78,6 +78,7 @@ class ChatRequestBody(BaseModel):
     lon: Optional[float] = Field(default=None, ge=35.4, le=42.5)
     top_k: int = Field(default=4, ge=1, le=10)
     stream: bool = Field(default=False)
+    context_governorate: Optional[str] = Field(default=None, max_length=64)
 
 
 class VoiceRequestBody(BaseModel):
@@ -89,6 +90,7 @@ class VoiceRequestBody(BaseModel):
     lon: Optional[float] = Field(default=None, ge=35.4, le=42.5)
     synthesize_audio: bool = Field(default=False)
     live_asr: bool = Field(default=False)
+    context_governorate: Optional[str] = Field(default=None, max_length=64)
 
 
 def create_app(
@@ -207,6 +209,7 @@ def create_app(
                     lat=body.lat,
                     lon=body.lon,
                     top_k=body.top_k,
+                    context_governorate=body.context_governorate,
                 ),
                 media_type="text/event-stream",
                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
@@ -217,6 +220,7 @@ def create_app(
             lat=body.lat,
             lon=body.lon,
             top_k=body.top_k,
+            context_governorate=body.context_governorate,
         )
         return JSONResponse(content=result)
 
@@ -254,6 +258,7 @@ def create_app(
             lat=body.lat,
             lon=body.lon,
             top_k=4,
+            context_governorate=body.context_governorate,
         )
         audio_reply_url: Optional[str] = None
         if body.synthesize_audio:

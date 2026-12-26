@@ -203,6 +203,69 @@ def _search_catalog_fts(
     return out[:limit]
 
 
+def _dedup_candidates(candidates: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
+    """Deduplicate identical landmarks across tables (e.g. `places` vs `souqs_and_khans` in same governorate)."""
+    kept: List[RetrievedCandidate] = []
+    for cand in candidates:
+        c_norm = normalize_arabic(cand.name_ar, unify_teh_marbuta=True)
+        c_toks = {t for t in c_norm.split() if len(t) >= 2}
+        is_dup = False
+        for prev in kept:
+            if prev.governorate_id and cand.governorate_id and prev.governorate_id == cand.governorate_id:
+                # Same coordinates within ~200m
+                if (
+                    prev.lat is not None and prev.lon is not None
+                    and cand.lat is not None and cand.lon is not None
+                    and abs(prev.lat - cand.lat) < 0.002 and abs(prev.lon - cand.lon) < 0.002
+                ):
+                    is_dup = True
+                    break
+                p_norm = normalize_arabic(prev.name_ar, unify_teh_marbuta=True)
+                p_toks = {t for t in p_norm.split() if len(t) >= 2}
+                if c_toks and p_toks and (c_toks <= p_toks or p_toks <= c_toks):
+                    is_dup = True
+                    break
+        if not is_dup:
+            kept.append(cand)
+    return kept
+
+
+def _attach_directions_if_asked(
+    conn: sqlite3.Connection,
+    turn: NormalizedTurn,
+    candidates: List[RetrievedCandidate],
+) -> List[RetrievedCandidate]:
+    """When user asks 'كيف اروح / كيف اوصل', enrich top hit with access_notes_ar & city transit."""
+    if not any(k in turn.normalized_ar for k in ("كيف اروح", "كيف اوصل", "وين صاير", "how do i get", "directions")):
+        return candidates
+    if not candidates:
+        return candidates
+    top = candidates[0]
+    extras: List[str] = []
+    if top.source_table == "places":
+        try:
+            row = conn.execute("SELECT access_notes_ar FROM places WHERE slug = ?", (top.slug,)).fetchone()
+            if row and row[0]:
+                extras.append(str(row[0]))
+        except sqlite3.OperationalError:
+            pass
+    if top.lat is not None and top.lon is not None:
+        extras.append(f"الإحداثيات: {top.lat:.4f}, {top.lon:.4f}")
+    if top.governorate_id and top.governorate_id not in ("nationwide", "national"):
+        try:
+            routes = conn.execute(
+                "SELECT name_ar FROM city_transit_routes WHERE governorate_id = ? LIMIT 2;",
+                (top.governorate_id,),
+            ).fetchall()
+            if routes:
+                extras.append("خطوط نقل قريبة: " + " | ".join(str(r[0]) for r in routes))
+        except sqlite3.OperationalError:
+            pass
+    if extras:
+        top.summary_ar = f"{top.summary_ar} — {' · '.join(extras)}".strip(" —")
+    return candidates
+
+
 def _attach_crowd_hints(
     conn: sqlite3.Connection,
     candidates: List[RetrievedCandidate],
@@ -727,7 +790,8 @@ def retrieve_for_frame(
                 limit=limit,
             )
             if named_hits:
-                return _attach_crowd_hints(conn, named_hits, max_items=3)
+                deduped = _dedup_candidates(named_hits)
+                return _attach_crowd_hints(conn, _attach_directions_if_asked(conn, turn, deduped), max_items=3)
 
         if intent == "stays":
             v2_stays = _retrieve_stays_v2(conn, frame, limit=limit)
@@ -1101,4 +1165,5 @@ def retrieve_for_frame(
                 candidates.append(fc)
                 existing_keys.add((fc.source_table, fc.slug))
         candidates.sort(key=lambda c: (-len(c.matched_subject_tokens), -c.score, c.slug))
-        return _attach_crowd_hints(conn, candidates[:limit], max_items=3)
+        deduped = _dedup_candidates(candidates)
+        return _attach_crowd_hints(conn, _attach_directions_if_asked(conn, turn, deduped[:limit]), max_items=3)

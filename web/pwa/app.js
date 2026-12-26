@@ -266,7 +266,7 @@ async function sendChatMessage(overrideText = null) {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, dialect, stream: true })
+      body: JSON.stringify({ message, dialect, stream: true, context_governorate: window._lastChatGov || null })
     });
     if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
     const reader = res.body.getReader();
@@ -286,6 +286,7 @@ async function sendChatMessage(overrideText = null) {
         if (!line.startsWith("data:")) continue;
         const evt = JSON.parse(line.slice(5).trim());
         if (evt.type === "meta") {
+          if (evt.active_governorate) window._lastChatGov = evt.active_governorate;
           metaSources = evt.sources || [];
           const badge = document.getElementById("chatModeBadge");
           if (badge) badge.textContent = evt.mode || "RAG Offline";
