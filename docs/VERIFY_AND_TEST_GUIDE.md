@@ -50,7 +50,7 @@ node --check web/pwa/app.js web/pwa/offline_sqlite.js web/pwa/offline_map.js web
 ```
 
 **Expected:**
-- `live_table_counts`: **`places: 398`**, **`governorates: 14`**, **`unesco_registry: 18`** (`6` inscribed + `12` tentative), **`stays_guide: 33`**, **`initiatives: 29`**, **`dishes: 122`** (`30` curated + `92` MIT Wasfatna), **`official_accounts: 264`**, **`city_transit_routes: 138`**, **`verified_contacts: 7`**
+- `live_table_counts`: **`places: 398`**, **`governorates: 14`**, **`unesco_registry: 18`** (`6` inscribed + `12` tentative), **`stays_guide: 33`**, **`stays_v2: 139`**, **`initiatives: 29`**, **`dishes: 122`** (`30` curated + `92` MIT Wasfatna), **`official_accounts: 264`**, **`city_transit_routes: 213`**, **`inter_city_corridors: 64`**, **`culinary_districts: 62`**, **`evening_zones: 52`**, **`faith_sites: 81`**, **`medical_logistics: 30`**, **`nature_trails: 90`**, **`activities: 89`**, **`cultural_events: 78`**, **`verified_contacts: 7`**
 - `pmtiles_available: true` (`~44 MB` local `syria.pmtiles`)
 - `syria_tourism_offline.sqlite` (`1.57 MB` raw) / `syria_pack_v1.sqlite.zst` (`324 KB` zstd)
 
