@@ -21,6 +21,7 @@ COPY requirements-server.txt /app/
 RUN pip install --no-cache-dir -r requirements-server.txt
 
 # Copy runtime modules (zero training/MLX artifacts required)
+COPY core/ /app/core/
 COPY web/ /app/web/
 COPY search_geo/ /app/search_geo/
 COPY planner/ /app/planner/
