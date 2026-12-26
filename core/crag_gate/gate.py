@@ -193,10 +193,11 @@ def evaluate_evidence(
         )
 
     # 7. General Subject-Match Gate (drop city-only irrelevant hits when subject tokens exist)
-    if frame.subject_tokens and intent in ("heritage_places", "religious_heritage", "outdoor_activity"):
+    if frame.subject_tokens and intent in ("heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events"):
         gated = [
             c for c in candidates
-            if c.matched_subject_tokens or c.source_table in ("initiatives", "verified_contacts", "stays_guide", "city_transit_routes")
+            if c.matched_subject_tokens
+            or c.source_table in ("initiatives", "verified_contacts", "stays_guide", "stays_v2", "city_transit_routes", "inter_city_corridors", "nature_trails", "activities", "cultural_events", "faith_sites")
         ]
         if gated:
             return CRAGDecision(
@@ -204,6 +205,16 @@ def evaluate_evidence(
                 accepted_candidates=gated[:4],
                 reason="subject_match_gate_passed",
             )
+        # Do NOT fall through and dump Damascus governorate hub / Umayyad Mosque / Qasioun!
+        return CRAGDecision(
+            verdict="UNKNOWN_NAMED_ENTITY",
+            accepted_candidates=[],
+            policy_directives=[
+                f"No verified offline record matched subject tokens: {frame.subject_tokens}.",
+                "Abstain honestly; do NOT dump unrelated landmarks from the same city.",
+            ],
+            reason=f"subject_match_gate_rejected_city_only_hits:{','.join(frame.subject_tokens[:4])}",
+        )
 
     if candidates:
         return CRAGDecision(

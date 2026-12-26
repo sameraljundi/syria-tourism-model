@@ -759,7 +759,7 @@ def retrieve_for_frame(
 
         # Default: heritage / religious / general places with hard governorate constraint when unambiguous
         gov_filter = frame.governorate_ids[0] if len(frame.governorate_ids) == 1 else None
-        place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=limit)
+        place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=max(limit, 12))
         for p in place_hits:
             blob = f"{p.get('name_ar','')} {p.get('name_en','')} {p.get('aliases_ar','')} {p.get('summary_ar','')}"
             matched = _match_tokens(blob, frame.subject_tokens)
@@ -782,4 +782,36 @@ def retrieve_for_frame(
                     matched_subject_tokens=matched,
                 )
             )
-        return candidates
+        # Also match singular stem "حمام" inside places when user asks plural "حمامات"
+        if any(t in ("حمامات", "حمام", "الحمامات", "الحمام") for t in frame.subject_tokens):
+            try:
+                sql = "SELECT p.*, g.name_en AS governorate_en, g.name_ar AS governorate_ar FROM places p JOIN governorates g ON g.id = p.governorate_id WHERE (p.name_ar LIKE '%حمام%' OR p.name_en LIKE '%hammam%' OR p.name_en LIKE '%bath%')"
+                params_h: List[Any] = []
+                if gov_filter:
+                    sql += " AND p.governorate_id = ?"
+                    params_h.append(gov_filter)
+                for row in conn.execute(sql + " LIMIT 6;", params_h).fetchall():
+                    pr = dict(row)
+                    if not any(c.slug == pr.get("slug") for c in candidates):
+                        candidates.append(
+                            RetrievedCandidate(
+                                source_table="places",
+                                slug=str(pr.get("slug", "")),
+                                name_ar=str(pr.get("name_ar", "")),
+                                name_en=str(pr.get("name_en", "")),
+                                governorate_id=str(pr.get("governorate_id", "")),
+                                governorate_label=str(pr.get("governorate_en") or pr.get("governorate_ar") or ""),
+                                category=str(pr.get("category", "")),
+                                summary_ar=str(pr.get("summary_ar", "")),
+                                summary_en=str(pr.get("summary_en", "")),
+                                lat=pr.get("lat"),
+                                lon=pr.get("lon"),
+                                unesco_status=str(pr.get("unesco_status", "none")),
+                                score=20.0,
+                                matched_subject_tokens=["حمامات"],
+                            )
+                        )
+            except sqlite3.OperationalError:
+                pass
+        candidates.sort(key=lambda c: (-len(c.matched_subject_tokens), -c.score, c.slug))
+        return candidates[:limit]
