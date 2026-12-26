@@ -206,6 +206,58 @@ ARABIC_STOPWORDS: Set[str] = {
 }
 
 
+_ARABIZI_TOKEN_MAP = str.maketrans(
+    {
+        "2": "a",
+        "3": "a",
+        "5": "k",
+        "6": "t",
+        "7": "h",
+        "8": "g",
+        "9": "s",
+    }
+)
+_ARABIZI_DIGRAPH_RE = re.compile(r"(?:2|3|5|6|7|8|9)")
+_VOWEL_RUN_RE = re.compile(r"([aeiou])\1+")
+
+_ARABIZI_KNOWN_EXPAND: Dict[str, str] = {
+    "nawfara": "النوفرة",
+    "nofara": "النوفرة",
+    "nufara": "النوفرة",
+    "2ahwet": "قهوة مقهى",
+    "qahwet": "قهوة مقهى",
+    "ahwet": "قهوة مقهى",
+    "7alab": "حلب",
+    "halab": "حلب",
+    "ma3lula": "معلولا",
+    "maaloula": "معلولا",
+    "3afrin": "عفرين",
+    "7osn": "الحصن",
+    "hosn": "الحصن",
+    "7oms": "حمص",
+    "7ama": "حماة",
+    "qal3et": "قلعة",
+    "qalaet": "قلعة",
+    "sala7": "صلاح",
+    "din": "الدين",
+    "sham": "دمشق الشام",
+    "dimashq": "دمشق",
+}
+
+
+def normalize_arabizi_token(token: str) -> str:
+    """Normalize Latinized Arabizi token (2/3/5/6/7/8/9 + doubled vowels) into clean stem."""
+    t = token.lower().strip()
+    if not t or not any(ch.isalpha() for ch in t):
+        return t
+    if t in _ARABIZI_KNOWN_EXPAND:
+        return _ARABIZI_KNOWN_EXPAND[t]
+    if _ARABIZI_DIGRAPH_RE.search(t):
+        t = t.replace("5", "kh").replace("8", "gh").translate(_ARABIZI_TOKEN_MAP)
+        t = _VOWEL_RUN_RE.sub(r"\1", t)
+    return _ARABIZI_KNOWN_EXPAND.get(t, t)
+
+
 def normalize_arabic(text: str, unify_teh_marbuta: bool = False) -> str:
     """Normalize Arabic diacritics, tatweel, Alef/Ya variants, and Eastern digits."""
     if not text:
@@ -332,6 +384,11 @@ def expand_syrian_dialect(text: str, normalize_output: bool = False) -> str:
     stripped_tokens: List[str] = []
     for tok in raw_tokens:
         norm_tok = normalize_arabic(tok)
+        # Arabizi 5-layer recall expansion (e.g. 2ahwet el nawfara -> قهوة مقهى النوفرة)
+        if any(c.isascii() and c.isalpha() for c in norm_tok):
+            az = normalize_arabizi_token(norm_tok)
+            if az != norm_tok:
+                additions.append(az)
         # Check raw normalized token first (e.g. عارواد)
         if norm_tok == "عارواد":
             stripped_tokens.append("ارواد")

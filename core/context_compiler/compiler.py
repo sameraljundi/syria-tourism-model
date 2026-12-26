@@ -82,10 +82,22 @@ def compile_evidence_pack(
 
     distinct_govs = list(dict.fromkeys(c.governorate_id for c in decision.accepted_candidates[:3] if c.governorate_id and c.governorate_id not in ("nationwide", "national")))
     directives = list(decision.policy_directives)
+    disclosures = list(decision.disclosures)
     if not frame.governorate_ids and len(distinct_govs) >= 2:
         directives.append(
             f"HOMONYM NOTICE: Matching landmarks exist in multiple governorates ({', '.join(distinct_govs)}). Briefly clarify both."
         )
+
+    # Late-2026 Zone 1-4 Operational Access & UXO Safety Gate
+    active_govs = set(frame.governorate_ids) | set(distinct_govs)
+    if "quneitra" in active_govs:
+        disclosures.append("تنبيه وصول (القنيطرة): المنطقة ضمن نطاق عسكري حدودي ولا يُنصح بالتوجه السياحي حالياً (بيانات مرجعية فقط).")
+    if "as_suwayda" in active_govs:
+        disclosures.append("تنبيه أمني (السويداء): تحقّق من حالة الطريق والأمن محلياً قبل السفر نظراً للقيود المتكررة.")
+    if active_govs & {"idlib", "hama", "homs"}:
+        disclosures.append("سلامة ميدانية: ابقَ على الطرق المعبدة والمسارات الواضحة وتجنّب المناطق غير الممسوحة (مخاطر مخلفات حرب).")
+    if active_govs & {"deir_ez_zor", "raqqa"}:
+        disclosures.append("تنبيه ميداني: التنقل نهاراً فقط ويُمنع تصوير الجسور والحواجز.")
 
     return EvidencePack(
         turn=turn,
@@ -94,7 +106,7 @@ def compile_evidence_pack(
         verified_records=decision.accepted_candidates,
         filtered_ui_sources=[_to_ui_source(c) for c in decision.accepted_candidates],
         policy_directives=directives,
-        disclosures=decision.disclosures,
+        disclosures=disclosures,
         live_handoff_links=decision.live_handoff_links,
         district_note_ar=district_ar,
         district_note_en=district_en,

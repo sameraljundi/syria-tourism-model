@@ -1,0 +1,131 @@
+places:
+  - id: havana_cafe_damascus
+    name_ar: "مقهى الهافانا بدمشق"
+    name_en: "Havana Café Damascus"
+    governorate: Damascus
+    lat: 33.5152
+    lon: 36.2948
+    category: food_heritage
+    unesco_status: none
+    trust_tier: verified_t2
+    verification_status: needs_field_check
+    verified_at: "2026-12-26"
+    expires_at: "2027-06-26"
+    source_urls: ["https://comesyria.com/en/food/havana-cafe-damascus"]
+    opening_hours:
+      summary_ar: "يومياً صباحاً حتى المساء (تحقق محلياً)"
+      summary_en: "Daily morning to evening (verify locally)"
+      closed_days: []
+      verification_status: needs_field_check
+      verified_at: "2026-12-26"
+      expires_at: "2027-06-26"
+    etiquette_ar: "مقهى تاريخي عريق في شارع بورسعيد بدمشق تأسس عام 1945."
+    etiquette_en: "Historic 1945 literary café on Port Said Street in central Damascus."
+    stories:
+      msa: "مقهى الهافانا من أشهر المقاهي الثقافية والأدبية في وسط دمشق (شارع بورسعيد)، تأسس عام 1945م وارتبط بذاكرة المثقفين والشعراء."
+      damascene: "قهوة الهافانا بشارع بورسعيد من أعرق قعدات الشام الثقافية من سنة 1945."
+      english: "Founded in 1945 on Port Said Street, Havana Café is one of central Damascus's most famous historic literary coffeehouses."
+
+  - id: iskafta_caves_yabroud
+    name_ar: "مغاور إسكفتا الأثرية في يبرود"
+    name_en: "Iskafta Prehistoric Caves (Yabroud)"
+    governorate: Rif Dimashq
+    lat: 33.9681
+    lon: 36.6572
+    category: archaeological_site
+    unesco_status: none
+    trust_tier: verified_t2
+    verification_status: source_verified
+    verified_at: "2026-12-26"
+    expires_at: "2027-12-26"
+    source_urls: ["https://comesyria.com/en/places/yabroud"]
+    opening_hours:
+      summary_ar: "وصول نهاري مفتوح (تحقق محلياً من الطريق)"
+      summary_en: "Open-air daytime access (verify locally)"
+      closed_days: []
+      verification_status: needs_field_check
+      verified_at: "2026-12-26"
+      expires_at: "2027-06-26"
+    etiquette_ar: "موقع أثري ما قبل التاريخ في القلمون؛ التزم بالمسارات الواضحة."
+    etiquette_en: "Prehistoric Palaeolithic rock shelters in Qalamoun; stay on clear paths."
+    stories:
+      msa: "تقع مغاور وادي إسكفتا في يبرود بجبال القلمون بريف دمشق، وتُعد من أهم مواقع العصر الحجري القديم في بلاد الشام."
+      english: "The Iskafta rock shelters near Yabroud in Rif Dimashq's Qalamoun mountains preserve key Palaeolithic and Bronze Age strata."
+
+  - id: harran_al_awamid_columns
+    name_ar: "حران العواميد (الأعمدة البازلتية الرومانية)"
+    name_en: "Harran al-Awamid Roman Columns"
+    governorate: Rif Dimashq
+    lat: 33.4375
+    lon: 36.5653
+    category: archaeological_site
+    unesco_status: none
+    trust_tier: verified_t2
+    verification_status: needs_field_check
+    verified_at: "2026-12-26"
+    expires_at: "2027-06-26"
+    source_urls: ["https://en.wikipedia.org/wiki/Harran_al-Awamid"]
+    opening_hours:
+      summary_ar: "زيارة نهارية (تحقق من وضع الطريق في الغوطة الشرقية)"
+      summary_en: "Daytime visit (confirm Eastern Ghouta road access)"
+      closed_days: []
+      verification_status: needs_field_check
+      verified_at: "2026-12-26"
+      expires_at: "2027-06-26"
+    etiquette_ar: "أعمدة معبد روماني من الحجر البازلتي الأسود شرق دمشق؛ التزم بالطرق المعبدة."
+    etiquette_en: "Black basalt Roman temple columns east of Damascus; stay on paved roads."
+    stories:
+      msa: "تقع حران العواميد في ريف دمشق الشرقي، وتضم أعمدة بازلتية رومانية شاهقة كانت جزءاً من معبد قديم."
+      english: "Harran al-Awamid in eastern Rif Dimashq preserves monumental black-basalt Roman temple columns."
+
+  - id: kharbaqa_roman_dam
+    name_ar: "سد خربقة الروماني في البادية"
+    name_en: "Kharbaqa Roman Steppe Dam"
+    governorate: Rif Dimashq
+    lat: 34.1983
+    lon: 37.3622
+    category: archaeological_site
+    unesco_status: none
+    trust_tier: verified_t2
+    verification_status: needs_field_check
+    verified_at: "2026-12-26"
+    expires_at: "2027-06-26"
+    source_urls: ["https://en.wikipedia.org/wiki/Kharbaqa_Dam"]
+    opening_hours:
+      summary_ar: "زيارة نهارية بدليل محلي فقط (بادية ريف دمشق)"
+      summary_en: "Daytime visit with local guide only (steppe)"
+      closed_days: []
+      verification_status: needs_field_check
+      verified_at: "2026-12-26"
+      expires_at: "2027-06-26"
+    etiquette_ar: "سد حجري يعود للقرن الثاني الميلادي في البادية؛ لا تغادر المسارات الممسوحة."
+    etiquette_en: "2nd-century CE Roman masonry dam in the steppe; do not leave cleared tracks."
+    stories:
+      msa: "سد خربقة سد مائي أثري من القرن الثاني الميلادي في بادية القلمون/تدمر، ارتبط بتزويد قصر الحير الغربي بالمياه."
+      english: "Kharbaqa Dam is a 2nd-century CE Roman masonry dam in the Syrian steppe later linked to Qasr al-Hayr al-Gharbi."
+
+  - id: armanaz_glassblowing_town
+    name_ar: "أرمناز (بلدة نفخ الزجاج اليدوي التراثي)"
+    name_en: "Armanaz Traditional Hand-Glassblowing Town"
+    governorate: Idlib
+    lat: 36.0853
+    lon: 36.4944
+    category: heritage_craft
+    unesco_status: none
+    trust_tier: verified_t2
+    verification_status: needs_field_check
+    verified_at: "2026-12-26"
+    expires_at: "2027-06-26"
+    source_urls: ["https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956"]
+    opening_hours:
+      summary_ar: "ورشات عائلية نهارية — تحقق محلياً قبل الزيارة"
+      summary_en: "Family workshops by day — confirm locally before visiting"
+      closed_days: []
+      verification_status: needs_field_check
+      verified_at: "2026-12-26"
+      expires_at: "2027-06-26"
+    etiquette_ar: "حرفة نفخ الزجاج السوري مدرجة على قائمة اليونسكو للصون العاجل 2023؛ احترم خصوصية الورشات."
+    etiquette_en: "Traditional Syrian glassblowing is on UNESCO's Urgent Safeguarding ICH List (2023); respect workshop privacy."
+    stories:
+      msa: "تشتهر بلدة أرمناز في ريف إدلب بحرفة نفخ الزجاج اليدوي التقليدي من الزجاج المعاد تدويره، وهي مدرجة ضمن التراث الثقافي غير المادي لليونسكو."
+      english: "Armanaz in rural Idlib is famed for traditional hand-blown recycled glassmaking, inscribed on UNESCO's Urgent Safeguarding List."
