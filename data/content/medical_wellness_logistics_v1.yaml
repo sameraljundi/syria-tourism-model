@@ -1,0 +1,777 @@
+schema_version: '1.0'
+batch_id: SAWWAH-Syria-25-P1-Medical-Wellness-Logistics
+generated_at: '2026-12-25'
+hard_gates:
+  zero_scraped_clinics_or_hospitals: true
+  logistics_strictly_separated_from_facilities: true
+  all_records_disclaimer_required: true
+  default_ttl_expires_at: '2027-06-26'
+medical_records:
+- id: med_guide_001
+  record_type: medical_logistics_guide
+  specialty: dental
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: تخطيط لوجستيات طب الأسنان والزراعة السنية — دمشق
+  contextual_header_en: Dental Care & Implant Logistics Playbook — Damascus
+  typical_stay_days: 7
+  document_checklist:
+  - Passport and Syrian entry/visa documentation
+  - Recent panoramic dental X-ray (OPG) or CBCT scan if available (digital + printed)
+  - Current medication list with generic (INN) names and dosages
+  - Known drug/latex/anesthetic allergy card in Arabic and English
+  - Travel health insurance policy details covering non-elective emergency complications
+  - Written post-procedure contact protocol with the traveler's home dentist
+  recovery_logistics_ar: يُوصى بحجز إقامة هادئة في دمشق قرب مركز المدينة أو المزة أو أبو رمانة لتقليل وقت التنقل بعد الجلسات.
+    خطط ليوم راحة كامل بعد القلع أو الجراحة قبل أي سفر بري أو جوي، وتجنب الوجبات الساخنة أو القاسية خلال أول 48 ساعة. احتفظ
+    بعبوات مياه معدنية مختومة وحقيبة تبريد صغيرة للكمادات. استشر طبيب أسنان مرخصاً قبل تعديل أي دواء مميع للدم أو مسكن.
+  recovery_logistics_en: Book quiet accommodation in central Damascus (e.g., Malki, Abu Rummaneh, or Mezzeh corridors) to
+    minimize transit time between sessions. Build in at least 24 hours of rest after extractions or surgical steps before
+    intercity travel or flights, and plan soft lukewarm meals for the first 48 hours. Keep sealed bottled water and a reusable
+    cold pack available. Consult a licensed dentist before altering blood thinners or prescription analgesics.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: med_guide_002
+  record_type: medical_logistics_guide
+  specialty: dental
+  governorate: Aleppo
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: تخطيط الرعاية السنية الترميمية وجدولة المواعيد — حلب
+  contextual_header_en: Restorative Dental & Appointment Buffer Logistics — Aleppo
+  typical_stay_days: 5
+  document_checklist:
+  - Valid passport or national ID for check-in and medical registration
+  - Previous dental charts, crown shade notes, or bridge specifications
+  - Generic medication list and allergy summary (Arabic/English)
+  - Backup printed copies of flight/return bus schedule for rescheduling flexibility
+  - Local currency (SYP) cash buffer for pharmacy prescriptions and transit
+  recovery_logistics_ar: اترك هامش يومين إضافيين في جدول الرحلة في حلب لأي تعديلات مخبرية عند تركيب التيجان أو الجسور قبل
+    المغادرة. تأكد من استلام تقرير خطي بالإجراءات المنفذة وأرقام المواد المستخدمة لمشاركته مع طبيبك في بلد الإقامة. تجنب الرحلات
+    الطويلة على الطريق السريع M5 مباشرة بعد التخدير الموضعي العميق.
+  recovery_logistics_en: Reserve a 2-day laboratory buffer in Aleppo before departure in case crowns, veneers, or prosthetics
+    need fit adjustments. Request a written procedure summary listing materials used and tooth numbers for continuity with
+    your home dentist. Avoid long intercity drives along the M5 highway immediately after deep local anesthesia.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: med_guide_003
+  record_type: medical_logistics_guide
+  specialty: ophthalmology
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: لوجستيات فحوص العيون والإجراءات البصرية — دمشق
+  contextual_header_en: Ophthalmology Exam & Vision Procedure Logistics — Damascus
+  typical_stay_days: 4
+  document_checklist:
+  - Passport and travel insurance certificate
+  - Last 12 months of glasses/contact-lens prescriptions
+  - Records of prior eye surgeries, intraocular pressure (IOP) readings, or OCT scans
+  - List of current eye drops and systemic medications (especially anticoagulants or diabetes meds)
+  - UV-protective dark sunglasses and preservative-free lubricating eye drops plan
+  recovery_logistics_ar: رتّب مرافقاً أو سيارة خاصة للعودة من الموعد عند استخدام قطرات توسيع الحدقة، إذ يُمنع القيادة أو المشي
+    بمفردك في الشوارع المزدحمة لساعات بعدها. احجز غرفة فندقية مظلمة بستائر كثيفة وابتعد عن الغبار والهواء الجاف أو شاشات الهاتف
+    خلال الـ 24 ساعة الأولى. تحقق من صلاحية القطرات الموصوفة وحفظها في درجة الحرارة المناسبة أثناء النقل.
+  recovery_logistics_en: Arrange a companion or private ride after any dilated eye exam or procedure—do not drive or walk
+    solo across busy streets while vision is blurred. Choose lodging with blackout curtains, minimize dust exposure and screen
+    glare during the first 24 hours, and carry UV-blocking sunglasses. Verify storage temperature guidance for any prescribed
+    ophthalmic drops during transit.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: med_guide_004
+  record_type: medical_logistics_guide
+  specialty: ophthalmology
+  governorate: Latakia
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: رعاية العيون والتعافي في المناخ الساحلي — اللاذقية
+  contextual_header_en: Ophthalmology Recovery & Coastal Environment Logistics — Latakia
+  typical_stay_days: 5
+  document_checklist:
+  - Identification and insurance documents
+  - Prior visual acuity and corneal topography reports if applicable
+  - Allergy list (preservatives in eye drops, iodine, latex)
+  - Contact details of a licensed ophthalmologist for post-travel follow-up
+  recovery_logistics_ar: رغم اعتدال الرطوبة في اللاذقية، تجنب تماماً السباحة في البحر أو المسابح والتعرض لرذاذ الملح والرياح
+    الساحلية القوية خلال فترة التعافي البصري. خطط لفحص متابعة قبل السفر البري نحو الجبل أو دمشق، واحمل قبعة عريضة الحواف ونظارات
+    شمسية واقية من الأشعة فوق البنفسجية.
+  recovery_logistics_en: Although Latakia's humidity feels gentler than inland cities, strictly avoid sea swimming, pools,
+    salt spray, and strong coastal wind during recovery from eye procedures. Schedule a pre-departure check before mountain
+    or highway travel back inland, and wear a wide-brim hat and UV sunglasses outdoors.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+- id: med_guide_005
+  record_type: medical_logistics_guide
+  specialty: general_checkup
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: تنظيم الفحوصات الطبية الدورية والمخبرية — دمشق
+  contextual_header_en: General Checkup & Diagnostic Lab Logistics — Damascus
+  typical_stay_days: 3
+  document_checklist:
+  - Passport / ID card for lab registration
+  - Baseline lab results from the past 1–2 years for trend comparison
+  - Complete medication and supplement list (including herbal products)
+  - Family medical history summary sheet
+  - Fasting instructions confirmation (typically 8–12 hours for lipid/glucose panels)
+  recovery_logistics_ar: احجز سحب الدم الصباحي باكراً بعد فترة الصيام المطلوبة واشرب الماء فقط قبل التحليل لتسهيل السحب وتجنب
+    الجفاف في الطقس الحار. احتفظ بنسختين ورقية ورقمية من النتائج باللغتين أو بمصطلحات طبية قياسية مع وحدة القياس (mg/dL أو
+    mmol/L) لعرضها على طبيبك الدائم.
+  recovery_logistics_en: Schedule fasting blood draws early in the morning and stay hydrated with plain water only beforehand—especially
+    during warm Damascus months. Keep both printed and digital copies of lab reports clearly showing reference ranges and
+    units (mg/dL vs. mmol/L) to share with your primary physician at home.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: med_guide_006
+  record_type: medical_logistics_guide
+  specialty: general_checkup
+  governorate: Homs
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: التحضير للفحص العام وإدارة الأمراض المزمنة أثناء التنقل — حمص
+  contextual_header_en: Chronic Condition & Routine Checkup Logistics — Homs
+  typical_stay_days: 3
+  document_checklist:
+  - Personal ID and physician summary letter
+  - Blood pressure / glucose home log from the last 14 days
+  - Sufficient supply of regular prescriptions in original labeled boxes
+  - Spare batteries for glucometer or blood pressure monitor
+  - Written sick-day action plan from home physician
+  recovery_logistics_ar: حمص نقطة عبور مركزية بين دمشق والساحل والبادية؛ خطط لمحطات استراحة منتظمة كل 90 دقيقة وتأكد من حفظ
+    الأدوية الحساسة للحرارة (مثل الأنسولين) في حافظة مبردة مناسبة. تجنب الاعتماد على توفر العلامات التجارية نفسها في كل بلدة،
+    واعتمد على الاسم العلمي للدواء.
+  recovery_logistics_en: As a central hub linking Damascus, the coast, and the eastern steppe, Homs requires structured rest
+    stops roughly every 90 minutes during transit. Store temperature-sensitive medicines (such as insulin) in an insulated
+    cooling pouch, and carry generic (INN) drug names rather than relying solely on brand availability.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+- id: med_guide_007
+  record_type: medical_logistics_guide
+  specialty: dermatology
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: لوجستيات استشارات الجلدية وحماية البشرة بعد الإجراءات — دمشق
+  contextual_header_en: Dermatology Consultation & Post-Care Sun Logistics — Damascus
+  typical_stay_days: 4
+  document_checklist:
+  - ID and travel insurance documentation
+  - List of active skincare products, topical steroids, or retinoids used recently
+  - Dated photos documenting skin changes or flare-ups over time
+  - History of keloid scarring, contact dermatitis, or photosensitivity
+  recovery_logistics_ar: مناخ دمشق الجاف والمشمس يرفع حساسية الجلد بعد الإجراءات الجلدية أو التقشير؛ تجنب التعرض المباشر للشمس
+    بين الساعة 11 صباحاً و4 عصراً. اعتمد واقي شمس واسع الطيف، وملابس قطنية فضفاضة، وتجنب استخدام الينابيع الكبريتية أو الحمامات
+    البخارية الحارة حتى يأذن طبيب جلدية مرخص بذلك.
+  recovery_logistics_en: Damascus's dry, high-UV climate increases skin sensitivity after dermatologic procedures. Avoid direct
+    sun between 11:00 and 16:00, use broad-spectrum sun protection and loose cotton layers, and skip hot steam baths or sulfur
+    springs until a licensed dermatologist confirms your skin barrier has healed.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+- id: med_guide_008
+  record_type: medical_logistics_guide
+  specialty: dermatology
+  governorate: Aleppo
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: الجلدية الساحلية مقابل الداخلية والوقاية من التحسس — حلب
+  contextual_header_en: Dermatology Travel Care & Environmental Sensitivity — Aleppo
+  typical_stay_days: 3
+  document_checklist:
+  - Photo ID and personal allergy/eczema history note
+  - Copies of prior patch-test or biopsy reports if relevant
+  - Current topical and oral prescriptions in original packaging
+  recovery_logistics_ar: قد يتسبب الغبار الصيفي أو تغير عسر المياه في تهيج البشرة الحساسة أثناء التنقل في حلب. احمل مرطبات
+    خالية من العطور ومنظفاً لطيفاً معتاداً عليه، وتحقق من مكونات الصابون التقليدي (مثل صابون الغار) إن كانت لديك حساسية من
+    الزيوت الأساسية أو العطور النباتية.
+  recovery_logistics_en: Summer dust and changes in local water hardness can aggravate sensitive skin while traveling in Aleppo.
+    Pack your usual fragrance-free cleanser and moisturizer, and check ingredients of traditional laurel/olive soaps before
+    use if you have plant-oil sensitivities.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+- id: med_guide_009
+  record_type: medical_logistics_guide
+  specialty: thermal_wellness
+  governorate: Hama
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: إرشادات السلامة اللوجستية للينابيع الكبريتية والمعدنية — حماة
+  contextual_header_en: Thermal & Mineral Spring Safety Logistics — Hama & Central Corridor
+  typical_stay_days: 3
+  document_checklist:
+  - Written medical clearance from a physician if you have heart, blood pressure, or respiratory conditions
+  - Emergency contacts list (local + home country)
+  - Hydration bottle with electrolyte sachets
+  - Non-slip rubber sandals, clean cotton towels, and spare dry clothing
+  - Zip-lock bags to keep jewelry and electronics away from sulfur vapor
+  recovery_logistics_ar: 'تنبيه سلامة مهم: لا تتجاوز مدة الغمر في المياه الكبريتية الساخنة 15–20 دقيقة في الجلسة الواحدة لتفادي
+    الإجهاد الحراري أو هبوط ضغط الدم. انزع المجوهرات الفضية والذهبية لأن الكبريت يسبب تأكسدها. لا يُنصح بالاستحمام الحار للحوامل
+    أو أصحاب الجروح المفتوحة أو الأمراض القلبية غير المستقرة إلا بعد موافقة طبية.'
+  recovery_logistics_en: 'Important safety notice: limit immersion in hot sulfurous water to 15–20 minutes per session to
+    reduce the risk of heat stress or blood pressure drops. Remove silver and gold jewelry beforehand as sulfur causes tarnishing.
+    Avoid hot thermal soaking during pregnancy, with open wounds, or with unstable cardiovascular conditions without physician
+    clearance.'
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.syria-today.org/%D8%A7%D9%84%D9%8A%D9%86%D8%A7%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%8A%D8%AA%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A3%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D9%85%D9%88/
+- id: med_guide_010
+  record_type: medical_logistics_guide
+  specialty: thermal_wellness
+  governorate: Tartus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: تخطيط الاستجمام الطبيعي والينابيع الجبلية — طرطوس والدريكيش
+  contextual_header_en: Coastal Mountain Mineral Spring & Wellness Logistics — Tartus
+  typical_stay_days: 3
+  document_checklist:
+  - ID and travel insurance card
+  - Weather-appropriate footwear with traction for wet limestone paths
+  - Personal basic first-aid kit (bandages, antiseptic wipes, oral rehydration salts)
+  - Sealed bottled drinking water supply for trail outings
+  recovery_logistics_ar: الينابيع الجبلية في ريف الدريكيش وطرطوس توفر بيئة هوائية هادئة؛ يُنصح بعدم شرب المياه غير المعالجة
+    مباشرة من العيون الطبيعية المفتوحة والاعتماد على المياه المعبأة المختومة. خطط للانتقال في ساعات النهار بسبب طبيعة الطرق
+    الجبلية الضيقة.
+  recovery_logistics_en: Mountain springs around Dreikish and rural Tartus offer calm air and natural surroundings. Do not
+    drink untreated water directly from open surface springs; rely on sealed bottled water instead. Schedule mountain drives
+    during daylight hours due to narrow, winding hillside roads.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://archive.sana.sy/%D9%86%D8%A8%D8%B9-%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%AC%D9%8A%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D8%AF%D8%B1%D9%8A%D9%83%D9%8A%D8%B4-%D9%85%D9%8A%D8%A7%D9%87-%D9%85%D8%B9%D8%AF/
+  - https://journal.latakia-univ.edu.sy/index.php/bioscnc/ar/article/download/1455/1407/5668
+- id: med_guide_011
+  record_type: medical_logistics_guide
+  specialty: general_checkup
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: 'بروتوكول الطوارئ الوطنية: الإسعاف 110، الشرطة 112، لبيك 011137'
+  contextual_header_en: 'National Emergency Dispatch Workflow: 110 / 112 / 113 / Labbaik 011137'
+  typical_stay_days: 1
+  document_checklist:
+  - Offline card showing blood type, allergies, and critical diagnoses (Arabic/English)
+  - 'Saved emergency numbers: Ambulance 110, Police 112, Fire 113, Labbaik 011137'
+  - Embassy or consular emergency hotline for your nationality
+  - Exact street address and nearest landmark of your hotel in Arabic
+  - Active local SIM card or roaming backup for placing short-code calls
+  recovery_logistics_ar: 'احفظ أرقام الطوارئ الوطنية مباشرة على هاتفك دون الاعتماد على الإنترنت: الإسعاف 110، الشرطة 112،
+    الإطفاء 113، وخدمة لبيك 011137. في حال ضعف التغطية أو تأخر الاستجابة في المناطق الريفية، رتّب مسبقاً خطة وصول فورية إلى
+    أقرب قسم طوارئ مرخص باستخدام سيارة متاحة.'
+  recovery_logistics_en: 'Store national emergency numbers offline on your phone: Ambulance 110, Police 112, Fire 113, and
+    Labbaik 011137. Because dispatch response times can be limited outside major urban centers, keep a backup plan to travel
+    directly to the nearest licensed emergency department.'
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: med_guide_012
+  record_type: medical_logistics_guide
+  specialty: general_checkup
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: جمارك الأدوية والوصفات الطبية عند دخول ومغادرة سوريا
+  contextual_header_en: Medication & Prescription Customs Preparation — Cross-Border
+  typical_stay_days: 1
+  document_checklist:
+  - Original physician prescription signed and stamped (Arabic or English)
+  - Official medical letter explaining necessity and daily dosage for controlled/restricted medicines
+  - Medications kept strictly in original manufacturer packaging with visible label
+  - Extra 5–7 day buffer supply in carry-on luggage (never solely in checked baggage)
+  - Customs declaration check with transit countries (Lebanon, Jordan, or airline hub)
+  recovery_logistics_ar: تحقق مسبقاً من قواعد الأدوية الخاضعة للرقابة في كل دولة تعبر بها (خصوصاً عند السفر البري عبر الحدود
+    اللبنانية أو الأردنية). لا تنقل حبوباً مفككة في علب غير معنونة. احتفظ بنسخة ورقية من الوصفة الطبية معك في حقيبة اليد طوال
+    الرحلة.
+  recovery_logistics_en: Verify controlled-substance restrictions not only for Syria but also for every transit country (such
+    as Lebanon or Jordan overland checkpoints and airline hubs). Never pack loose unlabeled tablets; keep original packaging
+    and signed prescriptions in your carry-on bag throughout the trip.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+- id: med_guide_013
+  record_type: medical_logistics_guide
+  specialty: general_checkup
+  governorate: Latakia
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: تأمين السفر الطبي وخطط الإخلاء والعبور الحدودي
+  contextual_header_en: Travel Medical Insurance & Evacuation Coverage Verification
+  typical_stay_days: 2
+  document_checklist:
+  - Written confirmation from insurer that Syria is NOT excluded under sanctions/advisory clauses
+  - Emergency medical evacuation (medevac) ceiling and 24/7 assistance phone line
+  - Proof of payment method accepted locally (cash reserve if international cards are blocked)
+  - Copy of travel itinerary including overland border crossing points
+  recovery_logistics_ar: العديد من بوالص التأمين الدولية تستثني سوريا أو تفرض قيوداً على الدفع المباشر. اطلب تأكيداً خطياً
+    قبل السفر يشمل تغطية الإخلاء الطبي الطارئ نحو دولة مجاورة، وجهّز احتياطياً نقدياً كافياً لأن البطاقات البنكية الدولية
+    غالباً غير فعالة محلياً.
+  recovery_logistics_en: Many international travel policies exclude Syria or restrict direct hospital billing due to sanctions
+    or travel advisories. Obtain written confirmation covering emergency care and medevac to a neighboring hub before departure,
+    and carry a dedicated cash reserve since international bank cards are commonly unusable.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: med_guide_014
+  record_type: medical_logistics_guide
+  specialty: general_checkup
+  governorate: Damascus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: إمكانية الوصول لذوي الاحتياجات الحركية والتنقل الطبي
+  contextual_header_en: Mobility & Accessibility Logistics for Medical Travel
+  typical_stay_days: 3
+  document_checklist:
+  - Confirmation of ground-floor room or working elevator with backup power
+  - Advance booking of private sedan/van with space for foldable wheelchair or walker
+  - Checklist of spare parts/chargers for mobility aids and hearing aids
+  - Contact number of a designated local companion or helper
+  recovery_logistics_ar: قد تفتقر الأحياء القديمة والأسواق التاريخية إلى المنحدرات المخصصة للكراسي المتحركة، كما قد تتأثر
+    المصاعد بانقطاعات الكهرباء. اختر إقامة في الطابق الأرضي أو مرفقاً يضم مولداً كهربائياً احتياطياً، وتأكد من توفر مدخل مستوٍ
+    قبل حجز المواعيد.
+  recovery_logistics_en: Historic quarters and older buildings often lack step-free ramps, and elevators may be disrupted
+    by power outages. Book ground-floor accommodation or confirm backup generator support, and verify step-free entrance access
+    before finalizing transport or appointments.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+- id: med_guide_015
+  record_type: medical_logistics_guide
+  specialty: dental
+  governorate: Homs
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  contextual_header_ar: التحضير للعودة عبر الحدود والمتابعة الطبية بعد السفر
+  contextual_header_en: Cross-Border Return & Post-Care Follow-Up Buffer Planning
+  typical_stay_days: 2
+  document_checklist:
+  - Complete bilingual discharge/procedure summary and itemized receipts
+  - All imaging files (X-rays, scans, lab PDFs) exported to USB + encrypted cloud
+  - Follow-up timeline noting warning signs requiring immediate local evaluation
+  - Confirmed pre-booked appointment with home-country provider within 2–4 weeks
+  recovery_logistics_ar: خصص آخر 48 ساعة من الرحلة كفترة أمان خالية من أي إجراءات جديدة للتأكد من عدم ظهور تورم أو مضاعفات
+    قبل اجتياز الحدود أو ركوب الطائرة. تأكد من استلام جميع الصور الشعاعية والتقارير بنسختها الرقمية الكاملة قبل المغادرة.
+  recovery_logistics_en: Keep the final 48 hours of your trip completely free of new procedures so you can watch for delayed
+    swelling, fever, or discomfort before crossing a border or flying. Confirm you have every imaging file, lab report, and
+    itemized receipt saved both physically and digitally before leaving.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syriahc.com/emergency.html
+  - https://saropa.com/emergency-sy/
+- id: thermal_001
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Idlib
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: حمامات الشيخ عيسى
+  name_en: Hammams of Sheikh Issa (Sheikh Isa Baths)
+  spring_category: sulfurous_thermal_bath
+  water_temp_c_reported: 42
+  contextual_header_ar: حمامات الشيخ عيسى — مياه كبريتية تاريخية قرب جسر الشغور (إدلب)
+  contextual_header_en: Hammams of Sheikh Issa — Historic Sulfur Thermal Baths (Idlib)
+  recovery_logistics_ar: تقع على الضفة الغربية لنهر العاصي شمال مدينة جسر الشغور بنحو 30 كم وقرب قرية الحمامة. تعود أصولها
+    إلى العصر الروماني مع ترميم عثماني، وتُعرف بقبابها الحجرية وبلاطها الرخامي ومياهها الكبريتية (قرابة 42°م). يُشترط التحقق
+    الميداني من حالة التشغيل وساعات الدخول والأمان الطرقي قبل التوجه.
+  recovery_logistics_en: Situated on the western bank of the Orontes River roughly 30 km north of Jisr al-Shughur near al-Hammama
+    village. Roman-era origins with Ottoman restoration, featuring stone domes, marble floors, and sulfur water reported around
+    42°C. Current operating status, access roads, and any entrance policies require live field verification.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://syrian-treasures.com/en/hammams-of-sheikh-issa-or-sheikh-issa-baths/
+  - https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D8%A7%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D9%8A%D8%B3%D9%89
+  - https://www.esyria.sy/2008/03/%D8%AD%D9%85%D8%A7%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%B9%D9%8A%D8%B3%D9%89
+- id: thermal_002
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Homs
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: ينابيع السخنة الكبريتية
+  name_en: Al-Sukhnah Sulfur Hot Springs
+  spring_category: sulfurous_thermal_spring
+  water_temp_c_reported: null
+  contextual_header_ar: ينابيع السخنة — البادية السورية (ريف حمص الشرقي)
+  contextual_header_en: Al-Sukhnah Thermal Sulfur Springs — Eastern Homs Steppe
+  recovery_logistics_ar: استمدت بلدة السخنة اسمها تاريخياً من حرارة مياهها الكبريتية التي اعتاد السكان الاستحمام فيها. نظراً
+    لموقعها الصحراوي وظروف البنية التحتية في المنطقة، يجب تأكيد الوضع الأمني وحالة الوصول الميداني قبل أي خطة زيارة.
+  recovery_logistics_en: The town of Al-Sukhnah ('the Warm') takes its name from its geothermal sulfur springs, historically
+    used for local bathing. Because of its remote steppe setting and infrastructure status, field security and road access
+    verification are mandatory before planning a visit.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://en.wikipedia.org/wiki/Al-Sukhnah,_Syria
+- id: thermal_003
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Homs
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: حمامات أبو رباح
+  name_en: Hammamat Abu Rabah
+  spring_category: sulfurous_thermal_bath
+  water_temp_c_reported: null
+  contextual_header_ar: حمامات أبو رباح — بادية حمص / ناحية القريتين
+  contextual_header_en: Hammamat Abu Rabah — Al-Qaryatayn Desert Corridor (Homs)
+  recovery_logistics_ar: تقع في بطن جبل أبو رباح على الطريق بين حمص وتدمر وتُتبع إدارياً لناحية القريتين، وتجاور قناطر تاريخية
+    تُعرف بقناطر زنوبيا. أفادت تقارير قديمة بحاجة الموقع إلى تأهيل وصيانة؛ لا توجد رسوم أو ساعات عمل موثقة حالياً ويُطلب تحقق
+    ميداني.
+  recovery_logistics_en: Located near Jabal Abu Rabah along the Homs–Palmyra route in the Al-Qaryatayn district, adjacent
+    to arches traditionally called Zenobia's Arches. Older reports noted aging infrastructure needing renovation; no verified
+    live fees or schedules exist—field check required.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.esyria.sy/2011/10/%D8%A8%D8%A7%D8%AF%D9%8A%D8%A9-%D8%AD%D9%85%D8%B5-%D9%83%D9%86%D8%B2-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87-%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%A9-%D9%8A%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1
+  - https://www.hdhod.com/%D8%A8%D8%A6%D8%B1-%D9%85%D8%A7%D8%A1-%D9%83%D8%A8%D8%B1%D9%8A%D8%AA%D9%8A-%D8%B3%D8%A7%D8%AE%D9%86-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D9%8A%D9%86%D8%B9%D8%B4-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC%D9%8A%D8%A9-%D9%84%D9%85%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%A2%D9%84%D8%A7%D9%81_a15526.html
+- id: thermal_004
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Homs
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع أفقا الكبريتي (تدمر)
+  name_en: Efqa Sulfurous Spring — Palmyra
+  spring_category: sulfurous_oasis_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع أفقا الكبريتي — واحة تدمر التاريخية (حمص)
+  contextual_header_en: Efqa Sulfur Spring — Historic Palmyra Oasis (Homs)
+  recovery_logistics_ar: شريان واحة تدمر التاريخي، يتدفق من كهف في جبل المنطار وتُعرف مياهه باحتوائها على الكبريت والكلورور
+    والصوديوم والكالسيوم. يُعامل كموقع تراثي وبيئي حساس؛ يُرجى التحقق من مستوى التدفق الحالي والوضع الميداني في تدمر قبل التخطيط
+    للزيارة.
+  recovery_logistics_en: The historic sulfur spring that anchored Palmyra oasis, emerging from a cave in Jabal al-Muntar with
+    sulfur, chloride, sodium, and calcium mineral content. Treat as a sensitive heritage site; verify current water flow and
+    local access status in Palmyra before traveling.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://books.openedition.org/ifpo/1311?lang=en
+  - https://www.discover-syria.com/bank/718
+  - https://www.alaraby.co.uk/%D8%AA%D8%AF%D9%85%D8%B1-%D9%84%D8%A4%D9%84%D8%A4%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1-0
+- id: thermal_005
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Daraa
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع الحياة — جباب
+  name_en: Naba' al-Hayat Thermal Spring — Jabab
+  spring_category: sulfurous_thermal_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع الحياة في قرية جباب — شمال محافظة درعا
+  contextual_header_en: Naba' al-Hayat Sulfur Spring — Jabab Village (Daraa)
+  recovery_logistics_ar: يقع على بعد نحو 45 كم جنوبي دمشق في قرية جباب، واشتهر بمنشأة استشفائية ذات مياه معدنية كبريتية حارة.
+    تُعد من أقرب المواقع الكبريتية إلى العاصمة؛ تأكد ميدانياً من ساعات الاستقبال وشروط الحجز الحالية وعدم تجاوز 20 دقيقة لكل
+    جلسة غمر.
+  recovery_logistics_en: Located roughly 45 km south of Damascus in Jabab village, historically developed as a hot sulfurous
+    mineral resort. One of the closest geothermal springs to the capital; confirm live operating hours and keep immersion
+    sessions under 20 minutes.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.alkhaleej.ae/%D9%85%D9%84%D8%AD%D9%82/%D8%A7%D9%84%D9%8A%D9%86%D8%A7%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D9%85%D8%AA%D8%B9%D8%A9-%D9%84%D9%84%D8%B9%D9%8A%D9%88%D9%86-%D9%88%D8%AF%D9%88%D8%A7%D8%A1-%D9%84%D9%84%D9%82%D9%84%D9%88%D8%A8
+  - https://jpnews-sy.com/ar/news.php?id=30021
+  - https://www.syria-today.org/%D8%A7%D9%84%D9%8A%D9%86%D8%A7%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%8A%D8%AA%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A3%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D9%85%D9%88/
+- id: thermal_006
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Daraa
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: مياه درعا المعدنية الحارة وملاحظات الحمة
+  name_en: Daraa Mineral Hot Springs (incl. Al-Hamma Border Note)
+  spring_category: sulfurous_thermal_spring
+  water_temp_c_reported: 45
+  contextual_header_ar: مياه درعا المعدنية الحارة (حتى 45°م) وتنبيه منطقة الحمة الحدودية
+  contextual_header_en: Daraa Mineral Hot Springs (~45°C) & Al-Hamma Access Note
+  recovery_logistics_ar: 'تقع مياه درعا المعدنية الحارة على بعد قرابة 100 كم جنوب دمشق وتصل حرارتها إلى نحو 45°م وفق دراسات
+    جيولوجية سورية. ملاحظة هامة: مواقع الحمة الحدودية في حوض اليرموك تخضع لقيود أمنية وجغرافية صارمة ولا تُعد وجهة سياحية
+    مفتوحة تلقائياً؛ تحقق من التصاريح قبل أي تنقل.'
+  recovery_logistics_en: 'Syrian geological surveys cite mineral hot springs in Daraa roughly 100 km south of Damascus reaching
+    up to ~45°C. Important border note: Al-Hamma area sites along the Yarmouk valley sit in a sensitive border corridor and
+    are not casual open-access tourist stops—confirm access advisories before travel.'
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.assfar.org/v2/article/view/399
+- id: thermal_007
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Al-Hasakah
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع رأس العين الكبريتي
+  name_en: Ras al-Ayn Sulfurous Spring
+  spring_category: sulfurous_mineral_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع رأس العين الكبريتي — الجزيرة السورية (الحسكة)
+  contextual_header_en: Ras al-Ayn Sulfurous Mineral Spring — Al-Hasakah
+  recovery_logistics_ar: يُعد من أبرز الينابيع الكبريتية في شمال شرق سوريا، وقد ذكرته مصادر تاريخية وسياحية محلية ضمن مواقع
+    المياه المعدنية المطلوبة للاستشفاء التقليدي. يلزم تحقق أمني ولوجستي حديث جداً قبل التخطيط لأي رحلة إلى المنطقة الحدودية.
+  recovery_logistics_en: One of northeastern Syria's best-known sulfurous springs, referenced in Syrian travel literature
+    for traditional balneotherapy. Up-to-date security and border-region transit verification are strictly required before
+    planning any visit.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.hdhod.com/%D8%A8%D8%A6%D8%B1-%D9%85%D8%A7%D8%A1-%D9%83%D8%A8%D8%B1%D9%8A%D8%AA%D9%8A-%D8%B3%D8%A7%D8%AE%D9%86-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D9%8A%D9%86%D8%B9%D8%B4-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC%D9%8A%D8%A9-%D9%84%D9%85%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%A2%D9%84%D8%A7%D9%81_a15526.html
+  - https://jpnews-sy.com/ar/news.php?id=30021
+- id: thermal_008
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: As-Suwayda
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع زلة
+  name_en: Zalah Thermal Mineral Spring
+  spring_category: mineral_thermal_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع زلة — مياه معدنية دافئة في جبل العرب (السويداء)
+  contextual_header_en: Zalah Spring — Warm Mineral Spring in Jabal al-Arab (As-Suwayda)
+  recovery_logistics_ar: نبع مياه معدنية حارة معروف محلياً في جبل العرب بخصائصه التقليدية للاستشفاء والراحة. يُوصى بالتأكد
+    من موسمية التدفق وتجهيز وسائل نقل مناسبة للطرق الريفية الجبلية قبل الزيارة.
+  recovery_logistics_en: A warm mineral spring in Jabal al-Arab noted locally for traditional wellness bathing. Confirm seasonal
+    water flow and arrange appropriate transport for rural mountain roads prior to visiting.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.vsyria.com/geography
+- id: thermal_009
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Aleppo
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: مياه منطقة السفيرة المعدنية
+  name_en: Al-Safira Mineral Springs Area
+  spring_category: mineral_spring_zone
+  water_temp_c_reported: null
+  contextual_header_ar: مياه منطقة السفيرة المعدنية — جنوب شرق حلب
+  contextual_header_en: Al-Safira Mineral Water Zone — Southeast Aleppo
+  recovery_logistics_ar: وردت منطقة السفيرة جنوب شرق حلب في تقارير جيولوجية سورية كإحدى مناطق المياه المعدنية والكبريتية القابلة
+    للاستثمار الاستشفائي. لا توجد مرافق استشفائية موثقة مفتوحة للزوار حالياً؛ يُرجى التحقق الميداني قبل الإدراج ضمن مسار رحلة.
+  recovery_logistics_en: Southeast of Aleppo, Al-Safira is cited in Syrian geological literature among potential mineral/sulfurous
+    spring zones. No verified visitor bathhouse is confirmed active today; treat as a field-check research entry rather than
+    a scheduled stop.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.assfar.org/v2/article/view/399
+- id: thermal_010
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Idlib
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: حمام المالحة التاريخي
+  name_en: Hammam al-Maliha (Historic Domed Bathhouse)
+  spring_category: historic_heritage_hammam
+  water_temp_c_reported: null
+  contextual_header_ar: حمام المالحة — معمار حمامات تراثية مقببة (إدلب)
+  contextual_header_en: Hammam al-Maliha — Historic Subterranean Bathhouse (Idlib)
+  recovery_logistics_ar: مبنى حمام تاريخي يتميز بقبابه وحجراته التحت أرضية في ريف إدلب (قرب سرمين) وموثق في أرشيف Archnet.
+    هذا السجل تراثي معماري وليس مرفقاً طبياً؛ تأكد من إمكانية الزيارة والحالة الإنشائية ميدانياً.
+  recovery_logistics_en: A historic domed bathhouse with subterranean chambers documented by Archnet in Idlib governorate
+    (Sarmin area). Recorded as a thermal architectural heritage site rather than a medical facility; verify physical access
+    and restoration status locally.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.archnet.org/sites/18375?media_content_id=131057
+- id: thermal_011
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Hama
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع ووادي أبو قبيس
+  name_en: Abu Qubays Spring & Valley
+  spring_category: natural_freshwater_mineral_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع ووادي أبو قبيس — محمية طبيعية غرب حماة
+  contextual_header_en: Abu Qubays Spring & Protected Valley — Western Hama
+  recovery_logistics_ar: يمتد الوادي بطول قرابة 6 كم من رأس نبع أبو قبيس على الطرف الغربي لمحافظة حماة ويعد أحد روافد حوض
+    العاصي وبيئة طبيعية غنية بالأشجار. مناسب للاستجمام البيئي والمشي الخفيف؛ يُنصح بحمل مياه شرب معبأة وأحذية جبلية.
+  recovery_logistics_en: A protected spring valley extending roughly 6 km in western Hama feeding the Orontes basin, noted
+    for dense woodland and cool air. Well suited for light nature-wellness walks; carry sealed drinking water and sturdy walking
+    shoes.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://zayedprize.org.ae/uploads/files/24-protected-areas-almahmyat-final.pdf
+  - https://archive.org/stream/SYR1992ARAR/%D8%A7%D9%84%D9%85%D8%B9%D8%AC%D9%85%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%84%D9%82%D8%B7%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%20-%20%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9_djvu.txt
+- id: thermal_012
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Tartus
+  trust_tier: verified_t2
+  verification_status: source_verified
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع عين السريجيات (الدريكيش)
+  name_en: Ain al-Sarijiyyat Mineral Spring — Dreikish
+  spring_category: natural_mountain_mineral_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع عين السريجيات — قرية بيت الكرم، ريف الدريكيش (طرطوس)
+  contextual_header_en: Ain al-Sarijiyyat Spring — Dreikish Countryside (Tartus)
+  recovery_logistics_ar: يقع في قرية بيت الكرم بريف مدينة الدريكيش ويتميز بصفاء مياهه المعدنية الطبيعية المحاطة بنباتات عشبية
+    متنوعة. مقصد استجمام طبيعي (غير كبريتي حار)؛ لا تشرب مباشرة من المجرى المكشوف دون التأكد من المعالجة.
+  recovery_logistics_en: Situated in Bayt al-Karam village near Dreikish, known for clear cool mineral waters surrounded by
+    herbaceous mountain flora. A cool-water nature wellness stop (not a hot sulfur bath); avoid drinking untreated surface
+    water.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://archive.sana.sy/%D9%86%D8%A8%D8%B9-%D8%B9%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%AC%D9%8A%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D8%AF%D8%B1%D9%8A%D9%83%D9%8A%D8%B4-%D9%85%D9%8A%D8%A7%D9%87-%D9%85%D8%B9%D8%AF/
+- id: thermal_013
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Latakia
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع السن
+  name_en: Al-Sinn Karstic Coastal Spring
+  spring_category: karstic_coastal_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع السن — حوض جبلة وبانياس الساحلي (اللاذقية / طرطوس)
+  contextual_header_en: Al-Sinn Spring — Jableh/Baniyas Coastal Basin (Latakia)
+  recovery_logistics_ar: أكبر مصادر المياه الكارستية في الساحل السوري؛ يُدرج ضمن معالم المياه الطبيعية مع ملاحظة بحثية من
+    جامعة اللاذقية حول مراقبة تراكيز المعادن الثقيلة، لذلك يُنصح المسافرون باستخدام مياه شرب معبأة موثوقة ومراقبة الجودة.
+  recovery_logistics_en: The primary karstic freshwater source serving Syria's coastal cities (Jableh–Baniyas belt). Noted
+    here with a water-quality caution referencing a Latakia University study comparing trace metals; travelers should rely
+    on sealed, quality-controlled bottled drinking water.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://journal.latakia-univ.edu.sy/index.php/bioscnc/ar/article/download/1455/1407/5668
+- id: thermal_014
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Rif Dimashq
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع عين الفيجة
+  name_en: Ain al-Fijeh Spring — Wadi Barada
+  spring_category: karstic_mountain_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع عين الفيجة — وادي بردى (ريف دمشق)
+  contextual_header_en: Ain al-Fijeh Karstic Spring — Wadi Barada (Rif Dimashq)
+  recovery_logistics_ar: النبع الكارستي التاريخي الرئيسي الذي يغذي دمشق بالمياه العذبة من وادي بردى. يخضع لحماية ومراقبة باعتباره
+    مرفقاً مائياً حيوياً، وقد يكون الدخول المباشر إلى حوض النبع محدوداً؛ تحقق مسبقاً قبل التخطيط للزيارة.
+  recovery_logistics_en: The iconic karstic spring in Wadi Barada supplying Damascus with freshwater since antiquity. Operates
+    as protected municipal water infrastructure, so direct visitor access to the spring basin may be restricted—confirm locally
+    before visiting.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.vsyria.com/geography
+  - https://syrmh.com/2024/01/16/%D9%86%D9%87%D8%B1-%D8%A8%D8%B1%D8%AF%D9%89/
+- id: thermal_015
+  record_type: thermal_wellness
+  specialty: thermal_wellness
+  governorate: Rif Dimashq
+  trust_tier: verified_t2
+  verification_status: needs_field_check
+  disclaimer_required: true
+  expires_at: '2027-06-26'
+  name_ar: نبع بقين المعدني
+  name_en: Buqayn Mountain Mineral Spring — Zabadani
+  spring_category: mountain_mineral_spring
+  water_temp_c_reported: null
+  contextual_header_ar: نبع بقين — هضاب الزبداني الجبلية (ريف دمشق)
+  contextual_header_en: Buqayn Mineral Spring — Zabadani Highlands (Rif Dimashq)
+  recovery_logistics_ar: يقع في منطقة الزبداني الجبلية بريف دمشق ويُعرف تاريخياً كمصدر لمياه معدنية جبلية تُعبأ للتسويق المحلي.
+    يُعد مقصداً لطيفاً للهواء الجبلي النظيف؛ تحقق من إمكانية الوصول إلى محيط النبع وحالة الطرق الشتوية.
+  recovery_logistics_en: Located in the Zabadani highlands of Rif Dimashq, historically renowned as a bottled mountain mineral
+    water source. Offers crisp highland air for restful wellness stays; check winter road conditions and site access before
+    traveling.
+  emergency_110_note_ar: 'للطوارئ الطبية الإسعافية في سوريا اتصل بالإسعاف 110 (وزارة الصحة)، وللشرطة 112، وللإطفاء 113. خدمة
+    لبيك للسياح/الإرشاد: 011137. في حال تعذر الاتصال، توجه مباشرة إلى أقرب مشفى مرخص أو قسم إسعاف.'
+  source_urls:
+  - https://www.marefa.org/%D8%A7%D9%84%D8%B2%D8%A8%D8%AF%D8%A7%D9%86%D9%8A
+  - https://journal.latakia-univ.edu.sy/index.php/bioscnc/ar/article/download/1455/1407/5668

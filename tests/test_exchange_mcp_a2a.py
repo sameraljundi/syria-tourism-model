@@ -39,7 +39,7 @@ def test_exchange_read_tools_return_attributed_v23_data() -> None:
     manifest = get_pack_manifest()
     assert manifest["live_table_counts"]["places"] >= 390
     assert manifest["live_table_counts"]["official_accounts"] == 264
-    assert manifest["live_table_counts"]["city_transit_routes"] == 138
+    assert manifest["live_table_counts"]["city_transit_routes"] >= 213
     assert manifest["download_urls"]["city_transit"] == "/api/transit/all"
 
 

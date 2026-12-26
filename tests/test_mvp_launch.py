@@ -101,7 +101,7 @@ def test_sqlite_contains_promoted_v2_tables() -> None:
     assert counts["initiatives"] >= 29
     assert counts["dishes"] >= 122
     assert counts["official_accounts"] == 264
-    assert counts["city_transit_routes"] == 138
+    assert counts["city_transit_routes"] >= 213
 
 
 def test_api_v23_transit_dishes_official_and_media_endpoints() -> None:

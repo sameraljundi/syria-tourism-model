@@ -2478,6 +2478,65 @@ def build_offline_sqlite_db(
 
             CREATE INDEX idx_faith_gov ON faith_sites(governorate_id);
             CREATE INDEX idx_faith_trad ON faith_sites(faith_tradition);
+
+            CREATE TABLE medical_logistics (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                record_type TEXT NOT NULL,
+                specialty TEXT,
+                governorate_id TEXT NOT NULL,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                typical_stay_days INTEGER,
+                disclaimer_required INTEGER NOT NULL DEFAULT 1,
+                expires_at TEXT,
+                summary_json TEXT NOT NULL,
+                verification_status TEXT NOT NULL DEFAULT 'source_verified'
+            );
+
+            CREATE INDEX idx_med_gov ON medical_logistics(governorate_id);
+
+            CREATE TABLE stays_v2 (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                governorate_id TEXT NOT NULL,
+                region_cluster TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                lat REAL,
+                lon REAL,
+                stay_type TEXT NOT NULL,
+                budget_tier TEXT,
+                power_24h_solar INTEGER,
+                hot_water_24h INTEGER,
+                pay_on_arrival_cash INTEGER,
+                car_alley_access INTEGER,
+                family_suitable INTEGER,
+                quiet_vs_night TEXT,
+                booking_platform TEXT,
+                booking_url TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE INDEX idx_stays_v2_gov ON stays_v2(governorate_id);
+
+            CREATE TABLE inter_city_corridors (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                origin TEXT NOT NULL,
+                destination TEXT NOT NULL,
+                distance_km REAL,
+                drive_min_typical INTEGER,
+                pullman_terminal_ar TEXT,
+                road_seasonality TEXT,
+                contextual_header_ar TEXT,
+                contextual_header_en TEXT,
+                route_note TEXT,
+                expires_at TEXT,
+                verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
             """
         )
 
@@ -3202,6 +3261,127 @@ def build_offline_sqlite_db(
                     ),
                 )
 
+        # 13. Insert Batch P1 curated YAML packs (medical_logistics, stays_v2, commute & corridors v2)
+        med_path = REPO_ROOT / "data" / "content" / "medical_wellness_logistics_v1.yaml"
+        if med_path.exists():
+            mdata = _yaml.safe_load(med_path.read_text(encoding="utf-8")) or {}
+            for r in mdata.get("medical_records", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO medical_logistics (
+                        slug, record_type, specialty, governorate_id,
+                        contextual_header_ar, contextual_header_en, typical_stay_days,
+                        disclaimer_required, expires_at, summary_json, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        str(r.get("record_type", "medical_logistics_guide")),
+                        str(r.get("specialty") or ""),
+                        gid,
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        r.get("typical_stay_days"),
+                        1 if r.get("disclaimer_required", True) else 0,
+                        str(r.get("expires_at") or ""),
+                        json.dumps(r, ensure_ascii=False),
+                        str(r.get("verification_status", "source_verified")),
+                    ),
+                )
+
+        sv2_path = REPO_ROOT / "data" / "content" / "stays_expansion_v2.yaml"
+        if sv2_path.exists():
+            sdata = _yaml.safe_load(sv2_path.read_text(encoding="utf-8")) or {}
+            for r in sdata.get("stays", []):
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO stays_v2 (
+                        slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
+                        stay_type, budget_tier, power_24h_solar, hot_water_24h,
+                        pay_on_arrival_cash, car_alley_access, family_suitable, quiet_vs_night,
+                        booking_platform, booking_url, contextual_header_ar, contextual_header_en,
+                        verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(r.get("id", "")),
+                        gid,
+                        str(r.get("region_cluster", "")),
+                        str(r.get("name_ar", "")),
+                        str(r.get("name_en", "")),
+                        r.get("lat"),
+                        r.get("lon"),
+                        str(r.get("stay_type", "stay")),
+                        str(r.get("budget_tier") or ""),
+                        None if r.get("power_24h_solar") is None else (1 if r.get("power_24h_solar") else 0),
+                        None if r.get("hot_water_24h") is None else (1 if r.get("hot_water_24h") else 0),
+                        None if r.get("pay_on_arrival_cash") is None else (1 if r.get("pay_on_arrival_cash") else 0),
+                        None if r.get("car_alley_access") is None else (1 if r.get("car_alley_access") else 0),
+                        None if r.get("family_suitable") is None else (1 if r.get("family_suitable") else 0),
+                        str(r.get("quiet_vs_night") or ""),
+                        str(r.get("booking_platform") or ""),
+                        str(r.get("booking_url") or ""),
+                        str(r.get("contextual_header_ar") or ""),
+                        str(r.get("contextual_header_en") or ""),
+                        str(r.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
+        cc_path = REPO_ROOT / "data" / "content" / "commute_hubs_and_corridors_v2.yaml"
+        if cc_path.exists():
+            cc_data = _yaml.safe_load(cc_path.read_text(encoding="utf-8")) or {}
+            for r in cc_data.get("intra_city_routes", []):
+                rid = str(r.get("id") or "")
+                if not rid:
+                    continue
+                gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
+                name_ar = f"{r.get('origin_hub_ar','')} ← {r.get('dest_hub_ar','')}"
+                name_en = f"{r.get('origin_hub_en','')} -> {r.get('dest_hub_en','')}"
+                stops = r.get("major_stops_ar") or []
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO city_transit_routes (
+                        route_id, city_id, governorate_id, name_ar, name_en,
+                        stops_count, fare_syp_note, source, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'syrian.zone/p1', 'needs_field_check');
+                    """,
+                    (
+                        rid,
+                        str(r.get("city_en") or gid).lower().replace(" ", "_"),
+                        gid,
+                        name_ar,
+                        name_en,
+                        len(stops),
+                        None,
+                    ),
+                )
+            for c in cc_data.get("inter_city_corridors", []):
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO inter_city_corridors (
+                        slug, origin, destination, distance_km, drive_min_typical,
+                        pullman_terminal_ar, road_seasonality, contextual_header_ar,
+                        contextual_header_en, route_note, expires_at, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        str(c.get("id", "")),
+                        str(c.get("origin", "")),
+                        str(c.get("destination", "")),
+                        c.get("distance_km"),
+                        c.get("drive_min_typical"),
+                        str(c.get("pullman_terminal_ar") or ""),
+                        str(c.get("road_seasonality") or ""),
+                        str(c.get("contextual_header_ar") or ""),
+                        str(c.get("contextual_header_en") or ""),
+                        str(c.get("route_note") or ""),
+                        str(c.get("expires_at") or ""),
+                        str(c.get("verification_status", "needs_field_check")),
+                    ),
+                )
+
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")
         conn.commit()
@@ -3224,6 +3404,9 @@ def build_offline_sqlite_db(
             "culinary_districts",
             "evening_zones",
             "faith_sites",
+            "medical_logistics",
+            "stays_v2",
+            "inter_city_corridors",
         ]
         row_counts = {
             tbl: int(conn.execute(f"SELECT COUNT(*) FROM {tbl};").fetchone()[0])
