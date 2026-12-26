@@ -192,12 +192,19 @@ def evaluate_evidence(
             reason="verified_named_entity_match",
         )
 
-    # 7. General Subject-Match Gate (drop city-only irrelevant hits when subject tokens exist)
+    # 7. General Subject-Match Gate (drop city-only irrelevant hits & governorate hubs when subject tokens exist)
     if frame.subject_tokens and intent in ("heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events"):
+        require_head = frame.subject_tokens[0] if any(t in ("حمامات", "حمام", "الحمامات", "الحمام") for t in frame.subject_tokens) else None
         gated = [
             c for c in candidates
-            if c.matched_subject_tokens
-            or c.source_table in ("initiatives", "verified_contacts", "stays_guide", "stays_v2", "city_transit_routes", "inter_city_corridors", "nature_trails", "activities", "cultural_events", "faith_sites")
+            if c.category != "governorate_hub"
+            and (
+                (require_head is not None and require_head in c.matched_subject_tokens)
+                or (require_head is None and (
+                    c.matched_subject_tokens
+                    or c.source_table in ("initiatives", "verified_contacts", "stays_guide", "stays_v2", "city_transit_routes", "inter_city_corridors", "nature_trails", "activities", "cultural_events", "faith_sites")
+                ))
+            )
         ]
         if gated:
             return CRAGDecision(
