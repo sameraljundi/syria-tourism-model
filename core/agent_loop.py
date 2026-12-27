@@ -85,6 +85,22 @@ AGENT_TOOL_DECLARATIONS: List[Dict[str, Any]] = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "plan_itinerary",
+            "description": "Build a geo-feasible multi-day Syrian itinerary with crowd-timing notes.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "governorates": {"type": "array", "items": {"type": "string"}, "description": "List of canonical governorates (e.g. ['Damascus', 'Aleppo'])."},
+                    "days": {"type": "integer", "description": "Number of days (1-7)."},
+                    "interests": {"type": "array", "items": {"type": "string"}, "description": "Optional interest tags."},
+                },
+                "required": ["governorates", "days"],
+            },
+        },
+    },
 ]
 
 
@@ -176,11 +192,42 @@ def _tool_get_transit(db_path: Path, governorate: str) -> str:
     return "\n".join(lines)
 
 
+def _tool_plan_itinerary(
+    db_path: Path,
+    governorates: List[str],
+    days: int = 2,
+    interests: Optional[List[str]] = None,
+    *,
+    require_solar_24h: bool = False,
+) -> str:
+    from planner.engine import JourneyPlanner
+    from planner.schemas import TripRequest
+
+    safe_govs = [g for g in (governorates or []) if g.strip().lower() not in ("quneitra",)]
+    if not safe_govs:
+        return "Error: no visitable governorate supplied (Quneitra is restricted)."
+    d = max(1, min(7, int(days or 2)))
+    plan = JourneyPlanner(db_path=db_path).build_plan(
+        TripRequest(
+            governorates=safe_govs,
+            days=d,
+            interests=interests or [],
+            require_solar_24h=require_solar_24h,
+        )
+    )
+    lines = [plan.title_ar]
+    for day in plan.days[:d]:
+        stop_names = " -> ".join(s.name_ar for s in day.stops[:4])
+        lines.append(f"Day {day.day_number} ({day.governorate}): {stop_names}")
+    return "\n".join(lines)
+
+
 _TOOL_MAP: Dict[str, Callable[..., str]] = {
     "search_catalog": _tool_search_catalog,
     "get_rankings": _tool_get_rankings,
     "get_crowd_timing": _tool_get_crowd_timing,
     "get_transit": _tool_get_transit,
+    "plan_itinerary": _tool_plan_itinerary,
 }
 
 
@@ -190,13 +237,16 @@ def dispatch_tool(
     *,
     db_path: Path | str = DEFAULT_DB_PATH,
     max_chars: int = MAX_TOOL_CHARS,
+    server_policy: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Safely execute an allowlisted read-only tool with server-injected `db_path`."""
+    """Safely execute an allowlisted read-only tool with server-injected `db_path` & `server_policy`."""
     fn = _TOOL_MAP.get(name)
     if fn is None:
         return f"Error: unknown tool '{name}'."
     # Strip any privileged/untrusted override attempts from LLM args
-    safe_args = {k: v for k, v in (args or {}).items() if k not in ("db_path", "allow_zone4", "allow_unverified_clinics", "surface_policy")}
+    safe_args = {k: v for k, v in (args or {}).items() if k not in ("db_path", "allow_zone4", "allow_unverified_clinics", "surface_policy", "require_solar_24h")}
+    if name == "plan_itinerary" and server_policy and server_policy.get("require_solar_24h"):
+        safe_args["require_solar_24h"] = True
     try:
         result = fn(Path(db_path), **safe_args)
     except Exception as exc:

@@ -46,3 +46,15 @@ def test_bounded_tool_loop_handles_tool_calls_before_text_and_caps_iterations() 
     assert len(res["trace"]) == 1
     assert res["trace"][0]["tool"] == "get_rankings"
     assert "مطعم الصديق" in res["content"]
+
+
+def test_plan_itinerary_tool_blocks_quneitra_and_enforces_server_policy() -> None:
+    blocked = dispatch_tool("plan_itinerary", {"governorates": ["Quneitra"], "days": 1})
+    assert blocked.startswith("Error:") and "Quneitra" in blocked
+    ok = dispatch_tool(
+        "plan_itinerary",
+        {"governorates": ["Damascus"], "days": 1},
+        server_policy={"require_solar_24h": True},
+    )
+    assert "Day 1" in ok and "Damascus" in ok
+
