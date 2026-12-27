@@ -318,7 +318,10 @@ class SyriaChatService:
         lon: Optional[float] = None,
         top_k: int = 4,
         context_governorate: Optional[str] = None,
+        debug: bool = False,
     ) -> Dict[str, Any]:
+        import time as _time
+        t0 = _time.perf_counter()
         norm_dialect = dialect if dialect in DIALECT_LABELS else "msa"
         # Upstream Phase A–C pipeline: Ingress -> NLU -> Multi-table Retrieval -> CRAG -> EvidencePack
         turn, frame = analyze_message(message, dialect_hint=norm_dialect, lat=lat, lon=lon)
@@ -367,7 +370,7 @@ class SyriaChatService:
             else:
                 answer = render_deterministic_answer(pack, dialect=effective_dialect)
 
-        return {
+        out: Dict[str, Any] = {
             "reply": answer,
             "dialect": effective_dialect,
             "mode": mode if used_llm else "rag_deterministic",
@@ -380,6 +383,18 @@ class SyriaChatService:
             ),
             "sources": pack.filtered_ui_sources[:top_k],
         }
+        if debug:
+            out["debug_trace"] = {
+                "latency_ms": round((_time.perf_counter() - t0) * 1000, 1),
+                "entity_resolution_type": frame.entity_resolution_type,
+                "named_entity_candidate": frame.named_entity_candidate,
+                "governorate_ids": frame.governorate_ids,
+                "subject_tokens": frame.subject_tokens,
+                "crag_reason": pack.reason,
+                "policy_directives": pack.policy_directives,
+                "disclosures": pack.disclosures,
+            }
+        return out
 
     def stream_sse(
         self,

@@ -79,6 +79,7 @@ class ChatRequestBody(BaseModel):
     top_k: int = Field(default=4, ge=1, le=10)
     stream: bool = Field(default=False)
     context_governorate: Optional[str] = Field(default=None, max_length=64)
+    debug: bool = Field(default=False)
 
 
 class VoiceRequestBody(BaseModel):
@@ -221,6 +222,7 @@ def create_app(
             lon=body.lon,
             top_k=body.top_k,
             context_governorate=body.context_governorate,
+            debug=body.debug,
         )
         return JSONResponse(content=result)
 
