@@ -3,8 +3,9 @@
 Core Principle: "Engines decide; LLMs parse intent and narrate."
 - By default runs 100% on CPU using SQLite FTS5/R-Tree RAG (`retrieve_rag_sources`)
   with deterministic fact composition — ZERO `mlx` imports during tests or CPU deployments.
-- When `SYRIA_PWA_ENABLE_LLM=1` (or `enable_llm=True`), lazily loads the fine-tuned
-  Gemma-3 adapter from `deploy/chat_offline.py` tiers (`12b` or `4b-gemma3`).
+- A model writes answers only with `SYRIA_PWA_MODEL_WRITES_ANSWERS=1` (or `model_writes_answers=True`):
+  through `LLAMA_SERVER_URL`, or with `SYRIA_PWA_ENABLE_LLM=1` through the fine-tuned Gemma-3 adapter
+  from `deploy/chat_offline.py` tiers (`12b` or `4b-gemma3`).
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from core.context_compiler import (
     compile_evidence_pack,
     render_deterministic_answer,
     render_sources_prompt,
+    visit_note_lines,
 )
 from core.nlu import analyze_message
 from core.safety import add_advisories
@@ -77,6 +79,7 @@ class SyriaChatService:
         enable_llm: Optional[bool] = None,
         tier: str = "4b-gemma3",
         llama_server_url: Optional[str] = None,
+        model_writes_answers: Optional[bool] = None,
     ) -> None:
         self.db_path = Path(db_path)
         self.system_prompt_path = Path(system_prompt_path)
@@ -90,6 +93,10 @@ class SyriaChatService:
             self.enable_llm = os.getenv("SYRIA_PWA_ENABLE_LLM", "0") == "1"
         else:
             self.enable_llm = enable_llm
+        # Off by default: with the right records in hand, the 4B model still added claims they do not support
+        self.model_writes_answers = (
+            os.getenv("SYRIA_PWA_MODEL_WRITES_ANSWERS", "0") == "1" if model_writes_answers is None else model_writes_answers
+        )
         self._model = None
         self._tokenizer = None
         self._llm_error: Optional[str] = None
@@ -309,7 +316,9 @@ class SyriaChatService:
         # Enforce medical non-clinical disclaimer when intent is medical_wellness
         if pack.query_frame.primary_intent == "medical_wellness" and "تشخيص" not in cleaned and "medical advice" not in cleaned.lower():
             return render_deterministic_answer(pack, dialect=dialect)
-        # Area warnings are added by code, so they never depend on what the model wrote
+        # Closed places and area warnings are added by code, so they never depend on what the model wrote
+        notes = visit_note_lines(pack, is_en=dialect == "en")
+        cleaned = f"{cleaned}\n{notes}" if notes else cleaned
         return add_advisories(cleaned, pack.area_advisories, is_en=dialect == "en")
 
     def reply(
@@ -348,7 +357,7 @@ class SyriaChatService:
         used_llm = False
         mode = "rag_deterministic"
 
-        if pack.crag_verdict in bypass_llm_verdicts or pack.fixed_text_only:
+        if not self.model_writes_answers or pack.crag_verdict in bypass_llm_verdicts or pack.fixed_text_only:
             answer = render_deterministic_answer(pack, dialect=effective_dialect)
         else:
             rag_ctx = render_sources_prompt(pack)

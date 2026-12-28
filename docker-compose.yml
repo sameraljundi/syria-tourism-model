@@ -10,6 +10,8 @@ services:
       # Connects automatically to llama-server GGUF sidecar; falls back cleanly to 0B RAG if unreachable
       - LLAMA_SERVER_URL=${LLAMA_SERVER_URL:-http://llama-server:8080}
       - SYRIA_PWA_ENABLE_LLM=0
+      # 0: answers come word for word from the records. 1: the model above writes them (slower, can invent details)
+      - SYRIA_PWA_MODEL_WRITES_ANSWERS=${SYRIA_PWA_MODEL_WRITES_ANSWERS:-0}
       - SYRIA_TTS_BACKEND=piper
       - PIPER_MODEL_PATH=/app/audio/models/ar_JO-kareem-medium.onnx
     volumes:

@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
+from core.context_compiler.traveler_text import safety_note, traveler_text, visit_note
 from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
@@ -71,7 +72,7 @@ def _to_ui_source(cand: RetrievedCandidate) -> Dict[str, Any]:
 
 def _only_names_a_place(words: List[str], frame: QueryFrame, records: List[RetrievedCandidate]) -> bool:
     """True when the traveler's words are just the name of a place that was found ("خان الوزير", "qal3et 7alab")."""
-    if any(len(match_tokens(f"{r.name_ar} {r.name_en}", words)) == len(words) for r in records):
+    if any(len(match_tokens(" ".join([r.name_ar, r.name_en, *r.other_names]), words)) == len(words) for r in records):
         return True
     words = [w for w in words if w not in ("el", "al", "il")]
     return bool(records) and any(len(words) <= len(name.split()) for name in frame.canonical_names)
@@ -88,6 +89,9 @@ def compile_evidence_pack(
     asked_words = list(frame.subject_tokens)  # retrieval adds dictionary names to the frame
     candidates = retrieve_for_frame(turn, frame, db_path=db_path, limit=limit)
     decision: CRAGDecision = evaluate_evidence(frame, candidates)
+    for rec in decision.accepted_candidates:
+        rec.summary_ar = traveler_text(rec.summary_ar)
+        rec.summary_en = traveler_text(rec.summary_en)
 
     district_ar = ""
     district_en = ""
@@ -149,12 +153,29 @@ def render_sources_prompt(pack: EvidencePack) -> str:
             badge = f" [UNESCO Inscribed {rec.unesco_year or ''}]"
         elif rec.unesco_status == "tentative":
             badge = " [UNESCO Tentative List]"
-        lines.append(f"[{idx}] ({rec.source_table}) {rec.name_ar} — {rec.governorate_label_ar}{badge}: {rec.summary_ar}")
+        note = _before_you_go(rec)
+        lines.append(
+            f"[{idx}] ({rec.source_table}) {rec.name_ar} — {rec.governorate_label_ar}{badge}: "
+            f"{f'{note} ' if note else ''}{rec.summary_ar}"
+        )
     for link in pack.live_handoff_links:
         lines.append(f"[LIVE_LINK] {link['label']}: {link['url']}")
     if not lines:
         return ""
     return "<sources>\n" + "\n".join(lines) + "\n</sources>"
+
+
+def _before_you_go(rec: RetrievedCandidate, *, is_en: bool = False) -> str:
+    """Closed, damaged or restricted, and the dangers of a walk. Empty when nothing is recorded."""
+    access = visit_note(rec.access_status)[1 if is_en else 0]
+    danger = safety_note(rec.safety_advisory, is_en=is_en)
+    return " ".join(x for x in (f"**{access}.**" if access else "", f"⚠️ {danger.rstrip('.')}." if danger else "") if x)
+
+
+def visit_note_lines(pack: EvidencePack, *, is_en: bool = False) -> str:
+    """What to know before going to the places of an answer, one per line, for text that a model wrote."""
+    noted = ((rec, _before_you_go(rec, is_en=is_en)) for rec in pack.verified_records[:4])
+    return "\n".join(f"• {(rec.name_en or rec.name_ar) if is_en else rec.name_ar}: {note}" for rec, note in noted if note)
 
 
 def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = None) -> str:
@@ -282,5 +303,6 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         elif rec.unesco_status == "tentative":
             badge = " (UNESCO Tentative List)" if is_en else " (يونسكو: قائمة مؤقتة غير مسجّل نهائياً)"
         place = "" if rec.category == "word_meaning" else f" — {gov}"
-        lines.append(f"• {name}{place}{badge}: {summary}")
+        note = _before_you_go(rec, is_en=is_en)
+        lines.append(f"• {name}{place}{badge}: {f'{note} ' if note else ''}{summary}")
     return "\n".join(lines)

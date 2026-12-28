@@ -102,7 +102,7 @@ def test_area_warning_is_on_the_answer(service: SyriaChatService, question: str,
 
 @pytest.fixture()
 def service_with_model(monkeypatch: pytest.MonkeyPatch) -> SyriaChatService:
-    service = SyriaChatService(llama_server_url="http://model.invalid")
+    service = SyriaChatService(llama_server_url="http://model.invalid", model_writes_answers=True)
     monkeypatch.setattr(service, "_generate_with_llama_server", lambda *args, **kwargs: MODEL_TEXT)
     return service
 
@@ -123,6 +123,40 @@ def test_model_never_writes_about_reference_only_areas_or_word_meanings(
     assert out["mode"] == "rag_deterministic"
     assert MODEL_TEXT not in out["reply"]
     assert out["sources"]
+
+
+def test_app_writes_answers_from_the_records_unless_the_model_is_switched_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A model server that is reachable is not enough: the 4B model adds claims the records do not support."""
+    service = SyriaChatService(llama_server_url="http://model.invalid")
+    monkeypatch.setattr(service, "_generate_with_llama_server", lambda *args, **kwargs: MODEL_TEXT)
+    out = service.reply("شو في بتدمر؟", dialect="damascene")
+    assert out["mode"] == "rag_deterministic"
+    assert MODEL_TEXT not in out["reply"]
+    assert "دُمّر قوس النصر" in out["reply"]
+
+
+@pytest.mark.parametrize(
+    ("question", "note"),
+    [
+        ("شو في بتدمر؟", "مغلق بحسب آخر المعلومات"),  # the museum
+        ("شو في بالسويداء؟", "مغلق بحسب آخر المعلومات"),  # a ranked place described by a museum record
+        ("بحيرة الفرات", "خطر فيضان أو تيارات قوية، ابتعد عن مجرى الماء"),
+        ("بحيرة الفرات", "خطر مخلفات حرب، ابقَ على المسارات المستخدمة؛ اذهب مع مرافق محلي"),
+    ],
+)
+def test_closed_places_and_dangers_are_on_the_answer(
+    service: SyriaChatService, service_with_model: SyriaChatService, question: str, note: str
+) -> None:
+    assert note in service.reply(question, dialect="damascene")["reply"]
+    out = service_with_model.reply(question, dialect="damascene")
+    assert note in out["reply"], "the note must not depend on what the model wrote"
+
+
+@pytest.mark.parametrize("question", ["وين قوس النصر بتدمر؟", "شو بتعرف عن بقين؟", "تدمر"])
+def test_no_emergency_line_when_the_question_only_names_a_known_place(service: SyriaChatService, question: str) -> None:
+    out = service.reply(question, dialect="damascene")
+    assert out["sources"]
+    assert "110" not in out["reply"]
 
 
 def test_reference_only_overview_has_no_restaurant_tips(service: SyriaChatService) -> None:

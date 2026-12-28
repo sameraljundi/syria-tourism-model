@@ -41,7 +41,7 @@ def test_resolve_piper_model_and_python_module_command(tmp_path: Path, monkeypat
 
 
 def test_chat_service_llama_server_url_backend() -> None:
-    svc = SyriaChatService(llama_server_url="http://127.0.0.1:8080", enable_llm=False)
+    svc = SyriaChatService(llama_server_url="http://127.0.0.1:8080", enable_llm=False, model_writes_answers=True)
 
     class _FakeResp:
         def __enter__(self):
