@@ -24,7 +24,7 @@ from core.context_compiler import (
     render_sources_prompt,
     visit_note_lines,
 )
-from core.nlu import analyze_message
+from core.nlu import analyze_message, shareable_question
 from core.safety import add_advisories
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB, retrieve_rag_sources
 
@@ -393,6 +393,7 @@ class SyriaChatService:
                 else (frame.governorate_ids[0] if frame.governorate_ids else None)
             ),
             "sources": pack.filtered_ui_sources[:top_k],
+            "shareable_question": shareable_question(turn, frame),
         }
         if debug:
             out["debug_trace"] = {
@@ -425,7 +426,8 @@ class SyriaChatService:
             top_k=top_k,
             context_governorate=context_governorate,
         )
-        yield f"data: {json.dumps({'type': 'meta', 'mode': result['mode'], 'dialect': result['dialect'], 'active_governorate': result['active_governorate'], 'sources': result['sources']}, ensure_ascii=False)}\n\n"
+        meta = {"type": "meta", **{key: value for key, value in result.items() if key != "reply"}}
+        yield f"data: {json.dumps(meta, ensure_ascii=False)}\n\n"
         # Chunk by words for smooth progressive UI rendering without extra latency
         words = result["reply"].split(" ")
         for idx, word in enumerate(words):

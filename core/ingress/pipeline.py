@@ -49,6 +49,8 @@ _PUBLIC_OFFICIAL_NUMBERS = {
 # Syrian personal mobile numbers (+963 9XXXXXXXX or 09XXXXXXXX) & long card-like digit runs
 _SYRIAN_MOBILE_RE = re.compile(r"(?:\+?963[\s\-]?9|(?<!\d)09)(?:[\s\-]?\d){8}(?!\d)")
 _CARD_NUMBER_RE = re.compile(r"(?<!\d)(?:\d[\s\-]?){13,19}(?!\d)")
+_LONG_NUMBER_RE = re.compile(r"(?<!\d)\+?\d(?:[\s().\-]{0,2}\d){6,}(?!\d)")
+_EMAIL_RE = re.compile(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+")
 
 # Common Web Speech / mic-start clipped Arabic openers (first syllable cut off before onstart)
 _CLIPPED_OPENER_RULES: Tuple[Tuple[re.Pattern[str], str, str], ...] = (
@@ -176,6 +178,15 @@ def _redact_personal_pii(text: str) -> Tuple[str, bool]:
     out = _SYRIAN_MOBILE_RE.sub(_phone_sub, text)
     out = _CARD_NUMBER_RE.sub(_card_sub, out)
     return out, redacted
+
+
+def redact_for_sharing(text: str) -> str:
+    """Remove every phone-like number and email address, foreign ones too, from text that leaves the traveler's phone."""
+
+    def _long_number(match: re.Match[str]) -> str:
+        return match.group(0) if re.sub(r"\D", "", match.group(0)) in _PUBLIC_OFFICIAL_NUMBERS else "[REDACTED_NUMBER]"
+
+    return _EMAIL_RE.sub("[REDACTED_EMAIL]", _LONG_NUMBER_RE.sub(_long_number, _redact_personal_pii(text)[0]))
 
 
 def _repair_clipped_openers(text: str) -> Tuple[str, List[str]]:
