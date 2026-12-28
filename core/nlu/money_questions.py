@@ -23,6 +23,7 @@ _POUND = _words("لير(?:ه|ات|تين|اتي|اتنا)", "عمل(?:ه|ات)",
 _CASH = _words("مصاري", "فلوس", "نقود", "ورق(?:ه|ات)", "اوراق", "money", "cash", "notes?", "bills?", "masari", "flou?s")
 _OLD = _words("قديم(?:ه|ات)?", "old")
 _NEW = _words("جديد(?:ه|ات)?", "new")
+_NOTE_VALUE = _words("500", "1000", "2000", "5000", "الف(?:ين)?", "(?:خمس|خمسه) الاف", "خمسميه")
 _OLD_WITH_NEW = re.compile(r"(?<!\S)(?:بال|عال|bil |bel )(?:قديم|2adeem|adeem)ه? (?:و|او|ام|ولا|wala|walla) ?(?:بال|عال|ال|bil |bel )(?:جديد|jdee?d|jadee?d)ه?(?!\S)")
 _ZEROS_GONE = re.compile(r"(?<!\S)(?:(?:حذف|حدف|شيل|شال|نقص)\S* (?:\S+ )?(?:ال)?(?:صفرين|اصفار)|(?:delet|remov|dropp?)\w* (?:\w+ )?zeroe?s|hazf (?:el )?sifrein)(?!\S)")
 _ZEROS = _words("صفر(?:ين)?", "اصفار", "zeros?", "zeroes", "فئ(?:ه|ات)", "denominations?", "redenominat\\w+")
@@ -71,6 +72,8 @@ def money_topics(words: str, *, other_topic: bool) -> List[MoneyTopic]:
     if says(_NOT_A_FACT_HERE):
         return []
     pound, notes, taken = says(_POUND), says(_POUND, _CASH), says(_TAKEN)
+    # "معي أوراق قديمة من 5000": the value says that these are banknotes, and "قديمة" is not about an old town
+    old_notes = notes and says(_OLD) and says(_NOTE_VALUE)
     old_or_new = says(_OLD, _NEW)
     old_and_new = (
         says(_OLD_WITH_NEW, _ZEROS_GONE) or (notes and old_or_new) or (pound and says(_ZEROS)) or (says(_OLD) and says(_NEW) and says(_PAY))
@@ -79,12 +82,18 @@ def money_topics(words: str, *, other_topic: bool) -> List[MoneyTopic]:
     if says(_BLACK_MARKET):
         paying = True
     elif other_topic:
-        if not taken or says(_LOOKS_FOR_A_PLACE, _PRICE):
+        if says(_LOOKS_FOR_A_PLACE, _PRICE) or not (taken or old_notes):
             return []
-        old_and_new = old_and_new and (pound or paying)
+        old_and_new = old_and_new and (pound or paying or old_notes)
     else:
         paying = (
             paying or says(_CASH_MACHINE, _CHANGERS) or (notes and says(_EXCHANGE)) or (says(_PAY) and says(_HOW)) or (says(_CASH) and says(_NEEDED))
         )
         old_and_new = old_and_new or (pound and not paying and not says(_PRICE))
     return [*(["old_and_new_pound"] if old_and_new else []), *(["paying_and_exchange"] if paying else [])]
+
+
+def asks_for_cards(words: str) -> bool:
+    """True when a question about places to eat or stay also asks for one that takes cards: "بدي مطعم بياخد بطاقة"."""
+    text = words.replace("ة", "ه").strip()
+    return bool(_CARD_OF_A_BANK.search(text) or (_CARD.search(text) and _TAKEN.search(text)))

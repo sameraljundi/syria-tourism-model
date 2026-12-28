@@ -1,6 +1,9 @@
-# Facts for the whole country that no place record holds. core/nlu/money_questions.py decides which `topic` a question is about.
+# Facts that no place record holds. core/nlu/money_questions.py and core/nlu/safety_questions.py decide which `topic` a question is about.
+# A fact is about the whole country, unless it has a `governorate_id`: `area_situation` has one fact for each of the 14 governorates.
 #
 # - The text says only what a source that was opened says. A price, a rate or an opening hour that changes every day is not a fact for this file.
+# - About safety: say what happened, when, and not who did it. Never write that a place is safe. The answer itself begins with
+#   "I do not know the situation today", so these texts do not repeat it.
 # - Every fact shows the day of its last check. After `expires_at` the app adds that it can be out of date.
 # - A change goes live only after the owner accepts the pull request.
 schema_version: 1.0.0
@@ -50,3 +53,281 @@ traveler_facts:
   - https://syriagoapp.com/en/updates/money-and-cards-in-syria
   - https://comesyria.com/en/guides/money-in-syria-cash-and-rates
   - https://www.syria.tv/%D8%AA%D8%AD%D8%AA-%D8%B7%D8%A7%D8%A6%D9%84%D8%A9-%D8%A5%D8%BA%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%AD%D8%B5%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%84%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9
+- id: how_safe
+  topic: how_safe
+  name_ar: السفر إلى سوريا كلها
+  name_en: Travel to all of Syria
+  text_ar: >-
+    تنصح بريطانيا وكندا بعدم السفر إلى أي مكان في سوريا، وتحذّر ألمانيا من السفر إليها، بسبب خطر الهجمات والاشتباكات والخطف.
+    قد لا يغطّيك تأمين السفر إذا سافرت خلافاً لنصيحة بلدك.
+    داخل سوريا لا تقد السيارة ليلاً، وابتعد عن المظاهرات، ولا تصوّر المباني العسكرية والحكومية.
+    لتعرف وضع اليوم، اقرأ نصيحة السفر الرسمية لبلدك واسأل مضيفك أو فندقك. إذا رأيت خطراً فابتعد عنه واتصل بالشرطة 112.
+  text_en: >-
+    Britain and Canada advise against travel to any part of Syria, and Germany warns against travel there, because of the danger of attacks, clashes and kidnapping.
+    Your travel insurance may not cover you if you travel against the advice of your country.
+    Inside Syria, do not drive at night, stay away from demonstrations, and do not photograph military or government buildings.
+    For the situation today, read the official travel advice of your country and ask your host or hotel. If you see danger, move away from it and call the police on 112.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.gov.uk/foreign-travel-advice/syria
+  - https://www.gov.uk/foreign-travel-advice/syria/safety-and-security
+  - https://travel.gc.ca/destinations/syria
+  - https://www.auswaertiges-amt.de/de/service/laender/syrien-node/syriensicherheit-204278
+- id: war_remnants
+  topic: war_remnants
+  name_ar: الألغام ومخلفات الحرب
+  name_en: Mines and remnants of war
+  text_ar: >-
+    الألغام والذخائر غير المنفجرة خطر في معظم المحافظات، ولا أعرف أين هي بالضبط.
+    بين 17 تموز و27 آب 2026 قُتل بها 22 شخصاً وجُرح 47.
+    ابقَ على الطرق المعبّدة، ولا تنزل عنها دون مرافق خبير. لا تدخل الأراضي المفتوحة أو المباني المهجورة، ولا تلمس أي جسم غريب، بل ابتعد عنه واتصل بالشرطة 112.
+  text_en: >-
+    Mines and unexploded weapons are a danger in most governorates, and I do not know exactly where they are.
+    Between 17 July and 27 August 2026 they killed 22 people and injured 47.
+    Stay on paved roads, and do not step off them without an experienced guide. Keep out of open land and abandoned buildings, and never touch an unknown object: move away from it and call the police on 112.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+  - https://www.gov.uk/foreign-travel-advice/syria/safety-and-security
+  - https://english.news.cn/20260905/b44e5c2dd7eb4706875e2548ad764659/c.html
+- id: woman_alone
+  topic: woman_alone
+  name_ar: المرأة التي تسافر وحدها
+  name_en: Women traveling alone
+  text_ar: >-
+    تقول نصيحة السفر الكندية إن المرأة التي تسافر وحدها قد تتعرّض للمضايقة والكلام المسيء.
+    ليست عندي معلومات موثّقة عن ذلك في كل مدينة، فاسأل نساء يعرفن المكان.
+  text_en: >-
+    The Canadian travel advice says that women traveling alone are at risk of harassment and verbal abuse.
+    I have no verified information about this for each city, so ask women who know the place.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://travel.gc.ca/destinations/syria
+- id: area_situation_damascus
+  topic: area_situation
+  governorate_id: damascus
+  name_ar: دمشق
+  name_en: Damascus
+  text_ar: >-
+    انفجرت سيارة في ساحة الهدى بالمزة في 24 كانون الأول 2026، فقُتل 3 أشخاص وجُرح 7. وفي حزيران وتموز 2026 سقط قتلى وجرحى بعبوات ناسفة.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو حادث أمني واحد في الأسبوع، وهذا من أقل الأعداد بين المحافظات.
+  text_en: >-
+    A car exploded at al-Huda Square in Mezzeh on 24 December 2026, killing 3 people and injuring 7. In June and July 2026 people were killed and injured by explosive devices.
+    Between October 2025 and September 2026 about one security incident a week was recorded there. This is one of the lowest numbers of all governorates.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_rif_dimashq
+  topic: area_situation
+  governorate_id: rif_dimashq
+  name_ar: ريف دمشق
+  name_en: Rif Dimashq
+  text_ar: >-
+    وقعت فيها جرائم قتل ونزاعات محلية، وقصف مدفعي وغارات في جنوبها، وما زالت مخلفات الحرب تقتل مدنيين.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 4 حوادث أمنية في الأسبوع.
+  text_en: >-
+    There were killings and local disputes, shelling and air strikes in the south, and remnants of war still kill civilians.
+    Between October 2025 and September 2026 about 4 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_aleppo
+  topic: area_situation
+  governorate_id: aleppo
+  name_ar: حلب
+  name_en: Aleppo
+  text_ar: >-
+    وقعت فيها معارك في كانون الثاني 2026 ثم تراجع العنف، وبقيت اشتباكات محلية وهجمات متفرقة. الأراضي الزراعية في ريفها من أخطر الأماكن من حيث المتفجرات.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 12 حادثاً أمنياً في الأسبوع، وكان معظم العنف أيام تلك المعارك.
+  text_en: >-
+    There was fighting in January 2026, then violence declined, with local clashes and occasional attacks since. Farmland in the countryside is among the most dangerous places for explosives.
+    Between October 2025 and September 2026 about 12 security incidents a week were recorded there. Most of the violence was during that fighting.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_homs
+  topic: area_situation
+  governorate_id: homs
+  name_ar: حمص
+  name_en: Homs
+  text_ar: >-
+    قُتل مدنيون برصاص مجهولين في المدينة وريفها. وما زال لداعش نشاط حول تدمر. وضحايا الألغام والمتفجرات فيها من الأكثر في سوريا.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 5 حوادث أمنية في الأسبوع.
+  text_en: >-
+    Civilians were killed by unidentified gunmen in the city and its countryside. ISIS is still active around Palmyra. Mines and explosives cause some of the highest numbers of victims in Syria here.
+    Between October 2025 and September 2026 about 5 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_hama
+  topic: area_situation
+  governorate_id: hama
+  name_ar: حماة
+  name_en: Hama
+  text_ar: >-
+    وقعت فيها عمليات قتل على يد مجهولين وأعمال انتقامية، وهي من أكثر المناطق التي فيها ألغام ومتفجرات.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 3 حوادث أمنية في الأسبوع.
+  text_en: >-
+    There were killings by unidentified people and acts of revenge, and it is one of the areas with the most mines and explosives.
+    Between October 2025 and September 2026 about 3 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_latakia
+  topic: area_situation
+  governorate_id: latakia
+  name_ar: اللاذقية
+  name_en: Latakia
+  text_ar: >-
+    وقعت فيها اشتباكات متفرقة وعمليات قتل وخطف. ريفها وجبالها في الشمال الشرقي من أكثر المناطق التي فيها ألغام في سوريا.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو حادث أمني واحد في الأسبوع.
+  text_en: >-
+    There were isolated clashes, killings and kidnappings. Its countryside and the mountains in the northeast are among the areas with the most mines in Syria.
+    Between October 2025 and September 2026 about one security incident a week was recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_tartus
+  topic: area_situation
+  governorate_id: tartus
+  name_ar: طرطوس
+  name_en: Tartus
+  text_ar: >-
+    العنف المسجّل فيها قليل جداً، وما زالت تقع هجمات محدودة.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو حادث أمني واحد كل أسبوعين، وهذا أقل عدد بين المحافظات.
+  text_en: >-
+    Very little violence was recorded there, and limited attacks still happen.
+    Between October 2025 and September 2026 about one security incident every two weeks was recorded there. This is the lowest number of all governorates.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_idlib
+  topic: area_situation
+  governorate_id: idlib
+  name_ar: إدلب
+  name_en: Idlib
+  text_ar: >-
+    وقعت فيها اشتباكات متفرقة علق مدنيون في بعضها. وتبقى مخلفات الحرب أكبر خطر فيها.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو حادثين أمنيين في الأسبوع.
+  text_en: >-
+    There were occasional clashes, and civilians were trapped in some of them. Remnants of war remain the biggest danger there.
+    Between October 2025 and September 2026 about two security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_daraa
+  topic: area_situation
+  governorate_id: daraa
+  name_ar: درعا
+  name_en: Daraa
+  text_ar: >-
+    وقعت فيها اغتيالات وخطف وقصف وإغلاق طرق، أكثرها في الغرب والريف، وفيها كثير من مخلفات الحرب.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 6 حوادث أمنية في الأسبوع.
+  text_en: >-
+    There were assassinations, kidnappings, shelling and road closures, most of them in the west and the countryside, and there are many remnants of war.
+    Between October 2025 and September 2026 about 6 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_as_suwayda
+  topic: area_situation
+  governorate_id: as_suwayda
+  name_ar: السويداء
+  name_en: As-Suwayda
+  text_ar: >-
+    تكرّرت فيها الاشتباكات والقصف والخطف وإغلاق الطرق. وانفجرت مخلفات حرب بمدنيين قرب خطوط القتال السابقة.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 8 حوادث أمنية في الأسبوع.
+  text_en: >-
+    There were repeated clashes, shelling, kidnappings and road closures. Remnants of war exploded and hurt civilians near the former front lines.
+    Between October 2025 and September 2026 about 8 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_quneitra
+  topic: area_situation
+  governorate_id: quneitra
+  name_ar: القنيطرة
+  name_en: Quneitra
+  text_ar: >-
+    تتكرّر فيها عمليات عسكرية ومداهمات ونقاط تفتيش مؤقتة واحتجاز مدنيين.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 5 حوادث أمنية في الأسبوع، وهي المحافظة الوحيدة التي يصف تقرير أوروبي في كانون الأول 2026 مستوى العنف فيها بأنه مرتفع.
+  text_en: >-
+    Military operations, searches, temporary checkpoints and detentions of civilians keep happening there.
+    Between October 2025 and September 2026 about 5 security incidents a week were recorded there. It is the only governorate where a European report of December 2026 calls the level of violence high.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_deir_ez_zor
+  topic: area_situation
+  governorate_id: deir_ez_zor
+  name_ar: دير الزور
+  name_en: Deir ez-Zor
+  text_ar: >-
+    وقعت فيها هجمات واشتباكات عشائرية وعمليات قتل على يد مجهولين. وحوادث مخلفات الحرب فيها وضحاياها الأكثر في سوريا.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 11 حادثاً أمنياً في الأسبوع.
+  text_en: >-
+    There were attacks, tribal clashes and killings by unidentified people. It has the most accidents with remnants of war in Syria, and the most deaths from them.
+    Between October 2025 and September 2026 about 11 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_raqqa
+  topic: area_situation
+  governorate_id: raqqa
+  name_ar: الرقة
+  name_en: Raqqa
+  text_ar: >-
+    وقعت فيها معارك في كانون الثاني 2026، وبقيت هجمات متفرقة لداعش. والذخائر غير المنفجرة ما زالت تهدّد الناس، وخصوصاً في الريف الشمالي.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 6 حوادث أمنية في الأسبوع.
+  text_en: >-
+    There was fighting in January 2026, and occasional ISIS attacks since. Unexploded weapons still threaten people, above all in the northern countryside.
+    Between October 2025 and September 2026 about 6 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/
+- id: area_situation_al_hasakah
+  topic: area_situation
+  governorate_id: al_hasakah
+  name_ar: الحسكة
+  name_en: Al-Hasakah
+  text_ar: >-
+    وقعت فيها معارك في كانون الثاني 2026 ثم تراجع العنف، وبقي توتّر واحتجاجات واعتقالات وهجمات متفرقة.
+    بين تشرين الأول 2025 وأيلول 2026 سُجّل فيها نحو 8 حوادث أمنية في الأسبوع.
+  text_en: >-
+    There was fighting in January 2026, then violence declined, with tension, protests, arrests and occasional attacks since.
+    Between October 2025 and September 2026 about 8 security incidents a week were recorded there.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/b-assessment-indiscriminate-violence-governorate
+  - https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/

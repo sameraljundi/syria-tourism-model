@@ -2205,19 +2205,19 @@ def _insert_place_histories(conn: sqlite3.Connection, path: Path, gov_to_id: Dic
 
 
 def _insert_traveler_facts(conn: sqlite3.Connection, path: Path) -> None:
-    """Load the facts for the whole country, such as which banknotes are valid."""
+    """Load the facts for the whole country or one governorate, such as which banknotes are valid."""
     import yaml
 
     for fact in yaml.safe_load(path.read_text(encoding="utf-8"))["traveler_facts"]:
         conn.execute(
             """
             INSERT INTO traveler_facts (
-                slug, topic, name_ar, name_en, text_ar, text_en, checked_at, expires_at, source_urls_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+                slug, topic, governorate_id, name_ar, name_en, text_ar, text_en, checked_at, expires_at, source_urls_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
             """,
             (
-                fact["id"], fact["topic"], fact["name_ar"], fact["name_en"], fact["text_ar"], fact["text_en"],
-                fact["checked_at"], fact["expires_at"], json.dumps(fact["source_urls"]),
+                fact["id"], fact["topic"], fact.get("governorate_id", "nationwide"), fact["name_ar"], fact["name_en"],
+                fact["text_ar"], fact["text_en"], fact["checked_at"], fact["expires_at"], json.dumps(fact["source_urls"]),
             ),
         )
 
@@ -2632,14 +2632,16 @@ def build_offline_sqlite_db(
 
             CREATE TABLE traveler_facts (
                 slug TEXT PRIMARY KEY,
-                topic TEXT NOT NULL UNIQUE,
+                topic TEXT NOT NULL,
+                governorate_id TEXT NOT NULL,
                 name_ar TEXT NOT NULL,
                 name_en TEXT NOT NULL,
                 text_ar TEXT NOT NULL,
                 text_en TEXT NOT NULL,
                 checked_at TEXT NOT NULL,
                 expires_at TEXT NOT NULL,
-                source_urls_json TEXT NOT NULL
+                source_urls_json TEXT NOT NULL,
+                UNIQUE (topic, governorate_id)
             );
 
             CREATE TABLE corridor_places (

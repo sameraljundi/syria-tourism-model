@@ -13,7 +13,7 @@ import sqlite3
 from datetime import date
 from functools import partial
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Sequence, Set
 
 from pydantic import BaseModel, Field
 
@@ -113,6 +113,7 @@ _NO_NAME_MATCH = (0, 0, 0, 0)
 _ABOUT_A_PLACE_INTENTS = frozenset({
     "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
 })
+_MAX_AREAS_IN_ONE_ANSWER = 4
 _RECORD_KIND_ORDER = {"places": 0, "archaeological_sites": 1, "museums": 1, "faith_sites": 1, "souqs_and_khans": 1, "historic_hammams": 1}
 _DIFFICULTY_AR = {"easy": "سهل", "moderate": "متوسط", "challenging": "صعب", "all_levels": "لكل المستويات"}
 _MEAL_RANKING_LISTS = ("shawarma", "falafel", "kibbeh", "grill_kebab", "seafood", "foul_fatteh")
@@ -994,32 +995,36 @@ def _explain_word_candidates(conn: sqlite3.Connection, turn: NormalizedTurn) -> 
     ]
 
 
-def _retrieve_traveler_facts(conn: sqlite3.Connection, topics: List[str]) -> List[RetrievedCandidate]:
-    """Facts for the whole country (`data/content/traveler_facts_v1.yaml`), in the order of the topics."""
+def _retrieve_traveler_facts(
+    conn: sqlite3.Connection, topics: List[str], *, about: Sequence[str] = ()
+) -> List[RetrievedCandidate]:
+    """Facts from `data/content/traveler_facts_v1.yaml`: those about the governorates in `about`, then those of the topics."""
     try:
-        rows = {r["topic"]: r for r in map(dict, conn.execute("SELECT * FROM traveler_facts;"))}
-    except sqlite3.OperationalError:  # a pack from before there were facts
+        rows = {(r["topic"], r["governorate_id"]): r for r in map(dict, conn.execute("SELECT * FROM traveler_facts;"))}
+    except (sqlite3.OperationalError, KeyError, IndexError):  # a pack from before there were such facts
         return []
+    wanted = [*(("area_situation", g) for g in about), *((topic, "nationwide") for topic in topics)]
     return [
         RetrievedCandidate(
             source_table="traveler_facts",
             slug=fact["slug"],
             name_ar=fact["name_ar"],
             name_en=fact["name_en"],
-            governorate_id="nationwide",
+            governorate_id=fact["governorate_id"],
             category="traveler_fact",
             summary_ar=fact["text_ar"],
             summary_en=fact["text_en"],
             score=10.0,
-            matched_subject_tokens=[topic],
+            matched_subject_tokens=[fact["topic"]],
             extra={
+                "topic": fact["topic"],
                 "checked_at": fact["checked_at"],
                 "is_out_of_date": fact["expires_at"] < date.today().isoformat(),
                 "source_urls": json.loads(fact["source_urls_json"]),
             },
         )
-        for topic in topics
-        if (fact := rows.get(topic))
+        for key in wanted
+        if (fact := rows.get(key))
     ]
 
 
@@ -1333,11 +1338,17 @@ def _retrieve_by_name_and_intent(
         match = _find_name(conn, turn, frame)
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
-        if len(named) > 1:
+        if frame.primary_intent == "is_it_safe":
+            named = _place_that_is_asked_about(conn, turn, frame, match, named)
+            if named and frame.hard_constraints["asks_for_news"]:
+                frame.primary_intent = "general_syria"  # "شو صار بتدمر؟": the place has dated events of its own
+            if named and not frame.hard_constraints.get("governorate_ids"):
+                frame.governorate_ids = list(dict.fromkeys(n.governorate_id for n in named))
+        if len(named) > 1 and frame.primary_intent != "is_it_safe":
             return _attach_crowd_hints(conn, named[:limit])
     candidates = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
-    if not named:
-        return candidates
+    if not named or frame.primary_intent == "is_it_safe":
+        return [*named, *candidates]
     has_name = [
         carries_name(c.name_ar, match.words) or carries_name(c.name_en, match.words)
         or (c.named_in_question and _name_in(c, [turn.clean_text])[0] >= len(match.words))
@@ -1361,6 +1372,16 @@ def _retrieve_by_name_and_intent(
         if frame.primary_intent == "medical_wellness" and named[0].source_table == "stays_v2":
             frame.primary_intent = "stays"  # A hotel with "Spa" in its name
     return [*named, *candidates]
+
+
+def _place_that_is_asked_about(
+    conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], named: List[RetrievedCandidate]
+) -> List[RetrievedCandidate]:
+    """The place in "هل تدمر آمنة؟". "هل دير الزور آمنة؟" is about the governorate, not about "السوق المقبّى (دير الزور)"."""
+    if named and match and not is_named(*GOVERNORATE_NAMES.get(named[0].governorate_id, ("", "")), match.words):
+        return named
+    _apply_dictionary_names(conn, turn, frame)
+    return _retrieve_named_places(conn, turn, frame)[:1]
 
 
 def _names_another_first(match: NameMatch, first: RetrievedCandidate) -> bool:
@@ -1447,6 +1468,9 @@ def _retrieve_by_intent(
             return explained
         if intent == "money_and_payment":
             return _retrieve_traveler_facts(conn, frame.hard_constraints["money_topics"])
+        if intent == "is_it_safe":
+            about = [] if frame.hard_constraints["whole_country"] else frame.governorate_ids
+            return _retrieve_traveler_facts(conn, frame.hard_constraints["safety_topics"], about=about[:_MAX_AREAS_IN_ONE_ANSWER])
         _apply_dictionary_names(conn, turn, frame)
         named = _retrieve_named_places(conn, turn, frame) if intent in _ABOUT_A_PLACE_INTENTS else []
         search_text = turn.clean_text
