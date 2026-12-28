@@ -40,7 +40,9 @@ def _is_venue_record(cand: RetrievedCandidate) -> bool:
 
 
 def _is_strong_match(cand: RetrievedCandidate, subject_tokens: List[str]) -> bool:
-    """The record's name holds a word of the question, or its text holds at least two of them."""
+    """The question names the record, the record's name holds a word of the question, or its text holds at least two."""
+    if cand.named_in_question:
+        return True
     needed = min(2, len(subject_tokens))
     return len(cand.matched_subject_tokens) >= needed or bool(match_tokens(f"{cand.name_ar} {cand.name_en}", subject_tokens))
 
@@ -206,7 +208,7 @@ def evaluate_evidence(
                 nb = nw[2:] if nw.startswith("ال") and len(nw) >= 4 else nw
                 if nw in name_blob or (len(nb) >= 3 and nb in name_blob):
                     hits += 1
-            if hits >= needed or any(
+            if hits >= needed or c.named_in_question or any(
                 all(nw in name_blob for nw in normalize_arabic(name, unify_teh_marbuta=True).split())
                 for name in canonical
             ):
@@ -234,7 +236,8 @@ def evaluate_evidence(
             c for c in candidates
             if c.category != "governorate_hub"
             and (
-                (require_head is not None and require_head in c.matched_subject_tokens)
+                c.named_in_question
+                or (require_head is not None and require_head in c.matched_subject_tokens)
                 or (
                     require_head is None
                     and c.matched_subject_tokens

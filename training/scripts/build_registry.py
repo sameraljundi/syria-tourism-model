@@ -273,7 +273,7 @@ REGISTRY = {
             "city_ar": "تدمر",
             "status": "inscribed",
             "in_danger_since": 2013,
-            "highlights_ar": ["الشارع المستقيم المعمد", "معبد بل", "قوس النصر", "المسرح الروماني", "المدافن البرجية", "قلعة فخر الدين المعني الثاني", "الواحة والنبع الكبريتي"],
+            "highlights_ar": ["الشارع المستقيم المعمد", "المسرح الروماني", "المدافن البرجية", "قلعة فخر الدين المعني الثاني", "الواحة والنبع الكبريتي", "معبد بل (دُمّر عام 2015)", "قوس النصر (دُمّر عام 2015)"],
             "fact_ar": "تقع تدمر في البادية السورية ضمن محافظة حمص، وأُدرجت في اليونسكو عام 1980؛ كانت واحة ومملكة تجارية كبرى بلغت ذروتها في عهد الملكة زنوبيا، وتعرضت أجزاء منها لأضرار جسيمة خلال النزاع مع جهود توثيق وترميم مستمرة.",
             "fact_en": "Located in the Syrian Desert in Homs Governorate (distinct from Petra in Jordan), Palmyra was inscribed in 1980; famous for Queen Zenobia and its colonnaded street, parts suffered severe conflict damage with ongoing documentation and restoration.",
         },
