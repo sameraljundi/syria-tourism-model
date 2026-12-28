@@ -241,7 +241,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Hellenistic, Roman, and Byzantine periods
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Qalamoun mountain gorge; verify road conditions and cliffside rockfall zones prior to visit.
   contextual_header_ar: معلولا - الموقع الأثري والمدافن الصخرية في محافظة ريف دمشق هو موقع أثري وتحصين تاريخي موثق (موقع أطلال
     كلاسيكية) يعود إلى العصور الهلنستية والرومانية والبيزنطية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو
@@ -412,7 +412,7 @@ archaeological_sites:
   archetype: ancient_tell
   era_period: Early to Middle Bronze Age (c. 2900–1760 BCE)
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Near Iraqi border; severe looting and conflict exposure—UXO screening and security clearance
     mandatory.
   contextual_header_ar: ماري (تل حريري) في محافظة دير الزور هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر
@@ -443,7 +443,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Hellenistic, Parthian, and Roman periods (c. 300 BCE–256 CE)
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Euphrates valley conflict zone; extensive pitting and unexploded ordnance risk—do not enter
     unescorted.
   contextual_header_ar: دورا أوروبوس في محافظة دير الزور هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصور
@@ -700,7 +700,7 @@ archaeological_sites:
   archetype: ancient_tell
   era_period: Halaf, Uruk, Akkadian, and Mitanni periods (7th–2nd millennium BCE)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Upper Khabur steppe; northeastern access and potential UXO/security restrictions require clearance.
   contextual_header_ar: تل براك (ناغار) في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى عصور حلف
     وأوروك وأكد وميتاني. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -728,7 +728,7 @@ archaeological_sites:
   archetype: ancient_tell
   era_period: Early to Late Bronze Age Hurrian center (3rd–2nd millennium BCE)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Near Turkish border in northeastern Syria; confirm regional access permissions before travel.
   contextual_header_ar: تل موزان (أوركيش) في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر البرونزي
     (المركز الحوري). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -784,7 +784,7 @@ archaeological_sites:
   archetype: ancient_tell
   era_period: Halaf Neolithic to Aramean periods (6th–1st millennium BCE)
   unesco_status: none
-  conservation_access_status: restricted_access
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Direct Turkish border zone near Ras al-Ayn; high border security and UXO advisory applies.
   contextual_header_ar: تل حلف في محافظة الحسكة هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى عصر حلف الحجري الحديث
     والفترة الآرامية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -898,7 +898,7 @@ archaeological_sites:
   archetype: desert_palace
   era_period: Umayyad period (728–729 CE)
   unesco_status: tentative_list
-  conservation_access_status: restricted_access
+  conservation_access_status: closed_needs_field_check
   safety_uxo_border_advisory: Remote Syrian Desert (Badia) location; severe security and UXO risks—verify convoy clearance.
   contextual_header_ar: قصر الحير الشرقي في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (قصر صحراوي محصن) يعود إلى العصر الأموي
     (728–729 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة
@@ -986,7 +986,7 @@ archaeological_sites:
   archetype: ancient_tell
   era_period: Early to Middle Bronze Age (3rd–2nd millennium BCE)
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Conflict-affected archaeological mound near Saraqib; check UXO clearance and looting pits.
   contextual_header_ar: إبلا (تل مرديخ) في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (تل أثري قديم) يعود إلى العصر البرونزي
     المبكر والمتوسط. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -1044,7 +1044,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Early Byzantine period (c. 460s CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Part of Ancient Villages of Northern Syria; verify local access permissions and fragile masonry.
   contextual_header_ar: قلب لوزة في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصر البيزنطي
     المبكر (نحو 460 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -1074,7 +1074,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Late Roman and Byzantine eras (4th–6th centuries CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Jabal Zawiya plateau; verify road security, UXO clearance, and post-conflict structural safety.
   contextual_header_ar: سرجيلا في محافظة إدلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصرين الروماني
     المتأخر والبيزنطي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -1248,7 +1248,7 @@ archaeological_sites:
   archetype: castle_fortress
   era_period: Seljuk, Zengid, and Mamluk eras (11th–14th centuries CE)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Island fortress in Lake Assad; verify causeway access, security checkpoints, and UXO clearance.
   contextual_header_ar: قلعة جعبر في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور السلجوقية
     والزنكية والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب
@@ -1276,7 +1276,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Roman, Byzantine, and Umayyad periods (4th–8th centuries CE)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Desert walled city southwest of Raqqa; UXO screening and Badia security clearance mandatory.
   contextual_header_ar: الرصافة (سرجيوبوليس) في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى
     العصور الرومانية والبيزنطية والأموية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو
@@ -1304,7 +1304,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Abbasid period (8th century CE)
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Urban archaeological zone; conflict damage documented, confirm local municipal safety guidance.
   contextual_header_ar: الرقة - الرافقة (المدينة العباسية) في محافظة الرقة هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية)
     يعود إلى العصر العباسي (القرن 8 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
@@ -1360,7 +1360,7 @@ archaeological_sites:
   archetype: castle_fortress
   era_period: Nabataean, Roman, Ayyubid, and Mamluk eras
   unesco_status: none
-  conservation_access_status: exterior_only
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Volcanic hilltop in Jabal al-Arab; uneven basalt rubble and steep slopes require caution.
   contextual_header_ar: قلعة صلخد في محافظة السويداء هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور النبطية
     والرومانية والأيوبية والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
@@ -1416,7 +1416,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Hellenistic, Nabataean, and Roman Decapolis periods
   unesco_status: none
-  conservation_access_status: open_to_visitors
+  conservation_access_status: unknown_needs_field_check
   safety_uxo_border_advisory: Basalt ruins integrated with modern town; verify local road access and fragile colonnade footings.
   contextual_header_ar: قنوات الأثرية (كاناثا) في محافظة السويداء هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود
     إلى العصور الهلنستية والنبطية والرومانية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
@@ -1530,7 +1530,7 @@ archaeological_sites:
   archetype: citadel
   era_period: Phoenician base with medieval/Ottoman citadel (13th–17th centuries CE)
   unesco_status: tentative_list
-  conservation_access_status: exterior_only
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Island access via local ferry from Tartus; verify weather/sea conditions and interior restoration
     status.
   contextual_header_ar: قلعة جزيرة أرواد في محافظة طرطوس هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى قاعدة فينيقية

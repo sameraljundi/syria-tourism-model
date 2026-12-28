@@ -31,7 +31,15 @@ from core.retrieval.lexicon import (
     split_words,
     unjoined_forms,
 )
-from core.retrieval.names import SIGHT_TABLES, NameMatch, carries_name, find_named_records, find_shared_word, name_key
+from core.retrieval.names import (
+    SIGHT_TABLES,
+    NameMatch,
+    carries_name,
+    find_named_records,
+    find_shared_word,
+    is_named,
+    name_key,
+)
 from core.retrieval.roads import (
     RoadAnswer,
     border_terminals,
@@ -1325,14 +1333,17 @@ def _retrieve_by_name_and_intent(
 
 
 def _names_another_first(match: NameMatch, first: RetrievedCandidate) -> bool:
-    """True when the message is the whole name of a record, but `first` is something else there: a camp site or a road."""
-    if not (match.is_whole_question and match.is_exact and len(match.words) >= 2):
+    """True when the message is the name of a record, but `first` is something else there: a camp site, a market or a road."""
+    is_sight = any(r.table in SIGHT_TABLES for r in match.records.values())
+    if not (match.is_whole_question and (match.is_exact or (is_sight and len(match.words) >= 2))):
         return False
     if (first.source_table, first.slug) in {(r.table, r.slug) for r in match.records.values()}:
         return False
-    return first.source_table not in SIGHT_TABLES or not (
-        carries_name(first.name_ar, match.words) or carries_name(first.name_en, match.words)
-    )
+    if first.source_table not in SIGHT_TABLES:
+        return True
+    if match.is_exact:  # "تل براك" is a place of its own, not only a part of "تل موزان وتل براك"
+        return not is_named(first.name_ar, first.name_en, match.words)
+    return not (carries_name(first.name_ar, match.words) or carries_name(first.name_en, match.words))
 
 
 def retrieve_for_frame(

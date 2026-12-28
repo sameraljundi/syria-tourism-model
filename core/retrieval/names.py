@@ -19,6 +19,7 @@ from core.retrieval.lexicon import (
     GENERIC_WORDS,
     GOVERNORATE_KEYS,
     IMPORTED_TRUST_TIERS,
+    SITE_WORDS,
     VERIFIED_TRUST_TIER,
     LexiconMatch,
     index_for,
@@ -41,7 +42,9 @@ _CITY_KEYS = GOVERNORATE_KEYS | {("الشام",), ("مدينه", "السلام")
 _SUBTITLE_RE = re.compile(r"\s[-—–]\s")  # "Azm Palace of Hama — Museum of Popular Traditions"
 _WORD_RE = re.compile(r"[^\W_]+")
 _FILLERS = {"في", "the", "of", "in", "at", "and", "al", "el"}
-_SAME_WORD = {"مسجد": "جامع"}
+# "Masyaf Citadel" and "Masyaf Castle" are one place, and so are "Convent" and "Monastery" of Saint Thecla
+_SAME_WORD = {"مسجد": "جامع", "castle": "citadel", "fortress": "citadel", "convent": "monastery", "basilica": "church", "cathedral": "church"}
+_ENGLISH_KINDS = {"citadel", "castle", "fortress", "monastery", "convent", "church", "basilica", "cathedral", "mosque", "museum"}
 _MAX_NAME_WORDS = 6
 
 
@@ -55,11 +58,12 @@ class NamedRecord(NamedTuple):
     is_stay: bool
     name_words: FrozenSet[str]
     names: FrozenSet[Key] = frozenset()  # its whole names, in Arabic and English
+    is_one_of_two: bool = False  # "تل براك" on the record "تل موزان وتل براك"
 
     @property
-    def rank(self) -> Tuple[bool, bool, bool, bool]:
+    def rank(self) -> Tuple[bool, bool, bool, bool, bool]:
         """Lower is the better record to show for the name."""
-        return (self.is_imported, not self.is_exact, not self.is_verified, self.table not in SIGHT_TABLES)
+        return (self.is_one_of_two, self.is_imported, not self.is_exact, not self.is_verified, self.table not in SIGHT_TABLES)
 
 
 class NameMatch(NamedTuple):
@@ -103,9 +107,21 @@ def _without_cities(words: List[str]) -> List[str]:
     return out
 
 
+def _one_spelling(word: str) -> str:
+    """ "Saydnaya" and "Saidnaya"."""
+    return word.replace("ay", "ai") if len(word) >= 5 and word.isascii() else word
+
+
+def _kind_first(words: List[str]) -> List[str]:
+    """English can say what a place is at the end: "Homs Citadel" is "Citadel of Homs", "Arwad Citadel Museum" is a museum."""
+    before_of = words[: words.index("of")] if "of" in words else words
+    kinds = [i for i, w in enumerate(before_of) if w in _ENGLISH_KINDS] or [i for i, w in enumerate(words) if w in _ENGLISH_KINDS]
+    return [words[kinds[-1]], *words[: kinds[-1]], *words[kinds[-1] + 1 :]] if kinds else words
+
+
 def _key(words: Iterable[str]) -> Key:
     """Words of a name without articles and small words. One word keeps its article: "الشهباء" is not "شهبا"."""
-    kept = [w for w in words if w not in _FILLERS]
+    kept = [_one_spelling(w) for w in _kind_first(list(words)) if w not in _FILLERS]
     if len(kept) < 2:
         return tuple(kept)
     return tuple(_SAME_WORD.get(w, w) for w in (w[2:] if w.startswith("ال") and len(w) >= 5 else w for w in kept))
@@ -135,10 +151,22 @@ def _names_of(name_ar: str, name_en: str, aliases_ar: str) -> Iterator[Tuple[Key
         for part in (*BRACKETS_RE.findall(name), *_SUBTITLE_RE.split(name)[1:]):
             if len(part_key := name_key(part.strip("()"))) >= 2:
                 yield part_key, False
+    # "Site of Palmyra" and "موقع تدمر الأثري" are Palmyra
+    for key in (name_key(name_ar), name_key(name_en)):
+        if key and key[0] in SITE_WORDS and _is_name(place := tuple(w for w in key if SITE_WORDS.isdisjoint((w, f"ال{w}")))):
+            yield place, True
     for alias in aliases_ar.split("|"):
         # Other aliases can be places of their own ("سوق البزورية" on the record of a khan there)
         if len(key := name_key(alias)) >= 2 and set(key) <= own_words:
             yield key, True
+
+
+def _second_places(name_ar: str, aliases_ar: str) -> Set[Key]:
+    """Aliases that the name adds with "and": "تل براك" in "تل موزان وتل براك"."""
+    name = split_words(name_ar)
+    added = {w.removeprefix("و") for w in name if w.startswith("و")}
+    aliases = ((name_key(alias), split_words(alias)) for alias in aliases_ar.split("|"))
+    return {key for key, words in aliases if words and words[0] in added and words != name[: len(words)]}
 
 
 def _parts(key: Key) -> Iterator[Key]:
@@ -175,9 +203,11 @@ def _record_index(db_file: str, _mtime: float) -> Dict[Key, List[NamedRecord]]:
         for key, is_whole in _names_of(name_ar or "", name_en or "", aliases_ar or "" if verified else ""):
             keys[key] = is_whole or keys.get(key, False)
         names = frozenset(key for key, is_whole in keys.items() if is_whole)
+        seconds = _second_places(name_ar or "", aliases_ar or "")
         for key, is_whole in keys.items():
             is_stay = table in _STAY_TABLES or key[0] == "فندق"
-            record = NamedRecord(table, slug, governorate, is_whole, verified, tier in IMPORTED_TRUST_TIERS, is_stay, name_words, names)
+            is_imported = tier in IMPORTED_TRUST_TIERS
+            record = NamedRecord(table, slug, governorate, is_whole, verified, is_imported, is_stay, name_words, names, key in seconds)
             index.setdefault(key, []).append(record)
             if table in SIGHT_TABLES and len(key) <= _MAX_NAME_WORDS:
                 for part in set(_parts(key)):
@@ -202,13 +232,13 @@ def _best_by_governorate(index: Dict[Key, List[NamedRecord]], records: Iterable[
             r for name in sorted(record.names) for r in index.get(name, ())
             if r.is_exact and r.governorate_id == record.governorate_id and r.is_stay == record.is_stay
         ]
-        for candidate in (record, *(same_place if record.is_exact else ())):
+        for candidate in (record, *(same_place if record.is_exact and not record.is_one_of_two else ())):
             known = best.get(record.governorate_id)
             if known is None or candidate.rank < known.rank:
                 best[record.governorate_id] = candidate
     order = list(GOVERNORATE_NAMES)
     # Areas the guide only describes come last, so that they never push another place out of the answer
-    likeliest = sorted(best.values(), key=lambda r: (is_reference_only(r.governorate_id), r.rank[:2], order.index(r.governorate_id)))
+    likeliest = sorted(best.values(), key=lambda r: (is_reference_only(r.governorate_id), r.rank[:3], order.index(r.governorate_id)))
     return {r.governorate_id: r for r in likeliest}
 
 
@@ -244,7 +274,11 @@ def find_named_records(
     asked = set(split_words(question))
     best: Optional[NameMatch] = None
     covered = 0
-    for text, asked_words in ((question, None), *((m.canonical_ar, m.matched_words) for m in dictionary)):
+    # A name as the guide writes it, "Al-Bara (Dead Cities)": the brackets only explain it
+    without_brackets = BRACKETS_RE.sub(" ", question)
+    for text, asked_words in ((without_brackets, None), (question, None), *((m.canonical_ar, m.matched_words) for m in dictionary)):
+        if best and without_brackets != question:
+            break
         words = split_words(text)
         # "جامع حلب الكبير" is found without its city, "قلعة حلب" only with it
         for spelling in (_without_cities(words), words):
@@ -257,7 +291,10 @@ def find_named_records(
             if (len(name_words), any(r.is_exact for r in records.values())) <= (covered, best is not None and best.is_exact):
                 continue
             used = {stem for word in name_words for stem in _stems(word)}
-            is_whole = _is_all(subject_tokens, used)
+            is_whole = _is_all(subject_tokens, used) or any(
+                # "Serjilla (Dead Cities)", "Monastery of Saint Moses (Deir Mar Musa)": the rest is its other name
+                r.is_exact and _is_all(subject_tokens, set(r.name_words)) for r in records.values()
+            )
             if not is_whole and len(name_words) < len(_key(spelling[start:end])):
                 continue  # "صلاح الدين" in a longer question is the man, not his castle
             governorates = _said_governorates(question, used)
@@ -298,6 +335,18 @@ def find_shared_word(conn: sqlite3.Connection, question: str, subject_tokens: It
 def whole_names(name_ar: str, name_en: str = "") -> FrozenSet[Key]:
     """The names of a record in Arabic and English, each of two words or more: one word can name many things."""
     return frozenset(key for key, is_whole in _names_of(name_ar, name_en, "") if is_whole and len(key) >= 2)
+
+
+def is_named(name_ar: str, name_en: str, words: Key) -> bool:
+    """True when `words` is the whole Arabic or English name, or what it begins with: "دير مار موسى" + "في القلمون"."""
+    if any(is_whole and key == words for key, is_whole in _names_of(name_ar, name_en, "")):
+        return True
+    bare = [w.removeprefix("ال") for w in words]
+    for key in (name_key(name_ar), name_key(name_en)):
+        rest = [w.removeprefix("ال") for w in key if SITE_WORDS.isdisjoint((w, f"ال{w}"))]
+        if rest[: len(bare)] == bare:
+            return True
+    return False
 
 
 def is_name_within(short: Key, long: Key) -> bool:

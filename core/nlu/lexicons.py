@@ -28,6 +28,11 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
     ("قصر العظم", "damascus"),
     ("بوظة بكداش", "damascus"),
     ("دير مار موسي", "rif_dimashq"),
+    ("معرة صيدنايا", "rif_dimashq"),
+    ("جديدة عرطوز", "rif_dimashq"),
+    ("جديدة الوادي", "rif_dimashq"),
+    ("جديدة يابوس", "rif_dimashq"),
+    ("حلبية وزلبية", "deir_ez_zor"),
     ("قلعة حلب", "aleppo"),
     ("قلعة سمعان", "aleppo"),
     ("نواعير حماة", "hama"),
@@ -110,7 +115,9 @@ NEIGHBORHOOD_MAP: List[Tuple[str, str, str]] = [
     ("البرامكة", "baramkeh", "damascus"),
     ("برامكة", "baramkeh", "damascus"),
     ("المزة", "mezzeh", "damascus"),
-    ("مزة", "mezzeh", "damascus"),
+    ("مزة فيلات", "mezzeh", "damascus"),
+    ("مزة جبل", "mezzeh", "damascus"),
+    ("مزة اوتوستراد", "mezzeh", "damascus"),
     ("باب توما", "bab_touma", "damascus"),
     ("باب شرقي", "bab_sharqi", "damascus"),
     ("القيمرية", "qaymariyah", "damascus"),
@@ -204,6 +211,16 @@ DINING_TERMS: Set[str] = {
     "باكل", "آكل", "ناكل", "بناكل", "مناكل", "نتغدى", "اتغدى", "نتعشى", "اتعشى",
 }
 
+# Eating in any person and tense ("بتغدى", "منتعشى", "بياكلو"), and the nouns behind a preposition ("بمطعم", "للغدا")
+EATING_RE = re.compile(
+    r"(?<!\S)(?:"
+    r"(?:ب|من?|عم|رح|ح|ل)?[اتني]?(?:اكل|تغد[يا]?|تعش[يا]?)(?:و|وا|ي)?"
+    r"|(?:ب|من?|عم|رح|ح|ل)?[اتني](?:فطر|تروق|تسحر)(?:و|وا|ي)?|ب(?:فطر|تروق)"
+    r"|(?:ب|ل|ع|لل|بال|عال)(?:مطعم|مطاعم|اكل|غدا|غداء|عشا|فطور|سحور|ترويقه?)"
+    r"|جوعان(?:ه|ة|ين)?|جعنا|lunch|dinner|breakfast|brunch|supper|meals?|hungry"
+    r")(?!\S)"
+)
+
 SPECIALTY_COFFEE_TERMS: Tuple[str, ...] = (
     "قهوة مختصة", "مختصة", "مختصه", "محمصة", "محمصه", "محامص", "اسبريسو",
     "إسبريسو", "فلات وايت", "في 60", "v60", "pour over", "specialty coffee",
@@ -241,12 +258,9 @@ MEDICAL_WELLNESS_TERMS: Tuple[str, ...] = (
 
 STAY_TERMS: Tuple[str, ...] = (
     "فندق", "فنادق", "اوتيل", "اوتيلات", "بيت عربي", "بيوت عربية", "بيت ضيافة",
-    "اقامة", "حجز", "مبيت", "شاليه", "مزرعة", "نزل", "بوكينغ", "اهلين",
+    "اقامة", "حجز", "مبيت", "شاليه", "مزرعة", "بوكينغ", "اهلين",
     "ahleen", "syriabooking", "halasyria", "hotel", "hotels", "guesthouse",
     "stay", "accommodation", "boutique", "airbnb", "otel",
-    # As a question only: "ما عم بنام من الوجع" is not about a hotel
-    "وين بنام", "وين ننام", "وين منام", "وين انام", "وين فيني نام", "وين فينا ننام", "place to sleep", "where to sleep",
-    "where can i sleep", "where can we sleep",
 )
 
 CITY_COMMUTE_TERMS: Tuple[str, ...] = (
@@ -359,7 +373,13 @@ NAMED_VENUE_HEADS: Tuple[str, ...] = (
 )
 
 # Generic / superlative / question words excluded from `subject_tokens`
+# What a traveler asks about a place: "قلعة نجم مفتوحة؟"
+OPEN_OR_CLOSED: Set[str] = {
+    f"{state}{end}" for state in ("مفتوح", "مغلق", "مسكر", "مقفل", "فاتح", "شغال", "امن") for end in ("", "ة", "ه", "ين")
+}
+
 GENERIC_SUBJECT_STOPWORDS: Set[str] = {
+    *OPEN_OR_CLOSED,
     "في", "من", "الي", "علي", "عن", "مع", "هل", "ما", "ماذا", "اين", "متي", "كيف",
     "كم", "اي", "شو", "وين", "لوين", "ليش", "قديش", "بدي", "بدنا", "بدك", "اريد",
     "عطيني", "اعطني", "انطيني", "احسن", "افضل", "احلي", "اهم", "ابرز", "اشهر",
@@ -384,7 +404,7 @@ GENERIC_SUBJECT_STOPWORDS: Set[str] = {
     "explore", "discover", "recommend", "recommended", "suggest", "suggestions", "must", "nice", "interesting", "beautiful", "famous",
     "popular", "main", "most", "tourist", "tourists", "tourism", "traveler", "about", "know", "would", "like", "love", "have", "am",
     "be", "you", "your", "us", "if", "any", "some", "this", "that", "im", "ill", "whats", "which", "why", "when", "will",
-    "today", "now", "it", "at", "on", "with", "from",
+    "today", "now", "open", "closed", "still", "currently", "it", "at", "on", "with", "from",
 }
 
 # What travelers say they want to do, in any person and tense: "بنروح", "منشوف", "بتنصحوني", "تزوروا". Never a subject.

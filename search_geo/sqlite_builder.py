@@ -2164,6 +2164,7 @@ _STATUS_OF_ACCESS = {
     "open": "open_to_visitors",
     "partly_open": "partly_open_needs_field_check",
     "closed": "closed_needs_field_check",
+    "unknown": "unknown_needs_field_check",  # The sources disagree, or none of them knows
 }
 
 

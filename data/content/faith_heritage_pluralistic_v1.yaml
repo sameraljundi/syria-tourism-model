@@ -2190,7 +2190,7 @@ faith_sites:
   faith_tradition: christian
   sub_tradition: Early Byzantine basilica (Dead Cities)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   family_friendly: true
   accessible: false
   budget_tier:
@@ -2232,7 +2232,7 @@ faith_sites:
   faith_tradition: christian
   sub_tradition: Byzantine archaeological church complex
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   family_friendly: true
   accessible: false
   budget_tier:
@@ -2782,7 +2782,7 @@ faith_sites:
   faith_tradition: christian
   sub_tradition: Early Christian basalt basilica ruins
   unesco_status: none
-  conservation_access_status: open_to_visitors
+  conservation_access_status: unknown_needs_field_check
   family_friendly: true
   accessible: false
   budget_tier:
@@ -3119,7 +3119,7 @@ faith_sites:
   faith_tradition: islamic
   sub_tradition: Sunni / Abbasid historic mosque
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   family_friendly: true
   accessible: false
   budget_tier:
@@ -3141,9 +3141,9 @@ faith_sites:
     List (not a fully inscribed World Heritage Site). This record documents a religious and cultural heritage
     site, NOT a dining venue, hotel, or commercial entertainment facility.
   summary_ar: بُني عام 772 م في مدينة الرافقة العباسية (المدرجة على القائمة المؤقتة لليونسكو) بمسقط معماري
-    يضم مئذنة أسطوانية من الآجر؛ تعرض لأضرار خلال الحرب.
+    يضم مئذنة أسطوانية من الآجر.
   summary_en: Founded in 772 CE inside Abbasid al-Rafiqa (UNESCO Tentative List), famed for its brick
-    courtyard arcades and cylindrical minaret; requires field verification after conflict damage.
+    courtyard arcades and cylindrical minaret.
   trust_tier: verified_t2
   verification_status: needs_field_check
   verified_at: '2026-12-26'
@@ -3162,7 +3162,7 @@ faith_sites:
   faith_tradition: islamic
   sub_tradition: Shia / Early Islamic shrine (destroyed)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   family_friendly: false
   accessible: false
   budget_tier:

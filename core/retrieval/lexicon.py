@@ -17,6 +17,7 @@ from typing import Any, Callable, Dict, Iterable, Iterator, List, NamedTuple, Op
 
 from core.governorates import GOVERNORATE_NAMES
 from core.nlu.lexicons import GENERIC_SUBJECT_STOPWORDS, NAMED_VENUE_HEADS
+from core.nlu.quarters import is_a_name_here
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _NAME_CATEGORIES = (
@@ -144,7 +145,7 @@ def _longest_names(index: Dict[Tuple[str, ...], List[Any]], text: str) -> Iterat
                 continue
             rest = tuple(words[start + 1 : start + size])
             key = next((k for w in forms[start] if (k := (w, *rest)) in index), None)
-            if key and (alone or size > 1 or len(key[0]) >= _SHORT):
+            if key and (alone or size > 1 or len(key[0]) >= _SHORT) and (size > 1 or is_a_name_here(words, start)):
                 used[start : start + size] = [True] * size
                 yield index[key]
 
