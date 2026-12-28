@@ -27,6 +27,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pydantic pyyaml fastapi uvicorn httpx fastmcp zstandard numpy pillow
 
+      - name: Download Python for the phone page (its answers are compared with the server's)
+        run: python scripts/fetch_phone_python.py
+
       - name: Validate rich editorial content pack
         run: |
           python -c "from pathlib import Path; from content import validate_content_dir; r = validate_content_dir(Path('data/content')); assert r.ok, r.errors; print('Content OK:', r)"

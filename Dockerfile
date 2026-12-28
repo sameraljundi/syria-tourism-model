@@ -20,6 +20,11 @@ WORKDIR /app
 COPY requirements-server.txt /app/
 RUN pip install --no-cache-dir -r requirements-server.txt
 
+# Python for the phone page (about 15 MB), so a phone that downloaded the pack answers without a connection
+COPY scripts/fetch_phone_python.py /app/scripts/
+COPY web/phone_runtime.json /app/web/
+RUN python scripts/fetch_phone_python.py
+
 # Copy runtime modules (zero training/MLX artifacts required)
 COPY core/ /app/core/
 COPY web/ /app/web/

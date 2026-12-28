@@ -39,6 +39,7 @@ from planner import (
 )
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
 from web.chat_service import DEFAULT_AUDIO_SAMPLES_DIR, DIALECT_LABELS, SyriaChatService
+from web.phone_engine import build_engine_zip, runtime_manifest
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 PWA_DIR = Path(__file__).resolve().parent / "pwa"
@@ -190,6 +191,15 @@ def create_app(
             filename=resolved_db.name,
             headers={"Cache-Control": "public, max-age=3600"},
         )
+
+    @app.get("/api/pack/phone-engine")
+    def phone_engine_manifest() -> Dict[str, Any]:
+        """The Python runtime the phone downloads to answer without a connection; None when this server lacks it."""
+        return {"runtime": runtime_manifest()}
+
+    @app.get("/api/pack/phone-engine.zip")
+    def phone_engine_source() -> Response:
+        return Response(content=build_engine_zip(), media_type="application/zip")
 
     # ------------------------------------------------------------------
     # AI Guide Chat, Voice Notes & Offline GeoJSON / PMTiles Map

@@ -2,6 +2,7 @@
 
 import { OfflinePackEngine } from "./offline_sqlite.js";
 import { renderOfflineVectorMap } from "./offline_map.js";
+import { PhoneEngine } from "./phone_engine.js";
 import { loadSafetyRules } from "./safety.js";
 
 const I18N = {
@@ -22,6 +23,10 @@ const I18N = {
     voiceBtn: "تسجيل صوتي",
     sendBtn: "إرسال",
     syncPackBtn: "تحميل أوفلاين",
+    packDownloading: "جاري التحميل للعمل دون إنترنت…",
+    packFullAnswers: "دون إنترنت: أجوبة كاملة",
+    packNamesOnly: "دون إنترنت: بحث بالأسماء فقط",
+    engineStarting: "دون إنترنت: عم حضّر الجواب على جهازك، أول مرة بتاخد عدة ثواني…",
     emergencyLabel: "طوارئ",
     ambulance: "إسعاف",
     police: "شرطة",
@@ -78,6 +83,10 @@ const I18N = {
     voiceBtn: "Voice Note",
     sendBtn: "Send",
     syncPackBtn: "Download Offline",
+    packDownloading: "Downloading for offline use…",
+    packFullAnswers: "Offline: full answers",
+    packNamesOnly: "Offline: name search only",
+    engineStarting: "Offline: preparing the answer on your device. The first one takes a few seconds…",
     emergencyLabel: "Emergency",
     ambulance: "Ambulance",
     police: "Police",
@@ -237,6 +246,7 @@ async function fetchJSON(url, options) {
 }
 
 const offlinePack = new OfflinePackEngine(idbPut, idbGet);
+const phoneEngine = new PhoneEngine(idbPut, idbGet);
 let activeRecorder = null;
 let recordedChunks = [];
 
@@ -244,7 +254,19 @@ function sourceGovernorate(source) {
   return (currentLang === "ar" ? source.governorate_ar : source.governorate) || source.governorate || "";
 }
 
-/* Answer from the phone alone: places in the downloaded pack, with the warnings for their area. */
+/* Answer from the phone alone, in the shape of the server's reply. The full engine answers when it was downloaded;
+   without it, only a place name on its own finds something. */
+async function answerOnPhone(message, dialect, safety) {
+  try {
+    const result = await phoneEngine.reply(message, dialect, window._lastChatGov || null);
+    if (result.active_governorate) window._lastChatGov = result.active_governorate;
+    return result;
+  } catch {
+    return { reply: offlineChatAnswer(message, dialect, safety), sources: [] };
+  }
+}
+
+/* Places in the downloaded pack whose text contains the message, with the warnings for their area. */
 function offlineChatAnswer(message, dialect, safety) {
   const local = offlinePack.searchPlaces({ q: message, limit: 3 });
   const lines = local.results.map((r) => `• ${r.name_ar} (${currentLang === "ar" ? r.governorate_ar : r.governorate_en})`);
@@ -266,23 +288,26 @@ function setBubbleText(bubble, text) {
   bubble.replaceChildren(...parts);
 }
 
+function showSources(bubble, sources) {
+  if (!sources || !sources.length) return;
+  const srcWrap = document.createElement("div");
+  srcWrap.className = "chat-sources";
+  sources.forEach((s) => {
+    const span = document.createElement("span");
+    span.className = "badge";
+    span.textContent = `${s.name_ar || s.name_en} (${sourceGovernorate(s)})`;
+    srcWrap.appendChild(span);
+  });
+  bubble.appendChild(srcWrap);
+}
+
 function appendChatBubble(role, text, sources = []) {
   const box = document.getElementById("chatMessages");
   if (!box) return null;
   const div = document.createElement("div");
   div.className = `chat-bubble ${role}`;
   setBubbleText(div, text);
-  if (sources && sources.length) {
-    const srcWrap = document.createElement("div");
-    srcWrap.className = "chat-sources";
-    sources.forEach((s) => {
-      const span = document.createElement("span");
-      span.className = "badge";
-      span.textContent = `${s.name_ar || s.name_en} (${sourceGovernorate(s)})`;
-      srcWrap.appendChild(span);
-    });
-    div.appendChild(srcWrap);
-  }
+  showSources(div, sources);
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
   return div;
@@ -339,20 +364,12 @@ async function sendChatMessage(overrideText = null) {
         }
       }
     }
-    if (metaSources.length) {
-      const srcWrap = document.createElement("div");
-      srcWrap.className = "chat-sources";
-      metaSources.forEach((s) => {
-        const span = document.createElement("span");
-        span.className = "badge";
-        span.textContent = `${s.name_ar || s.name_en} (${sourceGovernorate(s)})`;
-        srcWrap.appendChild(span);
-      });
-      botBubble.appendChild(srcWrap);
-    }
+    showSources(botBubble, metaSources);
   } catch {
-    // True serverless offline fallback via IndexedDB / sqlite-wasm pack
-    setBubbleText(botBubble, offlineChatAnswer(message, dialect, safety));
+    if (!phoneEngine.started) setBubbleText(botBubble, I18N[currentLang].engineStarting);
+    const { reply, sources } = await answerOnPhone(message, dialect, safety);
+    setBubbleText(botBubble, reply);
+    showSources(botBubble, sources);
   }
 }
 
@@ -387,7 +404,8 @@ async function sendVoiceTranscript(transcript) {
       }
     }
   } catch {
-    appendChatBubble("bot", offlineChatAnswer(transcript, dialect, safety));
+    const { reply, sources } = await answerOnPhone(transcript, dialect, safety);
+    appendChatBubble("bot", reply, sources);
   }
 }
 
@@ -509,9 +527,11 @@ async function toggleVoiceRecording() {
 
 async function syncOfflinePackUI() {
   const pill = document.getElementById("packStatus");
+  pill.textContent = I18N[currentLang].packDownloading;
   try {
-    const info = await offlinePack.syncOfflinePack();
-    pill.textContent = `Offline: ${info.placesCount} (${info.mode})`;
+    await offlinePack.syncOfflinePack();
+    const fullAnswers = await phoneEngine.download().catch(() => false);
+    pill.textContent = I18N[currentLang][fullAnswers ? "packFullAnswers" : "packNamesOnly"];
     if (offlinePack.geojson) {
       renderOfflineVectorMap(document.getElementById("offlineMapContainer"), offlinePack.geojson);
     }
@@ -1163,7 +1183,12 @@ function boot() {
     updateNetworkBadge();
     flushOutbox();
   });
-  window.addEventListener("offline", updateNetworkBadge);
+  const warmUpPhoneEngine = () => phoneEngine.start().catch(() => {});
+  window.addEventListener("offline", () => {
+    updateNetworkBadge();
+    warmUpPhoneEngine();
+  });
+  if (!navigator.onLine) warmUpPhoneEngine();
 
   applyLanguage("ar");
   offlinePack.hydrateFromCache().then(() => {
