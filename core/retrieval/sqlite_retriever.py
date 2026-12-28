@@ -17,7 +17,14 @@ from pydantic import BaseModel, Field
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
-from core.retrieval.lexicon import explain_word, match_place_and_dish_names
+from core.retrieval.lexicon import (
+    VERIFIED_TRUST_TIER,
+    explain_word,
+    find_name,
+    match_place_and_dish_names,
+    match_verified_places,
+    record_names,
+)
 from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from search_geo.arabic_normalizer import normalize_arabic, normalize_query
@@ -75,7 +82,13 @@ _RANKING_LISTS_BY_FOOD: Dict[str, tuple[str, ...]] = {
 }
 _WHOLE_GOVERNORATE_NAMES: Dict[str, str] = {ar: gid for gid, (ar, _) in GOVERNORATE_NAMES.items()} | {"الشام": "damascus"}
 _GOVERNORATE_NAME_KEYS = {normalize_arabic(name, unify_teh_marbuta=True) for name in _WHOLE_GOVERNORATE_NAMES}
-_NO_NAME_MATCH = (0, 0)
+_NO_NAME_MATCH = (0, 0, 0, 0)
+# Bulk imports: short entries that say nothing about UNESCO status or war damage
+_IMPORTED_TRUST_TIERS = frozenset({"SOURCE_SYRIAN_ZONE", "SOURCE_PLEIADES"})
+# Questions about a place itself; the others ask for food, a room, a bus or a contact near it
+_ABOUT_A_PLACE_INTENTS = frozenset({
+    "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
+})
 _RECORD_KIND_ORDER = {"places": 0, "archaeological_sites": 1, "museums": 1, "faith_sites": 1, "souqs_and_khans": 1, "historic_hammams": 1}
 _MEAL_RANKING_LISTS = ("shawarma", "falafel", "kibbeh", "grill_kebab", "seafood", "foul_fatteh")
 
@@ -99,7 +112,18 @@ class RetrievedCandidate(BaseModel):
     unesco_year: Optional[int] = None
     score: float = 0.0
     matched_subject_tokens: List[str] = Field(default_factory=list)
+    aliases_ar: str = Field(default="", description="Other names of a `places` record, separated by `|`.")
+    trust_tier: str = Field(default="", description="`places.trust_tier`; empty for records of other tables.")
+    named_in_question: bool = Field(default=False, description="The question calls this verified record by one of its names.")
     extra: Dict[str, Any] = Field(default_factory=dict)
+
+    @property
+    def is_imported(self) -> bool:
+        return self.trust_tier in _IMPORTED_TRUST_TIERS
+
+    @property
+    def other_names(self) -> List[str]:
+        return self.aliases_ar.split("|") if self.trust_tier == VERIFIED_TRUST_TIER else []
 
 
 def match_tokens(text_blob: str, tokens: List[str]) -> List[str]:
@@ -158,6 +182,7 @@ def _search_catalog_fts(
     *,
     allowed_domains: Optional[tuple[str, ...]] = None,
     exclude_tables: tuple[str, ...] = (),
+    question: str = "",
     limit: int = 8,
 ) -> List[RetrievedCandidate]:
     """Cross-table FTS5 search over `catalog_index` + `catalog_fts` (all 20 curated tables)."""
@@ -179,7 +204,7 @@ def _search_catalog_fts(
         clauses.append(f"c.source_table NOT IN ({ph})")
         params.extend(exclude_tables)
     sql = f"""
-        SELECT c.*, p.aliases_ar, (-bm25(catalog_fts, 12.0, 6.0, 1.5)) AS bm25_score
+        SELECT c.*, p.aliases_ar, p.trust_tier, (-bm25(catalog_fts, 12.0, 6.0, 1.5)) AS bm25_score
         FROM catalog_fts
         JOIN catalog_index c ON c.id = catalog_fts.rowid
         LEFT JOIN places p ON c.source_table = 'places' AND p.slug = c.slug
@@ -226,9 +251,11 @@ def _search_catalog_fts(
                 unesco_year=r.get("unesco_year"),
                 score=round(score, 3),
                 matched_subject_tokens=matched,
+                aliases_ar=str(r.get("aliases_ar") or ""),
+                trust_tier=str(r.get("trust_tier") or ""),
             )
         )
-    out.sort(key=_relevance_order(frame))
+    out.sort(key=_relevance_order(frame, question or query_text))
     return out[:limit]
 
 
@@ -772,6 +799,22 @@ def _retrieve_ranked_food_places(
     ]
 
 
+def _description_for(name_ar: str, records: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The record that best describes a ranked place: a verified one of that name, then any of ours, then an import."""
+    wanted = normalize_arabic(name_ar, unify_teh_marbuta=True).split()
+    choices = []
+    for order, rec in enumerate(records):
+        words = normalize_arabic(str(rec["name_ar"]), unify_teh_marbuta=True).split()
+        if not set(wanted) <= set(words):
+            continue
+        tier = rec["trust_tier"]
+        same_name = tier == VERIFIED_TRUST_TIER and any(
+            own and list(key) == wanted for key, own in record_names(str(rec["name_ar"]), str(rec["aliases_ar"] or "").split("|"))
+        )
+        choices.append((not same_name, tier in _IMPORTED_TRUST_TIERS, len(words), order))
+    return records[min(choices)[3]] if choices else {}
+
+
 def _retrieve_governorate_overview(
     conn: sqlite3.Connection,
     governorate_id: str,
@@ -785,16 +828,18 @@ def _retrieve_governorate_overview(
         limit,
     )
     described = [
-        (set(normalize_arabic(str(p["name_ar"]), unify_teh_marbuta=True).split()), dict(p))
+        dict(p)
         for p in conn.execute(
-            "SELECT * FROM catalog_index WHERE governorate_id = ? AND domain_group IN ('heritage_landmark', 'faith') AND summary_ar != '' ORDER BY source_table != 'places', id;",
+            "SELECT c.*, p.aliases_ar, p.trust_tier FROM catalog_index c "
+            "LEFT JOIN places p ON c.source_table = 'places' AND p.slug = c.slug "
+            "WHERE c.governorate_id = ? AND c.domain_group IN ('heritage_landmark', 'faith') AND c.summary_ar != '' "
+            "ORDER BY c.source_table != 'places', c.id;",
             (governorate_id,),
         ).fetchall()
     ]
     out: List[RetrievedCandidate] = []
     for r in rows:
-        wanted = set(normalize_arabic(str(r["name_ar"]), unify_teh_marbuta=True).split())
-        place = min((d for d in described if wanted <= d[0]), key=lambda d: len(d[0]), default=(set(), {}))[1]
+        place = _description_for(str(r["name_ar"]), described)
         if not place and is_reference_only(governorate_id):
             # A bare score reads as a tip to go there
             continue
@@ -940,25 +985,96 @@ def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, fram
             frame.subject_tokens.append(tok)
 
 
-def _exact_name_rank(cand: RetrievedCandidate, frame: QueryFrame) -> tuple[int, int]:
-    """Lower is closer to the name asked for: most words of it matched, then fewest other words around it."""
+def _retrieve_named_places(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """Verified `places` records that the question calls by name, so that search ranking cannot lose them."""
+    slugs: List[str] = []
+    for text in (turn.clean_text, *frame.canonical_names):
+        slugs.extend(s for s in match_verified_places(conn, text) if s not in slugs)
+    out: List[RetrievedCandidate] = []
+    for slug in slugs[:4]:
+        r = dict(conn.execute("SELECT * FROM places WHERE slug = ?;", (slug,)).fetchone())
+        if frame.governorate_ids and r["governorate_id"] not in frame.governorate_ids:
+            continue
+        blob = f"{r['name_ar']} {r['name_en']} {r['aliases_ar'] or ''} {r['summary_ar']}"
+        out.append(
+            RetrievedCandidate(
+                source_table="places",
+                slug=slug,
+                name_ar=str(r["name_ar"] or ""),
+                name_en=str(r["name_en"] or ""),
+                governorate_id=str(r["governorate_id"] or ""),
+                category=str(r["category"] or ""),
+                summary_ar=str(r["summary_ar"] or ""),
+                summary_en=str(r["summary_en"] or ""),
+                lat=r["lat"],
+                lon=r["lon"],
+                unesco_status=str(r["unesco_status"] or "none"),
+                unesco_year=r["unesco_year"],
+                score=30.0,
+                matched_subject_tokens=match_tokens(blob, frame.subject_tokens),
+                aliases_ar=str(r["aliases_ar"] or ""),
+                trust_tier=str(r["trust_tier"] or ""),
+                named_in_question=True,
+            )
+        )
+    return out
+
+
+def _name_in(cand: RetrievedCandidate, texts: List[str]) -> tuple[int, bool]:
+    """Words of the longest name of this record that one of the texts contains, and whether it is its own name."""
+    names = record_names(cand.name_ar, cand.other_names)
+    return max(((len(key), own) for key, own in names if any(find_name(key, t) for t in texts)), default=(0, False))
+
+
+def _named_first(
+    named: List[RetrievedCandidate], others: List[RetrievedCandidate], frame: QueryFrame, query_text: str
+) -> List[RetrievedCandidate]:
+    """Put the named places first, after any record that is closer to the question.
+
+    "متحف أفاميا" and "نجارة النواعير" ask for the museum and the craft, not for the site they also name.
+    """
+    if not named:
+        return others
+    asked = [query_text, *frame.canonical_names]
+    # Two letters are an article ("el", "al"), not a word of a name
+    asked_words = [w for w in match_tokens(query_text, frame.subject_tokens) if len(w) >= 3]
+
+    def words_in_name(c: RetrievedCandidate) -> int:
+        return len(match_tokens(" ".join([c.name_ar, c.name_en, *c.other_names]), asked_words))
+
+    best_name = max(_name_in(c, asked) for c in named)
+    most_words = max(map(words_in_name, named))
+    closer = [
+        c for c in others
+        if _name_in(c, asked) > best_name or (words_in_name(c) > most_words and not c.is_imported)
+    ]
+    return _dedup_candidates([*closer, *named, *(c for c in others if c not in closer)])
+
+
+def _name_rank(cand: RetrievedCandidate, frame: QueryFrame, query_text: str) -> tuple[int, int, int, int]:
+    """Lower is closer to the name asked for.
+
+    In order: the longest name found; a record's own name, then an alias, then a name that only contains it
+    ("مسجد كذا في بصرى" for "بصرى"); our own records before imported ones; the fewest other words around it.
+    """
+    length, is_own = _name_in(cand, [query_text, *frame.canonical_names])
+    ranks = [(-length, 0 if is_own else 1, int(cand.is_imported), 0)] if length else []
     words = normalize_arabic(cand.name_ar, unify_teh_marbuta=True).split()
-    name = " ".join(words)
-    ranks = []
+    name_text = " ".join(words)
     for canonical in frame.canonical_names:
         wanted = normalize_arabic(canonical, unify_teh_marbuta=True).split()
-        if all(w in name for w in wanted):
-            ranks.append((-len(wanted), max(0, len(words) - len(wanted))))
+        if all(w in name_text for w in wanted):
+            ranks.append((-len(wanted), 2, int(cand.is_imported), max(0, len(words) - len(wanted))))
     return min(ranks, default=_NO_NAME_MATCH)
 
 
-def _relevance_order(frame: QueryFrame):
+def _relevance_order(frame: QueryFrame, query_text: str):
     """Sort key: the exact name asked for (sights before other records), then matched words, then score."""
 
     def key(c: RetrievedCandidate) -> tuple[Any, ...]:
-        name_rank = _exact_name_rank(c, frame)
+        name_rank = _name_rank(c, frame, query_text)
         kind = _RECORD_KIND_ORDER.get(c.source_table, 2) if name_rank != _NO_NAME_MATCH else 0
-        return (name_rank, kind, -len(c.matched_subject_tokens), -c.score, c.slug)
+        return (name_rank, kind, -len(c.matched_subject_tokens), c.is_imported, -c.score, c.slug)
 
     return key
 
@@ -1005,12 +1121,14 @@ def _retrieve_by_intent(
         if explained is not None:
             return explained
         _apply_dictionary_names(conn, turn, frame)
+        named = _retrieve_named_places(conn, turn, frame) if intent in _ABOUT_A_PLACE_INTENTS else []
 
         if (
             frame.entity_resolution_type == "LOCATION_OVERVIEW"
             and len(frame.governorate_ids) == 1
             and not frame.neighborhoods
             and not frame.canonical_names
+            and not named
         ):
             overview = _retrieve_governorate_overview(conn, frame.governorate_ids[0], limit=limit)
             if overview:
@@ -1024,10 +1142,11 @@ def _retrieve_by_intent(
                 frame.named_entity_candidate,
                 frame,
                 exclude_tables=exclude,
+                question=turn.clean_text,
                 limit=limit,
             )
             if named_hits:
-                deduped = _dedup_candidates(named_hits)
+                deduped = _named_first(named, _dedup_candidates(named_hits), frame, turn.clean_text)
                 return _attach_crowd_hints(conn, _attach_directions_if_asked(conn, turn, deduped), max_items=3)
 
         if intent == "stays":
@@ -1169,7 +1288,7 @@ def _retrieve_by_intent(
         if intent == "religious_heritage":
             faith_hits = _retrieve_faith_sites(conn, frame, limit=limit)
             if faith_hits:
-                return faith_hits
+                return _named_first(named, faith_hits, frame, turn.clean_text)
 
         if intent == "dining_discovery":
             # 0. Evidence-based V2.3 ranked food places
@@ -1209,9 +1328,12 @@ def _retrieve_by_intent(
             return candidates[:limit]
 
         if intent == "outdoor_activity":
+            if named and not frame.governorate_ids:
+                # Walks near the place asked about, not anywhere in the country
+                frame.governorate_ids = [named[0].governorate_id]
             v2_outdoor = _retrieve_outdoor_v2(conn, frame, limit=limit)
             if v2_outdoor:
-                return v2_outdoor
+                return _named_first(named, v2_outdoor, frame, turn.clean_text)[:limit]
             gov = frame.governorate_ids[0] if frame.governorate_ids else None
             for ini in db.find_initiatives(activity_type=turn.clean_text, governorate=gov, limit=3):
                 candidates.append(
@@ -1278,6 +1400,8 @@ def _retrieve_by_intent(
                     unesco_year=p.get("unesco_year"),
                     score=round(float(p.get("score", 0.0)), 3),
                     matched_subject_tokens=matched,
+                    aliases_ar=str(p.get("aliases_ar") or ""),
+                    trust_tier=str(p.get("trust_tier") or ""),
                 )
             )
         # Batch P3a: Query historic_hammams table directly when user asks about hammams/bathhouses
@@ -1385,13 +1509,13 @@ def _retrieve_by_intent(
                     )
             except sqlite3.OperationalError:
                 pass
-        candidates.sort(key=_relevance_order(frame))
+        candidates.sort(key=_relevance_order(frame, turn.clean_text))
         # Merge cross-table catalog_fts hits so any entity in any of the 20 curated tables is discoverable!
         existing_keys = {(c.source_table, c.slug) for c in candidates}
         for fc in _search_catalog_fts(conn, turn.clean_text, frame, limit=limit):
             if (fc.source_table, fc.slug) not in existing_keys:
                 candidates.append(fc)
                 existing_keys.add((fc.source_table, fc.slug))
-        candidates.sort(key=_relevance_order(frame))
-        deduped = _dedup_candidates(candidates)
+        candidates.sort(key=_relevance_order(frame, turn.clean_text))
+        deduped = _named_first(named, _dedup_candidates(candidates), frame, turn.clean_text)
         return _attach_crowd_hints(conn, _attach_directions_if_asked(conn, turn, deduped[:limit]), max_items=3)

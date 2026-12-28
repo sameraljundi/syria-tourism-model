@@ -12,7 +12,8 @@ import json
 import re
 import sqlite3
 from functools import lru_cache
-from typing import Dict, List, NamedTuple, Optional, Tuple
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterable, Iterator, List, NamedTuple, Optional, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
 from core.nlu.lexicons import GENERIC_SUBJECT_STOPWORDS, NAMED_VENUE_HEADS
@@ -22,7 +23,9 @@ _NAME_CATEGORIES = (
     "arabizi", "stt_orthographic", "neighborhood_nickname", "homonym_trap", "food_dish", "activity_craft",
 )
 _MAX_VARIANT_WORDS = 6
+VERIFIED_TRUST_TIER = "T1_OFFICIAL_VERIFIED"  # Only here does `places.aliases_ar` list other names of the place
 _LANGUAGE_TAG_RE = re.compile(r"\s*\((?:fr|tr|en|de|es)\)\s*$")
+_BRACKETS_RE = re.compile(r"\([^)]*\)")
 _WORD_SPLIT_RE = re.compile(r"[^0-9a-z\u00c0-\u024f\u0621-\u064a]+")
 _MEANING_QUESTION_RE = re.compile(
     r"(?:^| )(?:شو|ايش|وش|اش|ما|ماذا) (?:يعني|بيعني|بتعني|تعني|معني|معنا|معنات|قصدهم)(?: ب| كلمه| عباره)?(?= )"
@@ -94,37 +97,94 @@ def _name_index(db_file: str, _mtime: float) -> Dict[Tuple[str, ...], List[Lexic
     return index
 
 
-def _index_for(conn: sqlite3.Connection) -> Dict[Tuple[str, ...], List[LexiconMatch]]:
-    from pathlib import Path
-
+def _index_for(conn: sqlite3.Connection, build: Callable[[str, float], Dict[Tuple[str, ...], List[Any]]]) -> Dict[Tuple[str, ...], List[Any]]:
+    """The name index that `build` makes, kept in memory until the database file changes."""
     db_file = str(conn.execute("PRAGMA database_list;").fetchone()[2])
     try:
-        return _name_index(db_file, Path(db_file).stat().st_mtime)
+        return build(db_file, Path(db_file).stat().st_mtime)
     except (OSError, sqlite3.OperationalError):
         return {}
 
 
-def match_place_and_dish_names(conn: sqlite3.Connection, text: str) -> List[LexiconMatch]:
-    """Return the longest dictionary names in `text`, one canonical name per matched stretch of words."""
-    index = _index_for(conn)
+def _longest_names(index: Dict[Tuple[str, ...], List[Any]], text: str) -> Iterator[List[Any]]:
+    """Entries of the names in `text`, longest names first; each word of the text belongs to one name only."""
     words = _words(text)
     bare = [normalize_arabic(strip_proclitic_token(w), unify_teh_marbuta=True) for w in words]
     used = [False] * len(words)
-    out: List[LexiconMatch] = []
-    for size in range(min(_MAX_VARIANT_WORDS, len(words)), 0, -1):
+    longest = max(map(len, index), default=0)
+    for size in range(min(longest, len(words)), 0, -1):
         for start in range(len(words) - size + 1):
             if any(used[start : start + size]):
                 continue
             span = tuple(words[start : start + size])
             entries = index.get(span) or index.get((bare[start], *span[1:]))
-            if not entries:
-                continue
-            used[start : start + size] = [True] * size
-            if len({e.canonical_ar for e in entries}) > 1 and size == 1:
-                entries = [e for e in entries if _variant_key(e.canonical_ar) == e.matched_words] or entries[:1]
-            seen = {m.canonical_ar for m in out}
-            out.extend({e.canonical_ar: e for e in reversed(entries[:2]) if e.canonical_ar not in seen}.values())
+            if entries:
+                used[start : start + size] = [True] * size
+                yield entries
+
+
+def match_place_and_dish_names(conn: sqlite3.Connection, text: str) -> List[LexiconMatch]:
+    """Return the longest dictionary names in `text`, one canonical name per matched stretch of words."""
+    out: List[LexiconMatch] = []
+    for entries in _longest_names(_index_for(conn, _name_index), text):
+        if len({e.canonical_ar for e in entries}) > 1 and len(entries[0].matched_words) == 1:
+            entries = [e for e in entries if _variant_key(e.canonical_ar) == e.matched_words] or entries[:1]
+        seen = {m.canonical_ar for m in out}
+        out.extend({e.canonical_ar: e for e in reversed(entries[:2]) if e.canonical_ar not in seen}.values())
     return out
+
+
+@lru_cache(maxsize=4)
+def _verified_place_index(db_file: str, _mtime: float) -> Dict[Tuple[str, ...], List[str]]:
+    index: Dict[Tuple[str, ...], List[str]] = {}
+    with sqlite3.connect(db_file) as conn:
+        rows = conn.execute(
+            "SELECT slug, name_ar, aliases_ar FROM places WHERE trust_tier = ? AND category != 'governorate_hub' ORDER BY id;",
+            (VERIFIED_TRUST_TIER,),
+        ).fetchall()
+    names = [(slug, *found) for slug, name_ar, aliases_ar in rows for found in record_names(name_ar, (aliases_ar or "").split("|"))]
+    # A record that owns the name comes before one that only lists it ("قصر الحير الغربي")
+    for slug, key, _ in sorted(names, key=lambda n: not n[2]):
+        if slug not in index.setdefault(key, []):
+            index[key].append(slug)
+    return index
+
+
+def match_verified_places(conn: sqlite3.Connection, text: str) -> List[str]:
+    """Slugs of the verified `places` records that `text` calls by their name or one of their listed aliases."""
+    found = (entries[0] for entries in _longest_names(_index_for(conn, _verified_place_index), text))
+    return list(dict.fromkeys(found))
+
+
+def record_names(name_ar: str, aliases: Iterable[str] = ()) -> List[Tuple[Tuple[str, ...], bool]]:
+    """The word sequences that name a record, and whether each is the record's own name.
+
+    Own names are `name_ar`, with and without the part in brackets, and aliases made of its words ("تدمر" for
+    "موقع تدمر الأثري"). Other aliases can be places of their own ("سوق البزورية" on the record of a khan there).
+    A single short or generic word ("آثار", "الجامع") is not a name on its own.
+    """
+    keys = {_variant_key(name_ar): True, _variant_key(_BRACKETS_RE.sub(" ", name_ar)): True}
+    own_words = {w.removeprefix("ال") for w in _words(name_ar)}
+    for alias in aliases:
+        key = _variant_key(alias)
+        keys.setdefault(key, {w.removeprefix("ال") for w in key} <= own_words)
+    return [
+        (k, is_own) for k, is_own in keys.items()
+        if k and k not in _GOVERNORATE_KEYS
+        and not (len(k) == 1 and (len(k[0]) < 4 or k[0] in _GENERIC_WORDS))
+    ]
+
+
+def find_name(key: Tuple[str, ...], text: str) -> bool:
+    """True when `text` contains the words of `key` in order. The first may carry a prefix ("بتدمر")."""
+    words = _words(text)
+    for start in range(len(words) - len(key) + 1):
+        if tuple(words[start + 1 : start + len(key)]) != key[1:]:
+            continue
+        first = words[start]
+        if key[0] in (first, normalize_arabic(strip_proclitic_token(first), unify_teh_marbuta=True)):
+            return True
+    return False
 
 
 def explain_word(conn: sqlite3.Connection, text: str, limit: int = 2) -> Optional[List[WordMeaning]]:

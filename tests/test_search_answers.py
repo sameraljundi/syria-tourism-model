@@ -7,6 +7,7 @@ import sqlite3
 import pytest
 
 from core.governorates import GOVERNORATE_NAMES
+from core.retrieval.lexicon import record_names
 from search_geo.sqlite_builder import DEFAULT_DB_PATH
 from web.chat_service import SyriaChatService
 
@@ -114,3 +115,59 @@ def test_unknown_restaurant_is_not_replaced_by_another_place(service: SyriaChatS
     out = service.reply("وين صاير مطعم القمر الأزرق بحلب؟", dialect="damascene")
     assert out["crag_verdict"] == "UNKNOWN_NAMED_ENTITY"
     assert out["sources"] == []
+
+
+# --- The best record for a named place comes first ---
+
+IMPORTED_TIERS = ("SOURCE_SYRIAN_ZONE", "SOURCE_PLEIADES")
+
+
+@pytest.mark.parametrize("question", ["شو في بتدمر؟", "تدمر", "آثار تدمر", "وين قوس النصر بتدمر؟", "is Palmyra open?"])
+def test_palmyra_answer_says_which_monuments_were_destroyed(service: SyriaChatService, question: str) -> None:
+    out = service.reply(question, dialect="damascene")
+    slugs = [s["slug"] for s in out["sources"]]
+    assert slugs[0] == "site_of_palmyra"
+    assert "sz_mishwar_48" not in slugs, "the short import lists the destroyed arch as a sight"
+    assert "دُمّر قوس النصر ومعبدا بل وبعلشمين عام 2015" in out["reply"]
+
+
+def test_list_of_a_governorate_describes_places_with_verified_records(service: SyriaChatService) -> None:
+    reply = service.reply("شو في بحمص؟", dialect="damascene")["reply"]
+    assert "تدمر — حمص (يونسكو: مسجل رسمياً 1980)" in reply
+    assert "دُمّر قوس النصر" in reply
+
+
+def test_a_verified_place_is_never_lost_behind_an_import(service: SyriaChatService) -> None:
+    conn = sqlite3.connect(DEFAULT_DB_PATH)
+    try:
+        verified = conn.execute(
+            "SELECT slug, name_ar, aliases_ar FROM places "
+            "WHERE trust_tier = 'T1_OFFICIAL_VERIFIED' AND category != 'governorate_hub'"
+        ).fetchall()
+        imported = {r[0] for r in conn.execute("SELECT slug FROM places WHERE trust_tier IN (?, ?)", IMPORTED_TIERS)}
+    finally:
+        conn.close()
+    behind_import = []
+    for _slug, name_ar, aliases_ar in verified:
+        own_names = [" ".join(key) for key, is_own in record_names(name_ar, aliases_ar.split("|")) if is_own]
+        for name in {min(own_names, key=len), max(own_names, key=len)}:
+            sources = service.reply(f"شو بتعرف عن {name}؟", dialect="damascene")["sources"]
+            if sources and sources[0]["slug"] in imported:
+                behind_import.append((name, sources[0]["slug"]))
+    assert len(verified) > 60
+    assert behind_import == []
+
+
+@pytest.mark.parametrize(
+    ("question", "slug"),
+    [
+        ("متحف أفاميا", "mus-ham-003"),  # the museum, not the site it is named after
+        ("المسجد العمري في بصرى", "al_omari_mosque_bosra"),
+        ("قصر الحير الغربي", "qasr_al_heir_al_gharbi"),  # also listed as an alias of the eastern palace
+        ("بصرى", "ancient_city_of_bosra"),
+        ("شو بتعرف عن أوغاريت؟", "ugarit_ras_shamra"),
+        ("بحيرة الفرات", "qalat_jabar_lake_euphrates"),  # used to answer with a walk in Damascus
+    ],
+)
+def test_the_place_named_in_the_question_comes_first(service: SyriaChatService, question: str, slug: str) -> None:
+    assert service.reply(question, dialect="damascene")["sources"][0]["slug"] == slug

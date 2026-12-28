@@ -626,6 +626,7 @@ CURATED_PLACES: List[Dict[str, Any]] = [
     # ==================== 4. HOMS (حمص) ====================
     {
         "slug": "site_of_palmyra",
+        # Destroyed monuments: UN News 2016/04/527842, whc.unesco.org/en/soc/4659, Pleiades 628331928
         "governorate_id": "homs",
         "city_ar": "تدمر، بادية حمص",
         "category": "unesco_heritage",
@@ -639,8 +640,8 @@ CURATED_PLACES: List[Dict[str, Any]] = [
         "aliases_ar": "تدمر | مملكة زنوبيا | معبد بل | شارع الأعمدة بتدمر | قوس النصر بتدمر",
         "lat": 34.5513,
         "lon": 38.2672,
-        "summary_ar": "واحة ومملكة أثرية كبرى في البادية السورية ضمن محافظة حمص (تختلف كليًا عن البتراء النبطية في الأردن)، أُدرجت رسميًا في اليونسكو عام 1980 واشتهرت بالملكة زنوبيا ومعبد بل والشارع المعمد والمدافن البرجية؛ تعرضت أجزاء بارزة من معالمها لأضرار جسيمة خلال النزاع وتتواصل جهود التوثيق والترميم.",
-        "summary_en": "Oasis caravan kingdom of Queen Zenobia in the Syrian Desert within Homs Governorate (distinct from Petra in Jordan), officially inscribed by UNESCO in 1980; suffered severe conflict damage with ongoing restoration.",
+        "summary_ar": "واحة ومملكة أثرية كبرى في البادية السورية ضمن محافظة حمص (تختلف كليًا عن البتراء النبطية في الأردن)، أُدرجت رسميًا في اليونسكو عام 1980 واشتهرت بالملكة زنوبيا والشارع المعمد والمدافن البرجية؛ دُمّر قوس النصر ومعبدا بل وبعلشمين عام 2015 خلال النزاع، وتعرضت أجزاء أخرى من الموقع لأضرار جسيمة، وتتواصل جهود التوثيق والترميم.",
+        "summary_en": "Oasis caravan kingdom of Queen Zenobia in the Syrian Desert within Homs Governorate (distinct from Petra in Jordan), officially inscribed by UNESCO in 1980. The triumphal arch and the temples of Bel and Baalshamin were destroyed in 2015, and other parts suffered severe conflict damage; restoration is ongoing.",
         "access_notes_ar": "تقع شرق مدينة حمص بنحو 155 كم في البادية السورية؛ يُنصح بالتنسيق والانطلاق نهارًا.",
     },
     {
