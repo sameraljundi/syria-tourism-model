@@ -5,6 +5,7 @@ from core.context_compiler.compiler import (
     compile_evidence_pack,
     render_deterministic_answer,
     render_sources_prompt,
+    visit_note_lines,
 )
 
 __all__ = [
@@ -12,4 +13,5 @@ __all__ = [
     "compile_evidence_pack",
     "render_deterministic_answer",
     "render_sources_prompt",
+    "visit_note_lines",
 ]
