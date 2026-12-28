@@ -19,7 +19,8 @@ from search_geo.arabic_normalizer import (
     normalize_query,
     strip_proclitic_token,
 )
-from search_geo.sqlite_builder import DEFAULT_DB_PATH
+
+DEFAULT_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "offline_pack" / "syria_tourism_offline.sqlite"
 
 EARTH_RADIUS_KM = 6371.0088
 

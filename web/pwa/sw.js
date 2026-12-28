@@ -1,5 +1,6 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-9-shell";
-const API_CACHE = "syria-tourism-pwa-v2-9-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-10-shell";
+const API_CACHE = "syria-tourism-pwa-v2-10-api";
+const PYTHON_CACHE = "syria-tourism-python"; // Filled by phone_engine.js; kept across app updates
 
 const APP_SHELL = [
   "/",
@@ -11,12 +12,21 @@ const APP_SHELL = [
   "/api/safety/rules",
   "/static/offline_sqlite.js",
   "/static/offline_map.js",
+  "/static/phone_engine.js",
+  "/static/phone_engine_core.js",
+  "/static/phone_engine_worker.js",
   "/static/vendor/maplibre-gl.css",
   "/static/vendor/maplibre-gl.js",
   "/static/vendor/pmtiles.js",
   "/static/vendor/sql-wasm.js",
   "/static/vendor/sql-wasm.wasm"
 ];
+
+/* The server marks its files "Vary: Origin", and browsers send Origin for app.js but not when the shell is stored.
+   Without ignoreVary the stored app.js is not found, and the page opens dead when there is no connection. */
+function fromCache(request) {
+  return caches.match(request, { ignoreVary: true });
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -30,7 +40,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== API_CACHE)
+          .filter((k) => k !== CACHE_NAME && k !== API_CACHE && k !== PYTHON_CACHE)
           .map((k) => caches.delete(k))
       )
     )
@@ -60,8 +70,14 @@ self.addEventListener("fetch", (event) => {
       }
       return response;
     });
-    event.respondWith(caches.match(request).then((cached) => cached || refreshed));
+    event.respondWith(fromCache(request).then((cached) => cached || refreshed));
     event.waitUntil(refreshed.catch(() => {}));
+    return;
+  }
+
+  // The page stores these itself: the Python runtime in its own cache, the packs in IndexedDB
+  if (url.pathname.startsWith("/static/vendor/python/") || url.pathname.startsWith("/api/pack/phone-engine")) {
+    event.respondWith(fromCache(request).then((cached) => cached || fetch(request)));
     return;
   }
 
@@ -76,14 +92,14 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => fromCache(request))
     );
     return;
   }
 
   // Cache-first for app shell & static assets
   event.respondWith(
-    caches.match(request).then((cached) => {
+    fromCache(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
         if (response.status === 200) {

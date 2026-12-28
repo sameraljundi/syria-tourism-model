@@ -24,10 +24,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from search_geo.arabic_normalizer import normalize_for_fts
+from search_geo.query_engine import DEFAULT_DB_PATH
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REGISTRY_PATH = REPO_ROOT / "data" / "registry" / "syria_entities.json"
-DEFAULT_DB_PATH = REPO_ROOT / "data" / "offline_pack" / "syria_tourism_offline.sqlite"
 
 # Regex guard to enforce ZERO private phone numbers or fake live USD/SYP prices in stays_guide & initiatives
 _FORBIDDEN_PRIVATE_PHONE_RE = re.compile(r"(?:\+963|00963|09\d|011\d)\s*[\d\s\-]{5,}")

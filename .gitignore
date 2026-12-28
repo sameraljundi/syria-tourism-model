@@ -19,3 +19,6 @@ data/content/staging/*
 outputs/gguf_build/
 audio/models/*.onnx
 audio/models/*.onnx.json
+
+# Python runtime for the phone page (15 MB, downloaded by scripts/fetch_phone_python.py)
+web/pwa/vendor/python/

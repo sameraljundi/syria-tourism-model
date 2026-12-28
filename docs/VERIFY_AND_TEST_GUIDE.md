@@ -58,8 +58,9 @@ node --check web/pwa/app.js web/pwa/offline_sqlite.js web/pwa/offline_map.js web
 
 ## 3. Try the Offline-First PWA & Airplane Mode
 
-Start the backend:
+Download Python for the phone page once (about 15 MB, Docker does it by itself), then start the backend:
 ```zsh
+.venv/bin/python scripts/fetch_phone_python.py
 .venv/bin/python -m uvicorn web.api:app --host 127.0.0.1 --port 8765
 ```
 
@@ -67,7 +68,7 @@ Open **`http://127.0.0.1:8765/`** in Chrome (press `Cmd+Option+I` → Device Too
 
 | Step | What to Do | What to Expect |
 |---|---|---|
-| **Sync offline** | Click **«تحميل أوفلاين»** in the top bar | Status pill changes to **`Offline: ... (sqlite_wasm)`**; IndexedDB stores `city_transit`, `map_geojson`, and `syria_sqlite` |
+| **Sync offline** | Click **«تحميل أوفلاين»** in the top bar | Status pill changes to **«دون إنترنت: أجوبة كاملة»**; IndexedDB stores `city_transit`, `map_geojson`, `syria_sqlite` and `phone_engine`. Then stop the backend, reload, and ask «شو في بتدمر؟»: the answer is the server's own, made on the device |
 | **AI Guide tab** | Ask *"هل معلولا على لائحة اليونسكو الدائمة؟"* or *"شو رقم لبيك؟"* | Instant grounded reply in the chosen dialect (`شامي/حلبي/ساحلي/...`), zero `<sources>` tag leaks; `011137` + `+963934137137` |
 | **Explore & Map** | Check map, `#searchGov` dropdown, and story cards | **Live MapLibre GL map** rendered from local `syria.pmtiles` (zero external CDN), all **14 governorates**, **5 WebP thumbnails** visible |
 | **Walking Tours** | Open **«جولات مشي»** | **9 validated tours** (Old Damascus, Aleppo, Hama, Tartus, Latakia/Jableh, Bosra/Qanawat, Homs/Krak) with AR/EN audio scripts |

@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
-from core.context_compiler.traveler_text import safety_note, traveler_text, visit_note
+from core.context_compiler.traveler_text import safety_note, site_danger_note, traveler_text, visit_note
 from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
@@ -166,9 +166,9 @@ def render_sources_prompt(pack: EvidencePack) -> str:
 
 
 def _before_you_go(rec: RetrievedCandidate, *, is_en: bool = False) -> str:
-    """Closed, damaged or restricted, and the dangers of a walk. Empty when nothing is recorded."""
+    """Closed, damaged or restricted, and the dangers of the site or walk. Empty when nothing is recorded."""
     access = visit_note(rec.access_status)[1 if is_en else 0]
-    danger = safety_note(rec.safety_advisory, is_en=is_en)
+    danger = safety_note(rec.safety_advisory, is_en=is_en) or site_danger_note(rec.site_advisory, is_en=is_en)
     return " ".join(x for x in (f"**{access}.**" if access else "", f"⚠️ {danger.rstrip('.')}." if danger else "") if x)
 
 

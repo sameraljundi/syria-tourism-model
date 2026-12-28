@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import re
 import sqlite3
-from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
@@ -26,6 +25,7 @@ from core.retrieval.lexicon import (
     match_verified_places,
     record_names,
 )
+from core.retrieval.visit_facts import add_visit_facts
 from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from search_geo.arabic_normalizer import normalize_arabic, normalize_query
@@ -91,11 +91,6 @@ _ABOUT_A_PLACE_INTENTS = frozenset({
     "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
 })
 _RECORD_KIND_ORDER = {"places": 0, "archaeological_sites": 1, "museums": 1, "faith_sites": 1, "souqs_and_khans": 1, "historic_hammams": 1}
-_ACCESS_STATUS_COLUMN = "conservation_access_status"
-_VISIT_FACT_COLUMN = {
-    **dict.fromkeys(("museums", "archaeological_sites", "faith_sites", "historic_hammams", "souqs_and_khans"), _ACCESS_STATUS_COLUMN),
-    **dict.fromkeys(("nature_trails", "activities"), "safety_advisory"),
-}
 _DIFFICULTY_AR = {"easy": "سهل", "moderate": "متوسط", "challenging": "صعب", "all_levels": "لكل المستويات"}
 _MEAL_RANKING_LISTS = ("shawarma", "falafel", "kibbeh", "grill_kebab", "seafood", "foul_fatteh")
 
@@ -123,6 +118,7 @@ class RetrievedCandidate(BaseModel):
     trust_tier: str = Field(default="", description="`places.trust_tier`; empty for records of other tables.")
     access_status: str = Field(default="", description="Closed, damaged, restricted... as recorded for the place; empty if unknown.")
     safety_advisory: str = Field(default="", description="Dangers of a walk or activity, in English as recorded.")
+    site_advisory: str = Field(default="", description="Dangers of an archaeological site, in English as recorded.")
     described_by: tuple[str, str] = Field(default=("", ""), description="Table and slug of the record a ranked place takes its text from.")
     named_in_question: bool = Field(default=False, description="The question calls this verified record by one of its names.")
     extra: Dict[str, Any] = Field(default_factory=dict)
@@ -511,7 +507,6 @@ def _retrieve_faith_sites(
         if r.get("unesco_status") == "inscribed":
             score += 2.0
         etiquette = f" — آداب الزيارة: {r['etiquette_ar']}" if r.get("etiquette_ar") else ""
-        access = f" [الحالة: {r['conservation_access_status']}]" if r.get("conservation_access_status") else ""
         scored.append(
             RetrievedCandidate(
                 source_table="faith_sites",
@@ -520,7 +515,7 @@ def _retrieve_faith_sites(
                 name_en=str(r.get("name_en", "")),
                 governorate_id=str(r.get("governorate_id", "")),
                 category=f"faith_{r.get('faith_tradition','')}",
-                summary_ar=f"{r.get('summary_ar','')}{access}{etiquette}",
+                summary_ar=f"{r.get('summary_ar','')}{etiquette}",
                 summary_en=str(r.get("summary_en", "")),
                 lat=r.get("lat"),
                 lon=r.get("lon"),
@@ -1099,29 +1094,11 @@ def retrieve_for_frame(
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
     candidates = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
-    _add_visit_facts(candidates, db_path)
+    add_visit_facts(candidates, db_path)
     for cand in candidates:
         cand.governorate_label = governorate_name(cand.governorate_id, is_en=True)
         cand.governorate_label_ar = governorate_name(cand.governorate_id)
     return candidates
-
-
-def _add_visit_facts(candidates: List[RetrievedCandidate], db_path: Path | str) -> None:
-    """Read what a traveler must know before going: closed, damaged or restricted places, dangers of a walk."""
-    records = [(c, *(c.described_by if c.described_by[0] else (c.source_table, c.slug))) for c in candidates]
-    records = [r for r in records if r[1] in _VISIT_FACT_COLUMN]
-    if not records:
-        return
-    with closing(sqlite3.connect(db_path)) as conn:
-        for cand, table, slug in records:
-            column = _VISIT_FACT_COLUMN[table]
-            row = conn.execute(f"SELECT {column} FROM {table} WHERE slug = ?;", (slug,)).fetchone()
-            if not row or not row[0]:
-                continue
-            if column == _ACCESS_STATUS_COLUMN:
-                cand.access_status = str(row[0])
-            else:
-                cand.safety_advisory = str(row[0])
 
 
 def _retrieve_by_intent(
