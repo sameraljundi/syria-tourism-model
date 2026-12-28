@@ -51,6 +51,8 @@ class EvidencePack(BaseModel):
     district_note_ar: str = ""
     district_note_en: str = ""
     reason: str = ""
+    # True when the reply must be the built-in text, because a model would only distort it
+    fixed_text_only: bool = False
 
 
 def _to_ui_source(cand: RetrievedCandidate) -> Dict[str, Any]:
@@ -67,12 +69,12 @@ def _to_ui_source(cand: RetrievedCandidate) -> Dict[str, Any]:
     }
 
 
-def _only_names_a_place(frame: QueryFrame, records: List[RetrievedCandidate]) -> bool:
-    """True when the whole message is the name of a place that was found ("خان الوزير", "qal3et 7alab")."""
-    words = frame.subject_tokens
+def _only_names_a_place(words: List[str], frame: QueryFrame, records: List[RetrievedCandidate]) -> bool:
+    """True when the traveler's words are just the name of a place that was found ("خان الوزير", "qal3et 7alab")."""
     if any(len(match_tokens(f"{r.name_ar} {r.name_en}", words)) == len(words) for r in records):
         return True
-    return bool(records) and any(len(words) <= len(name.split()) + 1 for name in frame.canonical_names)
+    words = [w for w in words if w not in ("el", "al", "il")]
+    return bool(records) and any(len(words) <= len(name.split()) for name in frame.canonical_names)
 
 
 def compile_evidence_pack(
@@ -83,6 +85,7 @@ def compile_evidence_pack(
     limit: int = 6,
 ) -> EvidencePack:
     """Run retrieval + CRAG gate and compile one canonical `EvidencePack`."""
+    asked_words = list(frame.subject_tokens)  # retrieval adds dictionary names to the frame
     candidates = retrieve_for_frame(turn, frame, db_path=db_path, limit=limit)
     decision: CRAGDecision = evaluate_evidence(frame, candidates)
 
@@ -108,7 +111,12 @@ def compile_evidence_pack(
         advisories = advisories_for([*frame.governorate_ids, *(c.governorate_id for c in decision.accepted_candidates)])
 
     # An emergency in words the rules do not know ends up here, so the numbers go with the answer
-    if not frame.topic_recognised and not _only_names_a_place(frame, decision.accepted_candidates):
+    is_word_meaning = decision.reason == "dictionary_meaning"
+    if (
+        not frame.topic_recognised
+        and not is_word_meaning
+        and not _only_names_a_place(asked_words, frame, decision.accepted_candidates)
+    ):
         advisories.append(EMERGENCY_NUMBERS)
 
     return EvidencePack(
@@ -124,6 +132,7 @@ def compile_evidence_pack(
         district_note_ar=district_ar,
         district_note_en=district_en,
         reason=decision.reason,
+        fixed_text_only=is_word_meaning or any(a.reference_only for a in advisories),
     )
 
 

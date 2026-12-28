@@ -1,9 +1,10 @@
 {
  "version": 1,
- "about": "Travel warnings shown with every answer about these governorates, by the server (core/safety/areas.py) and by the offline phone page (web/pwa/safety.js). 'before' warnings open the reply, 'after' warnings close it. The phone page also shows them when the question contains one of the 'mentions' (normalized spelling, no hamza, ta marbuta as ha); the server uses its own place detection.",
+ "about": "Travel warnings shown with every answer about these governorates, by the server (core/safety/areas.py) and by the offline phone page (web/pwa/safety.js). 'before' warnings open the reply, 'after' warnings close it. The phone page also shows them when the question contains one of the 'mentions' (normalized spelling, no hamza, ta marbuta as ha); the server uses its own place detection. 'reference_only' areas are answered from fixed text, never by the model.",
  "advisories": [
   {
    "id": "quneitra_reference_only",
+   "reference_only": true,
    "governorates": ["quneitra"],
    "mentions": ["قنيطره", "جولان", "quneitra", "golan"],
    "position": "before",
@@ -12,6 +13,7 @@
   },
   {
    "id": "as_suwayda_reference_only",
+   "reference_only": true,
    "governorates": ["as_suwayda"],
    "mentions": ["سويدا", "شهبا", "suwayda", "sweida", "shahba"],
    "position": "before",

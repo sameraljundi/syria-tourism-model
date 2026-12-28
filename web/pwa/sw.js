@@ -1,5 +1,5 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-8-shell";
-const API_CACHE = "syria-tourism-pwa-v2-8-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-9-shell";
+const API_CACHE = "syria-tourism-pwa-v2-9-api";
 
 const APP_SHELL = [
   "/",
