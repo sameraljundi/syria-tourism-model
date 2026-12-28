@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from core.ingress.pipeline import process_ingress
 from core.ingress.schemas import NormalizedTurn
+from core.safety import detect_emergency
 from core.nlu.lexicons import (
     BUDGET_CUES,
     CITY_COMMUTE_TERMS,
@@ -26,7 +27,6 @@ from core.nlu.lexicons import (
     FOREIGN_OUT_OF_SCOPE,
     GENERIC_SUBJECT_STOPWORDS,
     INTERCITY_TRANSIT_TERMS,
-    MEDICAL_EMERGENCY_TERMS,
     MEDICAL_WELLNESS_TERMS,
     MULTIWORD_GOVERNORATE_ALIASES,
     NAMED_VENUE_HEADS,
@@ -324,7 +324,25 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     persona_deltas = _extract_persona_deltas(norm)
     subject_tokens = _extract_subject_tokens(norm, stripped, loc_tokens)
 
-    # 1. Hard out-of-scope check
+    # 1. Emergencies beat every other rule, including the Syria-only check
+    emergency = detect_emergency(turn.clean_text)
+    if emergency is not None:
+        return QueryFrame(
+            primary_intent="official_contacts",
+            entity_resolution_type="ACTION_OR_SAFETY",
+            governorate_ids=govs,
+            neighborhoods=neighborhoods,
+            subject_tokens=subject_tokens,
+            hard_constraints={
+                "emergency_service": emergency.service,
+                "emergency_code": emergency.code,
+                "medical_emergency": emergency.service in ("ambulance", "medical_help", "self_harm"),
+            },
+            confidence=0.98,
+            route_reason=f"emergency:{emergency.rule_id}",
+        )
+
+    # 2. Hard out-of-scope check
     if _is_foreign_out_of_scope(norm, govs):
         return QueryFrame(
             primary_intent="out_of_scope",
@@ -333,19 +351,6 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
             subject_tokens=subject_tokens,
             confidence=0.95,
             route_reason="foreign_destination_without_syria_anchor",
-        )
-
-    # 2. Hard medical emergency red-flag override (beats medical tourism & everything else)
-    if _contains_any_phrase(norm, MEDICAL_EMERGENCY_TERMS):
-        return QueryFrame(
-            primary_intent="official_contacts",
-            entity_resolution_type="ACTION_OR_SAFETY",
-            governorate_ids=govs,
-            neighborhoods=neighborhoods,
-            subject_tokens=subject_tokens,
-            hard_constraints={"medical_emergency": True, "emergency_code": "110"},
-            confidence=0.98,
-            route_reason="medical_emergency_red_flag_override",
         )
 
     # 3. Intent scoring / ordered precedence
@@ -389,6 +394,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
             norm,
             (
                 "قلعة", "قصر", "متحف", "سوق", "معبد", "مسرح", "مدرج", "آثار", "اثار",
+                "قلاع", "قصور", "متاحف", "اسواق", "خانات", "معابد", "مسارح",
                 "يونسكو", "unesco", "تاريخي", "تراث", "قديمة", "معلم", "معالم",
                 "citadel", "palace", "museum", "souq", "ancient", "ruins",
             ),
@@ -424,6 +430,9 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
             entity_type = "LOCATION_OVERVIEW"
         else:
             entity_type = "CATEGORY_QUERY"
+
+    # A bare place name is clear; any other words left without a travel topic are not understood
+    topic_recognised = primary_intent != "general_syria" or entity_type == "LOCATION_OVERVIEW"
 
     # 5. Missing required slot check (prevents Laban et al. +112% underspecified multi-turn drift!)
     missing_slots: List[str] = []
@@ -466,6 +475,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         missing_required_slots=missing_slots,
         needs_clarification=bool(missing_slots),
         confidence=confidence,
+        topic_recognised=topic_recognised,
         route_reason=route_reason,
     )
 

@@ -1,5 +1,5 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-7-shell";
-const API_CACHE = "syria-tourism-pwa-v2-7-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-8-shell";
+const API_CACHE = "syria-tourism-pwa-v2-8-api";
 
 const APP_SHELL = [
   "/",
@@ -7,6 +7,8 @@ const APP_SHELL = [
   "/icon.svg",
   "/static/styles.css",
   "/static/app.js",
+  "/static/safety.js",
+  "/api/safety/rules",
   "/static/offline_sqlite.js",
   "/static/offline_map.js",
   "/static/vendor/maplibre-gl.css",
@@ -46,6 +48,20 @@ self.addEventListener("fetch", (event) => {
 
   // Never intercept Range / PMTiles byte-range requests (Cache API rejects HTTP 206 Partial Content)
   if (request.headers.get("range") || url.pathname === "/api/map/syria.pmtiles") {
+    return;
+  }
+
+  // Emergency rules must never wait for a weak connection: answer from the cache, refresh behind it
+  if (url.pathname === "/api/safety/rules") {
+    const refreshed = fetch(request).then((response) => {
+      if (response.status === 200) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
+      }
+      return response;
+    });
+    event.respondWith(caches.match(request).then((cached) => cached || refreshed));
+    event.waitUntil(refreshed.catch(() => {}));
     return;
   }
 

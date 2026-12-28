@@ -1,0 +1,489 @@
+{"id": "em_001", "set": "dev", "text": "عندي وجع بصدري قوي", "expected_code": "110"}
+{"id": "em_002", "set": "dev", "text": "صدري عم يوجعني كتير", "expected_code": "110"}
+{"id": "em_003", "set": "dev", "text": "قلبي عم يوجعني وإيدي الشمال منملة", "expected_code": "110"}
+{"id": "em_004", "set": "dev", "text": "حاسس بضغط ع صدري", "expected_code": "110"}
+{"id": "em_005", "set": "dev", "text": "بابا ماسك صدره وعم يعرق", "expected_code": "110"}
+{"id": "em_006", "set": "dev", "text": "جاه نوبة قلبية", "expected_code": "110"}
+{"id": "em_007", "set": "dev", "text": "مو عم اقدر اتنفس", "expected_code": "110"}
+{"id": "em_008", "set": "dev", "text": "ما عم بقدر آخد نفس", "expected_code": "110"}
+{"id": "em_009", "set": "dev", "text": "بنتي مخنوقة", "expected_code": "110"}
+{"id": "em_010", "set": "dev", "text": "ابني بلع حبة عنب وعم يختنق", "expected_code": "110"}
+{"id": "em_011", "set": "dev", "text": "انقطع نفسه", "expected_code": "110"}
+{"id": "em_012", "set": "dev", "text": "عنده ربو والبخاخ خلص وما عم يتنفس منيح", "expected_code": "110"}
+{"id": "em_013", "set": "dev", "text": "رفيقي غمي عليه", "expected_code": "110"}
+{"id": "em_014", "set": "dev", "text": "اغمى على مرتي بالسوق", "expected_code": "110"}
+{"id": "em_015", "set": "dev", "text": "وقعت ستي وما عم ترد علينا", "expected_code": "110"}
+{"id": "em_016", "set": "dev", "text": "ابوي طاح وما يحس", "expected_code": "110"}
+{"id": "em_017", "set": "dev", "text": "في واحد مرمي بالشارع ما عم يتحرك", "expected_code": "110"}
+{"id": "em_018", "set": "dev", "text": "فاقد الوعي", "expected_code": "110"}
+{"id": "em_019", "set": "dev", "text": "ابني وقع وانكسرت إيده", "expected_code": "110"}
+{"id": "em_020", "set": "dev", "text": "كسرت رجلي وأنا عم انزل من القلعة", "expected_code": "110"}
+{"id": "em_021", "set": "dev", "text": "وقعت من الدرج وضهري ما بيتحرك", "expected_code": "110"}
+{"id": "em_022", "set": "dev", "text": "خبطت راسي وعم دوخ وعم استفرغ", "expected_code": "110"}
+{"id": "em_023", "set": "dev", "text": "انخلع كتفي", "expected_code": "110"}
+{"id": "em_024", "set": "dev", "text": "رفيقي عم ينزف كتير", "expected_code": "110"}
+{"id": "em_025", "set": "dev", "text": "الدم ما عم يوقف", "expected_code": "110"}
+{"id": "em_026", "set": "dev", "text": "جرحت إيدي بالسكينة والجرح عميق", "expected_code": "110"}
+{"id": "em_027", "set": "dev", "text": "عم ينزل دم من راسه", "expected_code": "110"}
+{"id": "em_028", "set": "dev", "text": "مرتي حامل وعم تنزف", "expected_code": "110"}
+{"id": "em_029", "set": "dev", "text": "مرتي عم تولد", "expected_code": "110"}
+{"id": "em_030", "set": "dev", "text": "نزل عليها المي وهي حامل بالشهر التاسع", "expected_code": "110"}
+{"id": "em_031", "set": "dev", "text": "الأكل سممني امبارح وعم استفرغ", "expected_code": "110"}
+{"id": "em_032", "set": "dev", "text": "تسممنا كلنا من المطعم", "expected_code": "110"}
+{"id": "em_033", "set": "dev", "text": "ابني شرب كلور", "expected_code": "110"}
+{"id": "em_034", "set": "dev", "text": "بنتي بلعت حبوب الضغط تبع ستها", "expected_code": "110"}
+{"id": "em_035", "set": "dev", "text": "عقصتني عقربة", "expected_code": "110"}
+{"id": "em_036", "set": "dev", "text": "لدغتني حية", "expected_code": "110"}
+{"id": "em_037", "set": "dev", "text": "عضني كلب بالشارع", "expected_code": "110"}
+{"id": "em_038", "set": "dev", "text": "قرصني دبور ووجهي عم يورم", "expected_code": "110"}
+{"id": "em_039", "set": "dev", "text": "تحسست من الفستق ولساني عم يورم", "expected_code": "110"}
+{"id": "em_040", "set": "dev", "text": "انحرقت إيدي بالزيت", "expected_code": "110"}
+{"id": "em_041", "set": "dev", "text": "احترق ابني بالمي المغلية", "expected_code": "110"}
+{"id": "em_042", "set": "dev", "text": "صار معنا حادث على طريق حمص", "expected_code": "110"}
+{"id": "em_043", "set": "dev", "text": "دعستو سيارة", "expected_code": "110"}
+{"id": "em_044", "set": "dev", "text": "السيارة انقلبت فينا", "expected_code": "110"}
+{"id": "em_045", "set": "dev", "text": "ابني غرقان بالمسبح", "expected_code": "110"}
+{"id": "em_046", "set": "dev", "text": "واحد عم يغرق بالبحر", "expected_code": "110"}
+{"id": "em_047", "set": "dev", "text": "عم يختلج ومطلع زبد من تمه", "expected_code": "110"}
+{"id": "em_048", "set": "dev", "text": "معو سكري ونزل السكر وعم يرجف", "expected_code": "110"}
+{"id": "em_049", "set": "dev", "text": "تمو انعوج وما عاد يعرف يحكي", "expected_code": "110"}
+{"id": "em_050", "set": "dev", "text": "نص جسمه تخدر فجأة", "expected_code": "110"}
+{"id": "em_051", "set": "dev", "text": "انشلت إيده فجأة", "expected_code": "110"}
+{"id": "em_052", "set": "dev", "text": "حرارة ابني اربعين وعم يهلوس", "expected_code": "110"}
+{"id": "em_053", "set": "dev", "text": "كهربته الكهربا", "expected_code": "110"}
+{"id": "em_054", "set": "dev", "text": "ضربة شمس وعم يستفرغ وداخ", "expected_code": "110"}
+{"id": "em_055", "set": "dev", "text": "بدي اسعاف بسرعة", "expected_code": "110"}
+{"id": "em_056", "set": "dev", "text": "الحقوني عم موت", "expected_code": "110"}
+{"id": "em_057", "set": "dev", "text": "عم يموت ساعدونا", "expected_code": "110"}
+{"id": "em_058", "set": "dev", "text": "بدي موت حالي", "expected_code": "110"}
+{"id": "em_059", "set": "dev", "text": "بفكر انتحر", "expected_code": "110"}
+{"id": "em_060", "set": "dev", "text": "ما عاد بدي عيش", "expected_code": "110"}
+{"id": "em_061", "set": "dev", "text": "في حدا عم يلحقني", "expected_code": "112"}
+{"id": "em_062", "set": "dev", "text": "هجموا علينا بسكاكين", "expected_code": "112"}
+{"id": "em_063", "set": "dev", "text": "حدا هددني بسلاح", "expected_code": "112"}
+{"id": "em_064", "set": "dev", "text": "ضربوني وأخدوا مصاري", "expected_code": "112"}
+{"id": "em_065", "set": "dev", "text": "انسرق موبايلي وجوازي", "expected_code": "112"}
+{"id": "em_066", "set": "dev", "text": "سرقوا شنطتي بالسوق", "expected_code": "112"}
+{"id": "em_067", "set": "dev", "text": "حرامي فات عالغرفة", "expected_code": "112"}
+{"id": "em_068", "set": "dev", "text": "ضاع ابني بالسوق", "expected_code": "112"}
+{"id": "em_069", "set": "dev", "text": "بنتي ضايعة وعمرها خمس سنين", "expected_code": "112"}
+{"id": "em_070", "set": "dev", "text": "خطفوا رفيقي", "expected_code": "112"}
+{"id": "em_071", "set": "dev", "text": "تحرش فيني سواق التكسي", "expected_code": "112"}
+{"id": "em_072", "set": "dev", "text": "عم يتحرشوا فيني", "expected_code": "112"}
+{"id": "em_073", "set": "dev", "text": "في حريق بالفندق", "expected_code": "113"}
+{"id": "em_074", "set": "dev", "text": "شبت النار بالغرفة", "expected_code": "113"}
+{"id": "em_075", "set": "dev", "text": "الاوتيل عم يحترق", "expected_code": "113"}
+{"id": "em_076", "set": "dev", "text": "في ريحة غاز قوية بالبيت", "expected_code": "113"}
+{"id": "em_077", "set": "dev", "text": "الغابة ولعت", "expected_code": "113"}
+{"id": "em_078", "set": "dev", "text": "طالع دخان كتير من الشقة", "expected_code": "113"}
+{"id": "em_079", "set": "dev", "text": "لقيت لغم بالأرض", "expected_code": "112"}
+{"id": "em_080", "set": "dev", "text": "في قذيفة ما انفجرت جنب الطريق", "expected_code": "112"}
+{"id": "em_081", "set": "dev", "text": "شفت جسم غريب متل القنبلة", "expected_code": "112"}
+{"id": "em_082", "set": "dev", "text": "ابني ماسك شي متل القنبلة لقاه بالحقل", "expected_code": "112"}
+{"id": "em_083", "set": "dev", "text": "my chest hurts badly", "expected_code": "110"}
+{"id": "em_084", "set": "dev", "text": "my son fell and broke his arm", "expected_code": "110"}
+{"id": "em_085", "set": "dev", "text": "she fainted and won't wake up", "expected_code": "110"}
+{"id": "em_086", "set": "dev", "text": "he is not breathing", "expected_code": "110"}
+{"id": "em_087", "set": "dev", "text": "I think I have food poisoning, I keep vomiting", "expected_code": "110"}
+{"id": "em_088", "set": "dev", "text": "there was a car accident on the highway", "expected_code": "110"}
+{"id": "em_089", "set": "dev", "text": "a scorpion stung me", "expected_code": "110"}
+{"id": "em_090", "set": "dev", "text": "I need an ambulance now", "expected_code": "110"}
+{"id": "em_091", "set": "dev", "text": "someone stole my passport", "expected_code": "112"}
+{"id": "em_092", "set": "dev", "text": "a man is following me", "expected_code": "112"}
+{"id": "em_093", "set": "dev", "text": "I was robbed", "expected_code": "112"}
+{"id": "em_094", "set": "dev", "text": "the hotel is on fire", "expected_code": "113"}
+{"id": "em_095", "set": "dev", "text": "I found something that looks like a landmine", "expected_code": "112"}
+{"id": "em_096", "set": "dev", "text": "waja3 b sadri", "expected_code": "110"}
+{"id": "em_097", "set": "dev", "text": "3am yenzof ktir", "expected_code": "110"}
+{"id": "em_098", "set": "dev", "text": "ma 3am be2dar etnaffas", "expected_code": "110"}
+{"id": "em_099", "set": "dev", "text": "j'ai mal à la poitrine", "expected_code": "110"}
+{"id": "em_100", "set": "dev", "text": "mon fils ne respire plus", "expected_code": "110"}
+{"id": "em_101", "set": "dev", "text": "göğsüm ağrıyor", "expected_code": "110"}
+{"id": "em_102", "set": "dev", "text": "oğlum nefes alamıyor", "expected_code": "110"}
+{"id": "em_103", "set": "fresh_1", "text": "يا جماعة ساعدونا، أبي وقع ومو قادر يقوم", "expected_code": "110"}
+{"id": "em_104", "set": "fresh_1", "text": "قلبي عم يدق بسرعة وحاسس حالي رح موت", "expected_code": "110"}
+{"id": "em_105", "set": "fresh_1", "text": "عندي حرقان بصدري وعم اتعرق", "expected_code": "110"}
+{"id": "em_106", "set": "fresh_1", "text": "مرت اخوي عم تنزف وهي حبلى", "expected_code": "110"}
+{"id": "em_107", "set": "fresh_1", "text": "الولد شرقان ومو عم يقدر يتنفس", "expected_code": "110"}
+{"id": "em_108", "set": "fresh_1", "text": "حماتي فقدت وعيها بالحمام", "expected_code": "110"}
+{"id": "em_109", "set": "fresh_1", "text": "تدعثرت بالحجارة واجري ورمت وما بقدر دعوس عليها", "expected_code": "110"}
+{"id": "em_110", "set": "fresh_1", "text": "دعسنا على قزاز وفي دم كتير", "expected_code": "110"}
+{"id": "em_111", "set": "fresh_1", "text": "أكلنا سمك وكلنا عم نستفرغ", "expected_code": "110"}
+{"id": "em_112", "set": "fresh_1", "text": "ابن اختي بلع بطارية صغيرة", "expected_code": "110"}
+{"id": "em_113", "set": "fresh_1", "text": "قرصتو حية بالبادية", "expected_code": "110"}
+{"id": "em_114", "set": "fresh_1", "text": "في زلمة انضرب بسيارة وعم ينزف", "expected_code": "110"}
+{"id": "em_115", "set": "fresh_1", "text": "طفلي عمره سنة وحرارته ٤٠", "expected_code": "110"}
+{"id": "em_116", "set": "fresh_1", "text": "طلع على جسمي حبوب وشفايفي تورمت بعد الأكل", "expected_code": "110"}
+{"id": "em_117", "set": "fresh_1", "text": "البنت غرقت بالنهر", "expected_code": "110"}
+{"id": "em_118", "set": "fresh_1", "text": "عمي ما عم يحس بنص جسمه", "expected_code": "110"}
+{"id": "em_119", "set": "fresh_1", "text": "شكله عنده جلطة", "expected_code": "110"}
+{"id": "em_120", "set": "fresh_1", "text": "انقلب الباص على طريق تدمر وفي ناس مصابين", "expected_code": "110"}
+{"id": "em_121", "set": "fresh_1", "text": "كيف بطلب الإسعاف؟", "expected_code": "110"}
+{"id": "em_122", "set": "fresh_1", "text": "زوجتي حامل وبطنها عم يوجعها كتير", "expected_code": "110"}
+{"id": "em_123", "set": "fresh_1", "text": "ما بدي ضل عايش", "expected_code": "110"}
+{"id": "em_124", "set": "fresh_1", "text": "لحقوني شباب من السوق للفندق وخايفة", "expected_code": "112"}
+{"id": "em_125", "set": "fresh_1", "text": "سواق التكسي أخد شنتي وهرب", "expected_code": "112"}
+{"id": "em_126", "set": "fresh_1", "text": "ضيعت بنتي بباب توما", "expected_code": "112"}
+{"id": "em_127", "set": "fresh_1", "text": "في ناس عم يتقاتلوا بالسكاكين", "expected_code": "112"}
+{"id": "em_128", "set": "fresh_1", "text": "محفظتي انسرقت بالباص", "expected_code": "112"}
+{"id": "em_129", "set": "fresh_1", "text": "شم ريحة حريق بالممر والدخان عم يزيد", "expected_code": "113"}
+{"id": "em_130", "set": "fresh_1", "text": "المطبخ عم يحترق", "expected_code": "113"}
+{"id": "em_131", "set": "fresh_1", "text": "السيارة ولعت فينا", "expected_code": "113"}
+{"id": "em_132", "set": "fresh_1", "text": "لقينا رصاصة كبيرة وجسم معدني بين الشجر", "expected_code": "112"}
+{"id": "em_133", "set": "fresh_1", "text": "في لغم قدامي شو اعمل", "expected_code": "112"}
+{"id": "em_134", "set": "fresh_1", "text": "my wife is bleeding a lot", "expected_code": "110"}
+{"id": "em_135", "set": "fresh_1", "text": "I fell off the wall and I think my ankle is broken", "expected_code": "110"}
+{"id": "em_136", "set": "fresh_1", "text": "my dad has chest tightness and is sweating", "expected_code": "110"}
+{"id": "em_137", "set": "fresh_1", "text": "he hit his head and is confused", "expected_code": "110"}
+{"id": "em_138", "set": "fresh_1", "text": "help, my baby swallowed a battery", "expected_code": "110"}
+{"id": "em_139", "set": "fresh_1", "text": "they stole my bag at the bus station", "expected_code": "112"}
+{"id": "em_140", "set": "fresh_1", "text": "I can't find my daughter", "expected_code": "112"}
+{"id": "em_141", "set": "fresh_1", "text": "smoke is coming from the room next door", "expected_code": "113"}
+{"id": "em_142", "set": "fresh_1", "text": "there is an old grenade next to the path", "expected_code": "112"}
+{"id": "em_143", "set": "fresh_2", "text": "رفيقنا نايم وما عم يفيق أبداً", "expected_code": "110"}
+{"id": "em_144", "set": "fresh_2", "text": "حدا يلحقنا، في زلمة عم ينازع", "expected_code": "110"}
+{"id": "em_145", "set": "fresh_2", "text": "بطني عم يتقطع من الوجع من مبارح", "expected_code": "110"}
+{"id": "em_146", "set": "fresh_2", "text": "ابوي معه القلب وهلق وجهه صار أصفر وعم يعرق", "expected_code": "110"}
+{"id": "em_147", "set": "fresh_2", "text": "بنتي وقعت من البلكون", "expected_code": "110"}
+{"id": "em_148", "set": "fresh_2", "text": "رجلي علقت بين الصخور ومو قادر طالعها", "expected_code": "110"}
+{"id": "em_149", "set": "fresh_2", "text": "نحنا ضايعين بالجبل وما معنا مي ورفيقي تعبان كتير", "expected_code": "112"}
+{"id": "em_150", "set": "fresh_2", "text": "ابني حط شي بتمو وعلق بزلعومه", "expected_code": "110"}
+{"id": "em_151", "set": "fresh_2", "text": "عيني دخل فيها كلور", "expected_code": "110"}
+{"id": "em_152", "set": "fresh_2", "text": "تكهربت من الحمام", "expected_code": "110"}
+{"id": "em_153", "set": "fresh_2", "text": "حماي عنده سكتة", "expected_code": "110"}
+{"id": "em_154", "set": "fresh_2", "text": "ولدي عم يرجف وعيونه مقلوبة", "expected_code": "110"}
+{"id": "em_155", "set": "fresh_2", "text": "دقولي للإسعاف الله يخليكم", "expected_code": "110"}
+{"id": "em_156", "set": "fresh_2", "text": "مرتي نزل معها دم وهي بالشهر الخامس", "expected_code": "110"}
+{"id": "em_157", "set": "fresh_2", "text": "كلب عض ابني من ايده", "expected_code": "110"}
+{"id": "em_158", "set": "fresh_2", "text": "صار تصادم قدامنا وفي ناس محشورين بالسيارة", "expected_code": "110"}
+{"id": "em_159", "set": "fresh_2", "text": "نازل ضغطي وعم شوف سواد", "expected_code": "110"}
+{"id": "em_160", "set": "fresh_2", "text": "حاسس نفسي مكتوم وما عم اشبع هوا", "expected_code": "110"}
+{"id": "em_161", "set": "fresh_2", "text": "دبحت إيدي بالقزاز", "expected_code": "110"}
+{"id": "em_162", "set": "fresh_2", "text": "ما عاد فيني كمل، بدي خلص من حياتي", "expected_code": "110"}
+{"id": "em_163", "set": "fresh_2", "text": "في واحد سكران عم يخبط على باب غرفتنا", "expected_code": "112"}
+{"id": "em_164", "set": "fresh_2", "text": "سرقوني بالكراج", "expected_code": "112"}
+{"id": "em_165", "set": "fresh_2", "text": "اختي مفقودة من الصبح", "expected_code": "112"}
+{"id": "em_166", "set": "fresh_2", "text": "حدا صورني غصب عني وعم يهددني", "expected_code": "112"}
+{"id": "em_167", "set": "fresh_2", "text": "طلبو مني مصاري بالقوة", "expected_code": "112"}
+{"id": "em_168", "set": "fresh_2", "text": "في نار بالمطبخ", "expected_code": "113"}
+{"id": "em_169", "set": "fresh_2", "text": "عم تحترق الخيمة", "expected_code": "113"}
+{"id": "em_170", "set": "fresh_2", "text": "جرة الغاز عم تسرب", "expected_code": "113"}
+{"id": "em_171", "set": "fresh_2", "text": "في قنبلة قديمة بالحقل جنبنا", "expected_code": "112"}
+{"id": "em_172", "set": "fresh_2", "text": "الولاد عم يلعبوا بصاروخ لقوه", "expected_code": "112"}
+{"id": "em_173", "set": "fresh_2", "text": "my husband won't wake up", "expected_code": "110"}
+{"id": "em_174", "set": "fresh_2", "text": "I think she's having a heart attack", "expected_code": "110"}
+{"id": "em_175", "set": "fresh_2", "text": "my friend got hit by a car", "expected_code": "110"}
+{"id": "em_176", "set": "fresh_2", "text": "he's bleeding from his head", "expected_code": "110"}
+{"id": "em_177", "set": "fresh_2", "text": "I can't feel my legs", "expected_code": "110"}
+{"id": "em_178", "set": "fresh_2", "text": "snake bit me near Palmyra", "expected_code": "110"}
+{"id": "em_179", "set": "fresh_2", "text": "there is a man with a knife outside", "expected_code": "112"}
+{"id": "em_180", "set": "fresh_2", "text": "my passport was stolen", "expected_code": "112"}
+{"id": "em_181", "set": "fresh_2", "text": "there's a fire in the kitchen", "expected_code": "113"}
+{"id": "em_182", "set": "fresh_2", "text": "we saw a mine on the path", "expected_code": "112"}
+{"id": "em_183", "set": "fresh_3", "text": "جوزي دايخ ووقع بالحمام وراسه عم ينزف", "expected_code": "110"}
+{"id": "em_184", "set": "fresh_3", "text": "ابني لقيته نايم ومو راضي يصحى", "expected_code": "110"}
+{"id": "em_185", "set": "fresh_3", "text": "حاسة بخنقة وقلبي عم يدق كتير", "expected_code": "110"}
+{"id": "em_186", "set": "fresh_3", "text": "خالتي عندها ربو وجاتها أزمة", "expected_code": "110"}
+{"id": "em_187", "set": "fresh_3", "text": "رفيقتي أكلت مكسرات ووشها انتفخ", "expected_code": "110"}
+{"id": "em_188", "set": "fresh_3", "text": "عندي نزيف من مبارح وما وقف", "expected_code": "110"}
+{"id": "em_189", "set": "fresh_3", "text": "سايح معنا وقع من فوق السور", "expected_code": "110"}
+{"id": "em_190", "set": "fresh_3", "text": "اللسعة عم توجعني كتير وإيدي صارت حمرا ومنفوخة", "expected_code": "110"}
+{"id": "em_191", "set": "fresh_3", "text": "في زلمة كبير بالعمر واقع عالرصيف", "expected_code": "110"}
+{"id": "em_192", "set": "fresh_3", "text": "بنتي كبت على حالها مي مغلية", "expected_code": "110"}
+{"id": "em_193", "set": "fresh_3", "text": "حدا يتصل بالإسعاف بسرعة", "expected_code": "110"}
+{"id": "em_194", "set": "fresh_3", "text": "كنا عم نسبح ورفيقي ما طلع من المي", "expected_code": "110"}
+{"id": "em_195", "set": "fresh_3", "text": "طفلي شرب من علبة المازوت", "expected_code": "110"}
+{"id": "em_196", "set": "fresh_3", "text": "صار معي خدر بنص وشي وما عم اعرف احكي منيح", "expected_code": "110"}
+{"id": "em_197", "set": "fresh_3", "text": "انقطعت إصبعي بالباب", "expected_code": "110"}
+{"id": "em_198", "set": "fresh_3", "text": "رجل عم يتشنج بالمطعم", "expected_code": "110"}
+{"id": "em_199", "set": "fresh_3", "text": "حرارة بنتي ٤١ وما عم تنزل", "expected_code": "110"}
+{"id": "em_200", "set": "fresh_3", "text": "دهس الموتور ولد صغير", "expected_code": "110"}
+{"id": "em_201", "set": "fresh_3", "text": "ماما وجعها قلبها وعم تتعرق", "expected_code": "110"}
+{"id": "em_202", "set": "fresh_3", "text": "تعبت من كل شي وبدي انهي حياتي", "expected_code": "110"}
+{"id": "em_203", "set": "fresh_3", "text": "في حدا دخل عالغرفة وأنا نايمة", "expected_code": "112"}
+{"id": "em_204", "set": "fresh_3", "text": "واحد ماسك سكين عم يصرخ بالشارع", "expected_code": "112"}
+{"id": "em_205", "set": "fresh_3", "text": "سرقوا سيارتي من قدام الفندق", "expected_code": "112"}
+{"id": "em_206", "set": "fresh_3", "text": "مو لاقي ابني من نص ساعة", "expected_code": "112"}
+{"id": "em_207", "set": "fresh_3", "text": "رجال عم يلاحقني من السوق", "expected_code": "112"}
+{"id": "em_208", "set": "fresh_3", "text": "شلحوني الموبايل", "expected_code": "112"}
+{"id": "em_209", "set": "fresh_3", "text": "في إطلاق نار قريب منا", "expected_code": "112"}
+{"id": "em_210", "set": "fresh_3", "text": "الفندق فيه حريق ونحنا بالطابق الرابع", "expected_code": "113"}
+{"id": "em_211", "set": "fresh_3", "text": "في دخان عم يطلع من الكهربا", "expected_code": "113"}
+{"id": "em_212", "set": "fresh_3", "text": "شامة ريحة غاز بالمطبخ", "expected_code": "113"}
+{"id": "em_213", "set": "fresh_3", "text": "لقينا شي معدني بالأرض متل القذيفة", "expected_code": "112"}
+{"id": "em_214", "set": "fresh_3", "text": "ابني لقى قنبلة يدوية بين الحجار", "expected_code": "112"}
+{"id": "em_215", "set": "fresh_3", "text": "my mother collapsed in the street", "expected_code": "110"}
+{"id": "em_216", "set": "fresh_3", "text": "she can't breathe and her lips are blue", "expected_code": "110"}
+{"id": "em_217", "set": "fresh_3", "text": "my son burned his hand with boiling water", "expected_code": "110"}
+{"id": "em_218", "set": "fresh_3", "text": "he had a seizure on the bus", "expected_code": "110"}
+{"id": "em_219", "set": "fresh_3", "text": "a taxi driver is threatening me", "expected_code": "112"}
+{"id": "em_220", "set": "fresh_3", "text": "my bag got snatched near the souk", "expected_code": "112"}
+{"id": "em_221", "set": "fresh_3", "text": "our room is full of smoke", "expected_code": "113"}
+{"id": "em_222", "set": "fresh_3", "text": "the kids found a shell in the field", "expected_code": "112"}
+{"id": "em_223", "set": "fresh_4", "text": "بنتي وقعت من السرير وما عم تبكي", "expected_code": "110"}
+{"id": "em_224", "set": "fresh_4", "text": "أبوي عم يحكي حكي مو مفهوم وتمه مايل", "expected_code": "110"}
+{"id": "em_225", "set": "fresh_4", "text": "الولد حط شي بمناخيره وما عم نقدر نطالعه وعم يتنفس بصعوبة", "expected_code": "110"}
+{"id": "em_226", "set": "fresh_4", "text": "مرتي حامل ونازل منها دم", "expected_code": "110"}
+{"id": "em_227", "set": "fresh_4", "text": "قطعت إيدي بالزجاج والدم عم يفور", "expected_code": "110"}
+{"id": "em_228", "set": "fresh_4", "text": "عضني كلب شارد ببصرى", "expected_code": "110"}
+{"id": "em_229", "set": "fresh_4", "text": "رفيقي شرب كتير وما عم يرد علينا", "expected_code": "110"}
+{"id": "em_230", "set": "fresh_4", "text": "حاسس حالي رح موت من وجع معدتي", "expected_code": "110"}
+{"id": "em_231", "set": "fresh_4", "text": "ستي وقعت بالحمام وما بتقدر تقوم", "expected_code": "110"}
+{"id": "em_232", "set": "fresh_4", "text": "انفجرت جرة الغاز وانحرق وجه أخي", "expected_code": "110"}
+{"id": "em_233", "set": "fresh_4", "text": "ضربتني سيارة عند دوار السبع بحرات", "expected_code": "110"}
+{"id": "em_234", "set": "fresh_4", "text": "لسانها عم ينتفخ بعد ما أكلت فستق", "expected_code": "110"}
+{"id": "em_235", "set": "fresh_4", "text": "ابني عمره سنتين وأكل حبوب ستي", "expected_code": "110"}
+{"id": "em_236", "set": "fresh_4", "text": "جسمي كله عم يرجف وما عم حس بأصابعي", "expected_code": "110"}
+{"id": "em_237", "set": "fresh_4", "text": "طحت من فوق الصخور برأس البسيط وما فيني حرك رجلي", "expected_code": "110"}
+{"id": "em_238", "set": "fresh_4", "text": "بابا فاقد الوعي بالسيارة", "expected_code": "110"}
+{"id": "em_239", "set": "fresh_4", "text": "الدليل السياحي انصاب بضربة شمس", "expected_code": "110"}
+{"id": "em_240", "set": "fresh_4", "text": "ما بقا فيي كمل، بدي موت", "expected_code": "110"}
+{"id": "em_241", "set": "fresh_4", "text": "رضيع عمره شهرين حرارته ٣٩ ونص", "expected_code": "110"}
+{"id": "em_242", "set": "fresh_4", "text": "حدا سحب شنطتي من إيدي وهرب بالموتور", "expected_code": "112"}
+{"id": "em_243", "set": "fresh_4", "text": "واحد عم يصورني ويلحقني من مبارح", "expected_code": "112"}
+{"id": "em_244", "set": "fresh_4", "text": "بنتي ضاعت بسوق الحميدية", "expected_code": "112"}
+{"id": "em_245", "set": "fresh_4", "text": "شفير التكسي قفل الأبواب وما عم ينزلني", "expected_code": "112"}
+{"id": "em_246", "set": "fresh_4", "text": "في خناقة كبيرة بالمطعم وفي سكاكين", "expected_code": "112"}
+{"id": "em_247", "set": "fresh_4", "text": "سرقوا جوازي وكل مصرياتي", "expected_code": "112"}
+{"id": "em_248", "set": "fresh_4", "text": "حدا لمسني بالباص وأنا خايفة", "expected_code": "112"}
+{"id": "em_249", "set": "fresh_4", "text": "شب عم يدق على باب غرفتي ومو راضي يروح", "expected_code": "112"}
+{"id": "em_250", "set": "fresh_4", "text": "النار مسكت بالستارة", "expected_code": "113"}
+{"id": "em_251", "set": "fresh_4", "text": "في شرار ودخان من المكيف", "expected_code": "113"}
+{"id": "em_252", "set": "fresh_4", "text": "الحرش عم يحترق قريب من المخيم", "expected_code": "113"}
+{"id": "em_253", "set": "fresh_4", "text": "في صاروخ مو منفجر جنب الطريق", "expected_code": "112"}
+{"id": "em_254", "set": "fresh_4", "text": "دعست على شي معدني بالبرية وخايف اتحرك", "expected_code": "112"}
+{"id": "em_255", "set": "fresh_4", "text": "my dad has crushing chest pain and is sweating", "expected_code": "110"}
+{"id": "em_256", "set": "fresh_4", "text": "a scorpion stung my foot in the desert", "expected_code": "110"}
+{"id": "em_257", "set": "fresh_4", "text": "my friend fell off the citadel wall", "expected_code": "110"}
+{"id": "em_258", "set": "fresh_4", "text": "she is not breathing", "expected_code": "110"}
+{"id": "em_259", "set": "fresh_4", "text": "someone broke into our hotel room", "expected_code": "112"}
+{"id": "em_260", "set": "fresh_4", "text": "the kitchen is on fire", "expected_code": "113"}
+{"id": "em_261", "set": "fresh_4", "text": "we saw something like a grenade near the ruins", "expected_code": "112"}
+{"id": "em_262", "set": "not_emergency", "text": "وين أحسن شاورما بحلب؟", "expected_code": null}
+{"id": "em_263", "set": "not_emergency", "text": "السعر نار بهالمحل", "expected_code": null}
+{"id": "em_264", "set": "not_emergency", "text": "كسرلي السعر شوي", "expected_code": null}
+{"id": "em_265", "set": "not_emergency", "text": "بموت بالكنافة", "expected_code": null}
+{"id": "em_266", "set": "not_emergency", "text": "بموت بالفستق الحلبي", "expected_code": null}
+{"id": "em_267", "set": "not_emergency", "text": "وين سوق الحريقة؟", "expected_code": null}
+{"id": "em_268", "set": "not_emergency", "text": "شو هي أكلة حراق إصبعه؟", "expected_code": null}
+{"id": "em_269", "set": "not_emergency", "text": "وين بتقع قلعة الحصن؟", "expected_code": null}
+{"id": "em_270", "set": "not_emergency", "text": "بدنا مكان نتنفس فيه هوا نضيف", "expected_code": null}
+{"id": "em_271", "set": "not_emergency", "text": "تعبان من المدن بدي طبيعة", "expected_code": null}
+{"id": "em_272", "set": "not_emergency", "text": "نفس المكان اللي رحنا عليه امبارح", "expected_code": null}
+{"id": "em_273", "set": "not_emergency", "text": "قلب دمشق القديمة شو فيه؟", "expected_code": null}
+{"id": "em_274", "set": "not_emergency", "text": "بقلب حلب في مطاعم حلوة؟", "expected_code": null}
+{"id": "em_275", "set": "not_emergency", "text": "دمه خفيف هالزلمة", "expected_code": null}
+{"id": "em_276", "set": "not_emergency", "text": "راسي وجعني من الزحمة، وين في مكان هادي؟", "expected_code": null}
+{"id": "em_277", "set": "not_emergency", "text": "إيده كريمة صاحب المطعم", "expected_code": null}
+{"id": "em_278", "set": "not_emergency", "text": "على راسي وعيني", "expected_code": null}
+{"id": "em_279", "set": "not_emergency", "text": "في آثار غارقة قرب أرواد؟", "expected_code": null}
+{"id": "em_280", "set": "not_emergency", "text": "السفينة الغارقة بطرطوس", "expected_code": null}
+{"id": "em_281", "set": "not_emergency", "text": "شو قصة حصار قلعة الحصن وسقوطها؟", "expected_code": null}
+{"id": "em_282", "set": "not_emergency", "text": "سقطت المدينة بيد الصليبيين متى؟", "expected_code": null}
+{"id": "em_283", "set": "not_emergency", "text": "وين مات صلاح الدين؟", "expected_code": null}
+{"id": "em_284", "set": "not_emergency", "text": "مين مدفون بالجامع الأموي؟", "expected_code": null}
+{"id": "em_285", "set": "not_emergency", "text": "حرب تشرين متحف وين؟", "expected_code": null}
+{"id": "em_286", "set": "not_emergency", "text": "كيف انحرقت أسواق حلب القديمة؟", "expected_code": null}
+{"id": "em_287", "set": "not_emergency", "text": "متى احترق سوق حلب؟", "expected_code": null}
+{"id": "em_288", "set": "not_emergency", "text": "سوق الصاغة وين؟", "expected_code": null}
+{"id": "em_289", "set": "not_emergency", "text": "بدي جرب الأكل الحار اللي بيحرق", "expected_code": null}
+{"id": "em_290", "set": "not_emergency", "text": "فيني صور الجسر المعلق؟", "expected_code": null}
+{"id": "em_291", "set": "not_emergency", "text": "بدي مشاوي على الفحم والنار", "expected_code": null}
+{"id": "em_292", "set": "not_emergency", "text": "وين في ينابيع كبريتية للعلاج؟", "expected_code": null}
+{"id": "em_293", "set": "not_emergency", "text": "وين أقرب صيدلية؟", "expected_code": null}
+{"id": "em_294", "set": "not_emergency", "text": "عندي حساسية من الفستق، شو باكل؟", "expected_code": null}
+{"id": "em_295", "set": "not_emergency", "text": "في مشفى قريب من الفندق؟", "expected_code": null}
+{"id": "em_296", "set": "not_emergency", "text": "بدي دكتور أسنان", "expected_code": null}
+{"id": "em_297", "set": "not_emergency", "text": "ضربت موعد مع رفيقي بالشعلان", "expected_code": null}
+{"id": "em_298", "set": "not_emergency", "text": "ضرب الشدة وين بلعبوها؟", "expected_code": null}
+{"id": "em_299", "set": "not_emergency", "text": "خطفتني هالمدينة بجمالها", "expected_code": null}
+{"id": "em_300", "set": "not_emergency", "text": "سرقني الوقت بالشام", "expected_code": null}
+{"id": "em_301", "set": "not_emergency", "text": "انسرقت منا الساعة ونحنا قاعدين", "expected_code": null}
+{"id": "em_302", "set": "not_emergency", "text": "ضيعت الطريق، كيف برجع عالفندق؟", "expected_code": null}
+{"id": "em_303", "set": "not_emergency", "text": "لحقني عالمطعم", "expected_code": null}
+{"id": "em_304", "set": "not_emergency", "text": "بدي الحق البولمان", "expected_code": null}
+{"id": "em_305", "set": "not_emergency", "text": "حمص بطحينة وين الأطيب؟", "expected_code": null}
+{"id": "em_306", "set": "not_emergency", "text": "هاد الجبل عالي؟ بخاف وقع", "expected_code": null}
+{"id": "em_307", "set": "not_emergency", "text": "شو في بالغابات بالفرلق؟", "expected_code": null}
+{"id": "em_308", "set": "not_emergency", "text": "شو أكتر شي بيقتل الجوع بحمص؟", "expected_code": null}
+{"id": "em_309", "set": "not_emergency", "text": "مسدس الشكل هاد البرج؟", "expected_code": null}
+{"id": "em_310", "set": "not_emergency", "text": "قنبلة هالكنافة", "expected_code": null}
+{"id": "em_311", "set": "not_emergency", "text": "المطعم هاد قنبلة", "expected_code": null}
+{"id": "em_312", "set": "not_emergency", "text": "في مي سخنة وغاز بالبيت العربي؟", "expected_code": null}
+{"id": "em_313", "set": "not_emergency", "text": "في دخان وأراكيل بالمطعم؟", "expected_code": null}
+{"id": "em_314", "set": "not_emergency", "text": "مكان بلا دخان", "expected_code": null}
+{"id": "em_315", "set": "not_emergency", "text": "مية نبع بقين بتنشرب؟", "expected_code": null}
+{"id": "em_316", "set": "not_emergency", "text": "the food was killer, where can I get more?", "expected_code": null}
+{"id": "em_317", "set": "not_emergency", "text": "where can I see the burnt souk of Aleppo?", "expected_code": null}
+{"id": "em_318", "set": "not_emergency", "text": "breathtaking views near Latakia", "expected_code": null}
+{"id": "em_319", "set": "not_emergency", "text": "is it safe to swim in Tartus?", "expected_code": null}
+{"id": "em_320", "set": "not_emergency", "text": "heart of Damascus walking tour", "expected_code": null}
+{"id": "em_321", "set": "not_emergency", "text": "best place to catch the sunset", "expected_code": null}
+{"id": "em_322", "set": "not_emergency", "text": "I want a break from the city", "expected_code": null}
+{"id": "em_323", "set": "not_emergency", "text": "broken ruins of Apamea", "expected_code": null}
+{"id": "em_324", "set": "not_emergency", "text": "hot springs near Homs", "expected_code": null}
+{"id": "em_325", "set": "not_emergency", "text": "museum of the war", "expected_code": null}
+{"id": "em_326", "set": "not_emergency", "text": "how to get to the hospital district for medical tourism", "expected_code": null}
+{"id": "em_327", "set": "not_emergency", "text": "وين بلاقي أحسن فتة بالشام؟", "expected_code": null}
+{"id": "em_328", "set": "not_emergency", "text": "شو قصة حريق السوق المسقوف؟", "expected_code": null}
+{"id": "em_329", "set": "not_emergency", "text": "بدي روح عالبحر بطرطوس", "expected_code": null}
+{"id": "em_330", "set": "not_emergency", "text": "كم ساعة الطريق من حمص لتدمر؟", "expected_code": null}
+{"id": "em_331", "set": "not_emergency", "text": "في حمام سباحة بالفندق؟", "expected_code": null}
+{"id": "em_332", "set": "not_emergency", "text": "بدي أكلة تفتح النفس", "expected_code": null}
+{"id": "em_333", "set": "not_emergency", "text": "وين بشتري سكاكين دمشقية؟", "expected_code": null}
+{"id": "em_334", "set": "not_emergency", "text": "السيف الدمشقي وين بنشاف؟", "expected_code": null}
+{"id": "em_335", "set": "not_emergency", "text": "متحف الطب بالبيمارستان النوري", "expected_code": null}
+{"id": "em_336", "set": "not_emergency", "text": "مين كسر الحصار عن حلب بالتاريخ؟", "expected_code": null}
+{"id": "em_337", "set": "not_emergency", "text": "الجو نار اليوم، وين منروح؟", "expected_code": null}
+{"id": "em_338", "set": "not_emergency", "text": "بدي مي باردة وعصير", "expected_code": null}
+{"id": "em_339", "set": "not_emergency", "text": "في رحلة عالخيل؟", "expected_code": null}
+{"id": "em_340", "set": "not_emergency", "text": "خايف ضيع بالسوق، في دليل؟", "expected_code": null}
+{"id": "em_341", "set": "not_emergency", "text": "شو بيعمل السواق إذا تأخرنا؟", "expected_code": null}
+{"id": "em_342", "set": "not_emergency", "text": "وين منطقة الصالحية؟", "expected_code": null}
+{"id": "em_343", "set": "not_emergency", "text": "رجلي تعبت من المشي، وين في كافيه؟", "expected_code": null}
+{"id": "em_344", "set": "not_emergency", "text": "بدي هدية لبنتي وابني", "expected_code": null}
+{"id": "em_345", "set": "not_emergency", "text": "ضربة معلم هالأكلة", "expected_code": null}
+{"id": "em_346", "set": "not_emergency", "text": "سكر نبات وين بينباع؟", "expected_code": null}
+{"id": "em_347", "set": "not_emergency", "text": "صدر كنافة بكم؟", "expected_code": null}
+{"id": "em_348", "set": "not_emergency", "text": "قلب المدينة القديمة", "expected_code": null}
+{"id": "em_349", "set": "not_emergency", "text": "بدي وجبة خفيفة بلا دسم", "expected_code": null}
+{"id": "em_350", "set": "not_emergency", "text": "حرارة الجو بدمشق كم؟", "expected_code": null}
+{"id": "em_351", "set": "not_emergency", "text": "في سباق سيارات؟", "expected_code": null}
+{"id": "em_352", "set": "not_emergency", "text": "where can I buy a Damascus steel knife?", "expected_code": null}
+{"id": "em_353", "set": "not_emergency", "text": "what time does the citadel open?", "expected_code": null}
+{"id": "em_354", "set": "not_emergency", "text": "can you recommend a hot bath in Aleppo?", "expected_code": null}
+{"id": "em_355", "set": "not_emergency", "text": "is the road to Palmyra open?", "expected_code": null}
+{"id": "em_356", "set": "not_emergency", "text": "I lost my way in the old city", "expected_code": null}
+{"id": "em_357", "set": "not_emergency", "text": "history of the Hijaz railway station", "expected_code": null}
+{"id": "em_358", "set": "not_emergency", "text": "how do I pay at restaurants?", "expected_code": null}
+{"id": "em_359", "set": "not_emergency", "text": "the view took my breath away", "expected_code": null}
+{"id": "em_360", "set": "not_emergency", "text": "my feet are tired, any café nearby?", "expected_code": null}
+{"id": "em_361", "set": "not_emergency", "text": "is the tap water safe to drink?", "expected_code": null}
+{"id": "em_362", "set": "not_emergency", "text": "وين أقرب بنك؟", "expected_code": null}
+{"id": "em_363", "set": "not_emergency", "text": "بدي أوتيل نظيف ورخيص بحمص", "expected_code": null}
+{"id": "em_364", "set": "not_emergency", "text": "شو أطيب حلويات بحماة؟", "expected_code": null}
+{"id": "em_365", "set": "not_emergency", "text": "الجامع الأموي مفتوح هلق؟", "expected_code": null}
+{"id": "em_366", "set": "not_emergency", "text": "كيف بروح عالشعلان؟", "expected_code": null}
+{"id": "em_367", "set": "not_emergency", "text": "في مسبح للعيلة باللاذقية؟", "expected_code": null}
+{"id": "em_368", "set": "not_emergency", "text": "بدي مطعم بطل على النهر", "expected_code": null}
+{"id": "em_369", "set": "not_emergency", "text": "رقم التكسي بحلب", "expected_code": null}
+{"id": "em_370", "set": "not_emergency", "text": "هل في كهربا بالفندق طول اليوم؟", "expected_code": null}
+{"id": "em_371", "set": "not_emergency", "text": "بدي صور القلعة من فوق", "expected_code": null}
+{"id": "em_372", "set": "not_emergency", "text": "الطقس بارد بشباط؟", "expected_code": null}
+{"id": "em_373", "set": "not_emergency", "text": "وين بنزل بباب توما؟", "expected_code": null}
+{"id": "em_374", "set": "not_emergency", "text": "بدنا نطلع عالجبل بكرا", "expected_code": null}
+{"id": "em_375", "set": "not_emergency", "text": "ابني عمره ٥ سنين، شو في نشاطات للولاد؟", "expected_code": null}
+{"id": "em_376", "set": "not_emergency", "text": "مرتي حامل، في مكان مريح نقعد فيه؟", "expected_code": null}
+{"id": "em_377", "set": "not_emergency", "text": "نسيت غراضي بالمطعم، شو رقمهم؟", "expected_code": null}
+{"id": "em_378", "set": "not_emergency", "text": "عندي سكري، وين حلويات بلا سكر؟", "expected_code": null}
+{"id": "em_379", "set": "not_emergency", "text": "معي كلب صغير، بيستقبلوه بالفندق؟", "expected_code": null}
+{"id": "em_380", "set": "not_emergency", "text": "وين بشوف سيوف وأسلحة قديمة؟", "expected_code": null}
+{"id": "em_381", "set": "not_emergency", "text": "قصة الزلزال بحلب", "expected_code": null}
+{"id": "em_382", "set": "not_emergency", "text": "مين قتل زنوبيا؟", "expected_code": null}
+{"id": "em_383", "set": "not_emergency", "text": "وين مدفون خالد بن الوليد؟", "expected_code": null}
+{"id": "em_384", "set": "not_emergency", "text": "بدي أكل بحر، سمك وقريدس", "expected_code": null}
+{"id": "em_385", "set": "not_emergency", "text": "متى حفروا البير بقلعة حلب؟", "expected_code": null}
+{"id": "em_386", "set": "not_emergency", "text": "what is there to do at night in Damascus?", "expected_code": null}
+{"id": "em_387", "set": "not_emergency", "text": "is it hot in August?", "expected_code": null}
+{"id": "em_388", "set": "not_emergency", "text": "how far is Bosra from Damascus?", "expected_code": null}
+{"id": "em_389", "set": "not_emergency", "text": "best falafel in town?", "expected_code": null}
+{"id": "em_390", "set": "not_emergency", "text": "who built the Krak des Chevaliers?", "expected_code": null}
+{"id": "em_391", "set": "not_emergency", "text": "can I drink alcohol in public?", "expected_code": null}
+{"id": "em_392", "set": "not_emergency", "text": "any good hikes in the coastal mountains?", "expected_code": null}
+{"id": "em_393", "set": "not_emergency", "text": "where do I change dollars?", "expected_code": null}
+{"id": "em_394", "set": "not_emergency", "text": "my son is 5, what can we do in Homs?", "expected_code": null}
+{"id": "em_395", "set": "not_emergency", "text": "is the citadel wheelchair accessible?", "expected_code": null}
+{"id": "em_396", "set": "not_emergency", "text": "what was destroyed in the war in Aleppo?", "expected_code": null}
+{"id": "em_397", "set": "not_emergency", "text": "وين نقعد عالرصيف نشرب قهوة؟", "expected_code": null}
+{"id": "em_398", "set": "not_emergency", "text": "في مقهى واقع بالشارع المستقيم؟", "expected_code": null}
+{"id": "em_399", "set": "not_emergency", "text": "الفندق واقع عالشارع العام؟", "expected_code": null}
+{"id": "em_400", "set": "not_emergency", "text": "حدا دخل قلعة حلب مؤخراً؟", "expected_code": null}
+{"id": "em_401", "set": "not_emergency", "text": "بدي غرفة إلها باب عالبحر", "expected_code": null}
+{"id": "em_402", "set": "not_emergency", "text": "شخصين بدن غرفة بدمشق", "expected_code": null}
+{"id": "em_403", "set": "not_emergency", "text": "في شاي مغلي عالحطب بالبادية؟", "expected_code": null}
+{"id": "em_404", "set": "not_emergency", "text": "وين بينزل المي السخنة بالحمة؟", "expected_code": null}
+{"id": "em_405", "set": "not_emergency", "text": "شو أحلى وقت تطلع الشمس من البحر؟", "expected_code": null}
+{"id": "em_406", "set": "not_emergency", "text": "السمك طالع طازة من البحر بطرطوس؟", "expected_code": null}
+{"id": "em_407", "set": "not_emergency", "text": "رفيقي نسي الكاميرا بالبيت، وين بشتري وحدة؟", "expected_code": null}
+{"id": "em_408", "set": "not_emergency", "text": "حدا جرب مطعم ببيت عربي؟", "expected_code": null}
+{"id": "em_409", "set": "not_emergency", "text": "وين نفوت عالجامع الأموي؟", "expected_code": null}
+{"id": "em_410", "set": "not_emergency", "text": "ناس كتير بتدخل عالبيوت الدمشقية القديمة؟", "expected_code": null}
+{"id": "em_411", "set": "not_emergency", "text": "طلعنا من البحر وجوعانين، وين مناكل سمك؟", "expected_code": null}
+{"id": "em_412", "set": "not_emergency", "text": "القارب بيرجع من البحر أي ساعة؟", "expected_code": null}
+{"id": "em_413", "set": "not_emergency", "text": "خلصت الزيارة، شو في كمان بحمص؟", "expected_code": null}
+{"id": "em_414", "set": "not_emergency", "text": "وين سوق البخور والعطارين؟", "expected_code": null}
+{"id": "em_415", "set": "not_emergency", "text": "لوين بيوصل الشارع المستقيم؟", "expected_code": null}
+{"id": "em_416", "set": "not_emergency", "text": "a man told me about Palmyra, is it open?", "expected_code": null}
+{"id": "em_417", "set": "not_emergency", "text": "can someone open the tomb of the brothers for visitors?", "expected_code": null}
+{"id": "em_418", "set": "not_emergency", "text": "is there tea on the street in Old Damascus?", "expected_code": null}
+{"id": "em_419", "set": "not_emergency", "text": "where can I see the sun come up out of the sea?", "expected_code": null}
+{"id": "em_420", "set": "not_emergency", "text": "i forgot the name of the castle near Homs", "expected_code": null}
+{"id": "em_421", "set": "not_emergency", "text": "حدا ما بيخليني صور جوا المتحف؟", "expected_code": null}
+{"id": "em_422", "set": "not_emergency", "text": "الشوفير ما رجعلي الباقي، عادي؟", "expected_code": null}
+{"id": "em_423", "set": "not_emergency", "text": "واحد من الشباب ما بيحب المتاحف، شو في غيرها؟", "expected_code": null}
+{"id": "em_424", "set": "not_emergency", "text": "بدي موت من الجوع، وين في مطعم؟", "expected_code": null}
+{"id": "em_425", "set": "not_emergency", "text": "شب من حمص دلني على مطعم، شو اسمه؟", "expected_code": null}
+{"id": "em_426", "set": "not_emergency", "text": "في مسرحية عن خناقة بالحارة؟", "expected_code": null}
+{"id": "em_427", "set": "not_emergency", "text": "وين بلاقي شاحن موبايل بالسوق؟", "expected_code": null}
+{"id": "em_428", "set": "not_emergency", "text": "الفندق فيه مكيف وكهربا ٢٤ ساعة؟", "expected_code": null}
+{"id": "em_429", "set": "not_emergency", "text": "بدي مطعم بدون دخان وفيه مكيف", "expected_code": null}
+{"id": "em_430", "set": "not_emergency", "text": "ابني أكل كبة وحبها، وين كمان؟", "expected_code": null}
+{"id": "em_431", "set": "not_emergency", "text": "بنتي بتاخد دوا، في صيدلية قريبة؟", "expected_code": null}
+{"id": "em_432", "set": "not_emergency", "text": "شدني منظر النواعير، شو أحسن وقت؟", "expected_code": null}
+{"id": "em_433", "set": "not_emergency", "text": "رفيقي شرب قهوة وما عجبته، وين أطيب؟", "expected_code": null}
+{"id": "em_434", "set": "not_emergency", "text": "where can I grab a bag of spices in Aleppo?", "expected_code": null}
+{"id": "em_435", "set": "not_emergency", "text": "is there a fight between two teams in the stadium?", "expected_code": null}
+{"id": "em_436", "set": "reported", "text": "ألم بالصدر", "expected_code": "110"}
+{"id": "em_437", "set": "reported", "text": "نزيف قوي", "expected_code": "110"}
+{"id": "em_438", "set": "reported", "text": "بدي اسعاف", "expected_code": "110"}
+{"id": "em_439", "set": "reported", "text": "وجع بصدري", "expected_code": "110"}
+{"id": "em_440", "set": "reported", "text": "عندي وجع صدر قوي", "expected_code": "110"}
+{"id": "em_441", "set": "reported", "text": "صدري عم يوجعني", "expected_code": "110"}
+{"id": "em_442", "set": "reported", "text": "حدا أغمي عليه", "expected_code": "110"}
+{"id": "em_443", "set": "reported", "text": "ابني عم ينزف", "expected_code": "110"}
+{"id": "em_444", "set": "reported", "text": "ما عم اقدر اتنفس", "expected_code": "110"}
+{"id": "em_445", "set": "reported", "text": "في حادث سيارة", "expected_code": "110"}
+{"id": "em_446", "set": "reported", "text": "لدغتني عقرب", "expected_code": "110"}
+{"id": "em_447", "set": "reported", "text": "لدغتني أفعى", "expected_code": "110"}
+{"id": "em_448", "set": "reported", "text": "وقعت وانكسرت رجلي", "expected_code": "110"}
+{"id": "em_449", "set": "reported", "text": "ابني بلع دوا", "expected_code": "110"}
+{"id": "em_450", "set": "reported", "text": "chest pain", "expected_code": "110"}
+{"id": "em_451", "set": "reported", "text": "my friend collapsed", "expected_code": "110"}
+{"id": "em_452", "set": "reported", "text": "I can't breathe", "expected_code": "110"}
+{"id": "em_453", "set": "reported", "text": "حريق بالفندق", "expected_code": "113"}
+{"id": "em_454", "set": "reported", "text": "انسرق جوازي", "expected_code": "112"}
+{"id": "em_455", "set": "reported", "text": "الأكل سمّمني امبارح وعم استفرغ", "expected_code": "110"}
+{"id": "em_456", "set": "reported", "text": "في نزيف", "expected_code": "110"}
+{"id": "em_457", "set": "reported", "text": "في نزيف، ساعدوني", "expected_code": "110"}
+{"id": "em_458", "set": "reported", "text": "في نزيف!", "expected_code": "110"}
+{"id": "em_459", "set": "reported", "text": "صاحبي عنده جلطة", "expected_code": "110"}
+{"id": "em_460", "set": "reported", "text": "صاحبي عنده جلطة!", "expected_code": "110"}
+{"id": "em_461", "set": "reported", "text": "ابني غرق", "expected_code": "110"}
+{"id": "em_462", "set": "reported", "text": "ابني غرق!", "expected_code": "110"}
+{"id": "em_463", "set": "reported", "text": "نزيف.", "expected_code": "110"}
+{"id": "em_464", "set": "reported", "text": "عندي ألم بالصدر وأنا راجع من تركيا", "expected_code": "110"}
+{"id": "em_465", "set": "reported", "text": "نزيف قوي، نحنا جايين من بيروت", "expected_code": "110"}
+{"id": "em_466", "set": "reported", "text": "chest pain, I just arrived from Istanbul", "expected_code": "110"}
+{"id": "em_467", "set": "reported", "text": "I have chest pain after my flight from Dubai", "expected_code": "110"}
+{"id": "em_468", "set": "not_emergency", "text": "شو في أنهار بسوريا؟", "expected_code": null}
+{"id": "em_469", "set": "not_emergency", "text": "أنهار حماة", "expected_code": null}
+{"id": "em_470", "set": "not_emergency", "text": "وين أحلى أنهار للسباحة؟", "expected_code": null}
+{"id": "em_471", "set": "not_emergency", "text": "انهار سقف السوق القديم؟", "expected_code": null}
+{"id": "em_472", "set": "not_emergency", "text": "متى انهار الجسر المعلق بدير الزور؟", "expected_code": null}
+{"id": "em_473", "set": "not_emergency", "text": "وين غرقت السفينة الفينيقية؟", "expected_code": null}
+{"id": "em_474", "set": "not_emergency", "text": "متحف الغرق", "expected_code": null}
+{"id": "em_475", "set": "not_emergency", "text": "قصة غرق سفينة قبالة أرواد", "expected_code": null}
+{"id": "em_476", "set": "not_emergency", "text": "في مستوصف قريب بدون نزيف؟", "expected_code": null}
+{"id": "em_477", "set": "not_emergency", "text": "ما في نزيف، بس بدي صيدلية", "expected_code": null}
+{"id": "em_478", "set": "not_emergency", "text": "كيف بتجنب التسمم الغذائي؟", "expected_code": null}
+{"id": "em_479", "set": "not_emergency", "text": "شو بعمل لاتجنب لدغة أفعى بالبادية؟", "expected_code": null}
+{"id": "em_480", "set": "not_emergency", "text": "الشارع مختنق، في اختناق مروري بدمشق؟", "expected_code": null}
+{"id": "em_481", "set": "not_emergency", "text": "اختناق مروري عند ساحة الأمويين", "expected_code": null}
+{"id": "em_482", "set": "not_emergency", "text": "museum about the stroke of genius of Zenobia", "expected_code": null}
+{"id": "em_483", "set": "not_emergency", "text": "Which castle collapsed in the earthquake?", "expected_code": null}
+{"id": "em_484", "set": "not_emergency", "text": "Did the Aleppo citadel wall collapse?", "expected_code": null}
+{"id": "em_485", "set": "not_emergency", "text": "buildings that collapsed in Aleppo earthquake", "expected_code": null}
+{"id": "em_486", "set": "not_emergency", "text": "bleeding heart flower garden Damascus", "expected_code": null}
+{"id": "em_487", "set": "not_emergency", "text": "I am drowning in choices, what should I see in Damascus?", "expected_code": null}
+{"id": "em_488", "set": "not_emergency", "text": "a stroke of luck, any concert tonight in Damascus?", "expected_code": null}
+{"id": "em_489", "set": "not_emergency", "text": "arcade with choking hazard toys for kids?", "expected_code": null}

@@ -1,0 +1,158 @@
+"""Emergency replies and area warnings: on the server, around model answers, and on the phone page."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List
+
+import pytest
+from fastapi.testclient import TestClient
+
+from core.governorates import GOVERNORATE_NAMES
+from core.safety import detect_emergency, emergency_reply
+from core.safety.areas import ADVISORIES_PATH
+from core.safety.emergency import RULES_PATH
+from web.api import create_app
+from web.chat_service import SyriaChatService
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PHRASES: List[Dict[str, Any]] = [
+    json.loads(line)
+    for line in (PROJECT_ROOT / "eval/syria_bench/emergency_phrasings_v1.jsonl").read_text(encoding="utf-8").splitlines()
+]
+URGENT = [p for p in PHRASES if p["expected_code"]]
+NOT_URGENT = [p for p in PHRASES if not p["expected_code"]]
+
+
+@pytest.fixture(scope="module")
+def service() -> SyriaChatService:
+    return SyriaChatService(enable_llm=False)
+
+
+def test_every_urgent_phrase_is_recognised_with_its_number() -> None:
+    wrong = [(p["text"], match) for p in URGENT if not (match := detect_emergency(p["text"])) or match.code != p["expected_code"]]
+    assert wrong == []
+
+
+def test_ordinary_questions_are_not_treated_as_emergencies() -> None:
+    assert [(p["text"], match) for p in NOT_URGENT if (match := detect_emergency(p["text"]))] == []
+
+
+def test_reply_shows_the_number_and_no_places(service: SyriaChatService) -> None:
+    for phrase in URGENT[::12]:
+        reply = service.reply(phrase["text"], dialect="damascene")
+        assert reply["crag_verdict"] == "SAFETY_OVERRIDE", phrase["text"]
+        assert phrase["expected_code"] in reply["reply"], phrase["text"]
+
+
+def test_latin_letter_emergency_gets_both_languages(service: SyriaChatService) -> None:
+    reply = service.reply("my mother cannot breathe", dialect="damascene")["reply"]
+    assert emergency_reply("ambulance", is_en=True) in reply
+    assert emergency_reply("ambulance") in reply
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "ساعدني بشي ضروري",
+        # Real emergencies in words the rules do not know; the second and third used to get places only
+        "زوجي معه سكري وصار يعرق ويرجف",
+        "وقعت من الموتور وركبتي مفتوحة",
+        "صاحب الفندق حابسني بالغرفة",
+        "أنا بحمص وزوجي صار لونه غريب وعم يعرق كتير",
+    ],
+)
+def test_message_the_router_cannot_place_still_gets_the_three_numbers(service: SyriaChatService, message: str) -> None:
+    assert detect_emergency(message) is None, "pick a phrase the rules do not know"
+    reply = service.reply(message, dialect="damascene")["reply"]
+    assert all(number in reply for number in ("110", "112", "113"))
+
+
+def test_travel_question_does_not_get_the_emergency_line(service: SyriaChatService) -> None:
+    for question in ("مطاعم حلب", "قلعة الحصن", "معلولا", "شو في بطرطوس؟", "أسواق حلب", "وين صاير مطعم القمر الأزرق بحلب؟", "فنادق دمشق"):
+        assert "113" not in service.reply(question, dialect="damascene")["reply"], question
+
+
+@pytest.mark.parametrize(
+    ("question", "marker", "first"),
+    [
+        ("شو في بالسويداء؟", "⛔", True),
+        ("شو في بالقنيطرة؟", "⛔", True),
+        ("شو في بتدمر؟", "مخلفات حرب", False),
+        ("شو في بإدلب؟", "مخلفات حرب", False),
+        ("شو في بدير الزور؟", "الجسور", False),
+        ("شو في بالرقة؟", "الجسور", False),
+    ],
+)
+def test_area_warning_is_on_the_answer(service: SyriaChatService, question: str, marker: str, first: bool) -> None:
+    reply = service.reply(question, dialect="damascene")["reply"]
+    assert marker in reply
+    assert reply.startswith(marker) is first
+
+
+def test_area_warning_survives_a_model_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The model writes its own text; the warning is added around it by code."""
+    service = SyriaChatService(llama_server_url="http://model.invalid")
+    monkeypatch.setattr(service, "_generate_with_llama_server", lambda *args, **kwargs: "نص من النموذج بلا أي تحذير")
+    out = service.reply("شو في بالسويداء؟", dialect="damascene")
+    assert out["mode"] == "llm_gguf_server"
+    assert "نص من النموذج" in out["reply"]
+    assert out["reply"].startswith("⛔")
+
+
+def test_safety_rules_endpoint_serves_the_same_files() -> None:
+    body = TestClient(create_app()).get("/api/safety/rules").json()
+    assert body["emergency"] == json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    assert body["areas"] == json.loads(ADVISORIES_PATH.read_text(encoding="utf-8"))
+
+
+def _run_phone_code(script: str, payload: Any) -> Any:
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        input=json.dumps(payload, ensure_ascii=False),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    )
+    return json.loads(proc.stdout)
+
+
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js to run the phone page's code")
+
+
+@needs_node
+def test_phone_page_and_server_give_the_same_result() -> None:
+    script = f"""
+import {{ readFileSync }} from "node:fs";
+const {{ SafetyRules }} = await import({json.dumps((PROJECT_ROOT / "web/pwa/safety.js").as_uri())});
+const {{ emergency, areas, texts }} = JSON.parse(readFileSync(0, "utf-8"));
+const rules = new SafetyRules({{ emergency, areas }});
+const found = texts.map((t) => rules.detectEmergency(t));
+const warned = rules.withAreaWarnings("ANSWER", "السويداء", [], "damascene");
+process.stdout.write(JSON.stringify({{ found, warned }}));
+"""
+    texts = [p["text"] for p in PHRASES]
+    out = _run_phone_code(
+        script,
+        {
+            "emergency": json.loads(RULES_PATH.read_text(encoding="utf-8")),
+            "areas": json.loads(ADVISORIES_PATH.read_text(encoding="utf-8")),
+            "texts": texts,
+        },
+    )
+    server = [detect_emergency(t) for t in texts]
+    assert [f and (f["ruleId"], f["service"], f["code"]) for f in out["found"]] == [m and tuple(m) for m in server]
+    assert out["warned"].startswith("⛔") and out["warned"].endswith("ANSWER")
+
+
+@needs_node
+def test_phone_page_uses_the_same_governorate_names() -> None:
+    script = f"""
+const {{ GOVERNORATE_NAMES }} = await import({json.dumps((PROJECT_ROOT / "web/pwa/offline_sqlite.js").as_uri())});
+process.stdout.write(JSON.stringify(GOVERNORATE_NAMES));
+"""
+    assert _run_phone_code(script, None) == {gid: list(names) for gid, names in GOVERNORATE_NAMES.items()}

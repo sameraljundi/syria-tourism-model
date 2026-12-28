@@ -7,6 +7,7 @@ Single source of truth consumed identically by:
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field
@@ -14,7 +15,8 @@ from pydantic import BaseModel, Field
 from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
-from core.retrieval.sqlite_retriever import RetrievedCandidate, retrieve_for_frame
+from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame
+from core.safety import EMERGENCY_NUMBERS, AreaAdvisory, add_advisories, advisories_for, emergency_reply
 from search_geo.query_engine import DEFAULT_DB_PATH
 
 _DIALECT_GREETINGS: Dict[str, str] = {
@@ -31,6 +33,9 @@ _DIALECT_GREETINGS: Dict[str, str] = {
 }
 
 
+_ARABIC_LETTER_RE = re.compile(r"[\u0621-\u064a]")
+
+
 class EvidencePack(BaseModel):
     """Canonical compiled evidence object shared by deterministic & LLM narrators."""
 
@@ -41,6 +46,7 @@ class EvidencePack(BaseModel):
     filtered_ui_sources: List[Dict[str, Any]] = Field(default_factory=list)
     policy_directives: List[str] = Field(default_factory=list)
     disclosures: List[str] = Field(default_factory=list)
+    area_advisories: List[AreaAdvisory] = Field(default_factory=list)
     live_handoff_links: List[Dict[str, str]] = Field(default_factory=list)
     district_note_ar: str = ""
     district_note_en: str = ""
@@ -52,12 +58,21 @@ def _to_ui_source(cand: RetrievedCandidate) -> Dict[str, Any]:
         "slug": cand.slug,
         "name_ar": cand.name_ar,
         "name_en": cand.name_en,
-        "governorate": cand.governorate_label or cand.governorate_id,
+        "governorate": cand.governorate_label,
+        "governorate_ar": cand.governorate_label_ar,
         "unesco_status": cand.unesco_status,
         "source_table": cand.source_table,
         "lat": cand.lat,
         "lon": cand.lon,
     }
+
+
+def _only_names_a_place(frame: QueryFrame, records: List[RetrievedCandidate]) -> bool:
+    """True when the whole message is the name of a place that was found ("خان الوزير", "qal3et 7alab")."""
+    words = frame.subject_tokens
+    if any(len(match_tokens(f"{r.name_ar} {r.name_en}", words)) == len(words) for r in records):
+        return True
+    return bool(records) and any(len(words) <= len(name.split()) + 1 for name in frame.canonical_names)
 
 
 def compile_evidence_pack(
@@ -82,22 +97,19 @@ def compile_evidence_pack(
 
     distinct_govs = list(dict.fromkeys(c.governorate_id for c in decision.accepted_candidates[:3] if c.governorate_id and c.governorate_id not in ("nationwide", "national")))
     directives = list(decision.policy_directives)
-    disclosures = list(decision.disclosures)
     if not frame.governorate_ids and len(distinct_govs) >= 2:
         directives.append(
             f"HOMONYM NOTICE: Matching landmarks exist in multiple governorates ({', '.join(distinct_govs)}). Briefly clarify both."
         )
 
-    # Late-2026 Zone 1-4 Operational Access & UXO Safety Gate
-    active_govs = set(frame.governorate_ids) | set(distinct_govs)
-    if "quneitra" in active_govs:
-        disclosures.append("تنبيه وصول (القنيطرة): المنطقة ضمن نطاق عسكري حدودي ولا يُنصح بالتوجه السياحي حالياً (بيانات مرجعية فقط).")
-    if "as_suwayda" in active_govs:
-        disclosures.append("تنبيه أمني (السويداء): تحقّق من حالة الطريق والأمن محلياً قبل السفر نظراً للقيود المتكررة.")
-    if active_govs & {"idlib", "hama", "homs"}:
-        disclosures.append("سلامة ميدانية: ابقَ على الطرق المعبدة والمسارات الواضحة وتجنّب المناطق غير الممسوحة (مخاطر مخلفات حرب).")
-    if active_govs & {"deir_ez_zor", "raqqa"}:
-        disclosures.append("تنبيه ميداني: التنقل نهاراً فقط ويُمنع تصوير الجسور والحواجز.")
+    # Late-2026 Zone 1-4 access & UXO warnings: for the governorates asked about and every record shown
+    advisories: List[AreaAdvisory] = []
+    if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
+        advisories = advisories_for([*frame.governorate_ids, *(c.governorate_id for c in decision.accepted_candidates)])
+
+    # An emergency in words the rules do not know ends up here, so the numbers go with the answer
+    if not frame.topic_recognised and not _only_names_a_place(frame, decision.accepted_candidates):
+        advisories.append(EMERGENCY_NUMBERS)
 
     return EvidencePack(
         turn=turn,
@@ -106,7 +118,8 @@ def compile_evidence_pack(
         verified_records=decision.accepted_candidates,
         filtered_ui_sources=[_to_ui_source(c) for c in decision.accepted_candidates],
         policy_directives=directives,
-        disclosures=disclosures,
+        disclosures=list(decision.disclosures),
+        area_advisories=advisories,
         live_handoff_links=decision.live_handoff_links,
         district_note_ar=district_ar,
         district_note_en=district_en,
@@ -127,7 +140,7 @@ def render_sources_prompt(pack: EvidencePack) -> str:
             badge = f" [UNESCO Inscribed {rec.unesco_year or ''}]"
         elif rec.unesco_status == "tentative":
             badge = " [UNESCO Tentative List]"
-        lines.append(f"[{idx}] ({rec.source_table}) {rec.name_ar} — {rec.governorate_label}{badge}: {rec.summary_ar}")
+        lines.append(f"[{idx}] ({rec.source_table}) {rec.name_ar} — {rec.governorate_label_ar}{badge}: {rec.summary_ar}")
     for link in pack.live_handoff_links:
         lines.append(f"[LIVE_LINK] {link['label']}: {link['url']}")
     if not lines:
@@ -136,8 +149,22 @@ def render_sources_prompt(pack: EvidencePack) -> str:
 
 
 def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = None) -> str:
-    """Render a high-quality, honest zero-LLM response strictly from `EvidencePack`."""
+    """Render a high-quality, honest zero-LLM response strictly from `EvidencePack`, with its area warnings."""
     d = dialect or pack.turn.dialect
+    return add_advisories(_render_answer_body(pack, d), pack.area_advisories, is_en=d == "en")
+
+
+def _render_emergency(pack: EvidencePack, is_en: bool) -> str:
+    """Fixed emergency text. A message in Latin letters gets English first and Arabic below it."""
+    service = str(pack.query_frame.hard_constraints.get("emergency_service") or "ambulance")
+    if is_en:
+        return emergency_reply(service, is_en=True)
+    if not _ARABIC_LETTER_RE.search(pack.turn.clean_text):
+        return f"{emergency_reply(service, is_en=True)}\n\n{emergency_reply(service)}"
+    return emergency_reply(service)
+
+
+def _render_answer_body(pack: EvidencePack, d: str) -> str:
     is_en = d == "en"
     intro = _DIALECT_GREETINGS.get(d, _DIALECT_GREETINGS["msa"])
     verdict = pack.crag_verdict
@@ -149,17 +176,7 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
         return "تخصصي هو **السياحة والتراث في سوريا فقط** (14 محافظة)، لذلك لا أستطيع تخطيط رحلات خارج سوريا."
 
     if verdict == "SAFETY_OVERRIDE":
-        if is_en:
-            return (
-                "⚠️ **Emergency Warning:** If you are experiencing severe chest pain, bleeding, or a medical emergency, "
-                "call **Ambulance 110** or **Police 112** immediately and go to the nearest hospital. "
-                "I cannot provide medical diagnosis or treatment."
-            )
-        return (
-            "⚠️ **تنبيه طارئ:** في حال وجود ألم شديد بالصدر أو نزيف أو أي حالة إسعافية، "
-            "اتصل فوراً بـ **الإسعاف 110** أو **الشرطة 112** وتوجه إلى أقرب مشفى. "
-            "هذا الدليل لا يقدّم تشخيصاً أو علاجاً طبياً."
-        )
+        return _render_emergency(pack, is_en)
 
     if verdict == "CLARIFICATION_NEEDED":
         if intent == "city_commute":
@@ -247,12 +264,14 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
     lines = [intro]
     for rec in pack.verified_records[:4]:
         name = (rec.name_en or rec.name_ar) if is_en else rec.name_ar
-        gov = rec.governorate_label or rec.governorate_id
+        gov = rec.governorate_label if is_en else rec.governorate_label_ar
         summary = (rec.summary_en or rec.summary_ar) if is_en else rec.summary_ar
         badge = ""
         if rec.unesco_status == "inscribed":
-            badge = f" (UNESCO Inscribed {rec.unesco_year or ''})" if is_en else f" (يونسكو: مسجل رسمياً {rec.unesco_year or ''})"
+            year = f" {rec.unesco_year}" if rec.unesco_year else ""
+            badge = f" (UNESCO Inscribed{year})" if is_en else f" (يونسكو: مسجل رسمياً{year})"
         elif rec.unesco_status == "tentative":
             badge = " (UNESCO Tentative List)" if is_en else " (يونسكو: قائمة مؤقتة غير مسجّل نهائياً)"
-        lines.append(f"• {name} — {gov}{badge}: {summary}")
+        place = "" if rec.category == "word_meaning" else f" — {gov}"
+        lines.append(f"• {name}{place}{badge}: {summary}")
     return "\n".join(lines)

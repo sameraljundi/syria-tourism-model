@@ -24,6 +24,8 @@ from agents.mcp_server.data_bridge import SyriaDataBridge
 from audio.corpus.tour_builder import build_audio_tour_manifest
 from audio.receipt_ocr import audit_receipt
 from content.validate import load_content_dir
+from core.safety.areas import ADVISORIES_PATH as AREA_ADVISORIES_PATH
+from core.safety.emergency import RULES_PATH as EMERGENCY_RULES_PATH
 from planner import (
     JourneyPlanner,
     TripPlan,
@@ -198,6 +200,14 @@ def create_app(
             "dialects": [{"id": k, "label": v} for k, v in DIALECT_LABELS.items()],
             "llm_enabled": chat_service.enable_llm,
             "tier": chat_service.tier,
+        }
+
+    @app.get("/api/safety/rules")
+    def get_safety_rules() -> Dict[str, Any]:
+        """Emergency rules and area warnings, so the phone page can apply them without a connection."""
+        return {
+            "emergency": json.loads(EMERGENCY_RULES_PATH.read_text(encoding="utf-8")),
+            "areas": json.loads(AREA_ADVISORIES_PATH.read_text(encoding="utf-8")),
         }
 
     @app.post("/api/chat")
