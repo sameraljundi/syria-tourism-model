@@ -1,0 +1,52 @@
+# Facts for the whole country that no place record holds. core/nlu/money_questions.py decides which `topic` a question is about.
+#
+# - The text says only what a source that was opened says. A price, a rate or an opening hour that changes every day is not a fact for this file.
+# - Every fact shows the day of its last check. After `expires_at` the app adds that it can be out of date.
+# - A change goes live only after the owner accepts the pull request.
+schema_version: 1.0.0
+dataset_name: SAWWAH-Syria traveler facts v1
+ttl_policy: At most 90 days, 30 days for what changed in the last month
+traveler_facts:
+- id: old_and_new_pound
+  topic: old_and_new_pound
+  name_ar: الليرة القديمة والجديدة
+  name_en: Old and new Syrian pounds
+  text_ar: >-
+    منذ 1 كانون الثاني 2026 حُذف صفران من الليرة، فكل 100 ليرة قديمة تساوي ليرة جديدة واحدة، و5000 قديمة تساوي 50 جديدة.
+    الأوراق الجديدة هي 10 و25 و50 و100 و200 و500.
+    الأوراق القديمة لم تعد صالحة للدفع منذ 31 تموز 2026، فلا تقبلها إذا أُعطيت لك.
+    ما زال بعض الناس يذكرون الأسعار بالليرة القديمة، فاسأل دائماً: قديمة أم جديدة؟
+    من بقيت معه أوراق قديمة من السوريين يقدّم طلباً واحداً لسحبها إلى حساب مصرفي، عبر المصرف المركزي أو السورية للبريد. اسأل هناك عن الشروط الحالية.
+  text_en: >-
+    Two zeros were removed from the pound on 1 January 2026, so 100 old pounds are 1 new pound, and 5,000 old pounds are 50 new pounds.
+    The new notes are 10, 25, 50, 100, 200 and 500.
+    The old notes have not been valid for paying since 31 July 2026, so do not accept them.
+    Some people still say prices in old pounds, so always ask: old or new?
+    Syrians who still have old notes can make one request to have them paid into a bank account, through the Central Bank or Syrian Post. Ask there about the current conditions.
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  source_urls:
+  - https://asharq.com/politics/191109/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D8%A1-%D9%85%D9%87%D9%84%D8%A9-%D8%A7%D8%B3%D8%AA%D8%A8%D8%AF%D8%A7%D9%84-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9/
+  - https://www.syria.tv/%D9%85%D8%B5%D8%B1%D9%81-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%AA%D9%8A%D8%AD-%D8%B3%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7
+  - https://syriagoapp.com/en/updates/money-and-cards-in-syria
+  - https://learn.planetbanknote.com/syria-2026-redenomination/
+- id: paying_and_exchange
+  topic: paying_and_exchange
+  name_ar: الدفع والبطاقات وتصريف العملة
+  name_en: Paying, cards and changing money
+  text_ar: >-
+    احمل معك نقداً ما يكفي الرحلة كلها، دولاراً أو يورو بأوراق نظيفة غير ممزقة، وبدّلها على دفعات في مصرف أو مكتب صرافة مرخّص.
+    منذ تعميم 16 كانون الأول 2026 على المحلات أن تعرض أسعارها وتبيع بالليرة السورية فقط.
+    بدأت بطاقات Visa وMastercard الأجنبية تعمل في آب 2026، لكن في أماكن قليلة، ومعظم الصرافات الآلية للبطاقات المحلية فقط.
+    لا أعرف سعر الصرف اليوم، فاسأل عنه في أكثر من مكتب قبل أن تبدّل.
+  text_en: >-
+    Bring enough cash for the whole trip, in clean, untorn dollars or euros, and change it in small amounts at a bank or a licensed exchange office.
+    Since a circular of 16 December 2026, shops must show prices and sell in Syrian pounds only.
+    Foreign Visa and Mastercard cards began to work in August 2026, but only in a few places, and most cash machines take local cards only.
+    I do not know today's exchange rate, so ask at more than one office before you change money.
+  checked_at: '2026-12-28'
+  expires_at: '2027-01-27'
+  source_urls:
+  - https://syriagoapp.com/en/updates/money-and-cards-in-syria
+  - https://comesyria.com/en/guides/money-in-syria-cash-and-rates
+  - https://www.syria.tv/%D8%AA%D8%AD%D8%AA-%D8%B7%D8%A7%D8%A6%D9%84%D8%A9-%D8%A5%D8%BA%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%AD%D8%B5%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%84%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9

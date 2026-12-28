@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Travel warnings shown with every answer about these governorates, by the server (core/safety/areas.py) and by the offline phone page (web/pwa/safety.js). 'before' warnings open the reply, 'after' warnings close it. The phone page also shows them when the question contains one of the 'mentions' (normalized spelling, no hamza, ta marbuta as ha); the server uses its own place detection. 'reference_only' areas are answered from fixed text, never by the model.",
+ "about": "Travel warnings shown with every answer about these governorates, by the server (core/safety/areas.py) and by the offline phone page (web/pwa/safety.js). 'before' warnings open the reply, 'after' warnings close it. The phone page also shows them when the question contains one of the 'mentions' (normalized spelling, no hamza, ta marbuta as ha); the server uses its own place detection. 'reference_only' areas are answered from fixed text, never by the model. A warning that names a date carries its sources and the day of the last check; tests/test_area_warnings.py compares the warnings with the dangers in the records and in the place histories.",
  "advisories": [
   {
    "id": "quneitra_reference_only",
@@ -8,8 +8,8 @@
    "governorates": ["quneitra"],
    "mentions": ["قنيطره", "جولان", "quneitra", "golan"],
    "position": "before",
-   "ar": "⛔ **القنيطرة:** منطقة عسكرية حدودية، ولا يُنصح بالتوجّه إليها للسياحة حالياً. المعلومات هنا للمعرفة فقط.",
-   "en": "⛔ **Quneitra:** this is a military border area and tourist travel there is not advised at present. The information here is for reference only."
+   "ar": "⛔ **القنيطرة:** منطقة عسكرية حدودية قد تكون فيها ألغام ومخلفات حرب، ولا يُنصح بالتوجّه إليها للسياحة حالياً. المعلومات هنا للمعرفة فقط.",
+   "en": "⛔ **Quneitra:** this is a military border area that may hold mines and other remnants of war, and tourist travel there is not advised at present. The information here is for reference only."
   },
   {
    "id": "as_suwayda_reference_only",
@@ -17,16 +17,30 @@
    "governorates": ["as_suwayda"],
    "mentions": ["سويدا", "شهبا", "suwayda", "sweida", "shahba"],
    "position": "before",
-   "ar": "⛔ **السويداء:** المعلومات هنا للمعرفة فقط وليست توصية بالسفر. القيود على الطرق متكررة، فتحقّق من حالة الطريق والأمن محلياً قبل أي قرار.",
-   "en": "⛔ **As-Suwayda:** the information here is for reference only and is not a recommendation to travel. Road restrictions are frequent, so check the road and security situation locally before you decide."
+   "ar": "⛔ **السويداء:** لا يُنصح بالسفر إليها حالياً. تتجدّد فيها الاشتباكات المسلحة رغم وقف إطلاق النار منذ تموز 2025، وآخر ما نعرفه منها في 15 كانون الأول 2026، ويُغلق طريق دمشق من وقت إلى آخر. المعلومات هنا للمعرفة فقط.",
+   "en": "⛔ **As-Suwayda:** travel there is not advised at present. Armed clashes keep breaking out despite a ceasefire since July 2025, the latest we know of on 15 December 2026, and the road to Damascus is closed from time to time. The information here is for reference only.",
+   "checked_at": "2026-12-28",
+   "expires_at": "2027-01-27",
+   "source_urls": [
+    "https://www.almodon.com/arabworld/2026/12/15/%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-5-%D9%85%D9%86-%D9%82%D9%88%D9%89-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D8%A8%D9%87%D8%AC%D9%88%D9%85-%D9%85%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D9%81%D9%8A-%D8%B1%D9%8A%D9%81-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D8%A1",
+    "https://www.okaz.com.sa/politics/na/2272183",
+    "https://aa.com.tr/en/middle-east/4-syrian-security-personnel-injured-in-drone-attack-in-suwayda-2nd-incident-this-week/4140831",
+    "https://www.gov.uk/foreign-travel-advice/syria"
+   ]
   },
   {
    "id": "unexploded_ordnance",
-   "governorates": ["idlib", "hama", "homs"],
-   "mentions": ["ادلب", "حماه", "حمص", "تدمر", "افاميا", "idlib", "hama", "homs", "palmyra", "apamea"],
+   "governorates": ["idlib", "hama", "homs", "aleppo", "raqqa", "deir_ez_zor", "al_hasakah"],
+   "mentions": ["ادلب", "حماه", "حمص", "تدمر", "افاميا", " حلب ", " بحلب ", " عحلب ", " لحلب ", " الرقه ", " بالرقه ", " عالرقه ", " للرقه ", "الرصافه", "دير الزور", "ديرالزور", "حسكه", "idlib", "hama", "homs", "palmyra", "apamea", "aleppo", "raqqa", "deir ez zor", "hasakah"],
    "position": "after",
-   "ar": "⚠️ **مخلفات حرب:** خارج المدن، وخصوصاً في ريف إدلب وريف حماة وبادية تدمر، ابقَ على الطرق المعبّدة ولا تدخل الأراضي المفتوحة أو المباني المهجورة، ولا تلمس أي جسم غريب.",
-   "en": "⚠️ **Unexploded ordnance:** outside the cities, above all in rural Idlib, rural Hama and the desert around Palmyra, stay on paved roads, keep out of open land and abandoned buildings, and never touch unknown objects."
+   "ar": "⚠️ **مخلفات حرب:** خارج المدن، وخصوصاً في أرياف إدلب وحماة وحلب والرقة ودير الزور والحسكة وفي بادية تدمر، ابقَ على الطرق المعبّدة ولا تدخل الأراضي المفتوحة أو المباني المهجورة، ولا تلمس أي جسم غريب.",
+   "en": "⚠️ **Unexploded ordnance:** outside the cities, above all in the countryside of Idlib, Hama, Aleppo, Raqqa, Deir ez-Zor and Al-Hasakah and in the desert around Palmyra, stay on paved roads, keep out of open land and abandoned buildings, and never touch unknown objects.",
+   "checked_at": "2026-12-28",
+   "expires_at": "2027-03-28",
+   "source_urls": [
+    "https://www.euaa.europa.eu/country-guidance-syria-2026/security-situation-syria-recent-events/",
+    "https://english.news.cn/20260905/b44e5c2dd7eb4706875e2548ad764659/c.html"
+   ]
   },
   {
    "id": "no_bridge_photos",

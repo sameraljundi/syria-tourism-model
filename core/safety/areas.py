@@ -23,6 +23,9 @@ class AreaAdvisory(BaseModel):
     reference_only: bool = False
     ar: str
     en: str
+    checked_at: str = ""
+    expires_at: str = ""
+    source_urls: List[str] = []
 
 
 # Closes any answer to a message the router could not tie to a travel topic

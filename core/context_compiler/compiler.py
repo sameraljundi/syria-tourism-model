@@ -190,6 +190,10 @@ def compile_evidence_pack(
     if frame.same_name_governorates and len(asked) > 1:
         # One name in several governorates: those the answer only mentions as "also in" bring no warning with them
         shown, asked = shown[:MAX_SHOWN_RECORDS], []
+    if frame.primary_intent == "money_and_payment":
+        # Which money is valid does not depend on the place that the conversation was about before
+        said = frame.hard_constraints.get("governorate_ids") or []
+        asked = [g for g in asked if g != frame.context_governorate or g in said]
     advisories: List[AreaAdvisory] = []
     if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
         advisories = advisories_for([*asked, *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
@@ -230,6 +234,7 @@ def compile_evidence_pack(
             is_word_meaning
             or has_food_allergy
             or bool(frame.road)
+            or frame.primary_intent == "money_and_payment"
             or tells_history
             or any(a.reference_only for a in advisories)
         ),
@@ -428,6 +433,9 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             return f"لا أملك معلومات موثّقة عن مكان باسم «{entity}» في السجل المحلي دون إنترنت. هل لديك رابط للموقع على الخريطة أو اسم أقرب منطقة؟"
         return "لم أجد سجلاً موثّقاً مطابقاً في القاعدة المحلية دون إنترنت. جرّب البحث باسم محافظة أو معلم معروف."
 
+    if intent == "money_and_payment":
+        return _render_facts(pack, is_en)
+
     # CORRECT verdict: render verified records cleanly
     lines = [intro, *_record_lines(pack, is_en)]
     if asks_what_happened(pack.turn.normalized_ar) and shown[0].source_table in SIGHT_TABLES and not any(r.history for r in shown):
@@ -492,6 +500,20 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
     if _TRAIN_RE.search(pack.turn.normalized_ar):
         lines.append("I have no information about trains." if is_en else "لا أملك معلومات عن القطارات.")
     return "\n".join([state, *before, *lines] if asks_state else [*lines, *before, state])
+
+
+def _render_facts(pack: EvidencePack, is_en: bool) -> str:
+    """Facts for the whole country, each with the day of its last check."""
+    lines: List[str] = []
+    for rec in pack.verified_records:
+        checked = date_text(rec.extra["checked_at"], is_en=is_en)
+        if is_en:
+            last = f"Last checked: {checked}.{' This can have changed since, so ask locally.' if rec.extra['is_out_of_date'] else ''}"
+            lines.append(f"**{rec.name_en}:** {rec.summary_en}\n{last}")
+        else:
+            last = f"آخر تحقّق: {checked}.{' قد تكون المعلومات تغيّرت منذ ذلك اليوم، فاسأل محلياً.' if rec.extra['is_out_of_date'] else ''}"
+            lines.append(f"**{rec.name_ar}:** {rec.summary_ar}\n{last}")
+    return "\n".join(lines)
 
 
 def _render_top_places_instead(pack: EvidencePack, is_en: bool) -> str:
