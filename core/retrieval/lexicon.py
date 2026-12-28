@@ -61,6 +61,13 @@ _GENERIC_WORDS = {
 }
 
 
+# They say what kind of place a name stands for, not which one
+_SITE_WORDS = {
+    normalize_arabic(w, unify_teh_marbuta=True)
+    for w in ("في", "موقع", "الموقع", "مدينة", "مملكة", "آثار", "الأثري", "الأثرية", "القديم", "القديمة")
+}
+
+
 def _words(text: str) -> List[str]:
     norm = normalize_arabic(text, unify_teh_marbuta=True)
     return [w for w in _WORD_SPLIT_RE.split(norm) if w]
@@ -173,6 +180,21 @@ def record_names(name_ar: str, aliases: Iterable[str] = ()) -> List[Tuple[Tuple[
         if k and k not in _GOVERNORATE_KEYS
         and not (len(k) == 1 and (len(k[0]) < 4 or k[0] in _GENERIC_WORDS))
     ]
+
+
+def site_names(name_ar: str, aliases: Iterable[str] = ()) -> Dict[Tuple[str, ...], bool]:
+    """`record_names`, also for the part in brackets and without words like "site" or "ancient city".
+
+    Two records of one place agree on one of these: "الموقع الأثري في تدمر" and "موقع تدمر الأثري (عروس البادية)".
+    """
+    names = dict(record_names(name_ar, aliases))
+    for part in _BRACKETS_RE.findall(name_ar):
+        names.update((key, True) for key, _ in record_names(part.strip("()")) if key not in names)
+    for key, is_own in list(names.items()):
+        bare = tuple(w for w in key if w not in _SITE_WORDS)
+        if bare and bare != key:
+            names.update((k, is_own) for k, _ in record_names(" ".join(bare)) if k not in names)
+    return names
 
 
 def find_name(key: Tuple[str, ...], text: str) -> bool:

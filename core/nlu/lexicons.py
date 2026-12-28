@@ -240,6 +240,9 @@ STAY_TERMS: Tuple[str, ...] = (
     "اقامة", "حجز", "مبيت", "شاليه", "مزرعة", "نزل", "بوكينغ", "اهلين",
     "ahleen", "syriabooking", "halasyria", "hotel", "hotels", "guesthouse",
     "stay", "accommodation", "boutique", "airbnb", "otel",
+    # As a question only: "ما عم بنام من الوجع" is not about a hotel
+    "وين بنام", "وين ننام", "وين منام", "وين انام", "وين فيني نام", "وين فينا ننام", "place to sleep", "where to sleep",
+    "where can i sleep", "where can we sleep",
 )
 
 CITY_COMMUTE_TERMS: Tuple[str, ...] = (

@@ -152,6 +152,29 @@ def test_closed_places_and_dangers_are_on_the_answer(
     assert note in out["reply"], "the note must not depend on what the model wrote"
 
 
+@pytest.mark.parametrize(
+    ("question", "status", "danger"),
+    [
+        ("شو في بتدمر؟", "الدخول مقيّد", "مخلفات حرب"),
+        ("قلعة جعبر", "متضرّر", "مخلفات حرب"),
+        ("أفاميا", "متضرّر", "مخلفات حرب"),
+        ("قلعة الحصن", "متضرّر", "الجدران المتضرّرة"),
+        ("قلعة صلخد", "من الخارج فقط", "خطر سقوط"),
+    ],
+)
+def test_a_place_stored_twice_shows_the_warnings_of_both_records(
+    service: SyriaChatService, question: str, status: str, danger: str
+) -> None:
+    first_place = next(line for line in service.reply(question)["reply"].splitlines() if line.startswith("•"))
+    assert status in first_place and danger in first_place
+
+
+@pytest.mark.parametrize("question", ["بصرى", "شهبا"])
+def test_a_closed_part_does_not_close_the_whole_town(service: SyriaChatService, question: str) -> None:
+    first_place = next(line for line in service.reply(question)["reply"].splitlines() if line.startswith("•"))
+    assert "مغلق" not in first_place and "من الخارج فقط" not in first_place
+
+
 @pytest.mark.parametrize("question", ["وين قوس النصر بتدمر؟", "شو بتعرف عن بقين؟", "تدمر"])
 def test_no_emergency_line_when_the_question_only_names_a_known_place(service: SyriaChatService, question: str) -> None:
     out = service.reply(question, dialect="damascene")

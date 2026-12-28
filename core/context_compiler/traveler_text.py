@@ -63,6 +63,22 @@ _HAZARDS_AR: Tuple[Tuple[str, str], ...] = (
     (r"lifeguards|rescue station", "لا منقذين مؤكدين في الماء"),
     (r"not drink", "لا تشرب الماء دون معالجة"),
 )
+_CHECK_FIRST_RE = re.compile(r"\s*(?:verify|confirm|check)\b", re.IGNORECASE)
+_CHECK_FIRST_AR = "تحقّق محلياً قبل الذهاب"
+
+# The same for archaeological sites, where the wording of the records is general enough to be replaced
+_SITE_DANGERS: Tuple[Tuple[str, str, str], ...] = (
+    (r"(?<!no active )(?<!low )\buxo\b|ordnance|remnants of war", "خطر مخلفات حرب، ابقَ على المسارات المستخدمة",
+     "danger from remnants of war, stay on used paths"),
+    (r"\bborder(?:land)?\b|disengagement", "منطقة حدودية", "border area"),
+    (r"\bguide\b|escort", "اذهب مع مرافق محلي", "go with a local guide"),
+    (r"\bsecurity\b|checkpoint|permission|military", "تحقّق من الوضع الأمني والحواجز قبل الذهاب",
+     "check security and checkpoints before you go"),
+    (r"structural|masonry|vaults|earthquake|walkways|unsupported|spandrel|deck safety|footings|curtain walls|interior hall",
+     "أجزاء من البناء قد لا تكون ثابتة، ابتعد عن الجدران المتضرّرة", "parts may be unstable, keep away from damaged walls"),
+    (r"steep|\bfall hazards?|cliff|rockfall|trench|\bpits?\b|pitting|slopes|shafts|drops", "خطر سقوط، انتبه للحواف والحفر",
+     "danger of falling, watch for edges and pits"),
+)
 
 
 def safety_note(advisory: str, *, is_en: bool = False) -> str:
@@ -70,7 +86,16 @@ def safety_note(advisory: str, *, is_en: bool = False) -> str:
     if not advisory or is_en:
         return advisory
     dangers = [ar for pattern, ar in _HAZARDS_AR if re.search(pattern, advisory, re.IGNORECASE)]
+    if not dangers and _CHECK_FIRST_RE.match(advisory):
+        dangers = [_CHECK_FIRST_AR]
     return f"{'؛ '.join(dangers)} ({advisory.rstrip('.')})" if dangers else advisory
+
+
+def site_danger_note(advisory: str, *, is_en: bool = False) -> str:
+    """The dangers of an archaeological site in fixed words; empty when the record names none."""
+    found = [(ar, en) for pattern, ar, en in _SITE_DANGERS if re.search(pattern, advisory, re.IGNORECASE)]
+    note = "; ".join(en for _, en in found) if is_en else "؛ ".join(ar for ar, _ in found)
+    return note[:1].upper() + note[1:]
 
 
 def visit_note(access_status: str) -> Tuple[str, str]:
