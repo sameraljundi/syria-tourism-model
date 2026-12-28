@@ -52,7 +52,7 @@ faith_sites:
   faith_tradition: islamic
   sub_tradition: Ottoman Sufi takiya & mosque
   unesco_status: inscribed
-  conservation_access_status: open_to_visitors
+  conservation_access_status: partly_open_needs_field_check
   family_friendly: true
   accessible: true
   budget_tier:
@@ -1063,7 +1063,7 @@ faith_sites:
   faith_tradition: christian
   sub_tradition: Byzantine monastic pilgrimage complex
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   family_friendly: true
   accessible: false
   budget_tier:
@@ -1085,9 +1085,9 @@ faith_sites:
     pilgrimage complex), and is inscribed on the UNESCO World Heritage List. This record documents a religious
     and cultural heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
   summary_ar: من أعظم الكنائس البيزنطية في القرن الخامس الميلادي، بُنيت حول عمود الناسك سمعان العمودي
-    ضمن القرى الأثرية شمال سوريا. تعرضت أجزاء منها لأضرار جسيمة عام 2016.
+    ضمن القرى الأثرية شمال سوريا.
   summary_en: A monumental 5th-century Byzantine pilgrimage basilica built around Saint Simeon's pillar
-    in the Ancient Villages of Northern Syria. Damaged in 2016; confirm local access before visiting.
+    in the Ancient Villages of Northern Syria.
   trust_tier: verified_t2
   verification_status: needs_field_check
   verified_at: '2026-12-26'
@@ -1420,9 +1420,9 @@ faith_sites:
     the UNESCO World Heritage List. This record documents a religious and cultural heritage site, NOT
     a dining venue, hotel, or commercial entertainment facility.
   summary_ar: يضم ضريح القائد الإسلامي خالد بن الوليد، وأُعيد بناؤه بطرازه العثماني ذي القباب الفضية والحجر
-    الأبلق عام 1908 م. رُمم بعد أضرار النزاع.
-  summary_en: Houses the mausoleum of early Muslim commander Khalid ibn al-Walid, rebuilt in 1908 in distinctive
-    Ottoman ablaq style with nine silver domes and restored after conflict damage.
+    الأبلق مطلع القرن العشرين.
+  summary_en: Houses the mausoleum of early Muslim commander Khalid ibn al-Walid, rebuilt in the early 20th century
+    in distinctive Ottoman ablaq style with nine silver domes.
   trust_tier: verified_t2
   verification_status: source_verified
   verified_at: '2026-12-26'
@@ -2018,7 +2018,7 @@ faith_sites:
   faith_tradition: christian
   sub_tradition: Medieval Crusader-era cathedral (now museum)
   unesco_status: tentative_list
-  conservation_access_status: open_to_visitors
+  conservation_access_status: closed_needs_field_check
   family_friendly: true
   accessible: true
   budget_tier:

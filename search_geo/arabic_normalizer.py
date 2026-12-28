@@ -38,6 +38,8 @@ _ALEF_YA_TRANS = str.maketrans(
 # Punctuation cleanup (preserves Arabic letters, Latin letters/accents, digits, + for +963; strips ، ؛ ؟)
 _TOKEN_SPLIT_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3\+]+", flags=re.UNICODE)
 _WHITESPACE_RE = re.compile(r"\s+")
+# "Qal'at" and "Qalat" are one word. "what's" and the French "l'eau" keep their apostrophe
+_NAME_APOSTROPHE_RE = re.compile(r"(?<=[a-z]{2})['’‘`ʿʾ](?=[a-z])(?!(?:s|t|m|d|re|ve|ll)\b)")
 
 # Words starting with ع, ب, ل, و (in normalized Alef/Ya form) that MUST NEVER lose their first letter
 PROTECTED_INITIAL_WORDS: Set[str] = {
@@ -84,7 +86,7 @@ KNOWN_PROCLITIC_TARGETS: Set[str] = {
     "صيدنايا", "بلودان", "زبداني", "نبك", "قلمون", "يبرود", "مشقيتا", "صلنفة",
     "صلنفه", "كسب", "فرلق", "جبلة", "جبله", "حفة", "حفه", "بانياس", "مرقب",
     "عمريت", "صافيتا", "مشتي", "كفرون", "دريكيش", "قدموس", "مصياف", "شيزر",
-    "سلمية", "وادي", "نضاري", "مرمريتا", "حواش", "مشتاية", "قلعة", "قلعه",
+    "سلمية", "وادي", "نصاري", "نضاري", "نضارة", "مرمريتا", "حواش", "مشتاية", "قلعة", "قلعه",
     "قاسيون", "حميدية", "ميدان", "قيمرية", "شاغور", "ساروجة", "مزة", "ربوة",
     "جديدة", "عفرين", "سرجيلا", "بارة", "معرة", "شهبا", "قنوات", "صلخد",
     "ماري", "دورا", "طبقة", "رصافة", "راس", "تل",
@@ -262,13 +264,14 @@ def normalize_arabizi_token(token: str) -> str:
 
 
 def normalize_arabic(text: str, unify_teh_marbuta: bool = False) -> str:
-    """Normalize Arabic diacritics, tatweel, Alef/Ya variants, and Eastern digits."""
+    """Normalize Arabic diacritics, tatweel, Alef/Ya variants, Eastern digits, and apostrophes inside a Latin name."""
     if not text:
         return ""
     out = text.lower()
     out = _TASHKEEL_TATWEEL_RE.sub("", out)
     out = out.translate(_ALEF_YA_TRANS)
     out = out.translate(_DIGIT_TRANS)
+    out = _NAME_APOSTROPHE_RE.sub("", out)
     if unify_teh_marbuta:
         out = out.replace("ة", "ه")
     out = _WHITESPACE_RE.sub(" ", out).strip()

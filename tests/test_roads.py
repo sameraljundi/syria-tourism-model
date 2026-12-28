@@ -170,8 +170,8 @@ def test_a_model_never_writes_the_distance(monkeypatch: pytest.MonkeyPatch) -> N
 @pytest.mark.parametrize(
     ("question", "dialect", "unknown", "note"),
     [
-        ("is the road to Palmyra open?", "en", "I do not know the state of the road now", "Access is restricted"),
-        ("هل الطريق من حمص لتدمر آمن؟", "damascene", "لا أعرف حالة الطريق الآن", "الدخول مقيّد"),
+        ("is the road to Palmyra open?", "en", "I do not know the state of the road now", "The northern cemetery and the hippodrome are off limits"),
+        ("هل الطريق من حمص لتدمر آمن؟", "damascene", "لا أعرف حالة الطريق الآن", "المقبرة الشمالية وميدان السباق ممنوعان"),
         ("الطريق على قلعة الحصن مفتوحة؟", "damascene", "لا أعرف حالة الطريق الآن", "متضرّر"),
     ],
 )
@@ -185,7 +185,7 @@ def test_a_question_about_the_state_of_the_road_opens_with_what_is_unknown(
 
 def test_the_way_to_a_place_says_when_the_place_is_closed_or_damaged(service: SyriaChatService) -> None:
     for question in ("كيف بروح من حمص لتدمر؟", "كيف بروح على تدمر؟"):
-        assert "الدخول مقيّد، تحقّق محلياً قبل الذهاب" in service.reply(question, dialect="damascene")["reply"], question
+        assert "المقبرة الشمالية وميدان السباق ممنوعان" in service.reply(question, dialect="damascene")["reply"], question
 
 
 def test_no_answer_in_arabic_shows_a_road_with_its_english_names(service: SyriaChatService) -> None:

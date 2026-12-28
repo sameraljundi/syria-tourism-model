@@ -23,6 +23,10 @@ NOTES = {
     "ar": ("مغلق بحسب", "متضرّر", "مرمّم جزئياً", "الدخول مقيّد", "يُشاهد من الخارج"),
     "en": ("Closed according", "Damaged", "Partly restored", "Access is restricted", "Can be seen from the outside"),
 }
+with closing(sqlite3.connect(DEFAULT_DB_PATH)) as _conn:  # A dated event takes the place of the undated note
+    for _ar, _en in _conn.execute("SELECT text_ar, text_en FROM place_events WHERE access != '';"):
+        NOTES["ar"] += (_ar.rstrip("."),)
+        NOTES["en"] += (_en.rstrip("."),)
 BRACKETS_RE = re.compile(r"\([^)]*\)")
 NOT_THE_SAME = {"shahba_philippopolis"}  # A town, named together with its museum. Only the museum is closed
 SMALL_WORDS = {"the", "of", "and", "al", "el", "in", "at", "a"}
@@ -110,9 +114,9 @@ def test_every_answer_says_that_a_place_is_closed_damaged_or_restricted(service:
     ("question", "condition"),
     [
         ("شو بشوف بحلب؟", "جامع حلب الكبير — حلب (يونسكو: مسجل رسمياً 1986): **8 تشرين الأول 2026: أُعيد افتتاحه"),
-        ("قلعة صلاح الدين الأيوبي", "متضرّر"),
+        ("قلعة شيزر وقصر ابن وردان", "متضرّر"),
         ("Tell Leilan", "الدخول مقيّد"),
-        ("Monumental Arch of Palmyra", "Monumental Arch of Palmyra — حمص: **متضرّر"),  # the condition of the site around it
+        ("Monumental Arch of Palmyra", "Monumental Arch of Palmyra — حمص: **كانون الأول 2026: الموقع مفتوح"),  # the site around it
     ],
 )
 def test_a_condition_stored_under_another_name_is_found(service: SyriaChatService, question: str, condition: str) -> None:

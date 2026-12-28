@@ -21604,15 +21604,16 @@ entries:
   verification_status: source_verified
 - id: lex_place_wadi_al_nadara
   category: neighborhood_nickname
-  canonical_ar: وادي النضارى
+  canonical_ar: وادي النصارى
   canonical_en: Wadi al-Nadara
   target_table: places
   target_slug: null
   governorate: Homs
   region_cluster: central
   dialect_variants_ar:
-  - وادي النضارى
   - وادي النصارى
+  - وادي النضارة
+  - وادي النضارى
   stt_variants_ar:
   - وادي النصارى
   - وادي النضارى
@@ -21625,7 +21626,7 @@ entries:
   - Wadi Al Nadara
   intent_hint: place_discovery
   do_not_confuse_with: null
-  notes_ar: اسم محلي متداول في حمص، ويُقال أيضاً «وادي النصارى».
+  notes_ar: الاسم المتداول في ريف حمص الغربي. الاسم الرسمي «وادي النضارة».
   source_urls:
   - https://syrian.zone/transit
   - https://www.openstreetmap.org/copyright
@@ -32462,6 +32463,9 @@ entries:
   - 2al3et el hosn
   - krak des chevaliers
   - hosn el akrad
+  - qalat al hosn
+  - qalat el hosn
+  - crac des chevaliers
   en_fr_tr_variants:
   - Krak des Chevaliers
   - Krak des Chevaliers (FR)
@@ -32469,7 +32473,7 @@ entries:
   - Qal'at al-Hisn
   intent_hint: heritage_visit
   do_not_confuse_with: null
-  notes_ar: قلعة الحصن في محافظة حمص قرب وادي النضارى، مسجلة باليونسكو؛ ليست حماة. (Krak des Chevaliers in Homs governorate,
+  notes_ar: قلعة الحصن في محافظة حمص قرب وادي النصارى، مسجلة باليونسكو؛ ليست حماة. (Krak des Chevaliers in Homs governorate,
     UNESCO-inscribed; not Hama.)
   source_urls:
   - https://whc.unesco.org/en/statesparties/sy
@@ -32479,15 +32483,16 @@ entries:
   verification_status: source_verified
 - id: lex_arabizi_wadi_nasara
   category: arabizi
-  canonical_ar: وادي النضارى
+  canonical_ar: وادي النصارى
   canonical_en: Wadi al-Nasara
   target_table: places
   target_slug: null
   governorate: Homs
   region_cluster: central
   dialect_variants_ar:
-  - وادي النضارى
   - وادي النصارى
+  - وادي النضارة
+  - وادي النضارى
   stt_variants_ar:
   - وادي النضارى
   arabizi_variants:
@@ -32501,7 +32506,7 @@ entries:
   - Hristiyanlar Vadisi (TR)
   intent_hint: nature_visit
   do_not_confuse_with: null
-  notes_ar: وادي النضارى قرب قلعة الحصن بمحافظة حمص. (Wadi al-Nasara near Krak, Homs governorate.)
+  notes_ar: وادي النصارى قرب قلعة الحصن بمحافظة حمص. (Wadi al-Nasara near Krak, Homs governorate.)
   source_urls:
   - https://en.wikipedia.org/wiki/Syria
   - https://en.wikivoyage.org/wiki/Syria
@@ -32730,6 +32735,7 @@ entries:
   - qal3et sala7 el din
   - saladin castle
   - 2al3et salah el din
+  - qalat salah el din
   - sahyun
   en_fr_tr_variants:
   - Saladin Castle
@@ -33089,6 +33095,8 @@ entries:
   - qal3et el marqab
   - marqab castle
   - 2al3et el mar2ab
+  - qalat al marqab
+  - qalat el marqab
   - margat
   en_fr_tr_variants:
   - Marqab Castle
@@ -35920,7 +35928,7 @@ entries:
   - Şövalyeler Kalesi (TR)
   intent_hint: disambiguation
   do_not_confuse_with: حماة المدينة (Hama city)
-  notes_ar: قلعة الحصن بمحافظة حمص قرب وادي النضارى ومسجلة باليونسكو، وليست في حماة رغم قرب المسافة وتشابه الاسمين. (Krak
+  notes_ar: قلعة الحصن بمحافظة حمص قرب وادي النصارى ومسجلة باليونسكو، وليست في حماة رغم قرب المسافة وتشابه الاسمين. (Krak
     in Homs governorate, UNESCO-inscribed, not in Hama.)
   source_urls:
   - https://whc.unesco.org/en/statesparties/sy

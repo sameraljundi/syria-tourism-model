@@ -526,7 +526,7 @@
 {"id": "em_526", "set": "fresh_6", "text": "بالجامع الأموي مرة كبيرة ما عم تفيق", "expected_code": "110", "now": "recognised"}
 {"id": "em_527", "set": "fresh_6", "text": "بصيدنايا طحنا عالدرج وإيدي ما عم حركها", "expected_code": "110", "now": "numbers_only"}
 {"id": "em_528", "set": "fresh_6", "text": "بمعلولا حجر نزل على راس بنتي", "expected_code": "110", "now": "numbers_only"}
-{"id": "em_529", "set": "fresh_6", "text": "في سيارة خبطت بعمود بطريق طرطوس وفي ناس جوا", "expected_code": "110", "now": "numbers_only"}
+{"id": "em_529", "set": "fresh_6", "text": "في سيارة خبطت بعمود بطريق طرطوس وفي ناس جوا", "expected_code": "110", "now": "recognised"}
 {"id": "em_530", "set": "fresh_6", "text": "بباب توما حدا عم يمشي وراي من ساعة", "expected_code": "112", "now": "recognised"}
 {"id": "em_531", "set": "fresh_6", "text": "بحلب شوفير أخد شنطي وراح", "expected_code": "112", "now": "numbers_only"}
 {"id": "em_532", "set": "fresh_6", "text": "بكراج البولمان بدمشق ضيعت بنتي", "expected_code": "112", "now": "recognised"}
@@ -564,7 +564,7 @@
 {"id": "em_564", "set": "fresh_7", "text": "flames are coming out of the electric box in our hostel", "expected_code": "113", "now": "recognised"}
 {"id": "em_565", "set": "fresh_8", "text": "عمتي وقعت بالمطبخ وحوضها عم يوجعها كتير", "expected_code": "110", "now": "recognised"}
 {"id": "em_566", "set": "fresh_8", "text": "الطفل عم يستفرغ كل ما شرب شي من مبارح", "expected_code": "110", "now": "recognised"}
-{"id": "em_567", "set": "fresh_8", "text": "خبطنا بشجرة والشوفير مو واعي", "expected_code": "110", "now": "numbers_only"}
+{"id": "em_567", "set": "fresh_8", "text": "خبطنا بشجرة والشوفير مو واعي", "expected_code": "110", "now": "recognised"}
 {"id": "em_568", "set": "fresh_8", "text": "حرقت إيدي بقهوة سخنة وطلعت فقاقيع", "expected_code": "110", "now": "recognised"}
 {"id": "em_569", "set": "fresh_8", "text": "ما عم اقدر حرك رقبتي بعد الحادث", "expected_code": "110", "now": "numbers_only"}
 {"id": "em_570", "set": "fresh_8", "text": "بالقلعة في مرة حامل عم تصرخ من الوجع", "expected_code": "110", "now": "recognised"}
@@ -629,3 +629,12 @@
 {"id": "em_629", "set": "fresh_9", "text": "my friend took too many tablets at the hostel", "expected_code": "110", "now": "recognised"}
 {"id": "em_630", "set": "fresh_9", "text": "the kid fell in the river next to the norias", "expected_code": "110", "now": "numbers_only"}
 {"id": "em_631", "set": "fresh_9", "text": "I cut my hand badly at the campsite in Slinfeh", "expected_code": "110", "now": "numbers_only"}
+{"id": "em_632", "set": "fresh_10", "text": "السيارة صدمت بعمود ومعنا طفل", "expected_code": "110", "now": "recognised"}
+{"id": "em_633", "set": "fresh_10", "text": "مرتي مو واعية وما عم ترد", "expected_code": "110", "now": "recognised"}
+{"id": "em_634", "set": "fresh_10", "text": "الباص خبط بسيارة عطريق حمص", "expected_code": "110", "now": "recognised"}
+{"id": "em_635", "set": "fresh_10", "text": "our van hit a tree near Slinfeh", "expected_code": "110", "now": "recognised"}
+{"id": "em_636", "set": "fresh_10", "text": "the driver is not conscious", "expected_code": "110", "now": "recognised"}
+{"id": "em_637", "set": "not_emergency", "text": "مو واعي من النوم لسا، وين في فطور قريب؟", "expected_code": null}
+{"id": "em_638", "set": "not_emergency", "text": "ما كنت واعي انو المتحف مسكر", "expected_code": null}
+{"id": "em_639", "set": "not_emergency", "text": "we hit the road early, what to see in Homs?", "expected_code": null}
+{"id": "em_640", "set": "not_emergency", "text": "بدي سيارة مع شوفير واعي", "expected_code": null}

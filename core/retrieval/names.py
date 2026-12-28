@@ -253,7 +253,8 @@ def find_named_records(
                 continue
             start, end, records = found
             name_words = _without_cities(list(asked_words)) if asked_words else spelling[start:end]
-            if len(name_words) <= covered:
+            # Of two readings of the same words, the whole name wins: "Qalat al-Hosn" is the castle, not its museum
+            if (len(name_words), any(r.is_exact for r in records.values())) <= (covered, best is not None and best.is_exact):
                 continue
             used = {stem for word in name_words for stem in _stems(word)}
             is_whole = _is_all(subject_tokens, used)

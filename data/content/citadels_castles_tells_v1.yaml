@@ -40,7 +40,7 @@ archaeological_sites:
   archetype: castle_fortress
   era_period: Ayyubid and Mamluk periods (12th–13th centuries CE)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: closed_needs_field_check
   safety_uxo_border_advisory: Euphrates crossing proximity; verify regional security checkpoints and UXO clearance before
     visiting.
   contextual_header_ar: قلعة نجم في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى الفترتين الأيوبية
@@ -69,7 +69,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Early Byzantine period (5th century CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Conflict and 2023 earthquake damage reported; remain on cleared paths and check UXO status.
   contextual_header_ar: قلعة سمعان (كنيسة مار سمعان العمودي) في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية)
     يعود إلى العصر البيزنطي المبكر (القرن 5 م). يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً
@@ -155,7 +155,7 @@ archaeological_sites:
   archetype: citadel
   era_period: Seljuk, Ayyubid, and Mamluk eras (11th–13th centuries CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   safety_uxo_border_advisory: Urban Old City setting; low UXO risk but interior galleries require field access verification.
   contextual_header_ar: قلعة دمشق في محافظة دمشق هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى العصور السلجوقية والأيوبية
     والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة
@@ -297,7 +297,7 @@ archaeological_sites:
   archetype: citadel
   era_period: Roman theatre fortified in Fatimid and Ayyubid eras (2nd–13th centuries CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Southern Syria near Jordanian border; verify regional security and structural stability of vaults.
   contextual_header_ar: قلعة بصرى في محافظة درعا هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى مسرح روماني محصن في
     العصرين الفاطمي والأيوبي. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
@@ -586,7 +586,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Hellenistic, Roman, and Byzantine periods (c. 300 BCE–6th century CE)
   unesco_status: tentative_list
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Adjacent to Qal'at al-Madiq; extensive illicit excavation pits and potential UXO hazards reported.
   contextual_header_ar: أفاميا (أفامية) في محافظة حماة هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى العصور
     الهلنستية والرومانية والبيزنطية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
@@ -840,7 +840,7 @@ archaeological_sites:
   archetype: castle_fortress
   era_period: Crusader Hospitaller and Mamluk periods (12th–13th centuries CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: UNESCO site in danger; verify restored masonry zones and interior hall safety before entry.
   contextual_header_ar: قلعة الحصن في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى الفترتين الصليبية
     (الإسبتارية) والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً.
@@ -956,7 +956,7 @@ archaeological_sites:
   archetype: classical_ruin
   era_period: Roman and Palmyrene Imperial eras (1st–3rd centuries CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   safety_uxo_border_advisory: Desert conflict site with extensive structural damage and documented UXO clearance history;
     guide required.
   contextual_header_ar: الموقع الأثري في تدمر في محافظة حمص هو موقع أثري وتحصين تاريخي موثق (موقع أطلال كلاسيكية) يعود إلى
@@ -1104,7 +1104,7 @@ archaeological_sites:
   archetype: castle_fortress
   era_period: Byzantine, Crusader, and Ayyubid periods (10th–13th centuries CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Coastal mountain ridge; inspect bridge/trench railings and earthquake-affected masonry.
   contextual_header_ar: قلعة صلاح الدين في محافظة اللاذقية هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى العصور
     البيزنطية والصليبية والأيوبية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً
@@ -1444,7 +1444,7 @@ archaeological_sites:
   archetype: castle_fortress
   era_period: Crusader Hospitaller and Mamluk periods (11th–13th centuries CE)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: closed_needs_field_check
   safety_uxo_border_advisory: Coastal basalt citadel damaged in 2023 earthquake; avoid cordoned towers and falling masonry.
   contextual_header_ar: قلعة المرقب في محافظة طرطوس هو موقع أثري وتحصين تاريخي موثق (قلعة وحصن تاريخي) يعود إلى الفترتين الصليبية
     والمملوكية. يمثل هذا السجل معلماً أثرياً أو قلعة تاريخية وليس فندقاً أو مطعماً أو متجراً أو ملعباً حديثاً. تتطلب حالة

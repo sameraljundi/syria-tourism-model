@@ -57,7 +57,7 @@ def test_an_unknown_place_or_food_brings_no_other_places(service: SyriaChatServi
     assert "أشهر الأماكن" not in out["reply"]
 
 
-@pytest.mark.parametrize("message", ["أنا بحمص وزوجي صار لونه غريب وعم يعرق كتير", "في سيارة خبطت بعمود بطريق طرطوس وفي ناس جوا"])
+@pytest.mark.parametrize("message", ["أنا بحمص وزوجي صار لونه غريب وعم يعرق كتير", "عند نواعير حماة ولد نزل بالمي وما طلع"])
 def test_a_message_that_asks_nothing_brings_the_emergency_numbers_and_no_places(service: SyriaChatService, message: str) -> None:
     out = service.reply(message, dialect="damascene")
     assert "110" in out["reply"]
