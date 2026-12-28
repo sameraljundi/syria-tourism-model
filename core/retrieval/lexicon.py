@@ -64,9 +64,10 @@ GENERIC_WORDS = {
 
 
 # They say what kind of place a name stands for, not which one
-_SITE_WORDS = {
+SITE_WORDS = {
     normalize_arabic(w, unify_teh_marbuta=True)
-    for w in ("في", "موقع", "الموقع", "مدينة", "مملكة", "آثار", "الأثري", "الأثرية", "القديم", "القديمة")
+    for w in ("في", "موقع", "الموقع", "مدينة", "مملكة", "آثار", "الأثري", "الأثرية", "القديم", "القديمة",
+              "archaeological", "site", "ancient", "city", "town", "kingdom")
 }
 
 
@@ -218,7 +219,7 @@ def site_names(name_ar: str, aliases: Iterable[str] = ()) -> Dict[Tuple[str, ...
     for part in BRACKETS_RE.findall(name_ar):
         names.update((key, True) for key, _ in record_names(part.strip("()")) if key not in names)
     for key, is_own in list(names.items()):
-        bare = tuple(w for w in key if w not in _SITE_WORDS)
+        bare = tuple(w for w in key if w not in SITE_WORDS)
         if bare and bare != key:
             names.update((k, is_own) for k, _ in record_names(" ".join(bare)) if k not in names)
     return names

@@ -2,6 +2,9 @@
 
 Many places are stored twice: once with the text that answers questions, once with the condition of the site.
 A place gets the facts of every record that carries its name in the same governorate, and the strictest status wins.
+When none carries its Arabic name, the English name decides ("جامع حلب الكبير" and "الجامع الأموي الكبير في حلب" are both
+"Great Mosque of Aleppo"), then a name with a word more or less ("متحف شهبا", "متحف شهبا للفسيفساء"), then the
+archaeological site around it ("Monumental Arch of Palmyra").
 """
 
 from __future__ import annotations
@@ -10,12 +13,13 @@ import json
 import sqlite3
 from contextlib import closing
 from functools import lru_cache
+from math import cos, hypot, radians
 from pathlib import Path
-from typing import TYPE_CHECKING, Dict, List, NamedTuple, Set, Tuple
+from typing import TYPE_CHECKING, Callable, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
-from core.retrieval.lexicon import record_names, site_names
-from core.retrieval.names import name_key
+from core.retrieval.lexicon import BRACKETS_RE, SITE_WORDS, record_names, site_names, split_words
+from core.retrieval.names import Key, is_name_within, name_key, whole_names
 
 if TYPE_CHECKING:
     from core.retrieval.sqlite_retriever import RetrievedCandidate
@@ -29,6 +33,7 @@ _STATUS_STRICTEST_FIRST = (
     "exterior_only",
     "partially_restored_needs_field_check",
 )
+_GROUNDS_METERS = 250  # Records of one site are up to this far apart
 
 
 class _SiteRecord(NamedTuple):
@@ -36,6 +41,12 @@ class _SiteRecord(NamedTuple):
     slug: str
     status: str
     advisory: str
+    governorate_id: str = ""
+    arabic_names: FrozenSet[Key] = frozenset()
+    english_names: FrozenSet[Key] = frozenset()
+    site_words: Tuple[FrozenSet[str], ...] = ()  # Of an archaeological site: what makes its name, in Arabic and English
+    lat: Optional[float] = None
+    lon: Optional[float] = None
 
 
 _SiteIndex = Dict[Tuple[str, Tuple[str, ...]], List[_SiteRecord]]  # by governorate and name
@@ -49,9 +60,14 @@ def _site_index(db_file: str, _mtime: float) -> Tuple[_SiteIndex, Dict[Tuple[str
     with closing(sqlite3.connect(db_file)) as conn:
         for table in _SITE_TABLES:
             advisory = "safety_advisory" if table == "archaeological_sites" else "''"
-            rows = conn.execute(f"SELECT governorate_id, name_ar, slug, conservation_access_status, {advisory} FROM {table};")
-            for governorate, name_ar, slug, status, text in rows.fetchall():
-                record = by_slug[table, slug] = _SiteRecord(table, slug, status or "", text or "")
+            rows = conn.execute(
+                f"SELECT governorate_id, name_ar, name_en, slug, conservation_access_status, {advisory}, lat, lon FROM {table};"
+            )
+            for governorate, name_ar, name_en, slug, status, text, lat, lon in rows.fetchall():
+                record = by_slug[table, slug] = _SiteRecord(
+                    table, slug, status or "", text or "", governorate, whole_names(name_ar), whole_names(name_en),
+                    tuple(map(_naming_words, (name_ar, name_en))) if table == "archaeological_sites" else (), lat, lon,
+                )
                 # Brackets hold another name of a site, but the town of a bathhouse or market: "حمام منجك (بصرى الشام)"
                 names = site_names(name_ar) if table == "archaeological_sites" else dict(record_names(name_ar))
                 for key in {*names, *_cityless(name_ar)}:
@@ -70,6 +86,11 @@ def _cityless(name_ar: str) -> List[Tuple[str, ...]]:
     """The name that "جامع حلب الكبير" and "الجامع الكبير بحلب" share. One word ("متحف") is not enough of a name."""
     key = name_key(name_ar)
     return [key] if len(key) >= 2 else []
+
+
+def _naming_words(name: str) -> FrozenSet[str]:
+    """ "Palmyra" for "Archaeological Site of Palmyra": without brackets and words that every site can have."""
+    return frozenset(w for w in split_words(BRACKETS_RE.sub(" ", name)) if w not in SITE_WORDS and len(w) >= 4)
 
 
 def _strictest(statuses: List[str]) -> str:
@@ -97,7 +118,7 @@ def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str)
             cand.safety_advisory = str(row[0] or "") if row else ""
         elif cand.source_table in ("places", "evidence_rankings", *_SITE_TABLES):
             itself = {by_slug[ref] for ref in ((cand.source_table, cand.slug), cand.described_by) if ref in by_slug}
-            _add_site_facts(cand, itself, index)
+            _add_site_facts(cand, itself, index, by_slug.values())
 
 
 def _governorates_of_trip(path: Path, slug: str) -> List[str]:
@@ -107,12 +128,42 @@ def _governorates_of_trip(path: Path, slug: str) -> List[str]:
     return [gid for gid, (_, name_en) in GOVERNORATE_NAMES.items() if name_en in names]
 
 
-def _add_site_facts(cand: "RetrievedCandidate", itself: Set[_SiteRecord], index: _SiteIndex) -> None:
+def _same_place_by_other_name(cand: "RetrievedCandidate", records: Iterable[_SiteRecord]) -> Set[_SiteRecord]:
+    """For a place without a record under its Arabic name. The first rule that finds records of one status decides."""
+    nearby = [r for r in records if r.governorate_id == cand.governorate_id]
+    english, arabic = whole_names(cand.name_en), whole_names(cand.name_ar)
+    words = [frozenset(split_words(name)) for name in (cand.name_ar, cand.name_en)]
+    same_by: Tuple[Callable[[_SiteRecord], bool], ...] = (
+        lambda r: not english.isdisjoint(r.english_names),
+        # Arabic names begin with what the place is, so "قلعة جزيرة أرواد" is not "جزيرة أرواد"
+        lambda r: any(is_name_within(a, b) or is_name_within(b, a) for a in arabic for b in r.arabic_names),
+        lambda r: any(w and w <= own for w, own in zip(r.site_words, words)) and _is_close(cand, r),
+    )
+    for is_same in same_by:
+        found = [r for r in nearby if is_same(r)]
+        if len({r.status for r in found}) == 1:
+            return set(found)
+    return set()
+
+
+def _is_close(cand: "RetrievedCandidate", record: _SiteRecord) -> bool:
+    if None in (cand.lat, cand.lon, record.lat, record.lon):
+        return False
+    north = (cand.lat - record.lat) * 111_320
+    east = (cand.lon - record.lon) * 111_320 * cos(radians(cand.lat))
+    return hypot(north, east) <= _GROUNDS_METERS
+
+
+def _add_site_facts(
+    cand: "RetrievedCandidate", itself: Set[_SiteRecord], index: _SiteIndex, records: Iterable[_SiteRecord]
+) -> None:
     same_place = set(itself)
     part_of_it: Set[_SiteRecord] = set()
     names = site_names(cand.name_ar, cand.other_names) | {key: True for key in _cityless(cand.name_ar)}
     for key, is_own_name in names.items():
         (same_place if is_own_name else part_of_it).update(index.get((cand.governorate_id, key), ()))
+    if not same_place:
+        same_place = _same_place_by_other_name(cand, records)
     # A closed part does not close the place, but its dangers count ("قلعة المضيق" for Apamea)
     cand.access_status = _strictest([cand.access_status, *sorted(r.status for r in same_place)])
     cand.site_advisory = " ".join(sorted({r.advisory for r in same_place | part_of_it if r.advisory}))

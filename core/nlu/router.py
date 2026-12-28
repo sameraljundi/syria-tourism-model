@@ -25,6 +25,7 @@ from core.nlu.lexicons import (
     DINING_TERMS,
     EVENING_CAFE_TERMS,
     FAITH_TERMS,
+    FILLER_VERB_RE,
     FOOD_CATEGORY_MAP,
     FOREIGN_OUT_OF_SCOPE,
     GENERIC_SUBJECT_STOPWORDS,
@@ -43,7 +44,7 @@ from core.nlu.lexicons import (
     TRIP_PLANNING_TERMS,
 )
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
-from search_geo.arabic_normalizer import normalize_arabic, strip_proclitic_token
+from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
 _FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
@@ -204,6 +205,10 @@ def _extract_persona_deltas(norm_text: str) -> Dict[str, Any]:
     return deltas
 
 
+_NOT_A_SUBJECT = GENERIC_SUBJECT_STOPWORDS | {normalize_arabic(w) for w in ARABIC_STOPWORDS}
+_FAMILY_WORDS = {normalize_arabic(w) for w in PERSONA_CUES["family_kids"]}
+
+
 def _extract_subject_tokens(norm_text: str, stripped_text: str, loc_tokens: Set[str]) -> List[str]:
     tokens: List[str] = []
     seen: Set[str] = set()
@@ -212,14 +217,12 @@ def _extract_subject_tokens(norm_text: str, stripped_text: str, loc_tokens: Set[
             continue
         st = strip_proclitic_token(raw)
         bare = st[2:] if st.startswith("ال") and len(st) >= 5 else st
-        if (
-            raw in loc_tokens
-            or st in loc_tokens
-            or bare in loc_tokens
-            or raw in GENERIC_SUBJECT_STOPWORDS
-            or st in GENERIC_SUBJECT_STOPWORDS
-            or bare in GENERIC_SUBJECT_STOPWORDS
-        ):
+        # "بيوم" and "ونص" are the filler words "يوم" and "نص" with a preposition or "and"
+        unprefixed = raw[1:] if raw[0] in "بول" else raw
+        if not {raw, st, bare}.isdisjoint(loc_tokens) or not {raw, st, bare, unprefixed}.isdisjoint(_NOT_A_SUBJECT):
+            continue
+        # Who travels is a condition of the search (`family_kids`), not its subject
+        if FILLER_VERB_RE.fullmatch(raw) or not {raw, st, bare}.isdisjoint(_FAMILY_WORDS):
             continue
         if st not in seen:
             seen.add(st)

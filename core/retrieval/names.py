@@ -293,8 +293,18 @@ def find_shared_word(conn: sqlite3.Connection, question: str, subject_tokens: It
     return None
 
 
+@lru_cache(maxsize=4096)
+def whole_names(name_ar: str, name_en: str = "") -> FrozenSet[Key]:
+    """The names of a record in Arabic and English, each of two words or more: one word can name many things."""
+    return frozenset(key for key, is_whole in _names_of(name_ar, name_en, "") if is_whole and len(key) >= 2)
+
+
+def is_name_within(short: Key, long: Key) -> bool:
+    """True when `short` is `long`, or that name with words left out after the first one."""
+    rest = iter(long)
+    return len(short) >= 2 and long[:1] == short[:1] and all(w in rest for w in short)
+
+
 def carries_name(name: str, words: Key) -> bool:
     """True when `words` is the name in `name`, or that name with words left out."""
-    key = name_key(name)
-    rest = iter(key)
-    return len(words) >= 2 and key[:1] == words[:1] and all(w in rest for w in words)
+    return is_name_within(words, name_key(name))
