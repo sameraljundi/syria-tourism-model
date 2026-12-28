@@ -19,6 +19,7 @@ class AreaAdvisory(BaseModel):
     governorates: List[str]
     mentions: List[str]
     position: str
+    reference_only: bool = False
     ar: str
     en: str
 
@@ -44,6 +45,11 @@ def advisories_for(governorate_ids: Iterable[str]) -> List[AreaAdvisory]:
     """Return the warnings that apply to any of the given governorates."""
     ids = set(governorate_ids)
     return [a for a in _load_advisories() if ids & set(a.governorates)]
+
+
+def is_reference_only(governorate_id: str) -> bool:
+    """True for areas the guide describes but never invites anyone to visit."""
+    return any(a.reference_only for a in advisories_for([governorate_id]))
 
 
 def add_advisories(text: str, advisories: Iterable[AreaAdvisory], *, is_en: bool = False) -> str:

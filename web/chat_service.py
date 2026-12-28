@@ -348,7 +348,7 @@ class SyriaChatService:
         used_llm = False
         mode = "rag_deterministic"
 
-        if pack.crag_verdict in bypass_llm_verdicts:
+        if pack.crag_verdict in bypass_llm_verdicts or pack.fixed_text_only:
             answer = render_deterministic_answer(pack, dialect=effective_dialect)
         else:
             rag_ctx = render_sources_prompt(pack)

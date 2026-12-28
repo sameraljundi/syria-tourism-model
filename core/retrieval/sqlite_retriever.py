@@ -18,6 +18,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
 from core.retrieval.lexicon import explain_word, match_place_and_dish_names
+from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from search_geo.arabic_normalizer import normalize_arabic, normalize_query
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
@@ -794,6 +795,9 @@ def _retrieve_governorate_overview(
     for r in rows:
         wanted = set(normalize_arabic(str(r["name_ar"]), unify_teh_marbuta=True).split())
         place = min((d for d in described if wanted <= d[0]), key=lambda d: len(d[0]), default=(set(), {}))[1]
+        if not place and is_reference_only(governorate_id):
+            # A bare score reads as a tip to go there
+            continue
         out.append(
             RetrievedCandidate(
                 source_table="evidence_rankings",
@@ -922,6 +926,7 @@ def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, fram
                 frame.subject_tokens = [t for t in frame.subject_tokens if t not in match.matched_words]
                 if frame.primary_intent == "general_syria" and not frame.subject_tokens:
                     frame.entity_resolution_type = "LOCATION_OVERVIEW"
+                    frame.topic_recognised = True
             continue
         frame.canonical_names.append(match.canonical_ar)
         if not frame.subject_tokens:
