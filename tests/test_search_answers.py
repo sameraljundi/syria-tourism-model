@@ -171,3 +171,47 @@ def test_a_verified_place_is_never_lost_behind_an_import(service: SyriaChatServi
 )
 def test_the_place_named_in_the_question_comes_first(service: SyriaChatService, question: str, slug: str) -> None:
     assert service.reply(question, dialect="damascene")["sources"][0]["slug"] == slug
+
+
+# --- The valley near Crac des Chevaliers: «وادي النصارى» to its people, «وادي النضارة» on official papers ---
+
+
+def test_no_record_mixes_the_two_names_of_the_valley() -> None:
+    """The records, the voice prompts and even the correction of speech wrote «وادي النضارى», which is neither."""
+    with sqlite3.connect(DEFAULT_DB_PATH) as conn:
+        tables = [t for (t,) in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND sql NOT LIKE 'CREATE VIRTUAL%';")]
+        wrong = [
+            (table, column)
+            for table in tables
+            for (_, column, *_) in conn.execute(f"PRAGMA table_info({table});").fetchall()
+            if column != "variants_json"  # what travelers may write
+            and conn.execute(f"SELECT 1 FROM {table} WHERE {column} LIKE '%النضارى%' LIMIT 1;").fetchone()
+        ]
+    assert wrong == []
+
+
+@pytest.mark.parametrize("name", ["وادي النصارى", "وادي النضارة", "وادي النضارى"])
+def test_the_valley_is_found_by_each_name(service: SyriaChatService, name: str) -> None:
+    out = service.reply(f"شو في ب{name}؟", dialect="damascene")
+    assert out["sources"][0]["slug"] == "wadi_al_nadara_marmarita"
+
+
+# --- Names in Latin letters ---
+
+
+@pytest.mark.parametrize(
+    ("name", "slugs"),
+    [
+        ("Qal'at Najm", {"sy-arch-002"}),
+        ("Qal’at Najm", {"sy-arch-002"}),
+        ("Qalat Najm", {"sy-arch-002"}),
+        ("Qalat al-Hosn", {"crac_des_chevaliers", "sy-arch-003"}),
+        ("Qal'at al-Hosn", {"crac_des_chevaliers", "sy-arch-003"}),
+        ("Qalat Salah El-Din", {"qalat_salah_el_din_latakia", "sy-arch-039"}),
+        ("Qalat al-Marqab", {"al_marqab_castle_baniyas", "sy-arch-051"}),
+        ("Qalat Jabar", {"qalat_jabar_lake_euphrates"}),
+    ],
+)
+def test_a_castle_is_found_with_or_without_the_apostrophe(service: SyriaChatService, name: str, slugs: set) -> None:
+    """ "Qalat al-Hosn" used to answer with the road from Tartus, and "Qal'at Najm" with a camp site near the castle."""
+    assert service.reply(name, dialect="en")["sources"][0]["slug"] in slugs

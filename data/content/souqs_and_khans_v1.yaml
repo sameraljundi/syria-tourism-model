@@ -393,7 +393,7 @@ souqs_and_khans:
   archetype: covered_souq
   era_founded: Mamluk (14th c.) / Ottoman expansions
   unesco_status: inscribed
-  conservation_access_status: partially_restored_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   traditional_goods:
   - Aleppo laurel soap
   - silk
@@ -586,7 +586,7 @@ souqs_and_khans:
   archetype: covered_souq
   era_founded: Mamluk / Ottoman (rehabilitated 2018-2020)
   unesco_status: inscribed
-  conservation_access_status: partially_restored_needs_field_check
+  conservation_access_status: open_to_visitors
   traditional_goods:
   - nuts
   - spices
@@ -717,7 +717,7 @@ souqs_and_khans:
   archetype: covered_souq
   era_founded: Mamluk / Ottoman
   unesco_status: none
-  conservation_access_status: partially_restored_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   traditional_goods:
   - cloth
   - clothing
@@ -878,7 +878,7 @@ souqs_and_khans:
   archetype: historic_khan
   era_founded: Ottoman (16th c.)
   unesco_status: none
-  conservation_access_status: partially_restored_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   traditional_goods:
   - Latakia smoked tobacco (historical)
   - museum artifacts from Ugarit and Ebla
@@ -1016,7 +1016,7 @@ souqs_and_khans:
   archetype: caravanserai
   era_founded: Ottoman (1573-1574 / 981 AH)
   unesco_status: none
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: closed_needs_field_check
   traditional_goods:
   - historical overland caravan waystation
   - mosaic museum (post-1985 restoration)

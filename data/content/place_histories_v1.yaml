@@ -152,3 +152,814 @@ place_histories:
     text_en: Funding was announced for a project to restore it and its surroundings. No start date was given.
     source_urls:
     - https://www.thenationalnews.com/news/uae/2026/11/17/sheikha-fatima-to-pay-for-75-million-restoration-of-umayyad-mosque-in-damascus/
+- id: crac_des_chevaliers
+  name_ar: قلعة الحصن
+  name_en: Crac des Chevaliers
+  governorate: Homs
+  records:
+  - places/crac_des_chevaliers
+  - archaeological_sites/sy-arch-030
+  - initiatives/init_hms_krak_des_chevaliers
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1142'
+    text_ar: تسلّمها فرسان الإسبتارية وأعادوا بناءها في السنوات التالية.
+    text_en: The Knights Hospitaller took it over and rebuilt it in the years that followed.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Krak_des_Chevaliers
+  - date: '2006'
+    text_ar: أُدرجت على قائمة التراث العالمي مع قلعة صلاح الدين.
+    text_en: It joined the World Heritage List together with Qal'at Salah El-Din.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Krak_des_Chevaliers
+  - date: '2013-07'
+    condition: damaged
+    text_ar: تضرّرت بالقصف، ومنها الساحة الداخلية والمدخل وبرج بيبرس والواجهة الشمالية.
+    text_en: Shelling damaged it, among other parts the inner courtyard, the entrance, the Baibars tower and the northern facade.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2523311/
+    - https://en.wikipedia.org/wiki/Krak_des_Chevaliers
+  - date: '2023-02-06'
+    condition: damaged
+    text_ar: سبّب الزلزال تشققات وانهيارات جديدة فيها.
+    text_en: The earthquake caused new cracks and collapses.
+    source_urls:
+    - https://thedarkatlas.com/posts/krak-des-chevaliers-syria
+  - date: '2026-07-09'
+    condition: under_restoration
+    text_ar: أُعلن إصلاح معظم أضرار القصف، مع استمرار العمل.
+    text_en: Most of the damage from the shelling was reported repaired, with work going on.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2523311/
+  - date: '2026-12'
+    condition: under_restoration
+    access: open
+    text_ar: مفتوحة للزوار مع استمرار الترميم.
+    text_en: Open to visitors while restoration goes on.
+    source_urls:
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+    - https://thedarkatlas.com/posts/krak-des-chevaliers-syria
+- id: palmyra
+  name_ar: موقع تدمر الأثري
+  name_en: Site of Palmyra
+  governorate: Homs
+  records:
+  - places/site_of_palmyra
+  - places/palmyra_archaeological_site
+  - archaeological_sites/sy-arch-034
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1980'
+    text_ar: أُدرج على قائمة التراث العالمي.
+    text_en: It joined the World Heritage List.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Palmyra
+  - date: '2015-08-23'
+    condition: damaged
+    text_ar: دُمّر معبد بعلشمين.
+    text_en: The Temple of Baalshamin was destroyed.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Palmyra
+  - date: '2015-08-30'
+    condition: damaged
+    text_ar: دُمّر هيكل معبد بل. ودُمّرت في الأسابيع التالية مدافن برجية، منها برج إيلابل.
+    text_en: The sanctuary of the Temple of Bel was destroyed. Tower tombs, among them the Tower of Elahbel, were found destroyed in the weeks that followed.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Palmyra
+  - date: '2015-10'
+    condition: damaged
+    text_ar: دُمّر قوس النصر.
+    text_en: The Monumental Arch was destroyed.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Palmyra
+  - date: '2017-01'
+    condition: damaged
+    text_ar: عُرف أن واجهة المسرح تضرّرت، وأن 12 عموداً من أصل 16 في التترابيلون سقطت.
+    text_en: It became known that the facade of the theatre was damaged and that 12 of the 16 columns of the tetrapylon had been brought down.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Palmyra
+  - date: '2026-05'
+    text_ar: بدأت إزالة الألغام في قطاع المقبرة الشمالية وميدان السباق.
+    text_en: Mine clearance began in the northern cemetery and the hippodrome.
+    source_urls:
+    - https://comesyria.com/ar/maalumat/kayfa-tasil-ila-tadmur
+  - date: '2026-12'
+    condition: damaged
+    access: partly_open
+    text_ar: الموقع مفتوح بلا رسم دخول على المسارات التي أُزيلت منها الألغام، ومنها شارع الأعمدة والمسرح ووادي المدافن. المقبرة الشمالية وميدان السباق ممنوعان، والقلعة والمتحف مغلقان.
+    text_en: The site is open without a fee on the paths cleared of mines, among them the colonnade, the theatre and the Valley of the Tombs. The northern cemetery and the hippodrome are off limits, and the citadel and the museum are closed.
+    source_urls:
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+    - https://comesyria.com/ar/maalumat/kayfa-tasil-ila-tadmur
+- id: saint_simeon
+  name_ar: قلعة سمعان
+  name_en: Church of Saint Simeon Stylites
+  governorate: Aleppo
+  records:
+  - places/saint_simeon_stylites_qalat_samaan
+  - places/qalat_samaan_st_simeon
+  - archaeological_sites/sy-arch-003
+  - faith_sites/fh-ale-004
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '473'
+    text_ar: بدأ نحو هذا العام بناء الكنيسة حول عمود القديس سمعان.
+    text_en: Building of the church around the pillar of Saint Simeon began at about this time.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  - date: '2011'
+    text_ar: أُدرجت على قائمة التراث العالمي ضمن القرى الأثرية في شمال سوريا.
+    text_en: It joined the World Heritage List as part of the Ancient Villages of Northern Syria.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  - date: '2016-05'
+    condition: damaged
+    text_ar: تضرّر ما بقي من عمود القديس سمعان بغارة جوية.
+    text_en: An airstrike damaged what remained of the pillar of Saint Simeon.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  - date: '2023-02'
+    condition: damaged
+    text_ar: انهار قوس المدخل الغربي في الزلزال.
+    text_en: The arch of the western entrance hall collapsed in the earthquake.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Church_of_Saint_Simeon_Stylites
+  - date: '2026-09-28'
+    condition: restored
+    access: open
+    text_ar: أُعيد افتتاحها للزوار بعد ترميم شمل إعادة العمود إلى مكانه وتأهيل الممرات وتدعيم الأجزاء الخطرة.
+    text_en: It reopened to visitors after a restoration that put the pillar back, repaired the paths and strengthened dangerous parts.
+    source_urls:
+    - https://sana.sy/tourism/2592388/
+- id: qalat_salah_el_din
+  name_ar: قلعة صلاح الدين الأيوبي
+  name_en: Qal'at Salah El-Din
+  governorate: Latakia
+  records:
+  - places/qalat_salah_el_din_latakia
+  - places/qalat_salah_el_din
+  - archaeological_sites/sy-arch-039
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1188-07-29'
+    text_ar: دخلها صلاح الدين بعد حصار ثلاثة أيام.
+    text_en: Saladin took it after a siege of three days.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Salah_Ed-Din
+  - date: '2006'
+    text_ar: أُدرجت على قائمة التراث العالمي مع قلعة الحصن.
+    text_en: It joined the World Heritage List together with Crac des Chevaliers.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Salah_Ed-Din
+  - date: '2023-02'
+    condition: damaged
+    access: closed
+    text_ar: انهار أحد أبراجها في الزلزال وتشققت واجهتها الرئيسية، وأُغلقت أمام الزوار.
+    text_en: One of its towers collapsed in the earthquake, its main facade cracked, and it closed to visitors.
+    source_urls:
+    - https://english.aawsat.com/home/article/4210101/syrian-castle-among-quake-hit-ancient-sites-risk
+    - https://sana.sy/culture-and-arts/2506019/
+  - date: '2025-02-11'
+    condition: damaged
+    text_ar: كُلّفت فرق هندسية بترميم الأجزاء التي أصابها الزلزال.
+    text_en: Engineering teams were told to restore the parts hit by the earthquake.
+    source_urls:
+    - https://sana.sy/governorates/latakia/2188962/
+  - date: '2026-05'
+    condition: under_restoration
+    access: open
+    text_ar: أُعيد افتتاحها للزوار. الماء والكهرباء فيها ما زالا ناقصين.
+    text_en: It reopened to visitors. Water and electricity are still lacking there.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2506019/
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: ancient_city_of_bosra
+  name_ar: مدينة بصرى الشام القديمة
+  name_en: Ancient City of Bosra
+  governorate: Daraa
+  records:
+  - places/ancient_city_of_bosra
+  - archaeological_sites/sy-arch-011
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1980'
+    text_ar: أُدرجت على قائمة التراث العالمي.
+    text_en: It joined the World Heritage List.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Bosra
+  - date: '2011'
+    condition: damaged
+    text_ar: توقفت السياحة فيها. وتضرّرت آثارها في السنوات التالية بالقصف والحفر غير القانوني.
+    text_en: Tourism came to a halt. In the years that followed, shelling and illegal digging damaged its monuments.
+    source_urls:
+    - https://sana.sy/locals/2604307/
+  - date: '2025'
+    condition: under_restoration
+    text_ar: بدأت أعمال التأهيل.
+    text_en: Rehabilitation work began.
+    source_urls:
+    - https://sana.sy/locals/2604307/
+  - date: '2026-10'
+    condition: under_restoration
+    access: open
+    text_ar: عاد الزوار إلى المسرح الروماني والقلعة بعد تجهيزهما، ويستمر الترميم.
+    text_en: Visitors are back at the Roman theatre and the citadel after repairs, and restoration goes on.
+    source_urls:
+    - https://sana.sy/locals/2604307/
+    - https://n.chamtimes.com/703094/
+- id: al_madina_souq_aleppo
+  name_ar: سوق المدينة في حلب
+  name_en: Al-Madina Souq
+  governorate: Aleppo
+  records:
+  - places/al_madina_covered_souqs_aleppo
+  - places/al_madina_souq_aleppo
+  - souqs_and_khans/alp_souq_al_madina
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2012-09'
+    condition: damaged
+    text_ar: بدأ القتال حوله، واحترقت أجزاء كثيرة منه ودُمّرت أجزاء أخرى.
+    text_en: Fighting reached it. Many parts burnt and others were destroyed.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Al-Madina_Souq
+  - date: '2024-08-28'
+    condition: under_restoration
+    access: partly_open
+    text_ar: أُعيد افتتاح أربعة أسواق بعد ترميمها، هي الحدادين والحبال والسقطية 2 والأحمدية، فصار عدد الأسواق المفتوحة من جديد سبعة.
+    text_en: Four restored souks reopened (al-Haddadin, al-Hibal, al-Saqatiyah 2 and al-Ahmadiyah), which made seven in all.
+    source_urls:
+    - https://arabic.news.cn/20240829/235ca756ebf745908f01e3f5fea5fd52/c.html
+  - date: '2026-04-18'
+    condition: under_restoration
+    access: partly_open
+    text_ar: عادت الحركة إلى أجزاء من الأسواق، وبقيت أجزاء أخرى مدمّرة وبلا سقوف.
+    text_en: Parts of the souks are busy again. Others are still in ruins and without roofs.
+    source_urls:
+    - https://arabic.news.cn/20260418/5932703e4ca54b74bd8154883c08cd4f/c.html
+  - date: '2026-07-24'
+    condition: under_restoration
+    text_ar: يجري ترميم خمسة أسواق أخرى، هي العطارين والباطية والسرماطية وإسطنبول والجوخ.
+    text_en: Five more souks are under restoration (al-Attarin, al-Batiyah, al-Sarmatiyah, Istanbul and al-Jukh).
+    source_urls:
+    - https://sana.sy/locals/2536001/
+- id: souq_al_saqatiyah
+  name_ar: سوق السقطية
+  name_en: Souq al-Saqatiyah
+  governorate: Aleppo
+  records:
+  - souqs_and_khans/alp_souq_al_saqatiyah
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2024-08-28'
+    condition: restored
+    access: open
+    text_ar: أُعيد افتتاح السقطية 2 بعد الترميم. وكان السقطية 1 قد افتُتح قبله.
+    text_en: Al-Saqatiyah 2 reopened after its restoration. Al-Saqatiyah 1 had opened before it.
+    source_urls:
+    - https://arabic.news.cn/20240829/235ca756ebf745908f01e3f5fea5fd52/c.html
+- id: khalid_ibn_al_walid_mosque
+  name_ar: جامع خالد بن الوليد بحمص
+  name_en: Khalid ibn al-Walid Mosque
+  governorate: Homs
+  records:
+  - places/khalid_ibn_al_walid_mosque
+  - places/khalid_ibn_al_walid_mosque_homs
+  - faith_sites/fh-hom-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1912'
+    text_ar: اكتمل بناء المسجد الحالي مكان المسجد الأقدم.
+    text_en: The present mosque was completed in place of an older one.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid_Mosque
+  - date: '2013-07'
+    condition: damaged
+    text_ar: تضرّر خلال القتال، واحترقت أجزاء منه وتضرّر الضريح.
+    text_en: It was damaged in the fighting. Parts of it burnt and the tomb was damaged.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid_Mosque
+  - date: '2019-02'
+    condition: restored
+    text_ar: أُعيد افتتاحه بعد الترميم، ولم تُقم فيه الصلاة حينها.
+    text_en: It reopened after restoration, without prayers at first.
+    source_urls:
+    - https://damasradio.fm/%D9%85%D8%B3%D8%AC%D8%AF-%D8%AE%D8%A7%D9%84%D8%AF-%D8%A8%D9%86-%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF-%D9%81%D9%8A-%D8%AD%D9%85%D8%B5-%D9%82%D8%B5%D8%A9-%D9%81%D8%AA%D9%88%D8%AD%D8%A7%D8%AA-%D8%AA/
+  - date: '2021-06-18'
+    access: open
+    text_ar: أُقيمت فيه أول صلاة جمعة بعد الترميم.
+    text_en: The first Friday prayer after the restoration was held there.
+    source_urls:
+    - https://damasradio.fm/%D9%85%D8%B3%D8%AC%D8%AF-%D8%AE%D8%A7%D9%84%D8%AF-%D8%A8%D9%86-%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF-%D9%81%D9%8A-%D8%AD%D9%85%D8%B5-%D9%82%D8%B5%D8%A9-%D9%81%D8%AA%D9%88%D8%AD%D8%A7%D8%AA-%D8%AA/
+  - date: '2025-02-24'
+    access: open
+    text_ar: جُهّزت ساحته الخارجية لاستقبال عدد أكبر من المصلين في رمضان.
+    text_en: Its outer courtyard was prepared to hold more worshippers in Ramadan.
+    source_urls:
+    - https://homsgov.sy/%D9%85%D9%88%D8%A7%D8%B5%D8%A9-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D9%87%D9%8A%D9%84-%D9%81%D9%8A-%D9%85%D8%B3%D8%AC%D8%AF-%D8%AE%D8%A7%D9%84%D8%AF/
+- id: national_museum_damascus
+  name_ar: المتحف الوطني بدمشق
+  name_en: National Museum of Damascus
+  governorate: Damascus
+  records:
+  - places/national_museum_damascus
+  - museums/mus-dam-001
+  - initiatives/init_dam_national_museum
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2012'
+    access: closed
+    text_ar: أُغلق خلال الحرب، ونُقلت مئات آلاف القطع إلى أماكن آمنة.
+    text_en: It closed during the war, and hundreds of thousands of objects were moved to safety.
+    source_urls:
+    - https://en.wikipedia.org/wiki/National_Museum_of_Damascus
+  - date: '2018-10-29'
+    access: partly_open
+    text_ar: أُعيد افتتاح أربعة من أجنحته الخمسة.
+    text_en: Four of its five wings reopened.
+    source_urls:
+    - https://en.wikipedia.org/wiki/National_Museum_of_Damascus
+  - date: '2024-12-07'
+    access: closed
+    text_ar: أُغلق لحمايته من النهب.
+    text_en: It closed to protect it from looting.
+    source_urls:
+    - https://en.wikipedia.org/wiki/National_Museum_of_Damascus
+  - date: '2025-01-08'
+    access: open
+    text_ar: أُعيد افتتاحه.
+    text_en: It reopened.
+    source_urls:
+    - https://en.wikipedia.org/wiki/National_Museum_of_Damascus
+  - date: '2025-11-09'
+    text_ar: سُرقت منه ستة تماثيل من العهد الروماني.
+    text_en: Six statues from Roman times were stolen from it.
+    source_urls:
+    - https://en.wikipedia.org/wiki/National_Museum_of_Damascus
+  - date: '2025-11-30'
+    access: open
+    text_ar: أُعيد افتتاحه للزوار بعد أعمال تنظيف وتأهيل وتركيب نظام مراقبة جديد.
+    text_en: It reopened to visitors after cleaning, repairs and a new security system.
+    source_urls:
+    - https://dgam.gov.sy/?p=11479
+- id: norias_of_hama
+  name_ar: نواعير حماة على نهر العاصي
+  name_en: Norias of Hama
+  governorate: Hama
+  records:
+  - places/norias_of_hama
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2014'
+    condition: damaged
+    text_ar: احترقت إحدى النواعير، وبقيت أغلبها بلا أضرار كبيرة من الحرب.
+    text_en: One of the norias burnt. Most came through the war without major damage.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Norias_of_Hama
+  - date: '2025-08-16'
+    text_ar: عادت إلى الدوران أياماً بعد فتح سد الرستن ووصول الماء إلى العاصي في موسم جاف.
+    text_en: They turned again for some days when the Rastan dam was opened and water reached the Orontes in a dry season.
+    source_urls:
+    - https://sana.sy/governorates/hama/2265755/
+  - date: '2026-08-12'
+    condition: under_restoration
+    text_ar: قال المسؤولون إن 15 من أصل 25 ناعورة بقيت في المدينة بسبب الإهمال والسرقة، ويجري تأهيل بعضها.
+    text_en: Officials said that neglect and theft had left 15 of 25 norias in the city, and that some were being repaired.
+    source_urls:
+    - https://www.aljazeera.net/travel/2026/8/12/%D8%AD%D9%85%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B3%D9%8A%D8%A9-%D8%AA%D8%B9%D9%88%D8%AF-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%AA%D8%B1%D9%85%D9%8A%D9%85
+- id: marqab_castle
+  name_ar: قلعة المرقب
+  name_en: Marqab Castle
+  governorate: Tartus
+  records:
+  - places/al_marqab_castle_baniyas
+  - places/margat_castle_qalat_al_marqab
+  - archaeological_sites/sy-arch-051
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1062'
+    text_ar: بدأ تحصين الموقع.
+    text_en: The site was first fortified.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Margat
+  - date: '1285-05'
+    text_ar: استسلمت حاميتها للسلطان قلاوون بعد حصار استمر أكثر من شهر.
+    text_en: Its garrison surrendered to Sultan Qalawun after a siege of more than a month.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Margat
+  - date: '2023-02-06'
+    condition: damaged
+    text_ar: أضرّ بها الزلزال، وخصوصاً برج البوابة الرئيسية والجهة الجنوبية.
+    text_en: The earthquake damaged it, above all the tower of the main gate and the southern side.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Margat
+    - https://yallasyrianews.com/a/150062
+  - date: '2026-07-23'
+    condition: under_restoration
+    text_ar: وُقّع اتفاق مع بعثة أثرية هنغارية لاستئناف التنقيب والتدعيم.
+    text_en: An agreement was signed with a Hungarian mission to resume excavation and structural repairs.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2535432/
+  - date: '2026-10-06'
+    condition: damaged
+    access: closed
+    text_ar: مغلقة أمام الزوار بسبب تشققات خطرة، إلى أن يكتمل تدعيمها. لم يُحدَّد موعد.
+    text_en: Closed to visitors because of dangerous cracks, until it has been reinforced. No date was given.
+    source_urls:
+    - https://yallasyrianews.com/a/150062
+    - https://comesyria.com/ar/maalumat/dalil-qilaa-suriya
+- id: tartus_museum
+  name_ar: متحف طرطوس (كاتدرائية سيدة طرطوس)
+  name_en: Tartus Museum (Cathedral of Our Lady of Tortosa)
+  governorate: Tartus
+  records:
+  - places/tartus_cathedral_museum
+  - places/tartus_historic_city_and_cathedral
+  - museums/mus-tar-001
+  - faith_sites/fh-tar-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-11-29'
+    condition: under_restoration
+    access: closed
+    text_ar: المتحف مغلق للترميم. سُلّم المبنى لفريق الترميم لمدة نحو عام، ولم يُعلن موعد لإعادة افتتاحه.
+    text_en: The museum is closed for restoration. The building was handed to the restoration team for about a year, and no reopening date was given.
+    source_urls:
+    - https://comesyria.com/en/places/our-lady-of-tortosa-tartus
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+- id: aleppo_national_museum
+  name_ar: المتحف الوطني بحلب
+  name_en: National Museum of Aleppo
+  governorate: Aleppo
+  records:
+  - places/aleppo_national_museum
+  - museums/mus-alp-001
+  - initiatives/init_alp_national_museum
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1931'
+    text_ar: تأسس المتحف.
+    text_en: The museum was founded.
+    source_urls:
+    - https://comesyria.com/en/places/national-museum-of-aleppo
+  - date: '1966'
+    text_ar: انتقل إلى مبناه الحالي.
+    text_en: It moved to its present building.
+    source_urls:
+    - https://comesyria.com/en/places/national-museum-of-aleppo
+  - date: '2016-07'
+    condition: damaged
+    text_ar: أصابته صواريخ وقذائف، وكانت معظم مجموعاته قد نُقلت قبل ذلك.
+    text_en: Rockets and mortar shells hit it. Most of its collection had been moved out before.
+    source_urls:
+    - https://comesyria.com/en/places/national-museum-of-aleppo
+  - date: '2023-02-06'
+    condition: damaged
+    text_ar: تشققت واجهته في الزلزال وتضرّرت بعض القطع.
+    text_en: The earthquake cracked its facade and damaged some objects.
+    source_urls:
+    - https://comesyria.com/en/places/national-museum-of-aleppo
+  - date: '2026-11-23'
+    condition: under_restoration
+    access: closed
+    text_ar: مغلق للترميم، ولم يُعلن موعد لإعادة افتتاحه.
+    text_en: Closed for restoration, with no reopening date.
+    source_urls:
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+- id: maarat_al_numan_museum
+  name_ar: متحف معرة النعمان للفسيفساء (خان مراد باشا)
+  name_en: Ma'arrat al-Nu'man Mosaic Museum (Khan Murad Pasha)
+  governorate: Idlib
+  records:
+  - places/maarrat_al_numan_mosaic_museum
+  - places/maarat_al_numan_museum
+  - museums/mus-idl-002
+  - souqs_and_khans/idl_khan_murad_pasha
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1987'
+    text_ar: افتُتح المتحف في خان يعود إلى القرن السادس عشر.
+    text_en: The museum opened in a khan from the 16th century.
+    source_urls:
+    - https://comesyria.com/en/places/maarat-al-numan-mosaic-museum
+  - date: '2026-09'
+    condition: under_restoration
+    access: closed
+    text_ar: مغلق للترميم بعد أن انهارت أجزاء من أروقته في الحرب. لا موعد معلناً لإعادة افتتاحه.
+    text_en: Closed for restoration, after parts of its arcades collapsed in the war. No reopening date was given.
+    source_urls:
+    - https://comesyria.com/en/places/maarat-al-numan-mosaic-museum
+- id: sulaymaniyah_takiyya
+  name_ar: التكية السليمانية
+  name_en: Sulaymaniyah Takiyya
+  governorate: Damascus
+  records:
+  - places/sulaymaniyah_takiyya
+  - faith_sites/fh-dam-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1559-11'
+    text_ar: اكتمل بناء المجمّع والمسجد.
+    text_en: The complex and its mosque were completed.
+    source_urls:
+    - https://golan-media.com/2026/12/16655/
+  - date: '2026-10-31'
+    condition: restored
+    access: partly_open
+    text_ar: أُعيد افتتاح المسجد بعد إغلاق دام نحو 15 عاماً.
+    text_en: The mosque reopened after about 15 years.
+    source_urls:
+    - https://www.syrianow.net/en/posts/2026/10/31/sulaymaniyya-takiyya-reopens/
+  - date: '2026-12-01'
+    condition: under_restoration
+    access: partly_open
+    text_ar: المسجد مفتوح والدخول مجاني. سوق المهن اليدوية ما زال مغلقاً للترميم، وحرفيوه في مركز بمشروع دمّر.
+    text_en: The mosque is open and entry is free. The crafts market is still closed for restoration, and its artisans work from a centre in the Dummar project.
+    source_urls:
+    - https://golan-media.com/2026/12/16655/
+- id: homs_museum
+  name_ar: متحف حمص الوطني
+  name_en: Homs National Museum
+  governorate: Homs
+  records:
+  - museums/mus-hms-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2011'
+    access: closed
+    text_ar: أُغلق أمام الزوار.
+    text_en: It closed to visitors.
+    source_urls:
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+  - date: '2026-08'
+    condition: under_restoration
+    access: partly_open
+    text_ar: عاد الزوار إليه، وقاعة واحدة فقط مفتوحة.
+    text_en: Visitors came back. Only one hall is open.
+    source_urls:
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+- id: latakia_museum
+  name_ar: المتحف الوطني باللاذقية (خان الدخان)
+  name_en: National Museum of Latakia (Khan al-Dukhan)
+  governorate: Latakia
+  records:
+  - places/latakia_national_museum
+  - museums/mus-lat-001
+  - souqs_and_khans/ltk_khan_al_dukhan
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2011'
+    access: partly_open
+    text_ar: أُغلقت القاعات لحماية المجموعات، وبقيت الحديقة مفتوحة.
+    text_en: The halls closed to protect the collection. The garden stayed open.
+    source_urls:
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+  - date: '2026-05-18'
+    condition: under_restoration
+    access: partly_open
+    text_ar: فُتحت قاعة عرض واحدة من جديد، والقاعات الأخرى لم تُفتح بعد.
+    text_en: One exhibition hall opened again. The other halls are not open yet.
+    source_urls:
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+- id: citadel_of_damascus
+  name_ar: قلعة دمشق
+  name_en: Citadel of Damascus
+  governorate: Damascus
+  records:
+  - places/citadel_of_damascus
+  - archaeological_sites/sy-arch-006
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1986'
+    text_ar: توقف استخدامها سجناً وثكنة، وبدأ التنقيب والترميم.
+    text_en: It stopped being a prison and barracks, and excavation and restoration began.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Damascus
+  - date: '2026-01-26'
+    condition: under_restoration
+    access: partly_open
+    text_ar: افتُتح «بيت التراث السوري» في البرج الثامن بعد ترميمه. بقية القلعة تحتاج إلى ترميم.
+    text_en: The Syrian Heritage House opened in the eighth tower after repairs. The rest of the citadel still needs restoration.
+    source_urls:
+    - https://alwatan.sy/%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D9%81%D9%8A-%D9%82%D9%84%D8%B9%D8%A9-%D8%AF%D9%85%D8%B4%D9%82/
+    - https://comesyria.com/ar/maalumat/dalil-qilaa-suriya
+  - date: '2026-08-18'
+    text_ar: عُرضت فيها 23 قطعة أثرية عادت من باريس، ضمن مهرجان الصيف.
+    text_en: It showed 23 antiquities returned from Paris, as part of the summer festival.
+    source_urls:
+    - https://www.gulftourism.news/misc/2026/08/18/64498/
+- id: qalat_najm
+  name_ar: قلعة نجم
+  name_en: Qal'at Najm
+  governorate: Aleppo
+  records:
+  - places/sz_mishwar_207
+  - archaeological_sites/sy-arch-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-11'
+    access: closed
+    text_ar: لا تستقبل الزوار، بحسب دليل للقلاع المفتوحة في سوريا.
+    text_en: Not open to visitors, according to a guide to the open castles of Syria.
+    source_urls:
+    - https://comesyria.com/ar/maalumat/dalil-qilaa-suriya
+- id: apamea
+  name_ar: أفاميا
+  name_en: Apamea
+  governorate: Hama
+  records:
+  - places/apamea_colonnade
+  - places/apamea_afamia
+  - places/sz_mishwar_138
+  - archaeological_sites/sy-arch-021
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '115'
+    condition: damaged
+    text_ar: ضربها زلزال، وأُعيد بعده بناء الشارع المعمد خلال القرن الثاني.
+    text_en: An earthquake struck it. The great colonnade was rebuilt in the course of that century.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Apamea,_Syria
+  - date: '2017-04'
+    condition: damaged
+    text_ar: أظهرت صور الأقمار الصناعية مئات الحفر التي تركها لصوص الآثار.
+    text_en: Satellite pictures showed hundreds of holes left by looters.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Apamea,_Syria
+  - date: '2026-12'
+    access: open
+    text_ar: الموقع مفتوح، وهو أطلال في الهواء الطلق.
+    text_en: The site is open. It is an open-air ruin.
+    source_urls:
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: baron_hotel
+  name_ar: فندق بارون
+  name_en: Baron Hotel
+  governorate: Aleppo
+  records:
+  - stays_guide/stay_alp_001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1911'
+    text_ar: افتُتح الفندق.
+    text_en: The hotel opened.
+    source_urls:
+    - https://keithdavidwatenpaugh.substack.com/p/a-letter-from-aleppo
+    - https://en.wikipedia.org/wiki/Baron_Hotel
+  - date: '2014-11'
+    text_ar: أُغلق حين صار خط القتال على بعد أمتار منه، وعاد إلى العمل مدة قصيرة بعد ذلك.
+    text_en: It closed when the front line was metres away, and worked again for a short time later.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Baron_Hotel
+  - date: '2026-05'
+    access: closed
+    text_ar: الفندق مغلق ولا يستقبل نزلاء. يمكن رؤيته من الخارج فقط.
+    text_en: The hotel is closed and takes no guests. It can only be seen from outside.
+    source_urls:
+    - https://keithdavidwatenpaugh.substack.com/p/a-letter-from-aleppo
+    - https://passthepassport.life/places/asia/syria/aleppo/
+- id: beit_wakil
+  name_ar: بيت وكيل
+  name_en: Beit Wakil
+  governorate: Aleppo
+  records:
+  - stays_guide/stay_alp_002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1997'
+    text_ar: صار البيت فندقاً.
+    text_en: The house became a hotel.
+    source_urls:
+    - https://boutros-assad.com/ar/beit-wakil/
+  - date: '2012'
+    text_ar: أُغلق الفندق.
+    text_en: The hotel closed.
+    source_urls:
+    - https://boutros-assad.com/ar/beit-wakil/
+  - date: '2015'
+    condition: damaged
+    text_ar: سقط في القتال جزء من قبة القاعة الرئيسية وجزء من الإيوان.
+    text_en: Part of the dome of the main hall and part of the iwan fell in the fighting.
+    source_urls:
+    - https://boutros-assad.com/ar/beit-wakil/
+  - date: '2023-02-06'
+    condition: damaged
+    text_ar: دمّر الزلزال كثيراً مما بقي.
+    text_en: The earthquake destroyed much of what was left.
+    source_urls:
+    - https://boutros-assad.com/ar/beit-wakil/
+  - date: '2025-10-16'
+    condition: under_restoration
+    text_ar: انتهت المرحلة الأولى من الترميم.
+    text_en: The first phase of the restoration was finished.
+    source_urls:
+    - https://boutros-assad.com/ar/beit-wakil/
+  - date: '2026-03'
+    condition: under_restoration
+    access: closed
+    text_ar: ورشة ترميم مغلقة، ولا يعمل فندقاً. من المقرر أن يصبح مقهى أو مطعماً.
+    text_en: A closed restoration site, no longer a hotel. It is planned to become a café or restaurant.
+    source_urls:
+    - https://boutros-assad.com/ar/beit-wakil/
+- id: hammam_al_nahhasin
+  name_ar: حمام النحاسين
+  name_en: Hammam al-Nahhasin
+  governorate: Aleppo
+  records:
+  - historic_hammams/hammam_al_nahhasin_aleppo
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2022-01'
+    condition: restored
+    text_ar: انتهى ترميم الأضرار التي لحقت به بين 2012 و2016.
+    text_en: The repair of the damage from 2012 to 2016 was finished.
+    source_urls:
+    - https://comesyria.com/en/guides/syrian-hammams-which-are-open
+  - date: '2022-11-15'
+    text_ar: قال صاحبه إنه يستعد لفتحه قريباً.
+    text_en: Its owner said that it was being prepared to open soon.
+    source_urls:
+    - https://comesyria.com/en/guides/syrian-hammams-which-are-open
+  - date: '2026-12-12'
+    access: closed
+    text_ar: لا مصدر يؤكد أنه فتح أبوابه بعد الترميم. اسأل قبل الذهاب.
+    text_en: No source confirms that it has opened since the repairs. Ask before you go.
+    source_urls:
+    - https://comesyria.com/en/guides/syrian-hammams-which-are-open
+- id: deir_ez_zor_museum
+  name_ar: متحف دير الزور
+  name_en: Deir ez-Zor Museum
+  governorate: Deir ez-Zor
+  records:
+  - museums/mus-dez-001
+  - initiatives/init_dez_museum
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2015'
+    text_ar: اكتمل نقل مجموعاته إلى خارج المدينة لحمايتها، وكان النقل قد بدأ في 2014.
+    text_en: The transfer of its collection out of the city, begun in 2014 to protect it, was completed.
+    source_urls:
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+  - date: '2026-12-09'
+    access: closed
+    text_ar: لم يتأكد أنه مفتوح للزوار. اسأل في المدينة قبل الذهاب.
+    text_en: It could not be confirmed that it is open to visitors. Ask in the city before you go.
+    source_urls:
+    - https://comesyria.com/ar/mudun/deir-ez-zor-syria
+    - https://comesyria.com/en/guides/syria-museums-what-is-where
+- id: homs_covered_souk
+  name_ar: السوق المسقوف بحمص
+  name_en: Covered Souk of Homs
+  governorate: Homs
+  records:
+  - souqs_and_khans/hms_souq_al_masqouf
+  - culinary_districts/hms_old_souq
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2024-08'
+    condition: under_restoration
+    text_ar: بدأت المرحلة الأولى من ترميم السقوف والأقواس الحجرية.
+    text_en: The first phase of restoring the roofs and stone arches began.
+    source_urls:
+    - https://www.rebuilding-syria.com/ar/projects/homs-old-markets-restoration-phase-two
+  - date: '2025-08-21'
+    condition: under_restoration
+    access: partly_open
+    text_ar: عاد إلى العمل 475 محلاً من أصل 981 محلاً تراثياً.
+    text_en: 475 of the 981 heritage shops were working again.
+    source_urls:
+    - https://www.rebuilding-syria.com/ar/projects/homs-old-markets-restoration-phase-two
+  - date: '2026-07-18'
+    condition: under_restoration
+    access: partly_open
+    text_ar: أُعيد فتح أجزاء واسعة من السوق، والترميم مستمر في الأجزاء الأخرى.
+    text_en: Large parts of the souk reopened. Restoration goes on in the others.
+    source_urls:
+    - https://www.rebuilding-syria.com/ar/projects/homs-old-markets-restoration-phase-two

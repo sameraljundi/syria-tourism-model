@@ -185,9 +185,9 @@
   "faint": [
    "{IMP}شوف سواد|سواد بعيون{SUF}|(?:غايب|غايبه|راح|راحت) عن (?:ال)?(?:دنيا|وعي)|(?:غمي|اغمي|انغمي|غميت|انغميت|مغمي|اغما|بيغمي|عم يغمي)",
    "(?:فقد|فقدت|فاقد|فاقده|عم يفقد|غاب|غابت|غايب|غايبه|رايح|راح) (?:عن )?(?:ال)?وعي{SUF}",
-   "(?:بلا|بدون) وعي",
+   "(?:بلا|بدون) وعي|(?:مو|مش|ما|ماهو|مانو|مانها|غير|مب) (?:عم )?(?:واعي|واعيه|واعيين)(?! (?:من (?:ال)?نوم|ل\\S+|علي|انو|ان|شو|كيف))",
    "{PRE}غيبوبه|كوما",
-   "fainted|faints|fainting|unconscious|passed out|blacked out|evanoui|bayildi",
+   "fainted|faints|fainting|unconscious|(?:not|isnt|wasnt|hardly|barely) (?:\\S+ )?conscious|passed out|blacked out|evanoui|bayildi",
    "ghomi|8omi|ghami 3al\\S*"
   ],
   "wake": [
@@ -338,8 +338,9 @@
   ],
   "accident": [
    "{PRE}(?:تصادم|اصطدام)|{PRE}حادث (?:سير|سياره|مرور|مروري|موتور|باص|قوي|كبير|خطير|طريق|تصادم)",
+   "(?:خبط|خبطت|خبطنا|خبطو|دقينا|صدم|صدمت|صدمنا|صدمو|انصدمنا|ضربنا) (?:\\S+ ){0,2}(?:ب|بال|بهال|في )(?:شجره|حيط|حايط|عمود|عامود|كولبه|سياره|باص|شاحنه|تكسي|سرفيس|بولمان)",
    "(?:صار|صارت|عملنا|عملت|عامل|عاملين|تعرضنا|تعرضت|تعرض|سوينا|سوي)(?: \\S+)? (?:ب|ل)?(?:ال)?حادث",
-   "(?:car|bus|road|traffic|motorcycle|bike) (?:accident|crash)|had an accident|been in an accident|accident de voiture|trafik kazasi|kaza yaptik"
+   "(?:we|he|she|they|car|bus|van|taxi|minibus|driver|motorcycle) (?:\\S+ )?(?:hit|(?:crashed|smashed|slammed|skidded|drove|ran) into) (?:a|the|another) (?:\\S+ )?(?:tree|pole|lamppost|wall|truck|car|bus|van|taxi)|(?:car|bus|road|traffic|motorcycle|bike) (?:accident|crash)|had an accident|been in an accident|accident de voiture|trafik kazasi|kaza yaptik"
   ],
   "run_over": [
    "(?:دعس|دهس|صدم|ضرب|خبط)(?:ت)?(?:ه|ها|ني|نا|و|تو|هم)|دهس(?:ت)?|(?:انقلب|انقلبت|انصدم|انصدمت|انقلبنا|اندعس|اندهس)|(?:قلب|قلبت) (?:فينا|بنا|فيني|فيهم)",

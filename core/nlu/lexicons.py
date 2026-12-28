@@ -16,7 +16,9 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
     ("سهل حوران", "daraa"),
     ("القرى الاثرية", "idlib"),
     ("المدن المنسية", "idlib"),
-    ("وادي النضاري", "homs"),
+    ("وادي النصاري", "homs"),
+    ("وادي النضارة", "homs"),
+    ("وادي النضاري", "homs"),  # a common mix of the two names
     ("مشتي الحلو", "tartus"),
     ("قلعة الحصن", "homs"),
     ("قلعة صلاح الدين", "latakia"),

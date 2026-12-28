@@ -27,12 +27,14 @@ if TYPE_CHECKING:
 
 _SITE_TABLES = ("archaeological_sites", "museums", "faith_sites", "souqs_and_khans", "historic_hammams")
 _WALK_TABLES = ("nature_trails", "activities")
+_STAY_TABLES = ("stays_v2", "stays_guide")
 _STATUS_STRICTEST_FIRST = (
     "closed_needs_field_check",
     "restricted_access",
     "damaged_needs_field_check",
     "exterior_only",
     "partially_restored_needs_field_check",
+    "partly_open_needs_field_check",
 )
 _GROUNDS_METERS = 250  # Records of one site are up to this far apart
 
@@ -73,6 +75,14 @@ def _site_index(db_file: str, _mtime: float) -> Tuple[_SiteIndex, Dict[Tuple[str
                 names = site_names(name_ar) if table == "archaeological_sites" else dict(record_names(name_ar))
                 for key in {*names, *_cityless(name_ar)}:
                     index.setdefault((governorate, key), []).append(record)
+        # A list of restaurants can still name a house that closed: "بيت وكيل" was a hotel with a restaurant
+        for table in _STAY_TABLES:
+            rows = conn.execute(
+                f"SELECT governorate_id, name_ar, slug FROM {table} JOIN place_history_records r USING (slug) WHERE r.source_table = ?;", (table,)
+            )
+            for governorate, name_ar, slug in rows.fetchall():
+                for key, _ in record_names(name_ar):
+                    index.setdefault((governorate, key), []).append(_SiteRecord(table, slug, "", ""))
         rows = conn.execute(
             "SELECT governorate_id, name_ar, list_id || '_' || rank FROM evidence_rankings WHERE open_status = 'restricted_access' "
             "AND surface_policy IN ('eligible_top5', 'show_with_disclaimer_[تحقّق محلياً]');"
@@ -108,6 +118,7 @@ def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str)
     except (OSError, sqlite3.OperationalError):
         return
     for cand in candidates:
+        cand.history = by_record.get((cand.source_table, cand.slug))
         if cand.source_table == "multi_day_itineraries":
             cand.passes_through = _governorates_of_trip(path, cand.slug)
         elif cand.source_table in ("inter_city_corridors", "transit_and_crossings"):
@@ -120,9 +131,13 @@ def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str)
             cand.safety_advisory = str(row[0] or "") if row else ""
         elif cand.source_table in ("places", "evidence_rankings", *_SITE_TABLES):
             own_records = ((cand.source_table, cand.slug), cand.described_by)
-            cand.history = next((by_record[ref] for ref in own_records if ref in by_record), None)
+            cand.history = cand.history or by_record.get(cand.described_by)
             itself = {by_slug[ref] for ref in own_records if ref in by_slug}
-            _add_site_facts(cand, itself, index, by_slug.values())
+            same_place = _add_site_facts(cand, itself, index, by_slug.values())
+            if cand.history is None and same_place:
+                # A record that takes its condition from the site around it takes the dates too: the arch of Palmyra
+                around = [by_record.get((r.table, r.slug)) for r in same_place if r.table in (*_SITE_TABLES, *_STAY_TABLES)]
+                cand.history = around[0] if around and all(h is around[0] for h in around) else None
 
 
 def _governorates_of_trip(path: Path, slug: str) -> List[str]:
@@ -160,7 +175,8 @@ def _is_close(cand: "RetrievedCandidate", record: _SiteRecord) -> bool:
 
 def _add_site_facts(
     cand: "RetrievedCandidate", itself: Set[_SiteRecord], index: _SiteIndex, records: Iterable[_SiteRecord]
-) -> None:
+) -> Set[_SiteRecord]:
+    """Fill the condition and the dangers, and return the records of the same place that they come from."""
     same_place = set(itself)
     part_of_it: Set[_SiteRecord] = set()
     names = site_names(cand.name_ar, cand.other_names) | {key: True for key in _cityless(cand.name_ar)}
@@ -171,3 +187,4 @@ def _add_site_facts(
     # A closed part does not close the place, but its dangers count ("قلعة المضيق" for Apamea)
     cand.access_status = _strictest([cand.access_status, *sorted(r.status for r in same_place)])
     cand.site_advisory = " ".join(sorted({r.advisory for r in same_place | part_of_it if r.advisory}))
+    return same_place

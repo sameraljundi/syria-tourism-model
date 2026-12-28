@@ -19,7 +19,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import QueryFrame
-from core.retrieval.history import PlaceHistory
+from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.lexicon import (
     IMPORTED_TRUST_TIERS,
     VERIFIED_TRUST_TIER,
@@ -31,7 +31,7 @@ from core.retrieval.lexicon import (
     split_words,
     unjoined_forms,
 )
-from core.retrieval.names import NameMatch, carries_name, find_named_records, find_shared_word, name_key
+from core.retrieval.names import SIGHT_TABLES, NameMatch, carries_name, find_named_records, find_shared_word, name_key
 from core.retrieval.roads import (
     RoadAnswer,
     border_terminals,
@@ -1304,7 +1304,7 @@ def _retrieve_by_name_and_intent(
         or (c.named_in_question and _name_in(c, [turn.clean_text])[0] >= len(match.words))
         for c in candidates
     ]
-    if any(has_name) and (len(match.governorates) == 1 or not match.is_whole_question):
+    if any(has_name) and not _names_another_first(match, candidates[0]) and (len(match.governorates) == 1 or not match.is_whole_question):
         return candidates
     if match.covered_words > 1:
         # Many places have a record in several tables. The best one answers, the others would repeat it
@@ -1324,6 +1324,17 @@ def _retrieve_by_name_and_intent(
     return [*named, *candidates]
 
 
+def _names_another_first(match: NameMatch, first: RetrievedCandidate) -> bool:
+    """True when the message is the whole name of a record, but `first` is something else there: a camp site or a road."""
+    if not (match.is_whole_question and match.is_exact and len(match.words) >= 2):
+        return False
+    if (first.source_table, first.slug) in {(r.table, r.slug) for r in match.records.values()}:
+        return False
+    return first.source_table not in SIGHT_TABLES or not (
+        carries_name(first.name_ar, match.words) or carries_name(first.name_en, match.words)
+    )
+
+
 def retrieve_for_frame(
     turn: NormalizedTurn,
     frame: QueryFrame,
@@ -1332,7 +1343,20 @@ def retrieve_for_frame(
     limit: int = 6,
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
-    return _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
+    found = _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
+    return _whose_past_is_asked(turn, frame, found) if asks_about_history(turn.normalized_ar) else found
+
+
+def _whose_past_is_asked(turn: NormalizedTurn, frame: QueryFrame, found: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
+    """Only the sights that a question about the past names, one record each: not others of their kind or the road there."""
+    asked = [turn.clean_text, *frame.canonical_names]
+    named: List[RetrievedCandidate] = []
+    for cand in found:
+        if (cand.source_table not in SIGHT_TABLES and cand.history is None) or not (cand.named_in_question or _name_in(cand, asked)[0]):
+            continue
+        if cand.history is None or all(cand.history is not c.history for c in named):
+            named.append(cand)
+    return named or found
 
 
 def retrieve_top_places(governorate_id: str, *, db_path: Path | str = DEFAULT_DB_PATH, limit: int = 4) -> List[RetrievedCandidate]:

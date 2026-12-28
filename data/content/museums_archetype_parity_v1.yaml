@@ -310,7 +310,7 @@ museums:
   lat: 35.6476
   lon: 36.6749
   museum_type: mosaic
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: closed_needs_field_check
   unesco_status: none
   access_note_ar: تعرّض المتحف وألواح الفسيفساء لأضرار جسيمة خلال النزاع؛ يتطلب تحققاً ميدانياً من حالة الترميم.
   access_note_en: Museum building and mosaic panels sustained severe conflict damage; requires field verification of stabilization status.
@@ -332,7 +332,7 @@ museums:
   lat: 34.7299
   lon: 36.7131
   museum_type: archaeological
-  conservation_access_status: closed_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   unesco_status: none
   access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
   access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
@@ -462,7 +462,7 @@ museums:
   lat: 35.5186
   lon: 35.7745
   museum_type: national
-  conservation_access_status: open_to_visitors
+  conservation_access_status: partly_open_needs_field_check
   unesco_status: none
   access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
   access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
@@ -506,7 +506,7 @@ museums:
   lat: 34.8926
   lon: 35.8794
   museum_type: archaeological
-  conservation_access_status: open_to_visitors
+  conservation_access_status: closed_needs_field_check
   unesco_status: none
   access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
   access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
