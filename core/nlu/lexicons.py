@@ -226,27 +226,6 @@ OFFICIAL_CONTACT_TERMS: Tuple[str, ...] = (
     "police", "ambulance", "fire brigade", "hotline",
 )
 
-MEDICAL_EMERGENCY_TERMS: Tuple[str, ...] = (
-    # Cardiac / chest pain
-    "الم بالصدر", "الم شديد بالصدر", "الم صدر", "الم في الصدر", "تعرق بارد", "جلطة", "سكتة قلبية",
-    # Stroke / collapse / unconsciousness
-    "بطل يحكي", "وجهه مال", "فقد الوعي", "غاب عن الوعي", "ما عم يصحى", "ما فينا نفيقه",
-    "اغماء", "غيبوبة", "انهار", "شلل مفاجئ",
-    # Bleeding / trauma / burns / choking / drowning
-    "نزيف", "حادث سير", "حروق شديدة", "حرق شديد", "غرق", "اختناق كامل", "اختناق",
-    "مو قادر يتنفس", "ضيق نفس", "صعوبة بالتنفس", "صفير بالتنفس",
-    # Poisoning / bites / anaphylaxis
-    "بلع منظف", "منظف كيميائي", "تسمم", "لدغة افعى", "لدغه افعى", "تحسس شديد", "تورم لسان",
-    "تورم الوجه",
-    # Meningitis / acute neuro / severe headache
-    "تيبس رقبة", "حرارة عالية فوق", "هذيان", "صداع مفاجئ", "طوارئ طبية",
-    # English red flags
-    "chest pain", "bleeding", "can't breathe", "shortness of breath", "difficulty breathing",
-    "heart attack", "stroke", "slurred speech", "one-sided weakness", "collapsed",
-    "unconscious", "severe pain", "facial swelling", "bee sting", "anaphylaxis", "poisoning",
-    "snake bite", "choking", "drowning", "severe burn",
-)
-
 MEDICAL_WELLNESS_TERMS: Tuple[str, ...] = (
     "سياحة علاجية", "علاجية", "زراعة اسنان", "تبييض اسنان", "اسنان", "تقويم",
     "ليزك", "عيون", "تجميل", "فحص شامل", "مشفى", "مستشفى", "عيادة", "طبيب",
@@ -369,9 +348,15 @@ GENERIC_SUBJECT_STOPWORDS: Set[str] = {
     "عطيني", "اعطني", "انطيني", "احسن", "افضل", "احلي", "اهم", "ابرز", "اشهر",
     "مشهور", "مشهورة", "قريب", "قريبة", "جيد", "ممتاز", "خمس", "ثلاث", "تلات",
     "اربع", "عشر", "واحد", "واحدة", "شي", "مكان", "اماكن", "صاير", "موجود", "موجودة",
-    "تقع", "يقع", "بمحافظة", "محافظة", "مدينة", "ريف", "سوريا", "السورية", "بسوريا",
+    "حي", "حارة", "حاره", "شارع", "منطقة", "منطقه", "تقع", "يقع", "بمحافظة", "محافظة", "مدينة", "ريف", "سوريا", "السورية", "بسوريا",
     "السوري", "سوري", "سورية", "روح", "اروح", "اطلع", "بتنصح", "تنصحني", "تخبرني",
     "معلومات", "معلومه", "معلومة", "نبذة", "نبذه", "تفاصيل", "اخبرني", "أخبرني", "حدثني",
+    # Filler verbs, time words and adjectives that never name what the traveler is looking for
+    "اعمل", "نعمل", "بقدر", "اقدر", "فيني", "فينا", "عندي", "عندنا", "معي", "معنا", "اذا", "لازم",
+    "ازور", "بزور", "نزور", "شوف", "اشوف", "بشوف", "نشوف", "هلق", "اليوم", "بكرا", "بكره",
+    "نهار", "يوم", "يومين", "ايام", "نص", "حلو", "حلوة", "حلوه", "حلوين", "جميل", "جميلة", "جميله",
     "the", "is", "are", "in", "of", "to", "for", "and", "or", "a", "an", "best",
     "top", "good", "where", "what", "how", "find", "me", "give", "syria", "syrian",
+    "i", "we", "my", "our", "should", "can", "could", "do", "does", "there", "see", "visit",
+    "go", "want", "tell", "show", "one", "two", "day", "days", "today", "now", "it", "at", "on", "with", "from",
 }

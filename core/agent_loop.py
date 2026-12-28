@@ -121,6 +121,7 @@ def _tool_search_catalog(db_path: Path, query: str, governorate: Optional[str] =
     if not pack.verified_records:
         return f"Error: no verified match for '{q}'. Try a broader term or omit the governorate filter."
     lines = [f"[{r.source_table}] {r.name_ar} ({r.governorate_label}): {r.summary_ar}" for r in pack.verified_records[:4]]
+    lines.extend(f"[WARNING] {a.ar}" for a in pack.area_advisories)
     return "\n".join(lines)
 
 

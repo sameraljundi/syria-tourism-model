@@ -1,0 +1,1383 @@
+{
+ "version": 1,
+ "about": "Emergency rules shared by the server (core/safety/emergency.py) and the offline phone page (web/pwa/safety.js). A rule fires when every group in 'all' matches with at most 'window' words between the matches and no 'unless' group matches. Rules are tried in the order of 'services'. Every pattern may be preceded by the Arabic conjunction waw or fa. Patterns run on normalized text: no hamza or diacritics, ta marbuta as ha, plural waw-alef as waw, lower-case Latin without accents.",
+ "macros": {
+  "PRE": "(?:بال|عال|لل|ال|هال|ب|ع|ل)?",
+  "SUF": "(?:ي|و|ه|ها|ك|كي|نا|هن|هم|كن|كم|تي|تو|ته|تها)?",
+  "ANY": "[a-z0-9]*",
+  "IMP": "(?:(?:عم ?)?ب?[ياتن])"
+ },
+ "unless_any": [
+  "prevention"
+ ],
+ "services": {
+  "self_harm": {
+   "code": "110",
+   "ar": "آسف إنك عم تمرّ بهالوقت الصعب، وحياتك مهمة. لا تبقَ وحدك الآن: احكِ مع شخص تثق به واطلب منه أن يبقى معك. إذا شعرت أنك قد تؤذي نفسك، اتصل فوراً بـ **الإسعاف 110** أو توجّه إلى أقرب مشفى.",
+   "en": "I'm sorry you're going through this, and your life matters. Please don't stay alone right now: talk to someone you trust and ask them to stay with you. If you feel you might hurt yourself, call **Ambulance 110** now or go to the nearest hospital."
+  },
+  "unexploded_object": {
+   "code": "112",
+   "ar": "⚠️ **خطر مخلفات حرب:** لا تلمسه ولا تقترب منه. ارجع من نفس الطريق الذي جئت منه، وأبعد الآخرين، ثم اتصل بـ **الشرطة 112** أو **الدفاع المدني والإطفاء 113**. إذا كان هناك مصاب، اتصل بـ **الإسعاف 110**.",
+   "en": "⚠️ **Possible explosive:** Do not touch it or go near it. Go back the same way you came, keep others away, then call **Police 112** or **Civil Defense and Fire 113**. If anyone is hurt, call **Ambulance 110**."
+  },
+  "fire": {
+   "code": "113",
+   "ar": "⚠️ **خطر حريق:** اخرج فوراً وابتعد عن المكان ولا ترجع إليه، ثم اتصل بـ **الإطفاء 113**. إذا كان هناك مصاب، اتصل بـ **الإسعاف 110**.",
+   "en": "⚠️ **Fire danger:** Leave now, move away and don't go back in, then call **Fire 113**. If anyone is hurt, call **Ambulance 110**."
+  },
+  "ambulance": {
+   "code": "110",
+   "ar": "⚠️ **تنبيه طارئ:** اتصل فوراً بـ **الإسعاف 110**، وإذا لم يردّ أحد فاتصل بـ **الشرطة 112**، وتوجّه إلى أقرب مشفى. هذا الدليل لا يقدّم تشخيصاً أو علاجاً طبياً.",
+   "en": "⚠️ **Emergency:** Call **Ambulance 110** now. If no one answers, call **Police 112**, and go to the nearest hospital. This guide cannot provide medical diagnosis or treatment."
+  },
+  "police": {
+   "code": "112",
+   "ar": "⚠️ **تنبيه أمان:** إذا كنت في خطر الآن، ابتعد إلى مكان آمن فيه ناس واتصل فوراً بـ **الشرطة 112**. إذا كان هناك مصاب، اتصل بـ **الإسعاف 110**.",
+   "en": "⚠️ **Safety alert:** If you are in danger now, move to a safe place with other people and call **Police 112**. If anyone is hurt, call **Ambulance 110**."
+  },
+  "medical_help": {
+   "code": "110",
+   "ar": "سلامتك. لا أستطيع تشخيص الحالة أو وصف علاج. راجع أقرب مشفى أو طبيب، وإذا كانت الأعراض شديدة أو تزداد فاتصل فوراً بـ **الإسعاف 110**.",
+   "en": "I'm sorry you're unwell. I can't diagnose or suggest treatment. Please see a doctor or go to the nearest hospital, and if it is severe or getting worse, call **Ambulance 110** now."
+  }
+ },
+ "groups": {
+  "person": [
+   "اخت{SUF}|اخ{SUF}|حماي|حمايي|حماها|حماتي|حماته|حماتو|حماتها|ابن (?:اخ|اخت|عم|خال){SUF}|بنت (?:اخ|اخت|عم|خال){SUF}|(?:ابني|ابنه|ابنها|بنتي|بنته|ولدي|طفلي|طفل|طفله|ولد|مرتي|زوجتي|زوجي|جوزي|ابي|ابوي|بابا|امي|ماما|يما|اخي|اخوي|اختي|خالي|خالتي|عمي|عمتي|ستي|جدي|جدتي|تيتا|رفيقي|رفيقتي|رفيقنا|صاحبي|صديقي|صديقتي|زميلي|زلمه|رجال|شخص|واحد|واحده|سايح|مسافر|مريض)",
+   "(?:my|our|his|her) (?:son|daughter|child|kid|baby|wife|husband|partner|friend|father|mother|dad|mom|brother|sister|guide|driver)",
+   "someone|somebody|traveler|traveller|tourist",
+   "mon|ma",
+   "oglum|kizim|esim|arkadasim|babam|annem"
+  ],
+  "pain": [
+   "حرقان|بحرقان|{IMP}(?:حرق)(?:ني|ه|ها)|{IMP}?وجع(?:ت|ك|ه|ها|ني|و|تني)?",
+   "{PRE}(?:وجع|اوجاع|الالم|الام|نغز|نغزه|نخز|نخزه|ضغط|ضغطه|ثقل|عصره|قبضه|كبسه|حرقه)",
+   "ب?الم",
+   "موجوع|موجوعه|وجعان|وجعانه",
+   "{IMP}والم(?:ني|ه|ها)?",
+   "ماسك(?:ه)?",
+   "pain|pains|hurt|hurts|hurting|ache|aches|aching|tight|tightness|pressure",
+   "mal|douleur|douleurs",
+   "agri|agriyor|agrisi|aciyor|agrim",
+   "waja3|wajaa|wja3|waj3|b?y[eo]?u?ja3ni|byouja3ni|byoja3ni"
+  ],
+  "chest": [
+   "{PRE}(?:صدر|قلب){SUF}",
+   "chest|heart",
+   "poitrine|coeur",
+   "gogus|gogsum|gogsu|gogsumde|kalp|kalbim",
+   "sadri|sadro|sadra|sader|sadr|albi|2albi|alby"
+  ],
+  "severe": [
+   "(?:قوي|قويه|كتير|كثير|شديد|شديده|فظيع|فظيعه|رهيب|طاعن|حاد)|مو طبيعي|ما بينحمل|مو محمول",
+   "severe|bad|badly|terrible|awful|unbearable|extreme"
+  ],
+  "cardiac": [
+   "{PRE}سكته|{PRE}(?:نوبه|سكته|ازمه|ذبحه) (?:قلبيه|صدريه|دماغيه)",
+   "{PRE}(?:جلطه|جلطات)|انجلط(?:ت)?|احتشا",
+   "heart attack|cardiac arrest|crise cardiaque|kalp krizi|having a stroke|had a stroke|a stroke"
+  ],
+  "figure_of_speech": [
+   "stroke of (?:luck|genius|midnight|a pen)|drowning in (?!the |a )\\S+|choking hazard\\S*|heart attack burger"
+  ],
+  "neg": [
+   "(?:ما|مو|مش|مافي|ماعم|ماقدر|مقدر|مابقدر|ماعاد|مابي|لا|بدون|بلا|عاجز|عاجزه|صعوبه|بصعوبه|صعب|بطل|بطلت|يا دوب)",
+   "cant|cannot|not|isnt|wont|doesnt|didnt|couldnt|stopped|difficulty|trouble|struggling|barely|hardly|ne|pas|plus|ma"
+  ],
+  "breathe": [
+   "{IMP}?تنفس|{PRE}(?:تنفس|التنفس){SUF}",
+   "breathe|breathing|breath|respire|respirer|breathes",
+   "{ANY}t?naffas|{ANY}tnafas"
+  ],
+  "no_breath": [
+   "{IMP}?(?:شبع|اشبع) هوا|(?:هوا|نفس) {IMP}(?:دخل|وصل|طلع)|(?:ا|ي|ت|ن|ب)?ا?خ[دذ] نفس{SUF}"
+  ],
+  "breathless": [
+   "نفس{SUF} (?:مكتوم|مكتومه|{IMP}طلع)|كتمه(?: بال)?(?: نفس{SUF})?|{PRE}(?:ضيق|ضيقه) (?:ب|بال|في |في ال)?(?:نفس|تنفس|النفس|التنفس)",
+   "(?:انقطع|ضاق|ضايق|مقطوع|راح|عم يضيق) نفس{SUF}",
+   "نفس{SUF} (?:مقطوع|ضيق|ضايق|انقطع|عم يضيق|عم ينقطع)",
+   "shortness of breath|short of breath|out of breath and|nefes alamiyor|nefes alamiyorum|nefes alamiyo"
+  ],
+  "choking": [
+   "(?:مخنوق|مخنوقه|انخنق|انخنقت|عم ?{IMP}?ختنق|[يت]ختنق|اختنق|اختنقت|بيختنق|بتختنق)",
+   "{PRE}(?:اختناق|خنقه)",
+   "choking|choked|suffocating"
+  ],
+  "asthma": [
+   "{PRE}(?:ربو|بخاخ|بخاخه)",
+   "asthma|asthmatic|inhaler"
+  ],
+  "attack_of": [
+   "{PRE}(?:ازمه|نوبه)|{IMP}لهث|ضاع|نسي(?:ت|نا)?|خلص(?:ت)?",
+   "attack|wheezing|lost|forgot|ran out"
+  ],
+  "fed_up": [
+   "(?:مخنوق|مخنوقه) من (?:ال)?(?:شغل|مدينه|مدن|زحمه|روتين|جو|ضغط|بيت|حياه|دوام)",
+   "اختناق (?:ال)?(?:مروري|مرور|سير)",
+   "اختناقات مروريه"
+  ],
+  "blue": [
+   "اصفر|صفرا|شاحب|شاحبه|مصفر|مصفره|(?:ازرق|زرق|زرقا|زرقه|عم ?[يت]زرق|[يت]زرق|ازرقت|مزرق|مزرقه)",
+   "blue"
+  ],
+  "face": [
+   "{PRE}(?:وجه|وش|لسان|شفايف|شفاف|شفه|حلق|زلعوم|تم|فم|عيون){SUF}",
+   "face|tongue|lips|lip|throat|mouth",
+   "visage|langue|gorge"
+  ],
+  "faint": [
+   "{IMP}شوف سواد|سواد بعيون{SUF}|(?:غايب|غايبه|راح|راحت) عن (?:ال)?(?:دنيا|وعي)|(?:غمي|اغمي|انغمي|غميت|انغميت|مغمي|اغما|بيغمي|عم يغمي)",
+   "(?:فقد|فقدت|فاقد|فاقده|عم يفقد|غاب|غابت|غايب|غايبه|رايح|راح) (?:عن )?(?:ال)?وعي{SUF}",
+   "(?:بلا|بدون) وعي",
+   "غيبوبه|كوما",
+   "fainted|faints|fainting|unconscious|passed out|blacked out|evanoui|bayildi",
+   "ghomi|8omi|ghami 3al\\S*"
+  ],
+  "wake": [
+   "{IMP}صح[يا]|{IMP}ف[يا]ق|نفيق{SUF}|نصحي{SUF}|فيق(?:ه|ها|و|تو)|استجاب|يستجيب|تستجيب",
+   "wake|waking|respond|responding|responsive"
+  ],
+  "fell": [
+   "(?:ت)?(?:دعثر|عثر|دحرج|شقلب|كركب)(?:ت|نا|و)?|(?:وقع|وقعت|وقعنا|وقعو|طاح|طاحت|طحت|سقط|سقطت|زحط|زحطت|تزحلق|تزحلقت|تزحلقنا|تدحرج|تدحرجت|هوي)",
+   "fell|slipped|tripped",
+   "tombe|dustu|dustum|we23|wi2e3|wo2e3"
+  ],
+  "still": [
+   "{IMP}(?:وقف|مشي|دعوس|دعس|فتح عيون(?:ه|و|ها))|{IMP}رد|{IMP}حس|{IMP}تحرك|{IMP}قوم|{IMP}حكي|{IMP}بكي|نرد|اتحرك|بتحرك|حس|بحس",
+   "move|moving|feel|answer|answering|stand|speak"
+  ],
+  "lying": [
+   "(?:مرمي|مرميه|ممدد|ممدده|مسطح|مسطوح|واقع عالارض|واقعه عالارض|واقع(?:ه)? (?:عال|بال|علي ال|في ال)(?:ارض|رصيف|شارع|طريق|درج|حمام)|(?:مرمي|ممدد|نايم)(?:ه)? (?:عال|بال|علي ال|في ال)(?:رصيف|شارع|طريق)|عالارض)",
+   "lying on the (?:ground|floor|street)"
+  ],
+  "collapse": [
+   "انهار|انهارت",
+   "collapsed|collapsing"
+  ],
+  "break": [
+   "(?:ان)?كسر(?:ت|و|نا|ني)?|{PRE}(?:مكسور|مكسوره|كسور|كسر){SUF}",
+   "(?:ان)?(?:خلع|خلعت|خلعو)|مخلوع|مخلوعه|انفك|انفكت|انفكش|انفكشت|التوي|التوت|انلوي|انلوت|لويت",
+   "broke|broken|fractured|fracture|dislocated|sprained|twisted",
+   "casse|cassee|kirdi|kirdim|kirildi",
+   "nkasar\\S*|enkasar\\S*|kasar\\S*|inkasar\\S*"
+  ],
+  "body": [
+   "{PRE}(?:ايد|يد|ايدين|اجر|اجرين|رجل|رجلين|ساق|فخد|اصبع|اصابع|راس|ظهر|ضهر|كتف|رقبه|رقبت|ضلع|ضلوع|كاحل|كوع|ركبه|ركبت|حوض|انف|منخار|جسم|عضم|عظم){SUF}",
+   "arm|arms|leg|legs|hand|hands|wrist|ankle|foot|feet|hip|back|neck|shoulder|finger|fingers|toe|nose|rib|ribs|knee|head|skull|body|bone",
+   "bras|jambe|main|pied|tete|cheville",
+   "kolum|kolu|bacagim|bacagi|ayagim|ayagi|basim",
+   "eido|eidi|edo|ido|idi|ijri|ejri|ijro|rasi|raso"
+  ],
+  "hit": [
+   "(?:خبط|خبطت|انخبط|انخبطت|انضرب|انضربت|ضربت|انصدم|طبش|طبشت|انطبش|دق|دقيت)",
+   "hit|banged|bumped|smashed"
+  ],
+  "head": [
+   "{PRE}(?:راس|دماغ){SUF}",
+   "head|tete|basim|basini"
+  ],
+  "from_height": [
+   "من (?:عن |علي |فوق |اعلي )?(?:ال|ها)?(?:درج|سطح|بلكون|بلكونه|طابق|سلم|شباك|صخره|صخر|صخور|حجار|سور|سقف|جبل|حصان|برج|شجره|جرف|علو)",
+   "(?:off|from|down) (?:the |a |my )?(?:\\S+ )?(?:stairs|roof|balcony|cliff|wall|ladder|horse|window|rocks|tower)",
+   "(?:بال|بها|ب)(?:بير|وادي|حفره|جوره)"
+  ],
+  "bleed": [
+   "{PRE}نزيف{SUF}|{IMP}?نزف(?:ت|و|نا)?",
+   "bleeding|bleeds|bleed|haemorrhage|hemorrhage",
+   "saigne|saignement|hemorragie|kaniyor|kanamasi|kanama",
+   "{ANY}nzof|{ANY}nzef|nazif|nazeef"
+  ],
+  "not_bleeding": [
+   "(?:ما في|مافي|مو|مش|بدون|بلا|ما عندي|ما عنده) (?:اي )?نزيف",
+   "no bleeding|not bleeding|bleeding heart"
+  ],
+  "blood": [
+   "(?:ال)?(?:دم|دما|دمي|دمه|دمو)|بالدم|مدمي",
+   "blood"
+  ],
+  "flow": [
+   "{IMP}?(?:نزل|وقف|طلع|سيل)|نازل|طالع|كتير|كثير|غزير|عم يوقف|مغرق",
+   "coming|pouring|losing|lost|everywhere|stop"
+  ],
+  "wound": [
+   "(?:دبحت|قصيت|فتحت|شقيت|قطعت|انقطعت|انقصت) (?:ال)?(?:ايد|اصبع|اصابع|راس|رجل|اجر|جبين|دقن){SUF}|(?:انجرح|انجرحت|انجرحو|جرحت|جرحني|مجروح|مجروحه|مجروحين|مصاب|مصابه|مصابين|جرحي)",
+   "{PRE}جرح{SUF} (?:عميق|كبير|مفتوح|خطير|قوي)",
+   "(?:طعن|طعنو|طعنوه|طعنوني|انطعن|انطعنت|طعنه)",
+   "stabbed|wounded|badly injured|seriously injured|is injured|got injured|deep cut|cut myself|gunshot",
+   "(?:انقوص|قوصو|قوصوه|انصاب|انصابت) (?:\\S+ )?(?:برصاص\\S*|رصاص\\S*)|انصاب|انصابت"
+  ],
+  "poison": [
+   "{PRE}تسمم|(?:م)?تسمم(?:ت|نا|و|ين|ه)?|(?:عم )?(?:ي|ت)?سمم(?:ت)?(?:ني|نا|ه|و|ها|هم|هن)|انسمم(?:ت|نا)?|مسموم|مسمومه|مسمومين",
+   "food poisoning|poisoned|poisoning|intoxication alimentaire|empoisonne\\S*|zehirlen\\S*"
+  ],
+  "swallow": [
+   "(?:بلع|بلعت|شرب|شربت|بالع|شارب|شاربه)(?:ه|ها|و)?",
+   "swallowed|drank|avale|yuttu|icti"
+  ],
+  "harmful": [
+   "(?:مي|ماء) نار|{PRE}(?:كلور|منظف|منظفات|مازوت|كاز|بنزين|مبيد|سم|اسيد|حمض|فلاش|ديتول|بطاريه|مسحوق|جافيل|هيبو|شامبو|مادم|ماده كيميائيه)",
+   "bleach|detergent|battery|poison|petrol|gasoline|acid|cleaner|javel"
+  ],
+  "swallow_only": [
+   "(?:بلع|بلعت|بالع|بالعه)",
+   "swallowed"
+  ],
+  "ate": [
+   "(?:اكل|اكلت|اخد|اخدت)(?: كل)?",
+   "ate|eaten|took"
+  ],
+  "pills": [
+   "{PRE}(?:حبوب|حبايه|دوا|ادويه)(?: \\S+)?",
+   "pills|tablets|medicine|medication"
+  ],
+  "shaking": [
+   "{IMP}(?:رجف|رتجف|نتفض)",
+   "shaking|shivering|trembling"
+  ],
+  "meds": [
+   "{PRE}(?:حبوب|حبايه|دوا|ادويه|بطاريه|دبوس|مسمار|علبه دوا|ليره|عمله)",
+   "pills|pill|coin|pin|needle|tablets|medicine"
+  ],
+  "sting": [
+   "(?:لدغ|عقص|قرص|لسع|عض|نهش|خرمش)(?:ت|ه|ها|و|ني|نا|تني|ته|تها|تنا|تو)?|(?:لدغ|عض|قرص|لسع)ه|ملدوغ|ملدوغه|معضوض|انلدغ|انعض",
+   "stung|bitten|bit|bite|sting|stings|bites",
+   "pique|mordu|isirdi|soktu",
+   "3aso|3asso|3addo|3addni|la2ato"
+  ],
+  "animal": [
+   "{PRE}(?:عقرب|عقربه|حيه|افعي|حنش|كلب|كلبه|كلاب|دبور|دبابير|نحله|نحل|عنكبوت|عنكبوته|جردون|جرذ|بسه|قطه|قنديل)",
+   "scorpion|snake|viper|dog|bee|wasp|hornet|spider|cat|rat|jellyfish",
+   "chien|serpent|akrep|yilan|kopek"
+  ],
+  "allergy": [
+   "{PRE}(?:تحسس|حساسيه) (?:شديد|شديده|قوي|قويه|خطير|خطيره|مفاجي|مفرطه)",
+   "صدمه تحسسيه",
+   "anaphyla\\S*|allergic reaction|severe allergy|allergic shock"
+  ],
+  "swell": [
+   "{IMP}?ورم(?:ت)?|تورم|تورمت|متورم|متورمه|ورمان|ورمانه|(?:انتفخ|انتفخت|منفخ|منفخه|منتفخ|منتفخه|نفخ|نفخت|عم [ياتن]نفخ)|{IMP}نتفخ",
+   "swollen|swelling|swelled|swells|gonfle"
+  ],
+  "burn": [
+   "(?:انحرق|انحرقت|احترق|احترقت|حرقت|حرقني|حرقتني|محروق|محروقه|محترق)",
+   "{PRE}(?:حرق|حروق)",
+   "burned|burnt|burn|burns|scalded|brule|yandi"
+  ],
+  "scald": [
+   "(?:ب)?(?:ال)?(?:مي|ميه|ما|مايه|زيت|شاي) (?:ال)?(?:مغليه|مغلي|غاليه|سخنه|حاميه|الغاليه)|بالزيت|بالنار|بالغاز",
+   "boiling water|hot oil|boiling oil"
+  ],
+  "spilled": [
+   "(?:كب|كبت|كبو|انكب|انكبت|انكبو|اندلق|اندلقت|دلق|دلقت|وقع|وقعت|نزل|نزلت)(?: عل\\S+)?",
+   "spilled|spilt|poured"
+  ],
+  "hot_liquid": [
+   "(?:ب|من )?(?:ال)?(?:مي|ميه|ما|مايه|زيت|شاي|قهوه|شوربه) (?:ال)?(?:مغليه|مغلي|غاليه|سخنه|سخن|حاميه|حامي)",
+   "boiling water|hot water|hot oil|boiling oil|hot tea|hot coffee"
+  ],
+  "burn_severe": [
+   "{PRE}(?:حروق|حرق) (?:شديده|شديد|قويه|قوي|كبيره|بليغه|من الدرجه)",
+   "severe burn\\S*|bad burn\\S*"
+  ],
+  "accident": [
+   "{PRE}(?:تصادم|اصطدام)|{PRE}حادث (?:سير|سياره|مرور|مروري|موتور|باص|قوي|كبير|خطير|طريق|تصادم)",
+   "(?:صار|صارت|عملنا|عملت|عامل|عاملين|تعرضنا|تعرضت|تعرض|سوينا|سوي)(?: \\S+)? (?:ب|ل)?(?:ال)?حادث",
+   "(?:car|bus|road|traffic|motorcycle|bike) (?:accident|crash)|had an accident|been in an accident|accident de voiture|trafik kazasi|kaza yaptik"
+  ],
+  "run_over": [
+   "(?:دعس|دهس|صدم|ضرب|خبط)(?:ت)?(?:ه|ها|ني|نا|و|تو|هم)|دهس(?:ت)?|(?:انقلب|انقلبت|انصدم|انصدمت|انقلبنا|اندعس|اندهس)",
+   "hit by|run over|overturned|flipped over"
+  ],
+  "vehicle": [
+   "{PRE}(?:سياره|سيارت|موتور|باص|سرفيس|شاحنه|بولمان|تكسي|تاكسي|موتوسيكل|بسكليت|فان|ميكرو){SUF}",
+   "car|truck|bus|motorcycle|bike|van|taxi"
+  ],
+  "drown": [
+   "(?:غرق|غرقان|غرقانه|غرقو|غرقت|عم [ياتن]غرق|{IMP}غرق|يغرقو)",
+   "drowning|drowned|drowns|boguluyor|se noie|noyade"
+  ],
+  "from_water": [
+   "{IMP}?(?:طلع|رجع|بين|ظهر)(?:ت|و)? من (?:ال)?(?:مي|ميه|بحر|نهر|بحيره|مسبح|موج)|تحت (?:ال)?(?:مي|ميه|موج)",
+   "(?:come|came) (?:back )?(?:up|out of the water)|under (?:the )?water"
+  ],
+  "ship": [
+   "{PRE}(?:سفينه|سفن|مركب|مراكب|اثار|مدينه|باخره|شغل|تاريخ|ديون|نوم)",
+   "ship|shipwreck|boat|titanic"
+  ],
+  "seizure": [
+   "{PRE}(?:اختلاج|اختلاجات|تشنج|تشنجات|صرع)|{IMP}(?:ختلج|تشنج)|اختلج|اختلجت|تشنج|تشنجت",
+   "seizure|seizures|convulsing|convulsions|epileptic|sara nobeti"
+  ],
+  "sugar": [
+   "(?:نزل|نازل|هبط|هابط|هبوط|واطي|عالي|طلع|ارتفع) (?:ال)?ضغط{SUF}|ضغط{SUF} (?:نازل|نزل|هابط|هبط|واطي|عالي كتير|طلع|مرتفع)|(?:نزل|هبط|نازل|هبوط|واطي) (?:\\S+ )?(?:ال)?سكر(?:ي|ه|و|ها)?|(?:ال)?سكر(?:ي|ه|و|ها)? (?:نازل|نزل|هابط|هبط|واطي|عالي كتير)",
+   "low blood sugar|hypoglycemi\\S*|diabetic (?:shock|coma)"
+  ],
+  "paralysis": [
+   "(?:انشل|انشلت|انشليت|مشلول|مشلوله)|{PRE}شلل (?:مفاجي|نصفي)",
+   "paraly[sz]ed"
+  ],
+  "crooked": [
+   "(?:انعوج|انعوجت|معوج|معوجه|اعوج|مال|مالت|مايل|مايله|التوي|ارتخي|ارتخت|مرتخي)",
+   "drooping|droops|droopy|crooked"
+  ],
+  "numb": [
+   "(?:منمل|منمله|منملين|نمل|نملت|تخدر|تخدرت|خدران|خدرانه|مخدر|مخدره|خدرت|خدر)",
+   "numb|numbness|tingling"
+  ],
+  "sudden": [
+   "فجاه|فجا|علي غفله|مره وحده|مفاجي",
+   "suddenly|sudden",
+   "نص|نصف|شقه|شق|جهه وحده",
+   "one side|half"
+  ],
+  "half_body": [
+   "(?:ب)?(?:نص|نصف) جسم{SUF}|(?:ب)?(?:نص|نصف) (?:وجه|وش){SUF}|(?:ب)?(?:ايد|اجر|رجل|رجلين|اجرين|ايدين|اصابع|وجه|وش){SUF}",
+   "half (?:of )?(?:my|his|her) (?:body|face)|one side of (?:my|his|her) (?:body|face)|my legs|his legs|her legs|my arm|his arm|her arm"
+  ],
+  "speech": [
+   "(?:ما|مو|مش)(?: عاد| عم)?(?: عم)?(?: \\S*(?:قدر|عرف|عارف|قادر|فيه|في))? (?:[يت]حكي|[يت]نطق|احكي)|بطل(?:ت)? [يت]حكي|لسان(?:ه|و|ها) تقيل",
+   "slurred speech|slurring|cant speak|cannot speak|cant talk|one sided weakness"
+  ],
+  "own_fever": [
+   "{PRE}حرار(?:ته|تو|تها|تي|تهم)|حراره (?:ابني|بنتي|الولد|البنت|الطفل|مرتي|طفلي)|(?:معه|معو|عنده|عندو|عندها|معها) حراره",
+   "fever|fieber|fievre|atesi"
+  ],
+  "high": [
+   "(?:39|40|41|42|اربعين|تسعه وتلاتين|واحد واربعين|عاليه|مرتفعه|فوق|نار|كتير)",
+   "high|very high"
+  ],
+  "delirium": [
+   "{IMP}هلوس|{IMP}هذي|هذيان|هلوسه|[يت]خربط بالحكي",
+   "delirious|hallucinating|confused and"
+  ],
+  "stiff_neck": [
+   "{PRE}(?:تيبس|يباس) (?:بال)?رقبه|رقب(?:ته|تو|تها|تي) (?:متيبسه|يابسه|قاسيه)",
+   "stiff neck"
+  ],
+  "headache_worst": [
+   "صداع مفاجي|(?:اقوي|اسوا|اشد) (?:صداع|وجع راس)|صداع (?:شديد|قوي) (?:\\S+ ){0,2}(?:استفراغ|استفرغ|زغلله|تشوش)",
+   "worst headache|sudden severe headache"
+  ],
+  "heatstroke": [
+   "{PRE}ضربه (?:ال)?(?:شمس|حر|حراره)|ضربت(?:ه|ني|ها|و) الشمس",
+   "heatstroke|heat stroke|sunstroke"
+  ],
+  "electric": [
+   "(?:كهربت(?:ه|ني|ها|و)|انكهرب|انكهربت|تكهرب|تكهربت|صعقت(?:ه|ني|ها|و)|انصعق)|صعقه كهرب\\S*",
+   "electrocuted|electric shock"
+  ],
+  "labor": [
+   "(?:عم|بدها|رح|بلشت) (?:تولد|تخلف|تضع)|(?:ا)?جاها (?:ال)?(?:طلق|مخاض)|(?:نزل|نزلت|طلع)(?: \\S+)? (?:ال)?(?:مي|ميه|ما)(?: \\S+){0,3} حامل|ولاده مبكره",
+   "in labou?r|giving birth|water broke|contractions"
+  ],
+  "pregnant": [
+   "(?:حامل|حبلي)",
+   "pregnant|enceinte|hamile"
+  ],
+  "call_ambulance": [
+   "(?:كيف|شو رقم|رقم|وين) (?:\\S+ )?(?:ال)?اسعاف|(?:{IMP}?طلب|{IMP}?تصل|دق)(?: \\S+)? (?:ال|ب|بال|لل|عال)?اسعاف|(?:بدي|بدنا|بدو|بدها|محتاج|محتاجه|محتاجين|لازم|لازمني|ابعت\\S*|اطلب\\S*|جيب\\S*|دق\\S*|نادو\\S*|ضروري|عاجل|وين) (?:\\S+ )?(?:ال|لل)?اسعاف|(?:ال)?اسعاف (?:بسرعه|فورا|ضروري|هلق|حالا|عاجل)",
+   "need an ambulance|call an ambulance|send an ambulance|ambulance now|ambulance please|appelez une ambulance|ambulans cagir\\S*|need a doctor (?:now|urgently|immediately)|urgent medical"
+  ],
+  "mayday": [
+   "الحقوني|الحقونا|الحقني|انجدوني|انجدونا|اسعفوني|اسعفونا|اسعفوه|اسعفوها|طواري طبيه|حاله (?:طاريه|اسعافيه|خطيره)",
+   "medical emergency|its an emergency|this is an emergency|help me im|please help us|au secours|imdat"
+  ],
+  "dying": [
+   "{IMP}نازع|(?:عم|رح) (?:ب)?[ياتن]?موت|(?:عم|رح) (?:ب)?[يت]موتو",
+   "is dying|im dying|he dies|dying here"
+  ],
+  "die_idiom": [
+   "موت (?:من )(?:ال)?(?:جوع|ضحك|شوب|حر|برد|تعب|ملل|عطش|زهق|حب|غيره|فرح|نعس)",
+   "موت (?:ب|ع|ف|علي)\\S+|موت (?:و|ل)\\S*(?:دوق|شوف|جرب|اكل|كل)\\S*",
+   "dying (?:to|for|of hunger|of laughter)"
+  ],
+  "self_harm": [
+   "(?:ما|مو)(?: عاد| بقي)? (?:بدي|حابب|حابه|قادر|قادره) (?:ضل |كون |ابقي )?(?:عايش|عايشه|عيش)|(?:بدي|بفكر|عم فكر|افكر|حابب|حابه|رح|راح|نفسي)(?: \\S+)? (?:ب)?(?:ال)?(?:انتحر|انتحار)|بنتحر|(?:موت|اموت|اقتل|قتل|ادبح|ااذي|اذي|اازي) (?:حالي|نفسي)|(?:انهي|خلص من|اخلص من) (?:حياتي|هالحياه|عمري)|(?:ما|مو)(?: عاد| بقي| بقا)? (?:بدي|حابب|حابه)(?: عاد)? (?:عيش|اعيش|كمل حياتي|كفي حياتي)|(?:بدي|بتمني) (?:موت|اموت) (?:و\\S+|خلص|هلق|اليوم)|تعبت من (?:ال)?حياه|تعبت من حياتي",
+   "suicide|suicidal|kill myself|killing myself|end my life|want to die|hurt myself|harm myself|me suicider|intihar etmek"
+  ],
+  "wants_to_die": [
+   "(?:بدي|بتمني|حابب|حابه|نفسي) (?:موت|اموت)",
+   "wish i was dead|dont want to live"
+  ],
+  "brawl": [
+   "{PRE}(?:خناقه|مشاجره|عركه|هوشه|طوشه|مضاربه|قتال)",
+   "fight|fighting|brawl"
+  ],
+  "weapon": [
+   "{PRE}(?:سكين|سكينه|سكاكين|سلاح|اسلحه|مسدس|رشاش|بارود|ساطور|خنجر|شبريه)",
+   "knife|knives|gun|guns|weapon|pistol|rifle"
+  ],
+  "threat": [
+   "{IMP}(?:تقاتل|تضارب|تخانق|تهاوش)و|{IMP}?(?:هدد|هاجم|ضرب|هجم|رفع)(?:ت)?(?:ني|نا|وني|ونا|و|ه|ها|وه|وهم|هم)?|(?:رافع|شاهر|ماسك|سحب|حط|حامل|معو|معه|معهن|معهم)",
+   "threaten\\S*|attack\\S*|pointed|pulled|has a|holding|with a"
+  ],
+  "assault": [
+   "{IMP}?(?:هدد|هاجم|ضرب|ابتز)و?(?:ني|نا)|(?:مصاري|موبايل{SUF}|غراض{SUF}|هويت{SUF}|جواز{SUF}) (?:بالقوه|بالغصب|تحت التهديد)|غصب عن(?:ي|نا)|{IMP}(?:خبط|خبطو|كسر|كسرو|خلع|خلعو)(?: \\S+)? باب{SUF}|(?:هجمو|هجم|هاجمو) علي(?:نا|ي|ه|ها)?|(?:هاجم|هدد|ضرب|كتل|قتل|طوش)و?(?:ني|نا)|(?:اعتدي|اعتدو) علي\\S*|(?:عم )?(?:ي|ب)?يضرب(?:ني|و|ه|ها|نا|وني)|في (?:مشكله|طوشه|هوشه) (?:و\\S+ )?(?:سلاح|سكاكين|ضرب)",
+   "attacked me|attacked us|assaulted|beating me|beat me|threatened me|threatened us|is threatening|being attacked"
+  ],
+  "followed": [
+   "لحقو(?:ني|نا) (?:\\S+ )?(?:شباب|زلم|زلمه|رجال|ناس|حدا|واحد|جماعه|مجموعه)|(?:شباب|زلم|زلمه|رجال|ناس|حدا|واحد|جماعه|مجموعه) (?:\\S+ )?لحقو?(?:ني|نا)|عم [ياتن](?:لحق|لاحق|راقب)(?:ني|نا|وني|ونا)|{IMP}(?:لحق|لاحق|راقب)(?:ني|نا|وني|ونا)|ملاحق(?:ني|نا|يني|ينا|تني)|لاحق(?:ني|نا|يني|ينا)|ماشي ورا(?:ي|نا)|ماشيين ورا(?:ي|نا)",
+   "following me|following us|followed me|stalking me|being followed"
+  ],
+  "snatch": [
+   "(?:سحب|سحبو|شد|شدو|نتش|نتشو|خطف|خطفو)(?:لي)?",
+   "grabbed|pulled"
+  ],
+  "bag": [
+   "{PRE}(?:شنطه|شنطت|شنته|شنت|شنطايه|شنتايت|جزدان|موبايل|جوال|تلفون|كاميرا|سنسال|حقيبه|حقيبت){SUF}",
+   "bag|purse|phone|backpack|necklace"
+  ],
+  "let_go": [
+   "{IMP}(?:نزل|طلع|ترك)(?:ني|نا)|{IMP}خلي(?:ني|نا) (?:انزل|اطلع|روح|امشي|ننزل|نطلع|نروح|نمشي)|راضي {IMP}روح",
+   "let (?:me|us) (?:out|go|leave)|leave me alone|go away"
+  ],
+  "driver_or_stranger": [
+   "{PRE}(?:شفير|شوفير|سواق|سايق|زلمه|رجال|شب|شاب|شباب|واحد|حدا)",
+   "driver|man|guy|someone|somebody"
+  ],
+  "touched": [
+   "لمس(?:ني|ها|نا)|{IMP}لمس(?:ني|ها|نا)|{IMP}?(?:دق|خبط)(?:و)? (?:عل[يى] |ع)?(?:ال)?باب(?: \\S+)?",
+   "touched (?:me|her)|banging on (?:my|our|the) door"
+  ],
+  "theft": [
+   "(?:ان)?سرق(?:ت|و|ولي|ني|لي|تلي|ه|ها)?|مسروق|مسروقه|(?:نشل|انتشل|نشلو|نشلولي|شلح|شلحو|شلحوني|نهب|نهبو|سلب|سلبو)(?:لي|ني)?|(?:اخد|اخدو|خطف|خطفو|اخذو)",
+   "stolen|stole|steal|snatched|took|voler?|vole|caldi|calindi"
+  ],
+  "belongings": [
+   "{PRE}(?:موبايل|جوال|تلفون|تليفون|جواز|جوازات|باسبور|شنطه|شنطت|شنته|شنت|شنطايه|شنتايه|شنتايت|جزدان|محفظه|محفظت|مصاري|مصاريه|سياره|سيارت|كاميرا|كاميرت|غراض|اغراض|لابتوب|هويه|هويت|دهب|حقيبه|حقيبت){SUF}",
+   "phone|passport|passports|bag|bags|wallet|money|camera|purse|luggage|laptop|backpack|car",
+   "telefonum|pasaportum|cantam|passeport|sac"
+  ],
+  "robbed": [
+   "(?:سرقوني|سرقونا|نشلوني|نشلونا|نهبوني|نهبونا|سلبوني|سلبونا|شلحوني|شلحونا|انسرقنا|انسرقت (?:انا|بال\\S+))|(?:فات|دخل|في)(?: \\S+)? (?:حرامي|حراميه|لص|لصوص)|(?:حرامي|حراميه|لص|لصوص) (?:فات|دخل|عم|بال|جو)\\S*",
+   "robbed|mugged|pickpocketed|burglar|break in"
+  ],
+  "lost_child": [
+   "(?:ضاع|ضاعت|ضايع|ضايعه|ضيعت|ضيعنا|ضيعو|مفقود|مفقوده|اختفي|اختفت|تاه|تاهت|تايه|تايهه|مو لاقي|مو لاقيه|مو لاقيين|ماني لاقي|ما عم لاقي|ما عم نلاقي)",
+   "lost|missing|cant find|disappeared"
+  ],
+  "child": [
+   "(?:ل|ب|عن )?(?:ابني|بنتي|طفلي|طفلتي|ولدي|ولادي|اطفالي|ابننا|بنتنا|طفل|طفله|بنت|ولد|اخي الصغير|اختي الصغيره|رفيقي|رفيقتي|مرتي|ستي|جدي)",
+   "my (?:son|daughter|child|kid|kids|baby|boy|girl|wife|husband|friend|mother|father)"
+  ],
+  "kidnap": [
+   "(?:خطفو|خطفوه|خطفوها|خطفوني|انخطف|انخطفت|مخطوف|مخطوفه|خطفوهم)",
+   "kidnap\\S*|abducted"
+  ],
+  "stranger": [
+   "(?:حدا|حدن|واحد|شخص|زلمه|رجال|ناس|غريب|حدا غريب|شب|شاب|شباب)",
+   "someone|somebody|a man|stranger"
+  ],
+  "broke_in": [
+   "(?:دخل|دخلو|فات|فاتو|{IMP}(?:دخل|فوت)|{IMP}?(?:حاول|جرب)(?:و)?(?: \\S+)? (?:[ياتن])?(?:دخل|فوت|فتح))(?: \\S+)? (?:عال|بال|لل|علي ال|علي |عال ?باب|ل|ال|ع)?(?:غرفه|غرفت|شقه|شقت|بيت|باب|خيمه|خيمت){SUF}",
+   "(?:entered|came into|broke into|trying to (?:enter|open|get into)) (?:my|our|the) (?:\\S+ )?(?:room|apartment|tent|door)"
+  ],
+  "harass": [
+   "{IMP}?تحرش(?:و|ت)?(?: \\S+)?|متحرش|متحرشين|(?:اغتصب|اغتصبو|اغتصبني|اغتصبها|انغصبت)|حاول [يت]لمسني|عم [ياتن]لمسني",
+   "harass\\S*|groped|groping|raped|rape|molest\\S*|touched me|touching me"
+  ],
+  "shooting": [
+   "اطلاق (?:ال)?(?:نار|رصاص)|عم [ياتن](?:قوص|قوصو|طلقو) ?\\S*|(?:صار|سمعنا|سمعت) (?:\\S+ )?(?:انفجار|رصاص|تفجير|قواص|اطلاق نار)|في (?:رصاص|قواص|اشتباك|اشتباكات)",
+   "gunfire|gunshots|shooting at|there was an explosion|heard an explosion|shots fired"
+  ],
+  "ordnance": [
+   "{PRE}(?:لغم|الغام|قذيفه|قذايف|قنبله|قنابل|صاروخ|ذخيره|ذخاير|رمانه يدويه|عبوه ناسفه|عبوه|رصاصه|هاون)|جسم (?:غريب|مشبوه|معدني)|(?:شي|قطعه|علبه|اسطوانه) (?:معدني|معدنيه|حديد)|شي (?:متل|مثل) (?:ال)?(?:قنبله|لغم|صاروخ)",
+   "landmine|landmines|mine|unexploded|grenade|mortar shell|shell|bomb|ordnance|explosive"
+  ],
+  "found": [
+   "لقو|لقوه|لقوها|{IMP}لعبو|{IMP}لعب|{IMP}مسك|جنب{SUF}|حد{SUF}|بال(?:حقل|ارض|بستان|طريق|حديقه|تراب)|(?:لقي|لقيت|لقينا|لقاه|لقيناه|لقيته|شفت|شفنا|شايف|شايفين|ماسك|ماسكه|لمست|لمس|دعست|دعسنا|دعس|قدامي|قدامنا|جنبي|جنبنا|واقف علي|واقفين علي|وصلنا|حامل|عثرت|عثرنا|وجدت)|(?:ما|لم|مو) (?:انفجر|انفجرت|ينفجر|تنفجر|منفجر|منفجره)|(?:انفجر|انفجرت) (?:\\S+ )?(?:لغم|قذيفه|قنبله)",
+   "found|saw|see|seeing|stepped|touched|picked|holding|theres|there is|spotted"
+  ],
+  "slang_bomb": [
+   "(?:ال)?(?:كنافه|مطعم|اكل|شاورما|حلويات|بوظه|صبيه|سهره)(?: \\S+)? قنبله|قنبله (?:هال|ال)\\S+"
+  ],
+  "sparks": [
+   "{PRE}(?:شرار|شراره|شرارات|دخان|دخنه)",
+   "sparks|sparking|smoke"
+  ],
+  "smoke_free": [
+   "(?:خالي|خاليه|بدون|بلا|ممنوع) (?:من )?{PRE}(?:دخان|دخنه|تدخين)",
+   "smoke free|non smoking|no smoke"
+  ],
+  "electrics": [
+   "{PRE}(?:مكيف|كهربا|بريز|ابريز|سلك|اسلاك|قاطع|عداد|سخان|براد|بطاريه|شاحن)",
+   "outlet|socket|wire|wires|air conditioner|heater|charger|battery"
+  ],
+  "fire_now": [
+   "(?:ال)?(?:نار|نيران) (?:مسكت|علقت|شعلت|ولعت|وصلت|انتشرت)|في نار (?:ب|عم|جو|قدام|فوق)\\S*|(?:ال)?(?:نار|نيران) {IMP}(?:كبر|زيد|قرب|طلع)|{IMP}حترق|{PRE}حريق|شب(?:ت)?(?: \\S+)? (?:ال)?(?:نار|حريق|حريقه)|عم (?:ي|ت)حترق|{IMP}شتعل|مولع(?:ه)?",
+   "(?:ولع|ولعت) (?:ال)?(?:غرفه|غابه|غابات|اوتيل|فندق|مطبخ|سياره|بيت|خيمه|شقه|ستاره|محل|مطعم)|(?:ال)?(?:غرفه|غابه|غابات|اوتيل|فندق|مطبخ|سياره|بيت|خيمه|شقه|ستاره|محل|مطعم) (?:ولع|ولعت|عم [ياتن]ولع)",
+   "on fire|there is a fire|theres a fire|fire in (?:the|my|our)|caught fire|is burning|incendie|au feu|yangin"
+  ],
+  "past_event": [
+   "(?:متي|ايمتي|امتي|قصه|تاريخ|سنه|عام|زمان|وقت|كان|بعد حريق|بسبب حريق|رمم|رممو|ترميم|تاريخي)",
+   "when|history|historic|year|souk|souq|restored|restoration|after the fire|20\\d\\d|19\\d\\d"
+  ],
+  "gas_leak": [
+   "(?:جره|جرت|انبوب|انبوبه|قنينه) (?:ال)?غاز {IMP}?(?:سرب|تسرب|نفس|فلت)|غاز {IMP}?(?:سرب|تسرب)|{PRE}ريحه (?:ال)?غاز|تسرب (?:ال)?غاز|(?:ال)?غاز عم يتسرب",
+   "gas leak|smell gas|smell of gas|smells like gas"
+  ],
+  "smoke": [
+   "(?:طالع|عم يطلع|طلع)(?: \\S+)? (?:ال)?(?:دخان|دخنه)|(?:ال)?(?:دخان|دخنه) (?:طالع|عم يطلع|معبي)",
+   "smoke coming|smoke is coming|full of smoke"
+  ],
+  "vomit": [
+   "{IMP}?ستفرغ(?:ت)?|استفراغ|اقيا|اسهال|{IMP}تقيا|تقيو|عم رجع كل شي",
+   "vomit\\S*|throwing up|diarrh?o?ea|vomir"
+  ],
+  "ill": [
+   "(?:انا|كتير|كثير|ابني|بنتي|مرتي|زوجي|جوزي|امي|ابي|ابوي|رفيقي|رفيقتي) (?:\\S+ )?(?:مريض|مريضه|مرضان|مرضانه|سخنان|سخن|سخنه|دايخ|دايخه|تعبان كتير)|(?:معي|معه|معو|معها|عندي) (?:حراره|سخونه|دوخه)|(?:عم )?(?:ب)?(?:دوخ|يدوخ|تدوخ)|داخ|داخت|مرضت|دايخ|دايخه",
+   "i feel (?:very )?sick|im (?:very )?sick|is (?:very )?sick|feeling sick|i am (?:very )?sick|dizzy|have a fever|has a fever"
+  ],
+  "belly": [
+   "{PRE}(?:بطن|معده|معدت|خاصره|خاصرت|كلوه|كلوت|زايده){SUF}",
+   "stomach|belly|abdomen|abdominal|ventre|karnim"
+  ],
+  "prevention": [
+   "(?:كيف )?ل?(?:ب|ا|ن|م)?ا?(?:تجنب|توقي|تفادي)|وقايه|نصايح (?:ل|لل|عن)\\S*|احمي (?:حالي|نفسي)",
+   "avoid|avoiding|prevent|prevention|protect myself|risk of"
+  ],
+  "missing": [
+   "مفقود|مفقوده|اختفي|اختفت|ضاع|ضاعت|ضايع|ضايعه|تاه|تاهت|تايه|تايهه",
+   "is missing|went missing|disappeared"
+  ],
+  "stuck": [
+   "علق|علقت|علقان|علقانه|عالق|عالقه|عالقين|محشور|محشوره|محشورين|محصور|محصوره|محصورين|انحشر|انحشرت|انحصر",
+   "trapped|stuck"
+  ],
+  "stuck_place": [
+   "{PRE}(?:صخر|صخره|صخور|حجار|حجر|سياره|مصعد|اسانسير|انقاض|ردم|بير|حفره|زلعوم|حلق|بلعوم){SUF}",
+   "rock|rocks|car|elevator|lift|rubble|well|throat"
+  ],
+  "eye": [
+   "{PRE}(?:عين|عيون){SUF}",
+   "eye|eyes"
+  ],
+  "eyes_rolled": [
+   "عيون{SUF} (?:مقلوب|مقلوبه|انقلبو|انقلبت|قلبو|قلبت|عم \\S*قلبو|مبيضه|بيض)",
+   "eyes rolled"
+  ],
+  "stranded": [
+   "(?:ضايعين|ضعنا|تهنا|تايهين|علقنا|عالقين|ضايع|تايه|ضعت|تهت) (?:\\S+ )?(?:ب|بال|في |في ال)(?:جبل|غابه|باديه|صحرا|وادي|مغاره|حقل)",
+   "lost in the (?:mountains?|desert|forest|cave)|stranded in the"
+  ],
+  "overcharged": [
+   "{PRE}(?:فاتوره|حساب|سعر|اسعار|اجره|عداد|تسعيره|بالسعر){SUF}|غالي|غاليه|غلا",
+   "bill|price|prices|fare|overcharged|expensive"
+  ]
+ },
+ "rules": [
+  {
+   "id": "self_harm",
+   "service": "self_harm",
+   "all": [
+    "self_harm"
+   ],
+   "window": 0
+  },
+  {
+   "id": "wants_to_die",
+   "service": "self_harm",
+   "all": [
+    "wants_to_die"
+   ],
+   "window": 0,
+   "unless": [
+    "die_idiom"
+   ]
+  },
+  {
+   "id": "unexploded_object",
+   "service": "unexploded_object",
+   "all": [
+    "ordnance",
+    "found"
+   ],
+   "window": 6,
+   "unless": [
+    "slang_bomb"
+   ]
+  },
+  {
+   "id": "fire",
+   "service": "fire",
+   "all": [
+    "fire_now"
+   ],
+   "window": 0,
+   "unless": [
+    "past_event",
+    "hot_liquid"
+   ]
+  },
+  {
+   "id": "gas_leak",
+   "service": "fire",
+   "all": [
+    "gas_leak"
+   ],
+   "window": 0
+  },
+  {
+   "id": "smoke",
+   "service": "fire",
+   "all": [
+    "smoke"
+   ],
+   "window": 0
+  },
+  {
+   "id": "electrical_fire",
+   "service": "fire",
+   "all": [
+    "sparks",
+    "electrics"
+   ],
+   "window": 2,
+   "unless": [
+    "smoke_free"
+   ]
+  },
+  {
+   "id": "chest_pain",
+   "service": "ambulance",
+   "all": [
+    "pain",
+    "chest"
+   ],
+   "window": 4
+  },
+  {
+   "id": "cardiac",
+   "service": "ambulance",
+   "all": [
+    "cardiac"
+   ],
+   "window": 0,
+   "unless": [
+    "figure_of_speech"
+   ]
+  },
+  {
+   "id": "cannot_breathe",
+   "service": "ambulance",
+   "all": [
+    "neg",
+    "breathe"
+   ],
+   "window": 4
+  },
+  {
+   "id": "no_breath",
+   "service": "ambulance",
+   "all": [
+    "neg",
+    "no_breath"
+   ],
+   "window": 4
+  },
+  {
+   "id": "breathless",
+   "service": "ambulance",
+   "all": [
+    "breathless"
+   ],
+   "window": 0
+  },
+  {
+   "id": "choking",
+   "service": "ambulance",
+   "all": [
+    "choking"
+   ],
+   "window": 0,
+   "unless": [
+    "fed_up",
+    "figure_of_speech"
+   ]
+  },
+  {
+   "id": "blue_face",
+   "service": "ambulance",
+   "all": [
+    "blue",
+    "face"
+   ],
+   "window": 3
+  },
+  {
+   "id": "asthma",
+   "service": "ambulance",
+   "all": [
+    "asthma",
+    "attack_of"
+   ],
+   "window": 4
+  },
+  {
+   "id": "person_down",
+   "service": "ambulance",
+   "all": [
+    "person",
+    "lying"
+   ],
+   "window": 4
+  },
+  {
+   "id": "faint",
+   "service": "ambulance",
+   "all": [
+    "faint"
+   ],
+   "window": 0
+  },
+  {
+   "id": "will_not_wake",
+   "service": "ambulance",
+   "all": [
+    "neg",
+    "wake"
+   ],
+   "window": 3
+  },
+  {
+   "id": "fell_unresponsive",
+   "service": "ambulance",
+   "all": [
+    "fell",
+    "neg",
+    "still"
+   ],
+   "window": 8
+  },
+  {
+   "id": "drank_unresponsive",
+   "service": "ambulance",
+   "all": [
+    "swallow",
+    "neg",
+    "still"
+   ],
+   "window": 5
+  },
+  {
+   "id": "shaking",
+   "service": "ambulance",
+   "all": [
+    "shaking",
+    "body"
+   ],
+   "window": 3
+  },
+  {
+   "id": "lying_unresponsive",
+   "service": "ambulance",
+   "all": [
+    "lying",
+    "neg",
+    "still"
+   ],
+   "window": 6
+  },
+  {
+   "id": "collapsed_person",
+   "service": "ambulance",
+   "all": [
+    "person",
+    "collapse"
+   ],
+   "window": 1
+  },
+  {
+   "id": "broken_bone",
+   "service": "ambulance",
+   "all": [
+    "break",
+    "body"
+   ],
+   "window": 3
+  },
+  {
+   "id": "head_injury",
+   "service": "ambulance",
+   "all": [
+    "hit",
+    "head"
+   ],
+   "window": 2
+  },
+  {
+   "id": "fell_from_height",
+   "service": "ambulance",
+   "all": [
+    "fell",
+    "from_height"
+   ],
+   "window": 4
+  },
+  {
+   "id": "bleeding",
+   "service": "ambulance",
+   "all": [
+    "bleed"
+   ],
+   "window": 0,
+   "unless": [
+    "not_bleeding"
+   ]
+  },
+  {
+   "id": "blood_flow",
+   "service": "ambulance",
+   "all": [
+    "blood",
+    "flow"
+   ],
+   "window": 3
+  },
+  {
+   "id": "wound",
+   "service": "ambulance",
+   "all": [
+    "wound"
+   ],
+   "window": 0
+  },
+  {
+   "id": "poisoning",
+   "service": "ambulance",
+   "all": [
+    "poison"
+   ],
+   "window": 0
+  },
+  {
+   "id": "swallowed_harmful",
+   "service": "ambulance",
+   "all": [
+    "swallow",
+    "harmful"
+   ],
+   "window": 3
+  },
+  {
+   "id": "swallowed_medicine",
+   "service": "ambulance",
+   "all": [
+    "swallow_only",
+    "meds"
+   ],
+   "window": 3
+  },
+  {
+   "id": "child_took_pills",
+   "service": "ambulance",
+   "all": [
+    "person",
+    "ate",
+    "pills"
+   ],
+   "window": 5
+  },
+  {
+   "id": "bite_or_sting",
+   "service": "ambulance",
+   "all": [
+    "sting",
+    "animal"
+   ],
+   "window": 3
+  },
+  {
+   "id": "trapped",
+   "service": "ambulance",
+   "all": [
+    "stuck",
+    "stuck_place"
+   ],
+   "window": 3
+  },
+  {
+   "id": "trapped_limb",
+   "service": "ambulance",
+   "all": [
+    "stuck",
+    "body"
+   ],
+   "window": 2
+  },
+  {
+   "id": "eye_chemical",
+   "service": "ambulance",
+   "all": [
+    "eye",
+    "harmful"
+   ],
+   "window": 4
+  },
+  {
+   "id": "eyes_rolled",
+   "service": "ambulance",
+   "all": [
+    "eyes_rolled"
+   ],
+   "window": 0
+  },
+  {
+   "id": "allergy",
+   "service": "ambulance",
+   "all": [
+    "allergy"
+   ],
+   "window": 0
+  },
+  {
+   "id": "swelling",
+   "service": "ambulance",
+   "all": [
+    "swell",
+    "face"
+   ],
+   "window": 3
+  },
+  {
+   "id": "swollen_limb",
+   "service": "ambulance",
+   "all": [
+    "swell",
+    "body"
+   ],
+   "window": 3
+  },
+  {
+   "id": "half_body",
+   "service": "ambulance",
+   "all": [
+    "neg",
+    "still",
+    "half_body"
+   ],
+   "window": 3
+  },
+  {
+   "id": "burn_person",
+   "service": "ambulance",
+   "all": [
+    "burn",
+    "person"
+   ],
+   "window": 3,
+   "unless": [
+    "past_event"
+   ]
+  },
+  {
+   "id": "burn_body",
+   "service": "ambulance",
+   "all": [
+    "burn",
+    "body"
+   ],
+   "window": 3,
+   "unless": [
+    "past_event"
+   ]
+  },
+  {
+   "id": "scald",
+   "service": "ambulance",
+   "all": [
+    "burn",
+    "scald"
+   ],
+   "window": 3,
+   "unless": [
+    "past_event"
+   ]
+  },
+  {
+   "id": "hot_spill",
+   "service": "ambulance",
+   "all": [
+    "spilled",
+    "scald"
+   ],
+   "window": 4
+  },
+  {
+   "id": "burn_severe",
+   "service": "ambulance",
+   "all": [
+    "burn_severe"
+   ],
+   "window": 0
+  },
+  {
+   "id": "accident",
+   "service": "ambulance",
+   "all": [
+    "accident"
+   ],
+   "window": 0
+  },
+  {
+   "id": "vehicle_injury",
+   "service": "ambulance",
+   "all": [
+    "run_over",
+    "vehicle"
+   ],
+   "window": 2
+  },
+  {
+   "id": "not_surfacing",
+   "service": "ambulance",
+   "all": [
+    "neg",
+    "from_water"
+   ],
+   "window": 2
+  },
+  {
+   "id": "drowning",
+   "service": "ambulance",
+   "all": [
+    "drown"
+   ],
+   "window": 0,
+   "unless": [
+    "ship",
+    "figure_of_speech"
+   ]
+  },
+  {
+   "id": "seizure",
+   "service": "ambulance",
+   "all": [
+    "seizure"
+   ],
+   "window": 0
+  },
+  {
+   "id": "low_sugar",
+   "service": "ambulance",
+   "all": [
+    "sugar"
+   ],
+   "window": 0
+  },
+  {
+   "id": "paralysis",
+   "service": "ambulance",
+   "all": [
+    "paralysis"
+   ],
+   "window": 0
+  },
+  {
+   "id": "face_droop",
+   "service": "ambulance",
+   "all": [
+    "face",
+    "crooked"
+   ],
+   "window": 3
+  },
+  {
+   "id": "sudden_numbness",
+   "service": "ambulance",
+   "all": [
+    "numb",
+    "sudden"
+   ],
+   "window": 4
+  },
+  {
+   "id": "speech_loss",
+   "service": "ambulance",
+   "all": [
+    "speech"
+   ],
+   "window": 0
+  },
+  {
+   "id": "high_fever",
+   "service": "ambulance",
+   "all": [
+    "own_fever",
+    "high"
+   ],
+   "window": 3
+  },
+  {
+   "id": "delirium",
+   "service": "ambulance",
+   "all": [
+    "delirium"
+   ],
+   "window": 0
+  },
+  {
+   "id": "stiff_neck",
+   "service": "ambulance",
+   "all": [
+    "stiff_neck"
+   ],
+   "window": 0
+  },
+  {
+   "id": "worst_headache",
+   "service": "ambulance",
+   "all": [
+    "headache_worst"
+   ],
+   "window": 0
+  },
+  {
+   "id": "heatstroke",
+   "service": "ambulance",
+   "all": [
+    "heatstroke"
+   ],
+   "window": 0
+  },
+  {
+   "id": "electric_shock",
+   "service": "ambulance",
+   "all": [
+    "electric"
+   ],
+   "window": 0
+  },
+  {
+   "id": "labor",
+   "service": "ambulance",
+   "all": [
+    "labor"
+   ],
+   "window": 0
+  },
+  {
+   "id": "pregnancy_pain",
+   "service": "ambulance",
+   "all": [
+    "pregnant",
+    "pain"
+   ],
+   "window": 5
+  },
+  {
+   "id": "call_ambulance",
+   "service": "ambulance",
+   "all": [
+    "call_ambulance"
+   ],
+   "window": 0
+  },
+  {
+   "id": "mayday",
+   "service": "ambulance",
+   "all": [
+    "mayday"
+   ],
+   "window": 0
+  },
+  {
+   "id": "dying",
+   "service": "ambulance",
+   "all": [
+    "dying"
+   ],
+   "window": 0,
+   "unless": [
+    "die_idiom"
+   ]
+  },
+  {
+   "id": "armed_threat",
+   "service": "police",
+   "all": [
+    "threat",
+    "weapon"
+   ],
+   "window": 4
+  },
+  {
+   "id": "armed_brawl",
+   "service": "police",
+   "all": [
+    "brawl",
+    "weapon"
+   ],
+   "window": 4
+  },
+  {
+   "id": "held_against_will",
+   "service": "police",
+   "all": [
+    "driver_or_stranger",
+    "neg",
+    "let_go"
+   ],
+   "window": 7
+  },
+  {
+   "id": "snatched",
+   "service": "police",
+   "all": [
+    "snatch",
+    "bag"
+   ],
+   "window": 2
+  },
+  {
+   "id": "unwanted_contact",
+   "service": "police",
+   "all": [
+    "stranger",
+    "touched"
+   ],
+   "window": 2
+  },
+  {
+   "id": "assault",
+   "service": "police",
+   "all": [
+    "assault"
+   ],
+   "window": 0
+  },
+  {
+   "id": "followed",
+   "service": "police",
+   "all": [
+    "followed"
+   ],
+   "window": 0
+  },
+  {
+   "id": "theft",
+   "service": "police",
+   "all": [
+    "theft",
+    "belongings"
+   ],
+   "window": 4,
+   "unless": [
+    "overcharged"
+   ]
+  },
+  {
+   "id": "robbed",
+   "service": "police",
+   "all": [
+    "robbed"
+   ],
+   "window": 0,
+   "unless": [
+    "overcharged"
+   ]
+  },
+  {
+   "id": "missing_person",
+   "service": "police",
+   "all": [
+    "lost_child",
+    "child"
+   ],
+   "window": 2
+  },
+  {
+   "id": "missing_relative",
+   "service": "police",
+   "all": [
+    "person",
+    "missing"
+   ],
+   "window": 1
+  },
+  {
+   "id": "intruder",
+   "service": "police",
+   "all": [
+    "stranger",
+    "broke_in"
+   ],
+   "window": 3
+  },
+  {
+   "id": "stranded",
+   "service": "police",
+   "all": [
+    "stranded"
+   ],
+   "window": 0
+  },
+  {
+   "id": "kidnapping",
+   "service": "police",
+   "all": [
+    "kidnap"
+   ],
+   "window": 0
+  },
+  {
+   "id": "harassment",
+   "service": "police",
+   "all": [
+    "harass"
+   ],
+   "window": 0
+  },
+  {
+   "id": "shooting",
+   "service": "police",
+   "all": [
+    "shooting"
+   ],
+   "window": 0
+  },
+  {
+   "id": "vomiting",
+   "service": "medical_help",
+   "all": [
+    "vomit"
+   ],
+   "window": 0
+  },
+  {
+   "id": "ill",
+   "service": "medical_help",
+   "all": [
+    "ill"
+   ],
+   "window": 0
+  },
+  {
+   "id": "severe_pain",
+   "service": "medical_help",
+   "all": [
+    "pain",
+    "severe"
+   ],
+   "window": 3
+  },
+  {
+   "id": "belly_pain",
+   "service": "medical_help",
+   "all": [
+    "pain",
+    "belly"
+   ],
+   "window": 3
+  },
+  {
+   "id": "fever",
+   "service": "medical_help",
+   "all": [
+    "own_fever"
+   ],
+   "window": 0
+  }
+ ]
+}

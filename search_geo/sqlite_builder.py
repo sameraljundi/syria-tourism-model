@@ -3522,37 +3522,6 @@ def build_offline_sqlite_db(
                 )
                 seen_ent.add(eid)
 
-        # 11. Insert city_transit_routes (syrian.zone/transit — 14 cities, 138 routes)
-        ct_path = REPO_ROOT / "data" / "registry" / "syrian_zone_city_transit.json"
-        if ct_path.exists():
-            tdata = json.loads(ct_path.read_text(encoding="utf-8"))
-            seen_rt = set()
-            for rt in tdata.get("routes", []):
-                rid = str(rt.get("route_id") or "")
-                if not rid or rid in seen_rt:
-                    continue
-                conn.execute(
-                    """
-                    INSERT INTO city_transit_routes (
-                        route_id, city_id, governorate_id, name_ar, name_en,
-                        stops_count, fare_syp_note, source, verification_status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'syrian.zone', 'needs_field_check');
-                    """,
-                    (
-                        rid,
-                        str(rt.get("city_id") or ""),
-                        str(rt.get("governorate_id") or ""),
-                        str(rt.get("name_ar") or ""),
-                        str(rt.get("name_en") or ""),
-                        int(rt.get("stops_count") or 0),
-                        None if rt.get("fare_syp_note") is None else str(rt.get("fare_syp_note")),
-                    ),
-                )
-                seen_rt.add(rid)
-
-        # 12. Insert Batch P0 curated YAML packs (culinary_districts, evening_zones, faith_sites)
-        import yaml as _yaml
-
         _gov_to_id = {
             "Damascus": "damascus",
             "Rif Dimashq": "rif_dimashq",
@@ -3577,6 +3546,37 @@ def build_offline_sqlite_db(
             "sweida": "as_suwayda",
             "Quneitra": "quneitra",
         }
+
+        # 11. Insert city_transit_routes (syrian.zone/transit — 14 cities, 138 routes)
+        ct_path = REPO_ROOT / "data" / "registry" / "syrian_zone_city_transit.json"
+        if ct_path.exists():
+            tdata = json.loads(ct_path.read_text(encoding="utf-8"))
+            seen_rt = set()
+            for rt in tdata.get("routes", []):
+                rid = str(rt.get("route_id") or "")
+                if not rid or rid in seen_rt:
+                    continue
+                conn.execute(
+                    """
+                    INSERT INTO city_transit_routes (
+                        route_id, city_id, governorate_id, name_ar, name_en,
+                        stops_count, fare_syp_note, source, verification_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'syrian.zone', 'needs_field_check');
+                    """,
+                    (
+                        rid,
+                        str(rt.get("city_id") or ""),
+                        _gov_to_id.get(str(rt.get("governorate_id") or ""), str(rt.get("governorate_id") or "")),
+                        str(rt.get("name_ar") or ""),
+                        str(rt.get("name_en") or ""),
+                        int(rt.get("stops_count") or 0),
+                        None if rt.get("fare_syp_note") is None else str(rt.get("fare_syp_note")),
+                    ),
+                )
+                seen_rt.add(rid)
+
+        # 12. Insert Batch P0 curated YAML packs (culinary_districts, evening_zones, faith_sites)
+        import yaml as _yaml
 
         cd_path = REPO_ROOT / "data" / "content" / "culinary_districts_v1.yaml"
         if cd_path.exists():
@@ -4571,7 +4571,7 @@ def build_offline_sqlite_db(
                 aliases=str(rd.get("region_cluster") or ""),
                 summary_ar=str(rd.get("description_ar") or ""),
                 summary_en=str(rd.get("description_en") or ""),
-                gov_label=str(rd.get("region_cluster") or "Syria"),
+                gov_label="Syria",
             )
 
         # faith_sites
@@ -4757,60 +4757,8 @@ def build_offline_sqlite_db(
                 gov_label="Syria",
             )
 
-        # syrian_lexicon (964 canonical entries + 6,529 dialect/STT/Arabizi variants!)
-        for r in conn.execute("SELECT * FROM syrian_lexicon;").fetchall():
-            rd = dict(r)
-            cat_l = str(rd.get("category") or "")
-            dom = "dining_food" if cat_l == "food_dish" else (
-                "transit" if cat_l == "logistics_currency" else "heritage_landmark"
-            )
-            vars_list = json.loads(rd.get("variants_json") or "[]")
-            _index_catalog_row(
-                dom,
-                "syrian_lexicon",
-                str(rd["slug"]),
-                str(rd.get("governorate_id") or "nationwide"),
-                str(rd["canonical_ar"]),
-                str(rd.get("canonical_en") or ""),
-                cat_l,
-                "none",
-                None,
-                None,
-                None,
-                aliases=" ".join(str(v) for v in vars_list),
-                summary_ar=str(rd.get("notes_ar") or ""),
-                summary_en=str(rd.get("canonical_en") or ""),
-                gov_label=str(rd.get("region_cluster") or "Syria"),
-            )
-
-        # syrian_street_slang (542 entries + 3,291 variants — skip avoid_in_formal?)
-        for r in conn.execute("SELECT * FROM syrian_street_slang;").fetchall():
-            rd = dict(r)
-            cat_l = str(rd.get("category") or "")
-            dom = "dining_food" if cat_l == "dining_ordering" else (
-                "transit" if cat_l in ("transit_callouts", "bargaining_pricing") else "heritage_landmark"
-            )
-            vars_list = json.loads(rd.get("variants_json") or "[]")
-            govs_list = json.loads(rd.get("governorates_json") or "[]")
-            raw_g = str(govs_list[0]) if len(govs_list) == 1 else "National"
-            gid = "nationwide" if raw_g.lower() in ("national", "nationwide", "") else _gov_to_id.get(raw_g, raw_g.lower())
-            _index_catalog_row(
-                dom,
-                "syrian_street_slang",
-                str(rd["slug"]),
-                gid,
-                str(rd["canonical_ar"]),
-                str(rd.get("idiomatic_gloss_en") or ""),
-                cat_l,
-                "none",
-                None,
-                None,
-                None,
-                aliases=" ".join(str(v) for v in vars_list),
-                summary_ar=f"{rd.get('example_utterance_ar') or ''} ({rd.get('register')}, {rd.get('generation_cohort')})".strip(),
-                summary_en=str(rd.get("idiomatic_gloss_en") or ""),
-                gov_label=str(rd.get("dialect_cluster") or "Syria"),
-            )
+        # syrian_lexicon and syrian_street_slang are not indexed here: they explain words, so they are
+        # looked up by core/retrieval/lexicon.py and never returned as places.
 
         # Optimize FTS5 & compact single-file database deterministically
         conn.execute("INSERT INTO places_fts(places_fts) VALUES('optimize');")

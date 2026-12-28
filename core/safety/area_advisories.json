@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "about": "Travel warnings shown with every answer about these governorates, by the server (core/safety/areas.py) and by the offline phone page (web/pwa/safety.js). 'before' warnings open the reply, 'after' warnings close it. The phone page also shows them when the question contains one of the 'mentions' (normalized spelling, no hamza, ta marbuta as ha); the server uses its own place detection.",
+ "advisories": [
+  {
+   "id": "quneitra_reference_only",
+   "governorates": ["quneitra"],
+   "mentions": ["قنيطره", "جولان", "quneitra", "golan"],
+   "position": "before",
+   "ar": "⛔ **القنيطرة:** منطقة عسكرية حدودية، ولا يُنصح بالتوجّه إليها للسياحة حالياً. المعلومات هنا للمعرفة فقط.",
+   "en": "⛔ **Quneitra:** this is a military border area and tourist travel there is not advised at present. The information here is for reference only."
+  },
+  {
+   "id": "as_suwayda_reference_only",
+   "governorates": ["as_suwayda"],
+   "mentions": ["سويدا", "شهبا", "suwayda", "sweida", "shahba"],
+   "position": "before",
+   "ar": "⛔ **السويداء:** المعلومات هنا للمعرفة فقط وليست توصية بالسفر. القيود على الطرق متكررة، فتحقّق من حالة الطريق والأمن محلياً قبل أي قرار.",
+   "en": "⛔ **As-Suwayda:** the information here is for reference only and is not a recommendation to travel. Road restrictions are frequent, so check the road and security situation locally before you decide."
+  },
+  {
+   "id": "unexploded_ordnance",
+   "governorates": ["idlib", "hama", "homs"],
+   "mentions": ["ادلب", "حماه", "حمص", "تدمر", "افاميا", "idlib", "hama", "homs", "palmyra", "apamea"],
+   "position": "after",
+   "ar": "⚠️ **مخلفات حرب:** خارج المدن، وخصوصاً في ريف إدلب وريف حماة وبادية تدمر، ابقَ على الطرق المعبّدة ولا تدخل الأراضي المفتوحة أو المباني المهجورة، ولا تلمس أي جسم غريب.",
+   "en": "⚠️ **Unexploded ordnance:** outside the cities, above all in rural Idlib, rural Hama and the desert around Palmyra, stay on paved roads, keep out of open land and abandoned buildings, and never touch unknown objects."
+  },
+  {
+   "id": "no_bridge_photos",
+   "governorates": ["deir_ez_zor", "raqqa"],
+   "mentions": ["دير الزور", " الرقه ", " بالرقه ", " عالرقه ", " للرقه ", "deir ez zor", "raqqa"],
+   "position": "after",
+   "ar": "⚠️ **دير الزور والرقة:** تنقّل نهاراً فقط، ويُمنع تصوير الجسور والحواجز.",
+   "en": "⚠️ **Deir ez-Zor and Raqqa:** travel in daylight only. Photographing bridges and checkpoints is not allowed."
+  }
+ ]
+}

@@ -23,6 +23,7 @@ from core.context_compiler import (
     render_sources_prompt,
 )
 from core.nlu import analyze_message
+from core.safety import add_advisories
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB, retrieve_rag_sources
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -308,7 +309,8 @@ class SyriaChatService:
         # Enforce medical non-clinical disclaimer when intent is medical_wellness
         if pack.query_frame.primary_intent == "medical_wellness" and "تشخيص" not in cleaned and "medical advice" not in cleaned.lower():
             return render_deterministic_answer(pack, dialect=dialect)
-        return cleaned
+        # Area warnings are added by code, so they never depend on what the model wrote
+        return add_advisories(cleaned, pack.area_advisories, is_en=dialect == "en")
 
     def reply(
         self,
@@ -393,6 +395,7 @@ class SyriaChatService:
                 "crag_reason": pack.reason,
                 "policy_directives": pack.policy_directives,
                 "disclosures": pack.disclosures,
+                "area_advisories": [a.id for a in pack.area_advisories],
             }
         return out
 

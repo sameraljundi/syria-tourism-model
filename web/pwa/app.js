@@ -2,6 +2,7 @@
 
 import { OfflinePackEngine } from "./offline_sqlite.js";
 import { renderOfflineVectorMap } from "./offline_map.js";
+import { loadSafetyRules } from "./safety.js";
 
 const I18N = {
   ar: {
@@ -21,6 +22,10 @@ const I18N = {
     voiceBtn: "تسجيل صوتي",
     sendBtn: "إرسال",
     syncPackBtn: "تحميل أوفلاين",
+    emergencyLabel: "طوارئ",
+    ambulance: "إسعاف",
+    police: "شرطة",
+    fireService: "إطفاء",
     mapHeading: "خريطة سوريا التفاعلية (تعمل دون إنترنت)",
     searchHeading: "ابحث في المعالم السورية (عربي / لهجة / English)",
     searchLabel: "كلمة البحث",
@@ -73,6 +78,10 @@ const I18N = {
     voiceBtn: "Voice Note",
     sendBtn: "Send",
     syncPackBtn: "Download Offline",
+    emergencyLabel: "Emergency",
+    ambulance: "Ambulance",
+    police: "Police",
+    fireService: "Fire",
     mapHeading: "Interactive Syria Map (Offline Vector)",
     searchHeading: "Search Syrian Landmarks (Arabic / Dialect / English)",
     searchLabel: "Keyword",
@@ -231,19 +240,45 @@ const offlinePack = new OfflinePackEngine(idbPut, idbGet);
 let activeRecorder = null;
 let recordedChunks = [];
 
+function sourceGovernorate(source) {
+  return (currentLang === "ar" ? source.governorate_ar : source.governorate) || source.governorate || "";
+}
+
+/* Answer from the phone alone: places in the downloaded pack, with the warnings for their area. */
+function offlineChatAnswer(message, dialect, safety) {
+  const local = offlinePack.searchPlaces({ q: message, limit: 3 });
+  const lines = local.results.map((r) => `• ${r.name_ar} (${currentLang === "ar" ? r.governorate_ar : r.governorate_en})`);
+  const answer = lines.length
+    ? `دون إنترنت (${local.source}):\n${lines.join("\n")}`
+    : "أنت الآن دون إنترنت ولم تتطابق النتيجة محلياً. اضغط 'تحميل أوفلاين' لتخزين القاعدة الكاملة.\nوإذا كانت الحالة طارئة: الإسعاف 110، الشرطة 112، الإطفاء 113.";
+  if (!safety) return answer;
+  return safety.withAreaWarnings(answer, message, local.results.map((r) => r.governorate_id || r.governorate_en), dialect);
+}
+
+/* Show **words** in bold. Everything stays text, so no markup from a reply can run. */
+function setBubbleText(bubble, text) {
+  const parts = String(text).split(/\*\*(.+?)\*\*/g).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const strong = document.createElement("strong");
+    strong.textContent = part;
+    return strong;
+  });
+  bubble.replaceChildren(...parts);
+}
+
 function appendChatBubble(role, text, sources = []) {
   const box = document.getElementById("chatMessages");
   if (!box) return null;
   const div = document.createElement("div");
   div.className = `chat-bubble ${role}`;
-  div.textContent = text;
+  setBubbleText(div, text);
   if (sources && sources.length) {
     const srcWrap = document.createElement("div");
     srcWrap.className = "chat-sources";
     sources.forEach((s) => {
       const span = document.createElement("span");
       span.className = "badge";
-      span.textContent = `${s.name_ar || s.name_en} (${s.governorate || ""})`;
+      span.textContent = `${s.name_ar || s.name_en} (${sourceGovernorate(s)})`;
       srcWrap.appendChild(span);
     });
     div.appendChild(srcWrap);
@@ -261,6 +296,14 @@ async function sendChatMessage(overrideText = null) {
   if (overrideText === null) input.value = "";
   appendChatBubble("user", message);
   const botBubble = appendChatBubble("bot", "...");
+
+  // Emergencies are answered on the phone, before any network call
+  const safety = await loadSafetyRules();
+  const emergencyText = safety?.emergencyReply(message, dialect);
+  if (emergencyText) {
+    setBubbleText(botBubble, emergencyText);
+    return;
+  }
 
   try {
     const res = await fetch("/api/chat", {
@@ -292,7 +335,7 @@ async function sendChatMessage(overrideText = null) {
           if (badge) badge.textContent = evt.mode || "RAG Offline";
         } else if (evt.type === "token") {
           fullText += evt.text;
-          botBubble.textContent = fullText;
+          setBubbleText(botBubble, fullText);
         }
       }
     }
@@ -302,20 +345,14 @@ async function sendChatMessage(overrideText = null) {
       metaSources.forEach((s) => {
         const span = document.createElement("span");
         span.className = "badge";
-        span.textContent = `${s.name_ar || s.name_en} (${s.governorate || ""})`;
+        span.textContent = `${s.name_ar || s.name_en} (${sourceGovernorate(s)})`;
         srcWrap.appendChild(span);
       });
       botBubble.appendChild(srcWrap);
     }
   } catch {
     // True serverless offline fallback via IndexedDB / sqlite-wasm pack
-    const local = offlinePack.searchPlaces({ q: message, limit: 3 });
-    if (local.results.length) {
-      const lines = local.results.map((r) => `• ${r.name_ar} (${r.governorate_ar})`);
-      botBubble.textContent = `دون إنترنت (${local.source}):\n${lines.join("\n")}`;
-    } else {
-      botBubble.textContent = "أنت الآن دون إنترنت ولم تتطابق النتيجة محلياً. اضغط 'تحميل أوفلاين' لتخزين القاعدة الكاملة.";
-    }
+    setBubbleText(botBubble, offlineChatAnswer(message, dialect, safety));
   }
 }
 
@@ -323,6 +360,13 @@ let activeSpeechRec = null;
 
 async function sendVoiceTranscript(transcript) {
   const dialect = document.getElementById("chatDialect").value;
+  appendChatBubble("user", `🎤 ${transcript}`);
+  const safety = await loadSafetyRules();
+  const emergencyText = safety?.emergencyReply(transcript, dialect);
+  if (emergencyText) {
+    appendChatBubble("bot", emergencyText);
+    return;
+  }
   try {
     const res = await fetchJSON("/api/voice", {
       method: "POST",
@@ -333,7 +377,6 @@ async function sendVoiceTranscript(transcript) {
         synthesize_audio: true
       })
     });
-    appendChatBubble("user", `🎤 ${transcript}`);
     appendChatBubble("bot", res.reply || "", res.sources || []);
     if (res.audio_reply_url) {
       const wrap = document.getElementById("chatAudioWrap");
@@ -344,7 +387,7 @@ async function sendVoiceTranscript(transcript) {
       }
     }
   } catch {
-    appendChatBubble("bot", "تعذر إرسال الملاحظة الصوتية حالياً (أنت دون إنترنت).");
+    appendChatBubble("bot", offlineChatAnswer(transcript, dialect, safety));
   }
 }
 
@@ -1047,6 +1090,7 @@ function boot() {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }
+  loadSafetyRules();
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));

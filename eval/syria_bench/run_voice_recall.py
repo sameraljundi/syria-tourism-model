@@ -29,13 +29,13 @@ def run_voice_recall_benchmark(path: Path = GOLDEN_PATH) -> Dict[str, Any]:
         def _hit_at(k: int) -> bool:
             # Check top-k retrieved sources OR deterministic reply for safety/category cases
             blob = " ".join(
-                f"{s.get('name_ar','')} {s.get('name_en','')} {s.get('governorate','')}"
+                f"{s.get('name_ar','')} {s.get('name_en','')} {s.get('governorate','')} {s.get('governorate_ar','')}"
                 for s in sources[:k]
             )
             if k == 1 and not sources:
                 blob = reply
             return any(exp in blob or exp in reply for exp in expected_any) if k >= 3 else (
-                any(exp in (f"{sources[0].get('name_ar','')} {sources[0].get('name_en','')} {sources[0].get('governorate','')}" if sources else reply) for exp in expected_any)
+                any(exp in (f"{sources[0].get('name_ar','')} {sources[0].get('name_en','')} {sources[0].get('governorate','')} {sources[0].get('governorate_ar','')}" if sources else reply) for exp in expected_any)
             )
 
         h1 = _hit_at(1)

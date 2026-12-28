@@ -4,6 +4,31 @@
  * Haversine nearby queries against the cached GeoJSON pack in IndexedDB.
  */
 
+/* Same names as core/governorates.py: id -> [Arabic, English] */
+export const GOVERNORATE_NAMES = {
+  damascus: ["دمشق", "Damascus"],
+  rif_dimashq: ["ريف دمشق", "Rif Dimashq"],
+  aleppo: ["حلب", "Aleppo"],
+  homs: ["حمص", "Homs"],
+  hama: ["حماة", "Hama"],
+  latakia: ["اللاذقية", "Latakia"],
+  tartus: ["طرطوس", "Tartus"],
+  idlib: ["إدلب", "Idlib"],
+  daraa: ["درعا", "Daraa"],
+  as_suwayda: ["السويداء", "As-Suwayda"],
+  quneitra: ["القنيطرة", "Quneitra"],
+  deir_ez_zor: ["دير الزور", "Deir ez-Zor"],
+  raqqa: ["الرقة", "Raqqa"],
+  al_hasakah: ["الحسكة", "Al-Hasakah"]
+};
+
+/* Both display names for a governorate id or English name; anything else reads as Syria. */
+function governorateFields(idOrName) {
+  const id = String(idOrName || "").toLowerCase().replace(/[- ]/g, "_");
+  const [ar, en] = GOVERNORATE_NAMES[id] || ["سوريا", "Syria"];
+  return { governorate_ar: ar, governorate_en: en };
+}
+
 export function normalizeArabicClient(input) {
   return String(input || "")
     .toLowerCase()
@@ -133,8 +158,7 @@ export class OfflinePackEngine {
           }
           rows.push({
             ...r,
-            governorate_ar: r.governorate_id,
-            governorate_en: r.governorate_id
+            ...governorateFields(r.governorate_id)
           });
           if (rows.length >= limit) break;
         }
@@ -163,8 +187,7 @@ export class OfflinePackEngine {
         slug: p.slug,
         name_ar: p.name_ar,
         name_en: p.name_en,
-        governorate_ar: p.governorate,
-        governorate_en: p.governorate,
+        ...governorateFields(p.governorate),
         category: p.category,
         unesco_status: p.unesco_status,
         lat,

@@ -62,9 +62,15 @@ class QueryFrame(BaseModel):
         default=None,
         description="Populated ONLY when entity_resolution_type == 'NAMED_ENTITY'.",
     )
+    canonical_names: List[str] = Field(
+        default_factory=list,
+        description="Canonical place/dish names behind spelling variants, filled from `syrian_lexicon` during retrieval.",
+    )
     inferred_persona_deltas: Dict[str, Any] = Field(default_factory=dict)
     hard_constraints: Dict[str, Any] = Field(default_factory=dict)
     missing_required_slots: List[str] = Field(default_factory=list)
     needs_clarification: bool = False
     confidence: float = Field(default=0.8, ge=0.0, le=1.0)
+    # False when the message says something the router cannot tie to a travel topic
+    topic_recognised: bool = True
     route_reason: str = ""

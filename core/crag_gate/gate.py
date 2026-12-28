@@ -4,7 +4,7 @@ Hard quality firewall between retrieval and generation (CS329Z Lecture 3 & 17):
 - Drops any candidate that matched only by governorate when subject tokens exist.
 - Prevents football stadiums/palaces from leaking into dining or coffee answers.
 - Distinguishes CATEGORY_DISTRICT_FALLBACK vs UNKNOWN_NAMED_ENTITY cleanly.
-- Forces medical emergency override & non-clinical disclaimers.
+- Forces the emergency override & non-clinical disclaimers.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from typing import Dict, List, Literal, Tuple
 from pydantic import BaseModel, Field
 
 from core.nlu.schemas import QueryFrame
-from core.retrieval.sqlite_retriever import RetrievedCandidate
+from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens
 
 CRAGVerdict = Literal[
     "CORRECT",
@@ -26,6 +26,24 @@ CRAGVerdict = Literal[
 ]
 
 _GENERIC_DINING_TOKENS = frozenset({"مطعم", "مطاعم", "اكل", "ماكولات", "فطور", "غداء", "عشاء", "شاورما", "فلافل", "مقهى", "مقاهي", "كافيه"})
+
+_VENUE_HEAD_NOUNS = frozenset({"مطعم", "مقهى", "مقهي", "كافيه", "قهوة", "قهوه", "فندق", "اوتيل", "نزل"})
+_VENUE_NAME_WORDS = (*_VENUE_HEAD_NOUNS, "cafe", "coffee", "restaurant", "hotel", "inn")
+_VENUE_TABLES = frozenset({"evening_zones", "evidence_rankings", "stays_guide", "stays_v2"})
+
+
+def _is_venue_record(cand: RetrievedCandidate) -> bool:
+    """True for places to eat, drink or sleep."""
+    if cand.source_table in _VENUE_TABLES or any(k in cand.category.lower() for k in ("food", "cafe", "restaurant", "hotel")):
+        return True
+    return any(w in f"{cand.name_ar} {cand.name_en}".lower().split() for w in _VENUE_NAME_WORDS)
+
+
+def _is_strong_match(cand: RetrievedCandidate, subject_tokens: List[str]) -> bool:
+    """The record's name holds a word of the question, or its text holds at least two of them."""
+    needed = min(2, len(subject_tokens))
+    return len(cand.matched_subject_tokens) >= needed or bool(match_tokens(f"{cand.name_ar} {cand.name_en}", subject_tokens))
+
 
 # Known stable culinary/dining neighborhoods (fallback before full culinary_districts_v1.yaml lands)
 _CURATED_DINING_DISTRICTS: Dict[str, Tuple[str, str]] = {
@@ -74,7 +92,19 @@ def evaluate_evidence(
     """Apply strict Subject-Match, safety, and fallback rules before generation."""
     intent = frame.primary_intent
 
-    # 1. Hard out-of-scope
+    # 1. Emergency override
+    if frame.hard_constraints.get("emergency_service"):
+        return CRAGDecision(
+            verdict="SAFETY_OVERRIDE",
+            accepted_candidates=candidates[:3],
+            policy_directives=[
+                f"EMERGENCY OVERRIDE: Show the fixed {frame.hard_constraints['emergency_code']} text immediately.",
+                "Do NOT attempt diagnosis or treatment advice.",
+            ],
+            reason=frame.route_reason,
+        )
+
+    # 2. Hard out-of-scope
     if intent == "out_of_scope":
         return CRAGDecision(
             verdict="OUT_OF_SCOPE",
@@ -82,19 +112,11 @@ def evaluate_evidence(
             reason="out_of_scope_destination",
         )
 
-    # 2. Medical emergency override
-    if frame.hard_constraints.get("medical_emergency"):
-        return CRAGDecision(
-            verdict="SAFETY_OVERRIDE",
-            accepted_candidates=candidates[:3],
-            policy_directives=[
-                "EMERGENCY OVERRIDE: Immediately advise calling Ambulance 110 / Police 112 and going to the nearest hospital.",
-                "Do NOT attempt diagnosis or treatment advice.",
-            ],
-            reason="medical_emergency_red_flag",
-        )
+    # 3. "What does X mean" questions are answered from the dictionary
+    if candidates and all(c.category == "word_meaning" for c in candidates):
+        return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="dictionary_meaning")
 
-    # 3. Underspecified turn -> ask clarifying question instead of guessing
+    # 4. Underspecified turn -> ask clarifying question instead of guessing
     if frame.needs_clarification:
         return CRAGDecision(
             verdict="CLARIFICATION_NEEDED",
@@ -105,7 +127,7 @@ def evaluate_evidence(
             reason=f"missing_slots:{','.join(frame.missing_required_slots)}",
         )
 
-    # 4. Medical / wellness tourism (strict non-clinical logistical safety gate)
+    # 5. Medical / wellness tourism (strict non-clinical logistical safety gate)
     if intent == "medical_wellness":
         return CRAGDecision(
             verdict="CATEGORY_DISTRICT_FALLBACK",
@@ -121,7 +143,7 @@ def evaluate_evidence(
             reason="medical_wellness_licensing_gate",
         )
 
-    # 5. Dining / Specialty Coffee / Evening category discovery
+    # 6. Dining / Specialty Coffee / Evening category discovery
     if intent in ("dining_discovery", "specialty_coffee", "evening_culture") and frame.entity_resolution_type == "CATEGORY_QUERY":
         food_or_dish = [
             c for c in candidates
@@ -148,7 +170,7 @@ def evaluate_evidence(
             reason="category_query_no_live_commercial_ranking",
         )
 
-    # 6. Named entity verification gate (e.g. "وين صاير مطعم القمر الأزرق بحلب؟", "قهوه النوفره")
+    # 7. Named entity verification gate (e.g. "وين صاير مطعم القمر الأزرق بحلب؟", "قهوه النوفره")
     if frame.entity_resolution_type == "NAMED_ENTITY" and frame.named_entity_candidate:
         # Distinctive tokens from the named entity itself (excluding head noun like مطعم/فندق/مقهى/قهوه/حمام/خان/سوق/كراج)
         entity_words = [
@@ -166,10 +188,16 @@ def evaluate_evidence(
 
         from search_geo.arabic_normalizer import normalize_arabic
 
+        asks_for_venue = frame.named_entity_candidate.split()[0] in _VENUE_HEAD_NOUNS
+        # Dictionary names of two words or more that stand behind the spelling the traveler used
+        canonical = [name for name in frame.canonical_names if len(name.split()) >= 2]
         verified: List[RetrievedCandidate] = []
         for c in candidates:
             # A dish recipe (e.g. قمر الدين) NEVER proves a named restaurant (e.g. مطعم القمر الأزرق) exists!
             if intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays") and c.source_table == "dishes":
+                continue
+            # A mosque or a market never proves that a café or restaurant with the same name exists
+            if asks_for_venue and not _is_venue_record(c):
                 continue
             name_blob = normalize_arabic(f"{c.name_ar} {c.name_en}", unify_teh_marbuta=True)
             hits = 0
@@ -178,7 +206,10 @@ def evaluate_evidence(
                 nb = nw[2:] if nw.startswith("ال") and len(nw) >= 4 else nw
                 if nw in name_blob or (len(nb) >= 3 and nb in name_blob):
                     hits += 1
-            if hits >= needed:
+            if hits >= needed or any(
+                all(nw in name_blob for nw in normalize_arabic(name, unify_teh_marbuta=True).split())
+                for name in canonical
+            ):
                 verified.append(c)
         if not verified:
             return CRAGDecision(
@@ -196,7 +227,7 @@ def evaluate_evidence(
             reason="verified_named_entity_match",
         )
 
-    # 7. General Subject-Match Gate (drop city-only irrelevant hits & governorate hubs when subject tokens exist)
+    # 8. General Subject-Match Gate (drop city-only irrelevant hits & governorate hubs when subject tokens exist)
     if frame.subject_tokens and intent in ("heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events"):
         require_head = frame.subject_tokens[0] if any(t in ("حمامات", "حمام", "الحمامات", "الحمام") for t in frame.subject_tokens) else None
         gated = [
@@ -204,10 +235,12 @@ def evaluate_evidence(
             if c.category != "governorate_hub"
             and (
                 (require_head is not None and require_head in c.matched_subject_tokens)
-                or (require_head is None and (
-                    c.matched_subject_tokens
-                    or c.source_table in ("initiatives", "verified_contacts", "stays_guide", "stays_v2", "city_transit_routes", "inter_city_corridors", "nature_trails", "activities", "cultural_events", "faith_sites")
-                ))
+                or (
+                    require_head is None
+                    and c.matched_subject_tokens
+                    # Everyday sentences share single words with any description, so ask for more than that
+                    and (intent != "general_syria" or _is_strong_match(c, frame.subject_tokens))
+                )
             )
         ]
         if gated:

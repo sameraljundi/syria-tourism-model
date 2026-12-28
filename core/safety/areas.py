@@ -1,0 +1,57 @@
+"""Travel warnings tied to governorates (`area_advisories.json`)."""
+
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+from typing import Iterable, List, Tuple
+
+from pydantic import BaseModel
+
+ADVISORIES_PATH = Path(__file__).with_name("area_advisories.json")
+
+
+class AreaAdvisory(BaseModel):
+    """One fixed warning for a group of governorates. No model ever writes this text."""
+
+    id: str
+    governorates: List[str]
+    mentions: List[str]
+    position: str
+    ar: str
+    en: str
+
+
+# Closes any answer to a message the router could not tie to a travel topic
+EMERGENCY_NUMBERS = AreaAdvisory(
+    id="emergency_numbers",
+    governorates=[],
+    mentions=[],
+    position="after",
+    ar="وإذا كانت الحالة طارئة: **الإسعاف 110**، **الشرطة 112**، **الإطفاء 113**.",
+    en="If this is an emergency: **Ambulance 110**, **Police 112**, **Fire 113**.",
+)
+
+
+@lru_cache(maxsize=1)
+def _load_advisories() -> Tuple[AreaAdvisory, ...]:
+    raw = json.loads(ADVISORIES_PATH.read_text(encoding="utf-8"))
+    return tuple(AreaAdvisory(**a) for a in raw["advisories"])
+
+
+def advisories_for(governorate_ids: Iterable[str]) -> List[AreaAdvisory]:
+    """Return the warnings that apply to any of the given governorates."""
+    ids = set(governorate_ids)
+    return [a for a in _load_advisories() if ids & set(a.governorates)]
+
+
+def add_advisories(text: str, advisories: Iterable[AreaAdvisory], *, is_en: bool = False) -> str:
+    """Put 'before' warnings above the answer and 'after' warnings below it."""
+    items = list(advisories)
+    lines = [
+        *((a.en if is_en else a.ar) for a in items if a.position == "before"),
+        text,
+        *((a.en if is_en else a.ar) for a in items if a.position != "before"),
+    ]
+    return "\n".join(lines)

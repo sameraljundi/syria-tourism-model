@@ -33,6 +33,27 @@ body {
   border-bottom: 3px solid var(--gold);
 }
 
+.emergency-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 14px;
+  padding: 0 8px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.84rem;
+}
+
+.emergency-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 700;
+}
+
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
