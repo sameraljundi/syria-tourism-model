@@ -13,8 +13,8 @@ from fastapi.testclient import TestClient
 
 from core.governorates import GOVERNORATE_NAMES
 from core.safety import detect_emergency, emergency_reply
-from core.safety.areas import ADVISORIES_PATH
-from core.safety.emergency import RULES_PATH
+from core.safety.areas import ADVISORIES_PATH, EMERGENCY_NUMBERS_FIRST
+from core.safety.emergency import RULES_PATH, tells_what_happened
 from web.api import create_app
 from web.chat_service import SyriaChatService
 
@@ -56,6 +56,24 @@ def test_reply_shows_the_number_and_no_places(service: SyriaChatService) -> None
 def test_unrecognised_emergency_still_shows_its_number(service: SyriaChatService) -> None:
     replies = {p["text"]: service.reply(p["text"], dialect="damascene")["reply"] for p in NUMBERS_ONLY}
     assert [p["text"] for p in NUMBERS_ONLY if p["expected_code"] not in replies[p["text"]]] == []
+
+
+def test_a_message_that_says_what_happened_to_somebody_opens_with_the_numbers(service: SyriaChatService) -> None:
+    said = [p["text"] for p in NUMBERS_ONLY if tells_what_happened(p["text"])]
+    assert len(said) >= 35
+    assert [t for t in said if not service.reply(t, dialect="damascene")["reply"].startswith(EMERGENCY_NUMBERS_FIRST.ar)] == []
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "مطعم مناسب للعيلة بدمشق", "حمام نسوان بدمشق", "أماكن للأطفال بحلب", "فندق لعيلة من خمس أشخاص باللاذقية",
+        "حديقة ألعاب للولاد بحمص", "سياحة دينية بدمشق", "مشوار مع العيلة عالغوطة", "women only hammam in Aleppo",
+        "family restaurants in Hama", "things to do with kids in Damascus", "hotel for two people in Tartus",
+    ],
+)
+def test_who_travels_is_not_an_emergency(service: SyriaChatService, message: str) -> None:
+    assert not service.reply(message, dialect="damascene")["reply"].startswith(EMERGENCY_NUMBERS_FIRST.ar)
 
 
 def test_latin_letter_emergency_gets_both_languages(service: SyriaChatService) -> None:
@@ -140,7 +158,8 @@ def test_app_writes_answers_from_the_records_unless_the_model_is_switched_on(mon
     [
         ("شو في بتدمر؟", "مغلق بحسب آخر المعلومات"),  # the museum
         ("شو في بالسويداء؟", "مغلق بحسب آخر المعلومات"),  # a ranked place described by a museum record
-        ("جامع حلب الكبير", "متضرّر، تحقّق محلياً من إمكانية الزيارة"),  # its damage is on a record with another name
+        ("قلعة صلاح الدين الأيوبي", "متضرّر، تحقّق محلياً من إمكانية الزيارة"),  # its damage is on a record with another name
+        ("جامع حلب الكبير", "8 تشرين الأول 2026: أُعيد افتتاحه"),  # the newest event of its dated history
         ("بحيرة الفرات", "خطر فيضان أو تيارات قوية، ابتعد عن مجرى الماء"),
         ("بحيرة الفرات", "خطر مخلفات حرب، ابقَ على المسارات المستخدمة؛ اذهب مع مرافق محلي"),
     ],

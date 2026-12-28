@@ -9,7 +9,7 @@ archaeological_sites:
   archetype: citadel
   era_period: Bronze Age to Ayyubid and Mamluk eras (3rd millennium BCE–13th century CE)
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   safety_uxo_border_advisory: Earthquake damage (2023) and prior conflict structural risks; follow local heritage barriers
     and signage.
   contextual_header_ar: قلعة حلب في محافظة حلب هو موقع أثري وتحصين تاريخي موثق (قلعة حصينة) يعود إلى العصر البرونزي حتى الفترتين
@@ -21,7 +21,7 @@ archaeological_sites:
     and local safety clearances require field verification before travel.
   trust_tier: verified_t2
   verification_status: needs_field_check
-  verified_at: '2026-12-26'
+  verified_at: '2026-12-28'
   expires_at: '2027-06-26'
   source_urls:
   - https://whc.unesco.org/en/statesparties/sy/

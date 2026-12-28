@@ -6492,6 +6492,473 @@ intra_city_routes:
   verified_at: '2026-12-26'
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
+# The places that the corridors below join: their Arabic names, and other ways that travelers write them.
+# lat/lon are approximate town centres (needs_field_check), used only to tell a detour from a sensible road.
+corridor_places:
+- name: 'Damascus'
+  id: damascus
+  name_ar: دمشق
+  name_en: Damascus
+  governorate: Damascus
+  lat: 33.513
+  lon: 36.292
+  other_names:
+  - الشام
+  - شام
+  - دمشق القديمة
+  - dimashq
+  - damas
+  - sham
+- name: 'Aleppo'
+  id: aleppo
+  name_ar: حلب
+  name_en: Aleppo
+  governorate: Aleppo
+  lat: 36.202
+  lon: 37.134
+  other_names:
+  - halab
+  - '7alab'
+  - alep
+  - halep
+- name: 'Homs'
+  id: homs
+  name_ar: حمص
+  name_en: Homs
+  governorate: Homs
+  lat: 34.731
+  lon: 36.709
+  other_names:
+  - '7oms'
+  - hims
+- name: 'Hama'
+  id: hama
+  name_ar: حماة
+  name_en: Hama
+  governorate: Hama
+  lat: 35.132
+  lon: 36.755
+  other_names:
+  - '7ama'
+  - hamah
+- name: 'Latakia'
+  id: latakia
+  name_ar: اللاذقية
+  name_en: Latakia
+  governorate: Latakia
+  lat: 35.531
+  lon: 35.791
+  other_names:
+  - لاذقية
+  - اللادقية
+  - لادقية
+  - lattakia
+  - ladhiqiyah
+  - lazkiye
+- name: 'Tartus'
+  id: tartus
+  name_ar: طرطوس
+  name_en: Tartus
+  governorate: Tartus
+  lat: 34.889
+  lon: 35.887
+  other_names:
+  - tartous
+  - tortosa
+- name: 'Idlib'
+  id: idlib
+  name_ar: إدلب
+  name_en: Idlib
+  governorate: Idlib
+  lat: 35.931
+  lon: 36.634
+  other_names:
+  - ادلب
+  - idleb
+- name: 'Daraa'
+  id: daraa
+  name_ar: درعا
+  name_en: Daraa
+  governorate: Daraa
+  lat: 32.625
+  lon: 36.106
+  other_names:
+  - deraa
+  - dar3a
+- name: 'As-Suwayda'
+  id: as_suwayda
+  name_ar: السويداء
+  name_en: As-Suwayda
+  governorate: As-Suwayda
+  lat: 32.709
+  lon: 36.570
+  other_names:
+  - السويدا
+  - سويداء
+  - سويدا
+  - suwayda
+  - sweida
+  - swaida
+  - suweida
+- name: 'Quneitra'
+  id: quneitra
+  name_ar: القنيطرة
+  name_en: Quneitra
+  governorate: Quneitra
+  lat: 33.126
+  lon: 35.824
+  other_names:
+  - قنيطرة
+  - kuneitra
+- name: 'Deir ez-Zor'
+  id: deir_ez_zor
+  name_ar: دير الزور
+  name_en: Deir ez-Zor
+  governorate: Deir ez-Zor
+  lat: 35.336
+  lon: 40.141
+  other_names:
+  - الدير
+  - deir ezzor
+  - deir al zor
+  - deir el zor
+- name: 'Raqqa'
+  id: raqqa
+  name_ar: الرقة
+  name_en: Raqqa
+  governorate: Raqqa
+  lat: 35.950
+  lon: 39.010
+  other_names:
+  - رقة
+  - raqqah
+  - ar raqqah
+- name: 'Al-Hasakah'
+  id: al_hasakah
+  name_ar: الحسكة
+  name_en: Al-Hasakah
+  governorate: Al-Hasakah
+  lat: 36.502
+  lon: 40.748
+  other_names:
+  - حسكة
+  - hasakah
+  - hasaka
+  - hassakeh
+  - hasakeh
+- name: 'Palmyra (Tadmur)'
+  id: palmyra
+  name_ar: تدمر
+  name_en: Palmyra
+  governorate: Homs
+  lat: 34.560
+  lon: 38.267
+  other_names:
+  - tadmur
+  - tadmor
+  - palmyre
+  - palmira
+- name: 'Krak des Chevaliers (Al-Hosn)'
+  id: krak_des_chevaliers
+  name_ar: قلعة الحصن
+  name_en: Krak des Chevaliers
+  governorate: Homs
+  lat: 34.757
+  lon: 36.295
+  other_names:
+  - الحصن
+  - بلدة الحصن
+  - crac des chevaliers
+  - krak
+  - crac
+  - al hosn
+  - qalaat al hosn
+- name: 'Al-Sukhnah'
+  id: al_sukhnah
+  name_ar: السخنة
+  name_en: Al-Sukhnah
+  governorate: Homs
+  lat: 34.887
+  lon: 38.872
+  other_names:
+  - sukhnah
+- name: 'Al-Mayadin'
+  id: al_mayadin
+  name_ar: الميادين
+  name_en: Al-Mayadin
+  governorate: Deir ez-Zor
+  lat: 35.019
+  lon: 40.452
+  other_names:
+  - mayadin
+  - mayadeen
+- name: 'Al-Bukamal'
+  id: al_bukamal
+  name_ar: البوكمال
+  name_en: Al-Bukamal
+  governorate: Deir ez-Zor
+  lat: 34.453
+  lon: 40.917
+  other_names:
+  - بوكمال
+  - ابو كمال
+  - bukamal
+  - abu kamal
+- name: 'Al-Bukamal (Al-Qa''im Border)'
+  id: al_bukamal
+  name_ar: البوكمال
+  name_en: Al-Bukamal
+  governorate: Deir ez-Zor
+  lat: 34.453
+  lon: 40.917
+  other_names:
+  - بوكمال
+  - ابو كمال
+  - bukamal
+  - abu kamal
+- name: 'Al-Qamishli'
+  id: al_qamishli
+  name_ar: القامشلي
+  name_en: Al-Qamishli
+  governorate: Al-Hasakah
+  lat: 37.052
+  lon: 41.231
+  other_names:
+  - قامشلي
+  - قامشلو
+  - qamishli
+  - qamishlo
+- name: 'Ras al-Ayn'
+  id: ras_al_ayn
+  name_ar: رأس العين
+  name_en: Ras al-Ayn
+  governorate: Al-Hasakah
+  lat: 36.850
+  lon: 40.071
+  other_names:
+  - ras al ain
+- name: 'Al-Shaddadi'
+  id: al_shaddadi
+  name_ar: الشدادي
+  name_en: Al-Shaddadi
+  governorate: Al-Hasakah
+  lat: 36.053
+  lon: 40.730
+  other_names:
+  - شدادي
+  - shaddadi
+  - shaddadah
+- name: 'Al-Tabqa (Ath-Thawrah)'
+  id: al_tabqa
+  name_ar: الطبقة
+  name_en: Al-Tabqa
+  governorate: Raqqa
+  lat: 35.836
+  lon: 38.548
+  other_names:
+  - tabqa
+  - مدينة الثورة
+- name: 'Tell Abyad (Border)'
+  id: tell_abyad
+  name_ar: تل أبيض
+  name_en: Tell Abyad
+  governorate: Raqqa
+  lat: 36.697
+  lon: 38.957
+  other_names:
+  - tal abyad
+- name: 'Maarat al-Numan'
+  id: maarat_al_numan
+  name_ar: معرة النعمان
+  name_en: Maarat al-Numan
+  governorate: Idlib
+  lat: 35.643
+  lon: 36.668
+  other_names:
+  - المعرة
+  - maarat al nouman
+- name: 'Jisr ash-Shughur'
+  id: jisr_ash_shughur
+  name_ar: جسر الشغور
+  name_en: Jisr ash-Shughur
+  governorate: Idlib
+  lat: 35.812
+  lon: 36.317
+  other_names:
+  - jisr al shughur
+  - jisr shughur
+- name: 'Bab al-Hawa (Border)'
+  id: bab_al_hawa
+  name_ar: معبر باب الهوى
+  name_en: Bab al-Hawa crossing
+  governorate: Idlib
+  lat: 36.234
+  lon: 36.686
+  other_names:
+  - باب الهوى
+  - bab al hawa
+- name: 'Nasib / Jaber (Border)'
+  id: nasib_border
+  name_ar: معبر نصيب
+  name_en: Nasib crossing
+  governorate: Daraa
+  lat: 32.546
+  lon: 36.187
+  other_names:
+  - نصيب
+  - معبر جابر
+  - nasib
+  - jaber
+- name: 'Bosra ash-Sham'
+  id: bosra
+  name_ar: بصرى الشام
+  name_en: Bosra
+  governorate: Daraa
+  lat: 32.518
+  lon: 36.482
+  other_names:
+  - بصرى
+  - bosra al sham
+  - busra
+- name: 'Kassab (Border)'
+  id: kassab
+  name_ar: كسب
+  name_en: Kassab
+  governorate: Latakia
+  lat: 35.925
+  lon: 35.989
+  other_names:
+  - kasab
+  - kessab
+  - معبر كسب
+- name: 'Jableh'
+  id: jableh
+  name_ar: جبلة
+  name_en: Jableh
+  governorate: Latakia
+  lat: 35.362
+  lon: 35.926
+  other_names:
+  - jabla
+  - jableh
+- name: 'Slinfeh'
+  id: slinfeh
+  name_ar: صلنفة
+  name_en: Slinfeh
+  governorate: Latakia
+  lat: 35.600
+  lon: 36.180
+  other_names:
+  - slenfeh
+  - slunfeh
+- name: 'Qardaha'
+  id: qardaha
+  name_ar: القرداحة
+  name_en: Qardaha
+  governorate: Latakia
+  lat: 35.457
+  lon: 36.060
+  other_names:
+  - قرداحة
+- name: 'Baniyas'
+  id: baniyas
+  name_ar: بانياس
+  name_en: Baniyas
+  governorate: Tartus
+  lat: 35.182
+  lon: 35.949
+  other_names:
+  - banias
+- name: 'Safita'
+  id: safita
+  name_ar: صافيتا
+  name_en: Safita
+  governorate: Tartus
+  lat: 34.821
+  lon: 36.117
+- name: 'Masyaf'
+  id: masyaf
+  name_ar: مصياف
+  name_en: Masyaf
+  governorate: Hama
+  lat: 35.065
+  lon: 36.342
+  other_names:
+  - misyaf
+- name: 'Salamiyah'
+  id: salamiyah
+  name_ar: السلمية
+  name_en: Salamiyah
+  governorate: Hama
+  lat: 35.011
+  lon: 37.053
+  other_names:
+  - سلمية
+  - salamieh
+  - salamiya
+- name: 'Al-Zabadani'
+  id: al_zabadani
+  name_ar: الزبداني
+  name_en: Al-Zabadani
+  governorate: Rif Dimashq
+  lat: 33.725
+  lon: 36.099
+  other_names:
+  - زبداني
+  - zabadani
+- name: 'Maaloula'
+  id: maaloula
+  name_ar: معلولا
+  name_en: Maaloula
+  governorate: Rif Dimashq
+  lat: 33.844
+  lon: 36.547
+  other_names:
+  - maalula
+  - ma3lula
+- name: 'Yabroud'
+  id: yabroud
+  name_ar: يبرود
+  name_en: Yabroud
+  governorate: Rif Dimashq
+  lat: 33.967
+  lon: 36.657
+  other_names:
+  - yabrud
+- name: 'Al-Bab'
+  id: al_bab
+  name_ar: الباب
+  name_en: Al-Bab
+  governorate: Aleppo
+  lat: 36.371
+  lon: 37.516
+  other_names:
+  - مدينة الباب
+- name: 'Manbij'
+  id: manbij
+  name_ar: منبج
+  name_en: Manbij
+  governorate: Aleppo
+  lat: 36.528
+  lon: 37.955
+  other_names:
+  - membij
+- name: 'Azaz'
+  id: azaz
+  name_ar: أعزاز
+  name_en: Azaz
+  governorate: Aleppo
+  lat: 36.586
+  lon: 37.046
+  other_names:
+  - إعزاز
+- name: 'Salkhad'
+  id: salkhad
+  name_ar: صلخد
+  name_en: Salkhad
+  governorate: As-Suwayda
+  lat: 32.492
+  lon: 36.711
 inter_city_corridors:
 - id: homs_palmyra
   origin: Homs
@@ -6503,8 +6970,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Homs ↔ Palmyra (Tadmur) (~155 كم | ~140 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Homs <-> Palmyra (Tadmur) (~155 km | ~140 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين حمص وتدمر: نحو 155 كم، ونحو ساعتين و20 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Homs and Palmyra: about 155 km, about 2 h 20 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Rome2Rio, Travelmath
@@ -6519,8 +6986,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Palmyra (Tadmur) (~242 كم | ~170 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Palmyra (Tadmur) (~242 km | ~170 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين دمشق وتدمر: نحو 242 كم، ونحو ساعتين و50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Palmyra: about 242 km, about 2 h 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Rome2Rio, Travelmath, ComeSyria
@@ -6536,8 +7003,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Homs ↔ Deir ez-Zor (~414 كم | ~261 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Homs <-> Deir ez-Zor (~414 km | ~261 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين حمص ودير الزور: نحو 414 كم، ونحو 4 ساعات و20 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Homs and Deir ez-Zor: about 414 km, about 4 h 20 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: FromToDistance, Wikipedia (Transport in Syria), Geodatos
@@ -6554,8 +7021,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Raqqa (~200 كم | ~240 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Raqqa (~200 km | ~240 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين حلب والرقة: نحو 200 كم، ونحو 4 ساعات بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Raqqa: about 200 km, about 4 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: ComeSyria, Wikipedia (Transport in Syria)
@@ -6570,8 +7037,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Idlib (~65 كم | ~60 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Idlib (~65 km | ~60 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حلب وإدلب: نحو 65 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Idlib: about 65 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: ComeSyria, Travelmath, Geodatos
@@ -6587,8 +7054,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Deir ez-Zor (~324 كم | ~278 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Deir ez-Zor (~324 km | ~278 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين حلب ودير الزور: نحو 324 كم، ونحو 4 ساعات و40 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Deir ez-Zor: about 324 km, about 4 h 40 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Rome2Rio, Geodatos
@@ -6604,8 +7071,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Raqqa ↔ Deir ez-Zor (~190 كم | ~240 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Raqqa <-> Deir ez-Zor (~190 km | ~240 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الرقة ودير الزور: نحو 190 كم، ونحو 4 ساعات بالسيارة.'
+  contextual_header_en: 'The road between Raqqa and Deir ez-Zor: about 190 km, about 4 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: ComeSyria, Geodatos
@@ -6621,8 +7088,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Raqqa ↔ Al-Hasakah (~218 كم | ~171 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Raqqa <-> Al-Hasakah (~218 km | ~171 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الرقة والحسكة: نحو 218 كم، ونحو ساعتين و50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Raqqa and Al-Hasakah: about 218 km, about 2 h 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Travelmath, FromToDistance
@@ -6638,8 +7105,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Quneitra (~66 كم | ~65 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Quneitra (~66 km | ~65 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين دمشق والقنيطرة: نحو 66 كم، ونحو ساعة و5 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Quneitra: about 66 km, about 1 h 5 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Travelmath
@@ -6655,8 +7122,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Latakia ↔ Idlib (~121 كم | ~125 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Latakia <-> Idlib (~121 km | ~125 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين اللاذقية وإدلب: نحو 121 كم، ونحو ساعتين و5 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Latakia and Idlib: about 121 km, about 2 h 5 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Travelmath, Geodatos, Wikipedia (Transport in Syria)
@@ -6672,8 +7139,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Tartus ↔ Homs (~93 كم | ~60 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Tartus <-> Homs (~93 km | ~60 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين طرطوس وحمص: نحو 93 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Tartus and Homs: about 93 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Travelmath, ComeSyria, Wikipedia (Transport in Syria)
@@ -6689,8 +7156,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Deir ez-Zor ↔ Al-Hasakah (~185 كم | ~180 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Deir ez-Zor <-> Al-Hasakah (~185 km | ~180 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين دير الزور والحسكة: نحو 185 كم، ونحو 3 ساعات بالسيارة.'
+  contextual_header_en: 'The road between Deir ez-Zor and Al-Hasakah: about 185 km, about 3 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: ComeSyria, Geodatos, FromToDistance
@@ -6706,8 +7173,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Palmyra (Tadmur) ↔ Al-Sukhnah (~70 كم | ~68 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Palmyra (Tadmur) <-> Al-Sukhnah (~70 km | ~68 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين تدمر والسخنة: نحو 70 كم، ونحو ساعة و10 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Palmyra and Al-Sukhnah: about 70 km, about 1 h 10 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM/OSRM highway topology reference; Wikipedia (Transport in Syria); Wikivoyage Syria
@@ -6722,8 +7189,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Palmyra (Tadmur) ↔ Raqqa (~225 كم | ~255 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Palmyra (Tadmur) <-> Raqqa (~225 km | ~255 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين تدمر والرقة: نحو 225 كم، ونحو 4 ساعات و15 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Palmyra and Raqqa: about 225 km, about 4 h 15 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM secondary road network reference; Wikivoyage Syria
@@ -6738,8 +7205,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Deir ez-Zor ↔ Al-Mayadin (~45 كم | ~58 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Deir ez-Zor <-> Al-Mayadin (~45 km | ~58 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين دير الزور والميادين: نحو 45 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Deir ez-Zor and Al-Mayadin: about 45 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM highway alignment; FromToDistance regional reference
@@ -6754,8 +7221,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Deir ez-Zor ↔ Al-Bukamal (Al-Qa''im Border) (~125 كم | ~150 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Deir ez-Zor <-> Al-Bukamal (Al-Qa''im Border) (~125 km | ~150 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين دير الزور والبوكمال: نحو 125 كم، ونحو ساعتين و30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Deir ez-Zor and Al-Bukamal: about 125 km, about 2 h 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; Syria is Home border reference
@@ -6770,8 +7237,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Deir ez-Zor ↔ Al-Qamishli (~266 كم | ~248 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Deir ez-Zor <-> Al-Qamishli (~266 km | ~248 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين دير الزور والقامشلي: نحو 266 كم، ونحو 4 ساعات و10 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Deir ez-Zor and Al-Qamishli: about 266 km, about 4 h 10 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: DistancesFrom; OSRM/OSM northeastern network
@@ -6786,8 +7253,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Raqqa ↔ Al-Tabqa (Ath-Thawrah) (~55 كم | ~62 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Raqqa <-> Al-Tabqa (Ath-Thawrah) (~55 km | ~62 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الرقة والطبقة: نحو 55 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Raqqa and Al-Tabqa: about 55 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Wikipedia (Transport in Syria); OSRM/OSM
@@ -6802,8 +7269,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Raqqa ↔ Tell Abyad (Border) (~100 كم | ~120 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Raqqa <-> Tell Abyad (Border) (~100 km | ~120 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الرقة وتل أبيض: نحو 100 كم، ونحو ساعتين بالسيارة.'
+  contextual_header_en: 'The road between Raqqa and Tell Abyad: about 100 km, about 2 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; Syria is Home border reference
@@ -6818,8 +7285,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Al-Hasakah ↔ Al-Qamishli (~82 كم | ~78 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Al-Hasakah <-> Al-Qamishli (~82 km | ~78 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الحسكة والقامشلي: نحو 82 كم، ونحو ساعة و20 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Al-Hasakah and Al-Qamishli: about 82 km, about 1 h 20 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: FromToDistance; OSRM/OSM
@@ -6834,8 +7301,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Al-Hasakah ↔ Ras al-Ayn (~85 كم | ~105 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Al-Hasakah <-> Ras al-Ayn (~85 km | ~105 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الحسكة ورأس العين: نحو 85 كم، ونحو ساعة و45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Al-Hasakah and Ras al-Ayn: about 85 km, about 1 h 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM northeastern road network
@@ -6850,8 +7317,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Idlib ↔ Hama (~100 كم | ~100 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Idlib <-> Hama (~100 km | ~100 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين إدلب وحماة: نحو 100 كم، ونحو ساعة و40 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Idlib and Hama: about 100 km, about 1 h 40 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Wikipedia (Transport in Syria); TakeYourBackpack Hama guide
@@ -6866,8 +7333,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Idlib ↔ Maarat al-Numan (~42 كم | ~45 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Idlib <-> Maarat al-Numan (~42 km | ~45 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين إدلب ومعرة النعمان: نحو 42 كم، ونحو 45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Idlib and Maarat al-Numan: about 42 km, about 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; TakeYourBackpack
@@ -6882,8 +7349,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Idlib ↔ Jisr ash-Shughur (~50 كم | ~62 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Idlib <-> Jisr ash-Shughur (~50 km | ~62 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين إدلب وجسر الشغور: نحو 50 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Idlib and Jisr ash-Shughur: about 50 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Wikipedia (Transport in Syria); OSRM/OSM
@@ -6898,8 +7365,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Idlib ↔ Bab al-Hawa (Border) (~38 كم | ~48 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Idlib <-> Bab al-Hawa (Border) (~38 km | ~48 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين إدلب ومعبر باب الهوى: نحو 38 كم، ونحو 50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Idlib and Bab al-Hawa crossing: about 38 km, about 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; Syria is Home border reference
@@ -6914,8 +7381,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Quneitra ↔ Daraa (~70 كم | ~92 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Quneitra <-> Daraa (~70 km | ~92 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين القنيطرة ودرعا: نحو 70 كم، ونحو ساعة و30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Quneitra and Daraa: about 70 km, about 1 h 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM southern road network; UN A/HRC/61/62 context note
@@ -6930,8 +7397,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Daraa (~105 كم | ~92 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Daraa (~105 km | ~92 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين دمشق ودرعا: نحو 105 كم، ونحو ساعة و30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Daraa: about 105 km, about 1 h 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Wikipedia (Transport in Syria); OSRM/OSM
@@ -6946,8 +7413,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Daraa ↔ Nasib / Jaber (Border) (~15 كم | ~22 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Daraa <-> Nasib / Jaber (Border) (~15 km | ~22 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين درعا ومعبر نصيب: نحو 15 كم، ونحو 20 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Daraa and Nasib crossing: about 15 km, about 20 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; Syria is Home border reference
@@ -6962,8 +7429,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ As-Suwayda (~107 كم | ~102 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> As-Suwayda (~107 km | ~102 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين دمشق والسويداء: نحو 107 كم، ونحو ساعة و40 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and As-Suwayda: about 107 km, about 1 h 40 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; Wikivoyage Syria
@@ -6978,8 +7445,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Daraa ↔ As-Suwayda (~60 كم | ~70 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Daraa <-> As-Suwayda (~60 km | ~70 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين درعا والسويداء: نحو 60 كم، ونحو ساعة و10 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Daraa and As-Suwayda: about 60 km, about 1 h 10 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM southern road network
@@ -6994,8 +7461,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Latakia ↔ Tartus (~85 كم | ~75 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Latakia <-> Tartus (~85 km | ~75 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين اللاذقية وطرطوس: نحو 85 كم، ونحو ساعة و15 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Latakia and Tartus: about 85 km, about 1 h 15 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: Wikipedia (Transport in Syria); OSRM/OSM
@@ -7010,8 +7477,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Latakia ↔ Kassab (Border) (~60 كم | ~75 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Latakia <-> Kassab (Border) (~60 km | ~75 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين اللاذقية وكسب: نحو 60 كم، ونحو ساعة و15 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Latakia and Kassab: about 60 km, about 1 h 15 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSRM/OSM; Syria is Home border reference
@@ -7026,8 +7493,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Homs (~162 كم | ~130 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Homs (~162 km | ~130 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين دمشق وحمص: نحو 162 كم، ونحو ساعتين و10 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Homs: about 162 km, about 2 h 10 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7042,8 +7509,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Homs ↔ Hama (~47 كم | ~45 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Homs <-> Hama (~47 km | ~45 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حمص وحماة: نحو 47 كم، ونحو 45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Homs and Hama: about 47 km, about 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7058,8 +7525,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Hama ↔ Aleppo (~145 كم | ~115 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Hama <-> Aleppo (~145 km | ~115 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حماة وحلب: نحو 145 كم، ونحو ساعة و55 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Hama and Aleppo: about 145 km, about 1 h 55 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7074,8 +7541,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Aleppo (~355 كم | ~290 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Aleppo (~355 km | ~290 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين دمشق وحلب: نحو 355 كم، ونحو 4 ساعات و50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Aleppo: about 355 km, about 4 h 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7090,8 +7557,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Hama (~210 كم | ~170 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Hama (~210 km | ~170 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين دمشق وحماة: نحو 210 كم، ونحو ساعتين و50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Hama: about 210 km, about 2 h 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7106,8 +7573,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Homs ↔ Aleppo (~192 كم | ~155 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Homs <-> Aleppo (~192 km | ~155 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حمص وحلب: نحو 192 كم، ونحو ساعتين و35 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Homs and Aleppo: about 192 km, about 2 h 35 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7122,8 +7589,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Latakia (~345 كم | ~270 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Latakia (~345 km | ~270 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين دمشق واللاذقية: نحو 345 كم، ونحو 4 ساعات و30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Latakia: about 345 km, about 4 h 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7138,8 +7605,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Tartus (~260 كم | ~200 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Tartus (~260 km | ~200 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين دمشق وطرطوس: نحو 260 كم، ونحو 3 ساعات و20 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Tartus: about 260 km, about 3 h 20 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7154,8 +7621,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Very high Eid/holiday passenger surge; book Pullman seats in advance and expect extended stops.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Latakia (~185 كم | ~165 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Latakia (~185 km | ~165 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حلب واللاذقية: نحو 185 كم، ونحو ساعتين و45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Latakia: about 185 km, about 2 h 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7170,8 +7637,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Tartus (~255 كم | ~225 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Tartus (~255 km | ~225 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حلب وطرطوس: نحو 255 كم، ونحو 3 ساعات و45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Tartus: about 255 km, about 3 h 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7186,8 +7653,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Latakia ↔ Jableh (~28 كم | ~30 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Latakia <-> Jableh (~28 km | ~30 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين اللاذقية وجبلة: نحو 28 كم، ونحو 30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Latakia and Jableh: about 28 km, about 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7202,8 +7669,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Jableh ↔ Baniyas (~25 كم | ~28 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Jableh <-> Baniyas (~25 km | ~28 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين جبلة وبانياس: نحو 25 كم، ونحو 30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Jableh and Baniyas: about 25 km, about 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7218,8 +7685,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Baniyas ↔ Tartus (~35 كم | ~35 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Baniyas <-> Tartus (~35 km | ~35 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين بانياس وطرطوس: نحو 35 كم، ونحو 35 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Baniyas and Tartus: about 35 km, about 35 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7234,8 +7701,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Latakia ↔ Slinfeh (~50 كم | ~65 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Latakia <-> Slinfeh (~50 km | ~65 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين اللاذقية وصلنفة: نحو 50 كم، ونحو ساعة و5 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Latakia and Slinfeh: about 50 km, about 1 h 5 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7250,8 +7717,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Latakia ↔ Qardaha (~30 كم | ~35 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Latakia <-> Qardaha (~30 km | ~35 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين اللاذقية والقرداحة: نحو 30 كم، ونحو 35 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Latakia and Qardaha: about 30 km, about 35 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7266,8 +7733,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Tartus ↔ Safita (~35 كم | ~45 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Tartus <-> Safita (~35 km | ~45 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين طرطوس وصافيتا: نحو 35 كم، ونحو 45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Tartus and Safita: about 35 km, about 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7282,8 +7749,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Safita ↔ Masyaf (~48 كم | ~60 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Safita <-> Masyaf (~48 km | ~60 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين صافيتا ومصياف: نحو 48 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Safita and Masyaf: about 48 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7298,8 +7765,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Hama ↔ Masyaf (~45 كم | ~50 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Hama <-> Masyaf (~45 km | ~50 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين حماة ومصياف: نحو 45 كم، ونحو 50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Hama and Masyaf: about 45 km, about 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7314,8 +7781,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Homs ↔ Masyaf (~55 كم | ~65 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Homs <-> Masyaf (~55 km | ~65 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين حمص ومصياف: نحو 55 كم، ونحو ساعة و5 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Homs and Masyaf: about 55 km, about 1 h 5 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7330,8 +7797,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Tartus ↔ Krak des Chevaliers (Al-Hosn) (~65 كم | ~75 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Tartus <-> Krak des Chevaliers (Al-Hosn) (~65 km | ~75 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين طرطوس وقلعة الحصن: نحو 65 كم، ونحو ساعة و15 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Tartus and Krak des Chevaliers: about 65 km, about 1 h 15 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7346,8 +7813,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Al-Zabadani (~45 كم | ~55 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Al-Zabadani (~45 km | ~55 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين دمشق والزبداني: نحو 45 كم، ونحو 55 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Al-Zabadani: about 45 km, about 55 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7362,8 +7829,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Maaloula (~55 كم | ~60 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Maaloula (~55 km | ~60 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين دمشق ومعلولا: نحو 55 كم، ونحو ساعة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Maaloula: about 55 km, about 1 h by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7378,8 +7845,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Damascus ↔ Yabroud (~80 كم | ~75 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] Damascus <-> Yabroud (~80 km | ~75 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين دمشق ويبرود: نحو 80 كم، ونحو ساعة و15 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Damascus and Yabroud: about 80 km, about 1 h 15 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7394,8 +7861,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Hama ↔ Salamiyah (~32 كم | ~35 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Hama <-> Salamiyah (~32 km | ~35 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حماة والسلمية: نحو 32 كم، ونحو 35 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Hama and Salamiyah: about 32 km, about 35 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7410,8 +7877,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Homs ↔ Salamiyah (~55 كم | ~55 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Homs <-> Salamiyah (~55 km | ~55 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حمص والسلمية: نحو 55 كم، ونحو 55 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Homs and Salamiyah: about 55 km, about 55 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7426,8 +7893,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Al-Bab (~40 كم | ~50 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Al-Bab (~40 km | ~50 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حلب والباب: نحو 40 كم، ونحو 50 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Al-Bab: about 40 km, about 50 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7442,8 +7909,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Manbij (~85 كم | ~95 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Manbij (~85 km | ~95 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حلب ومنبج: نحو 85 كم، ونحو ساعة و35 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Manbij: about 85 km, about 1 h 35 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7458,8 +7925,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Aleppo ↔ Azaz (~52 كم | ~65 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Aleppo <-> Azaz (~52 km | ~65 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين حلب وأعزاز: نحو 52 كم، ونحو ساعة و5 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Aleppo and Azaz: about 52 km, about 1 h 5 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7474,8 +7941,8 @@ inter_city_corridors:
   road_seasonality: year_round_good
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Daraa ↔ Bosra ash-Sham (~40 كم | ~45 د | year_round_good)'
-  contextual_header_en: '[Inter-city corridor] Daraa <-> Bosra ash-Sham (~40 km | ~45 min | year_round_good)'
+  contextual_header_ar: 'الطريق بين درعا وبصرى الشام: نحو 40 كم، ونحو 45 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Daraa and Bosra: about 40 km, about 45 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7490,8 +7957,8 @@ inter_city_corridors:
   road_seasonality: winter_snow_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] As-Suwayda ↔ Salkhad (~32 كم | ~40 د | winter_snow_risk)'
-  contextual_header_en: '[Inter-city corridor] As-Suwayda <-> Salkhad (~32 km | ~40 min | winter_snow_risk)'
+  contextual_header_ar: 'الطريق بين السويداء وصلخد: نحو 32 كم، ونحو 40 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between As-Suwayda and Salkhad: about 32 km, about 40 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7506,8 +7973,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Al-Mayadin ↔ Al-Bukamal (~80 كم | ~90 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Al-Mayadin <-> Al-Bukamal (~80 km | ~90 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الميادين والبوكمال: نحو 80 كم، ونحو ساعة و30 دقيقة بالسيارة.'
+  contextual_header_en: 'The road between Al-Mayadin and Al-Bukamal: about 80 km, about 1 h 30 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage
@@ -7522,8 +7989,8 @@ inter_city_corridors:
   road_seasonality: desert_heat_risk
   ramadan_eid_impact: Peak departure shifts around Iftar/Suhoor; Eid week brings heavy advance booking and slower turnarounds.
   estimated: true
-  contextual_header_ar: '[ممر بين المحافظات] Al-Hasakah ↔ Al-Shaddadi (~60 كم | ~65 د | desert_heat_risk)'
-  contextual_header_en: '[Inter-city corridor] Al-Hasakah <-> Al-Shaddadi (~60 km | ~65 min | desert_heat_risk)'
+  contextual_header_ar: 'الطريق بين الحسكة والشدادي: نحو 60 كم، ونحو ساعة و5 دقائق بالسيارة.'
+  contextual_header_en: 'The road between Al-Hasakah and Al-Shaddadi: about 60 km, about 1 h 5 min by car.'
   verification_status: needs_field_check
   expires_at: '2027-01-25'
   source_attribution: OSM / Wikivoyage

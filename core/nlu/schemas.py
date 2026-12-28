@@ -59,6 +59,11 @@ class QueryFrame(BaseModel):
         default_factory=list,
         description="Every governorate that has a place with the name asked for, filled during retrieval when the question does not say which.",
     )
+    road: Literal["", "between", "to", "unrecorded", "abroad"] = Field(
+        default="",
+        description="Set during retrieval for a question about the way: between two places, to one place, "
+        "between two places without a recorded road, or out of Syria.",
+    )
     neighborhoods: List[str] = Field(default_factory=list)
     subject_tokens: List[str] = Field(
         default_factory=list,

@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import zstandard as zstd
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
@@ -27,6 +28,7 @@ from search_geo import (
     strip_levantine_proclitics,
     verify_delta_pack,
 )
+from search_geo.delta_sync import sha256_bytes, sha256_file
 
 
 # ---------------------------------------------------------------------------
@@ -61,6 +63,14 @@ def test_strip_levantine_proclitics_and_dialect_expansion() -> None:
 def test_verify_delta_pack_integrity() -> None:
     result = verify_delta_pack(DEFAULT_PACK_PATH, DEFAULT_MANIFEST_PATH)
     assert result["verified"] is True or result.get("ok") is True or "sha256_compressed" in result
+
+
+def test_compressed_copies_hold_the_current_database() -> None:
+    """The copy for partners stayed on an old database for weeks, without the closures and warnings added since."""
+    current = sha256_file(DEFAULT_DB_PATH)
+    for path in (DEFAULT_PACK_PATH, Path(f"{DEFAULT_DB_PATH}.zst")):
+        with path.open("rb") as f:
+            assert sha256_bytes(zstd.ZstdDecompressor().stream_reader(f).read()) == current, path.name
 
 
 def test_decompress_delta_pack_round_trip(tmp_path: Path) -> None:

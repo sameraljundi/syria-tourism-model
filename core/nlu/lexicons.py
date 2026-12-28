@@ -314,6 +314,15 @@ FOREIGN_OUT_OF_SCOPE: Set[str] = {
     "madrid", "barcelona", "bangkok", "bali", "new york",
 }
 
+# Countries and cities on the other side of Syria's land borders, for questions about the way there
+NEIGHBOUR_COUNTRIES: Dict[str, str] = {
+    "لبنان": "lebanon", "بيروت": "lebanon", "طرابلس": "lebanon", "lebanon": "lebanon", "beirut": "lebanon", "tripoli": "lebanon",
+    "الاردن": "jordan", "اردن": "jordan", "عمان": "jordan", "اربد": "jordan", "jordan": "jordan", "amman": "jordan", "irbid": "jordan",
+    "العراق": "iraq", "عراق": "iraq", "بغداد": "iraq", "اربيل": "iraq", "iraq": "iraq", "baghdad": "iraq", "erbil": "iraq",
+    "تركيا": "turkey", "اسطنبول": "turkey", "انطاكيا": "turkey", "عنتاب": "turkey",
+    "turkey": "turkey", "turkiye": "turkey", "istanbul": "turkey", "antakya": "turkey", "gaziantep": "turkey",
+}
+
 # Persona trait cues detected implicitly from a single message
 PERSONA_CUES: Dict[str, Tuple[str, ...]] = {
     "family_kids": ("عائلة", "عائلي", "عائلية", "عائلتي", "العيلة", "اطفال", "أطفال", "اولاد", "أولاد",

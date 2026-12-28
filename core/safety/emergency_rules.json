@@ -342,7 +342,7 @@
    "(?:car|bus|road|traffic|motorcycle|bike) (?:accident|crash)|had an accident|been in an accident|accident de voiture|trafik kazasi|kaza yaptik"
   ],
   "run_over": [
-   "(?:دعس|دهس|صدم|ضرب|خبط)(?:ت)?(?:ه|ها|ني|نا|و|تو|هم)|دهس(?:ت)?|(?:انقلب|انقلبت|انصدم|انصدمت|انقلبنا|اندعس|اندهس)",
+   "(?:دعس|دهس|صدم|ضرب|خبط)(?:ت)?(?:ه|ها|ني|نا|و|تو|هم)|دهس(?:ت)?|(?:انقلب|انقلبت|انصدم|انصدمت|انقلبنا|اندعس|اندهس)|(?:قلب|قلبت) (?:فينا|بنا|فيني|فيهم)",
    "hit by|run over|overturned|flipped over"
   ],
   "vehicle": [
@@ -624,6 +624,24 @@
   "overcharged": [
    "{PRE}(?:فاتوره|حساب|سعر|اسعار|اجره|عداد|تسعيره|بالسعر){SUF}|غالي|غاليه|غلا",
    "bill|price|prices|fare|overcharged|expensive"
+  ],
+  "own_body": [
+   "{PRE}(?:ايد|اجر|رجل|ساق|راس|ظهر|ضهر|كتف|رقبت|ركبت|عين|عيون|بطن|معدت|صدر|قلب|وجه|وش|تم|لسان|اصابع)(?:ي|يي)",
+   "my (?:arm|arms|leg|legs|hand|hands|wrist|ankle|foot|feet|hip|back|neck|shoulder|finger|fingers|knee|head|chest|heart|stomach|belly|eye|eyes|face|throat|mouth|skin)"
+  ],
+  "us": [
+   "نحنا|فينا|فيني|علينا|حوالينا|ورانا|لحالنا",
+   "us|we|our (?:room|car|bus|boat|tent|group|hotel)"
+  ],
+  "passer_by": [
+   "ختيار|ختياره|عجوز|صبي|شب|سواح|سياح|البنت|الولد|الطفل|الطفله|الزلمه|شريكي|شريكتي|دليلنا|(?:الدليل|الشوفير) تبعنا",
+   "(?:a|an|the|this|two|three|some) (?:\\S+ )?(?:man|men|woman|women|boy|girl|guy|guys|child|kid|lady)"
+  ],
+  "asks": [
+   "شو|شنو|وين|لوين|منين|كيف|قديش|اديش|هل|ماذا|بماذا|اي|ايش|ليش|ايمتي|امتي|متي|مين|كم",
+   "بدي|بدنا|حابب|حابه|حابين|اريد|ارغب|عطيني|عطينا|اعطني|احكيلي|خبرني|دلني|دلوني|انصحني|انصحوني|اقترح|رتبلي|نظملي",
+   "ما (?:هي|هو|هما|اسم|اشهر|افضل|اجمل|احلي|اهم|اقرب|معني|قصه|تاريخ|الفرق|الذي|لازم)",
+   "what|whats|where|wheres|which|how|when|who|why|tell me|give me|show me|suggest|recommend|plan|best|top|want|places|to (?:see|visit|do|eat)|worth|(?:can|could|should|do|does) (?:i|we|you)|(?:is|are) (?:it|there|the)"
   ]
  },
  "rules": [

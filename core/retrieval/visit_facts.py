@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
+from core.retrieval.history import histories
 from core.retrieval.lexicon import BRACKETS_RE, SITE_WORDS, record_names, site_names, split_words
 from core.retrieval.names import Key, is_name_within, name_key, whole_names
 
@@ -99,17 +100,18 @@ def _strictest(statuses: List[str]) -> str:
 
 
 def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str) -> None:
-    """Fill `access_status`, `site_advisory`, `safety_advisory` and `passes_through` of the places, walks and trips."""
+    """Fill `access_status`, `history`, `site_advisory`, `safety_advisory` and `passes_through` of the places, walks and trips."""
     path = Path(db_path)
     try:
         index, by_slug = _site_index(str(path), path.stat().st_mtime)
+        by_record = histories(str(path), path.stat().st_mtime)
     except (OSError, sqlite3.OperationalError):
         return
     for cand in candidates:
         if cand.source_table == "multi_day_itineraries":
             cand.passes_through = _governorates_of_trip(path, cand.slug)
         elif cand.source_table in ("inter_city_corridors", "transit_and_crossings"):
-            cand.passes_through = [
+            cand.passes_through = cand.passes_through or [
                 gid for gid, (ar, en) in GOVERNORATE_NAMES.items() if ar in cand.name_ar or en in cand.name_en
             ]
         elif cand.source_table in _WALK_TABLES:
@@ -117,7 +119,9 @@ def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str)
                 row = conn.execute(f"SELECT safety_advisory FROM {cand.source_table} WHERE slug = ?;", (cand.slug,)).fetchone()
             cand.safety_advisory = str(row[0] or "") if row else ""
         elif cand.source_table in ("places", "evidence_rankings", *_SITE_TABLES):
-            itself = {by_slug[ref] for ref in ((cand.source_table, cand.slug), cand.described_by) if ref in by_slug}
+            own_records = ((cand.source_table, cand.slug), cand.described_by)
+            cand.history = next((by_record[ref] for ref in own_records if ref in by_record), None)
+            itself = {by_slug[ref] for ref in own_records if ref in by_slug}
             _add_site_facts(cand, itself, index, by_slug.values())
 
 

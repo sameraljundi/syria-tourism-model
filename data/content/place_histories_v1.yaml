@@ -1,0 +1,154 @@
+# What happened to a landmark, one dated event at a time. Events are added, never overwritten.
+#
+# - The newest event with `access` decides what the app says about visiting, in place of the undated
+#   `conservation_access_status` of the records listed under `records`.
+# - `date` is as exact as the source: a year, a month or a day.
+# - Say what happened, not who did it.
+# - Every event needs a source that was opened and says it. A change goes live only after the owner accepts the pull request.
+schema_version: 1.0.0
+dataset_name: SAWWAH-Syria place histories v1
+ttl_policy: Check every place again after 90 days
+place_histories:
+- id: great_mosque_of_aleppo
+  name_ar: الجامع الأموي الكبير بحلب
+  name_en: Great Mosque of Aleppo
+  governorate: Aleppo
+  records:
+  - places/great_mosque_of_aleppo
+  - faith_sites/fh-ale-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1090'
+    text_ar: بدأ بناء مئذنته التاريخية.
+    text_en: Building of its historic minaret began.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Aleppo
+  - date: '2012-10-13'
+    condition: damaged
+    text_ar: أصيب بأضرار كبيرة خلال القتال.
+    text_en: It was badly damaged in the fighting.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Aleppo
+  - date: '2013-04-24'
+    condition: damaged
+    text_ar: دُمّرت المئذنة خلال القتال.
+    text_en: The minaret was destroyed in the fighting.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Aleppo
+  - date: '2025-03'
+    condition: under_restoration
+    access: partly_open
+    text_ar: أُقيمت فيه أول صلاة تراويح بعد انتهاء المرحلة الأولى من الترميم.
+    text_en: The first Ramadan night prayers were held there after the first phase of restoration.
+    source_urls:
+    - https://sana.sy/governorates/aleppo/2601973/
+  - date: '2026-10-08'
+    condition: restored
+    access: open
+    text_ar: أُعيد افتتاحه رسمياً بعد الترميم الذي شمل المئذنة، ويستمر العمل على المكتبة الوقفية وأجزاء إنشائية.
+    text_en: It officially reopened after a restoration that included the minaret. Work continues on its library and some structural parts.
+    source_urls:
+    - https://sana.sy/locals/2601326/
+    - https://sana.sy/governorates/aleppo/2601973/
+- id: citadel_of_aleppo
+  name_ar: قلعة حلب
+  name_en: Citadel of Aleppo
+  governorate: Aleppo
+  records:
+  - places/citadel_of_aleppo
+  - archaeological_sites/sy-arch-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1213'
+    text_ar: أُعيد بناء مدخلها الضخم في العهد الأيوبي.
+    text_en: Its great entrance was rebuilt in Ayyubid times.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Aleppo
+  - date: '2012-08'
+    condition: damaged
+    text_ar: تضرّرت البوابة الخارجية بالقصف خلال القتال.
+    text_en: Shelling damaged the outer gate during the fighting.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Aleppo
+  - date: '2015-07'
+    condition: damaged
+    text_ar: تضرّر جزء من السور الخارجي بانفجار في نفق تحته.
+    text_en: An explosion in a tunnel below damaged part of the outer wall.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Aleppo
+  - date: '2018'
+    condition: under_restoration
+    access: open
+    text_ar: فُتحت للزوار من جديد مع استمرار الإصلاحات.
+    text_en: It opened to visitors again while repairs went on.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Aleppo
+    - https://www.ajnet.me/culture/2025/9/29/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%82%D9%84%D8%B9%D8%A9-%D8%AD%D9%84%D8%A8-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D8%AC%D8%AF%D8%AF%D8%A7
+  - date: '2023-02-06'
+    condition: damaged
+    text_ar: أضرّ بها الزلزال، وخصوصاً البرج الجنوبي عند المدخل.
+    text_en: The earthquake damaged it, above all the southern tower at the entrance.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Citadel_of_Aleppo
+    - https://thestar.com.my/news/world/2024/02/18/citadel-in-syria039s-aleppo-reopens-to-public-after-post-earthquake-restoration
+  - date: '2024-02-17'
+    condition: under_restoration
+    access: open
+    text_ar: فُتحت للزوار بعد ترميم برج المدخل.
+    text_en: It opened to visitors after repairs to the entrance tower.
+    source_urls:
+    - https://thestar.com.my/news/world/2024/02/18/citadel-in-syria039s-aleppo-reopens-to-public-after-post-earthquake-restoration
+  - date: '2024-12'
+    access: closed
+    text_ar: أُغلقت أمام الزوار.
+    text_en: It closed to visitors.
+    source_urls:
+    - https://www.ajnet.me/culture/2025/9/29/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%82%D9%84%D8%B9%D8%A9-%D8%AD%D9%84%D8%A8-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D8%AC%D8%AF%D8%AF%D8%A7
+  - date: '2025-09-27'
+    condition: under_restoration
+    access: open
+    text_ar: أُعيد افتتاحها للزوار بعد تثبيت أعمدة وجدران متضرّرة.
+    text_en: It reopened to visitors after damaged columns and walls were made safe.
+    source_urls:
+    - https://www.ajnet.me/culture/2025/9/29/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%82%D9%84%D8%B9%D8%A9-%D8%AD%D9%84%D8%A8-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D8%AC%D8%AF%D8%AF%D8%A7
+    - https://www.arabnews.com/node/2628100/middle-east
+  - date: '2026-07'
+    condition: under_restoration
+    text_ar: استمرت أعمال الترميم، ومنها إصلاح قبة جامع نور الدين داخلها.
+    text_en: Restoration went on, with repairs to the dome of the Nur al-Din mosque inside it.
+    source_urls:
+    - https://www.aljazeera.net/news/2026/7/10/%D8%A8%D8%B9%D8%AF-%D8%B3%D9%86%D9%88%D8%A7%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%A3%D8%B6%D8%B1%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%A5%D9%87%D9%85%D8%A7%D9%84-%D8%AA%D8%B1%D9%85%D9%8A%D9%85%D8%A7%D8%AA
+- id: umayyad_mosque_damascus
+  name_ar: الجامع الأموي الكبير بدمشق
+  name_en: Umayyad Mosque of Damascus
+  governorate: Damascus
+  records:
+  - places/umayyad_mosque_damascus
+  - faith_sites/fh-dam-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '715'
+    text_ar: اكتمل بناؤه في العهد الأموي.
+    text_en: It was completed in Umayyad times.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Umayyad_Mosque
+  - date: '1893'
+    condition: damaged
+    text_ar: انهارت قبته الوسطى في حريق، واستمر الترميم تسع سنوات.
+    text_en: A fire brought down its central dome. The repairs took nine years.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Umayyad_Mosque
+  - date: '2013-11'
+    condition: damaged
+    text_ar: أصابت قذيفة هاون جداره خلال القتال.
+    text_en: A mortar shell hit its wall during the fighting.
+    source_urls:
+    - https://www.aljazeera.com/news/2013/11/29/mortar-lands-near-ancient-syrian-mosque
+  - date: '2026-11-17'
+    text_ar: أُعلن تمويل مشروع لترميمه وترميم محيطه. لم يُذكر موعد بدء العمل.
+    text_en: Funding was announced for a project to restore it and its surroundings. No start date was given.
+    source_urls:
+    - https://www.thenationalnews.com/news/uae/2026/11/17/sheikha-fatima-to-pay-for-75-million-restoration-of-umayyad-mosque-in-damascus/

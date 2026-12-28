@@ -938,7 +938,7 @@ faith_sites:
   faith_tradition: islamic
   sub_tradition: Sunni / Umayyad-Mamluk historic mosque
   unesco_status: inscribed
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: open_to_visitors
   family_friendly: true
   accessible: false
   budget_tier:
@@ -958,14 +958,12 @@ faith_sites:
     Aleppo Governorate, Syria, representing Islamic heritage (Sunni / Umayyad-Mamluk historic mosque),
     and is inscribed on the UNESCO World Heritage List. This record documents a religious and cultural
     heritage site, NOT a dining venue, hotel, or commercial entertainment facility.
-  summary_ar: القلب الديني لحلب القديمة منذ القرن الثامن الميلادي ويضم ضريح النبي زكريا. دُمرت مئذنته
-    السلجوقية عام 2013 وتُجرى فيه أعمال ترميم متواصلة.
-  summary_en: Historic spiritual heart of Old Aleppo since the 8th century CE, housing the shrine of Prophet
-    Zechariah. Its famed Seljuk minaret collapsed in 2013; ongoing restoration requires field verification
-    of open zones.
+  summary_ar: القلب الديني لحلب القديمة منذ القرن الثامن الميلادي، ويضم ضريح النبي زكريا. اشتهر بمئذنته السلجوقية.
+  summary_en: Historic spiritual heart of Old Aleppo since the 8th century CE, housing the shrine of Prophet Zechariah.
+    It is known for its Seljuk minaret.
   trust_tier: verified_t2
   verification_status: needs_field_check
-  verified_at: '2026-12-26'
+  verified_at: '2026-12-28'
   expires_at: '2027-03-26'
   source_urls:
   - https://whc.unesco.org/en/list/21/

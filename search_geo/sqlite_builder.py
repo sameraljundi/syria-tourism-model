@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sqlite3
 import urllib.parse
 from datetime import date
@@ -523,8 +524,8 @@ CURATED_PLACES: List[Dict[str, Any]] = [
         "aliases_ar": "الجامع الكبير بحلب | أموي حلب | جامع زكريا",
         "lat": 36.1994,
         "lon": 37.1569,
-        "summary_ar": "يعود تأسيسه للعهد الأموي ويقع في قلب حلب القديمة بجوار أسواق المدينة المسقوفة، ويضم مقام النبي زكريا ويشهد أعمال ترميم عمراني شاملة.",
-        "summary_en": "Umayyad-era congregational mosque in Old Aleppo adjacent to the covered Al-Madina Souqs, currently undergoing meticulous architectural restoration.",
+        "summary_ar": "يعود تأسيسه للعهد الأموي ويقع في قلب حلب القديمة بجوار أسواق المدينة المسقوفة، ويضم مقام النبي زكريا.",
+        "summary_en": "Umayyad-era congregational mosque in Old Aleppo adjacent to the covered Al-Madina Souqs, housing the shrine of the Prophet Zechariah.",
         "access_notes_ar": "يتصل مباشرة بمداخل أسواق حلب المسقوفة.",
     },
     {
@@ -2159,6 +2160,49 @@ def load_accepted_content_places(
     return accepted
 
 
+_STATUS_OF_ACCESS = {
+    "open": "open_to_visitors",
+    "partly_open": "partially_restored_needs_field_check",
+    "closed": "closed_needs_field_check",
+}
+
+
+def _insert_place_histories(conn: sqlite3.Connection, path: Path, gov_to_id: Dict[str, str]) -> None:
+    """Load the dated events of the landmarks, and stop when a record of the same place says something else."""
+    import yaml
+
+    for place in yaml.safe_load(path.read_text(encoding="utf-8"))["place_histories"]:
+        gid = gov_to_id[place["governorate"]]
+        conn.execute(
+            "INSERT INTO place_histories (place_id, name_ar, name_en, governorate_id, checked_at, expires_at) VALUES (?, ?, ?, ?, ?, ?);",
+            (place["id"], place["name_ar"], place["name_en"], gid, place["checked_at"], place["expires_at"]),
+        )
+        for position, event in enumerate(place["events"]):
+            conn.execute(
+                """
+                INSERT INTO place_events (
+                    place_id, position, date, condition, access, text_ar, text_en, source_urls_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                (
+                    place["id"], position, event["date"], event.get("condition", ""), event.get("access", ""),
+                    event["text_ar"], event["text_en"], json.dumps(event["source_urls"]),
+                ),
+            )
+        access = next((e["access"] for e in reversed(place["events"]) if e.get("access")), "")
+        for record in place["records"]:
+            table, slug = record.split("/")
+            row = conn.execute(f"SELECT * FROM {table} WHERE slug = ? AND governorate_id = ?;", (slug, gid)).fetchone()  # noqa: S608
+            if row is None:
+                raise ValueError(f"{place['id']}: there is no record {record} in {gid}")
+            status = dict(row).get("conservation_access_status")
+            if access and status and status != _STATUS_OF_ACCESS[access]:
+                raise ValueError(f"{place['id']}: {record} says {status}, but its newest event says {access}")
+            conn.execute(
+                "INSERT INTO place_history_records (source_table, slug, place_id) VALUES (?, ?, ?);", (table, slug, place["id"])
+            )
+
+
 def build_offline_sqlite_db(
     db_path: Path | str = DEFAULT_DB_PATH,
     registry_path: Path | str = DEFAULT_REGISTRY_PATH,
@@ -2537,6 +2581,45 @@ def build_offline_sqlite_db(
                 route_note TEXT,
                 expires_at TEXT,
                 verification_status TEXT NOT NULL DEFAULT 'needs_field_check'
+            );
+
+            CREATE TABLE place_histories (
+                place_id TEXT PRIMARY KEY,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                governorate_id TEXT NOT NULL,
+                checked_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL
+            );
+
+            CREATE TABLE place_events (
+                place_id TEXT NOT NULL REFERENCES place_histories(place_id),
+                position INTEGER NOT NULL,
+                date TEXT NOT NULL,
+                condition TEXT NOT NULL DEFAULT '',
+                access TEXT NOT NULL DEFAULT '',
+                text_ar TEXT NOT NULL,
+                text_en TEXT NOT NULL,
+                source_urls_json TEXT NOT NULL,
+                PRIMARY KEY (place_id, position)
+            );
+
+            CREATE TABLE place_history_records (
+                source_table TEXT NOT NULL,
+                slug TEXT NOT NULL,
+                place_id TEXT NOT NULL REFERENCES place_histories(place_id),
+                PRIMARY KEY (source_table, slug)
+            );
+
+            CREATE TABLE corridor_places (
+                name TEXT PRIMARY KEY,
+                place_id TEXT NOT NULL,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                governorate_id TEXT NOT NULL,
+                lat REAL NOT NULL,
+                lon REAL NOT NULL,
+                other_names_json TEXT NOT NULL DEFAULT '[]'
             );
 
             CREATE TABLE nature_trails (
@@ -3796,6 +3879,18 @@ def build_offline_sqlite_db(
                         None,
                     ),
                 )
+            for r in cc_data.get("corridor_places", []):
+                conn.execute(
+                    """
+                    INSERT INTO corridor_places (
+                        name, place_id, name_ar, name_en, governorate_id, lat, lon, other_names_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                    """,
+                    (
+                        r["name"], r["id"], r["name_ar"], r["name_en"], _gov_to_id[r["governorate"]], r["lat"], r["lon"],
+                        json.dumps(r.get("other_names", []), ensure_ascii=False),
+                    ),
+                )
             for c in cc_data.get("inter_city_corridors", []):
                 conn.execute(
                     """
@@ -4455,6 +4550,7 @@ def build_offline_sqlite_db(
         # 16. Build unified cross-table catalog_index + catalog_fts across all 20 curated tables
         #     (strictly excludes held social accounts & unverified medical clinics!)
         conn.row_factory = sqlite3.Row
+        _insert_place_histories(conn, REPO_ROOT / "data" / "content" / "place_histories_v1.yaml", _gov_to_id)
         gov_en_map = {gid: g["name_en"] for gid, g in gov_lookup.items()}
 
         def _index_catalog_row(
@@ -4735,11 +4831,14 @@ def build_offline_sqlite_db(
                 summary_ar=f"خط نقل داخلي ({rd.get('stops_count', 0)} موقف)",
                 summary_en=f"Intra-city transit route ({rd.get('stops_count', 0)} stops)",
             )
-        for r in conn.execute("SELECT * FROM inter_city_corridors;").fetchall():
+        for r in conn.execute(
+            "SELECT c.*, a.name_ar AS origin_ar, b.name_ar AS destination_ar FROM inter_city_corridors c "
+            "JOIN corridor_places a ON a.name = c.origin JOIN corridor_places b ON b.name = c.destination;"
+        ).fetchall():
             rd = dict(r)
             _index_catalog_row(
                 "transit", "inter_city_corridors", str(rd["slug"]), "nationwide",
-                f"{rd['origin']} ↔ {rd['destination']}", f"{rd['origin']} <-> {rd['destination']}",
+                f"{rd['origin_ar']} ↔ {rd['destination_ar']}", f"{rd['origin']} <-> {rd['destination']}",
                 "inter_city_corridor", "none", None, None, None,
                 aliases=f"بولمان سفر {rd.get('pullman_terminal_ar','')}",
                 summary_ar=str(rd.get("contextual_header_ar") or rd.get("route_note") or ""),
@@ -4787,6 +4886,9 @@ def build_offline_sqlite_db(
             "medical_logistics",
             "stays_v2",
             "inter_city_corridors",
+            "corridor_places",
+            "place_histories",
+            "place_events",
             "nature_trails",
             "activities",
             "cultural_events",
@@ -4823,5 +4925,10 @@ def build_offline_sqlite_db(
 
 
 if __name__ == "__main__":
+    from search_geo.delta_sync import DEFAULT_PACK_PATH, build_delta_pack
+
     stats = build_offline_sqlite_db()
+    # The compressed copies always hold the database that was just built
+    build_delta_pack()
+    shutil.copyfile(DEFAULT_PACK_PATH, f"{DEFAULT_DB_PATH}.zst")
     print(json.dumps(stats, ensure_ascii=False, indent=2))

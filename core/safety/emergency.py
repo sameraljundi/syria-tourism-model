@@ -54,6 +54,10 @@ class _RuleSet(NamedTuple):
     rules: Tuple[_Rule, ...]
 
 
+# Groups of words for a person, in `emergency_rules.json`
+_SOMEBODY = ("person", "child", "stranger", "passer_by", "own_body", "us")
+
+
 def normalize_for_emergency(text: str) -> str:
     """Return space-padded words with spelling variants, punctuation and stretched letters evened out."""
     out = unicodedata.normalize("NFKD", (text or "").lower())
@@ -118,6 +122,23 @@ def detect_emergency(text: str) -> Optional[EmergencyMatch]:
             continue
         return EmergencyMatch(rule.rule_id, rule.service, ruleset.services[rule.service]["code"])
     return None
+
+
+def asks_something(text: str) -> bool:
+    """True for a question or a wish: "شو", "وين", "بدي", "where", "tell me"."""
+    return "?" in text or "؟" in text or _has_group(text, "asks")
+
+
+def tells_what_happened(text: str) -> bool:
+    """True for a message that asks nothing and says something about a person ("بنتي", "حدا", "my hand").
+
+    An emergency in words that no rule knows still reads like this, and a travel question hardly ever does.
+    """
+    return not asks_something(text) and any(_has_group(text, group) for group in _SOMEBODY)
+
+
+def _has_group(text: str, group: str) -> bool:
+    return bool(_load_rules().groups[group].search(normalize_for_emergency(text)))
 
 
 def emergency_reply(service: str, *, is_en: bool = False) -> str:

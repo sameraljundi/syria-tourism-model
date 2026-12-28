@@ -17,15 +17,20 @@ from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, ge
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
+from core.retrieval.history import asks_about_history, asks_what_happened, date_text
+from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_top_places
 from core.safety import (
     EMERGENCY_NUMBERS,
+    EMERGENCY_NUMBERS_FIRST,
     FOOD_ALLERGY,
     AreaAdvisory,
     add_advisories,
     advisories_for,
+    asks_something,
     emergency_reply,
     is_reference_only,
+    tells_what_happened,
 )
 from search_geo.query_engine import DEFAULT_DB_PATH
 
@@ -55,11 +60,6 @@ _STAYS_NOT_CHECKED = (
 MAX_SHOWN_RECORDS = 4
 
 
-# A question or a wish: "شو", "وين", "حابب", "where", "tell me". "زوجي لونه غريب وأنا بحمص" is neither
-_ASKS_RE = re.compile(
-    r"[?؟]|(?<!\w)(?:شو|وين|لوين|كيف|كم|قديش|هل|ما|ماذا|بماذا|اي|بدي|بدنا|حابب|حابه|حابين|اريد|ارغب|عطيني|اعطني|احكيلي|خبرني|"
-    r"what|whats|where|which|how|is|are|can|could|should|tell|give|show|suggest|recommend|plan|best|top|things|places|visit|see|want)(?!\w)"
-)
 _ARABIC_LETTER_RE = re.compile(r"[\u0621-\u064a]")
 
 
@@ -80,6 +80,7 @@ class EvidencePack(BaseModel):
     reason: str = ""
     # True when nothing matches the question, and the records are the top places of the governorate it names
     top_places_instead: bool = False
+    asks_about_history: bool = False
     # True when the reply must be the built-in text, because a model would only distort it
     fixed_text_only: bool = False
 
@@ -141,7 +142,7 @@ def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGD
         or frame.named_entity_candidate
         or frame.hard_constraints.get("food_allergy")
         or len(said) != 1
-        or not _ASKS_RE.search(f"{turn.clean_text.lower()} {turn.normalized_ar}")
+        or not asks_something(turn.clean_text)
     ):
         return []
     return retrieve_top_places(said[0], db_path=db_path, limit=MAX_SHOWN_RECORDS)
@@ -198,9 +199,14 @@ def compile_evidence_pack(
 
     # An emergency in words the rules do not know ends up here, so the numbers go with the answer
     is_word_meaning = decision.reason == "dictionary_meaning"
-    if (
+    wants_history = asks_about_history(turn.normalized_ar)
+    tells_history = wants_history and any(c.history for c in shown[:MAX_SHOWN_RECORDS])
+    if tells_what_happened(turn.clean_text) and frame.entity_resolution_type != "ACTION_OR_SAFETY":
+        advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
+    elif (
         not frame.topic_recognised
         and not is_word_meaning
+        and not tells_history
         and not _only_names_a_place(asked_words, frame, decision.accepted_candidates)
     ):
         advisories.append(EMERGENCY_NUMBERS)
@@ -219,7 +225,14 @@ def compile_evidence_pack(
         district_note_en=district_en,
         reason=decision.reason,
         top_places_instead=bool(top_places),
-        fixed_text_only=is_word_meaning or has_food_allergy or any(a.reference_only for a in advisories),
+        asks_about_history=wants_history,
+        fixed_text_only=(
+            is_word_meaning
+            or has_food_allergy
+            or bool(frame.road)
+            or tells_history
+            or any(a.reference_only for a in advisories)
+        ),
     )
 
 
@@ -248,9 +261,12 @@ def render_sources_prompt(pack: EvidencePack) -> str:
     return "<sources>\n" + "\n".join(lines) + "\n</sources>"
 
 
-def _before_you_go(rec: RetrievedCandidate, *, is_en: bool = False) -> str:
-    """Closed, damaged or restricted, and the dangers of the site or walk. Empty when nothing is recorded."""
-    access = visit_note(rec.access_status)[1 if is_en else 0]
+def _before_you_go(rec: RetrievedCandidate, *, is_en: bool = False, events_follow: bool = False) -> str:
+    """Closed, damaged, restricted or reopened, and the dangers of the site or walk. Empty when nothing is recorded."""
+    dated = rec.history.last_about_access if rec.history else None
+    access = dated.line(is_en).rstrip(".") if dated else visit_note(rec.access_status)[1 if is_en else 0]
+    if dated and events_follow:
+        access = ""  # the newest event stands right below
     danger = safety_note(rec.safety_advisory, is_en=is_en) or site_danger_note(rec.site_advisory, is_en=is_en)
     return " ".join(x for x in (f"**{access}.**" if access else "", f"⚠️ {danger.rstrip('.')}." if danger else "") if x)
 
@@ -338,6 +354,9 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             else "بأي محافظة أو مدينة بسوريا عم تسأل؟"
         )
 
+    if pack.query_frame.road:
+        return _render_road(pack, is_en)
+
     if intent == "complaints_audit":
         if is_en:
             return (
@@ -411,9 +430,68 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
 
     # CORRECT verdict: render verified records cleanly
     lines = [intro, *_record_lines(pack, is_en)]
+    if asks_what_happened(pack.turn.normalized_ar) and shown[0].source_table in SIGHT_TABLES and not any(r.history for r in shown):
+        lines.append(
+            "ℹ️ I have no dated record yet of what happened at this place."
+            if is_en
+            else "ℹ️ لا أملك بعد سجلاً مؤرّخاً لما جرى في هذا المكان."
+        )
     if has_stays:
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
+
+
+_TRAIN_RE = re.compile(r"قطار|سكة|(?<!\w)trains?(?!\w)|railway")
+_ROAD_NOT_CHECKED = (
+    "ℹ️ المسافة والوقت تقديريان، ولا أعرف حالة الطريق الآن. اسأل السائق أو الكراج قبل أن تنطلق.",
+    "ℹ️ Distance and time are estimates, and I do not know the state of the road now. Ask the driver or the bus station before you leave.",
+)
+
+
+_ROAD_STATE_UNKNOWN = (
+    "ℹ️ لا أعرف حالة الطريق الآن. اسأل السائق أو الكراج قبل أن تنطلق. المسافة والوقت هنا تقديريان.",
+    "ℹ️ I do not know the state of the road now. Ask the driver or the bus station before you leave. Distance and time are estimates.",
+)
+# "Is it open?", "is it safe?": the answer starts with what the guide does not know
+_ROAD_STATE_RE = re.compile(
+    r"(?<!\w)(?:ال|و)?(?:مفتوح|مفتوحه|سالك|سالكه|مقطوع|مقطوعه|مسكر|مسكره|مغلق|مغلقه|امن|امنه|امان|خطر|خطير|خطيره|وضع|حاله|"
+    r"open|closed|blocked|safe|dangerous|condition)(?!\w)"
+)
+
+
+def _render_road(pack: EvidencePack, is_en: bool) -> str:
+    """The way between two places, the ways to one place, or the crossings to another country."""
+    destination = [r for r in pack.verified_records if r.source_table == "places"]
+    records = [r for r in pack.verified_records if r not in destination][:MAX_SHOWN_RECORDS]
+    named = [((r.name_en if is_en else r.name_ar), (r.summary_en if is_en else r.summary_ar)) for r in records]
+    asks_state = bool(_ROAD_STATE_RE.search(pack.turn.normalized_ar.replace("ة", "ه")))
+    state = (_ROAD_STATE_UNKNOWN if asks_state else _ROAD_NOT_CHECKED)[is_en]
+    before = [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in destination if (note := _before_you_go(r, is_en=is_en))]
+    if pack.query_frame.road == "abroad":
+        first = (
+            "I only have roads inside Syria. These are the border crossings on that side:"
+            if is_en
+            else "لا أملك إلا طرقاً داخل سوريا. هذه المعابر الحدودية من تلك الجهة:"
+        )
+        return "\n".join([first, *(f"• {name}: {text}" for name, text in named)])
+    if pack.query_frame.road in ("to", "unrecorded"):
+        if pack.query_frame.road == "to":
+            first = "Where do you start from? These are the roads I have:" if is_en else "من أين تنطلق؟ هذه الطرق المسجّلة عندي:"
+        else:
+            first = (
+                "I have no record of that road. These are the roads I have to the same place:"
+                if is_en
+                else "لا أملك سجلاً لهذا الطريق. هذه الطرق المسجّلة عندي إلى المكان نفسه:"
+            )
+        roads = [first, *(f"• {name}: {text}" for name, text in named)]
+        return "\n".join([state, *before, *roads] if asks_state else [*roads, *before, state])
+    (way, text), *stations = named
+    lines = [f"**{way}:** {text}"]
+    if stations:
+        lines.append(f"{'🚌 Coaches and buses' if is_en else '🚌 البولمان والباصات'} {records[0].extra['first_leg_en' if is_en else 'first_leg_ar']}: {' / '.join(name for name, _ in stations)}.")
+    if _TRAIN_RE.search(pack.turn.normalized_ar):
+        lines.append("I have no information about trains." if is_en else "لا أملك معلومات عن القطارات.")
+    return "\n".join([state, *before, *lines] if asks_state else [*lines, *before, state])
 
 
 def _render_top_places_instead(pack: EvidencePack, is_en: bool) -> str:
@@ -441,8 +519,15 @@ def _record_lines(pack: EvidencePack, is_en: bool) -> List[str]:
         elif rec.unesco_status == "tentative":
             badge = " (UNESCO Tentative List)" if is_en else " (يونسكو: قائمة مؤقتة غير مسجّل نهائياً)"
         place = "" if rec.category == "word_meaning" else f" — {gov}"
-        note = _before_you_go(rec, is_en=is_en)
+        shows_events = pack.asks_about_history and rec.history is not None
+        note = _before_you_go(rec, is_en=is_en, events_follow=shows_events)
         lines.append(f"• {name}{place}{badge}: {f'{note} ' if note else ''}{summary}")
+        if shows_events:
+            lines += [f"  - {event.line(is_en)}" for event in reversed(rec.history.events)]
+            checked = date_text(rec.history.checked_at, is_en=is_en)
+            lines.append(
+                f"  Last checked: {checked}. Ask on site before you go." if is_en else f"  آخر تحقّق: {checked}. اسأل في المكان قبل الزيارة."
+            )
         if advisory := beside_places.pop(rec.governorate_id, None):
             lines.append(advisory.en if is_en else advisory.ar)
     return lines

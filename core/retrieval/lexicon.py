@@ -23,10 +23,12 @@ _NAME_CATEGORIES = (
     "arabizi", "stt_orthographic", "neighborhood_nickname", "homonym_trap", "food_dish", "activity_craft",
 )
 _MAX_VARIANT_WORDS = 6
+_SHORT = 4  # "كسب" is a town and also "he won"
+_JOINED_LETTERS = "بعلو"
 VERIFIED_TRUST_TIER = "T1_OFFICIAL_VERIFIED"  # Only here does `places.aliases_ar` list other names of the place
 # Bulk imports: short entries that say nothing about UNESCO status or war damage
 IMPORTED_TRUST_TIERS = frozenset({"SOURCE_SYRIAN_ZONE", "SOURCE_PLEIADES"})
-_LANGUAGE_TAG_RE = re.compile(r"\s*\((?:fr|tr|en|de|es)\)\s*$")
+_LANGUAGE_TAG_RE = re.compile(r"\s*\((?:(?:fr|tr|en|de|es)(?:/(?:fr|tr|en|de|es))*|hist\.)\)\s*$")
 BRACKETS_RE = re.compile(r"\([^)]*\)")
 _WORD_SPLIT_RE = re.compile(r"[^0-9a-z\u00c0-\u024f\u0621-\u064a]+")
 _MEANING_QUESTION_RE = re.compile(
@@ -99,7 +101,10 @@ def _name_index(db_file: str, _mtime: float) -> Dict[Tuple[str, ...], List[Lexic
         for key in {_variant_key(v) for v in [canonical_ar, *json.loads(variants_json or "[]")]}:
             if not key or len(key) > _MAX_VARIANT_WORDS:
                 continue
-            if len(key) == 1 and (len(key[0]) < 4 or key[0] in GENERIC_WORDS):
+            if len(key) == 1 and key[0] in GENERIC_WORDS:
+                continue
+            # Of the short variants, many are fragments ("رود" for "يبرود"). `_longest_names` limits the real names
+            if len(key) == 1 and len(key[0]) < _SHORT and (key != _variant_key(canonical_ar) or key in GOVERNORATE_KEYS):
                 continue
             if key in GOVERNORATE_KEYS and _variant_key(canonical_ar) not in GOVERNORATE_KEYS:
                 continue
@@ -116,21 +121,32 @@ def index_for(conn: sqlite3.Connection, build: Callable[[str, float], Dict[Tuple
         return {}
 
 
+def unjoined_forms(word: str) -> Tuple[str, ...]:
+    """The word as written, and without a preposition or "and" joined to it ("بسويدا", "عالرقة")."""
+    word = normalize_arabic(word, unify_teh_marbuta=True)
+    bare = normalize_arabic(strip_proclitic_token(word), unify_teh_marbuta=True)
+    return word, bare, word[1:] if word[0] in _JOINED_LETTERS and len(word) > 2 else word
+
+
 def _longest_names(index: Dict[Tuple[str, ...], List[Any]], text: str) -> Iterator[List[Any]]:
-    """Entries of the names in `text`, longest names first; each word of the text belongs to one name only."""
+    """Entries of the names in `text`, longest names first; each word of the text belongs to one name only.
+
+    A name of less than four letters counts only when the text is about nothing else ("وين كسب؟").
+    """
     words = split_words(text)
-    bare = [normalize_arabic(strip_proclitic_token(w), unify_teh_marbuta=True) for w in words]
+    forms = [unjoined_forms(w) for w in words]
+    alone = sum(w not in GENERIC_WORDS for w in words) == 1
     used = [False] * len(words)
     longest = max(map(len, index), default=0)
     for size in range(min(longest, len(words)), 0, -1):
         for start in range(len(words) - size + 1):
             if any(used[start : start + size]):
                 continue
-            span = tuple(words[start : start + size])
-            entries = index.get(span) or index.get((bare[start], *span[1:]))
-            if entries:
+            rest = tuple(words[start + 1 : start + size])
+            key = next((k for w in forms[start] if (k := (w, *rest)) in index), None)
+            if key and (alone or size > 1 or len(key[0]) >= _SHORT):
                 used[start : start + size] = [True] * size
-                yield entries
+                yield index[key]
 
 
 def match_place_and_dish_names(conn: sqlite3.Connection, text: str) -> List[LexiconMatch]:
