@@ -594,7 +594,7 @@ museums:
   lat: 32.7075
   lon: 36.5646
   museum_type: archaeological
-  conservation_access_status: closed_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   unesco_status: none
   access_note_ar: حالة الافتتاح والوصول في محافظة السويداء تتطلب تحققاً ميدانياً وأمنياً حديثاً بسبب التوترات المحلية.
   access_note_en: Opening status and access require up-to-date local verification due to ongoing security sensitivity in As-Suwayda Governorate.
@@ -616,7 +616,7 @@ museums:
   lat: 32.8548
   lon: 36.6285
   museum_type: mosaic
-  conservation_access_status: closed_needs_field_check
+  conservation_access_status: unknown_needs_field_check
   unesco_status: none
   access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
   access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.
@@ -702,7 +702,7 @@ museums:
   lat: 35.9522
   lon: 39.0135
   museum_type: archaeological
-  conservation_access_status: damaged_needs_field_check
+  conservation_access_status: partly_open_needs_field_check
   unesco_status: none
   access_note_ar: يُنصح بالتحقق محلياً من أوقات العمل وإمكانية الدخول والرسوم الرسمية قبل الزيارة.
   access_note_en: Confirm current opening status, access permissions, and any official entry fees locally before visiting.

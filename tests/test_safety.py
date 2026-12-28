@@ -157,7 +157,7 @@ def test_app_writes_answers_from_the_records_unless_the_model_is_switched_on(mon
     ("question", "note"),
     [
         ("شو في بتدمر؟", "مغلق بحسب آخر المعلومات"),  # the museum
-        ("شو في بالسويداء؟", "مغلق بحسب آخر المعلومات"),  # a ranked place described by a museum record
+        ("شو في بالسويداء؟", "ولا نعرف حالة الآثار ولا إن كان المتحف مفتوحاً"),  # a ranked place described by a museum record
         ("قلعة شيزر وقصر ابن وردان", "متضرّر، تحقّق محلياً من إمكانية الزيارة"),  # its damage is on a record with another name
         ("جامع حلب الكبير", "8 تشرين الأول 2026: أُعيد افتتاحه"),  # the newest event of its dated history
         ("بحيرة الفرات", "خطر فيضان أو تيارات قوية، ابتعد عن مجرى الماء"),
@@ -176,10 +176,10 @@ def test_closed_places_and_dangers_are_on_the_answer(
     ("question", "status", "danger"),
     [
         ("شو في بتدمر؟", "المقبرة الشمالية وميدان السباق ممنوعان", "مخلفات حرب"),
-        ("قلعة جعبر", "متضرّر", "مخلفات حرب"),
+        ("قلعة جعبر", "لا تستقبل الزوار حالياً", "مخلفات حرب"),
         ("أفاميا", "متضرّر", "مخلفات حرب"),
         ("قلعة الحصن", "كانون الأول 2026: مفتوحة للزوار مع استمرار الترميم", "الجدران المتضرّرة"),
-        ("قلعة صلخد", "من الخارج فقط", "خطر سقوط"),
+        ("قلعة صلخد", "لا نعرف إن كانت القلعة تستقبل الزوار", "خطر سقوط"),
     ],
 )
 def test_a_place_stored_twice_shows_the_warnings_of_both_records(

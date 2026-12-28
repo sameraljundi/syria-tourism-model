@@ -15,7 +15,7 @@ import yaml
 from core.context_compiler.traveler_text import visit_note
 from core.governorates import GOVERNORATE_NAMES
 from core.retrieval.history import date_text
-from core.retrieval.lexicon import record_names, site_names
+from core.retrieval.lexicon import BRACKETS_RE, record_names, site_names
 from core.retrieval.names import name_key, whole_names
 from search_geo.query_engine import DEFAULT_DB_PATH
 from search_geo.sqlite_builder import _insert_place_histories
@@ -29,16 +29,16 @@ OPEN = {"open_to_visitors", "operating_bathhouse", "museum_or_cultural_venue"}
 
 # Conditions without a date can be out of date, and nobody can tell: the Great Mosque of Aleppo stayed "damaged" in this
 # guide for 11 weeks after it reopened. A new condition needs a dated history, so this number only goes down.
-CONDITIONS_WITHOUT_A_DATE = 135
+CONDITIONS_WITHOUT_A_DATE = 112
 
-# In brackets on the record of أفاميا, but the castle above the ruins is a place of its own
-NAMES_OF_A_NEIGHBOUR = {("قلعه", "المضيق")}
+# In brackets on the record of أفاميا, but the castle above the ruins is a place of its own. So is the museum at رأس شمرا
+# and the exhibition about ماري, and "المدن المنسية" is the name of forty villages together
+NAMES_OF_A_NEIGHBOUR = {("قلعه", "المضيق"), ("راس", "شمرا"), ("تل", "حريري"), ("المدن", "المنسيه")}
 
 # One record says that the place is open, another that it is damaged or closed. Each needs a dated history to settle it.
 RECORDS_DISAGREE = {
     ("damascus", "حمام الورد الأثري"), ("homs", "حمام الباشا (حمص)"), ("aleppo", "خان الشونة"), ("hama", "خان رستم باشا"),
-    ("deir_ez_zor", "دورا أوروبوس"), ("hama", "قلعة مصياف"), ("hama", "قلعة شيزر"), ("homs", "قلعة حمص"),
-    ("idlib", "قلعة حارم"), ("raqqa", "قلعة جعبر"), ("as_suwayda", "قلعة صلخد"),
+    ("hama", "قلعة مصياف"), ("hama", "قلعة شيزر"), ("homs", "قلعة حمص"), ("idlib", "قلعة حارم"),
 }
 
 
@@ -73,7 +73,7 @@ def test_events_are_dated_sourced_and_neutral(place: Dict[str, Any]) -> None:
     assert 0 < (date.fromisoformat(place["expires_at"]) - date.fromisoformat(place["checked_at"])).days <= 90
     for event in place["events"]:
         assert event["source_urls"] and all(u.startswith("https://") for u in event["source_urls"]), event["date"]
-        assert event.get("access", "open") in ("open", "partly_open", "closed")
+        assert event.get("access", "open") in ("open", "partly_open", "closed", "unknown")
         assert event.get("condition", "restored") in ("damaged", "under_restoration", "restored")
         assert re.search("[\u0621-\u064a]", event["text_ar"]) and not re.search("[\u0621-\u064a]", event["text_en"])
         # What happened, not who did it
@@ -155,6 +155,27 @@ def test_the_app_tells_the_newest_event_and_not_the_old_condition(service: Syria
         assert not any(visit_note(s)[lang == "en"] in line for s in ("damaged_needs_field_check", "closed_needs_field_check"))
         if dated:
             assert f"{date_text(dated['date'], is_en=lang == 'en')}: {dated[f'text_{lang}'].rstrip('.')}" in line
+
+
+@pytest.mark.parametrize("place", PLACES, ids=lambda p: p["id"])
+def test_a_question_about_a_place_begins_with_that_place(service: SyriaChatService, conn: sqlite3.Connection, place: Dict[str, Any]) -> None:
+    """By every name in the guide, not only the one in the history: "تل براك" used to begin with تل موزان."""
+    records = [tuple(r.split("/", 1)) for r in place["records"]]
+    names = {("هل فيني زور {}؟", "{} مفتوح؟"): {place["name_ar"]}, ("Can I visit {}?", "Is {} open?"): {place["name_en"]}}
+    for table, slug in records:
+        for own, name in zip(names.values(), conn.execute(f"SELECT name_ar, name_en FROM {table} WHERE slug = ?;", (slug,)).fetchone()):
+            own.add(" ".join(BRACKETS_RE.sub(" ", name).split()))
+    wrong = []
+    for forms, own in names.items():
+        for question in (form.format(name) for name in sorted(filter(None, own)) for form in forms):
+            first = service.reply(question, dialect="en" if question.isascii() else "damascene")["sources"][:1]
+            if [(s["source_table"], s["slug"]) for s in first] not in [[r] for r in records]:
+                wrong.append((question, first))
+    assert wrong == []
+
+
+def test_every_governorate_has_a_history() -> None:
+    assert set(GOVERNORATE_IDS) - {p["governorate"] for p in PLACES} == set()
 
 
 @pytest.mark.parametrize(

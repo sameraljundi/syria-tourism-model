@@ -31,6 +31,7 @@ _STAY_TABLES = ("stays_v2", "stays_guide")
 _STATUS_STRICTEST_FIRST = (
     "closed_needs_field_check",
     "restricted_access",
+    "unknown_needs_field_check",
     "damaged_needs_field_check",
     "exterior_only",
     "partially_restored_needs_field_check",

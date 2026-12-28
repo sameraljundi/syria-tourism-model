@@ -2,6 +2,7 @@
 #
 # - The newest event with `access` decides what the app says about visiting, in place of the undated
 #   `conservation_access_status` of the records listed under `records`.
+# - `access` is open, partly_open, closed or unknown. Unknown is for sources that disagree or do not know: the text says so.
 # - `date` is as exact as the source: a year, a month or a day.
 # - Say what happened, not who did it.
 # - Every event needs a source that was opened and says it. A change goes live only after the owner accepts the pull request.
@@ -963,3 +964,808 @@ place_histories:
     text_en: Large parts of the souk reopened. Restoration goes on in the others.
     source_urls:
     - https://www.rebuilding-syria.com/ar/projects/homs-old-markets-restoration-phase-two
+- id: raqqa_museum
+  name_ar: متحف الرقة
+  name_en: Raqqa Museum
+  governorate: Raqqa
+  records:
+  - museums/mus-raq-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-02-08'
+  events:
+  - date: '1981'
+    text_ar: افتُتح في مبنى عثماني يعود إلى عام 1861.
+    text_en: It opened in an Ottoman building of 1861.
+    source_urls:
+    - https://comesyria.com/en/places/raqqa-museum
+  - date: '2018'
+    condition: under_restoration
+    text_ar: بدأ ترميم المبنى والبحث عن القطع المسروقة، بعد أن سُرق أو دُمّر جزء كبير من مجموعته خلال الحرب.
+    text_en: Repairs and the search for stolen objects began, after much of the collection was stolen or destroyed in the war.
+    source_urls:
+    - https://comesyria.com/en/places/raqqa-museum
+  - date: '2026-12-09'
+    access: partly_open
+    text_ar: عاد يستقبل الزوار بمعرض مؤقت يضم نحو 75 قطعة سلّمها الأهالي، ويستمر حتى 8 شباط 2027.
+    text_en: It receives visitors again with a temporary exhibition of about 75 objects that residents handed in. The exhibition ends on 8 February 2027.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2660136/
+- id: baghdad_gate_raqqa
+  name_ar: باب بغداد في الرقة
+  name_en: Baghdad Gate of Raqqa
+  governorate: Raqqa
+  records:
+  - places/raqqa_baghdad_gate
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-09
+    access: open
+    text_ar: يقف على أرض مفتوحة ويمكن رؤيته نهاراً، بحسب دليل سياحي.
+    text_en: It stands on open ground and can be seen in daylight, according to a travel guide.
+    source_urls:
+    - https://comesyria.com/en/places/baghdad-gate-raqqa
+- id: walls_of_rafiqa
+  name_ar: أسوار الرافقة
+  name_en: Walls of al-Rafiqa
+  governorate: Raqqa
+  records:
+  - places/raqqa_rafiqa_bab_baghdad
+  - archaeological_sites/sy-arch-046
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-05-02'
+    condition: damaged
+    text_ar: ذكر تقرير صحفي أن أجزاء من السور القديم هُدمت على امتداد نحو أربعة كيلومترات.
+    text_en: A press report said that parts of the old wall have been demolished along nearly four kilometres.
+    source_urls:
+    - https://www.newarab.com/news/raqqa-heritage-sites-face-neglect-after-years-syria-civil-war
+  - date: 2026-09
+    access: open
+    text_ar: السور وباب بغداد على أرض مفتوحة ويمكن رؤيتهما نهاراً، لكن أجزاء من السور هُدمت.
+    text_en: The wall and the Baghdad Gate stand on open ground and can be seen in daylight, but parts of the wall have been demolished.
+    source_urls:
+    - https://comesyria.com/en/places/walls-of-al-rafiqa-raqqa
+    - https://comesyria.com/en/places/baghdad-gate-raqqa
+    - https://www.newarab.com/news/raqqa-heritage-sites-face-neglect-after-years-syria-civil-war
+- id: great_mosque_of_raqqa
+  name_ar: الجامع الكبير في الرقة
+  name_en: Great Mosque of Raqqa
+  governorate: Raqqa
+  records:
+  - places/great_mosque_of_raqqa
+  - faith_sites/fh-raq-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '772'
+    text_ar: بُني في عهد الخليفة المنصور.
+    text_en: It was built under Caliph al-Mansur.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Raqqa
+  - date: '1165'
+    condition: restored
+    text_ar: جدّده نور الدين زنكي، ومن عمله الأقواس الأحد عشر الباقية.
+    text_en: Nur ad-Din Zangi renovated it. The eleven arches that still stand are from that time.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Raqqa
+  - date: '2014'
+    condition: damaged
+    text_ar: أظهرت صور فضائية أن المقام في صحنه جُرف بين أواخر 2013 وأوائل 2014.
+    text_en: Satellite images showed that the shrine in its courtyard was bulldozed between late 2013 and early 2014.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Raqqa
+    - https://comesyria.com/en/places/great-mosque-of-raqqa
+  - date: 2017-06
+    condition: damaged
+    text_ar: أصاب القصف الجامع ومحيطه.
+    text_en: Shelling struck the mosque and its surroundings.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Great_Mosque_of_Raqqa
+  - date: 2026-09
+    access: partly_open
+    text_ar: أطلال داخل سور، وبوابته تُفتح في بعض الأيام فقط. المئذنة تُرى من الشارع.
+    text_en: Ruins behind a fence, and the gate is open on some days only. The minaret can be seen from the street.
+    source_urls:
+    - https://comesyria.com/en/places/great-mosque-of-raqqa
+- id: uwais_al_qarani_shrine
+  name_ar: مقام أويس القرني وعمار بن ياسر
+  name_en: Shrine of Uwais al-Qarani and Ammar ibn Yasir
+  governorate: Raqqa
+  records:
+  - faith_sites/fh-raq-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2003'
+    text_ar: اكتمل بناء المجمّع الكبير مكان بناء صغير من القرن الثامن عشر.
+    text_en: The large complex was finished in place of a small building of the 18th century.
+    source_urls:
+    - https://comesyria.com/en/places/uwais-al-qarni-shrine-raqqa
+  - date: '2014-03-26'
+    condition: damaged
+    text_ar: فُجّر المجمّع وسقطت مآذنه، ثم فُجّر ما بقي منه في 15 أيار.
+    text_en: The complex was blown up and its minarets fell. What was left was blown up on 15 May.
+    source_urls:
+    - https://comesyria.com/en/places/uwais-al-qarni-shrine-raqqa
+  - date: 2026-12
+    access: unknown
+    text_ar: لم يبدأ بناؤه من جديد بحسب المصادر المتاحة، ولا نعرف إن كان يمكن دخول المكان.
+    text_en: Rebuilding has not started according to the available sources, and we do not know whether the place can be entered.
+    source_urls:
+    - https://comesyria.com/en/places/uwais-al-qarni-shrine-raqqa
+- id: qasr_al_banat_raqqa
+  name_ar: قصر البنات
+  name_en: Qasr al-Banat
+  governorate: Raqqa
+  records:
+  - places/qasr_al_banat_raqqa
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2017'
+    condition: damaged
+    text_ar: تضرّر بين 2012 و2017، فكُسرت نافورته الوسطى ونُهبت أرضه.
+    text_en: 'It was damaged between 2012 and 2017: its central fountain was broken and its ground was looted.'
+    source_urls:
+    - https://comesyria.com/en/places/qasr-al-banat-raqqa
+  - date: 2026-09
+    access: closed
+    text_ar: مسوّر ومغلق عادة، لكنه يُرى من كل الجهات. أزال متطوعون جزءاً من الركام خلال 2026.
+    text_en: Fenced and usually closed, but visible from every side. Volunteers cleared part of the rubble in 2026.
+    source_urls:
+    - https://comesyria.com/en/places/qasr-al-banat-raqqa
+- id: qalat_jabar
+  name_ar: قلعة جعبر
+  name_en: Qal'at Ja'bar
+  governorate: Raqqa
+  records:
+  - places/qalat_jabar_lake_euphrates
+  - places/sz_mishwar_23
+  - archaeological_sites/sy-arch-044
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1168'
+    text_ar: انتقلت إلى نور الدين زنكي، وهو من بنى معظم ما يُرى منها اليوم.
+    text_en: It passed to Nur ad-Din Zangi, who built most of what is visible today.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Qal%27at_Ja%27bar
+  - date: '1973'
+    text_ar: أحاطت بها مياه البحيرة التي تكوّنت خلف سد الفرات، ويصلها بالبر طريق.
+    text_en: The lake behind the Euphrates Dam rose around it, and a causeway joins it to the shore.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Qal%27at_Ja%27bar
+  - date: 2024-10
+    condition: under_restoration
+    text_ar: بدأت مرحلة ثانية من ترميم أبراجها التي تشقّقت خلال الحرب.
+    text_en: A second phase of repairs began on its towers, which cracked during the war.
+    source_urls:
+    - https://hawarnews.com/ar/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85-%D8%B4%D9%85%D8%A7%D9%84-%D9%88%D8%B4%D8%B1%D9%82-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D8%B1%D9%85%D9%91%D9%85-%D8%A7%D9%84%D8%A3%D8%AC%D8%B2%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AA%D8%B5%D8%AF%D9%91%D8%B9%D8%A9-%D9%85%D9%86-%D9%82%D9%84%D8%B9%D8%A9-%D8%AC%D8%B9%D8%A8%D8%B1
+  - date: '2026-05-24'
+    access: open
+    text_ar: أقبل عليها السكان والسياح مع بداية الصيف.
+    text_en: Residents and tourists came in numbers as summer began.
+    source_urls:
+    - https://www.aa.com.tr/ar/vg/%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%85%D8%B9%D8%B1%D8%B6/%D8%A7%D9%84%D8%B1%D9%82%D8%A9-%D9%82%D9%84%D8%B9%D8%A9-%D8%AC%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D9%82%D8%B7%D8%A8-%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D8%B9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9/149740
+  - date: 2026-11
+    access: unknown
+    text_ar: تقول قائمة لمرشدين سياحيين إنها لا تستقبل الزوار حالياً، مع أنها كانت تستقبلهم في أيار. اسأل محلياً قبل الذهاب.
+    text_en: A list by tour guides says that it receives no visitors for now, although it did in May. Ask locally before you go.
+    source_urls:
+    - https://comesyria.com/en/places/qalat-jabar-castle
+- id: resafa
+  name_ar: الرصافة
+  name_en: Resafa
+  governorate: Raqqa
+  records:
+  - places/resafa_sergiopolis
+  - archaeological_sites/sy-arch-045
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-09
+    access: open
+    text_ar: الموقع مفتوح بحسب دليل سياحي. إن وجدت حارساً فاسأله عند المدخل.
+    text_en: The site is open according to a travel guide. If a guard is there, ask at the entrance.
+    source_urls:
+    - https://comesyria.com/en/places/resafa-sergiopolis
+  - date: '2026-11-25'
+    access: open
+    text_ar: انفجر لغم في بادية الرصافة وقتل ثلاثة أشخاص. الموقع نفسه مفتوح بحسب دليل سياحي، فابقَ على الطريق ولا تدخل البادية.
+    text_en: A landmine killed three people in the desert around Resafa. The site itself is open according to a travel guide, so stay on the road and keep out of the desert.
+    source_urls:
+    - https://www.egypttelegraph.com/article/299283/%D8%A7%D9%84%D8%A3%D9%84%D8%BA%D8%A7%D9%85-%D8%AA%D9%84%D8%A7%D8%AD%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D9%85%D9%82%D8%AA%D9%84-%D8%B7%D9%81%D9%84
+    - https://comesyria.com/en/places/resafa-sergiopolis
+- id: maaloula
+  name_ar: معلولا
+  name_en: Maaloula
+  governorate: Rif Dimashq
+  records:
+  - places/maaloula_aramaic_town
+  - places/maaloula_village
+  - archaeological_sites/sy-arch-009
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2014'
+    condition: damaged
+    text_ar: تضرّرت البلدة بشدة في قتال 2013 و2014.
+    text_en: The town was badly damaged in the fighting of 2013 and 2014.
+    source_urls:
+    - https://comesyria.com/en/places/maaloula
+  - date: '2026-04-12'
+    text_ar: أُقيمت صلوات عيد الفصح في كنائسها، وكان السياح قليلين.
+    text_en: Easter services were held in its churches, and there were few tourists.
+    source_urls:
+    - https://arabic.euronews.com/2026/04/13/easter-maaloula-the-town-that-still-speaks-jesus-aramaic-language-tension-sectarian-syria
+  - date: 2026-12
+    access: open
+    text_ar: ديرا مار تقلا ومار سركيس مفتوحان عادة نهاراً. يستمر الترميم وقد تجد بعض الأجزاء مغلقة.
+    text_en: The monasteries of Mar Takla and Mar Sarkis are usually open during the day. Repairs go on, and some parts may be closed.
+    source_urls:
+    - https://comesyria.com/en/places/maaloula
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: saint_thecla_convent
+  name_ar: دير مار تقلا في معلولا
+  name_en: Convent of Saint Thecla in Maaloula
+  governorate: Rif Dimashq
+  records:
+  - faith_sites/fh-rfd-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2013-12-03'
+    text_ar: خُطفت 12 راهبة من الدير، وأُفرج عنهن في 9 آذار 2014.
+    text_en: Twelve nuns were taken from the convent. They were released on 9 March 2014.
+    source_urls:
+    - https://comesyria.com/en/places/convent-of-saint-thecla-maaloula
+  - date: '2018'
+    condition: restored
+    access: open
+    text_ar: رُمّم الدير وعادت الراهبات، وفُتح للزوار من جديد.
+    text_en: The convent was repaired, the nuns returned, and it opened to visitors again.
+    source_urls:
+    - https://comesyria.com/en/places/convent-of-saint-thecla-maaloula
+  - date: 2026-12
+    access: open
+    text_ar: مفتوح عادة نهاراً. أوقات الزيارة غير مؤكدة، فاسأل عند الباب.
+    text_en: Usually open during the day. The visiting hours are not confirmed, so ask at the gate.
+    source_urls:
+    - https://comesyria.com/en/places/convent-of-saint-thecla-maaloula
+    - https://comesyria.com/en/places/maaloula
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: mar_sarkis_monastery
+  name_ar: دير مار سركيس وباخوس
+  name_en: Monastery of Saints Sergius and Bacchus
+  governorate: Rif Dimashq
+  records:
+  - faith_sites/fh-rfd-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2013-09
+    condition: damaged
+    text_ar: تضرّرت جدران الدير في القتال، وفُقدت منه في ذلك العام أيقونة من القرن الثالث عشر.
+    text_en: The walls of the monastery were damaged in the fighting, and an icon of the 13th century was lost that year.
+    source_urls:
+    - https://comesyria.com/en/places/mar-sarkis-monastery-maaloula
+  - date: '2016'
+    condition: restored
+    access: open
+    text_ar: أُصلحت أضراره الأساسية وفُتح للزوار من جديد.
+    text_en: Basic repairs were done and it opened to visitors again.
+    source_urls:
+    - https://comesyria.com/en/places/mar-sarkis-monastery-maaloula
+  - date: 2026-12
+    access: open
+    text_ar: مفتوح عادة نهاراً. أوقات الزيارة غير مؤكدة، فاسأل في المكان.
+    text_en: Usually open during the day. The visiting hours are not confirmed, so ask there.
+    source_urls:
+    - https://comesyria.com/en/places/maaloula
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: our_lady_of_saidnaya
+  name_ar: دير سيدة صيدنايا
+  name_en: Our Lady of Saidnaya Monastery
+  governorate: Rif Dimashq
+  records:
+  - faith_sites/fh-rfd-003
+  - places/convent_of_saidnaya
+  - places/saidnaya_convent
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-08
+    access: open
+    text_ar: مفتوح عادة نهاراً، بحسب دليل سياحي.
+    text_en: Usually open during the day, according to a travel guide.
+    source_urls:
+    - https://comesyria.com/en/places/our-lady-of-saidnaya-monastery
+  - date: '2026-12-15'
+    access: open
+    text_ar: افتتح الدير متحف «عطر غزالة» في معصرة قديمة لدبس العنب استغرق ترميمها ثلاث سنوات ونصف السنة. الدير نفسه مفتوح عادة نهاراً.
+    text_en: The monastery opened the museum "Ghazala's Perfume" in an old press for grape molasses, after repairs of three and a half years. The monastery itself is usually open during the day.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2666082/
+    - https://comesyria.com/en/places/our-lady-of-saidnaya-monastery
+- id: deir_mar_musa
+  name_ar: دير مار موسى الحبشي
+  name_en: Deir Mar Musa al-Habashi
+  governorate: Rif Dimashq
+  records:
+  - places/deir_mar_musa_al_habashi
+  - faith_sites/fh-rfd-004
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-12-24'
+    access: open
+    text_ar: استقبل نحو 30 شخصاً ليلة الميلاد. بقي مفتوحاً خلال سنوات الحرب، ولم يُغلق إلا في جائحة كورونا.
+    text_en: It received about 30 people on Christmas Eve. It stayed open through the years of war and closed only in the Covid-19 pandemic.
+    source_urls:
+    - https://www.irishtimes.com/world/middle-east/2026/12/28/syria-for-everyone-christmas-in-a-monastery-that-welcomes-all-faiths/
+- id: qasr_al_hayr_al_sharqi
+  name_ar: قصر الحير الشرقي
+  name_en: Qasr al-Hayr al-Sharqi
+  governorate: Homs
+  records:
+  - places/qasr_al_hayr_al_sharqi
+  - archaeological_sites/sy-arch-032
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '728'
+    text_ar: بُني في عهد الخليفة هشام بن عبد الملك.
+    text_en: It was built under Caliph Hisham ibn Abd al-Malik.
+    source_urls:
+    - https://comesyria.com/en/places/qasr-al-hayr-al-sharqi
+  - date: '2013'
+    condition: damaged
+    text_ar: نُهب الموقع وخُرّب، ومنه بيت الزوار.
+    text_en: The site was looted and vandalised, and the visitors' house was broken into.
+    source_urls:
+    - https://comesyria.com/en/places/qasr-al-hayr-al-sharqi
+  - date: '2026-11-08'
+    access: closed
+    text_ar: قال مدير آثار تدمر إن الموقع يحتاج أولاً إلى مسح وإزالة للألغام ومخلفات الحرب. لا تذهب إليه الآن.
+    text_en: The head of antiquities in Palmyra said that the site first needs a survey and the clearing of mines and remnants of war. Do not go there now.
+    source_urls:
+    - https://sana.sy/reports/2629250/
+- id: ugarit
+  name_ar: أوغاريت
+  name_en: Ugarit
+  governorate: Latakia
+  records:
+  - places/ugarit_ras_shamra
+  - places/ugarit_tell_shamra
+  - places/sz_mishwar_113
+  - archaeological_sites/sy-arch-040
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-07
+    access: open
+    text_ar: كان الموقع يستقبل الزوار، لكن زائراً وجده مهملاً والأعشاب الطويلة تصعّب المشي.
+    text_en: The site received visitors, but a visitor found it neglected, with tall grass that made walking hard.
+    source_urls:
+    - https://comesyria.com/en/places/ugarit
+  - date: 2026-12
+    access: open
+    text_ar: الموقع مفتوح، وتُباع التذاكر في مكتب عند أعلى الدرج. قد تصعّب الأعشاب الطويلة المشي.
+    text_en: The site is open, and tickets are sold in an office at the top of the stairs. Tall grass can make walking hard.
+    source_urls:
+    - https://comesyria.com/en/places/ugarit
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: ebla
+  name_ar: إيبلا
+  name_en: Ebla
+  governorate: Idlib
+  records:
+  - places/ebla_tell_mardikh
+  - archaeological_sites/sy-arch-035
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2019'
+    condition: damaged
+    text_ar: حُفرت فيه أنفاق وخنادق بين 2014 و2019.
+    text_en: Tunnels and trenches were dug in it between 2014 and 2019.
+    source_urls:
+    - https://www.uniroma1.it/en/node/528707
+  - date: '2024'
+    condition: under_restoration
+    text_ar: أصلحت بعثة إيطالية بعض الأجزاء المتضرّرة في حملة قصيرة.
+    text_en: An Italian mission repaired some of the damaged parts in a short campaign.
+    source_urls:
+    - https://www.uniroma1.it/en/node/528707
+  - date: 2025-12
+    text_ar: أُعلن أن 1234 رقيماً مسمارياً كانت مخبّأة نحو عقد عادت إلى متحف إدلب.
+    text_en: It was announced that 1,234 cuneiform tablets, hidden for about a decade, are back in Idlib Museum.
+    source_urls:
+    - https://comesyria.com/en/places/ebla-tell-mardikh
+  - date: 2026-12
+    access: open
+    text_ar: الموقع أرض مفتوحة، ولا يكون الحارس موجوداً دائماً. تأكّد في المكان.
+    text_en: The site is open ground, and the keeper is not always there. Confirm on site.
+    source_urls:
+    - https://comesyria.com/en/places/ebla-tell-mardikh
+- id: serjilla
+  name_ar: سرجيلا
+  name_en: Serjilla
+  governorate: Idlib
+  records:
+  - places/serjilla_dead_city
+  - archaeological_sites/sy-arch-038
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-03-05'
+    text_ar: أُعلن مشروع لإزالة مخلفات الحرب من مواقع جبل الزاوية وتوثيق أضرارها، ومنها سرجيلا.
+    text_en: A project was announced to clear remnants of war from the sites of Jabal al-Zawiya and to record their damage, Serjilla among them.
+    source_urls:
+    - https://shaam.org/local/%D9%85%D8%AF%D9%8A%D8%B1-%D8%A2%D8%AB%D8%A7%D8%B1-%D8%A5%D8%AF%D9%84%D8%A8-%D9%8A%D9%88%D8%B6%D8%AD-%D9%84%D9%80-%D8%B4%D8%A7%D9%85-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%C2%AB%D8%A8%D8%A7%D8%B1%D9%83-%D8%AC%D8%A8%D9%84-%D8%A7%D9%84%D8%B2%D8%A7%D9%88%D9%8A%D8%A9%C2%BB-%D9%84%D8%A5%D8%B2%D8%A7%D9%84%D8%A9-%D9%85%D8%AE%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8
+  - date: '2026-06-11'
+    text_ar: نظّف متطوعون الموقع ومسارات الزوار.
+    text_en: Volunteers cleaned the site and the visitors' paths.
+    source_urls:
+    - https://sana.sy/governorates/edlib/2499248/
+  - date: 2026-12
+    access: open
+    text_ar: تُزار مع مرشد محلي، ويختلف الدخول من يوم إلى آخر. إن وجدت حارساً فاسأله عند المدخل.
+    text_en: It is visited with a local guide, and access changes from day to day. If a guard is there, ask at the entrance.
+    source_urls:
+    - https://comesyria.com/en/places/serjilla-dead-city
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: al_bara
+  name_ar: البارة
+  name_en: Al-Bara
+  governorate: Idlib
+  records:
+  - places/al_bara_dead_city
+  - faith_sites/fh-idl-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-03-05'
+    text_ar: أُعلن مشروع لإزالة مخلفات الحرب من مواقع جبل الزاوية وتوثيق أضرارها، ومنها البارة.
+    text_en: A project was announced to clear remnants of war from the sites of Jabal al-Zawiya and to record their damage, Al-Bara among them.
+    source_urls:
+    - https://shaam.org/local/%D9%85%D8%AF%D9%8A%D8%B1-%D8%A2%D8%AB%D8%A7%D8%B1-%D8%A5%D8%AF%D9%84%D8%A8-%D9%8A%D9%88%D8%B6%D8%AD-%D9%84%D9%80-%D8%B4%D8%A7%D9%85-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%C2%AB%D8%A8%D8%A7%D8%B1%D9%83-%D8%AC%D8%A8%D9%84-%D8%A7%D9%84%D8%B2%D8%A7%D9%88%D9%8A%D8%A9%C2%BB-%D9%84%D8%A5%D8%B2%D8%A7%D9%84%D8%A9-%D9%85%D8%AE%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8
+  - date: '2026-10-12'
+    text_ar: ذكرت وكالة سانا أن البناء الحديث خطر خاص على الموقع، وأن قراراً لليونسكو في 2026 تناول البناء غير المرخّص.
+    text_en: SANA reported that new building is a special danger to the site, and that a UNESCO decision of 2026 dealt with unlicensed building.
+    source_urls:
+    - https://sana.sy/culture-and-arts/2604451/
+  - date: 2026-12
+    access: open
+    text_ar: تقع الآثار داخل القرية وبين بساتين الزيتون، وتُزار مع مرشد محلي. يختلف الدخول من يوم إلى آخر.
+    text_en: The ruins lie in the village and its olive groves, and are visited with a local guide. Access changes from day to day.
+    source_urls:
+    - https://comesyria.com/en/places/al-bara-dead-city
+    - https://syriagoapp.com/en/updates/what-is-open-in-syria
+- id: qalb_lozeh
+  name_ar: كنيسة قلب لوزة
+  name_en: Church of Qalb Lozeh
+  governorate: Idlib
+  records:
+  - places/qalb_lozeh_basilica
+  - archaeological_sites/sy-arch-037
+  - faith_sites/fh-idl-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2016'
+    condition: damaged
+    text_ar: استُعملت حظيرة للمواشي بين 2014 و2016.
+    text_en: It was used as a stable for livestock between 2014 and 2016.
+    source_urls:
+    - https://comesyria.com/en/places/qalb-lozeh-church
+  - date: '2022'
+    condition: restored
+    text_ar: أُزيل الركام وأُصلحت الأرضية.
+    text_en: The rubble was cleared and the floor was repaired.
+    source_urls:
+    - https://comesyria.com/en/places/qalb-lozeh-church
+  - date: 2026-08
+    access: open
+    text_ar: الموقع مفتوح. إن وجدت الباب مغلقاً فاسأل في القرية.
+    text_en: The site is open. If the door is shut, ask in the village.
+    source_urls:
+    - https://comesyria.com/en/places/qalb-lozeh-church
+- id: ruweiha
+  name_ar: رويحة
+  name_en: Ruweiha
+  governorate: Idlib
+  records:
+  - places/ruweiha_dead_city
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-02
+    access: unknown
+    text_ar: بدأت فرق هندسية إزالة الألغام ومخلفات الحرب من الموقع. لا نعرف إن اكتمل العمل، فلا تذهب دون مرشد محلي.
+    text_en: Engineers began to clear mines and remnants of war from the site. We do not know whether the work is finished, so do not go without a local guide.
+    source_urls:
+    - https://www.arabnews.pk/node/2634370
+    - https://comesyria.com/en/places/ruweiha
+- id: arwad_castle
+  name_ar: قلعة أرواد
+  name_en: Arwad Castle
+  governorate: Tartus
+  records:
+  - archaeological_sites/sy-arch-054
+  - museums/mus-tar-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2026-05-24'
+    text_ar: نظّفها متطوعون لاستقبال زوار عيد الأضحى.
+    text_en: Volunteers cleaned it to receive the visitors of Eid al-Adha.
+    source_urls:
+    - https://qamishly.com/2026/05/24/%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1%D8%A7%D9%8B-%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D9%84%D8%B6%D9%8A%D9%88%D9%81-%D9%81%D9%8A-%D9%81%D8%AA%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D9%8A%D8%AF
+  - date: '2026-06-08'
+    condition: restored
+    access: open
+    text_ar: رُمّمت القلعة. تتغيّر أوقات المتحف فيها، فاسأل عند المرفأ.
+    text_en: The castle has been repaired. The hours of its museum vary, so ask at the jetty.
+    source_urls:
+    - https://www.aljazeera.net/ebusiness/2026/6/8/%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%8A%D8%B7%D9%84%D9%82-%D9%85%D9%86-%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A3%D8%B1%D9%88%D8%A7%D8%AF-%D9%85%D9%86%D8%B5%D8%A9-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9
+    - https://comesyria.com/en/places/arwad-island
+- id: mari
+  name_ar: ماري
+  name_en: Mari
+  governorate: Deir ez-Zor
+  records:
+  - places/mari_tell_hariri
+  - archaeological_sites/sy-arch-015
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1933-12-14'
+    text_ar: بدأ علماء آثار من متحف اللوفر التنقيب فيها.
+    text_en: Archaeologists from the Louvre began to dig there.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Mari,_Syria
+  - date: '2011'
+    text_ar: توقف التنقيب ولم يُستأنف منذ ذلك الوقت.
+    text_en: The excavations stopped and have not started again.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Mari,_Syria
+    - https://comesyria.com/en/places/mari-tell-hariri
+  - date: '2014'
+    condition: damaged
+    text_ar: ذكر تقرير رسمي أن النهب تركّز على القصر الملكي والحمامات ومعبدي عشتار وداجان.
+    text_en: An official report said that looters dug above all in the royal palace, the baths and the temples of Ishtar and Dagan.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Mari,_Syria
+    - https://comesyria.com/en/places/mari-tell-hariri
+  - date: 2026-09
+    access: unknown
+    text_ar: لا تأكيد أنها تستقبل الزوار، فاسأل في دير الزور قبل الذهاب. حفر النهب عميقة وحوافها رخوة.
+    text_en: It is not confirmed that it receives visitors, so ask in Deir ez-Zor before you go. The looters' pits are deep and their edges are loose.
+    source_urls:
+    - https://comesyria.com/en/places/mari-tell-hariri
+- id: dura_europos
+  name_ar: دورا أوروبوس
+  name_en: Dura-Europos
+  governorate: Deir ez-Zor
+  records:
+  - places/dura_europos_salihiyah
+  - places/dura_europos_deir_ez_zor
+  - archaeological_sites/sy-arch-016
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2014'
+    condition: damaged
+    text_ar: حوّل النهب بين 2012 و2014 المدينة ومقبرتها إلى أرض من الحفر.
+    text_en: Between 2012 and 2014 looting turned the city and its cemetery into a field of craters.
+    source_urls:
+    - https://www.cambridge.org/core/journals/antiquity/article/looted-communities-the-local-contexts-of-illicit-excavations-at-duraeuropos-in-syria/A258741BFB59B88B20F8FCDFAAD5AA48
+  - date: '2015'
+    condition: damaged
+    text_ar: أظهرت صور فضائية أن الحفر تغطي أكثر من 70% من سطحها.
+    text_en: Satellite images showed that pits covered more than 70 per cent of its surface.
+    source_urls:
+    - https://comesyria.com/en/places/dura-europos-syria
+  - date: 2026-11
+    access: unknown
+    text_ar: لا تأكيد أنها تستقبل الزوار، فاسأل في دير الزور قبل الذهاب. لا تقف عند حواف الحفر.
+    text_en: It is not confirmed that it receives visitors, so ask in Deir ez-Zor before you go. Do not stand at the edges of the pits.
+    source_urls:
+    - https://comesyria.com/en/places/dura-europos-syria
+- id: tell_brak
+  name_ar: تل براك
+  name_en: Tell Brak
+  governorate: Al-Hasakah
+  records:
+  - places/tell_brak
+  - archaeological_sites/sy-arch-025
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2011'
+    text_ar: توقف التنقيب الذي بدأ عام 1937.
+    text_en: The excavations that began in 1937 stopped.
+    source_urls:
+    - https://comesyria.com/en/places/tell-brak-nagar
+  - date: 2026-09
+    access: unknown
+    text_ar: على التل حارس، لكن لا نظام ثابتاً للزيارة. نُهب مخيم البعثة خلال الحرب. اسأل في الحسكة عن الموقع والطريق قبل الذهاب.
+    text_en: There is a guard, but no fixed arrangement for visits. The camp of the excavation was looted in the war. Ask in Al-Hasakah about the site and the road before you go.
+    source_urls:
+    - https://comesyria.com/en/places/tell-brak-nagar
+- id: tell_mozan
+  name_ar: تل موزان
+  name_en: Tell Mozan
+  governorate: Al-Hasakah
+  records:
+  - places/tell_mozan_urkesh
+  - places/tell_mozan_urkesh_and_tell_brak
+  - archaeological_sites/sy-arch-026
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-06
+    text_ar: ما زال فريق محلي يعتني بالموقع ويراقب حالة جدرانه.
+    text_en: A local team still looks after the site and monitors its walls.
+    source_urls:
+    - https://comesyria.com/en/places/tell-mozan-urkesh
+  - date: 2026-12
+    access: open
+    text_ar: أرض مفتوحة نهاراً يعتني بها فريق محلي. تأكّد عند الوصول.
+    text_en: Open ground in daylight, looked after by a local team. Confirm on arrival.
+    source_urls:
+    - https://comesyria.com/en/places/tell-mozan-urkesh
+- id: tell_halaf
+  name_ar: تل حلف
+  name_en: Tell Halaf
+  governorate: Al-Hasakah
+  records:
+  - places/tell_halaf
+  - places/tell_halaf_ras_al_ayn
+  - archaeological_sites/sy-arch-028
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1943'
+    text_ar: احترقت في برلين منحوتات منه، وأُعيد تركيب أكثر من ثلاثين منها بين 2001 و2010.
+    text_en: Sculptures from the site burned in Berlin. More than thirty were put together again between 2001 and 2010.
+    source_urls:
+    - https://comesyria.com/en/places/tell-halaf-guzana
+  - date: 2026-12
+    access: unknown
+    text_ar: يقع قرب الحدود ولا نظام ثابتاً لزيارته. اسأل في الحسكة عن الطريق والموقع، وابتعد عن الشريط الحدودي.
+    text_en: It lies close to the border and has no fixed arrangement for visits. Ask in Al-Hasakah about the road and the site, and keep away from the border strip.
+    source_urls:
+    - https://comesyria.com/en/places/tell-halaf-guzana
+- id: hasakah_museum
+  name_ar: متحف الحسكة الأثري
+  name_en: Al-Hasakah Archaeology Museum
+  governorate: Al-Hasakah
+  records:
+  - museums/mus-has-001
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '2002'
+    text_ar: بدأ بناؤه.
+    text_en: Building began.
+    source_urls:
+    - https://comesyria.com/en/places/hasakah-museum
+  - date: 2026-12
+    access: closed
+    text_ar: لم يُفتح للزوار منذ بنائه، ولا موعد معروفاً لافتتاحه.
+    text_en: It has never opened to visitors, and no opening date is known.
+    source_urls:
+    - https://comesyria.com/en/places/hasakah-museum
+- id: shahba
+  name_ar: شهبا
+  name_en: Shahba Mosaic Museum
+  governorate: As-Suwayda
+  records:
+  - places/shahba_philippopolis
+  - museums/mus-swd-002
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1962'
+    text_ar: تقرّر إقامة المتحف فوق لوحات الفسيفساء في مكانها.
+    text_en: It was decided to set up the museum over the mosaics where they lie.
+    source_urls:
+    - https://comesyria.com/en/places/shahba-mosaic-museum
+  - date: 2026-11
+    access: unknown
+    text_ar: المحافظة في نزاع مسلح منذ تموز 2025، ولا نعرف حالة الآثار ولا إن كان المتحف مفتوحاً.
+    text_en: The governorate has been in an armed conflict since July 2025. We do not know the state of the ruins or whether the museum is open.
+    source_urls:
+    - https://comesyria.com/en/places/shahba-philippopolis
+    - https://comesyria.com/en/places/shahba-mosaic-museum
+- id: qanawat
+  name_ar: قنوات
+  name_en: Qanawat
+  governorate: As-Suwayda
+  records:
+  - places/qanawat_canatha
+  - archaeological_sites/sy-arch-050
+  - faith_sites/fh-suw-005
+  - culinary_districts/swd_qanawat
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-11
+    access: unknown
+    text_ar: المحافظة في نزاع مسلح منذ تموز 2025، ولا نعرف حالة المكان ولا إن كان يستقبل الزوار.
+    text_en: The governorate has been in an armed conflict since July 2025. We do not know the state of the place or whether it receives visitors.
+    source_urls:
+    - https://comesyria.com/en/places/qanawat-canatha
+- id: suwayda_museum
+  name_ar: متحف السويداء الوطني
+  name_en: As-Suwayda National Museum
+  governorate: As-Suwayda
+  records:
+  - places/as_suwayda_national_museum
+  - museums/mus-swd-001
+  - initiatives/init_swd_national_museum
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: '1990'
+    text_ar: افتُتح مبناه الحالي من حجر البازلت.
+    text_en: Its present building, faced with basalt, opened.
+    source_urls:
+    - https://comesyria.com/en/places/suwayda-national-museum
+  - date: 2026-09
+    access: unknown
+    text_ar: المحافظة في نزاع مسلح منذ تموز 2025، ولا نعرف حالة المبنى ومجموعته ولا إن كان مفتوحاً.
+    text_en: The governorate has been in an armed conflict since July 2025. We do not know the state of the building and its collection or whether it is open.
+    source_urls:
+    - https://comesyria.com/en/places/suwayda-national-museum
+- id: salkhad_castle
+  name_ar: قلعة صلخد
+  name_en: Salkhad Castle
+  governorate: As-Suwayda
+  records:
+  - places/salkhad_citadel
+  - places/salkhad_citadel_suwayda
+  - places/pleiades_240121542_salkhad_castle
+  - archaeological_sites/sy-arch-048
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 2026-12
+    access: unknown
+    text_ar: المحافظة في نزاع مسلح منذ تموز 2025، ولا نعرف إن كانت القلعة تستقبل الزوار.
+    text_en: The governorate has been in an armed conflict since July 2025. We do not know whether the castle receives visitors.
+    source_urls:
+    - https://comesyria.com/en/places/salkhad-castle
+    - https://comesyria.com/ar/maalumat/dalil-qilaa-suriya
+- id: old_quneitra
+  name_ar: القنيطرة القديمة
+  name_en: Old Quneitra
+  governorate: Quneitra
+  records:
+  - places/quneitra_old_city
+  checked_at: '2026-12-28'
+  expires_at: '2027-03-28'
+  events:
+  - date: 1974-06
+    condition: damaged
+    text_ar: أُعيدت المدينة مدمّرة بالكامل تقريباً، ولم يُعَد بناؤها.
+    text_en: The city was handed back almost completely destroyed, and was never rebuilt.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Quneitra
+  - date: '2026-01-06'
+    condition: damaged
+    text_ar: فُجّر مشفى الجولان التاريخي في المدينة.
+    text_en: The historic Golan Hospital in the city was blown up.
+    source_urls:
+    - https://comesyria.com/en/places/quneitra-ruined-city
+    - https://en.wikipedia.org/wiki/Quneitra
+  - date: 2026-12
+    access: closed
+    text_ar: تحيط بها مواقع عسكرية. لا تذهب إليها.
+    text_en: Military positions surround it. Do not go there.
+    source_urls:
+    - https://comesyria.com/en/places/quneitra-ruined-city

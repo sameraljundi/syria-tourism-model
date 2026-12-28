@@ -23,6 +23,7 @@ from core.nlu.lexicons import (
     COMPLAINT_TERMS,
     CULTURAL_EVENT_TERMS,
     DINING_TERMS,
+    EATING_RE,
     EVENING_CAFE_TERMS,
     FAITH_TERMS,
     FILLER_VERB_RE,
@@ -33,7 +34,6 @@ from core.nlu.lexicons import (
     MEDICAL_WELLNESS_TERMS,
     MULTIWORD_GOVERNORATE_ALIASES,
     NAMED_VENUE_HEADS,
-    NEIGHBORHOOD_MAP,
     OFFICIAL_CONTACT_TERMS,
     OUTDOOR_TERMS,
     PERSONA_CUES,
@@ -43,7 +43,9 @@ from core.nlu.lexicons import (
     TOKEN_GOVERNORATE_ALIASES,
     TRIP_PLANNING_TERMS,
 )
+from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
+from core.nlu.stay_questions import asks_for_a_bed
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
@@ -54,8 +56,12 @@ _FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
     "فرنسي", "فرنسية", "مختص", "مختصة", "مختصه", "مقطر", "مقطرة", "تراثي", "تراثية",
     "قديم", "قديمة", "مسائي", "مسائية", "تاريخي", "تاريخية", "سوقي", "سوقية",
     "مطاعم", "مطعم", "محل", "محلات", "مقاهي", "مقهى", "مقهي", "كافيه", "كافيهات",
-    "قهوة", "قهوه", "اسمه", "باسم",
+    "قهوة", "قهوه", "اسمه", "باسم", "شبابي", "شباب",
 }
+_TWO_WORD_GOVERNORATES = {name for name, _ in MULTIWORD_GOVERNORATE_ALIASES}
+# "فندق جنب سوق الحميدية": what follows says where, it is not the name of the hotel
+_NEARNESS = {"قريب", "قريبة", "قريبه", "قريبين", "قرب", "بقرب", "جنب", "بجنب", "بجانب", "جانب", "مقابل", "قبال", "حوالي", "حوالين", "حول", "قدام"}
+_SERVICES = ("dining_discovery", "specialty_coffee", "evening_culture", "stays")
 
 _NAMED_VENUE_EN_RE = re.compile(
     r"\b(?:named|called)\s+([A-Z][A-Za-z0-9'&\-\s]{1,35})\b"
@@ -64,7 +70,7 @@ _EN_VENUE_SUFFIX_RE = re.compile(
     r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}\s+(?:Bistro|Inn|Restaurant|Cafe|Coffee|Hotel|Lounge|Bakery|Diner|Eatery|Grill|Pizzeria|Suites|Resort))\b"
 )
 _AR_NAMED_VENUE_RE = re.compile(
-    r"(?:(?:مطعم|مقهى|مقهي|كافيه|قهوة|قهوه|فندق|اوتيل|نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح|حمام|خان|سوق|كراج|تكية|تكيه|بيمارستان|برج|نبع|تل)\s+)"
+    r"(?:(?:مطعم|مقهى|مقهي|كافيه|قهوة|قهوه|فندق|اوتيل|(?<![\u0621-\u064A])نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح|حمام|خان|سوق|كراج|تكية|تكيه|بيمارستان|برج|نبع|تل)\s+)"
     r"((?:[\u0621-\u064A\u0671-\u06D3]+(?:\s+[\u0621-\u064A\u0671-\u06D3]+){0,2}))"
 )
 
@@ -95,10 +101,12 @@ _LANDMARK_PHRASE_HEADS: Set[str] = {
 }
 
 
-_NEW = normalize_arabic("الجديدة")  # A quarter of Aleppo, but only the word "new" after the name of a city
-_NEW_CITY_RE = re.compile(
-    rf"(?:{'|'.join(normalize_arabic(ar) for ar, _ in GOVERNORATE_NAMES.values())}) {_NEW}\b"
-)
+# "كبة حلبية بدمشق" and "humus in Damascus" are dishes: they say where only when nothing else does
+_WEAK_NAMES = {"حلبي", "حلبية", "حلبيه", "humus"} & set(TOKEN_GOVERNORATE_ALIASES)
+# Other cities have a الميدان and a الحميدية too, and "معرة صيدنايا" is not معرة النعمان
+_NAMES_OF_MANY_PLACES = {"الميدان", "الحميدية", "حميدية", "معرة"}
+# "Deir" alone is Deir ez-Zor; "Deir Mar Musa" is a monastery and "Deir Atiyah" a town, both in Rif Dimashq
+_OTHER_DEIR_RE = re.compile(r"\bdeir[ -](?=mar\b|att?iy?[ae]h)")
 
 
 def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], List[str], Set[str]]:
@@ -107,6 +115,7 @@ def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], Li
     neighborhoods: List[str] = []
     loc_tokens: Set[str] = set()
     masked = norm_text
+    weak = ""
 
     # 1. Multi-word governorate/landmark aliases first (prevents Bosra->Damascus or Deir ez-Zor mis-parses)
     for phrase, gid in MULTIWORD_GOVERNORATE_ALIASES:
@@ -122,41 +131,47 @@ def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], Li
             masked = masked.replace(np, " ")
 
     # 2. Neighborhoods (also imply their parent governorate)
-    for phrase, nid, gid in NEIGHBORHOOD_MAP:
-        np = _words_only(phrase)
-        np_bare = np[2:] if np.startswith("ال") else np
-        if np == _NEW and _NEW_CITY_RE.search(masked):
-            continue
-        if np in masked or (len(np_bare) >= 4 and f" {np_bare} " in f" {masked} "):
-            if nid not in neighborhoods:
-                neighborhoods.append(nid)
-            if gid not in govs:
-                govs.append(gid)
-            loc_tokens.update(np.split())
-            loc_tokens.add(np_bare)
+    for quarter in find_quarters(norm_text):
+        if quarter.slug not in neighborhoods:
+            neighborhoods.append(quarter.slug)
+        if quarter.governorate not in govs:
+            govs.append(quarter.governorate)
+        for word in quarter.words:
+            stem = strip_proclitic_token(word)
+            loc_tokens.update((word, stem, stem.removeprefix("ال")))
 
     # 3. Single-token governorate aliases over both normalized and proclitic-stripped text
+    words = norm_text.split()
+    named = ((i, strip_proclitic_token(w)) for i, w in enumerate(words))
+    elsewhere = {w for i, w in named if w in _NAMES_OF_MANY_PLACES and said_elsewhere(words, i + 1, TOKEN_GOVERNORATE_ALIASES[w])}
     for text_src in (masked, stripped_text):
-        for raw_tok in _TOKEN_RE.split(text_src):
-            if not raw_tok:
-                continue
+        for raw_tok in filter(None, _TOKEN_RE.split(_OTHER_DEIR_RE.sub("", text_src))):
             st = strip_proclitic_token(raw_tok)
             for cand in (raw_tok, st):
+                if cand in _WEAK_NAMES:
+                    weak = weak or raw_tok
+                    break
                 if cand in TOKEN_GOVERNORATE_ALIASES:
                     # Skip "الشام" when it is part of "بصرى الشام", and skip "دمشق" when only "ريف دمشق" was named
                     if cand == "الشام" and "بصري" in norm_text:
                         continue
                     if cand == "دمشق" and "ريف دمشق" in norm_text and "دمشق القديمة" not in norm_text:
                         continue
-                    # Disambiguate "حمص" (Homs city vs hummus dish in food context)
-                    if cand == "حمص" and _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "مطعم")):
+                    # Disambiguate "حمص" (Homs city vs hummus dish in food context); "بحمص" is always the city
+                    if raw_tok == "حمص" and _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "مطعم")):
                         continue
                     gid = TOKEN_GOVERNORATE_ALIASES[cand]
+                    if cand in elsewhere:
+                        continue
                     if gid not in govs:
                         govs.append(gid)
                     loc_tokens.add(raw_tok)
                     loc_tokens.add(st)
                     break
+
+    if weak and not govs:
+        govs.append(TOKEN_GOVERNORATE_ALIASES[weak if weak in TOKEN_GOVERNORATE_ALIASES else strip_proclitic_token(weak)])
+        loc_tokens.update((weak, strip_proclitic_token(weak)))
 
     # Arwad Island is strictly in Tartus Governorate (never Latakia)
     if "ارواد" in norm_text or "arwad" in norm_text or "arouad" in norm_text:
@@ -209,6 +224,13 @@ _NOT_A_SUBJECT = GENERIC_SUBJECT_STOPWORDS | {normalize_arabic(w) for w in ARABI
 _FAMILY_WORDS = {normalize_arabic(w) for w in PERSONA_CUES["family_kids"]}
 
 
+_MONEY_RE = re.compile(
+    r"(?<!\S)(?:(?:[وبل]|بال|وال|لل|ال|عال)?(?:ليرة|ليره|ليرات|عملة|عمله|مصاري|فلوس|ورقة|دولار|صرف|تصريف|[بناي]?دفع)"
+    r"|pounds?|liras?|currency|money|cash|banknotes?|dollars?)(?!\S)"
+)
+_OLD_OR_NEW_RE = re.compile(r"(?<!\S)(?:(?:و|ب|ع|بال|وال|لل|ال|عال)?(?:قديم|جديد)[ةه]?|old|new)(?!\S)")
+
+
 def _extract_subject_tokens(norm_text: str, stripped_text: str, loc_tokens: Set[str]) -> List[str]:
     tokens: List[str] = []
     seen: Set[str] = set()
@@ -222,7 +244,7 @@ def _extract_subject_tokens(norm_text: str, stripped_text: str, loc_tokens: Set[
         if not {raw, st, bare}.isdisjoint(loc_tokens) or not {raw, st, bare, unprefixed}.isdisjoint(_NOT_A_SUBJECT):
             continue
         # Who travels is a condition of the search (`family_kids`), not its subject
-        if FILLER_VERB_RE.fullmatch(raw) or not {raw, st, bare}.isdisjoint(_FAMILY_WORDS):
+        if FILLER_VERB_RE.fullmatch(raw) or EATING_RE.fullmatch(raw) or not {raw, st, bare}.isdisjoint(_FAMILY_WORDS):
             continue
         if st not in seen:
             seen.add(st)
@@ -254,7 +276,7 @@ def _extract_named_entity_candidate(
         return None
 
     m = _AR_NAMED_VENUE_RE.search(norm)
-    if not m:
+    if not m or (primary_intent in _SERVICES and not _NEARNESS.isdisjoint(norm[: m.start()].split())):
         return None
 
     head_and_tail = m.group(0).strip()
@@ -263,13 +285,17 @@ def _extract_named_entity_candidate(
         return None
     tail_raw = m.group(1).strip()
     tail_tokens: List[str] = []
-    for tok in tail_raw.split():
+    tail_words = tail_raw.split()
+    for tok in tail_words:
         st = strip_proclitic_token(tok)
         bare = st[2:] if st.startswith("ال") and len(st) >= 4 else st
+        if len(tail_tokens) + 1 < len(tail_words) and tok != st and f"{st} {tail_words[len(tail_tokens) + 1]}" in _TWO_WORD_GOVERNORATES:
+            break  # "بدير الزور"
         # Stop at location tokens, prepositions, or question boundaries
         if (
             tok in GENERIC_SUBJECT_STOPWORDS
             or st in GENERIC_SUBJECT_STOPWORDS
+            or tok in _NEARNESS
             or (tok in loc_tokens and tok not in ("الشام", "دمشق", "حلب", "حماة", "حمص", "اللاذقية", "طرطوس"))
             or (tok.startswith("ب") and len(tok) >= 4 and st in TOKEN_GOVERNORATE_ALIASES)
             or (tok.startswith("ع") and len(tok) >= 4 and st in TOKEN_GOVERNORATE_ALIASES)
@@ -310,7 +336,7 @@ def _extract_named_entity_candidate(
         "قديم", "قديمة", "جديد", "جديدة", "مفتوح", "للمشي", "مسقوف", "مغطى",
         "مرخص", "مرخصة", "معدني", "معدنية", "كبريتي", "كبريتية", "بولمان",
         "سرافيس", "سرفيس", "للعمل", "لابتوب", "السوق", "سوق", "المدينة",
-        "سوريا", "للشباب", "للعائلات", "بنات", "شباب", "سيدات", "رجال",
+        "سوريا", "للشباب", "للعائلات", "بنات", "شباب", "سيدات", "رجال", "خاص", "خاصة",
     }
     if primary_intent in ("dining_discovery", "specialty_coffee", "evening_culture", "stays", "general_syria", "heritage_places") and all(
         (t in _FOOD_WORDS_SET or t in _FOOD_WORDS_EXTRA or (t[2:] if t.startswith("ال") else t) in (_FOOD_WORDS_SET | _FOOD_WORDS_EXTRA))
@@ -338,6 +364,9 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     norm = _words_only(turn.normalized_ar)
     stripped = turn.proclitic_stripped
     govs, neighborhoods, loc_tokens = extract_locations(norm, stripped)
+    if _MONEY_RE.search(norm):
+        # "الليرة القديمة والجديدة" are not an old town and a new clock square
+        norm, stripped = (_OLD_OR_NEW_RE.sub(" ", text) for text in (norm, stripped))
     food_categories = _extract_food_categories(norm, govs)
     faith_traditions = _extract_faith_traditions(norm)
     persona_deltas = _extract_persona_deltas(norm)
@@ -391,6 +420,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("specialty_coffee", 0.92, "specialty_coffee_roastery_terms"))
     if _contains_any_phrase(norm, STAY_TERMS):
         intents.append(("stays", 0.90, "accommodation_stay_terms"))
+    if asks_for_a_bed(norm):
+        intents.append(("stays", 0.93, "asks_for_a_place_to_sleep"))
     norm_for_outdoor = norm.replace("جبل العرب", " ").replace("جبل حوران", " ")
     if _contains_any_phrase(norm_for_outdoor, OUTDOOR_TERMS):
         intents.append(("outdoor_activity", 0.87, "outdoor_hiking_camping_nature_terms"))
@@ -402,10 +433,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("heritage_places", 0.91, "unesco_heritage_verification_terms"))
     if _contains_any_phrase(norm, EVENING_CAFE_TERMS) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("evening_culture", 0.85, "evening_cafe_social_terms"))
-    if food_categories or _contains_any_phrase(norm, DINING_TERMS):
-        # Prevent plain "حمص" governorate from falsely triggering dining without food words
-        if food_categories or _contains_any_phrase(norm, DINING_TERMS):
-            intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))
+    if food_categories or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
+        intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))
 
     if not intents:
         # Check for canonical heritage landmark keywords or location overview

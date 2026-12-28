@@ -39,6 +39,9 @@ _VISIT_NOTES: Dict[str, Tuple[str, str]] = {
     "partly_open_needs_field_check": (
         "مفتوح جزئياً، تحقّق محلياً مما يمكن زيارته", "Partly open, check locally what can be visited"
     ),
+    "unknown_needs_field_check": (
+        "لا نعرف إن كان يستقبل الزوار الآن، اسأل محلياً قبل الذهاب", "We do not know whether it receives visitors now, ask locally before you go"
+    ),
     "restricted_access": ("الدخول مقيّد، تحقّق محلياً قبل الذهاب", "Access is restricted, check locally before you go"),
     "exterior_only": ("يُشاهد من الخارج فقط", "Can be seen from the outside only"),
 }

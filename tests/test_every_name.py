@@ -62,6 +62,45 @@ def test_every_place_and_hotel_is_found_by_its_own_name(service: SyriaChatServic
     assert lost == [], f"{len(lost)} of {len(asked)} names are answered with another governorate or with nothing"
 
 
+# English has several words for the same kind of place, and says them before or after its name
+ENGLISH_KINDS = (("castle", "citadel", "fortress"), ("monastery", "convent"), ("church", "cathedral", "basilica"))
+
+
+def _names_with_another_kind_word() -> dict[str, set[str]]:
+    """ "Arwad Castle" and "Fortress of Arwad" for the record "Arwad Citadel", with the words that the answer must have."""
+    asked: dict[str, set[str]] = {}
+    for _, _, name in _records(("places", "archaeological_sites", "faith_sites")):
+        words = re.split(r"[,&/—]| - ", name)[0].split()
+        kinds = next((kinds for kinds in ENGLISH_KINDS if words and {words[0].lower(), words[-1].lower()} & set(kinds)), ())
+        own = [w for w in words if w.lower() not in (*kinds, "the", "of")]
+        if name.isascii() and kinds and 1 <= len(own) <= 3:
+            for kind in kinds:
+                asked |= {f"{' '.join(own)} {kind.title()}": set(own), f"{kind.title()} of {' '.join(own)}": set(own)}
+    return asked
+
+
+def test_another_english_word_for_the_kind_of_place_finds_it_too(service: SyriaChatService) -> None:
+    asked = _names_with_another_kind_word()
+    assert len(asked) > 150
+    wrong = []
+    for question, own in asked.items():
+        first = next((s["name_en"] for s in service.reply(question, dialect="en")["sources"]), "")
+        if not all(word.lower() in first.lower() for word in own):
+            wrong.append(f"{question}: {first}")
+    assert wrong == []
+
+
+@pytest.mark.parametrize(
+    "question, governorate",
+    [
+        ("Deir Mar Musa", "Rif Dimashq"), ("Can I visit Deir Mar Musa?", "Rif Dimashq"), ("Deir Mar Elian", "Homs"),
+        ("Saydnaya monastery", "Rif Dimashq"), ("hotels in Deir", "Deir ez-Zor"), ("Deir ez-Zor", "Deir ez-Zor"),
+    ],
+)
+def test_deir_is_a_monastery_before_the_name_of_a_saint(service: SyriaChatService, question: str, governorate: str) -> None:
+    assert service.reply(question, dialect="en")["sources"][0]["governorate"] == governorate
+
+
 def _shared_names() -> dict[tuple[bool, str], set[str]]:
     """Names of sights, and of hotels, that exist in several governorates, without the city in them.
 
