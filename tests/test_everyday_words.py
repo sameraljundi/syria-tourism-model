@@ -67,7 +67,7 @@ def test_an_everyday_word_adds_no_other_city(question: str) -> None:
 @pytest.mark.parametrize("question", ["شو الفرق بين الليرة القديمة والجديدة؟", "بدفع بالقديمة ولا بالجديدة؟", "What is the new Syrian pound?"])
 def test_a_question_about_money_shows_no_places(service: SyriaChatService, question: str) -> None:
     out = service.reply(question)
-    assert out["sources"] == [] and "⛔" not in out["reply"]
+    assert {s["source_table"] for s in out["sources"]} == {"traveler_facts"} and "⛔" not in out["reply"]
 
 
 @pytest.mark.parametrize("question", EATING)

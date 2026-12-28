@@ -2204,6 +2204,24 @@ def _insert_place_histories(conn: sqlite3.Connection, path: Path, gov_to_id: Dic
             )
 
 
+def _insert_traveler_facts(conn: sqlite3.Connection, path: Path) -> None:
+    """Load the facts for the whole country, such as which banknotes are valid."""
+    import yaml
+
+    for fact in yaml.safe_load(path.read_text(encoding="utf-8"))["traveler_facts"]:
+        conn.execute(
+            """
+            INSERT INTO traveler_facts (
+                slug, topic, name_ar, name_en, text_ar, text_en, checked_at, expires_at, source_urls_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+            """,
+            (
+                fact["id"], fact["topic"], fact["name_ar"], fact["name_en"], fact["text_ar"], fact["text_en"],
+                fact["checked_at"], fact["expires_at"], json.dumps(fact["source_urls"]),
+            ),
+        )
+
+
 def build_offline_sqlite_db(
     db_path: Path | str = DEFAULT_DB_PATH,
     registry_path: Path | str = DEFAULT_REGISTRY_PATH,
@@ -2610,6 +2628,18 @@ def build_offline_sqlite_db(
                 slug TEXT NOT NULL,
                 place_id TEXT NOT NULL REFERENCES place_histories(place_id),
                 PRIMARY KEY (source_table, slug)
+            );
+
+            CREATE TABLE traveler_facts (
+                slug TEXT PRIMARY KEY,
+                topic TEXT NOT NULL UNIQUE,
+                name_ar TEXT NOT NULL,
+                name_en TEXT NOT NULL,
+                text_ar TEXT NOT NULL,
+                text_en TEXT NOT NULL,
+                checked_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                source_urls_json TEXT NOT NULL
             );
 
             CREATE TABLE corridor_places (
@@ -4552,6 +4582,7 @@ def build_offline_sqlite_db(
         #     (strictly excludes held social accounts & unverified medical clinics!)
         conn.row_factory = sqlite3.Row
         _insert_place_histories(conn, REPO_ROOT / "data" / "content" / "place_histories_v1.yaml", _gov_to_id)
+        _insert_traveler_facts(conn, REPO_ROOT / "data" / "content" / "traveler_facts_v1.yaml")
         gov_en_map = {gid: g["name_en"] for gid, g in gov_lookup.items()}
 
         def _index_catalog_row(
@@ -4890,6 +4921,7 @@ def build_offline_sqlite_db(
             "corridor_places",
             "place_histories",
             "place_events",
+            "traveler_facts",
             "nature_trails",
             "activities",
             "cultural_events",

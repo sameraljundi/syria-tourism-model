@@ -7,8 +7,10 @@ football stadiums and commute queries search actual city transit routes.
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
+from datetime import date
 from functools import partial
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
@@ -992,6 +994,35 @@ def _explain_word_candidates(conn: sqlite3.Connection, turn: NormalizedTurn) -> 
     ]
 
 
+def _retrieve_traveler_facts(conn: sqlite3.Connection, topics: List[str]) -> List[RetrievedCandidate]:
+    """Facts for the whole country (`data/content/traveler_facts_v1.yaml`), in the order of the topics."""
+    try:
+        rows = {r["topic"]: r for r in map(dict, conn.execute("SELECT * FROM traveler_facts;"))}
+    except sqlite3.OperationalError:  # a pack from before there were facts
+        return []
+    return [
+        RetrievedCandidate(
+            source_table="traveler_facts",
+            slug=fact["slug"],
+            name_ar=fact["name_ar"],
+            name_en=fact["name_en"],
+            governorate_id="nationwide",
+            category="traveler_fact",
+            summary_ar=fact["text_ar"],
+            summary_en=fact["text_en"],
+            score=10.0,
+            matched_subject_tokens=[topic],
+            extra={
+                "checked_at": fact["checked_at"],
+                "is_out_of_date": fact["expires_at"] < date.today().isoformat(),
+                "source_urls": json.loads(fact["source_urls_json"]),
+            },
+        )
+        for topic in topics
+        if (fact := rows.get(topic))
+    ]
+
+
 def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
     """Read the governorate from the dictionary, which knows more spellings than the router ("Swaida", "بديرالزور")."""
     for match in match_place_and_dish_names(conn, turn.clean_text):
@@ -1133,8 +1164,8 @@ def _relevance_order(frame: QueryFrame, query_text: str):
 
 
 def _find_name(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> Optional[NameMatch]:
-    """The record name in the question. Emergencies, complaints and questions about a word are not about a place."""
-    if frame.entity_resolution_type == "ACTION_OR_SAFETY" or explain_word(conn, turn.clean_text) is not None:
+    """The record name in the question. Emergencies, complaints, money and questions about a word are not about a place."""
+    if frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.primary_intent == "money_and_payment" or explain_word(conn, turn.clean_text) is not None:
         return None
     find = partial(
         find_named_records, conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.subject_tokens
@@ -1206,7 +1237,7 @@ def _named_record(conn: sqlite3.Connection, match: NameMatch, governorate: str, 
 # A question about food, a room or a plan stays one, also when it says where the trip begins and ends
 _NOT_ABOUT_A_ROAD = (
     "dining_discovery", "specialty_coffee", "evening_culture", "stays", "trip_planning", "cultural_music_events",
-    "medical_wellness", "complaints_audit", "official_contacts", "out_of_scope",
+    "medical_wellness", "complaints_audit", "official_contacts", "money_and_payment", "out_of_scope",
 )
 
 
@@ -1414,6 +1445,8 @@ def _retrieve_by_intent(
         explained = _explain_word_candidates(conn, turn)
         if explained is not None:
             return explained
+        if intent == "money_and_payment":
+            return _retrieve_traveler_facts(conn, frame.hard_constraints["money_topics"])
         _apply_dictionary_names(conn, turn, frame)
         named = _retrieve_named_places(conn, turn, frame) if intent in _ABOUT_A_PLACE_INTENTS else []
         search_text = turn.clean_text

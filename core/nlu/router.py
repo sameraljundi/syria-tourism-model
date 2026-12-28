@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from core.governorates import GOVERNORATE_NAMES
 from core.ingress.pipeline import process_ingress
 from core.ingress.schemas import NormalizedTurn
-from core.safety import detect_emergency, mentions_food_allergy
+from core.safety import detect_emergency, mentions_food_allergy, tells_what_happened
 from core.nlu.lexicons import (
     BUDGET_CUES,
     CITY_COMMUTE_TERMS,
@@ -43,6 +43,7 @@ from core.nlu.lexicons import (
     TOKEN_GOVERNORATE_ALIASES,
     TRIP_PLANNING_TERMS,
 )
+from core.nlu.money_questions import money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
 from core.nlu.stay_questions import asks_for_a_bed
@@ -364,6 +365,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     norm = _words_only(turn.normalized_ar)
     stripped = turn.proclitic_stripped
     govs, neighborhoods, loc_tokens = extract_locations(norm, stripped)
+    all_words = _words_only(turn.normalized_ar.replace("$", " دولار "))
     if _MONEY_RE.search(norm):
         # "الليرة القديمة والجديدة" are not an old town and a new clock square
         norm, stripped = (_OLD_OR_NEW_RE.sub(" ", text) for text in (norm, stripped))
@@ -452,6 +454,10 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
             intents.append(("general_syria", 0.72, "location_only_overview"))
         else:
             intents.append(("general_syria", 0.55, "fallback_general_syria"))
+    # A message that says what happened to somebody ("ابني بلع ليرة") is not about money
+    about_money = [] if tells_what_happened(turn.clean_text) else money_topics(all_words, other_topic=intents[0][0] != "general_syria")
+    if about_money:
+        intents.append(("money_and_payment", 0.935, f"money_topics={about_money}"))
 
     intents.sort(key=lambda x: -x[1])
     primary_intent, confidence, route_reason = intents[0]
@@ -461,6 +467,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     named_entity: Optional[str] = None
     if primary_intent in ("complaints_audit", "official_contacts", "out_of_scope"):
         entity_type: EntityResolutionType = "ACTION_OR_SAFETY"
+    elif primary_intent == "money_and_payment":
+        entity_type = "CATEGORY_QUERY"
     elif primary_intent == "city_commute" and _contains_any_phrase(norm, ("كراج", "محطة", "موقف")):
         named_entity = _extract_named_entity_candidate(turn, primary_intent, food_categories, loc_tokens)
         entity_type = "NAMED_ENTITY" if named_entity else "ROUTE_OR_PLAN"
@@ -499,6 +507,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         hard_constraints["governorate_ids"] = govs
     if neighborhoods:
         hard_constraints["neighborhoods"] = neighborhoods
+    if primary_intent == "money_and_payment":
+        hard_constraints["money_topics"] = about_money
     if food_categories:
         hard_constraints["food_categories"] = food_categories
     if faith_traditions:
