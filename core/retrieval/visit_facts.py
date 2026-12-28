@@ -6,13 +6,16 @@ A place gets the facts of every record that carries its name in the same governo
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Dict, List, NamedTuple, Set, Tuple
 
+from core.governorates import GOVERNORATE_NAMES
 from core.retrieval.lexicon import record_names, site_names
+from core.retrieval.names import name_key
 
 if TYPE_CHECKING:
     from core.retrieval.sqlite_retriever import RetrievedCandidate
@@ -51,7 +54,7 @@ def _site_index(db_file: str, _mtime: float) -> Tuple[_SiteIndex, Dict[Tuple[str
                 record = by_slug[table, slug] = _SiteRecord(table, slug, status or "", text or "")
                 # Brackets hold another name of a site, but the town of a bathhouse or market: "حمام منجك (بصرى الشام)"
                 names = site_names(name_ar) if table == "archaeological_sites" else dict(record_names(name_ar))
-                for key in names:
+                for key in {*names, *_cityless(name_ar)}:
                     index.setdefault((governorate, key), []).append(record)
         rows = conn.execute(
             "SELECT governorate_id, name_ar, list_id || '_' || rank FROM evidence_rankings WHERE open_status = 'restricted_access' "
@@ -63,20 +66,32 @@ def _site_index(db_file: str, _mtime: float) -> Tuple[_SiteIndex, Dict[Tuple[str
     return index, by_slug
 
 
+def _cityless(name_ar: str) -> List[Tuple[str, ...]]:
+    """The name that "جامع حلب الكبير" and "الجامع الكبير بحلب" share. One word ("متحف") is not enough of a name."""
+    key = name_key(name_ar)
+    return [key] if len(key) >= 2 else []
+
+
 def _strictest(statuses: List[str]) -> str:
     known = [s for s in _STATUS_STRICTEST_FIRST if s in statuses]
     return known[0] if known else next(filter(None, statuses), "")
 
 
 def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str) -> None:
-    """Fill `access_status`, `site_advisory` and `safety_advisory` of the places and walks among `candidates`."""
+    """Fill `access_status`, `site_advisory`, `safety_advisory` and `passes_through` of the places, walks and trips."""
     path = Path(db_path)
     try:
         index, by_slug = _site_index(str(path), path.stat().st_mtime)
     except (OSError, sqlite3.OperationalError):
         return
     for cand in candidates:
-        if cand.source_table in _WALK_TABLES:
+        if cand.source_table == "multi_day_itineraries":
+            cand.passes_through = _governorates_of_trip(path, cand.slug)
+        elif cand.source_table in ("inter_city_corridors", "transit_and_crossings"):
+            cand.passes_through = [
+                gid for gid, (ar, en) in GOVERNORATE_NAMES.items() if ar in cand.name_ar or en in cand.name_en
+            ]
+        elif cand.source_table in _WALK_TABLES:
             with closing(sqlite3.connect(path)) as conn:
                 row = conn.execute(f"SELECT safety_advisory FROM {cand.source_table} WHERE slug = ?;", (cand.slug,)).fetchone()
             cand.safety_advisory = str(row[0] or "") if row else ""
@@ -85,10 +100,18 @@ def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str)
             _add_site_facts(cand, itself, index)
 
 
+def _governorates_of_trip(path: Path, slug: str) -> List[str]:
+    with closing(sqlite3.connect(path)) as conn:
+        row = conn.execute("SELECT governorates_json FROM multi_day_itineraries WHERE slug = ?;", (slug,)).fetchone()
+    names = json.loads(row[0] or "[]") if row else []
+    return [gid for gid, (_, name_en) in GOVERNORATE_NAMES.items() if name_en in names]
+
+
 def _add_site_facts(cand: "RetrievedCandidate", itself: Set[_SiteRecord], index: _SiteIndex) -> None:
     same_place = set(itself)
     part_of_it: Set[_SiteRecord] = set()
-    for key, is_own_name in site_names(cand.name_ar, cand.other_names).items():
+    names = site_names(cand.name_ar, cand.other_names) | {key: True for key in _cityless(cand.name_ar)}
+    for key, is_own_name in names.items():
         (same_place if is_own_name else part_of_it).update(index.get((cand.governorate_id, key), ()))
     # A closed part does not close the place, but its dangers count ("قلعة المضيق" for Apamea)
     cand.access_status = _strictest([cand.access_status, *sorted(r.status for r in same_place)])

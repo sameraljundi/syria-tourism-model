@@ -118,6 +118,10 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2.0 * EARTH_RADIUS_KM * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
 
 
+# Governorate names, governorate rows and known words of the database file opened last. Never changed after it is built.
+_LEXICONS: Dict[Tuple[str, int, int], Tuple[Dict[str, str], Dict[str, Dict[str, Any]], Set[str], Set[str]]] = {}
+
+
 class SyriaOfflineSearchDB:
     """Deterministic offline hybrid search engine over `syria_tourism_offline.sqlite`."""
 
@@ -134,7 +138,16 @@ class SyriaOfflineSearchDB:
         self._gov_rows: Dict[str, Dict[str, Any]] = {}
         self._canonical_ar_tokens: Set[str] = set()
         self._canonical_en_tokens: Set[str] = set()
-        self._build_in_memory_lexicons()
+        # Reading every word of the database takes most of the time of an answer, so it is done once per database file
+        stat = self.db_path.stat()
+        key = (str(self.db_path.resolve()), stat.st_mtime_ns, stat.st_size)
+        lexicons = _LEXICONS.get(key)
+        if lexicons is None:
+            self._build_in_memory_lexicons()
+            lexicons = (self._gov_map, self._gov_rows, self._canonical_ar_tokens, self._canonical_en_tokens)
+            _LEXICONS.clear()
+            _LEXICONS[key] = lexicons
+        self._gov_map, self._gov_rows, self._canonical_ar_tokens, self._canonical_en_tokens = lexicons
 
     def close(self) -> None:
         if self._conn is not None:

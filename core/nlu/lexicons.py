@@ -198,6 +198,7 @@ DINING_TERMS: Set[str] = {
     "بحريات", "ساندويش", "سندويش", "حلويات", "بوظة", "بوظه", "فتة", "فول",
     "مسبحة", "restaurant", "restaurants", "dining", "eat", "food", "shawarma",
     "falafel", "kebab", "restoran",
+    "باكل", "آكل", "ناكل", "بناكل", "مناكل", "نتغدى", "اتغدى", "نتعشى", "اتعشى",
 }
 
 SPECIALTY_COFFEE_TERMS: Tuple[str, ...] = (

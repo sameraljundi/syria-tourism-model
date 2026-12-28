@@ -2,6 +2,7 @@
 
 from core.context_compiler.compiler import (
     EvidencePack,
+    also_in_line,
     compile_evidence_pack,
     render_deterministic_answer,
     render_sources_prompt,
@@ -10,6 +11,7 @@ from core.context_compiler.compiler import (
 
 __all__ = [
     "EvidencePack",
+    "also_in_line",
     "compile_evidence_pack",
     "render_deterministic_answer",
     "render_sources_prompt",

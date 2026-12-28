@@ -8,30 +8,51 @@ Single source of truth consumed identically by:
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
 from core.context_compiler.traveler_text import safety_note, site_danger_note, traveler_text, visit_note
 from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note
+from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame
-from core.safety import EMERGENCY_NUMBERS, AreaAdvisory, add_advisories, advisories_for, emergency_reply
+from core.safety import (
+    EMERGENCY_NUMBERS,
+    FOOD_ALLERGY,
+    AreaAdvisory,
+    add_advisories,
+    advisories_for,
+    emergency_reply,
+    is_reference_only,
+)
 from search_geo.query_engine import DEFAULT_DB_PATH
 
-_DIALECT_GREETINGS: Dict[str, str] = {
-    "msa": "إليك المعلومات الموثّقة:",
-    "damascene": "تكرم عينك، هي المعلومات الموثّقة:",
-    "aleppine": "يا خيو، هي المعلومات الموثّقة:",
-    "coastal": "أهلاً فيك، هي المعلومات الموثّقة:",
-    "central": "يا هلا، هي المعلومات الموثّقة:",
-    "southern": "حياك الله، هي المعلومات الموثّقة:",
-    "eastern": "يا هلا بالغالي، هي المعلومات الموثّقة:",
-    "en": "Here is what is verified in the offline Syria registry:",
-    "fr": "Voici les informations vérifiées :",
-    "tr": "Doğrulanmış bilgiler:",
+_DIALECT_OPENINGS: Dict[str, str] = {
+    "msa": "إليك",
+    "damascene": "تكرم عينك، هي",
+    "aleppine": "يا خيو، هي",
+    "coastal": "أهلاً فيك، هي",
+    "central": "يا هلا، هي",
+    "southern": "حياك الله، هي",
+    "eastern": "يا هلا بالغالي، هي",
 }
+# Checked information, and information that nobody checked on site
+_DIALECT_GREETINGS: Dict[str, Tuple[str, str]] = {
+    **{d: (f"{opening} المعلومات الموثّقة:", f"{opening} المعلومات المتوفّرة:") for d, opening in _DIALECT_OPENINGS.items()},
+    "en": ("Here is what is verified in the offline Syria registry:", "Here is what the offline Syria registry has:"),
+    "fr": ("Voici les informations vérifiées :", "Voici les informations disponibles :"),
+    "tr": ("Doğrulanmış bilgiler:", "Mevcut bilgiler:"),
+}
+_STAY_TABLES = ("stays_v2", "stays_guide")
+_FOOD_TABLES = ("dishes", "multi_day_itineraries", "editorial_stories")  # Recipes, food trails and stories about food
+_STAYS_NOT_CHECKED = (
+    "ℹ️ معلومات أماكن الإقامة من قوائم عامة ولم نتحقّق منها في المكان. تأكّد قبل الحجز من أن المكان يعمل ومن السعر.",
+    "ℹ️ Details of places to stay come from public lists and were not checked on site. "
+    "Before you book, make sure the place is open and confirm the price.",
+)
+MAX_SHOWN_RECORDS = 4
 
 
 _ARABIC_LETTER_RE = re.compile(r"[\u0621-\u064a]")
@@ -54,6 +75,27 @@ class EvidencePack(BaseModel):
     reason: str = ""
     # True when the reply must be the built-in text, because a model would only distort it
     fixed_text_only: bool = False
+
+    @property
+    def shown_governorates(self) -> List[str]:
+        """Governorates that the answer is about."""
+        shown = dict.fromkeys(r.governorate_id for r in self.verified_records[:MAX_SHOWN_RECORDS])
+        if len(self.query_frame.governorate_ids) == 1:
+            return self.query_frame.governorate_ids
+        return [g for g in shown if g in GOVERNORATE_NAMES]
+
+    @property
+    def _answers_about_places(self) -> bool:
+        verdicts = ("CORRECT", "CATEGORY_DISTRICT_FALLBACK", "UNKNOWN_NAMED_ENTITY")
+        return self.crag_verdict in verdicts and self.query_frame.primary_intent != "medical_wellness"
+
+    @property
+    def same_name_choices(self) -> List[str]:
+        """Governorates to choose from, when several have a place with the name asked for."""
+        names = self.query_frame.same_name_governorates if self._answers_about_places else []
+        if len(self.shown_governorates) > 1:
+            return names
+        return [g for g in names if g not in self.shown_governorates]
 
 
 def _to_ui_source(cand: RetrievedCandidate) -> Dict[str, Any]:
@@ -88,6 +130,10 @@ def compile_evidence_pack(
     """Run retrieval + CRAG gate and compile one canonical `EvidencePack`."""
     asked_words = list(frame.subject_tokens)  # retrieval adds dictionary names to the frame
     candidates = retrieve_for_frame(turn, frame, db_path=db_path, limit=limit)
+    has_food_allergy = bool(frame.hard_constraints.get("food_allergy"))
+    if has_food_allergy:
+        # The word "pistachio" finds the pistachio sweets, for a traveler who must not eat them
+        candidates = [c for c in candidates if c.source_table not in _FOOD_TABLES]
     decision: CRAGDecision = evaluate_evidence(frame, candidates)
     for rec in decision.accepted_candidates:
         rec.summary_ar = traveler_text(rec.summary_ar)
@@ -110,9 +156,16 @@ def compile_evidence_pack(
         )
 
     # Late-2026 Zone 1-4 access & UXO warnings: for the governorates asked about and every record shown
+    shown, asked = decision.accepted_candidates, frame.governorate_ids
+    if frame.same_name_governorates and len(asked) > 1:
+        # One name in several governorates: those the answer only mentions as "also in" bring no warning with them
+        shown, asked = shown[:MAX_SHOWN_RECORDS], []
     advisories: List[AreaAdvisory] = []
     if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
-        advisories = advisories_for([*frame.governorate_ids, *(c.governorate_id for c in decision.accepted_candidates)])
+        advisories = advisories_for([*asked, *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
+
+    if has_food_allergy:
+        advisories.insert(0, FOOD_ALLERGY)
 
     # An emergency in words the rules do not know ends up here, so the numbers go with the answer
     is_word_meaning = decision.reason == "dictionary_meaning"
@@ -136,7 +189,7 @@ def compile_evidence_pack(
         district_note_ar=district_ar,
         district_note_en=district_en,
         reason=decision.reason,
-        fixed_text_only=is_word_meaning or any(a.reference_only for a in advisories),
+        fixed_text_only=is_word_meaning or has_food_allergy or any(a.reference_only for a in advisories),
     )
 
 
@@ -147,7 +200,7 @@ def render_sources_prompt(pack: EvidencePack) -> str:
         lines.append("RULES: " + " | ".join(pack.policy_directives))
     if pack.district_note_ar:
         lines.append(f"[مناطق الطعام الموثقة] {pack.district_note_ar}")
-    for idx, rec in enumerate(pack.verified_records[:4], start=1):
+    for idx, rec in enumerate(pack.verified_records[:MAX_SHOWN_RECORDS], start=1):
         badge = ""
         if rec.unesco_status == "inscribed":
             badge = f" [UNESCO Inscribed {rec.unesco_year or ''}]"
@@ -174,14 +227,44 @@ def _before_you_go(rec: RetrievedCandidate, *, is_en: bool = False) -> str:
 
 def visit_note_lines(pack: EvidencePack, *, is_en: bool = False) -> str:
     """What to know before going to the places of an answer, one per line, for text that a model wrote."""
-    noted = ((rec, _before_you_go(rec, is_en=is_en)) for rec in pack.verified_records[:4])
+    noted = ((rec, _before_you_go(rec, is_en=is_en)) for rec in pack.verified_records[:MAX_SHOWN_RECORDS])
     return "\n".join(f"• {(rec.name_en or rec.name_ar) if is_en else rec.name_ar}: {note}" for rec, note in noted if note)
 
 
 def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = None) -> str:
     """Render a high-quality, honest zero-LLM response strictly from `EvidencePack`, with its area warnings."""
     d = dialect or pack.turn.dialect
-    return add_advisories(_render_answer_body(pack, d), pack.area_advisories, is_en=d == "en")
+    beside_places = _advisories_beside_places(pack).values()
+    around = [a for a in pack.area_advisories if a not in beside_places]
+    parts = [_render_answer_body(pack, d), also_in_line(pack, is_en=d == "en")]
+    return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
+
+
+def _advisories_beside_places(pack: EvidencePack) -> Dict[str, AreaAdvisory]:
+    """Warnings, by governorate, that belong to one of several places with the same name.
+
+    Above the answer, the warning about Shahba in As-Suwayda would read as if it were about Aleppo too.
+    """
+    if not pack.query_frame.same_name_governorates or len(pack.shown_governorates) < 2:
+        return {}
+    return {g: a for a in pack.area_advisories if a.reference_only for g in a.governorates if g in pack.shown_governorates}
+
+
+def also_in_line(pack: EvidencePack, *, is_en: bool = False, written_by_model: str = "") -> str:
+    """Says where else the name exists, so that the answer never picks one place silently.
+
+    A model may leave out places that it was given, so its text is searched for their governorates.
+    """
+    others = [g for g in pack.same_name_choices if g not in pack.shown_governorates]
+    if written_by_model:
+        others = [g for g in pack.same_name_choices if governorate_name(g, is_en=is_en) not in written_by_model]
+    if not others:
+        return ""
+    for_reference = " (for reference only, not for travel)" if is_en else " (للمعرفة فقط وليس للزيارة)"
+    names = [governorate_name(g, is_en=is_en) + (for_reference if is_reference_only(g) else "") for g in others]
+    if is_en:
+        return f"ℹ️ The same or a similar name also exists in: {', '.join(names)}."
+    return f"ℹ️ يوجد الاسم نفسه أو اسم مشابه أيضاً في: {'، '.join(names)}."
 
 
 def _render_emergency(pack: EvidencePack, is_en: bool) -> str:
@@ -196,7 +279,9 @@ def _render_emergency(pack: EvidencePack, is_en: bool) -> str:
 
 def _render_answer_body(pack: EvidencePack, d: str) -> str:
     is_en = d == "en"
-    intro = _DIALECT_GREETINGS.get(d, _DIALECT_GREETINGS["msa"])
+    shown = pack.verified_records[:MAX_SHOWN_RECORDS]
+    has_stays = any(rec.source_table in _STAY_TABLES for rec in shown)
+    intro = _DIALECT_GREETINGS.get(d, _DIALECT_GREETINGS["msa"])[1 if has_stays else 0]
     verdict = pack.crag_verdict
     intent = pack.query_frame.primary_intent
 
@@ -292,7 +377,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
 
     # CORRECT verdict: render verified records cleanly
     lines = [intro]
-    for rec in pack.verified_records[:4]:
+    beside_places = _advisories_beside_places(pack)
+    for rec in shown:
         name = (rec.name_en or rec.name_ar) if is_en else rec.name_ar
         gov = rec.governorate_label if is_en else rec.governorate_label_ar
         summary = (rec.summary_en or rec.summary_ar) if is_en else rec.summary_ar
@@ -305,4 +391,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         place = "" if rec.category == "word_meaning" else f" — {gov}"
         note = _before_you_go(rec, is_en=is_en)
         lines.append(f"• {name}{place}{badge}: {f'{note} ' if note else ''}{summary}")
+        if advisory := beside_places.pop(rec.governorate_id, None):
+            lines.append(advisory.en if is_en else advisory.ar)
+    if has_stays:
+        lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)

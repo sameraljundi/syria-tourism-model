@@ -140,6 +140,7 @@ def test_app_writes_answers_from_the_records_unless_the_model_is_switched_on(mon
     [
         ("شو في بتدمر؟", "مغلق بحسب آخر المعلومات"),  # the museum
         ("شو في بالسويداء؟", "مغلق بحسب آخر المعلومات"),  # a ranked place described by a museum record
+        ("جامع حلب الكبير", "متضرّر، تحقّق محلياً من إمكانية الزيارة"),  # its damage is on a record with another name
         ("بحيرة الفرات", "خطر فيضان أو تيارات قوية، ابتعد عن مجرى الماء"),
         ("بحيرة الفرات", "خطر مخلفات حرب، ابقَ على المسارات المستخدمة؛ اذهب مع مرافق محلي"),
     ],
@@ -180,6 +181,24 @@ def test_no_emergency_line_when_the_question_only_names_a_known_place(service: S
     out = service.reply(question, dialect="damascene")
     assert out["sources"]
     assert "110" not in out["reply"]
+
+
+@pytest.mark.parametrize(
+    ("question", "dialect"),
+    [
+        ("عندي حساسية من الفستق، شو باكل؟", "damascene"),
+        ("شو الحلويات المشهورة بحلب؟ عندي حساسية من الفستق", "damascene"),
+        ("I have a nut allergy, what can I eat in Damascus?", "en"),
+        ("مطاعم بدمشق بدون غلوتين", "damascene"),
+    ],
+)
+def test_a_food_allergy_gets_a_warning_and_no_dishes(
+    service: SyriaChatService, service_with_model: SyriaChatService, question: str, dialect: str
+) -> None:
+    for out in (service.reply(question, dialect=dialect), service_with_model.reply(question, dialect=dialect)):
+        assert out["reply"].startswith("⚠️ **Food allergy:**" if dialect == "en" else "⚠️ **حساسية الطعام:**")
+        assert "110" in out["reply"].split("\n")[0]
+        assert {"dishes", "multi_day_itineraries"}.isdisjoint(s["source_table"] for s in out["sources"])
 
 
 def test_reference_only_overview_has_no_restaurant_tips(service: SyriaChatService) -> None:

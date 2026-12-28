@@ -28,6 +28,7 @@ const I18N = {
     packFullAnswers: "دون إنترنت: أجوبة كاملة",
     packNamesOnly: "دون إنترنت: بحث بالأسماء فقط",
     engineStarting: "دون إنترنت: عم حضّر الجواب على جهازك، أول مرة بتاخد عدة ثواني…",
+    whichPlace: "أيّ محافظة تقصد؟",
     ratingGood: "جواب جيد",
     ratingBad: "جواب غلط أو ناقص",
     consentQuestion:
@@ -96,6 +97,7 @@ const I18N = {
     packFullAnswers: "Offline: full answers",
     packNamesOnly: "Offline: name search only",
     engineStarting: "Offline: preparing the answer on your device. The first one takes a few seconds…",
+    whichPlace: "Which governorate do you mean?",
     ratingGood: "Good answer",
     ratingBad: "Wrong or incomplete answer",
     consentQuestion:
@@ -276,9 +278,7 @@ function sourceGovernorate(source) {
    without it, only a place name on its own finds something. */
 async function answerOnPhone(message, dialect, safety) {
   try {
-    const result = await phoneEngine.reply(message, dialect, window._lastChatGov || null);
-    if (result.active_governorate) window._lastChatGov = result.active_governorate;
-    return result;
+    return await phoneEngine.reply(message, dialect, window._lastChatGov || null);
   } catch {
     return { reply: offlineChatAnswer(message, dialect, safety), sources: [] };
   }
@@ -325,25 +325,58 @@ function showSources(bubble, sources) {
   bubble.appendChild(srcWrap);
 }
 
-function appendChatBubble(role, text, sources = []) {
+/* Buttons for a name that exists in several governorates. A tap asks the same question again about that one. */
+function showSameNameChoices(bubble, choices, question) {
+  if (!choices || !choices.length) return;
+  const row = document.createElement("div");
+  row.className = "chat-choices";
+  const label = document.createElement("p");
+  label.id = `chat-choices-${document.querySelectorAll(".chat-choices").length}`;
+  label.textContent = I18N[currentLang].whichPlace;
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-labelledby", label.id);
+  row.appendChild(label);
+  choices.forEach((choice) => {
+    const name = currentLang === "ar" ? choice.name_ar : choice.name_en;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = name;
+    btn.addEventListener("click", () => {
+      window._lastChatGov = choice.id;
+      sendChatMessage(question, `${question} (${name})`);
+    });
+    row.appendChild(btn);
+  });
+  bubble.appendChild(row);
+}
+
+/* What comes below the text of an answer. `result` is what the server or the phone's own engine returned. */
+function finishAnswer(bubble, result, question, madeOn) {
+  if (result.active_governorate) window._lastChatGov = result.active_governorate;
+  showSources(bubble, result.sources);
+  showSameNameChoices(bubble, result.same_name_choices, question);
+  answerFeedback.attach(bubble, result, madeOn);
+  bubble.parentElement.scrollTop = bubble.parentElement.scrollHeight;
+}
+
+function appendChatBubble(role, text) {
   const box = document.getElementById("chatMessages");
   if (!box) return null;
   const div = document.createElement("div");
   div.className = `chat-bubble ${role}`;
   setBubbleText(div, text);
-  showSources(div, sources);
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
   return div;
 }
 
-async function sendChatMessage(overrideText = null) {
+async function sendChatMessage(overrideText = null, shownText = null) {
   const input = document.getElementById("chatInput");
   const message = (overrideText !== null ? overrideText : input.value).trim();
   const dialect = document.getElementById("chatDialect").value;
   if (!message) return;
   if (overrideText === null) input.value = "";
-  appendChatBubble("user", message);
+  appendChatBubble("user", shownText || message);
   const botBubble = appendChatBubble("bot", "...");
 
   // Emergencies are answered on the phone, before any network call
@@ -378,7 +411,6 @@ async function sendChatMessage(overrideText = null) {
         if (!line.startsWith("data:")) continue;
         const evt = JSON.parse(line.slice(5).trim());
         if (evt.type === "meta") {
-          if (evt.active_governorate) window._lastChatGov = evt.active_governorate;
           meta = evt;
           const badge = document.getElementById("chatModeBadge");
           if (badge) badge.textContent = evt.mode || "RAG Offline";
@@ -388,14 +420,12 @@ async function sendChatMessage(overrideText = null) {
         }
       }
     }
-    showSources(botBubble, meta.sources);
-    answerFeedback.attach(botBubble, { ...meta, reply: fullText }, "server");
+    finishAnswer(botBubble, { ...meta, reply: fullText }, message, "server");
   } catch {
     if (!phoneEngine.started) setBubbleText(botBubble, I18N[currentLang].engineStarting);
     const result = await answerOnPhone(message, dialect, safety);
     setBubbleText(botBubble, result.reply);
-    showSources(botBubble, result.sources);
-    answerFeedback.attach(botBubble, result, "phone");
+    finishAnswer(botBubble, result, message, "phone");
   }
 }
 
@@ -417,11 +447,11 @@ async function sendVoiceTranscript(transcript) {
       body: JSON.stringify({
         text: transcript,
         dialect,
-        synthesize_audio: true
+        synthesize_audio: true,
+        context_governorate: window._lastChatGov || null
       })
     });
-    const bubble = appendChatBubble("bot", res.reply || "", res.sources || []);
-    answerFeedback.attach(bubble, res, "server");
+    finishAnswer(appendChatBubble("bot", res.reply || ""), res, transcript, "server");
     if (res.audio_reply_url) {
       const wrap = document.getElementById("chatAudioWrap");
       const player = document.getElementById("chatAudioPlayer");
@@ -432,7 +462,7 @@ async function sendVoiceTranscript(transcript) {
     }
   } catch {
     const result = await answerOnPhone(transcript, dialect, safety);
-    answerFeedback.attach(appendChatBubble("bot", result.reply, result.sources), result, "phone");
+    finishAnswer(appendChatBubble("bot", result.reply), result, transcript, "phone");
   }
 }
 
@@ -525,11 +555,12 @@ async function toggleVoiceRecording() {
               audio_ext: ".webm",
               dialect,
               synthesize_audio: true,
-              live_asr: true
+              live_asr: true,
+              context_governorate: window._lastChatGov || null
             })
           });
           if (res.transcript) appendChatBubble("user", `🎤 ${res.transcript}`);
-          appendChatBubble("bot", res.reply || "", res.sources || []);
+          finishAnswer(appendChatBubble("bot", res.reply || ""), res, res.transcript, "server");
           if (res.audio_reply_url) {
             const wrap = document.getElementById("chatAudioWrap");
             const player = document.getElementById("chatAudioPlayer");
@@ -583,6 +614,10 @@ async function loadOfflineMap() {
 }
 
 async function loadPackInfo() {
+  if (await phoneEngine.isDownloaded().catch(() => false)) {
+    document.getElementById("packStatus").textContent = I18N[currentLang].packFullAnswers;
+    return;
+  }
   try {
     const manifest = await fetchJSON("/api/pack/manifest");
     const kb = Math.round((manifest.compressed_bytes || 0) / 1024);

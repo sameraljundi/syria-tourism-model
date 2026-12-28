@@ -1,5 +1,5 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-11-shell";
-const API_CACHE = "syria-tourism-pwa-v2-11-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-12-shell";
+const API_CACHE = "syria-tourism-pwa-v2-12-api";
 const PYTHON_CACHE = "syria-tourism-python"; // Filled by phone_engine.js; kept across app updates
 
 const APP_SHELL = [
@@ -93,7 +93,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => fromCache(request))
+        .catch(async () => (await fromCache(request)) || Response.error())
     );
     return;
   }

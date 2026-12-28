@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from functools import partial
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
@@ -18,6 +19,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
 from core.retrieval.lexicon import (
+    IMPORTED_TRUST_TIERS,
     VERIFIED_TRUST_TIER,
     explain_word,
     find_name,
@@ -25,6 +27,7 @@ from core.retrieval.lexicon import (
     match_verified_places,
     record_names,
 )
+from core.retrieval.names import NameMatch, carries_name, find_named_records, find_shared_word, name_key
 from core.retrieval.visit_facts import add_visit_facts
 from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
@@ -84,8 +87,6 @@ _RANKING_LISTS_BY_FOOD: Dict[str, tuple[str, ...]] = {
 _WHOLE_GOVERNORATE_NAMES: Dict[str, str] = {ar: gid for gid, (ar, _) in GOVERNORATE_NAMES.items()} | {"الشام": "damascus"}
 _GOVERNORATE_NAME_KEYS = {normalize_arabic(name, unify_teh_marbuta=True) for name in _WHOLE_GOVERNORATE_NAMES}
 _NO_NAME_MATCH = (0, 0, 0, 0)
-# Bulk imports: short entries that say nothing about UNESCO status or war damage
-_IMPORTED_TRUST_TIERS = frozenset({"SOURCE_SYRIAN_ZONE", "SOURCE_PLEIADES"})
 # Questions about a place itself; the others ask for food, a room, a bus or a contact near it
 _ABOUT_A_PLACE_INTENTS = frozenset({
     "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
@@ -120,12 +121,13 @@ class RetrievedCandidate(BaseModel):
     safety_advisory: str = Field(default="", description="Dangers of a walk or activity, in English as recorded.")
     site_advisory: str = Field(default="", description="Dangers of an archaeological site, in English as recorded.")
     described_by: tuple[str, str] = Field(default=("", ""), description="Table and slug of the record a ranked place takes its text from.")
+    passes_through: List[str] = Field(default_factory=list, description="Governorates that a trip or a road between cities visits.")
     named_in_question: bool = Field(default=False, description="The question calls this verified record by one of its names.")
     extra: Dict[str, Any] = Field(default_factory=dict)
 
     @property
     def is_imported(self) -> bool:
-        return self.trust_tier in _IMPORTED_TRUST_TIERS
+        return self.trust_tier in IMPORTED_TRUST_TIERS
 
     @property
     def other_names(self) -> List[str]:
@@ -181,6 +183,29 @@ def _safe_fts_terms(query_text: str) -> List[str]:
     return terms[:18]
 
 
+def _catalog_candidate(row: Dict[str, Any], frame: QueryFrame, *, score: float) -> RetrievedCandidate:
+    """A row of `catalog_index`, joined with `places` for `aliases_ar` and `trust_tier`."""
+    text = f"{row['name_ar'] or ''} {row['name_en'] or ''} {row['aliases_ar'] or ''} {row['summary_ar'] or ''}"
+    return RetrievedCandidate(
+        source_table=str(row["source_table"]),
+        slug=str(row["slug"] or ""),
+        name_ar=str(row["name_ar"] or ""),
+        name_en=str(row["name_en"] or ""),
+        governorate_id=str(row["governorate_id"] or ""),
+        category=str(row["category"] or ""),
+        summary_ar=str(row["summary_ar"] or ""),
+        summary_en=str(row["summary_en"] or ""),
+        lat=row["lat"],
+        lon=row["lon"],
+        unesco_status=str(row["unesco_status"] or "none"),
+        unesco_year=row["unesco_year"],
+        score=round(score, 3),
+        matched_subject_tokens=match_tokens(text, frame.subject_tokens),
+        aliases_ar=str(row["aliases_ar"] or ""),
+        trust_tier=str(row["trust_tier"] or ""),
+    )
+
+
 def _search_catalog_fts(
     conn: sqlite3.Connection,
     query_text: str,
@@ -228,7 +253,6 @@ def _search_catalog_fts(
     out: List[RetrievedCandidate] = []
     for r in rows:
         names = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('aliases_ar') or ''}"
-        matched = match_tokens(f"{names} {r.get('summary_ar','')}", frame.subject_tokens)
         score = float(r.get("bm25_score") or 0.0)
         # Domain-aware tie-breaker & priority boost (e.g. قهوه النوفره -> evening_zones #1!)
         if r.get("domain_group") in preferred_domains:
@@ -241,26 +265,7 @@ def _search_catalog_fts(
         # Keep governorate_hubs below specific landmarks when subject tokens exist
         if r.get("category") == "governorate_hub" and frame.subject_tokens:
             score -= 6.0
-        out.append(
-            RetrievedCandidate(
-                source_table=str(r.get("source_table") or "catalog_index"),
-                slug=str(r.get("slug") or ""),
-                name_ar=str(r.get("name_ar") or ""),
-                name_en=str(r.get("name_en") or ""),
-                governorate_id=str(r.get("governorate_id") or ""),
-                category=str(r.get("category") or ""),
-                summary_ar=str(r.get("summary_ar") or ""),
-                summary_en=str(r.get("summary_en") or ""),
-                lat=r.get("lat"),
-                lon=r.get("lon"),
-                unesco_status=str(r.get("unesco_status") or "none"),
-                unesco_year=r.get("unesco_year"),
-                score=round(score, 3),
-                matched_subject_tokens=matched,
-                aliases_ar=str(r.get("aliases_ar") or ""),
-                trust_tier=str(r.get("trust_tier") or ""),
-            )
-        )
+        out.append(_catalog_candidate(r, frame, score=score))
     out.sort(key=_relevance_order(frame, question or query_text))
     return out[:limit]
 
@@ -809,13 +814,13 @@ def _description_for(name_ar: str, records: List[Dict[str, Any]]) -> Dict[str, A
     choices = []
     for order, rec in enumerate(records):
         words = normalize_arabic(str(rec["name_ar"]), unify_teh_marbuta=True).split()
-        if not set(wanted) <= set(words):
+        if not set(wanted) <= set(words) and not carries_name(str(rec["name_ar"]), name_key(name_ar)):
             continue
         tier = rec["trust_tier"]
         same_name = tier == VERIFIED_TRUST_TIER and any(
             own and list(key) == wanted for key, own in record_names(str(rec["name_ar"]), str(rec["aliases_ar"] or "").split("|"))
         )
-        choices.append((not same_name, tier in _IMPORTED_TRUST_TIERS, len(words), order))
+        choices.append((not same_name, tier in IMPORTED_TRUST_TIERS, len(words), order))
     return records[min(choices)[3]] if choices else {}
 
 
@@ -1085,6 +1090,118 @@ def _relevance_order(frame: QueryFrame, query_text: str):
     return key
 
 
+def _find_name(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> Optional[NameMatch]:
+    """The record name in the question. Emergencies, complaints and questions about a word are not about a place."""
+    if frame.entity_resolution_type == "ACTION_OR_SAFETY" or explain_word(conn, turn.clean_text) is not None:
+        return None
+    find = partial(
+        find_named_records, conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.subject_tokens
+    )
+    stays = frame.primary_intent in ("stays", "medical_wellness")
+    match = find(stays=stays)
+    if match is None or not match.is_whole_question:
+        # A hotel whose name does not sound like one, or the reverse ("Big 5")
+        other = find(stays=not stays)
+        if other and other.is_whole_question and other.is_exact:
+            return other
+        middle = find(stays=stays, inner=True) if frame.subject_tokens else None
+        if middle and middle.is_whole_question:
+            return middle
+    shared = find_shared_word(conn, turn.clean_text, frame.subject_tokens)
+    # "سوق الشهبا" is a market in Aleppo, "سوق شهبا" one in the town of Shahba
+    if shared and (match is None or match.covered_words == 1 or match.spells_differently(shared.words[0])):
+        return shared
+    return match
+
+
+def _settle_governorate(frame: QueryFrame, match: NameMatch) -> List[str]:
+    """Set the governorate the question means, and give the governorates of the name to answer with.
+
+    The rest of the question decides, then the conversation. If both are silent, every governorate with that name counts.
+    `frame.same_name_governorates` lists them all, so that the answer never picks one silently.
+    """
+    known = match.governorates
+    if match.named_governorates:
+        chosen = [g for g in match.named_governorates if g in known]
+        if chosen:
+            # Drops a governorate that only the name suggested: "قصر العظم بحماة" is not about Damascus
+            frame.governorate_ids = list(match.named_governorates)
+        return [g for g in chosen if g in match.records]
+    suggested = [g for g in known if g in frame.governorate_ids]
+    if len(match.words) == 1 and not match.is_whole_question and not (suggested and len(known) > 1):
+        return []  # "أكلات حلبية" is about food from Aleppo, not about the site Halabiye
+    if frame.context_governorate in known:
+        chosen = [frame.context_governorate]
+    elif match.covered_words == 1:
+        chosen = [g for g in match.likeliest if g in suggested] or [g for g in match.likeliest if g in match.records]
+    elif match.is_exact or not frame.governorate_ids:
+        chosen = known
+    else:
+        # A part of the name can suggest another place: "شاطئ الحميدية" is not the souq in Damascus
+        chosen = suggested or (known if match.is_whole_question else [])
+    about_a_place = match.is_whole_question or frame.primary_intent in _ABOUT_A_PLACE_INTENTS
+    if len(chosen) > 1 and not about_a_place:
+        # Food, a room or a bus near the place: one city, and the answer says that there are others
+        chosen = [g for g in chosen if g in suggested] or chosen[:1]
+    if chosen:
+        frame.governorate_ids = list(chosen)
+        frame.same_name_governorates = known if len(known) > 1 else []
+    return [g for g in chosen if g in match.records] if about_a_place else []
+
+
+def _named_record(conn: sqlite3.Connection, match: NameMatch, governorate: str, frame: QueryFrame) -> RetrievedCandidate:
+    record = match.records[governorate]
+    row = conn.execute(
+        "SELECT c.*, p.aliases_ar, p.trust_tier FROM catalog_index c "
+        "LEFT JOIN places p ON c.source_table = 'places' AND p.slug = c.slug WHERE c.source_table = ? AND c.slug = ?;",
+        (record.table, record.slug),
+    ).fetchone()
+    candidate = _catalog_candidate(dict(row), frame, score=30.0)
+    candidate.named_in_question = True
+    return candidate
+
+
+def _retrieve_by_name_and_intent(
+    turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path, limit: int
+) -> List[RetrievedCandidate]:
+    """The records that the question calls by name, one for each governorate it may mean, then what the intent finds."""
+    if not db_path.exists() or frame.primary_intent == "out_of_scope":
+        return []
+    with SyriaOfflineSearchDB(db_path) as db:
+        conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        match = _find_name(conn, turn, frame)
+        chosen = _settle_governorate(frame, match) if match else []
+        named = [_named_record(conn, match, g, frame) for g in chosen]
+        if len(named) > 1:
+            return _attach_crowd_hints(conn, named[:limit])
+    candidates = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
+    if not named:
+        return candidates
+    has_name = [
+        carries_name(c.name_ar, match.words) or carries_name(c.name_en, match.words)
+        or (c.named_in_question and _name_in(c, [turn.clean_text])[0] >= len(match.words))
+        for c in candidates
+    ]
+    if any(has_name) and (len(match.governorates) == 1 or not match.is_whole_question):
+        return candidates
+    if match.covered_words > 1:
+        # Many places have a record in several tables. The best one answers, the others would repeat it
+        same_place = {(name_key(n.name_ar), n.governorate_id) for n in named}
+        candidates = [c for c in candidates if (name_key(c.name_ar), c.governorate_id) not in same_place]
+    else:
+        # The other records with this word can be about its namesake: a trip to Shahba after a question about Aleppo
+        candidates = [c for c in candidates if c.governorate_id == named[0].governorate_id and c.slug != named[0].slug]
+    candidates.sort(key=lambda c: not (carries_name(c.name_ar, match.words) or carries_name(c.name_en, match.words)))
+    if match.is_whole_question and match.is_exact:
+        # The message is the name of this record, whatever topic its words suggest ("معبر كسب", "Big 5")
+        frame.entity_resolution_type = "NAMED_ENTITY"
+        frame.named_entity_candidate = " ".join(match.words)
+        frame.needs_clarification = False
+        if frame.primary_intent == "medical_wellness" and named[0].source_table == "stays_v2":
+            frame.primary_intent = "stays"  # A hotel with "Spa" in its name
+    return [*named, *candidates]
+
+
 def retrieve_for_frame(
     turn: NormalizedTurn,
     frame: QueryFrame,
@@ -1093,7 +1210,7 @@ def retrieve_for_frame(
     limit: int = 6,
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
-    candidates = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
+    candidates = _retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit)
     add_visit_facts(candidates, db_path)
     for cand in candidates:
         cand.governorate_label = governorate_name(cand.governorate_id, is_en=True)

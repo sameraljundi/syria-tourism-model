@@ -27,6 +27,9 @@ QUESTIONS = [
     ("What should I see in Aleppo in one day?", "en", None),
     ("أبي عم يوجعو صدرو ومو قادر يتنفس", "damascene", None),
     ("برج إيفل بباريس", "msa", None),
+    ("قصر العظم", "damascene", None),
+    ("Shahba", "en", "as_suwayda"),
+    ("عندي حساسية من الفستق، شو باكل؟", "damascene", None),
 ]
 
 

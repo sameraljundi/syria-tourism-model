@@ -43,6 +43,10 @@ export class PhoneEngine {
     return true;
   }
 
+  async isDownloaded() {
+    return Boolean((await this.idbGet("binary_packs", "phone_engine")) && (await this.idbGet("binary_packs", "syria_sqlite")));
+  }
+
   /* Start Python. Takes a few seconds the first time; later calls return at once. */
   start() {
     if (!this.starting) {
