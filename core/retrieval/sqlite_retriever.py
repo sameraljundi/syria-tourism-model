@@ -17,7 +17,9 @@ from pydantic import BaseModel, Field
 
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
+from core.nlu.lexicons import TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import QueryFrame
+from core.retrieval.history import PlaceHistory
 from core.retrieval.lexicon import (
     IMPORTED_TRUST_TIERS,
     VERIFIED_TRUST_TIER,
@@ -26,8 +28,18 @@ from core.retrieval.lexicon import (
     match_place_and_dish_names,
     match_verified_places,
     record_names,
+    split_words,
+    unjoined_forms,
 )
 from core.retrieval.names import NameMatch, carries_name, find_named_records, find_shared_word, name_key
+from core.retrieval.roads import (
+    RoadAnswer,
+    border_terminals,
+    departure_terminals,
+    find_road_question,
+    find_way,
+    roads_to,
+)
 from core.retrieval.visit_facts import add_visit_facts
 from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
@@ -122,6 +134,7 @@ class RetrievedCandidate(BaseModel):
     site_advisory: str = Field(default="", description="Dangers of an archaeological site, in English as recorded.")
     described_by: tuple[str, str] = Field(default=("", ""), description="Table and slug of the record a ranked place takes its text from.")
     passes_through: List[str] = Field(default_factory=list, description="Governorates that a trip or a road between cities visits.")
+    history: Optional[PlaceHistory] = Field(default=None, description="Dated events, for landmarks that have them.")
     named_in_question: bool = Field(default=False, description="The question calls this verified record by one of its names.")
     extra: Dict[str, Any] = Field(default_factory=dict)
 
@@ -971,19 +984,36 @@ def _explain_word_candidates(conn: sqlite3.Connection, turn: NormalizedTurn) -> 
     ]
 
 
+def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
+    """Read the governorate from the dictionary, which knows more spellings than the router ("Swaida", "بديرالزور")."""
+    for match in match_place_and_dish_names(conn, turn.clean_text):
+        if (named := _WHOLE_GOVERNORATE_NAMES.get(match.canonical_ar)) is None:
+            continue
+        # In "ريف الشام", the word "الشام" is not Damascus
+        inside = {TOKEN_GOVERNORATE_ALIASES.get(w) for w in match.matched_words} - {named}
+        # `hard_constraints` has what the question says, without the governorate that the conversation was about before
+        said = [g for g in frame.hard_constraints.get("governorate_ids", []) if g not in inside]
+        frame.hard_constraints["governorate_ids"] = frame.governorate_ids = said or [named]
+        if said:
+            continue
+        frame.missing_required_slots = [s for s in frame.missing_required_slots if s != "city_or_governorate"]
+        frame.needs_clarification = bool(frame.missing_required_slots)
+        frame.subject_tokens = [t for t in frame.subject_tokens if not set(match.matched_words) & set(unjoined_forms(t))]
+        _, *name = split_words(frame.named_entity_candidate or "") or [""]
+        if name and all(set(match.matched_words) & set(unjoined_forms(w)) for w in name):
+            frame.named_entity_candidate = None  # "فندق بسويدا" is any hotel there, not one called "بسويدا"
+            frame.entity_resolution_type = "CATEGORY_QUERY"
+        if frame.primary_intent == "general_syria" and not frame.subject_tokens:
+            frame.entity_resolution_type = "LOCATION_OVERVIEW"
+            frame.topic_recognised = True
+
+
 def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
     """Add the canonical names behind spelling variants to the frame, so search and the evidence gate use them."""
     known = {normalize_arabic(t, unify_teh_marbuta=True) for t in frame.subject_tokens}
     for match in match_place_and_dish_names(conn, turn.clean_text):
         if match.canonical_ar in _WHOLE_GOVERNORATE_NAMES:
-            # A governorate is a filter, not the name of the place to look for
-            if not frame.governorate_ids:
-                frame.governorate_ids = [_WHOLE_GOVERNORATE_NAMES[match.canonical_ar]]
-                frame.subject_tokens = [t for t in frame.subject_tokens if t not in match.matched_words]
-                if frame.primary_intent == "general_syria" and not frame.subject_tokens:
-                    frame.entity_resolution_type = "LOCATION_OVERVIEW"
-                    frame.topic_recognised = True
-            continue
+            continue  # A governorate is a filter, not the name of the place to look for
         frame.canonical_names.append(match.canonical_ar)
         if not frame.subject_tokens:
             continue
@@ -1001,6 +1031,10 @@ def _retrieve_named_places(conn: sqlite3.Connection, turn: NormalizedTurn, frame
     slugs: List[str] = []
     for text in (turn.clean_text, *frame.canonical_names):
         slugs.extend(s for s in match_verified_places(conn, text) if s not in slugs)
+    return _place_candidates(conn, slugs, frame)
+
+
+def _place_candidates(conn: sqlite3.Connection, slugs: List[str], frame: QueryFrame) -> List[RetrievedCandidate]:
     out: List[RetrievedCandidate] = []
     for slug in slugs[:4]:
         r = dict(conn.execute("SELECT * FROM places WHERE slug = ?;", (slug,)).fetchone())
@@ -1161,6 +1195,92 @@ def _named_record(conn: sqlite3.Connection, match: NameMatch, governorate: str, 
     return candidate
 
 
+# A question about food, a room or a plan stays one, also when it says where the trip begins and ends
+_NOT_ABOUT_A_ROAD = (
+    "dining_discovery", "specialty_coffee", "evening_culture", "stays", "trip_planning", "cultural_music_events",
+    "medical_wellness", "complaints_audit", "official_contacts", "out_of_scope",
+)
+
+
+def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """The recorded road between the two places of the question, and the bus stations where it begins."""
+    if frame.primary_intent in _NOT_ABOUT_A_ROAD or frame.entity_resolution_type == "ACTION_OR_SAFETY":
+        return []
+    question = find_road_question(conn, turn.clean_text)
+    if question is None:
+        return []
+    if question.abroad:
+        kind = "abroad"
+        guide = conn.execute("SELECT * FROM transit_and_crossings WHERE category = 'border_crossings';").fetchall()
+        found = [_station_candidate(conn, t["slug"]) for t in border_terminals(conn, question.abroad)]
+        found += [
+            RetrievedCandidate(
+                source_table="transit_and_crossings", slug=r["slug"], name_ar=r["name_ar"], name_en=r["name_en"],
+                governorate_id="nationwide", category=r["category"], summary_ar=r["details_ar"], summary_en=r["details_en"], score=9.0,
+            )
+            for r in guide
+        ]
+        asked = [p.governorate_id for p in (question.start, question.end) if p]
+    elif question.start and (way := find_way(conn, question.start, question.end)):
+        kind = "between"
+        found = [_road_candidate(way), *(_station_candidate(conn, t["slug"]) for t in departure_terminals(conn, way))]
+        asked = way.governorates
+    else:
+        kind = "unrecorded" if question.start or question.names_a_start else "to"
+        found = [_road_candidate(way) for way in roads_to(conn, question.end)]
+        asked = [p.governorate_id for p in (question.start, question.end) if p]
+    if not found:
+        return []
+    if question.end:
+        # Its closure, damage and dangers belong on the answer about the way there
+        found[1:1] = _place_candidates(conn, match_verified_places(conn, question.end.name_ar)[:1], frame)
+    frame.road = kind
+    frame.primary_intent = "intercity_transit"
+    frame.entity_resolution_type = "ROUTE_OR_PLAN"
+    frame.governorate_ids = list(dict.fromkeys(asked))
+    frame.neighborhoods = []
+    frame.named_entity_candidate = None
+    frame.missing_required_slots = []
+    frame.needs_clarification = False
+    frame.topic_recognised = True
+    frame.route_reason = f"road:{kind}"
+    return found
+
+
+def _road_candidate(way: RoadAnswer) -> RetrievedCandidate:
+    return RetrievedCandidate(
+        source_table="inter_city_corridors",
+        slug=way.roads[0].slug,
+        name_ar=way.name(is_en=False),
+        name_en=way.name(is_en=True),
+        governorate_id="nationwide",
+        category="road",
+        summary_ar=way.text(is_en=False),
+        summary_en=way.text(is_en=True),
+        score=20.0,
+        passes_through=way.governorates,
+        # The stations are those of the first corridor, which can end before the place that was asked for
+        extra={"first_leg_ar": f"إلى {way.stops[1].name_ar}", "first_leg_en": f"to {way.stops[1].name_en}"},
+    )
+
+
+def _station_candidate(conn: sqlite3.Connection, slug: str) -> RetrievedCandidate:
+    row = dict(conn.execute("SELECT * FROM pullman_terminals WHERE slug = ?;", (slug,)).fetchone())
+    return RetrievedCandidate(
+        source_table="pullman_terminals",
+        slug=slug,
+        name_ar=str(row["name_ar"]),
+        name_en=str(row["name_en"]),
+        governorate_id=str(row["governorate_id"]),
+        category=str(row["terminal_type"]),
+        summary_ar=str(row["contextual_header_ar"] or ""),
+        summary_en=str(row["contextual_header_en"] or ""),
+        lat=row["lat"],
+        lon=row["lon"],
+        score=10.0,
+    )
+
+
 def _retrieve_by_name_and_intent(
     turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path, limit: int
 ) -> List[RetrievedCandidate]:
@@ -1169,6 +1289,8 @@ def _retrieve_by_name_and_intent(
         return []
     with SyriaOfflineSearchDB(db_path) as db:
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        if road := _retrieve_road(conn, turn, frame):
+            return road
         match = _find_name(conn, turn, frame)
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
@@ -1241,13 +1363,16 @@ def _retrieve_by_intent(
         return []
 
     intent = frame.primary_intent
-    if intent == "out_of_scope" or frame.needs_clarification:
+    if intent == "out_of_scope":
         return []
 
     candidates: List[RetrievedCandidate] = []
     with SyriaOfflineSearchDB(path) as db:
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
 
+        _apply_governorate_spellings(conn, turn, frame)
+        if frame.needs_clarification:
+            return []
         if intent in ("complaints_audit", "official_contacts"):
             return _retrieve_contacts(db, turn, frame, limit=limit)
 
@@ -1256,6 +1381,7 @@ def _retrieve_by_intent(
             return explained
         _apply_dictionary_names(conn, turn, frame)
         named = _retrieve_named_places(conn, turn, frame) if intent in _ABOUT_A_PLACE_INTENTS else []
+        search_text = turn.clean_text
 
         if (
             frame.entity_resolution_type == "LOCATION_OVERVIEW"
@@ -1267,6 +1393,8 @@ def _retrieve_by_intent(
             overview = _retrieve_governorate_overview(conn, frame.governorate_ids[0], limit=limit)
             if overview:
                 return overview
+            # Every spelling of the governorate finds the same records
+            search_text = GOVERNORATE_NAMES[frame.governorate_ids[0]][0]
 
         # Cross-table NAMED_ENTITY resolution via unified catalog_fts (all 20 curated tables!)
         if frame.entity_resolution_type == "NAMED_ENTITY" and frame.named_entity_candidate:
@@ -1372,16 +1500,19 @@ def _retrieve_by_intent(
                 except sqlite3.OperationalError:
                     pass
             try:
-                rows = [dict(r) for r in conn.execute("SELECT * FROM inter_city_corridors LIMIT 64;").fetchall()]
-                for c in rows:
-                    blob = f"{c.get('origin','')} {c.get('destination','')} {c.get('contextual_header_ar','')}"
-                    if not frame.governorate_ids or any(g.replace("_", " ") in blob.lower() or g in blob.lower() for g in frame.governorate_ids):
+                rows = conn.execute(
+                    "SELECT c.*, a.name_ar AS origin_ar, b.name_ar AS destination_ar, a.governorate_id AS origin_gov, "
+                    "b.governorate_id AS destination_gov FROM inter_city_corridors c "
+                    "JOIN corridor_places a ON a.name = c.origin JOIN corridor_places b ON b.name = c.destination ORDER BY c.id;"
+                ).fetchall()
+                for c in map(dict, rows):
+                    if not frame.governorate_ids or {c["origin_gov"], c["destination_gov"]} & set(frame.governorate_ids):
                         corridors.append(
                             RetrievedCandidate(
                                 source_table="inter_city_corridors",
                                 slug=str(c.get("slug", "")),
-                                name_ar=f"{c.get('origin','')} ↔ {c.get('destination','')}",
-                                name_en=f"{c.get('origin','')} <-> {c.get('destination','')}",
+                                name_ar=f"{c['origin_ar']} ↔ {c['destination_ar']}",
+                                name_en=f"{c['origin']} <-> {c['destination']}",
                                 governorate_id="nationwide",
                                 category="inter_city_corridor",
                                 summary_ar=str(c.get("contextual_header_ar") or c.get("route_note") or ""),
@@ -1433,7 +1564,7 @@ def _retrieve_by_intent(
             candidates.extend(_retrieve_dishes(conn, frame, limit=2))
             # 3. Strictly food/sweet/coffee places ONLY (never stadiums/palaces/viewpoints!)
             gov_filter = frame.governorate_ids[0] if len(frame.governorate_ids) == 1 else None
-            place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=15)
+            place_hits = db.search_places(search_text, governorate=gov_filter, limit=15)
             for p in place_hits:
                 cat = str(p.get("category", "")).lower()
                 if not any(m in cat for m in _FOOD_CATEGORY_MARKERS) or cat in _NON_DINING_CATEGORIES:
@@ -1514,7 +1645,7 @@ def _retrieve_by_intent(
 
         # Default: heritage / religious / general places with hard governorate constraint when unambiguous
         gov_filter = frame.governorate_ids[0] if len(frame.governorate_ids) == 1 else None
-        place_hits = db.search_places(turn.clean_text, governorate=gov_filter, limit=max(limit, 12))
+        place_hits = db.search_places(search_text, governorate=gov_filter, limit=max(limit, 12))
         for p in place_hits:
             blob = f"{p.get('name_ar','')} {p.get('name_en','')} {p.get('aliases_ar','')} {p.get('summary_ar','')}"
             matched = match_tokens(blob, frame.subject_tokens)
@@ -1646,7 +1777,7 @@ def _retrieve_by_intent(
         candidates.sort(key=_relevance_order(frame, turn.clean_text))
         # Merge cross-table catalog_fts hits so any entity in any of the 20 curated tables is discoverable!
         existing_keys = {(c.source_table, c.slug) for c in candidates}
-        for fc in _search_catalog_fts(conn, turn.clean_text, frame, limit=limit):
+        for fc in _search_catalog_fts(conn, search_text, frame, limit=limit):
             if (fc.source_table, fc.slug) not in existing_keys:
                 candidates.append(fc)
                 existing_keys.add((fc.source_table, fc.slug))

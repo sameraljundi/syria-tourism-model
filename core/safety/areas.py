@@ -34,6 +34,10 @@ EMERGENCY_NUMBERS = AreaAdvisory(
     ar="وإذا كانت الحالة طارئة: **الإسعاف 110**، **الشرطة 112**، **الإطفاء 113**.",
     en="If this is an emergency: **Ambulance 110**, **Police 112**, **Fire 113**.",
 )
+# Opens the answer when the message asks nothing and says what happened to somebody
+EMERGENCY_NUMBERS_FIRST = EMERGENCY_NUMBERS.model_copy(
+    update={"position": "before", "ar": EMERGENCY_NUMBERS.ar.replace("وإذا", "إذا", 1)}
+)
 
 
 # Opens any answer to a traveler who mentions a food allergy. The guide has no reliable list of ingredients.

@@ -31010,6 +31010,9 @@ entries:
   - اللاذقيه
   - اللادقية
   arabizi_variants:
+  - ladhiqiyah
+  - al ladhiqiyah
+  - ladhikiya
   - latakia
   - lad2iyeh
   - lad2ieh
@@ -31152,6 +31155,11 @@ entries:
   - السويدا
   - السويداء
   arabizi_variants:
+  - swaida
+  - swayda
+  - suweida
+  - suwaida
+  - soueida
   - sweida
   - suwayda
   - sweda
@@ -31188,6 +31196,9 @@ entries:
   - القنيطره
   - القنيطرة
   arabizi_variants:
+  - qunaitra
+  - qunaytirah
+  - kunaitra
   - quneitra
   - 2uneitra
   - qunaytra
@@ -31220,9 +31231,17 @@ entries:
   - دير الزور
   - الدير
   stt_variants_ar:
+  - ديرالزور
   - دير الزور
   - الدير
   arabizi_variants:
+  - deir ezzor
+  - deir ezzour
+  - deirezzor
+  - deir alzor
+  - deir al zour
+  - deir ez zour
+  - der zor
   - deir el zor
   - deir ez zor
   - der el zor
@@ -31258,6 +31277,10 @@ entries:
   - الرقه
   - الرقة
   arabizi_variants:
+  - raqqah
+  - ar raqqah
+  - raqa
+  - rakka
   - raqqa
   - ra2a
   - el raqqa
@@ -31293,6 +31316,13 @@ entries:
   - الحسكه
   - الحسكة
   arabizi_variants:
+  - hassakeh
+  - hassakah
+  - hassaka
+  - hasakeh
+  - hasaka
+  - hassake
+  - al hassakeh
   - hasakah
   - 7asakeh
   - el 7asakeh
@@ -31326,9 +31356,14 @@ entries:
   - ريف دمشق
   - الريف
   stt_variants_ar:
+  - ريف العاصمة
   - ريف دمشق
   - ريف الشام
   arabizi_variants:
+  - rural damascus
+  - damascus countryside
+  - countryside of damascus
+  - damascus suburbs
   - rif dimashq
   - reef dimashq
   - rif el sham

@@ -31,7 +31,7 @@ from search_geo.arabic_normalizer import normalize_arabic, strip_proclitic_token
 
 Key = Tuple[str, ...]
 
-_SIGHT_TABLES = ("places", "archaeological_sites", "museums", "faith_sites", "souqs_and_khans", "historic_hammams")
+SIGHT_TABLES = ("places", "archaeological_sites", "museums", "faith_sites", "souqs_and_khans", "historic_hammams")
 _STAY_TABLES = ("stays_v2", "stays_guide")
 _OTHER_TABLES = (
     "activities", "nature_trails", "cultural_events", "evening_zones", "culinary_districts", "artisan_crafts",
@@ -59,7 +59,7 @@ class NamedRecord(NamedTuple):
     @property
     def rank(self) -> Tuple[bool, bool, bool, bool]:
         """Lower is the better record to show for the name."""
-        return (self.is_imported, not self.is_exact, not self.is_verified, self.table not in _SIGHT_TABLES)
+        return (self.is_imported, not self.is_exact, not self.is_verified, self.table not in SIGHT_TABLES)
 
 
 class NameMatch(NamedTuple):
@@ -158,7 +158,7 @@ def _inner_parts(key: Key) -> Iterator[Key]:
 @lru_cache(maxsize=4)
 def _record_index(db_file: str, _mtime: float) -> Dict[Key, List[NamedRecord]]:
     index: Dict[Key, List[NamedRecord]] = {}
-    tables = (*_SIGHT_TABLES, *_STAY_TABLES, *_OTHER_TABLES)
+    tables = (*SIGHT_TABLES, *_STAY_TABLES, *_OTHER_TABLES)
     with sqlite3.connect(db_file) as conn:
         rows = conn.execute(
             "SELECT c.source_table, c.slug, c.governorate_id, c.name_ar, c.name_en, p.aliases_ar, p.trust_tier "
@@ -179,7 +179,7 @@ def _record_index(db_file: str, _mtime: float) -> Dict[Key, List[NamedRecord]]:
             is_stay = table in _STAY_TABLES or key[0] == "فندق"
             record = NamedRecord(table, slug, governorate, is_whole, verified, tier in IMPORTED_TRUST_TIERS, is_stay, name_words, names)
             index.setdefault(key, []).append(record)
-            if table in _SIGHT_TABLES and len(key) <= _MAX_NAME_WORDS:
+            if table in SIGHT_TABLES and len(key) <= _MAX_NAME_WORDS:
                 for part in set(_parts(key)):
                     index.setdefault(part, []).append(record._replace(is_exact=False))
     return index

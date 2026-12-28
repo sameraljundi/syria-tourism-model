@@ -109,7 +109,7 @@ def test_every_answer_says_that_a_place_is_closed_damaged_or_restricted(service:
 @pytest.mark.parametrize(
     ("question", "condition"),
     [
-        ("شو بشوف بحلب؟", "جامع حلب الكبير — حلب (يونسكو: مسجل رسمياً 1986): **متضرّر"),
+        ("شو بشوف بحلب؟", "جامع حلب الكبير — حلب (يونسكو: مسجل رسمياً 1986): **8 تشرين الأول 2026: أُعيد افتتاحه"),
         ("قلعة صلاح الدين الأيوبي", "متضرّر"),
         ("Tell Leilan", "الدخول مقيّد"),
         ("Monumental Arch of Palmyra", "Monumental Arch of Palmyra — حمص: **متضرّر"),  # the condition of the site around it
