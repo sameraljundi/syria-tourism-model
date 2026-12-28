@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Dict, List, Set, Tuple
 
 # 1. Canonical 14 governorate multi-word & single-token aliases (normalized Alef/Ya)
@@ -315,7 +316,8 @@ FOREIGN_OUT_OF_SCOPE: Set[str] = {
 
 # Persona trait cues detected implicitly from a single message
 PERSONA_CUES: Dict[str, Tuple[str, ...]] = {
-    "family_kids": ("عائلة", "عائلي", "عائلية", "عائلتي", "العيلة", "اطفال", "أطفال", "اولاد", "أولاد", "family", "kids", "children"),
+    "family_kids": ("عائلة", "عائلي", "عائلية", "عائلتي", "العيلة", "اطفال", "أطفال", "اولاد", "أولاد",
+                    "الولاد", "ولادي", "ولادنا", "family", "kids", "children"),
     "smoke_free_required": ("بدون ارجيلة", "بلا ارجيلة", "بدون تدخين", "بلا تدخين", "غير مدخنين", "smoke free", "smoke-free", "no shisha"),
     "accessible": ("كبار السن", "كرسي متحرك", "ذوي الاحتياجات", "مسنين", "accessible", "wheelchair", "senior"),
     "vegetarian_friendly": ("نباتي", "نباتية", "بدون لحم", "vegetarian", "vegan"),
@@ -354,13 +356,27 @@ GENERIC_SUBJECT_STOPWORDS: Set[str] = {
     "اربع", "عشر", "واحد", "واحدة", "شي", "مكان", "اماكن", "صاير", "موجود", "موجودة",
     "حي", "حارة", "حاره", "شارع", "منطقة", "منطقه", "تقع", "يقع", "بمحافظة", "محافظة", "مدينة", "ريف", "سوريا", "السورية", "بسوريا",
     "السوري", "سوري", "سورية", "روح", "اروح", "اطلع", "بتنصح", "تنصحني", "تخبرني",
+    "معالم", "سياحة", "سياحي", "سياحية", "زيارة",
     "معلومات", "معلومه", "معلومة", "نبذة", "نبذه", "تفاصيل", "اخبرني", "أخبرني", "حدثني", "احكيلي", "بتعرف", "تعرف", "بتعرفو",
     # Filler verbs, time words and adjectives that never name what the traveler is looking for
     "اعمل", "نعمل", "بقدر", "اقدر", "فيني", "فينا", "عندي", "عندنا", "معي", "معنا", "اذا", "لازم",
     "ازور", "بزور", "نزور", "شوف", "اشوف", "بشوف", "نشوف", "هلق", "اليوم", "بكرا", "بكره",
-    "نهار", "يوم", "يومين", "ايام", "نص", "حلو", "حلوة", "حلوه", "حلوين", "جميل", "جميلة", "جميله",
+    "نهار", "يوم", "يومين", "ايام", "نص", "ساعتين", "ساعات", "خلال", "اسبوع", "اسبوعين",
+    "تلاتة", "تلاته", "ثلاثة", "ثلاثه", "اربعة", "اربعه", "خمسة", "خمسه",
+    "حلو", "حلوة", "حلوه", "حلوين", "جميل", "جميلة", "جميله",
     "the", "is", "are", "in", "of", "to", "for", "and", "or", "a", "an", "best",
     "top", "good", "where", "what", "how", "find", "me", "give", "syria", "syrian",
     "i", "we", "my", "our", "should", "can", "could", "do", "does", "there", "see", "visit",
-    "go", "want", "tell", "show", "one", "two", "day", "days", "today", "now", "it", "at", "on", "with", "from",
+    "go", "want", "tell", "show", "one", "two", "three", "four", "five", "half",
+    "day", "days", "hour", "hours", "week", "weekend", "time", "first", "spend", "things", "thing", "something", "place", "places",
+    "attraction", "attractions", "sight", "sights", "sightseeing", "highlights", "worth", "seeing", "visiting", "going", "exploring",
+    "explore", "discover", "recommend", "recommended", "suggest", "suggestions", "must", "nice", "interesting", "beautiful", "famous",
+    "popular", "main", "most", "tourist", "tourists", "tourism", "traveler", "about", "know", "would", "like", "love", "have", "am",
+    "be", "you", "your", "us", "if", "any", "some", "this", "that", "im", "ill", "whats", "which", "why", "when", "will",
+    "today", "now", "it", "at", "on", "with", "from",
 }
+
+# What travelers say they want to do, in any person and tense: "بنروح", "منشوف", "بتنصحوني", "تزوروا". Never a subject.
+FILLER_VERB_RE = re.compile(
+    r"(?:ب?[انتي]?|من|عم[انتي]?)(?:روح|شوف|زور|عمل|قدر|نصح|قترح|كفي|عرف|قضي|تفرج)(?:و|وا|ي|ني|وني|ولي|لي|نا|ونا|ك|كن|كم|ه|ها)?"
+)

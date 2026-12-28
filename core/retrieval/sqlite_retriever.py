@@ -1210,7 +1210,17 @@ def retrieve_for_frame(
     limit: int = 6,
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
-    candidates = _retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit)
+    return _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
+
+
+def retrieve_top_places(governorate_id: str, *, db_path: Path | str = DEFAULT_DB_PATH, limit: int = 4) -> List[RetrievedCandidate]:
+    """The ranked places of one governorate, for a question about it that no record answers."""
+    with SyriaOfflineSearchDB(Path(db_path)) as db:
+        overview = _retrieve_governorate_overview(db._conn, governorate_id, limit=limit)  # noqa: SLF001
+    return _with_facts(overview, db_path)
+
+
+def _with_facts(candidates: List[RetrievedCandidate], db_path: Path | str) -> List[RetrievedCandidate]:
     add_visit_facts(candidates, db_path)
     for cand in candidates:
         cand.governorate_label = governorate_name(cand.governorate_id, is_en=True)

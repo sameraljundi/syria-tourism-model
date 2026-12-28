@@ -17,7 +17,7 @@ from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, ge
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
-from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame
+from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_top_places
 from core.safety import (
     EMERGENCY_NUMBERS,
     FOOD_ALLERGY,
@@ -55,6 +55,11 @@ _STAYS_NOT_CHECKED = (
 MAX_SHOWN_RECORDS = 4
 
 
+# A question or a wish: "شو", "وين", "حابب", "where", "tell me". "زوجي لونه غريب وأنا بحمص" is neither
+_ASKS_RE = re.compile(
+    r"[?؟]|(?<!\w)(?:شو|وين|لوين|كيف|كم|قديش|هل|ما|ماذا|بماذا|اي|بدي|بدنا|حابب|حابه|حابين|اريد|ارغب|عطيني|اعطني|احكيلي|خبرني|"
+    r"what|whats|where|which|how|is|are|can|could|should|tell|give|show|suggest|recommend|plan|best|top|things|places|visit|see|want)(?!\w)"
+)
 _ARABIC_LETTER_RE = re.compile(r"[\u0621-\u064a]")
 
 
@@ -73,6 +78,8 @@ class EvidencePack(BaseModel):
     district_note_ar: str = ""
     district_note_en: str = ""
     reason: str = ""
+    # True when nothing matches the question, and the records are the top places of the governorate it names
+    top_places_instead: bool = False
     # True when the reply must be the built-in text, because a model would only distort it
     fixed_text_only: bool = False
 
@@ -120,6 +127,26 @@ def _only_names_a_place(words: List[str], frame: QueryFrame, records: List[Retri
     return bool(records) and any(len(words) <= len(name.split()) for name in frame.canonical_names)
 
 
+def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGDecision, db_path) -> List[RetrievedCandidate]:
+    """What to show when no record matches the words of a general question about one governorate ("What makes Homs special?").
+
+    The answer says that nothing matches, and the question still counts as not answered. A place, a hotel or a dish
+    that the guide does not know gets no list, because the list would read as if it were about that. Neither does a
+    message that asks nothing: it can be an emergency in words that the rules do not know.
+    """
+    said = frame.hard_constraints.get("governorate_ids") or []  # not the one the conversation was about before
+    if (
+        decision.verdict != "UNKNOWN_NAMED_ENTITY"
+        or frame.primary_intent != "general_syria"
+        or frame.named_entity_candidate
+        or frame.hard_constraints.get("food_allergy")
+        or len(said) != 1
+        or not _ASKS_RE.search(f"{turn.clean_text.lower()} {turn.normalized_ar}")
+    ):
+        return []
+    return retrieve_top_places(said[0], db_path=db_path, limit=MAX_SHOWN_RECORDS)
+
+
 def compile_evidence_pack(
     turn: NormalizedTurn,
     frame: QueryFrame,
@@ -135,6 +162,8 @@ def compile_evidence_pack(
         # The word "pistachio" finds the pistachio sweets, for a traveler who must not eat them
         candidates = [c for c in candidates if c.source_table not in _FOOD_TABLES]
     decision: CRAGDecision = evaluate_evidence(frame, candidates)
+    top_places = _top_places_instead(turn, frame, decision, db_path)
+    decision.accepted_candidates = decision.accepted_candidates or top_places
     for rec in decision.accepted_candidates:
         rec.summary_ar = traveler_text(rec.summary_ar)
         rec.summary_en = traveler_text(rec.summary_en)
@@ -189,6 +218,7 @@ def compile_evidence_pack(
         district_note_ar=district_ar,
         district_note_en=district_en,
         reason=decision.reason,
+        top_places_instead=bool(top_places),
         fixed_text_only=is_word_meaning or has_food_allergy or any(a.reference_only for a in advisories),
     )
 
@@ -236,6 +266,8 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
     d = dialect or pack.turn.dialect
     beside_places = _advisories_beside_places(pack).values()
     around = [a for a in pack.area_advisories if a not in beside_places]
+    if pack.top_places_instead and EMERGENCY_NUMBERS in around:
+        around.remove(EMERGENCY_NUMBERS)  # It stands above the places, see `_render_top_places_instead`
     parts = [_render_answer_body(pack, d), also_in_line(pack, is_en=d == "en")]
     return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
 
@@ -366,6 +398,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         return "\n".join(parts)
 
     if verdict == "UNKNOWN_NAMED_ENTITY":
+        if pack.top_places_instead:
+            return _render_top_places_instead(pack, is_en)
         entity = pack.query_frame.named_entity_candidate
         if is_en:
             if entity:
@@ -376,9 +410,27 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         return "لم أجد سجلاً موثّقاً مطابقاً في القاعدة المحلية دون إنترنت. جرّب البحث باسم محافظة أو معلم معروف."
 
     # CORRECT verdict: render verified records cleanly
-    lines = [intro]
+    lines = [intro, *_record_lines(pack, is_en)]
+    if has_stays:
+        lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
+    return "\n".join(lines)
+
+
+def _render_top_places_instead(pack: EvidencePack, is_en: bool) -> str:
+    """Says first that nothing matches. An emergency in unknown words gets its numbers before any place to visit."""
+    lines = ["I found no record that matches your question." if is_en else "لم أجد سجلاً يطابق سؤالك."]
+    if EMERGENCY_NUMBERS in pack.area_advisories:
+        lines.append(EMERGENCY_NUMBERS.en if is_en else EMERGENCY_NUMBERS.ar)
+    where = governorate_name(pack.verified_records[0].governorate_id, is_en=is_en)
+    lines.append(f"These are the best-known places in {where}:" if is_en else f"وهذه أشهر الأماكن في {where}:")
+    return "\n".join([*lines, *_record_lines(pack, is_en)])
+
+
+def _record_lines(pack: EvidencePack, is_en: bool) -> List[str]:
+    """One line for each record shown: name, governorate, UNESCO status, what to know before going, description."""
+    lines: List[str] = []
     beside_places = _advisories_beside_places(pack)
-    for rec in shown:
+    for rec in pack.verified_records[:MAX_SHOWN_RECORDS]:
         name = (rec.name_en or rec.name_ar) if is_en else rec.name_ar
         gov = rec.governorate_label if is_en else rec.governorate_label_ar
         summary = (rec.summary_en or rec.summary_ar) if is_en else rec.summary_ar
@@ -393,6 +445,4 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         lines.append(f"• {name}{place}{badge}: {f'{note} ' if note else ''}{summary}")
         if advisory := beside_places.pop(rec.governorate_id, None):
             lines.append(advisory.en if is_en else advisory.ar)
-    if has_stays:
-        lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
-    return "\n".join(lines)
+    return lines
