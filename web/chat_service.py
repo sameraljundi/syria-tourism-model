@@ -19,11 +19,13 @@ from typing import Any, Dict, Generator, List, Optional
 
 from core.context_compiler import (
     EvidencePack,
+    also_in_line,
     compile_evidence_pack,
     render_deterministic_answer,
     render_sources_prompt,
     visit_note_lines,
 )
+from core.governorates import governorate_name
 from core.nlu import analyze_message, shareable_question
 from core.safety import add_advisories
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB, retrieve_rag_sources
@@ -316,10 +318,11 @@ class SyriaChatService:
         # Enforce medical non-clinical disclaimer when intent is medical_wellness
         if pack.query_frame.primary_intent == "medical_wellness" and "تشخيص" not in cleaned and "medical advice" not in cleaned.lower():
             return render_deterministic_answer(pack, dialect=dialect)
-        # Closed places and area warnings are added by code, so they never depend on what the model wrote
-        notes = visit_note_lines(pack, is_en=dialect == "en")
-        cleaned = f"{cleaned}\n{notes}" if notes else cleaned
-        return add_advisories(cleaned, pack.area_advisories, is_en=dialect == "en")
+        # Closed places, other places with the same name and area warnings are added by code, so they never depend on
+        # what the model wrote
+        is_en = dialect == "en"
+        notes = [visit_note_lines(pack, is_en=is_en), also_in_line(pack, is_en=is_en, written_by_model=cleaned)]
+        return add_advisories("\n".join(filter(None, [cleaned, *notes])), pack.area_advisories, is_en=is_en)
 
     def reply(
         self,
@@ -336,13 +339,9 @@ class SyriaChatService:
         norm_dialect = dialect if dialect in DIALECT_LABELS else "msa"
         # Upstream Phase A–C pipeline: Ingress -> NLU -> Multi-table Retrieval -> CRAG -> EvidencePack
         turn, frame = analyze_message(message, dialect_hint=norm_dialect, lat=lat, lon=lon)
-        if (
-            not frame.governorate_ids
-            and context_governorate
-            and context_governorate not in ("nationwide", "national", "Syria")
-            and frame.primary_intent != "out_of_scope"
-        ):
-            frame.governorate_ids = [context_governorate.strip().lower().replace("-", "_").replace(" ", "_")]
+        if context_governorate and context_governorate not in ("nationwide", "national", "Syria") and frame.primary_intent != "out_of_scope":
+            frame.context_governorate = context_governorate.strip().lower().replace("-", "_").replace(" ", "_")
+            frame.governorate_ids = frame.governorate_ids or [frame.context_governorate]
         pack = compile_evidence_pack(turn, frame, db_path=self.db_path, limit=max(top_k, 6))
         effective_dialect = norm_dialect if norm_dialect in DIALECT_LABELS else turn.dialect
 
@@ -381,18 +380,24 @@ class SyriaChatService:
             else:
                 answer = render_deterministic_answer(pack, dialect=effective_dialect)
 
+        choices = pack.same_name_choices
+        # After an answer about several places with one name, the conversation is not yet about one of them
+        undecided = bool(choices) and len(pack.shown_governorates) > 1
         out: Dict[str, Any] = {
             "reply": answer,
             "dialect": effective_dialect,
             "mode": mode if used_llm else "rag_deterministic",
             "crag_verdict": pack.crag_verdict,
             "intent": frame.primary_intent,
-            "active_governorate": (
+            "active_governorate": None if undecided else (
                 pack.verified_records[0].governorate_id
                 if pack.verified_records and pack.verified_records[0].governorate_id not in ("", "nationwide", "national")
                 else (frame.governorate_ids[0] if frame.governorate_ids else None)
             ),
             "sources": pack.filtered_ui_sources[:top_k],
+            "same_name_choices": [
+                {"id": g, "name_ar": governorate_name(g), "name_en": governorate_name(g, is_en=True)} for g in choices
+            ],
             "shareable_question": shareable_question(turn, frame),
         }
         if debug:

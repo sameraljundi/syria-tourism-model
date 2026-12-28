@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Iterable, List, Tuple
@@ -33,6 +34,31 @@ EMERGENCY_NUMBERS = AreaAdvisory(
     ar="وإذا كانت الحالة طارئة: **الإسعاف 110**، **الشرطة 112**، **الإطفاء 113**.",
     en="If this is an emergency: **Ambulance 110**, **Police 112**, **Fire 113**.",
 )
+
+
+# Opens any answer to a traveler who mentions a food allergy. The guide has no reliable list of ingredients.
+FOOD_ALLERGY = AreaAdvisory(
+    id="food_allergy",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar=(
+        "⚠️ **حساسية الطعام:** لا يعرف هذا الدليل كل مكوّنات الأطباق ولا كيف تُحضَّر، فلا تعتمد عليه لاختيار طبق آمن لك. "
+        "أخبر المطعم بحساسيتك قبل أن تطلب. عند تورّم الوجه أو ضيق التنفّس اتصل فوراً بالإسعاف **110**."
+    ),
+    en=(
+        "⚠️ **Food allergy:** this guide does not know every ingredient of a dish or how it is prepared, so do not rely on it "
+        "to choose a safe dish. Tell the restaurant about your allergy before you order. If your face swells or you have "
+        "trouble breathing, call an **Ambulance on 110** at once."
+    ),
+)
+_FOOD_ALLERGY_RE = re.compile(
+    r"حساسي[هة]|تحسس|سيلياك|[غج]لوتين|لاكتوز|allerg|c(?:o)?eliac|gluten|lactose|intoleran", re.IGNORECASE
+)
+
+
+def mentions_food_allergy(text: str) -> bool:
+    return bool(_FOOD_ALLERGY_RE.search(text))
 
 
 @lru_cache(maxsize=1)

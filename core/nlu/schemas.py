@@ -51,6 +51,14 @@ class QueryFrame(BaseModel):
         default_factory=list,
         description="Hard spatial filter IDs (never used as standalone BM25 relevance crutch).",
     )
+    context_governorate: Optional[str] = Field(
+        default=None,
+        description="Governorate of the conversation so far. Used when the question itself does not say one.",
+    )
+    same_name_governorates: List[str] = Field(
+        default_factory=list,
+        description="Every governorate that has a place with the name asked for, filled during retrieval when the question does not say which.",
+    )
     neighborhoods: List[str] = Field(default_factory=list)
     subject_tokens: List[str] = Field(
         default_factory=list,

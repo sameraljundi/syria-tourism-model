@@ -10,11 +10,13 @@ Core invariant:
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+from core.governorates import GOVERNORATE_NAMES
 from core.ingress.pipeline import process_ingress
 from core.ingress.schemas import NormalizedTurn
-from core.safety import detect_emergency
+from core.safety import detect_emergency, mentions_food_allergy
 from core.nlu.lexicons import (
     BUDGET_CUES,
     CITY_COMMUTE_TERMS,
@@ -66,10 +68,16 @@ _AR_NAMED_VENUE_RE = re.compile(
 )
 
 
+@lru_cache(maxsize=4096)
+def _words_only(text: str) -> str:
+    """Normalized words without punctuation, so that "بدي مطعم؟" asks the same as "بدي مطعم"."""
+    return " ".join(filter(None, _TOKEN_RE.split(normalize_arabic(text))))
+
+
 def _contains_any_phrase(norm_text: str, phrases: Tuple[str, ...] | Set[str]) -> bool:
     padded = f" {norm_text} "
     for p in phrases:
-        np = normalize_arabic(p)
+        np = _words_only(p)
         if not np:
             continue
         if " " in np:
@@ -86,7 +94,13 @@ _LANDMARK_PHRASE_HEADS: Set[str] = {
 }
 
 
-def _extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], List[str], Set[str]]:
+_NEW = normalize_arabic("الجديدة")  # A quarter of Aleppo, but only the word "new" after the name of a city
+_NEW_CITY_RE = re.compile(
+    rf"(?:{'|'.join(normalize_arabic(ar) for ar, _ in GOVERNORATE_NAMES.values())}) {_NEW}\b"
+)
+
+
+def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], List[str], Set[str]]:
     """Extract canonical governorate IDs, neighborhood IDs, and matched location tokens."""
     govs: List[str] = []
     neighborhoods: List[str] = []
@@ -95,7 +109,7 @@ def _extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], L
 
     # 1. Multi-word governorate/landmark aliases first (prevents Bosra->Damascus or Deir ez-Zor mis-parses)
     for phrase, gid in MULTIWORD_GOVERNORATE_ALIASES:
-        np = normalize_arabic(phrase)
+        np = _words_only(phrase)
         if np in masked:
             if gid not in govs:
                 govs.append(gid)
@@ -108,8 +122,10 @@ def _extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], L
 
     # 2. Neighborhoods (also imply their parent governorate)
     for phrase, nid, gid in NEIGHBORHOOD_MAP:
-        np = normalize_arabic(phrase)
+        np = _words_only(phrase)
         np_bare = np[2:] if np.startswith("ال") else np
+        if np == _NEW and _NEW_CITY_RE.search(masked):
+            continue
         if np in masked or (len(np_bare) >= 4 and f" {np_bare} " in f" {masked} "):
             if nid not in neighborhoods:
                 neighborhoods.append(nid)
@@ -151,7 +167,7 @@ def _extract_food_categories(norm_text: str, govs: List[str]) -> List[str]:
     cats: List[str] = []
     padded = f" {norm_text} "
     for kw, cat in FOOD_CATEGORY_MAP.items():
-        nkw = normalize_arabic(kw)
+        nkw = _words_only(kw)
         # Skip plain "حمص" as food unless explicit dish cue is present
         if nkw == "حمص" and not _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "متبل", "بطحينة")):
             continue
@@ -316,9 +332,9 @@ def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
 
 def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     """Convert a `NormalizedTurn` into a deterministic, typed `QueryFrame`."""
-    norm = turn.normalized_ar
+    norm = _words_only(turn.normalized_ar)
     stripped = turn.proclitic_stripped
-    govs, neighborhoods, loc_tokens = _extract_locations(norm, stripped)
+    govs, neighborhoods, loc_tokens = extract_locations(norm, stripped)
     food_categories = _extract_food_categories(norm, govs)
     faith_traditions = _extract_faith_traditions(norm)
     persona_deltas = _extract_persona_deltas(norm)
@@ -445,6 +461,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
 
     # 6. Build hard constraints dict (kept separate from soft persona deltas)
     hard_constraints: Dict[str, Any] = {}
+    if mentions_food_allergy(norm):
+        hard_constraints["food_allergy"] = True
     if govs:
         hard_constraints["governorate_ids"] = govs
     if neighborhoods:

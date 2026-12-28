@@ -414,9 +414,20 @@ pre.mono-box {
   white-space: normal;
 }
 
+.chat-choices {
+  margin-top: 8px;
+  white-space: normal;
+}
+
+.chat-choices p {
+  margin: 0 0 4px;
+}
+
+.chat-choices button,
 .chat-rating button {
   min-width: 44px;
   min-height: 36px;
+  margin: 0 0 6px;
   margin-inline-end: 6px;
   padding: 4px 10px;
   border: 1px solid var(--border);
