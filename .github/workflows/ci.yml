@@ -17,10 +17,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install audio tools (Arabic speech engine and encoder)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pydantic pyyaml fastapi uvicorn httpx fastmcp zstandard
+          pip install pytest pydantic pyyaml fastapi uvicorn httpx fastmcp zstandard numpy pillow
 
       - name: Validate rich editorial content pack
         run: |

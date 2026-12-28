@@ -148,8 +148,10 @@ def test_committed_welcome_damascus_ogg_sample_fixture() -> None:
 
 
 def test_offline_tts_synthesizes_wav_and_low_bandwidth_ogg(tmp_path: Path) -> None:
-    voice = detect_arabic_macos_voice("Majed")
-    assert voice == "Majed"
+    # macOS speaks with `say`; Linux servers and CI speak with espeak-ng
+    expected_backend = "macos_say" if sys.platform == "darwin" else "espeak-ng"
+    if sys.platform == "darwin":
+        assert detect_arabic_macos_voice("Majed") == "Majed"
 
     phrase = "أهلين وسهلين فيكم بسوق الحميدية بدمشق القديمة! للتواصل مع مركز لبيك 011137."
     wav_out = tmp_path / "guide.wav"
@@ -157,7 +159,7 @@ def test_offline_tts_synthesizes_wav_and_low_bandwidth_ogg(tmp_path: Path) -> No
 
     res_wav = synthesize_arabic_speech(phrase, wav_out, rate_wpm=190)
     assert res_wav.format == "wav_pcm16"
-    assert res_wav.backend == "macos_say"
+    assert res_wav.backend == expected_backend
     assert wav_out.is_file() and res_wav.size_bytes > 10_000
     assert wav_out.read_bytes()[:4] == b"RIFF"
 
