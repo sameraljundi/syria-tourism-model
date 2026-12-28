@@ -38,6 +38,7 @@ from planner import (
     validate_itinerary,
 )
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
+from web.answer_log import SharedAnswers, answer_log_from_env
 from web.chat_service import DEFAULT_AUDIO_SAMPLES_DIR, DIALECT_LABELS, SyriaChatService
 from web.phone_engine import build_engine_zip, runtime_manifest
 
@@ -113,6 +114,7 @@ def create_app(
     bridge = SyriaDataBridge(sqlite_path=resolved_db, outbox_db_path=outbox_db_path)
     planner = JourneyPlanner(db_path=resolved_db, content_dir=resolved_content)
     chat_service = SyriaChatService(db_path=resolved_db)
+    answer_log = answer_log_from_env()
     pmtiles_path = resolved_pack / "syria.pmtiles"
     outbox = bridge.outbox_store if hasattr(bridge, "outbox_store") else (
         ComplaintsOutboxStore(db_path=outbox_db_path) if outbox_db_path else None
@@ -211,6 +213,17 @@ def create_app(
             "llm_enabled": chat_service.enable_llm,
             "tier": chat_service.tier,
         }
+
+    @app.get("/api/answers/settings")
+    def shared_answers_settings() -> Dict[str, bool]:
+        """Whether this server collects answers. The phone shows no rating and asks nothing when it does not."""
+        return {"collect": answer_log is not None}
+
+    @app.post("/api/answers")
+    def share_answers(body: SharedAnswers) -> Dict[str, int]:
+        if answer_log is None:
+            raise HTTPException(status_code=404, detail="This server does not collect answers")
+        return {"stored": answer_log.add(body.answers)}
 
     @app.get("/api/safety/rules")
     def get_safety_rules() -> Dict[str, Any]:

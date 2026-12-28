@@ -320,12 +320,20 @@ textarea {
   margin-top: 10px;
 }
 
+.card .btn-ghost {
+  color: var(--ink);
+}
+
 .checkbox-inline {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 0.88rem;
   padding-bottom: 8px;
+}
+
+.checkbox-inline[hidden] {
+  display: none;
 }
 
 pre.mono-box {
@@ -399,6 +407,39 @@ pre.mono-box {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+}
+
+.chat-rating {
+  margin-top: 6px;
+  white-space: normal;
+}
+
+.chat-rating button {
+  min-width: 44px;
+  min-height: 36px;
+  margin-inline-end: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chat-rating button[aria-pressed="true"] {
+  background: var(--surface-alt);
+  border-color: var(--primary);
+}
+
+.chat-consent {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+}
+
+.chat-consent p {
+  margin: 0 0 8px;
 }
 
 .offline-map-wrap {

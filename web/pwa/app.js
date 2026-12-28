@@ -1,5 +1,6 @@
 /* Syria Tourism AI v2.1 — Offline-First PWA Client (IndexedDB + Offline SQLite/GeoJSON + Vector Map + RAG Chat/Voice) */
 
+import { AnswerFeedback } from "./answer_feedback.js";
 import { OfflinePackEngine } from "./offline_sqlite.js";
 import { renderOfflineVectorMap } from "./offline_map.js";
 import { PhoneEngine } from "./phone_engine.js";
@@ -27,6 +28,14 @@ const I18N = {
     packFullAnswers: "دون إنترنت: أجوبة كاملة",
     packNamesOnly: "دون إنترنت: بحث بالأسماء فقط",
     engineStarting: "دون إنترنت: عم حضّر الجواب على جهازك، أول مرة بتاخد عدة ثواني…",
+    ratingGood: "جواب جيد",
+    ratingBad: "جواب غلط أو ناقص",
+    consentQuestion:
+      "بتسمح نحفظ أسئلتك وأجوبة الدليل من هلق وطالع، لنصلّح الأخطاء ونكمّل الناقص؟ ما منحفظ اسمك ولا موقعك، ومنشيل أرقام الهواتف، ومنستثني أسئلة الصحة والطوارئ والشكاوى. لا تكتب أسماء أو معلومات خاصة. فيك توقف المشاركة بأي وقت من «تفضيلات المسافر والخصوصية».",
+    consentYes: "نعم، بسمح",
+    consentNo: "لا",
+    prefsHeading: "تفضيلات المسافر والخصوصية",
+    shareAnswers: "مشاركة أسئلتي وأجوبتها لتحسين الدليل",
     emergencyLabel: "طوارئ",
     ambulance: "إسعاف",
     police: "شرطة",
@@ -87,6 +96,14 @@ const I18N = {
     packFullAnswers: "Offline: full answers",
     packNamesOnly: "Offline: name search only",
     engineStarting: "Offline: preparing the answer on your device. The first one takes a few seconds…",
+    ratingGood: "Good answer",
+    ratingBad: "Wrong or incomplete answer",
+    consentQuestion:
+      "May we keep your questions and the guide's answers from now on, to fix mistakes and fill gaps? We don't keep your name or location, we remove phone numbers, and we leave out questions about health, emergencies and complaints. Please don't write names or private details. You can stop sharing at any time under “Traveler preferences and privacy”.",
+    consentYes: "Yes, you may",
+    consentNo: "No",
+    prefsHeading: "Traveler preferences and privacy",
+    shareAnswers: "Share my questions and their answers to improve the guide",
     emergencyLabel: "Emergency",
     ambulance: "Ambulance",
     police: "Police",
@@ -247,6 +264,7 @@ async function fetchJSON(url, options) {
 
 const offlinePack = new OfflinePackEngine(idbPut, idbGet);
 const phoneEngine = new PhoneEngine(idbPut, idbGet);
+const answerFeedback = new AnswerFeedback({ text: (key) => I18N[currentLang][key], onChange: showSharingSetting });
 let activeRecorder = null;
 let recordedChunks = [];
 
@@ -275,6 +293,12 @@ function offlineChatAnswer(message, dialect, safety) {
     : "أنت الآن دون إنترنت ولم تتطابق النتيجة محلياً. اضغط 'تحميل أوفلاين' لتخزين القاعدة الكاملة.\nوإذا كانت الحالة طارئة: الإسعاف 110، الشرطة 112، الإطفاء 113.";
   if (!safety) return answer;
   return safety.withAreaWarnings(answer, message, local.results.map((r) => r.governorate_id || r.governorate_en), dialect);
+}
+
+/* The sharing switch in the privacy section, shown only when this server collects answers. */
+function showSharingSetting() {
+  document.getElementById("shareAnswersLabel").hidden = !answerFeedback.collects;
+  document.getElementById("shareAnswers").checked = answerFeedback.consent === "yes";
 }
 
 /* Show **words** in bold. Everything stays text, so no markup from a reply can run. */
@@ -341,7 +365,7 @@ async function sendChatMessage(overrideText = null) {
     const decoder = new TextDecoder("utf-8");
     let buffer = "";
     let fullText = "";
-    let metaSources = [];
+    let meta = {};
 
     while (true) {
       const { value, done } = await reader.read();
@@ -355,7 +379,7 @@ async function sendChatMessage(overrideText = null) {
         const evt = JSON.parse(line.slice(5).trim());
         if (evt.type === "meta") {
           if (evt.active_governorate) window._lastChatGov = evt.active_governorate;
-          metaSources = evt.sources || [];
+          meta = evt;
           const badge = document.getElementById("chatModeBadge");
           if (badge) badge.textContent = evt.mode || "RAG Offline";
         } else if (evt.type === "token") {
@@ -364,12 +388,14 @@ async function sendChatMessage(overrideText = null) {
         }
       }
     }
-    showSources(botBubble, metaSources);
+    showSources(botBubble, meta.sources);
+    answerFeedback.attach(botBubble, { ...meta, reply: fullText }, "server");
   } catch {
     if (!phoneEngine.started) setBubbleText(botBubble, I18N[currentLang].engineStarting);
-    const { reply, sources } = await answerOnPhone(message, dialect, safety);
-    setBubbleText(botBubble, reply);
-    showSources(botBubble, sources);
+    const result = await answerOnPhone(message, dialect, safety);
+    setBubbleText(botBubble, result.reply);
+    showSources(botBubble, result.sources);
+    answerFeedback.attach(botBubble, result, "phone");
   }
 }
 
@@ -394,7 +420,8 @@ async function sendVoiceTranscript(transcript) {
         synthesize_audio: true
       })
     });
-    appendChatBubble("bot", res.reply || "", res.sources || []);
+    const bubble = appendChatBubble("bot", res.reply || "", res.sources || []);
+    answerFeedback.attach(bubble, res, "server");
     if (res.audio_reply_url) {
       const wrap = document.getElementById("chatAudioWrap");
       const player = document.getElementById("chatAudioPlayer");
@@ -404,8 +431,8 @@ async function sendVoiceTranscript(transcript) {
       }
     }
   } catch {
-    const { reply, sources } = await answerOnPhone(transcript, dialect, safety);
-    appendChatBubble("bot", reply, sources);
+    const result = await answerOnPhone(transcript, dialect, safety);
+    answerFeedback.attach(appendChatBubble("bot", result.reply, result.sources), result, "phone");
   }
 }
 
@@ -1178,10 +1205,13 @@ function boot() {
     });
   }
   loadLocalPrefs();
+  document.getElementById("shareAnswers").addEventListener("change", (evt) => answerFeedback.setConsent(evt.target.checked));
+  answerFeedback.start();
 
   window.addEventListener("online", () => {
     updateNetworkBadge();
     flushOutbox();
+    answerFeedback.start();
   });
   const warmUpPhoneEngine = () => phoneEngine.start().catch(() => {});
   window.addEventListener("offline", () => {
