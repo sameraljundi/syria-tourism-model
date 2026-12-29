@@ -39,11 +39,11 @@ FaithTradition = Literal["islamic", "christian", "jewish", "druze_other"]
 
 
 class NearPlace(BaseModel):
-    """A town, quarter or sight that a hotel should be near, and how far the nearest one is."""
+    """A town, quarter or sight that a hotel or restaurant should be near, and how far the nearest one is."""
 
     name_ar: str
     name_en: str
-    nearest_km: Optional[float] = Field(default=None, description="In a straight line, to the nearest place to stay. None if no record says where the place is.")
+    nearest_km: Optional[float] = Field(default=None, description="In a straight line, to the nearest place to stay or eat. None if no record says where the place is.")
 
 
 class QueryFrame(BaseModel):

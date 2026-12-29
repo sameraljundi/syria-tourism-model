@@ -67,6 +67,15 @@ _STRAIGHT_LINE = (
     "ℹ️ Distances are estimates in a straight line. The way there is longer.",
 )
 _FOOD_TABLES = ("dishes", "multi_day_itineraries", "editorial_stories")  # Recipes, food trails and stories about food
+_NO_PLACE_FOR = {
+    "dining_discovery": ("مكاناً للأكل", "place to eat"),
+    "specialty_coffee": ("مقهى", "café"),
+    "evening_culture": ("مقهى أو مكاناً للسهرة", "café or place for an evening out"),
+}
+_FOOD_NOT_CHECKED = (
+    "ℹ️ لم نتحقّق من هذه الأماكن حديثاً. اسأل عن الدوام والأسعار قبل أن تذهب. قوائم أحدث: **syrian.zone/mishwar**.",
+    "ℹ️ These places were not checked recently. Ask about opening hours and prices before you go. For newer lists, see **syrian.zone/mishwar**.",
+)
 _STAYS_NOT_CHECKED = (
     "ℹ️ معلومات أماكن الإقامة من قوائم عامة ولم نتحقّق منها في المكان. تأكّد قبل الحجز من أن المكان يعمل ومن السعر.",
     "ℹ️ Details of places to stay come from public lists and were not checked on site. "
@@ -229,6 +238,7 @@ def compile_evidence_pack(
     if (
         decision.verdict == "CATEGORY_DISTRICT_FALLBACK"
         and frame.primary_intent in ("dining_discovery", "specialty_coffee", "evening_culture")
+        and not frame.near  # "مطعم بتدمر" is not about the streets of Homs
     ):
         district_ar = get_curated_dining_district_note(frame.governorate_ids, is_en=False)
         district_en = get_curated_dining_district_note(frame.governorate_ids, is_en=True)
@@ -465,6 +475,12 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             "• للطوارئ الطبية داخل سوريا: **الإسعاف 110**."
         )
 
+    if verdict == "CATEGORY_DISTRICT_FALLBACK" and pack.query_frame.near and shown:
+        lines = [_places_to_eat_near(pack, is_en), *_record_lines(pack, is_en)]
+        lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
+        lines.append(_FOOD_NOT_CHECKED[1 if is_en else 0])
+        return "\n".join(lines)
+
     if verdict == "CATEGORY_DISTRICT_FALLBACK":
         parts: List[str] = []
         if is_en:
@@ -530,6 +546,18 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
+
+
+def _places_to_eat_near(pack: EvidencePack, is_en: bool) -> str:
+    """Says whether the places below are there, or only the nearest ones that the guide knows."""
+    near = {BRACKETS_RE.sub("", p.name_en if is_en else p.name_ar).strip(): p.nearest_km for p in pack.query_frame.near}
+    arabic, english = _NO_PLACE_FOR[pack.query_frame.primary_intent]
+    if without := [name for name, km in near.items() if km > IN_THE_PLACE_KM]:
+        if is_en:
+            return f"I know no {english} in or near {' or '.join(without)}. These are the nearest places I know:"
+        return f"لا أعرف {arabic} في {' ولا في '.join(without)} أو بالقرب. هذه أقرب الأماكن التي أعرفها:"
+    names = (" and " if is_en else " و").join(near)
+    return f"In or near {names} I know:" if is_en else f"في {names} أو بالقرب أعرف:"
 
 
 def _no_hotel_there(pack: EvidencePack, is_en: bool) -> str:

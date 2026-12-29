@@ -47,9 +47,11 @@ from core.retrieval.names import (
     name_key,
     stems,
 )
+from core.retrieval.food_places import IN_THE_QUARTER_KM, for_this, is_food_record, is_name_of_food, nearest_places, quarter_of
 from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
 from core.retrieval.nearness import (
     IN_THE_PLACE_KM,
+    Spot,
     SpotInQuestion,
     asks_for_something_near,
     cities_beside_another_stop,
@@ -403,10 +405,87 @@ def _attach_crowd_hints(
     return candidates
 
 
+def _retrieve_food_near(
+    conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], *, limit: int
+) -> List[RetrievedCandidate]:
+    """Where to eat, drink coffee or spend the evening nearest to the town, quarter or sight in the question."""
+    dictionary = match_place_and_dish_names(conn, turn.clean_text)
+    spots = find_spots(conn, turn.clean_text, dictionary, frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
+    asked = [w for w in split_words(turn.clean_text) if w not in ("al", "el", "the", "a", "an")]
+    if _asks_for_one_by_name(frame, match, spots) or (match and match.covered_words >= len(asked)):
+        return []  # "مشتى حلو" is the name of a town and asks for nothing sweet
+    spots = [s for s in spots if not _is_food(conn, s, dictionary)]
+    if match and any(is_food_record(conn, r.table, r.slug) for r in match.records.values()):
+        in_the_place = {stem for s in spots for word in s.name for stem in stems(word)}
+        if any(stems(w).isdisjoint(in_the_place) and w not in GENERIC_WORDS for w in match.words):
+            return []  # "بوظة بكداش بالحميدية" is not about any ice cream in the souk
+    return _food_near(conn, frame, spots, limit=limit)
+
+
+def _is_food(conn: sqlite3.Connection, spot: SpotInQuestion, dictionary: Sequence[LexiconMatch]) -> bool:
+    """True for "كبة حلبية", which is no place, although Halabiye is one, and for "مطعم الروشة", which is the restaurant itself."""
+    dishes = [m for m in dictionary if m.category == "food_dish" and not set(m.matched_words).isdisjoint(spot.name)]
+    return bool(dishes) or is_name_of_food(conn, spot.spot.name_ar)
+
+
+def _food_near(conn: sqlite3.Connection, frame: QueryFrame, spots: List[SpotInQuestion], *, limit: int) -> List[RetrievedCandidate]:
+    everywhere = frame.model_copy(update={"governorate_ids": list(GOVERNORATE_NAMES), "neighborhoods": []})
+    food = [*_retrieve_culinary_districts(conn, everywhere, limit=None), *_restaurants(conn)]
+    records = for_this(frame.primary_intent, _retrieve_evening_zones(conn, everywhere, limit=None), food)
+    lists: List[List[RetrievedCandidate]] = []
+    near: List[NearPlace] = []
+    for spot, *_ in spots:
+        if found := nearest_places(conn, spot, records, frame.food_categories):
+            near.append(NearPlace(name_ar=spot.name_ar, name_en=spot.name_en, nearest_km=found[0][0]))
+            ranked = _ranked_with_quarter(conn, frame, spot) if frame.primary_intent == "dining_discovery" else []
+            places = [_with_distance(record, spot, km) for km, record in found]
+            lists.append([*places[:2], *ranked[:2], *places[2:]])
+    if not lists:
+        return []
+    frame.near = near
+    frame.governorate_ids = list(dict.fromkeys(s.spot.governorate_id for s in spots))
+    if len(spots[0].governorates) > 1:
+        frame.same_name_governorates = spots[0].governorates
+    _is_a_list(frame)
+    return list({c.slug: c for row in zip_longest(*lists) for c in row if c is not None}.values())[:limit]
+
+
+def _with_distance(record: RetrievedCandidate, spot: Spot, km: float) -> RetrievedCandidate:
+    if km == 0.0:
+        return record
+    arabic, english = spot.distance(km, is_en=False), spot.distance(km, is_en=True)
+    return record.model_copy(update={
+        "summary_ar": f"{arabic}. {record.summary_ar}",
+        "summary_en": f"{english[:1].upper()}{english[1:]}. {record.summary_en}",
+        "extra": {**record.extra, "says_how_far": True},
+    })
+
+
+def _ranked_with_quarter(conn: sqlite3.Connection, frame: QueryFrame, spot: Spot) -> List[RetrievedCandidate]:
+    """Ranked restaurants whose quarter is the one asked about, or beside the sight."""
+    ranked = _retrieve_ranked_food_places(conn, frame.model_copy(update={"governorate_ids": [spot.governorate_id]}), limit=100)
+    found = [(quarter.km_to(spot.lat, spot.lon), r) for r in ranked if (quarter := quarter_of(conn, r.governorate_id, r.extra["neighborhood"]))]
+    return [
+        r.model_copy(update={"summary_ar": r.summary_ar.removeprefix(r.name_ar).removeprefix(" ").removeprefix("— "), "summary_en": f"{r.extra['neighborhood']}. {r.summary_en}"})
+        for km, r in sorted(found, key=lambda f: f[0]) if km <= IN_THE_QUARTER_KM
+    ]
+
+
+def _restaurants(conn: sqlite3.Connection) -> List[RetrievedCandidate]:
+    rows = conn.execute("SELECT * FROM places WHERE category = 'food' AND lat IS NOT NULL;").fetchall()
+    return [
+        RetrievedCandidate(
+            source_table="places", slug=r["slug"], name_ar=r["name_ar"], name_en=r["name_en"] or "", governorate_id=r["governorate_id"],
+            category="food", summary_ar=" ".join((r["summary_ar"] or "").split()), summary_en=r["summary_en"] or "", lat=r["lat"], lon=r["lon"], score=6.0,
+        )
+        for r in map(dict, rows)
+    ]
+
+
 def _retrieve_culinary_districts(
     conn: sqlite3.Connection,
     frame: QueryFrame,
-    limit: int = 4,
+    limit: Optional[int] = 4,
 ) -> List[RetrievedCandidate]:
     try:
         if frame.governorate_ids:
@@ -470,7 +549,7 @@ def _retrieve_culinary_districts(
 def _retrieve_evening_zones(
     conn: sqlite3.Connection,
     frame: QueryFrame,
-    limit: int = 4,
+    limit: Optional[int] = 4,
 ) -> List[RetrievedCandidate]:
     try:
         if frame.governorate_ids:
@@ -631,7 +710,7 @@ def _retrieve_stays_near(
     """The hotels nearest to the town, quarter or sight in the question, or none if it names only a governorate."""
     dictionary = match_place_and_dish_names(conn, turn.clean_text)
     spots = find_spots(conn, turn.clean_text, dictionary, frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
-    named_hotel = _asks_for_a_hotel_by_name(frame, match, spots)
+    named_hotel = _asks_for_one_by_name(frame, match, spots)
     if not spots and not named_hotel and (cities := cities_beside_another_stop(conn, turn.clean_text)):
         frame.governorate_ids = cities
         _is_a_list(frame)
@@ -676,7 +755,7 @@ def _is_a_list(frame: QueryFrame) -> None:
     frame.entity_resolution_type, frame.named_entity_candidate, frame.needs_clarification = "CATEGORY_QUERY", None, False
 
 
-def _asks_for_a_hotel_by_name(frame: QueryFrame, match: Optional[NameMatch], spots: List[SpotInQuestion]) -> bool:
+def _asks_for_one_by_name(frame: QueryFrame, match: Optional[NameMatch], spots: List[SpotInQuestion]) -> bool:
     """True for "فندق النجمة بتدمر": without the place, a name is left. "Hotel in Kassab" is no name, although one hotel is called "… Hotel Kassab"."""
     place = {stem for spot in spots for word in spot.name for stem in stems(word)} | _KINDS_OF_PLACES
     name = [*split_words(frame.named_entity_candidate or ""), *(match.words if match and match.names_a_hotel else ())]
@@ -890,6 +969,7 @@ def _retrieve_ranked_food_places(
             summary_en=f"Score {r['score']:.0f}/100 ({r['confidence']})",
             score=18.0 + (float(r["score"]) / 10.0),
             matched_subject_tokens=["food_ranked"],
+            extra={"neighborhood": r.get("neighborhood") or ""},
         )
         for r in _ranked_rows(conn, clauses, params, limit)
     ]
@@ -1313,8 +1393,9 @@ def _named_candidate(conn: sqlite3.Connection, table: str, slug: str, frame: Que
     return candidate
 
 
+_PLACES_TO_EAT_INTENTS = ("dining_discovery", "specialty_coffee", "evening_culture")
 _SPA = {"spa", "سبا", "وسبا"}
-_PLACES_NEAR_A_HOTEL = ("dining_discovery", "specialty_coffee", "evening_culture", "city_commute", "intercity_transit")
+_PLACES_NEAR_A_HOTEL = (*_PLACES_TO_EAT_INTENTS, "city_commute", "intercity_transit")
 # A question about food, a room or a plan stays one, also when it says where the trip begins and ends
 _NOT_ABOUT_A_ROAD = (
     "dining_discovery", "specialty_coffee", "evening_culture", "stays", "trip_planning", "cultural_music_events",
@@ -1411,17 +1492,21 @@ def _retrieve_by_name_and_intent(
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
         if road := _retrieve_road(conn, turn, frame):
             return road
-        if hotels := _retrieve_hotels_by_name(conn, turn, frame):
+        if hotels := _retrieve_hotels_by_name(conn, turn, frame, limit=limit):
             return hotels[:limit]
         match = _find_name(conn, turn, frame)
         if match and match.names_a_hotel and frame.primary_intent in _PLACES_NEAR_A_HOTEL:
             match = None  # "مطعم جنب فندق تاليسمان" asks for a restaurant
+        if match and frame.primary_intent == "dining_discovery" and _is_part_of_a_dish(conn, turn, match):
+            match = None
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
         if frame.primary_intent == "stays" and not (match and match.is_exact and (match.names_a_hotel or match.is_whole_question)):
             near = _retrieve_stays_near(conn, turn, frame, match, limit=limit)
             if near:
                 return near
+        elif frame.primary_intent in _PLACES_TO_EAT_INTENTS and (near := _retrieve_food_near(conn, turn, frame, match, limit=limit)):
+            return near
         elif frame.primary_intent == "stays" and named and match.covered_words > 1 and all(n.source_table in ("stays_v2", "stays_guide") for n in named):
             return named  # "price of Park Hotel" is not about the other hotels in Aleppo
         if len(named) < 2 and _is_a_place_to_go_to(conn, turn, frame, match if named else None):
@@ -1463,7 +1548,18 @@ def _retrieve_by_name_and_intent(
     return [*named, *candidates]
 
 
-def _retrieve_hotels_by_name(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+def _is_part_of_a_dish(conn: sqlite3.Connection, turn: NormalizedTurn, match: NameMatch) -> bool:
+    """True for Halabiye, a ruin on the Euphrates, in "كبة حلبية"."""
+    dishes = [m.matched_words for m in match_place_and_dish_names(conn, turn.clean_text) if m.category == "food_dish"]
+    return any(len(dish) > len(match.words) and all(any(match.holds(w) and w.endswith(m) for w in dish) for m in match.words) for dish in dishes)
+
+
+def _spot_of_hotel(conn: sqlite3.Connection, slug: str) -> Optional[Spot]:
+    row = conn.execute("SELECT name_ar, name_en, governorate_id, lat, lon FROM stays_v2 WHERE slug = ? AND lat IS NOT NULL;", (slug,)).fetchone()
+    return Spot(*row) if row else None
+
+
+def _retrieve_hotels_by_name(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, *, limit: int) -> List[RetrievedCandidate]:
     """The hotel in "أوتيل بولمان الشهباء فيه مسبح؟", and all of them if several have this name."""
     if frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language:
         return []
@@ -1476,6 +1572,9 @@ def _retrieve_hotels_by_name(conn: sqlite3.Connection, turn: NormalizedTurn, fra
         # What the question says comes before the conversation: `hard_constraints` has only the question
         if not frame.hard_constraints.get("governorate_ids") and len({h.governorate_id for h in hotels}) == 1:
             frame.governorate_ids, frame.missing_required_slots = [hotels[0].governorate_id], []
+        if frame.primary_intent in _PLACES_TO_EAT_INTENTS and len(hotels) == 1:
+            where = _spot_of_hotel(conn, hotels[0].slug)
+            return _food_near(conn, frame, [SpotInQuestion(where, name, [])], limit=limit) if where else []
     if not hotels and frame.primary_intent == "stays" and not turn.latin_text:
         if unknown := find_unknown_hotel(conn, turn.clean_text, frame.subject_tokens):
             frame.entity_resolution_type, frame.named_entity_candidate = "NAMED_ENTITY", f"{unknown.capitalize()} hotel"
