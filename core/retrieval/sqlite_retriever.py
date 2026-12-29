@@ -57,8 +57,10 @@ from core.retrieval.nearness import (
     cities_beside_another_stop,
     find_spots,
     in_the_city_first,
+    km_outside_the_city,
     names_without_position,
     nearest_first,
+    town_in_name,
 )
 from core.retrieval.roads import (
     RoadAnswer,
@@ -135,6 +137,12 @@ _ABOUT_A_PLACE_INTENTS = frozenset({
 # Answered with a list of places, so with some from each governorate of the question
 _LISTS_PLACES_INTENTS = _ABOUT_A_PLACE_INTENTS | {"stays", "dining_discovery", "specialty_coffee", "evening_culture"}
 _MAX_AREAS_IN_ONE_ANSWER = 4
+_OUTINGS = {*SIGHT_TABLES, "evidence_rankings", "evening_zones", "nature_trails", "cultural_events", "activities"}
+# "شو بشوف بحمص بيوم؟", "what can I see in Homs in a few hours?"
+_ONE_DAY_RE = re.compile(
+    r"(?<!\w)(?:(?:ب|في |خلال )?(?:يوم واحد|نص يوم|نصف يوم|نهار واحد)|ب(?:يوم|نهار)|اليوم|ساعتين|(?:كم|كام|[2-9]|تلات|ثلاث|اربع) ساع(?:ة|ه|ات))(?!\w)"
+    r"|\b(?:in (?:a|one|1) day|one[- ]day|for (?:a|one|the) day|half (?:a )?day|today|(?:a few|two|three|four|[2-9]) hours)\b", re.I
+)
 _RECORD_KIND_ORDER = {"places": 0, "archaeological_sites": 1, "museums": 1, "faith_sites": 1, "souqs_and_khans": 1, "historic_hammams": 1}
 _DIFFICULTY_AR = {"easy": "سهل", "moderate": "متوسط", "challenging": "صعب", "all_levels": "لكل المستويات"}
 _MEAL_RANKING_LISTS = ("shawarma", "falafel", "kibbeh", "grill_kebab", "seafood", "foul_fatteh")
@@ -1001,7 +1009,7 @@ def _retrieve_governorate_overview(
         conn,
         ["(list_id = ? OR list_id LIKE ?)", "governorate_id = ?"],
         [f"gov_{governorate_id}", f"gov_{governorate_id}_top10%", governorate_id],
-        limit,
+        2 * limit,
     )
     described = [
         dict(p)
@@ -1014,8 +1022,7 @@ def _retrieve_governorate_overview(
         ).fetchall()
     ]
     out: List[RetrievedCandidate] = []
-    for r in rows:
-        place = _description_for(str(r["name_ar"]), described)
+    for r, place in _each_place_once(conn, governorate_id, [(r, _description_for(str(r["name_ar"]), described)) for r in rows]):
         if not place and is_reference_only(governorate_id):
             # A bare score reads as a tip to go there
             continue
@@ -1039,7 +1046,21 @@ def _retrieve_governorate_overview(
                 described_by=(str(place.get("source_table") or ""), str(place.get("slug") or "")),
             )
         )
-    return out
+    return out[:limit]
+
+
+def _each_place_once(
+    conn: sqlite3.Connection, governorate_id: str, ranked: List[Tuple[Dict[str, Any], Dict[str, Any]]]
+) -> List[Tuple[Dict[str, Any], Dict[str, Any]]]:
+    """Without a bare score for what another entry describes. Three lists gave Bosra three of the four sights of Daraa."""
+    names = [set(split_words(str(r["name_ar"]))) for r, _ in ranked]
+    towns = [town.name_ar if (town := town_in_name(conn, str(r["name_ar"]), governorate_id)) else None for r, _ in ranked]
+    described = {town for town, (_, place) in zip(towns, ranked) if town and place}
+    return [
+        entry
+        for entry, name, town in zip(ranked, names, towns)
+        if entry[1] or (town not in described and not any(name < other for other in names))
+    ]
 
 
 def _retrieve_transit_routes(
@@ -1638,9 +1659,33 @@ def retrieve_for_frame(
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
     found = _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
+    if not frame.near and frame.entity_resolution_type != "NAMED_ENTITY" and any(c.source_table in _OUTINGS for c in found):
+        found = _say_what_is_outside_the_city(turn, frame, found, Path(db_path))
     if frame.stay_wishes and found:
         frame.unknown_wishes = _wishes_without_record(frame, found, Path(db_path))
     return _whose_past_is_asked(turn, frame, found) if asks_about_history(turn.normalized_ar) else found
+
+
+def _say_what_is_outside_the_city(turn: NormalizedTurn, frame: QueryFrame, found: List[RetrievedCandidate], db_path: Path) -> List[RetrievedCandidate]:
+    """ "شو بشوف بحمص؟" lists Palmyra, which is in the same governorate but 144 km from the city. In one day, the city comes first."""
+    with SyriaOfflineSearchDB(db_path) as db:
+        conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        if find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, frame.context_governorate, frame.neighborhoods):
+            return found  # "متحف تدمر" is not about the city of Homs
+        _mark_what_is_outside_the_city(conn, [c for c in found if c.governorate_id in frame.governorate_ids])
+    return _city_first_in_one_day(turn.clean_text, found)
+
+
+def _city_first_in_one_day(question: str, found: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
+    return sorted(found, key=lambda c: "outside_ar" in c.extra) if _ONE_DAY_RE.search(question) else found
+
+
+def _mark_what_is_outside_the_city(conn: sqlite3.Connection, candidates: List[RetrievedCandidate]) -> None:
+    for cand in candidates:
+        if cand.source_table in _OUTINGS and (far := km_outside_the_city(conn, cand.governorate_id, cand.name_ar, cand.lat, cand.lon)):
+            arabic, english = GOVERNORATE_NAMES[far[0]]
+            km = round(far[1])
+            cand.extra |= {"says_how_far": True, "outside_ar": f"، نحو {km} كم من مدينة {arabic}", "outside_en": f", about {km} km from {english} city"}
 
 
 def _whose_past_is_asked(turn: NormalizedTurn, frame: QueryFrame, found: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
@@ -1655,11 +1700,12 @@ def _whose_past_is_asked(turn: NormalizedTurn, frame: QueryFrame, found: List[Re
     return named or found
 
 
-def retrieve_top_places(governorate_id: str, *, db_path: Path | str = DEFAULT_DB_PATH, limit: int = 4) -> List[RetrievedCandidate]:
+def retrieve_top_places(governorate_id: str, *, question: str = "", db_path: Path | str = DEFAULT_DB_PATH, limit: int = 4) -> List[RetrievedCandidate]:
     """The ranked places of one governorate, for a question about it that no record answers."""
     with SyriaOfflineSearchDB(Path(db_path)) as db:
         overview = _retrieve_governorate_overview(db._conn, governorate_id, limit=limit)  # noqa: SLF001
-    return _with_facts(overview, db_path)
+        _mark_what_is_outside_the_city(db._conn, overview)  # noqa: SLF001
+    return _with_facts(_city_first_in_one_day(question, overview), db_path)
 
 
 def _with_facts(candidates: List[RetrievedCandidate], db_path: Path | str) -> List[RetrievedCandidate]:

@@ -134,7 +134,7 @@ def test_palmyra_answer_says_which_monuments_were_destroyed(service: SyriaChatSe
 
 def test_list_of_a_governorate_describes_places_with_verified_records(service: SyriaChatService) -> None:
     reply = service.reply("شو في بحمص؟", dialect="damascene")["reply"]
-    assert "تدمر — حمص (يونسكو: مسجل رسمياً 1980)" in reply
+    assert "تدمر — حمص، نحو 144 كم من مدينة حمص (يونسكو: مسجل رسمياً 1980)" in reply
     assert "دُمّر قوس النصر" in reply
 
 
