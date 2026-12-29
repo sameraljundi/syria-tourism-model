@@ -391,6 +391,11 @@ def _town_or_area(conn: sqlite3.Connection, words: List[str]) -> Tuple[List[str]
     return [], []
 
 
+def is_place_name(conn: sqlite3.Connection, words: Sequence[str]) -> bool:
+    """True for a town or a quarter: "مشتى الحلو", "Ras al-Bassit"."""
+    return _key(words) in index_for(conn, _towns_and_areas)
+
+
 def _first_words(word: str) -> List[str]:
     """Without what is joined to it: "بتدمر", "بالمزة", "للزبداني"."""
     forms = [word, *unjoined_forms(word)]
