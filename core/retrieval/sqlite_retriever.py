@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
-from core.nlu.lexicons import TOKEN_GOVERNORATE_ALIASES
+from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import QueryFrame
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.lexicon import (
@@ -1066,6 +1066,8 @@ def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, fram
     for match in [*match_place_and_dish_names(conn, turn.clean_text), *in_latin]:
         if match.canonical_ar in _WHOLE_GOVERNORATE_NAMES:
             continue  # A governorate is a filter, not the name of the place to look for
+        if PLACE_ADJECTIVES.issuperset(match.matched_words) and not PLACE_NOUNS.isdisjoint(frame.subject_tokens):
+            continue  # "في فندق منيح؟": the word is in the dictionary of street words, but nobody looks for it
         frame.canonical_names.append(match.canonical_ar)
         if not frame.subject_tokens:
             continue
