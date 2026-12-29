@@ -10,8 +10,10 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from collections import Counter
 from datetime import date
 from functools import partial
+from itertools import zip_longest
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set
 
@@ -53,7 +55,7 @@ from core.retrieval.roads import (
 from core.retrieval.visit_facts import add_visit_facts
 from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
-from search_geo.arabic_normalizer import normalize_arabic, normalize_query
+from search_geo.arabic_normalizer import normalize_arabic, normalize_query, strip_proclitic_token
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
 
 # Map canonical governorate_id -> region_cluster used in `dishes` table
@@ -113,6 +115,8 @@ _NO_NAME_MATCH = (0, 0, 0, 0)
 _ABOUT_A_PLACE_INTENTS = frozenset({
     "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
 })
+# Answered with a list of places, so with some from each governorate of the question
+_LISTS_PLACES_INTENTS = _ABOUT_A_PLACE_INTENTS | {"stays", "dining_discovery", "specialty_coffee", "evening_culture"}
 _MAX_AREAS_IN_ONE_ANSWER = 4
 _RECORD_KIND_ORDER = {"places": 0, "archaeological_sites": 1, "museums": 1, "faith_sites": 1, "souqs_and_khans": 1, "historic_hammams": 1}
 _DIFFICULTY_AR = {"easy": "سهل", "moderate": "متوسط", "challenging": "صعب", "all_levels": "لكل المستويات"}
@@ -1033,8 +1037,10 @@ def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn,
     for match in match_place_and_dish_names(conn, turn.clean_text):
         if (named := _WHOLE_GOVERNORATE_NAMES.get(match.canonical_ar)) is None:
             continue
-        # In "ريف الشام", the word "الشام" is not Damascus
-        inside = {TOKEN_GOVERNORATE_ALIASES.get(w) for w in match.matched_words} - {named}
+        # In "ريف الشام", the word "الشام" is not Damascus. In "Damascus and Rif Dimashq" another word is
+        other_words = Counter(split_words(turn.clean_text)) - Counter(match.matched_words)
+        elsewhere = {TOKEN_GOVERNORATE_ALIASES.get(form) for w in other_words for form in (w, strip_proclitic_token(w))}
+        inside = {TOKEN_GOVERNORATE_ALIASES.get(w) for w in match.matched_words} - {named} - elsewhere
         # `hard_constraints` has what the question says, without the governorate that the conversation was about before
         said = [g for g in frame.hard_constraints.get("governorate_ids", []) if g not in inside]
         frame.hard_constraints["governorate_ids"] = frame.governorate_ids = said or [named]
@@ -1338,6 +1344,9 @@ def _retrieve_by_name_and_intent(
         match = _find_name(conn, turn, frame)
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
+        if len(named) < 2 and _is_a_place_to_go_to(conn, turn, frame, match if named else None):
+            frame.primary_intent, frame.topic_recognised = "is_it_safe", True
+            frame.hard_constraints |= {"asks_whether_to_go": True, "asks_for_news": False, "whole_country": False}
         if frame.primary_intent == "is_it_safe":
             named = _place_that_is_asked_about(conn, turn, frame, match, named)
             if named and frame.hard_constraints["asks_for_news"]:
@@ -1374,12 +1383,26 @@ def _retrieve_by_name_and_intent(
     return [*named, *candidates]
 
 
+def _is_a_place_to_go_to(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> bool:
+    """True when the unknown words of "بتنصحني روح على قلعة المرقب هلق؟" are the name of a place, or another spelling of a governorate."""
+    asked = [w for w in frame.hard_constraints.get("asks_whether_to_go_to", []) if len(w) > 2]
+    if not asked:
+        return False
+    if match:
+        return all(match.holds(w) for w in asked)
+    before = frame.hard_constraints.get("governorate_ids")
+    _apply_governorate_spellings(conn, turn, frame)
+    return not before and bool(frame.hard_constraints.get("governorate_ids"))
+
+
 def _place_that_is_asked_about(
     conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], named: List[RetrievedCandidate]
 ) -> List[RetrievedCandidate]:
-    """The place in "هل تدمر آمنة؟". "هل دير الزور آمنة؟" is about the governorate, not about "السوق المقبّى (دير الزور)"."""
-    if named and match and not is_named(*GOVERNORATE_NAMES.get(named[0].governorate_id, ("", "")), match.words):
-        return named
+    """The place in "هل تدمر آمنة؟". "السفر لدير الزور آمن؟" is about the governorate, not about "السوق المقبّى (دير الزور)"."""
+    if named and match:
+        area = GOVERNORATE_NAMES.get(named[0].governorate_id, ("", ""))
+        if not any(is_named(*area, words) for words in (match.words, tuple(map(strip_proclitic_token, match.words)))):
+            return named
     _apply_dictionary_names(conn, turn, frame)
     return _retrieve_named_places(conn, turn, frame)[:1]
 
@@ -1438,6 +1461,32 @@ def _with_facts(candidates: List[RetrievedCandidate], db_path: Path | str) -> Li
 
 
 def _retrieve_by_intent(
+    turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path | str = DEFAULT_DB_PATH, limit: int = 6
+) -> List[RetrievedCandidate]:
+    """What the intent finds. "قلاع حمص وحماة" gets the best of each governorate in turn, so that none is left out."""
+    if frame.primary_intent in _LISTS_PLACES_INTENTS and not frame.needs_clarification and Path(db_path).exists():
+        with SyriaOfflineSearchDB(Path(db_path)) as db:
+            _apply_governorate_spellings(db._conn, turn, frame)  # noqa: SLF001 - intentional internal read-only adapter reuse
+        if 1 < len(frame.governorate_ids) <= _MAX_AREAS_IN_ONE_ANSWER:
+            return _retrieve_from_each_governorate(turn, frame, db_path=db_path, limit=limit)
+    return _retrieve_for_intent(turn, frame, db_path=db_path, limit=limit)
+
+
+def _retrieve_from_each_governorate(
+    turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path | str, limit: int
+) -> List[RetrievedCandidate]:
+    lists: List[List[RetrievedCandidate]] = []
+    for governorate in frame.governorate_ids:
+        part = frame.model_copy(deep=True, update={"governorate_ids": [governorate]})
+        part.hard_constraints["governorate_ids"] = [governorate]
+        lists.append(_retrieve_for_intent(turn, part, db_path=db_path, limit=limit))
+        # The evidence gate also needs the names that the search found behind other spellings
+        frame.canonical_names += [n for n in part.canonical_names if n not in frame.canonical_names]
+        frame.subject_tokens += [t for t in part.subject_tokens if t not in frame.subject_tokens]
+    return _dedup_candidates([c for row in zip_longest(*lists) for c in row if c is not None])[:limit]
+
+
+def _retrieve_for_intent(
     turn: NormalizedTurn,
     frame: QueryFrame,
     *,

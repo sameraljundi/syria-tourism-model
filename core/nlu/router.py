@@ -40,13 +40,15 @@ from core.nlu.lexicons import (
     SETTING_CUES,
     SPECIALTY_COFFEE_TERMS,
     STAY_TERMS,
+    GOVERNORATE_NICKNAMES,
     TOKEN_GOVERNORATE_ALIASES,
     TRIP_PLANNING_TERMS,
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
-from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe
+from core.nlu.going_there import asks_whether_to_go
+from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
 from core.nlu.stay_questions import asks_for_a_bed
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
@@ -106,8 +108,15 @@ _LANDMARK_PHRASE_HEADS: Set[str] = {
 
 # "كبة حلبية بدمشق" and "humus in Damascus" are dishes: they say where only when nothing else does
 _WEAK_NAMES = {"حلبي", "حلبية", "حلبيه", "humus"} & set(TOKEN_GOVERNORATE_ALIASES)
+# Inside a city: "بتنصحني روح عالميدان؟" is about an evening out, not about a trip
+_PARTS_OF_A_CITY = {p + w for w in ("ميدان", "حميدية", "قاسيون") for p in ("", "ال", "عال", "بال", "لل", "ع", "ب", "ل")}
+_WHOLE_GOVERNORATES = GOVERNORATE_NICKNAMES | {_words_only(ar).removeprefix("ال") for ar, _ in GOVERNORATE_NAMES.values()}
+# "فلافل وحمص بدمشق" are two dishes, "كباب بحلب وحمص" is about two cities
+_DISH_AND_HUMMUS_RE = re.compile(r"(?<!\S)(?:فلافل|فول|فتة|مسبحة|متبل|غنوج|تبولة|فتوش|خبز|شاورما|كباب|لحمة|مخلل|سلطة|بطاطا) وحمص(?!\S)")
 # Other cities have a الميدان and a الحميدية too, and "معرة صيدنايا" is not معرة النعمان
 _NAMES_OF_MANY_PLACES = {"الميدان", "الحميدية", "حميدية", "معرة"}
+# These mean the one in Damascus only when the message names no other city: "الجامع الأموي بحلب"
+_IN_SEVERAL_CITIES = {"الجامع الاموي", "المسجد الاموي", "قصر العظم", "umayyad mosque"}
 # "Deir" alone is Deir ez-Zor; "Deir Mar Musa" is a monastery and "Deir Atiyah" a town, both in Rif Dimashq
 _OTHER_DEIR_RE = re.compile(r"\bdeir[ -](?=mar\b|att?iy?[ae]h)")
 
@@ -117,19 +126,26 @@ def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], Li
     govs: List[str] = []
     neighborhoods: List[str] = []
     loc_tokens: Set[str] = set()
+    if _DISH_AND_HUMMUS_RE.search(norm_text):
+        norm_text = norm_text.replace(" وحمص", " ", 1)
+        stripped_text = stripped_text.replace(" حمص", " ", 1)
     masked = norm_text
-    weak = ""
+    # "ريف دمشق" is not Damascus, "دمشق وريف دمشق" is both
+    stripped_text = stripped_text.replace("ريف دمشق", " ")
+    weak = usual_city = ""
 
     # 1. Multi-word governorate/landmark aliases first (prevents Bosra->Damascus or Deir ez-Zor mis-parses)
     for phrase, gid in MULTIWORD_GOVERNORATE_ALIASES:
         np = _words_only(phrase)
         if np in masked:
-            if gid not in govs:
+            if np in _IN_SEVERAL_CITIES:
+                usual_city = gid
+            elif gid not in govs:
                 govs.append(gid)
             first_word = np.split()[0]
             first_bare = first_word[2:] if first_word.startswith("ال") and len(first_word) >= 4 else first_word
             # Keep landmark phrases (e.g. المسجد الاموي, قلعة الحصن) out of loc_tokens so they stay NAMED_ENTITY
-            if first_bare not in _LANDMARK_PHRASE_HEADS:
+            if first_bare not in _LANDMARK_PHRASE_HEADS or phrase.endswith("دير الزور"):
                 loc_tokens.update(np.split())
             masked = masked.replace(np, " ")
 
@@ -155,10 +171,8 @@ def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], Li
                     weak = weak or raw_tok
                     break
                 if cand in TOKEN_GOVERNORATE_ALIASES:
-                    # Skip "الشام" when it is part of "بصرى الشام", and skip "دمشق" when only "ريف دمشق" was named
+                    # Skip "الشام" when it is part of "بصرى الشام"
                     if cand == "الشام" and "بصري" in norm_text:
-                        continue
-                    if cand == "دمشق" and "ريف دمشق" in norm_text and "دمشق القديمة" not in norm_text:
                         continue
                     # Disambiguate "حمص" (Homs city vs hummus dish in food context); "بحمص" is always the city
                     if raw_tok == "حمص" and _contains_any_phrase(norm_text, ("فتة", "فول", "مسبحة", "فطور", "مطعم")):
@@ -172,6 +186,8 @@ def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], Li
                     loc_tokens.add(st)
                     break
 
+    if usual_city and not govs:
+        govs.append(usual_city)
     if weak and not govs:
         govs.append(TOKEN_GOVERNORATE_ALIASES[weak if weak in TOKEN_GOVERNORATE_ALIASES else strip_proclitic_token(weak)])
         loc_tokens.update((weak, strip_proclitic_token(weak)))
@@ -347,7 +363,7 @@ def _extract_named_entity_candidate(
     ):
         return None
     # Guard: "قهوة على الفحم" / "كراج البولمان" (generic descriptors) remain category/route queries
-    if tail_tokens[0] in ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول"):
+    if tail_tokens[0] in ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول", "لما", "قبل", "بعد", "وقت", "اذا", "لو", "بس"):
         return None
     # Guard: "مطعم بياخد بطاقة" says what the restaurant does, not what its name is
     if _WHAT_IT_DOES_RE.fullmatch(tail_tokens[0]):
@@ -375,7 +391,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         # "الليرة القديمة والجديدة" are not an old town and a new clock square
         norm, stripped = (_OLD_OR_NEW_RE.sub(" ", text) for text in (norm, stripped))
     food_categories = _extract_food_categories(norm, govs)
-    faith_traditions = _extract_faith_traditions(norm)
+    faith_traditions = _extract_faith_traditions(norm.replace("دير الزور", " "))  # the city is not a monastery
     persona_deltas = _extract_persona_deltas(norm)
     subject_tokens = _extract_subject_tokens(norm, stripped, loc_tokens)
 
@@ -470,6 +486,16 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         left_words=subject_tokens,
         place_words={w for g in govs for name in GOVERNORATE_NAMES[g] for w in _words_only(name).split()},
     )
+    # "بتنصحني سافر لدمشق هالأيام؟": sights would read as "yes, go"
+    whole = {w for g in govs for name in GOVERNORATE_NAMES[g] for w in _words_only(name).split()} | _WHOLE_GOVERNORATES
+    unknown_places = None if about_safety or tells_what_happened(turn.clean_text) else asks_whether_to_go(
+        norm,
+        governorate_words={w for w in norm.split() if not whole.isdisjoint((w, bare := strip_proclitic_token(w), bare.removeprefix("ال")))} if govs else (),
+        town_words=loc_tokens - _PARTS_OF_A_CITY,
+        quarter_words={w for quarter in find_quarters(norm) for w in quarter.words},
+    )
+    if unknown_places == []:
+        about_safety = topics_for_a_traveler(norm)
     if about_safety:
         intents.append(("is_it_safe", 0.936, f"safety_topics={about_safety}"))
 
@@ -525,11 +551,16 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         hard_constraints["money_topics"] = about_money
     if primary_intent != "is_it_safe" and says_safe(norm):
         hard_constraints["asks_if_safe"] = True
+    if unknown_places:
+        # Search decides whether these words are the name of a place
+        hard_constraints["asks_whether_to_go_to"] = unknown_places
+        hard_constraints["safety_topics"] = topics_for_a_traveler(norm)
     if primary_intent in _SERVICES and asks_for_cards(norm):
         hard_constraints["asks_for_cards"] = True
     if primary_intent == "is_it_safe":
         hard_constraints["safety_topics"] = about_safety
         hard_constraints["asks_for_news"] = asks_for_news(norm)
+        hard_constraints["asks_whether_to_go"] = unknown_places is not None
         hard_constraints["whole_country"] = not govs and _contains_any_phrase(norm, ("سوريا", "سورية", "syria"))
     if food_categories:
         hard_constraints["food_categories"] = food_categories

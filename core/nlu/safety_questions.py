@@ -24,14 +24,14 @@ _SAFEST = _words("(?:ا|اا)?امن (?:مكان|منطقه|مدينه|محاف�
 _SECURITY = re.compile(
     r"(?<!\S)(?:\S*(?:وضع|اوضاع|حاله|احوال|ظروف|مشاكل|مخاطر|نواحي|ناحيه) \S*امني(?:ه)?|\S*(?:وضع|حاله) (?:ال)?امن|امنيا|"
     r"security (?:situation|conditions?|risks?|issues?|problems?)|travel (?:warnings?|advisor\w+|advice)|(?:ال)?امن و(?:ال)?امان|"
-    r"(?:ال)?امن (?:منيح|مستتب|مستقر|تمام|كويس|ممسوك)|(?:تحذير|تحذيرات|نصيحه|نصايح|نصائح) (?:ال)?سفر)(?!\S)"
+    r"(?:هل|انه|مو|مش|ليس) من ال?امن|من ال?امن (?:ان|انو|السفر|الذهاب|زياره|المجيء)|(?:ال)?امن (?:منيح|مستتب|مستقر|تمام|كويس|ممسوك)|(?:تحذير|تحذيرات|نصيحه|نصايح|نصائح) (?:ال)?سفر)(?!\S)"
 )
 _DANGER = _words("خطر(?:ه|ين)?", "خطير(?:ه|ين)?", "مخاطر", "خطوره", "dangerous", "danger", "risky?", "risks", "khatar", "khateer")
 _FEAR = _words("[بن]?خاف", "خايف(?:ه|ين)?", "خوف", "[بي]خوف", "afraid", "scared", "worr(?:y|ied)", "bkhaf", before="و?")
 # "هل عادي روح على حمص؟", "Is Homs ok to visit?"
 _FINE = _words("عادي", "ok", "okay", "fine", "alright", before="")
 _GO = _words(
-    "[ابن]?روح", "[ابن]?سافر", "السفر", "سفر", "[ابن]?زور", "زياره", "[ابن]?نزل", "[ابن]?جي", "[ابن]?طلع", "[ابن]?فوت", "[ابن]?ت?مشي", "[ابن]?تمشي", "[ابن]?تجول",
+    "[ابن]?روح", "[ان]?ذهب", "الذهاب", "ذهاب", "[ابن]?سافر", "السفر", "سفر", "[ابن]?زور", "زياره", "[ابن]?نزل", "[ابن]?جي", "[ابن]?طلع", "[ابن]?فوت", "[ابن]?ت?مشي", "[ابن]?تمشي", "[ابن]?تجول",
     "go(?:ing)?", "travel(?:ing|ling)?", "visit(?:ing)?", "trip", "walk(?:ing)?", "come", "coming", before="(?:و|ع|ب|ل)?",
 )
 _THERE_IS = r"(?:في|فيه|فيها|اكو|هل|صاير|عم يصير|بيصير|لسا|لسه|لساتو|بعد|مازال|ما زال|there(?: is| are)?|is there|are there|any|still)"
@@ -109,8 +109,13 @@ def safety_topics(words: str, *, other_topic: str, left_words: Collection[str], 
             return []
         if other_topic != "general_syria" and says(_LOOKS_FOR_A_PLACE, _SAFE_ROOM):
             return []
-    # The advice for the whole country stands last, because it ends with where to check
-    return [*(["war_remnants"] if remnants else []), *(["woman_alone"] if says(_WOMAN) else []), "how_safe"]
+    return topics_for_a_traveler(text)
+
+
+def topics_for_a_traveler(words: str) -> List[SafetyTopic]:
+    """The facts for a message that is about security. The advice for the whole country stands last: it ends with where to check."""
+    text = words.replace("ة", "ه").strip()
+    return [*(["war_remnants"] if _WAR_REMNANTS.search(text) else []), *(["woman_alone"] if _WOMAN.search(text) else []), "how_safe"]
 
 
 def asks_for_news(words: str) -> bool:
