@@ -1,11 +1,13 @@
 {
  "version": 1,
- "about": "Emergency rules shared by the server (core/safety/emergency.py) and the offline phone page (web/pwa/safety.js). A rule fires when every group in 'all' matches with at most 'window' words between the matches and no 'unless' group matches. Rules are tried in the order of 'services'. Every pattern may be preceded by the Arabic conjunction waw or fa. Patterns run on normalized text: no hamza or diacritics, ta marbuta as ha, plural waw-alef as waw, lower-case Latin without accents.",
+ "about": "Emergency rules shared by the server (core/safety/emergency.py) and the offline phone page (web/pwa/safety.js). A rule fires when every group in 'all' matches with at most 'window' words between the matches and no 'unless' group matches. Rules are tried in the order of 'services'. Every pattern may be preceded by the Arabic conjunction waw or fa. Patterns run on normalized text: no hamza or diacritics, ta marbuta as ha, plural waw-alef as waw, lower-case Latin without accents. The rule 'call_for_help' fires only when the whole message is a call for help: one more word, as in \"help me find a hotel\", belongs to 'more_than_a_call'.",
  "macros": {
   "PRE": "(?:بال|عال|لل|ال|هال|ب|ع|ل)?",
   "SUF": "(?:ي|و|ه|ها|ك|كي|نا|هن|هم|كن|كم|تي|تو|ته|تها)?",
   "ANY": "[a-z0-9]*",
-  "IMP": "(?:(?:عم ?)?ب?[ياتن])"
+  "IMP": "(?:(?:عم ?)?ب?[ياتن])",
+  "HELP": "ساعدوني|ساعدونا|ساعدني|ساعدنا|يساعدني|يساعدنا|اغيثوني|اغيثونا|النجده|نجده|مساعده|المساعده|help|sos|mayday|rescue|aidez|aide|secours|yardim|imdat",
+  "WITH_HELP": "يا|ناس|عالم|شباب|حدا|احد|مين|بسرعه|فورا|ورا|هلق|هلا|الان|ضروري|عاجل|عاجله|رجاء|الرجاء|ارجوكم|ارجوك|من|فضلك|فضلكم|الله|يخليكم|يخليك|بليز|بدي|بدنا|اريد|احتاج|محتاج|محتاجه|محتاجين|انا|نحنا|نحن|لو|سمحت|سمحتو|i|im|we|need|want|some|me|us|please|pls|plz|now|quick|quickly|fast|urgent|urgently|someone|somebody|anyone|can|you|right|asap|immediately|my|god|oh|hey|hello|moi|nous|vite|s|il|vous|plait|svp|a|l|d|j|ai|besoin|edin|et|ediyorum|lutfen|acil|bana|bize|var"
  },
  "unless_any": [
   "prevention"
@@ -40,15 +42,20 @@
    "code": "110",
    "ar": "سلامتك. لا أستطيع تشخيص الحالة أو وصف علاج. راجع أقرب مشفى أو طبيب، وإذا كانت الأعراض شديدة أو تزداد فاتصل فوراً بـ **الإسعاف 110**.",
    "en": "I'm sorry you're unwell. I can't diagnose or suggest treatment. Please see a doctor or go to the nearest hospital, and if it is severe or getting worse, call **Ambulance 110** now."
+  },
+  "help": {
+   "code": "112",
+   "ar": "⚠️ **إذا كنت بحاجة إلى مساعدة الآن:** لمصاب أو مريض اتصل بـ **الإسعاف 110**، ولخطر أو سرقة أو إذا ضعت اتصل بـ **الشرطة 112**، ولحريق اتصل بـ **الإطفاء 113**. قل أولاً أين أنت. وإذا أردت مساعدة في رحلتك فاكتب سؤالك هنا.",
+   "en": "⚠️ **If you need help now:** If someone is hurt or ill, call **Ambulance 110**. If you are in danger, robbed or lost, call **Police 112**. If there is a fire, call **Fire 113**. Say first where you are. If you want help with your trip, write your question here."
   }
  },
  "groups": {
   "person": [
    "اخت{SUF}|اخ{SUF}|حماي|حمايي|حماها|حماتي|حماته|حماتو|حماتها|ابن (?:اخ|اخت|عم|خال){SUF}|بنت (?:اخ|اخت|عم|خال){SUF}|(?:ابني|ابنه|ابنها|بنتي|بنته|ولدي|طفلي|طفل|طفله|ولد|مرتي|زوجتي|زوجي|جوزي|ابي|ابوي|بابا|امي|ماما|يما|اخي|اخوي|اختي|خالي|خالتي|عمي|عمتي|ستي|جدي|جدتي|تيتا|رفيقي|رفيقتي|رفيقنا|صاحبي|صديقي|صديقتي|زميلي|زلمه|رجال|شخص|واحد|واحده|سايح|مسافر|مريض)",
    "(?:my|our|his|her) (?:son|daughter|child|kid|baby|wife|husband|partner|friend|father|mother|dad|mom|brother|sister|guide|driver)",
-   "someone|somebody|traveler|traveller|tourist",
+   "someone|somebody|(?:traveler|traveller|tourist)(?! (?:visa|visas|map|maps|office|information|info|police|site|sites|attraction|attractions|places|spots|guide|season|card|bus|company|agency|insurance|tips|reviews|tax) )",
    "mon|ma",
-   "oglum|kizim|esim|arkadasim|babam|annem"
+   "oglum|kizim|esim(?! (?:$|for|card|cards|in|on|data|plan|plans|work|works|working|or|and|syria|provider) ?)|arkadasim|babam|annem"
   ],
   "pain": [
    "حرقان|بحرقان|{IMP}(?:حرق)(?:ني|ه|ها)|{IMP}?وجع(?:ت|ك|ه|ها|ني|و|تني)?",
@@ -234,7 +241,7 @@
    "head|tete|basim|basini"
   ],
   "from_height": [
-   "من (?:عن |علي |فوق |اعلي )?(?:ال|ها)?(?:درج|سطح|بلكون|بلكونه|طابق|سلم|شباك|صخره|صخر|صخور|حجار|سور|سقف|جبل|حصان|برج|شجره|جرف|علو)",
+   "(?:من|عن) (?:عن |علي |فوق |اعلي |ع )?(?:عال|هال|ال|ها)?(?:درج|سطح|بلكون|بلكونه|طابق|سلم|شباك|صخره|صخر|صخور|حجار|سور|سقف|جبل|حصان|برج|شجره|جرف|علو)",
    "(?:off|from|down) (?:the |a |my )?(?:\\S+ )?(?:stairs|roof|balcony|cliff|wall|ladder|horse|window|rocks|tower)",
    "(?:بال|بها|ب)(?:بير|وادي|حفره|جوره)"
   ],
@@ -577,7 +584,7 @@
   ],
   "fire_now": [
    "(?:ال)?(?:نار|نيران) (?:مسكت|علقت|شعلت|ولعت|وصلت|انتشرت)|في نار (?:ب|عم|جو|قدام|فوق)\\S*|(?:ال)?(?:نار|نيران) {IMP}(?:كبر|زيد|قرب|طلع)|{IMP}حترق|{PRE}حريق|شب(?:ت)?(?: \\S+)? (?:ال)?(?:نار|حريق|حريقه)|عم (?:ي|ت)حترق|{IMP}شتعل|مولع(?:ه)?",
-   "(?:ولع|ولعت) (?:ال)?(?:غرفه|غابه|غابات|اوتيل|فندق|مطبخ|سياره|بيت|خيمه|شقه|ستاره|محل|مطعم)|(?:ال)?(?:غرفه|غابه|غابات|اوتيل|فندق|مطبخ|سياره|بيت|خيمه|شقه|ستاره|محل|مطعم) (?:ولع|ولعت|عم [ياتن]ولع)",
+   "(?:ولع|ولعت) (?:ال)?(?:غرفه|اوضه|غابه|غابات|اوتيل|فندق|مطبخ|سياره|بيت|خيمه|شقه|بنايه|ستاره|محل|مطعم)|(?:ال)?(?:غرفه|اوضه|غابه|غابات|اوتيل|فندق|مطبخ|سياره|بيت|خيمه|شقه|بنايه|ستاره|محل|مطعم) (?:ولع|ولعت|عم [ياتن]ولع|عم [يت]حرق)",
    "on fire|there is a fire|theres a fire|fire in (?:the|my|our)|caught fire|is burning|incendie|au feu|yangin"
   ],
   "past_event": [
@@ -656,7 +663,17 @@
    "شو|شنو|وين|لوين|منين|كيف|قديش|اديش|هل|ماذا|بماذا|اي|ايش|ليش|ايمتي|امتي|متي|مين|كم",
    "بدي|بدنا|حابب|حابه|حابين|اريد|ارغب|عطيني|عطينا|اعطني|احكيلي|خبرني|دلني|دلوني|انصحني|انصحوني|اقترح|رتبلي|نظملي",
    "ما (?:هي|هو|هما|اسم|اشهر|افضل|اجمل|احلي|اهم|اقرب|معني|قصه|تاريخ|الفرق|الذي|لازم)",
-   "what|whats|where|wheres|which|how|when|who|why|tell me|give me|show me|suggest|recommend|plan|best|top|want|places|to (?:see|visit|do|eat)|worth|(?:can|could|should|do|does) (?:i|we|you)|(?:is|are) (?:it|there|the)"
+   "what|whats|where|wheres|which|how|when|who|why|tell me|give me|show me|suggest|recommend|plan|best|top|want|places|to (?:see|visit|do|eat)|worth|(?:can|could|should|do|does) (?:i|we|you|my|our)|(?:is|are) (?:it|there|the)"
+  ],
+  "call_for_help": [
+   "{HELP}"
+  ],
+  "more_than_a_call": [
+   "(?!(?:{HELP}|{WITH_HELP}) )\\S+"
+  ],
+  "cry_for_help": [
+   "ساعدوني|ساعدونا|اغيثوني|اغيثونا|النجده|الحقوني|الحقونا|انجدوني|انجدونا",
+   "help us|sos|mayday"
   ]
  },
  "rules": [
@@ -1601,6 +1618,17 @@
     "own_fever"
    ],
    "window": 0
+  },
+  {
+   "id": "call_for_help",
+   "service": "help",
+   "all": [
+    "call_for_help"
+   ],
+   "window": 0,
+   "unless": [
+    "more_than_a_call"
+   ]
   }
  ]
 }

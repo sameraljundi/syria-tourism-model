@@ -82,7 +82,8 @@ def service() -> SyriaChatService:
 def test_a_question_about_money_gets_the_fact(service: SyriaChatService, question: str, topic: str) -> None:
     out = service.reply(question)
     assert [(s["source_table"], s["slug"]) for s in out["sources"]] == [("traveler_facts", topic)]
-    assert "28 كانون الأول 2026" in out["reply"] and "113" not in out["reply"] and "⛔" not in out["reply"]
+    checked = "28 December 2026" if question.isascii() else "28 كانون الأول 2026"
+    assert checked in out["reply"] and "113" not in out["reply"] and "⛔" not in out["reply"]
 
 
 @pytest.mark.parametrize("message", ONLY_MENTIONS_MONEY)

@@ -55,10 +55,8 @@ def test_every_place_and_hotel_is_found_by_its_own_name(service: SyriaChatServic
     asked = {(gid, name_en if is_en else name_ar) for gid, name_ar, name_en in _records(SIGHT_TABLES + STAY_TABLES)}
     asked = {(gid, name) for gid, name in asked if name and not (is_en and re.search("[\u0600-\u06ff]", name))}
     assert len(asked) > 600
-    lost = [
-        f"{name} ({gid})" for gid, name in sorted(asked)
-        if gid not in _governorates_in(service.reply(name, dialect=dialect)["reply"], is_en=is_en)
-    ]
+    answers = {name: service.reply(name, dialect=dialect) for _, name in asked}
+    lost = [f"{name} ({gid})" for gid, name in sorted(asked) if gid not in _governorates_in(answers[name]["reply"], is_en=answers[name]["dialect"] == "en")]
     assert lost == [], f"{len(lost)} of {len(asked)} names are answered with another governorate or with nothing"
 
 

@@ -54,13 +54,13 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
 
 # Names of a whole governorate or its city. The other words of the table below are towns, quarters and sights
 GOVERNORATE_NICKNAMES = frozenset({
-    "شام", "شهباء", "damas", "şam", "dimashq", "alep", "halep", "halab", "7alab", "7oms", "humus", "7ama", "حماه", "لاذقيه", "lazkiye",
+    "شام", "شهباء", "damas", "damaskus", "damasco", "damaszek", "damaszku", "alepo", "lattaquie", "şam", "dimashq", "alep", "halep", "halab", "7alab", "7oms", "humus", "7ama", "حماه", "لاذقيه", "lazkiye",
     "tartous", "sweida", "deir",
 })
 TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     # Damascus
     "دمشق": "damascus", "الشام": "damascus", "شام": "damascus", "damascus": "damascus",
-    "damas": "damascus", "şam": "damascus", "قاسيون": "damascus", "الميدان": "damascus",
+    "damas": "damascus", "damaskus": "damascus", "damasco": "damascus", "damaszek": "damascus", "damaszku": "damascus", "şam": "damascus", "قاسيون": "damascus", "الميدان": "damascus",
     "الحميدية": "damascus", "حميدية": "damascus",
     # Rif Dimashq
     "معلولا": "rif_dimashq", "معلوله": "rif_dimashq", "maaloula": "rif_dimashq",
@@ -71,7 +71,7 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     # Aleppo
     "حلب": "aleppo", "الشهباء": "aleppo", "الشهبا": "aleppo", "شهباء": "aleppo",
     "حلبية": "aleppo", "حلبي": "aleppo",
-    "aleppo": "aleppo", "alep": "aleppo", "halep": "aleppo", "عفرين": "aleppo",
+    "aleppo": "aleppo", "alep": "aleppo", "alepo": "aleppo", "halep": "aleppo", "عفرين": "aleppo",
     "7alab": "aleppo", "halab": "aleppo", "3afrin": "aleppo",
     "ma3lula": "rif_dimashq", "7oms": "homs", "7ama": "hama", "dimashq": "damascus",
     # Homs
@@ -83,7 +83,7 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "النواعير": "hama", "نواعير": "hama",
     # Latakia
     "اللاذقية": "latakia", "لاذقية": "latakia", "لاذقيه": "latakia", "latakia": "latakia", "lattakia": "latakia",
-    "lazkiye": "latakia", "اوغاريت": "latakia", "ugarit": "latakia", "كسب": "latakia",
+    "lazkiye": "latakia", "lattaquie": "latakia", "اوغاريت": "latakia", "ugarit": "latakia", "كسب": "latakia",
     "kassab": "latakia", "صلنفة": "latakia", "صلنفه": "latakia", "slenfeh": "latakia",
     "مشقيتا": "latakia", "جبلة": "latakia", "الحفة": "latakia",
     # Tartus
@@ -248,7 +248,7 @@ COMPLAINT_TERMS: Tuple[str, ...] = (
 )
 
 OFFICIAL_CONTACT_TERMS: Tuple[str, ...] = (
-    "طوارئ", "شرطة", "نجدة", "اسعاف", "اطفاء", "مرور", "امن الطرق", "112",
+    "طوارئ", "شرطة", "نجدة", "النجدة", "اسعاف", "اطفاء", "مرور", "امن الطرق", "112",
     "110", "113", "115", "هوتلاين", "ارقام رسمية", "سفارة", "emergency",
     "police", "ambulance", "fire brigade", "hotline",
 )

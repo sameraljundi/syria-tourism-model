@@ -88,4 +88,6 @@ class QueryFrame(BaseModel):
     confidence: float = Field(default=0.8, ge=0.0, le=1.0)
     # False when the message says something the router cannot tie to a travel topic
     topic_recognised: bool = True
+    in_other_language: bool = Field(default=False, description="Neither English nor Arabic. Filled during retrieval, which knows the words of the records.")
+    answer_in_english: bool = Field(default=False, description="Written in English, whichever dialect the menu of the app shows.")
     route_reason: str = ""

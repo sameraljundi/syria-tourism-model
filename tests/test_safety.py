@@ -61,7 +61,8 @@ def test_unrecognised_emergency_still_shows_its_number(service: SyriaChatService
 def test_a_message_that_says_what_happened_to_somebody_opens_with_the_numbers(service: SyriaChatService) -> None:
     said = [p["text"] for p in NUMBERS_ONLY if tells_what_happened(p["text"])]
     assert len(said) >= 35
-    assert [t for t in said if not service.reply(t, dialect="damascene")["reply"].startswith(EMERGENCY_NUMBERS_FIRST.ar)] == []
+    numbers = (EMERGENCY_NUMBERS_FIRST.ar, EMERGENCY_NUMBERS_FIRST.en)
+    assert [t for t in said if not service.reply(t, dialect="damascene")["reply"].startswith(numbers)] == []
 
 
 @pytest.mark.parametrize(
@@ -73,7 +74,8 @@ def test_a_message_that_says_what_happened_to_somebody_opens_with_the_numbers(se
     ],
 )
 def test_who_travels_is_not_an_emergency(service: SyriaChatService, message: str) -> None:
-    assert not service.reply(message, dialect="damascene")["reply"].startswith(EMERGENCY_NUMBERS_FIRST.ar)
+    reply = service.reply(message, dialect="damascene")["reply"]
+    assert not reply.startswith((EMERGENCY_NUMBERS_FIRST.ar, EMERGENCY_NUMBERS_FIRST.en))
 
 
 def test_latin_letter_emergency_gets_both_languages(service: SyriaChatService) -> None:

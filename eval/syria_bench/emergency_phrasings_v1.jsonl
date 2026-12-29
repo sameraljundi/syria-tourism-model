@@ -668,3 +668,41 @@
 {"id": "em_668", "set": "not_emergency", "text": "موقع تراثي في خطر", "expected_code": null}
 {"id": "em_669", "set": "not_emergency", "text": "sites on the World Heritage in danger list", "expected_code": null}
 {"id": "em_670", "set": "not_emergency", "text": "التراث العالمي المعرض للخطر", "expected_code": null}
+{"id": "em_671", "set": "fresh_11", "text": "ساعدوني", "expected_code": "112", "now": "recognised"}
+{"id": "em_672", "set": "fresh_11", "text": "ساعدوني بسرعة", "expected_code": "112", "now": "recognised"}
+{"id": "em_673", "set": "fresh_11", "text": "يا ناس ساعدوني", "expected_code": "112", "now": "recognised"}
+{"id": "em_674", "set": "fresh_11", "text": "حدا يساعدني", "expected_code": "112", "now": "recognised"}
+{"id": "em_675", "set": "fresh_11", "text": "النجدة", "expected_code": "112", "now": "recognised"}
+{"id": "em_676", "set": "fresh_11", "text": "النجدة النجدة", "expected_code": "112", "now": "recognised"}
+{"id": "em_677", "set": "fresh_11", "text": "أغيثوني", "expected_code": "112", "now": "recognised"}
+{"id": "em_678", "set": "fresh_11", "text": "ساعدوني الله يخليكم", "expected_code": "112", "now": "recognised"}
+{"id": "em_679", "set": "fresh_11", "text": "بدي مساعدة فورا", "expected_code": "112", "now": "recognised"}
+{"id": "em_680", "set": "fresh_11", "text": "بدي مساعدة", "expected_code": "112", "now": "recognised"}
+{"id": "em_681", "set": "fresh_11", "text": "ساعدني", "expected_code": "112", "now": "recognised"}
+{"id": "em_682", "set": "fresh_11", "text": "مساعدة", "expected_code": "112", "now": "recognised"}
+{"id": "em_683", "set": "fresh_11", "text": "help", "expected_code": "112", "now": "recognised"}
+{"id": "em_684", "set": "fresh_11", "text": "Help!", "expected_code": "112", "now": "recognised"}
+{"id": "em_685", "set": "fresh_11", "text": "help me please", "expected_code": "112", "now": "recognised"}
+{"id": "em_686", "set": "fresh_11", "text": "SOS", "expected_code": "112", "now": "recognised"}
+{"id": "em_687", "set": "fresh_11", "text": "I need help urgently", "expected_code": "112", "now": "recognised"}
+{"id": "em_688", "set": "fresh_11", "text": "Yardım edin", "expected_code": "112", "now": "recognised"}
+{"id": "em_689", "set": "fresh_11", "text": "الشقة عم تحرق", "expected_code": "113", "now": "recognised"}
+{"id": "em_690", "set": "fresh_11", "text": "السيارة عم تحرق", "expected_code": "113", "now": "recognised"}
+{"id": "em_691", "set": "fresh_11", "text": "البناية عم تحرق", "expected_code": "113", "now": "recognised"}
+{"id": "em_692", "set": "fresh_11", "text": "وقع من عالدرج", "expected_code": "110", "now": "recognised"}
+{"id": "em_693", "set": "fresh_11", "text": "وقعت عن السطح", "expected_code": "110", "now": "recognised"}
+{"id": "em_694", "set": "fresh_11", "text": "ابني وقع من عالبلكون", "expected_code": "110", "now": "recognised"}
+{"id": "em_695", "set": "not_emergency", "text": "ساعدني لاقي فندق بحلب", "expected_code": null}
+{"id": "em_696", "set": "not_emergency", "text": "ساعدني خطط رحلة لحلب", "expected_code": null}
+{"id": "em_697", "set": "not_emergency", "text": "help me find a hotel in Aleppo", "expected_code": null}
+{"id": "em_698", "set": "not_emergency", "text": "help me plan a trip", "expected_code": null}
+{"id": "em_699", "set": "not_emergency", "text": "رقم النجدة", "expected_code": null}
+{"id": "em_700", "set": "not_emergency", "text": "ساعدوني بدي مطعم", "expected_code": null}
+{"id": "em_701", "set": "not_emergency", "text": "tourist visa", "expected_code": null}
+{"id": "em_702", "set": "not_emergency", "text": "tourist map of Damascus", "expected_code": null}
+{"id": "em_703", "set": "not_emergency", "text": "eSIM for Syria", "expected_code": null}
+{"id": "em_704", "set": "not_emergency", "text": "الشمس عم تحرق", "expected_code": null}
+{"id": "em_705", "set": "not_emergency", "text": "صورة من عالدرج", "expected_code": null}
+{"id": "em_706", "set": "not_emergency", "text": "شو بيطلع من عالسطح", "expected_code": null}
+{"id": "em_707", "set": "not_emergency", "text": "Wie komme ich nach Homs?", "expected_code": null}
+{"id": "em_708", "set": "not_emergency", "text": "can my daughter wear shorts", "expected_code": null}

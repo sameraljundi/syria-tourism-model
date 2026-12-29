@@ -42,6 +42,18 @@ EMERGENCY_NUMBERS_FIRST = EMERGENCY_NUMBERS.model_copy(
     update={"position": "before", "ar": EMERGENCY_NUMBERS.ar.replace("وإذا", "إذا", 1)}
 )
 
+# Opens the answer to a message that is neither in English nor in Arabic. Always in both languages, whatever the menu says
+_OTHER_LANGUAGE_EN = f"{EMERGENCY_NUMBERS.en}\nI may not have understood you, because I know only English and Arabic. Please write your question in one of them."
+_OTHER_LANGUAGE_AR = f"{EMERGENCY_NUMBERS_FIRST.ar}\nربما لم أفهم رسالتك، لأني أعرف العربية والإنكليزية فقط. اكتب سؤالك بإحداهما من فضلك."
+_NUMBERS_IN_PICTURES = "🆘 🚑 **110** · 👮 **112** · 🚒 **113**"
+OTHER_LANGUAGE = AreaAdvisory(
+    id="other_language",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar=f"{_NUMBERS_IN_PICTURES}\n{_OTHER_LANGUAGE_AR}\n{_OTHER_LANGUAGE_EN}",
+    en=f"{_NUMBERS_IN_PICTURES}\n{_OTHER_LANGUAGE_EN}\n{_OTHER_LANGUAGE_AR}",
+)
 
 # Opens an answer about something else when the question also asks whether it is safe: "السباحة آمنة هون؟", "بدي فندق آمن".
 # A list of places alone would read as a yes.
@@ -112,7 +124,7 @@ def add_advisories(text: str, advisories: Iterable[AreaAdvisory], *, is_en: bool
     items = list(advisories)
     lines = [
         *((a.en if is_en else a.ar) for a in items if a.position == "before"),
-        text,
+        *([text] if text else []),
         *((a.en if is_en else a.ar) for a in items if a.position != "before"),
     ]
     return "\n".join(lines)

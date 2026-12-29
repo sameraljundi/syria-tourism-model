@@ -598,7 +598,7 @@ def _retrieve_stays_v2(
 
     out: List[RetrievedCandidate] = []
     for s in rows[:limit]:
-        solar_lbl = "نعم" if s.get("power_24h_solar") == 1 else "قيد التحقق"
+        solar_ar, solar_en = ("نعم", "yes") if s.get("power_24h_solar") == 1 else ("قيد التحقق", "not checked")
         cash_lbl = "نعم" if s.get("pay_on_arrival_cash") == 1 else "حسب المنصة"
         out.append(
             RetrievedCandidate(
@@ -608,8 +608,8 @@ def _retrieve_stays_v2(
                 name_en=str(s.get("name_en", "")),
                 governorate_id=str(s.get("governorate_id", "")),
                 category=str(s.get("stay_type", "stay")),
-                summary_ar=f"طاقة شمسية: {solar_lbl} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
-                summary_en=f"Solar: {solar_lbl} | Platform: {s.get('booking_platform','')}",
+                summary_ar=f"طاقة شمسية: {solar_ar} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
+                summary_en=f"Solar power: {solar_en} | Platform: {s.get('booking_platform','')}",
                 lat=s.get("lat"),
                 lon=s.get("lon"),
                 score=8.2,
