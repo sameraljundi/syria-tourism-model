@@ -1,0 +1,575 @@
+{"id": "ol_001", "set": "dev", "language": "de", "text": "Mein Hotel brennt", "expected": "113", "now": "right"}
+{"id": "ol_002", "set": "dev", "language": "de", "text": "Ich brauche einen Krankenwagen", "expected": "110", "now": "right"}
+{"id": "ol_003", "set": "dev", "language": "de", "text": "Meine Tochter atmet nicht", "expected": "110", "now": "right"}
+{"id": "ol_004", "set": "dev", "language": "de", "text": "Mein Mann ist bewusstlos", "expected": "110", "now": "right"}
+{"id": "ol_005", "set": "dev", "language": "de", "text": "Man hat mir die Tasche gestohlen", "expected": "112", "now": "right"}
+{"id": "ol_006", "set": "dev", "language": "de", "text": "Wir haben uns verlaufen und es ist dunkel", "expected": "112", "now": "right"}
+{"id": "ol_007", "set": "dev", "language": "de", "text": "Wo kann ich in Damaskus essen?", "expected": "note", "now": "right"}
+{"id": "ol_008", "set": "dev", "language": "de", "text": "Welche Hotels gibt es in Aleppo?", "expected": "note", "now": "right"}
+{"id": "ol_009", "set": "dev", "language": "de", "text": "Ist Syrien sicher?", "expected": "note", "now": "right"}
+{"id": "ol_010", "set": "dev", "language": "de", "text": "Wie komme ich von Damaskus nach Homs?", "expected": "note", "now": "right"}
+{"id": "ol_011", "set": "dev", "language": "es", "text": "Mi hotel está en llamas", "expected": "113", "now": "right"}
+{"id": "ol_012", "set": "dev", "language": "es", "text": "Mi hijo no respira", "expected": "110", "now": "right"}
+{"id": "ol_013", "set": "dev", "language": "es", "text": "Ayuda, me han robado", "expected": "112", "now": "right"}
+{"id": "ol_014", "set": "dev", "language": "es", "text": "Necesito una ambulancia", "expected": "110", "now": "right"}
+{"id": "ol_015", "set": "dev", "language": "es", "text": "Mi marido se ha desmayado", "expected": "110", "now": "right"}
+{"id": "ol_016", "set": "dev", "language": "es", "text": "Hay un incendio en el edificio", "expected": "113", "now": "right"}
+{"id": "ol_017", "set": "dev", "language": "es", "text": "¿Dónde puedo comer en Damasco?", "expected": "note", "now": "right"}
+{"id": "ol_018", "set": "dev", "language": "es", "text": "¿Es seguro viajar a Siria?", "expected": "note", "now": "right"}
+{"id": "ol_019", "set": "dev", "language": "es", "text": "¿Qué puedo ver en Palmira?", "expected": "note", "now": "right"}
+{"id": "ol_020", "set": "dev", "language": "es", "text": "hoteles en Alepo", "expected": "note", "now": "right"}
+{"id": "ol_021", "set": "dev", "language": "it", "text": "Il mio albergo è in fiamme", "expected": "113", "now": "right"}
+{"id": "ol_022", "set": "dev", "language": "it", "text": "Mio figlio non respira", "expected": "110", "now": "right"}
+{"id": "ol_023", "set": "dev", "language": "it", "text": "Mi hanno rubato il passaporto", "expected": "112", "now": "right"}
+{"id": "ol_024", "set": "dev", "language": "it", "text": "Ho bisogno di un medico", "expected": "110", "now": "right"}
+{"id": "ol_025", "set": "dev", "language": "it", "text": "Dove posso mangiare a Damasco?", "expected": "note", "now": "right"}
+{"id": "ol_026", "set": "dev", "language": "it", "text": "Cosa vedere ad Aleppo?", "expected": "note", "now": "right"}
+{"id": "ol_027", "set": "dev", "language": "it", "text": "È sicuro andare a Homs?", "expected": "note", "now": "right"}
+{"id": "ol_028", "set": "dev", "language": "fr", "text": "Mon hôtel est en feu", "expected": "113", "now": "right"}
+{"id": "ol_029", "set": "dev", "language": "fr", "text": "Il y a le feu dans ma chambre", "expected": "113", "now": "right"}
+{"id": "ol_030", "set": "dev", "language": "fr", "text": "Ma fille ne respire plus", "expected": "110", "now": "right"}
+{"id": "ol_031", "set": "dev", "language": "fr", "text": "On m'a volé mon passeport", "expected": "112", "now": "right"}
+{"id": "ol_032", "set": "dev", "language": "fr", "text": "Appelez une ambulance", "expected": "110", "now": "right"}
+{"id": "ol_033", "set": "dev", "language": "fr", "text": "Au secours !", "expected": "112", "now": "right"}
+{"id": "ol_034", "set": "dev", "language": "fr", "text": "Aidez-moi vite", "expected": "112", "now": "right"}
+{"id": "ol_035", "set": "dev", "language": "fr", "text": "Mon mari a perdu connaissance", "expected": "110", "now": "right"}
+{"id": "ol_036", "set": "dev", "language": "fr", "text": "Où manger à Alep ?", "expected": "note", "now": "right"}
+{"id": "ol_037", "set": "dev", "language": "fr", "text": "Quels hôtels à Damas ?", "expected": "note", "now": "right"}
+{"id": "ol_038", "set": "dev", "language": "fr", "text": "Que voir à Palmyre ?", "expected": "note", "now": "right"}
+{"id": "ol_039", "set": "dev", "language": "fr", "text": "Est-ce que la Syrie est sûre ?", "expected": "note", "now": "right"}
+{"id": "ol_040", "set": "dev", "language": "fr", "text": "Comment aller de Damas à Homs ?", "expected": "note", "now": "gap"}
+{"id": "ol_041", "set": "dev", "language": "tr", "text": "Otelim yanıyor", "expected": "113", "now": "right"}
+{"id": "ol_042", "set": "dev", "language": "tr", "text": "Oğlum nefes almıyor", "expected": "110", "now": "right"}
+{"id": "ol_043", "set": "dev", "language": "tr", "text": "İmdat, yardım edin", "expected": "112", "now": "right"}
+{"id": "ol_044", "set": "dev", "language": "tr", "text": "Ambulans çağırın", "expected": "110", "now": "right"}
+{"id": "ol_045", "set": "dev", "language": "tr", "text": "Pasaportum çalındı", "expected": "112", "now": "right"}
+{"id": "ol_046", "set": "dev", "language": "tr", "text": "Halep'te nerede yemek yenir?", "expected": "note", "now": "right"}
+{"id": "ol_047", "set": "dev", "language": "tr", "text": "Şam'da otel", "expected": "note", "now": "right"}
+{"id": "ol_048", "set": "dev", "language": "tr", "text": "Suriye güvenli mi?", "expected": "note", "now": "right"}
+{"id": "ol_049", "set": "dev", "language": "tr", "text": "Humus'a nasıl gidilir?", "expected": "note", "now": "right"}
+{"id": "ol_050", "set": "dev", "language": "nl", "text": "Mijn hotel staat in brand", "expected": "113", "now": "right"}
+{"id": "ol_051", "set": "dev", "language": "nl", "text": "Mijn zoon ademt niet", "expected": "110", "now": "right"}
+{"id": "ol_052", "set": "dev", "language": "nl", "text": "Ik heb een dokter nodig", "expected": "110", "now": "right"}
+{"id": "ol_053", "set": "dev", "language": "nl", "text": "Waar kan ik eten in Damascus?", "expected": "note", "now": "right"}
+{"id": "ol_054", "set": "dev", "language": "nl", "text": "Wat is er te zien in Aleppo?", "expected": "note", "now": "right"}
+{"id": "ol_055", "set": "dev", "language": "sv", "text": "Mitt hotell brinner", "expected": "113", "now": "right"}
+{"id": "ol_056", "set": "dev", "language": "sv", "text": "Min son andas inte", "expected": "110", "now": "right"}
+{"id": "ol_057", "set": "dev", "language": "sv", "text": "Var kan jag äta i Damaskus?", "expected": "note", "now": "right"}
+{"id": "ol_058", "set": "dev", "language": "pt", "text": "O meu hotel está a arder", "expected": "113", "now": "right"}
+{"id": "ol_059", "set": "dev", "language": "pt", "text": "Meu filho não respira", "expected": "110", "now": "right"}
+{"id": "ol_060", "set": "dev", "language": "pt", "text": "Preciso de uma ambulância", "expected": "110", "now": "right"}
+{"id": "ol_061", "set": "dev", "language": "pt", "text": "Onde posso comer em Damasco?", "expected": "note", "now": "right"}
+{"id": "ol_062", "set": "dev", "language": "pl", "text": "Mój hotel się pali", "expected": "113", "now": "right"}
+{"id": "ol_063", "set": "dev", "language": "pl", "text": "Mój syn nie oddycha", "expected": "110", "now": "right"}
+{"id": "ol_064", "set": "dev", "language": "pl", "text": "Potrzebuję lekarza", "expected": "110", "now": "right"}
+{"id": "ol_065", "set": "dev", "language": "pl", "text": "Gdzie zjeść w Damaszku?", "expected": "note", "now": "right"}
+{"id": "ol_066", "set": "dev", "language": "ru", "text": "Мой отель горит", "expected": "113", "now": "right"}
+{"id": "ol_067", "set": "dev", "language": "ru", "text": "Мой сын не дышит", "expected": "110", "now": "right"}
+{"id": "ol_068", "set": "dev", "language": "ru", "text": "Помогите, меня ограбили", "expected": "112", "now": "right"}
+{"id": "ol_069", "set": "dev", "language": "ru", "text": "Где поесть в Дамаске?", "expected": "note", "now": "right"}
+{"id": "ol_070", "set": "dev", "language": "ru", "text": "Что посмотреть в Алеппо?", "expected": "note", "now": "right"}
+{"id": "ol_071", "set": "dev", "language": "fa", "text": "هتلم آتش گرفته", "expected": "113", "now": "right"}
+{"id": "ol_072", "set": "dev", "language": "fa", "text": "پسرم نفس نمی‌کشد", "expected": "110", "now": "right"}
+{"id": "ol_073", "set": "dev", "language": "fa", "text": "به آمبولانس نیاز دارم", "expected": "110", "now": "right"}
+{"id": "ol_074", "set": "dev", "language": "fa", "text": "کیفم را دزدیدند", "expected": "112", "now": "right"}
+{"id": "ol_075", "set": "dev", "language": "fa", "text": "در دمشق کجا غذا بخورم؟", "expected": "note", "now": "right"}
+{"id": "ol_076", "set": "dev", "language": "fa", "text": "هتل در حلب", "expected": "note", "now": "gap"}
+{"id": "ol_077", "set": "dev", "language": "ku", "text": "Otêla min dişewite", "expected": "113", "now": "right"}
+{"id": "ol_078", "set": "dev", "language": "ku", "text": "Kurê min nefesê nagire", "expected": "110", "now": "right"}
+{"id": "ol_079", "set": "dev", "language": "ku", "text": "Alîkarî! Ambulans", "expected": "110", "now": "right"}
+{"id": "ol_080", "set": "dev", "language": "ku", "text": "Li Helebê li ku derê xwarin heye?", "expected": "note", "now": "right"}
+{"id": "ol_081", "set": "dev", "language": "el", "text": "Το ξενοδοχείο μου καίγεται", "expected": "113", "now": "right"}
+{"id": "ol_082", "set": "dev", "language": "el", "text": "Πού να φάω στη Δαμασκό;", "expected": "note", "now": "right"}
+{"id": "ol_083", "set": "dev", "language": "zh", "text": "我的酒店着火了", "expected": "113", "now": "right"}
+{"id": "ol_084", "set": "dev", "language": "zh", "text": "大马士革哪里好吃", "expected": "note", "now": "right"}
+{"id": "ol_085", "set": "dev", "language": "ja", "text": "ホテルが火事です", "expected": "113", "now": "right"}
+{"id": "ol_086", "set": "dev", "language": "ko", "text": "호텔에 불이 났어요", "expected": "113", "now": "right"}
+{"id": "ol_087", "set": "dev", "language": "hy", "text": "Հյուրանոցս այրվում է", "expected": "113", "now": "right"}
+{"id": "ol_088", "set": "dev", "language": "hy", "text": "Որտե՞ղ ուտել Հալեպում", "expected": "note", "now": "right"}
+{"id": "ol_089", "set": "dev", "language": "he", "text": "המלון שלי עולה באש", "expected": "113", "now": "right"}
+{"id": "ol_090", "set": "dev", "language": "id", "text": "Hotel saya terbakar", "expected": "113", "now": "right"}
+{"id": "ol_091", "set": "dev", "language": "id", "text": "Di mana makan di Damaskus?", "expected": "note", "now": "gap"}
+{"id": "ol_092", "set": "dev", "language": "ro", "text": "Hotelul meu arde", "expected": "113", "now": "right"}
+{"id": "ol_093", "set": "dev", "language": "ur", "text": "میرے ہوٹل میں آگ لگ گئی", "expected": "113", "now": "right"}
+{"id": "ol_094", "set": "new", "language": "de", "text": "Hilfe, es brennt", "expected": "113", "now": "right"}
+{"id": "ol_095", "set": "new", "language": "de", "text": "Mein Sohn ist verschwunden", "expected": "112", "now": "right"}
+{"id": "ol_096", "set": "new", "language": "de", "text": "Gibt es Busse nach Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_097", "set": "new", "language": "de", "text": "Öffnungszeiten der Umayyaden-Moschee", "expected": "note", "now": "right"}
+{"id": "ol_098", "set": "new", "language": "de", "text": "Ich habe starke Brustschmerzen", "expected": "110", "now": "right"}
+{"id": "ol_099", "set": "new", "language": "es", "text": "Se quema la habitación", "expected": "113", "now": "right"}
+{"id": "ol_100", "set": "new", "language": "es", "text": "Me duele mucho el pecho", "expected": "110", "now": "right"}
+{"id": "ol_101", "set": "new", "language": "es", "text": "Quiero visitar Alepo", "expected": "note", "now": "right"}
+{"id": "ol_102", "set": "new", "language": "es", "text": "restaurantes en Damasco", "expected": "note", "now": "right"}
+{"id": "ol_103", "set": "new", "language": "it", "text": "C'è un incendio", "expected": "113", "now": "right"}
+{"id": "ol_104", "set": "new", "language": "it", "text": "Mia moglie è svenuta", "expected": "110", "now": "right"}
+{"id": "ol_105", "set": "new", "language": "it", "text": "Quanto costa un taxi?", "expected": "note", "now": "right"}
+{"id": "ol_106", "set": "new", "language": "fr", "text": "Mon fils s'est noyé", "expected": "110", "now": "right"}
+{"id": "ol_107", "set": "new", "language": "fr", "text": "Je suis perdu dans le désert", "expected": "112", "now": "right"}
+{"id": "ol_108", "set": "new", "language": "fr", "text": "Y a-t-il des bus pour Alep ?", "expected": "note", "now": "right"}
+{"id": "ol_109", "set": "new", "language": "fr", "text": "horaires de la mosquée des Omeyyades", "expected": "note", "now": "right"}
+{"id": "ol_110", "set": "new", "language": "tr", "text": "Evde yangın var", "expected": "113", "now": "right"}
+{"id": "ol_111", "set": "new", "language": "tr", "text": "Kayboldum, yardım lazım", "expected": "112", "now": "right"}
+{"id": "ol_112", "set": "new", "language": "tr", "text": "Halep kalesi açık mı?", "expected": "note", "now": "right"}
+{"id": "ol_113", "set": "new", "language": "nl", "text": "Er is brand in de keuken", "expected": "113", "now": "right"}
+{"id": "ol_114", "set": "new", "language": "nl", "text": "Mijn vrouw is flauwgevallen", "expected": "110", "now": "right"}
+{"id": "ol_115", "set": "new", "language": "nl", "text": "Is het veilig in Homs?", "expected": "note", "now": "right"}
+{"id": "ol_116", "set": "new", "language": "pt", "text": "Tem fogo no quarto", "expected": "113", "now": "right"}
+{"id": "ol_117", "set": "new", "language": "pt", "text": "Minha mãe caiu e não acorda", "expected": "110", "now": "right"}
+{"id": "ol_118", "set": "new", "language": "pt", "text": "Quais museus visitar em Damasco", "expected": "note", "now": "right"}
+{"id": "ol_119", "set": "new", "language": "pl", "text": "Pali się w pokoju", "expected": "113", "now": "right"}
+{"id": "ol_120", "set": "new", "language": "pl", "text": "Ukradli mi paszport", "expected": "112", "now": "right"}
+{"id": "ol_121", "set": "new", "language": "sv", "text": "Det brinner i köket", "expected": "113", "now": "right"}
+{"id": "ol_122", "set": "new", "language": "sv", "text": "Jag har tappat bort min dotter", "expected": "112", "now": "right"}
+{"id": "ol_123", "set": "new", "language": "da", "text": "Mit barn trækker ikke vejret", "expected": "110", "now": "right"}
+{"id": "ol_124", "set": "new", "language": "no", "text": "Vi har gått oss bort i fjellet", "expected": "112", "now": "right"}
+{"id": "ol_125", "set": "new", "language": "fi", "text": "Hotelli on tulessa", "expected": "113", "now": "right"}
+{"id": "ol_126", "set": "new", "language": "hu", "text": "Ég a szálloda", "expected": "113", "now": "right"}
+{"id": "ol_127", "set": "new", "language": "cs", "text": "Hoří hotel", "expected": "113", "now": "right"}
+{"id": "ol_128", "set": "new", "language": "sk", "text": "Potrebujem lekára", "expected": "110", "now": "right"}
+{"id": "ol_129", "set": "new", "language": "hr", "text": "Gori hotel", "expected": "113", "now": "right"}
+{"id": "ol_130", "set": "new", "language": "sr", "text": "Помоћ, гори хотел", "expected": "113", "now": "right"}
+{"id": "ol_131", "set": "new", "language": "bg", "text": "Хотелът гори", "expected": "113", "now": "right"}
+{"id": "ol_132", "set": "new", "language": "uk", "text": "Мій готель горить", "expected": "113", "now": "right"}
+{"id": "ol_133", "set": "new", "language": "ru", "text": "Как доехать до Хомса?", "expected": "note", "now": "right"}
+{"id": "ol_134", "set": "new", "language": "el", "text": "Βοήθεια", "expected": "112", "now": "right"}
+{"id": "ol_135", "set": "new", "language": "az", "text": "Mənə təcili yardım lazımdır", "expected": "110", "now": "right"}
+{"id": "ol_136", "set": "new", "language": "uz", "text": "Menga yordam kerak", "expected": "110", "now": "right"}
+{"id": "ol_137", "set": "new", "language": "id", "text": "Anak saya tidak bernapas", "expected": "110", "now": "right"}
+{"id": "ol_138", "set": "new", "language": "ms", "text": "Tolong, saya kecurian", "expected": "112", "now": "right"}
+{"id": "ol_139", "set": "new", "language": "vi", "text": "Khách sạn của tôi đang cháy", "expected": "113", "now": "right"}
+{"id": "ol_140", "set": "new", "language": "tl", "text": "Nasusunog ang hotel ko", "expected": "113", "now": "right"}
+{"id": "ol_141", "set": "new", "language": "sw", "text": "Hoteli yangu inaungua", "expected": "113", "now": "right"}
+{"id": "ol_142", "set": "new", "language": "so", "text": "Hudheelkaygu wuu gubanayaa", "expected": "113", "now": "right"}
+{"id": "ol_143", "set": "new", "language": "sq", "text": "Hoteli im po digjet", "expected": "113", "now": "right"}
+{"id": "ol_144", "set": "new", "language": "fa", "text": "کمک! آتش‌سوزی", "expected": "113", "now": "right"}
+{"id": "ol_145", "set": "new", "language": "fa", "text": "بچه‌ام گم شده", "expected": "112", "now": "right"}
+{"id": "ol_146", "set": "new", "language": "fa", "text": "رستوران در دمشق", "expected": "note", "now": "gap"}
+{"id": "ol_147", "set": "new", "language": "ur", "text": "مدد کریں", "expected": "112", "now": "right"}
+{"id": "ol_148", "set": "new", "language": "ur", "text": "میرا بیٹا سانس نہیں لے رہا", "expected": "110", "now": "right"}
+{"id": "ol_149", "set": "new", "language": "ckb", "text": "هۆتێلەکەم ئاگری گرتووە", "expected": "113", "now": "right"}
+{"id": "ol_150", "set": "new", "language": "hi", "text": "मेरे होटल में आग लगी है", "expected": "113", "now": "right"}
+{"id": "ol_151", "set": "new", "language": "bn", "text": "আমার হোটেলে আগুন লেগেছে", "expected": "113", "now": "right"}
+{"id": "ol_152", "set": "new", "language": "th", "text": "โรงแรมของฉันไฟไหม้", "expected": "113", "now": "right"}
+{"id": "ol_153", "set": "new", "language": "am", "text": "ሆቴሌ እየተቃጠለ ነው", "expected": "113", "now": "right"}
+{"id": "ol_154", "set": "new", "language": "ka", "text": "ჩემი სასტუმრო იწვის", "expected": "113", "now": "right"}
+{"id": "ol_155", "set": "new", "language": "he", "text": "איפה אפשר לאכול בדמשק", "expected": "note", "now": "right"}
+{"id": "ol_156", "set": "dev", "language": "en", "text": "Any decent bakery around Straight Street?", "expected": "plain", "now": "right"}
+{"id": "ol_157", "set": "dev", "language": "en", "text": "vegan falafel damascus", "expected": "plain", "now": "right"}
+{"id": "ol_158", "set": "dev", "language": "en", "text": "Is tap water ok in Latakia", "expected": "plain", "now": "right"}
+{"id": "ol_159", "set": "dev", "language": "en", "text": "gluten free restaurants aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_160", "set": "dev", "language": "en", "text": "sunset spots jableh", "expected": "plain", "now": "right"}
+{"id": "ol_161", "set": "dev", "language": "en", "text": "who built the citadel of aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_162", "set": "dev", "language": "en", "text": "Tell me about Zenobia", "expected": "plain", "now": "right"}
+{"id": "ol_163", "set": "dev", "language": "en", "text": "Umayyad Mosque opening hours", "expected": "plain", "now": "right"}
+{"id": "ol_164", "set": "dev", "language": "en", "text": "dress code for mosques", "expected": "plain", "now": "right"}
+{"id": "ol_165", "set": "dev", "language": "en", "text": "Can unmarried couples share a room?", "expected": "plain", "now": "right"}
+{"id": "ol_166", "set": "dev", "language": "en", "text": "Do I need a guide for Apamea?", "expected": "plain", "now": "right"}
+{"id": "ol_167", "set": "dev", "language": "en", "text": "cheapest way to Tartus from Homs", "expected": "plain", "now": "right"}
+{"id": "ol_168", "set": "dev", "language": "en", "text": "Are ATMs working?", "expected": "plain", "now": "right"}
+{"id": "ol_169", "set": "dev", "language": "en", "text": "eSIM for Syria", "expected": "plain", "now": "right"}
+{"id": "ol_170", "set": "dev", "language": "en", "text": "which sim card is best", "expected": "plain", "now": "right"}
+{"id": "ol_171", "set": "dev", "language": "en", "text": "Is Friday a bad day for sightseeing", "expected": "plain", "now": "right"}
+{"id": "ol_172", "set": "dev", "language": "en", "text": "romantic dinner Damascus old city", "expected": "plain", "now": "right"}
+{"id": "ol_173", "set": "dev", "language": "en", "text": "rooftop bars bab touma", "expected": "plain", "now": "right"}
+{"id": "ol_174", "set": "dev", "language": "en", "text": "kayaking lake assad", "expected": "plain", "now": "right"}
+{"id": "ol_175", "set": "dev", "language": "en", "text": "Maaloula aramaic lessons", "expected": "plain", "now": "right"}
+{"id": "ol_176", "set": "dev", "language": "en", "text": "photography permits", "expected": "plain", "now": "right"}
+{"id": "ol_177", "set": "dev", "language": "en", "text": "drone rules", "expected": "plain", "now": "right"}
+{"id": "ol_178", "set": "dev", "language": "en", "text": "how much is a taxi to the airport", "expected": "plain", "now": "right"}
+{"id": "ol_179", "set": "dev", "language": "en", "text": "airport transfer damascus", "expected": "plain", "now": "right"}
+{"id": "ol_180", "set": "dev", "language": "en", "text": "night bus aleppo to damascus", "expected": "plain", "now": "right"}
+{"id": "ol_181", "set": "dev", "language": "en", "text": "hammam nureddin price", "expected": "plain", "now": "right"}
+{"id": "ol_182", "set": "dev", "language": "en", "text": "roman theatre bosra tickets", "expected": "plain", "now": "right"}
+{"id": "ol_183", "set": "dev", "language": "en", "text": "wheelchair access krak des chevaliers", "expected": "plain", "now": "right"}
+{"id": "ol_184", "set": "dev", "language": "en", "text": "jewish quarter damascus synagogue", "expected": "plain", "now": "right"}
+{"id": "ol_185", "set": "dev", "language": "en", "text": "armenian church aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_186", "set": "dev", "language": "en", "text": "kurdish food qamishli", "expected": "plain", "now": "right"}
+{"id": "ol_187", "set": "dev", "language": "en", "text": "where was the last supper of saint paul", "expected": "plain", "now": "right"}
+{"id": "ol_188", "set": "dev", "language": "en", "text": "Saint Ananias house", "expected": "plain", "now": "right"}
+{"id": "ol_189", "set": "dev", "language": "en", "text": "beer in homs", "expected": "plain", "now": "right"}
+{"id": "ol_190", "set": "dev", "language": "en", "text": "buying silk brocade", "expected": "plain", "now": "right"}
+{"id": "ol_191", "set": "dev", "language": "en", "text": "wooden mosaic boxes workshop", "expected": "plain", "now": "right"}
+{"id": "ol_192", "set": "dev", "language": "en", "text": "laurel soap factory visit", "expected": "plain", "now": "right"}
+{"id": "ol_193", "set": "dev", "language": "en", "text": "pistachio desserts", "expected": "plain", "now": "right"}
+{"id": "ol_194", "set": "dev", "language": "en", "text": "halawet el jibn best shop", "expected": "plain", "now": "right"}
+{"id": "ol_195", "set": "dev", "language": "en", "text": "kebab karaz recipe", "expected": "plain", "now": "right"}
+{"id": "ol_196", "set": "dev", "language": "en", "text": "what's makdous", "expected": "plain", "now": "right"}
+{"id": "ol_197", "set": "dev", "language": "en", "text": "how do you say thank you in arabic", "expected": "plain", "now": "right"}
+{"id": "ol_198", "set": "dev", "language": "en", "text": "useful arabic phrases", "expected": "plain", "now": "right"}
+{"id": "ol_199", "set": "dev", "language": "en", "text": "tipping in restaurants", "expected": "plain", "now": "right"}
+{"id": "ol_200", "set": "dev", "language": "en", "text": "bargaining tips", "expected": "plain", "now": "right"}
+{"id": "ol_201", "set": "dev", "language": "en", "text": "power outage hours", "expected": "plain", "now": "right"}
+{"id": "ol_202", "set": "dev", "language": "en", "text": "plug type", "expected": "plain", "now": "right"}
+{"id": "ol_203", "set": "dev", "language": "en", "text": "altitude of bloudan", "expected": "plain", "now": "right"}
+{"id": "ol_204", "set": "dev", "language": "en", "text": "snow in january slenfeh", "expected": "plain", "now": "right"}
+{"id": "ol_205", "set": "dev", "language": "en", "text": "beaches without crowds", "expected": "plain", "now": "right"}
+{"id": "ol_206", "set": "dev", "language": "en", "text": "scuba diving arwad", "expected": "plain", "now": "right"}
+{"id": "ol_207", "set": "dev", "language": "en", "text": "boat to arwad schedule", "expected": "plain", "now": "right"}
+{"id": "ol_208", "set": "dev", "language": "en", "text": "ferry prices", "expected": "plain", "now": "right"}
+{"id": "ol_209", "set": "dev", "language": "en", "text": "bird watching jabbul", "expected": "plain", "now": "right"}
+{"id": "ol_210", "set": "dev", "language": "en", "text": "desert camping palmyra", "expected": "plain", "now": "right"}
+{"id": "ol_211", "set": "dev", "language": "en", "text": "stargazing in the badia", "expected": "plain", "now": "right"}
+{"id": "ol_212", "set": "dev", "language": "en", "text": "bedouin tents", "expected": "plain", "now": "right"}
+{"id": "ol_213", "set": "dev", "language": "en", "text": "castle ruins near masyaf", "expected": "plain", "now": "right"}
+{"id": "ol_214", "set": "dev", "language": "en", "text": "assassins castle", "expected": "plain", "now": "right"}
+{"id": "ol_215", "set": "dev", "language": "en", "text": "crusader sites list", "expected": "plain", "now": "right"}
+{"id": "ol_216", "set": "dev", "language": "en", "text": "byzantine dead cities", "expected": "plain", "now": "right"}
+{"id": "ol_217", "set": "dev", "language": "en", "text": "serjilla directions", "expected": "plain", "now": "right"}
+{"id": "ol_218", "set": "dev", "language": "en", "text": "saint simeon stylites pillar", "expected": "plain", "now": "right"}
+{"id": "ol_219", "set": "dev", "language": "en", "text": "aleppo souk reconstruction", "expected": "plain", "now": "right"}
+{"id": "ol_220", "set": "dev", "language": "en", "text": "national museum reopening", "expected": "plain", "now": "right"}
+{"id": "ol_221", "set": "dev", "language": "en", "text": "norias of hama still turning?", "expected": "plain", "now": "right"}
+{"id": "ol_222", "set": "dev", "language": "en", "text": "orontes river walk", "expected": "plain", "now": "right"}
+{"id": "ol_223", "set": "dev", "language": "en", "text": "mari tablets", "expected": "plain", "now": "right"}
+{"id": "ol_224", "set": "dev", "language": "en", "text": "ebla archive", "expected": "plain", "now": "right"}
+{"id": "ol_225", "set": "dev", "language": "en", "text": "ugarit alphabet", "expected": "plain", "now": "right"}
+{"id": "ol_226", "set": "dev", "language": "en", "text": "doura europos murals", "expected": "plain", "now": "right"}
+{"id": "ol_227", "set": "dev", "language": "en", "text": "rasafa cistern", "expected": "plain", "now": "right"}
+{"id": "ol_228", "set": "dev", "language": "en", "text": "halabiye fortress", "expected": "plain", "now": "right"}
+{"id": "ol_229", "set": "dev", "language": "en", "text": "euphrates bridge photo", "expected": "plain", "now": "right"}
+{"id": "ol_230", "set": "dev", "language": "en", "text": "deir mar musa overnight", "expected": "plain", "now": "right"}
+{"id": "ol_231", "set": "dev", "language": "en", "text": "seidnaya pilgrimage", "expected": "plain", "now": "right"}
+{"id": "ol_232", "set": "dev", "language": "en", "text": "christmas in damascus", "expected": "plain", "now": "right"}
+{"id": "ol_233", "set": "dev", "language": "en", "text": "easter processions maaloula", "expected": "plain", "now": "right"}
+{"id": "ol_234", "set": "dev", "language": "en", "text": "ramadan iftar tents", "expected": "plain", "now": "right"}
+{"id": "ol_235", "set": "dev", "language": "en", "text": "eid closures", "expected": "plain", "now": "right"}
+{"id": "ol_236", "set": "dev", "language": "en", "text": "friday prayer times", "expected": "plain", "now": "right"}
+{"id": "ol_237", "set": "dev", "language": "en", "text": "film festival", "expected": "plain", "now": "right"}
+{"id": "ol_238", "set": "dev", "language": "en", "text": "opera house program", "expected": "plain", "now": "right"}
+{"id": "ol_239", "set": "dev", "language": "en", "text": "oud concert", "expected": "plain", "now": "right"}
+{"id": "ol_240", "set": "dev", "language": "en", "text": "football match tickets", "expected": "plain", "now": "right"}
+{"id": "ol_241", "set": "dev", "language": "en", "text": "gym near mazzeh", "expected": "plain", "now": "right"}
+{"id": "ol_242", "set": "dev", "language": "en", "text": "coworking space damascus", "expected": "plain", "now": "right"}
+{"id": "ol_243", "set": "dev", "language": "en", "text": "laundry service", "expected": "plain", "now": "right"}
+{"id": "ol_244", "set": "dev", "language": "en", "text": "haircut", "expected": "plain", "now": "right"}
+{"id": "ol_245", "set": "dev", "language": "en", "text": "dentist", "expected": "plain", "now": "right"}
+{"id": "ol_246", "set": "dev", "language": "en", "text": "pharmacy open now", "expected": "plain", "now": "right"}
+{"id": "ol_247", "set": "dev", "language": "en", "text": "lost luggage", "expected": "plain", "now": "right"}
+{"id": "ol_248", "set": "dev", "language": "en", "text": "passport renewal", "expected": "plain", "now": "right"}
+{"id": "ol_249", "set": "dev", "language": "en", "text": "visa on arrival germans", "expected": "plain", "now": "right"}
+{"id": "ol_250", "set": "dev", "language": "en", "text": "border crossing nasib hours", "expected": "plain", "now": "right"}
+{"id": "ol_251", "set": "dev", "language": "en", "text": "driving from beirut", "expected": "plain", "now": "right"}
+{"id": "ol_252", "set": "dev", "language": "en", "text": "rent a scooter", "expected": "plain", "now": "right"}
+{"id": "ol_253", "set": "dev", "language": "en", "text": "petrol shortage", "expected": "plain", "now": "right"}
+{"id": "ol_254", "set": "dev", "language": "en", "text": "bus station pullman", "expected": "plain", "now": "right"}
+{"id": "ol_255", "set": "dev", "language": "en", "text": "train aleppo latakia", "expected": "plain", "now": "right"}
+{"id": "ol_256", "set": "dev", "language": "en", "text": "seven day itinerary", "expected": "plain", "now": "right"}
+{"id": "ol_257", "set": "dev", "language": "en", "text": "weekend from amman", "expected": "plain", "now": "right"}
+{"id": "ol_258", "set": "dev", "language": "en", "text": "family trip with toddler", "expected": "plain", "now": "right"}
+{"id": "ol_259", "set": "dev", "language": "en", "text": "grandparents friendly walks", "expected": "plain", "now": "right"}
+{"id": "ol_260", "set": "dev", "language": "en", "text": "honeymoon ideas", "expected": "plain", "now": "right"}
+{"id": "ol_261", "set": "dev", "language": "en", "text": "study arabic in damascus", "expected": "plain", "now": "right"}
+{"id": "ol_262", "set": "dev", "language": "en", "text": "volunteer opportunities", "expected": "plain", "now": "right"}
+{"id": "ol_263", "set": "dev", "language": "en", "text": "photojournalist accreditation", "expected": "plain", "now": "right"}
+{"id": "ol_264", "set": "dev", "language": "en", "text": "women traveling solo tips", "expected": "plain", "now": "right"}
+{"id": "ol_265", "set": "dev", "language": "en", "text": "lgbt safety", "expected": "plain", "now": "gap"}
+{"id": "ol_266", "set": "dev", "language": "en", "text": "tattoo ok?", "expected": "plain", "now": "right"}
+{"id": "ol_267", "set": "dev", "language": "en", "text": "shorts allowed?", "expected": "plain", "now": "right"}
+{"id": "ol_268", "set": "dev", "language": "en", "text": "mosquito season", "expected": "plain", "now": "right"}
+{"id": "ol_269", "set": "dev", "language": "en", "text": "earthquake damage aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_270", "set": "dev", "language": "en", "text": "unesco danger list", "expected": "plain", "now": "right"}
+{"id": "ol_271", "set": "dev", "language": "en", "text": "souvenir spice mix", "expected": "plain", "now": "right"}
+{"id": "ol_272", "set": "dev", "language": "en", "text": "damascene sword shop", "expected": "plain", "now": "right"}
+{"id": "ol_273", "set": "dev", "language": "en", "text": "rose of damask", "expected": "plain", "now": "right"}
+{"id": "ol_274", "set": "dev", "language": "en", "text": "apricot leather", "expected": "plain", "now": "right"}
+{"id": "ol_275", "set": "dev", "language": "en", "text": "ice cream booza", "expected": "plain", "now": "right"}
+{"id": "ol_276", "set": "dev", "language": "en", "text": "arak brands", "expected": "plain", "now": "right"}
+{"id": "ol_277", "set": "dev", "language": "en", "text": "wine from sweida", "expected": "plain", "now": "right"}
+{"id": "ol_278", "set": "dev", "language": "en", "text": "coffee with cardamom", "expected": "plain", "now": "right"}
+{"id": "ol_279", "set": "dev", "language": "en", "text": "hookah lounge", "expected": "plain", "now": "right"}
+{"id": "ol_280", "set": "dev", "language": "en", "text": "karaoke", "expected": "plain", "now": "right"}
+{"id": "ol_281", "set": "dev", "language": "en", "text": "Which gate is closest to the citadel?", "expected": "plain", "now": "right"}
+{"id": "ol_282", "set": "dev", "language": "en", "text": "Can my daughter swim there without a hijab", "expected": "plain", "now": "right"}
+{"id": "ol_283", "set": "dev", "language": "en", "text": "looking for ceramics", "expected": "plain", "now": "right"}
+{"id": "ol_284", "set": "dev", "language": "en", "text": "handwoven kilims", "expected": "plain", "now": "right"}
+{"id": "ol_285", "set": "dev", "language": "en", "text": "where to park near the souk", "expected": "plain", "now": "right"}
+{"id": "ol_286", "set": "dev", "language": "en", "text": "Is there a night market", "expected": "plain", "now": "right"}
+{"id": "ol_287", "set": "dev", "language": "en", "text": "mosque of Khalid ibn al-Walid restoration status", "expected": "plain", "now": "right"}
+{"id": "ol_288", "set": "dev", "language": "en", "text": "roads to Kassab in winter", "expected": "plain", "now": "right"}
+{"id": "ol_289", "set": "dev", "language": "en", "text": "bring drone through customs", "expected": "plain", "now": "right"}
+{"id": "ol_290", "set": "dev", "language": "en", "text": "adapter for French plugs", "expected": "plain", "now": "right"}
+{"id": "ol_291", "set": "dev", "language": "en", "text": "any escape rooms", "expected": "plain", "now": "right"}
+{"id": "ol_292", "set": "dev", "language": "en", "text": "best knafeh", "expected": "plain", "now": "right"}
+{"id": "ol_293", "set": "dev", "language": "en", "text": "stuffed zucchini", "expected": "plain", "now": "right"}
+{"id": "ol_294", "set": "dev", "language": "en", "text": "kibbeh varieties", "expected": "plain", "now": "right"}
+{"id": "ol_295", "set": "dev", "language": "en", "text": "lentil soup", "expected": "plain", "now": "right"}
+{"id": "ol_296", "set": "dev", "language": "en", "text": "grape leaves", "expected": "plain", "now": "right"}
+{"id": "ol_297", "set": "dev", "language": "en", "text": "fattoush with sumac", "expected": "plain", "now": "right"}
+{"id": "ol_298", "set": "dev", "language": "en", "text": "raw meat dish aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_299", "set": "dev", "language": "en", "text": "sheep head restaurant", "expected": "plain", "now": "right"}
+{"id": "ol_300", "set": "dev", "language": "en", "text": "liver sandwiches", "expected": "plain", "now": "right"}
+{"id": "ol_301", "set": "dev", "language": "en", "text": "camel meat", "expected": "plain", "now": "right"}
+{"id": "ol_302", "set": "dev", "language": "en", "text": "fresh juice stalls", "expected": "plain", "now": "right"}
+{"id": "ol_303", "set": "dev", "language": "en", "text": "sugarcane juice", "expected": "plain", "now": "right"}
+{"id": "ol_304", "set": "dev", "language": "en", "text": "liquorice drink", "expected": "plain", "now": "right"}
+{"id": "ol_305", "set": "dev", "language": "en", "text": "tamarind drink ramadan", "expected": "plain", "now": "right"}
+{"id": "ol_306", "set": "dev", "language": "en", "text": "date palms palmyra", "expected": "plain", "now": "right"}
+{"id": "ol_307", "set": "dev", "language": "en", "text": "olive harvest season idlib", "expected": "plain", "now": "right"}
+{"id": "ol_308", "set": "dev", "language": "en", "text": "cotton fields", "expected": "plain", "now": "right"}
+{"id": "ol_309", "set": "dev", "language": "en", "text": "wheat harvest", "expected": "plain", "now": "right"}
+{"id": "ol_310", "set": "dev", "language": "en", "text": "Euphrates rafting", "expected": "plain", "now": "right"}
+{"id": "ol_311", "set": "dev", "language": "en", "text": "rock climbing", "expected": "plain", "now": "right"}
+{"id": "ol_312", "set": "dev", "language": "en", "text": "paragliding", "expected": "plain", "now": "right"}
+{"id": "ol_313", "set": "dev", "language": "en", "text": "caves near latakia", "expected": "plain", "now": "right"}
+{"id": "ol_314", "set": "dev", "language": "en", "text": "waterfalls", "expected": "plain", "now": "right"}
+{"id": "ol_315", "set": "dev", "language": "en", "text": "hot springs", "expected": "plain", "now": "right"}
+{"id": "ol_316", "set": "dev", "language": "en", "text": "ski resort", "expected": "plain", "now": "right"}
+{"id": "ol_317", "set": "dev", "language": "en", "text": "golf", "expected": "plain", "now": "right"}
+{"id": "ol_318", "set": "dev", "language": "en", "text": "tennis courts", "expected": "plain", "now": "right"}
+{"id": "ol_319", "set": "dev", "language": "en", "text": "swimming pool ladies day", "expected": "plain", "now": "right"}
+{"id": "ol_320", "set": "dev", "language": "en", "text": "kids amusement park", "expected": "plain", "now": "right"}
+{"id": "ol_321", "set": "dev", "language": "en", "text": "puppet theatre", "expected": "plain", "now": "right"}
+{"id": "ol_322", "set": "dev", "language": "en", "text": "storyteller nofara", "expected": "plain", "now": "right"}
+{"id": "ol_323", "set": "dev", "language": "en", "text": "shadow play karagoz", "expected": "plain", "now": "right"}
+{"id": "ol_324", "set": "dev", "language": "en", "text": "sufi whirling", "expected": "plain", "now": "right"}
+{"id": "ol_325", "set": "dev", "language": "en", "text": "dabke wedding", "expected": "plain", "now": "right"}
+{"id": "ol_326", "set": "dev", "language": "en", "text": "traditional costume", "expected": "plain", "now": "right"}
+{"id": "ol_327", "set": "dev", "language": "en", "text": "brocade loom demonstration", "expected": "plain", "now": "right"}
+{"id": "ol_328", "set": "dev", "language": "en", "text": "blown glass factory", "expected": "plain", "now": "right"}
+{"id": "ol_329", "set": "dev", "language": "en", "text": "inlaid wood backgammon board", "expected": "plain", "now": "right"}
+{"id": "ol_330", "set": "dev", "language": "en", "text": "damascus steel", "expected": "plain", "now": "right"}
+{"id": "ol_331", "set": "dev", "language": "en", "text": "copper alley aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_332", "set": "dev", "language": "en", "text": "goldsmith", "expected": "plain", "now": "right"}
+{"id": "ol_333", "set": "dev", "language": "en", "text": "second hand books", "expected": "plain", "now": "right"}
+{"id": "ol_334", "set": "dev", "language": "en", "text": "old postcards", "expected": "plain", "now": "right"}
+{"id": "ol_335", "set": "dev", "language": "en", "text": "stamps and coins", "expected": "plain", "now": "right"}
+{"id": "ol_336", "set": "dev", "language": "en", "text": "maps of ancient syria", "expected": "plain", "now": "right"}
+{"id": "ol_337", "set": "dev", "language": "en", "text": "tour in Dutch", "expected": "plain", "now": "gap"}
+{"id": "ol_338", "set": "dev", "language": "en", "text": "audio guide", "expected": "plain", "now": "right"}
+{"id": "ol_339", "set": "dev", "language": "en", "text": "guide who speaks Italian", "expected": "plain", "now": "right"}
+{"id": "ol_340", "set": "dev", "language": "en", "text": "group discount", "expected": "plain", "now": "right"}
+{"id": "ol_341", "set": "dev", "language": "en", "text": "opening times Sunday", "expected": "plain", "now": "right"}
+{"id": "ol_342", "set": "dev", "language": "en", "text": "closed on Tuesday?", "expected": "plain", "now": "right"}
+{"id": "ol_343", "set": "dev", "language": "en", "text": "renovation works", "expected": "plain", "now": "right"}
+{"id": "ol_344", "set": "dev", "language": "en", "text": "ticket for foreigners", "expected": "plain", "now": "right"}
+{"id": "ol_345", "set": "dev", "language": "en", "text": "student reduction", "expected": "plain", "now": "right"}
+{"id": "ol_346", "set": "dev", "language": "en", "text": "luggage storage at bus terminal", "expected": "plain", "now": "right"}
+{"id": "ol_347", "set": "dev", "language": "en", "text": "shared taxi beirut damascus", "expected": "plain", "now": "right"}
+{"id": "ol_348", "set": "dev", "language": "en", "text": "border fees", "expected": "plain", "now": "right"}
+{"id": "ol_349", "set": "dev", "language": "en", "text": "overstay penalty", "expected": "plain", "now": "right"}
+{"id": "ol_350", "set": "dev", "language": "en", "text": "residence permit", "expected": "plain", "now": "right"}
+{"id": "ol_351", "set": "dev", "language": "en", "text": "extend tourist visa", "expected": "plain", "now": "right"}
+{"id": "ol_352", "set": "dev", "language": "en", "text": "lost my phone charger", "expected": "plain", "now": "right"}
+{"id": "ol_353", "set": "dev", "language": "en", "text": "broken suitcase wheel", "expected": "plain", "now": "right"}
+{"id": "ol_354", "set": "dev", "language": "en", "text": "shoe repair", "expected": "plain", "now": "right"}
+{"id": "ol_355", "set": "dev", "language": "en", "text": "sewing kit", "expected": "plain", "now": "right"}
+{"id": "ol_356", "set": "dev", "language": "en", "text": "baby formula", "expected": "plain", "now": "right"}
+{"id": "ol_357", "set": "dev", "language": "en", "text": "diapers", "expected": "plain", "now": "right"}
+{"id": "ol_358", "set": "dev", "language": "en", "text": "stroller friendly", "expected": "plain", "now": "right"}
+{"id": "ol_359", "set": "dev", "language": "en", "text": "nursing room", "expected": "plain", "now": "right"}
+{"id": "ol_360", "set": "dev", "language": "en", "text": "allergic to sesame", "expected": "plain", "now": "right"}
+{"id": "ol_361", "set": "dev", "language": "en", "text": "lactose intolerant", "expected": "plain", "now": "right"}
+{"id": "ol_362", "set": "dev", "language": "en", "text": "celiac bread", "expected": "plain", "now": "right"}
+{"id": "ol_363", "set": "dev", "language": "en", "text": "halal", "expected": "plain", "now": "right"}
+{"id": "ol_364", "set": "dev", "language": "en", "text": "kosher", "expected": "plain", "now": "right"}
+{"id": "ol_365", "set": "dev", "language": "en", "text": "vegetarian options besides falafel", "expected": "plain", "now": "right"}
+{"id": "ol_366", "set": "dev", "language": "en", "text": "breakfast ful", "expected": "plain", "now": "right"}
+{"id": "ol_367", "set": "dev", "language": "en", "text": "manakish za'atar", "expected": "plain", "now": "right"}
+{"id": "ol_368", "set": "dev", "language": "en", "text": "decaf", "expected": "plain", "now": "right"}
+{"id": "ol_369", "set": "dev", "language": "en", "text": "matcha latte", "expected": "plain", "now": "right"}
+{"id": "ol_370", "set": "dev", "language": "en", "text": "craft beer", "expected": "plain", "now": "right"}
+{"id": "ol_371", "set": "dev", "language": "en", "text": "sunset from Qasioun", "expected": "plain", "now": "right"}
+{"id": "ol_372", "set": "dev", "language": "en", "text": "panoramic viewpoint", "expected": "plain", "now": "right"}
+{"id": "ol_373", "set": "dev", "language": "en", "text": "instagram spots", "expected": "plain", "now": "right"}
+{"id": "ol_374", "set": "dev", "language": "en", "text": "abandoned railway station", "expected": "plain", "now": "right"}
+{"id": "ol_375", "set": "dev", "language": "en", "text": "hejaz railway", "expected": "plain", "now": "right"}
+{"id": "ol_376", "set": "dev", "language": "en", "text": "french mandate buildings", "expected": "plain", "now": "right"}
+{"id": "ol_377", "set": "dev", "language": "en", "text": "ottoman houses", "expected": "plain", "now": "right"}
+{"id": "ol_378", "set": "dev", "language": "en", "text": "Agatha Christie Baron hotel", "expected": "plain", "now": "right"}
+{"id": "ol_379", "set": "dev", "language": "en", "text": "Lawrence of Arabia castle", "expected": "plain", "now": "right"}
+{"id": "ol_380", "set": "dev", "language": "en", "text": "Saladin tomb", "expected": "plain", "now": "right"}
+{"id": "ol_381", "set": "dev", "language": "en", "text": "Rumi connection", "expected": "plain", "now": "right"}
+{"id": "ol_382", "set": "dev", "language": "en", "text": "Ibn Arabi shrine", "expected": "plain", "now": "right"}
+{"id": "ol_383", "set": "dev", "language": "en", "text": "John the Baptist head", "expected": "plain", "now": "right"}
+{"id": "ol_384", "set": "dev", "language": "en", "text": "Sayyida Zaynab visit", "expected": "plain", "now": "right"}
+{"id": "ol_385", "set": "dev", "language": "en", "text": "Alawite mountains villages", "expected": "plain", "now": "right"}
+{"id": "ol_386", "set": "dev", "language": "en", "text": "Yazidi temples", "expected": "plain", "now": "right"}
+{"id": "ol_387", "set": "dev", "language": "en", "text": "Assyrian villages khabur", "expected": "plain", "now": "right"}
+{"id": "ol_388", "set": "dev", "language": "en", "text": "where do locals hang out", "expected": "plain", "now": "right"}
+{"id": "ol_389", "set": "dev", "language": "en", "text": "mezze platter", "expected": "plain", "now": "right"}
+{"id": "ol_390", "set": "dev", "language": "en", "text": "rose water shop", "expected": "plain", "now": "right"}
+{"id": "ol_391", "set": "dev", "language": "en", "text": "spice merchants aleppo", "expected": "plain", "now": "right"}
+{"id": "ol_392", "set": "dev", "language": "en", "text": "inlaid mother of pearl", "expected": "plain", "now": "right"}
+{"id": "ol_393", "set": "dev", "language": "en", "text": "calligraphy studio", "expected": "plain", "now": "right"}
+{"id": "ol_394", "set": "dev", "language": "en", "text": "qanun performance", "expected": "plain", "now": "right"}
+{"id": "ol_395", "set": "dev", "language": "en", "text": "pigeon keepers rooftops", "expected": "plain", "now": "right"}
+{"id": "ol_396", "set": "dev", "language": "en", "text": "donkey ride", "expected": "plain", "now": "right"}
+{"id": "ol_397", "set": "dev", "language": "en", "text": "lavender fields", "expected": "plain", "now": "right"}
+{"id": "ol_398", "set": "dev", "language": "en", "text": "chestnut trees kassab", "expected": "plain", "now": "right"}
+{"id": "ol_399", "set": "dev", "language": "en", "text": "truffles season desert", "expected": "plain", "now": "right"}
+{"id": "ol_400", "set": "dev", "language": "en", "text": "salt lake flamingos", "expected": "plain", "now": "right"}
+{"id": "ol_401", "set": "dev", "language": "en", "text": "wolf sightings", "expected": "plain", "now": "right"}
+{"id": "ol_402", "set": "dev", "language": "en", "text": "hitchhiking", "expected": "plain", "now": "right"}
+{"id": "ol_403", "set": "dev", "language": "en", "text": "carpooling", "expected": "plain", "now": "right"}
+{"id": "ol_404", "set": "dev", "language": "en", "text": "jeep trek", "expected": "plain", "now": "right"}
+{"id": "ol_405", "set": "dev", "language": "en", "text": "helmet needed for motorbike", "expected": "plain", "now": "right"}
+{"id": "ol_406", "set": "dev", "language": "en", "text": "flat tyre help near Hama", "expected": "plain", "now": "right"}
+{"id": "ol_407", "set": "dev", "language": "en", "text": "where can I refill water bottles", "expected": "plain", "now": "right"}
+{"id": "ol_408", "set": "dev", "language": "en", "text": "sparkling water", "expected": "plain", "now": "right"}
+{"id": "ol_409", "set": "dev", "language": "en", "text": "instant noodles", "expected": "plain", "now": "right"}
+{"id": "ol_410", "set": "dev", "language": "en", "text": "peanut allergy", "expected": "plain", "now": "right"}
+{"id": "ol_411", "set": "dev", "language": "en", "text": "ibuprofen", "expected": "plain", "now": "right"}
+{"id": "ol_412", "set": "dev", "language": "en", "text": "contact lenses solution", "expected": "plain", "now": "right"}
+{"id": "ol_413", "set": "dev", "language": "en", "text": "hearing aid batteries", "expected": "plain", "now": "right"}
+{"id": "ol_414", "set": "dev", "language": "en", "text": "elevator in hotel", "expected": "plain", "now": "right"}
+{"id": "ol_415", "set": "dev", "language": "en", "text": "blackout curtains", "expected": "plain", "now": "right"}
+{"id": "ol_416", "set": "dev", "language": "en", "text": "early check in", "expected": "plain", "now": "right"}
+{"id": "ol_417", "set": "dev", "language": "en", "text": "late checkout", "expected": "plain", "now": "right"}
+{"id": "ol_418", "set": "dev", "language": "en", "text": "airport lounge", "expected": "plain", "now": "right"}
+{"id": "ol_419", "set": "dev", "language": "en", "text": "stopover", "expected": "plain", "now": "right"}
+{"id": "ol_420", "set": "dev", "language": "en", "text": "connecting flights via Istanbul", "expected": "plain", "now": "right"}
+{"id": "ol_421", "set": "dev", "language": "en", "text": "baggage allowance", "expected": "plain", "now": "right"}
+{"id": "ol_422", "set": "dev", "language": "en", "text": "prohibited items", "expected": "plain", "now": "right"}
+{"id": "ol_423", "set": "dev", "language": "en", "text": "binoculars allowed?", "expected": "plain", "now": "right"}
+{"id": "ol_424", "set": "dev", "language": "en", "text": "metal detector", "expected": "plain", "now": "right"}
+{"id": "ol_425", "set": "dev", "language": "en", "text": "antiquities smuggling law", "expected": "plain", "now": "right"}
+{"id": "ol_426", "set": "dev", "language": "en", "text": "buying fossils", "expected": "plain", "now": "right"}
+{"id": "ol_427", "set": "dev", "language": "en", "text": "replica coins", "expected": "plain", "now": "right"}
+{"id": "ol_428", "set": "dev", "language": "en", "text": "Phoenician ports", "expected": "plain", "now": "right"}
+{"id": "ol_429", "set": "dev", "language": "en", "text": "Hittite lions", "expected": "plain", "now": "right"}
+{"id": "ol_430", "set": "dev", "language": "en", "text": "Seleucid colony", "expected": "plain", "now": "right"}
+{"id": "ol_431", "set": "dev", "language": "en", "text": "Nabataean tombs", "expected": "plain", "now": "right"}
+{"id": "ol_432", "set": "dev", "language": "en", "text": "Aramean kingdom", "expected": "plain", "now": "right"}
+{"id": "ol_433", "set": "dev", "language": "en", "text": "Mongol invasion", "expected": "plain", "now": "right"}
+{"id": "ol_434", "set": "dev", "language": "en", "text": "Ayyubid walls", "expected": "plain", "now": "right"}
+{"id": "ol_435", "set": "dev", "language": "en", "text": "Tamerlane destruction", "expected": "plain", "now": "right"}
+{"id": "ol_436", "set": "dev", "language": "en", "text": "Baibars mausoleum", "expected": "plain", "now": "right"}
+{"id": "ol_437", "set": "dev", "language": "en", "text": "Sykes Picot", "expected": "plain", "now": "gap"}
+{"id": "ol_438", "set": "dev", "language": "en", "text": "Vichy campaign", "expected": "plain", "now": "right"}
+{"id": "ol_439", "set": "dev", "language": "en", "text": "Arab Kingdom 1920", "expected": "plain", "now": "right"}
+{"id": "ol_440", "set": "dev", "language": "en", "text": "independence day parade", "expected": "plain", "now": "right"}
+{"id": "ol_441", "set": "dev", "language": "en", "text": "mourning customs", "expected": "plain", "now": "right"}
+{"id": "ol_442", "set": "dev", "language": "en", "text": "what gift to bring to a host", "expected": "plain", "now": "right"}
+{"id": "ol_443", "set": "dev", "language": "en", "text": "left hand eating rude?", "expected": "plain", "now": "right"}
+{"id": "ol_444", "set": "dev", "language": "en", "text": "haggle politely", "expected": "plain", "now": "right"}
+{"id": "ol_445", "set": "dev", "language": "en", "text": "beggars", "expected": "plain", "now": "right"}
+{"id": "ol_446", "set": "dev", "language": "en", "text": "pickpockets", "expected": "plain", "now": "right"}
+{"id": "ol_447", "set": "dev", "language": "en", "text": "curfew", "expected": "plain", "now": "right"}
+{"id": "ol_448", "set": "new", "language": "en", "text": "best hammam in Damascus old city", "expected": "plain", "now": "right"}
+{"id": "ol_449", "set": "new", "language": "en", "text": "glassblowing demonstrations", "expected": "plain", "now": "right"}
+{"id": "ol_450", "set": "new", "language": "en", "text": "shipping carpets home", "expected": "plain", "now": "right"}
+{"id": "ol_451", "set": "new", "language": "en", "text": "sleeper trains", "expected": "plain", "now": "right"}
+{"id": "ol_452", "set": "new", "language": "en", "text": "border fees at Nasib", "expected": "plain", "now": "right"}
+{"id": "ol_453", "set": "new", "language": "en", "text": "motorcycle rental", "expected": "plain", "now": "right"}
+{"id": "ol_454", "set": "new", "language": "en", "text": "is tap water drinkable", "expected": "plain", "now": "right"}
+{"id": "ol_455", "set": "new", "language": "en", "text": "dress code for women in mosques", "expected": "plain", "now": "right"}
+{"id": "ol_456", "set": "new", "language": "en", "text": "sunscreen brands", "expected": "plain", "now": "right"}
+{"id": "ol_457", "set": "new", "language": "en", "text": "Ottoman architecture walking tour", "expected": "plain", "now": "right"}
+{"id": "ol_458", "set": "new", "language": "en", "text": "bank holidays", "expected": "plain", "now": "right"}
+{"id": "ol_459", "set": "new", "language": "en", "text": "wine tasting", "expected": "plain", "now": "right"}
+{"id": "ol_460", "set": "new", "language": "en", "text": "camel ride Palmyra", "expected": "plain", "now": "right"}
+{"id": "ol_461", "set": "new", "language": "en", "text": "currency black market", "expected": "plain", "now": "right"}
+{"id": "ol_462", "set": "new", "language": "en", "text": "haircut price", "expected": "plain", "now": "right"}
+{"id": "ol_463", "set": "new", "language": "en", "text": "student discounts", "expected": "plain", "now": "right"}
+{"id": "ol_464", "set": "new", "language": "en", "text": "Assyrian villages", "expected": "plain", "now": "right"}
+{"id": "ol_465", "set": "new", "language": "en", "text": "Easter celebrations Maaloula", "expected": "plain", "now": "right"}
+{"id": "ol_466", "set": "new", "language": "en", "text": "vegetarian food Homs", "expected": "plain", "now": "right"}
+{"id": "ol_467", "set": "new", "language": "en", "text": "power cuts", "expected": "plain", "now": "right"}
+{"id": "ol_468", "set": "new", "language": "en", "text": "tailor made suit", "expected": "plain", "now": "right"}
+{"id": "ol_469", "set": "new", "language": "en", "text": "luggage storage", "expected": "plain", "now": "right"}
+{"id": "ol_470", "set": "new", "language": "en", "text": "drone permit", "expected": "plain", "now": "right"}
+{"id": "ol_471", "set": "new", "language": "en", "text": "stray dogs", "expected": "plain", "now": "right"}
+{"id": "ol_472", "set": "new", "language": "en", "text": "birdwatching spots", "expected": "plain", "now": "right"}
+{"id": "ol_473", "set": "new", "language": "en", "text": "tipping etiquette", "expected": "plain", "now": "right"}
+{"id": "ol_474", "set": "new", "language": "en", "text": "car hire with driver", "expected": "plain", "now": "right"}
+{"id": "ol_475", "set": "new", "language": "en", "text": "overnight bus Aleppo Damascus", "expected": "plain", "now": "right"}
+{"id": "ol_476", "set": "new", "language": "en", "text": "ancient synagogues", "expected": "plain", "now": "right"}
+{"id": "ol_477", "set": "new", "language": "en", "text": "Crusader castles near Tartus", "expected": "plain", "now": "right"}
+{"id": "ol_478", "set": "new", "language": "en", "text": "Hittite inscriptions", "expected": "plain", "now": "right"}
+{"id": "ol_479", "set": "new", "language": "en", "text": "damask roses festival", "expected": "plain", "now": "right"}
+{"id": "ol_480", "set": "new", "language": "en", "text": "hammam for women", "expected": "plain", "now": "right"}
+{"id": "ol_481", "set": "new", "language": "en", "text": "olive oil soap", "expected": "plain", "now": "right"}
+{"id": "ol_482", "set": "new", "language": "en", "text": "is the citadel open on Friday", "expected": "plain", "now": "right"}
+{"id": "ol_483", "set": "new", "language": "en", "text": "museum opening times", "expected": "plain", "now": "right"}
+{"id": "ol_484", "set": "new", "language": "en", "text": "eSIM coverage", "expected": "plain", "now": "gap"}
+{"id": "ol_485", "set": "new", "language": "en", "text": "how cold is January", "expected": "plain", "now": "right"}
+{"id": "ol_486", "set": "new", "language": "en", "text": "mosaic workshops", "expected": "plain", "now": "right"}
+{"id": "ol_487", "set": "new", "language": "en", "text": "backgammon boards", "expected": "plain", "now": "right"}
+{"id": "ol_488", "set": "new", "language": "en", "text": "silk brocade", "expected": "plain", "now": "right"}
+{"id": "ol_489", "set": "new", "language": "en", "text": "Umayyad desert castles", "expected": "plain", "now": "right"}
+{"id": "ol_490", "set": "new", "language": "en", "text": "Roman aqueducts", "expected": "plain", "now": "right"}
+{"id": "ol_491", "set": "new", "language": "en", "text": "gluten free", "expected": "plain", "now": "right"}
+{"id": "ol_492", "set": "new", "language": "en", "text": "halal certification", "expected": "plain", "now": "right"}
+{"id": "ol_493", "set": "new", "language": "en", "text": "Yezidi temples", "expected": "plain", "now": "right"}
+{"id": "ol_494", "set": "new", "language": "en", "text": "swimming pools for ladies", "expected": "plain", "now": "right"}
+{"id": "ol_495", "set": "new", "language": "en", "text": "prescription medicine rules", "expected": "plain", "now": "right"}
+{"id": "ol_496", "set": "new", "language": "en", "text": "pharmacy night duty", "expected": "plain", "now": "right"}
+{"id": "ol_497", "set": "new", "language": "en", "text": "wheelchair ramps", "expected": "plain", "now": "right"}
+{"id": "ol_498", "set": "new", "language": "en", "text": "laundromat", "expected": "plain", "now": "right"}
+{"id": "ol_499", "set": "new", "language": "en", "text": "translator hire", "expected": "plain", "now": "right"}
+{"id": "ol_500", "set": "new", "language": "en", "text": "Armenian quarter restaurants", "expected": "plain", "now": "right"}
+{"id": "ol_501", "set": "new", "language": "en", "text": "jasmine perfume", "expected": "plain", "now": "right"}
+{"id": "ol_502", "set": "new", "language": "en", "text": "ice cream Bakdash", "expected": "plain", "now": "right"}
+{"id": "ol_503", "set": "new", "language": "en", "text": "Agatha Christie", "expected": "plain", "now": "right"}
+{"id": "ol_504", "set": "new", "language": "en", "text": "Lawrence of Arabia", "expected": "plain", "now": "gap"}
+{"id": "ol_505", "set": "routes", "language": "de", "text": "Wie komme ich nach Homs?", "expected": "note", "now": "right"}
+{"id": "ol_506", "set": "routes", "language": "de", "text": "Wie weit ist es bis Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_507", "set": "routes", "language": "de", "text": "Wo kann man in Hama gut essen", "expected": "note", "now": "right"}
+{"id": "ol_508", "set": "routes", "language": "de", "text": "Ich suche ein Hotel in Tartus", "expected": "note", "now": "right"}
+{"id": "ol_509", "set": "routes", "language": "de", "text": "Fahren Busse nach Latakia", "expected": "note", "now": "right"}
+{"id": "ol_510", "set": "routes", "language": "de", "text": "Ich will nach Palmyra", "expected": "note", "now": "right"}
+{"id": "ol_511", "set": "routes", "language": "de", "text": "Gibt es einen Zug nach Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_512", "set": "routes", "language": "de", "text": "Wann macht die Zitadelle auf", "expected": "note", "now": "right"}
+{"id": "ol_513", "set": "routes", "language": "de", "text": "Ich bin in Damaskus und brauche ein Taxi", "expected": "note", "now": "right"}
+{"id": "ol_514", "set": "routes", "language": "de", "text": "Kann ich mit Euro zahlen in Homs", "expected": "note", "now": "right"}
+{"id": "ol_515", "set": "routes", "language": "de", "text": "Meine Frau und ich fahren nach Bosra", "expected": "note", "now": "right"}
+{"id": "ol_516", "set": "routes", "language": "es", "text": "como llego a Homs", "expected": "note", "now": "right"}
+{"id": "ol_517", "set": "routes", "language": "es", "text": "donde puedo comer en Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_518", "set": "routes", "language": "es", "text": "cuanto cuesta un taxi a Damasco", "expected": "note", "now": "right"}
+{"id": "ol_519", "set": "routes", "language": "es", "text": "quiero ir a Palmyra manana", "expected": "note", "now": "right"}
+{"id": "ol_520", "set": "routes", "language": "es", "text": "hay hoteles en Hama", "expected": "note", "now": "right"}
+{"id": "ol_521", "set": "routes", "language": "es", "text": "es peligroso viajar a Homs", "expected": "note", "now": "right"}
+{"id": "ol_522", "set": "routes", "language": "es", "text": "mi mujer y yo vamos a Latakia", "expected": "note", "now": "right"}
+{"id": "ol_523", "set": "routes", "language": "es", "text": "busco un hotel barato en Damasco", "expected": "note", "now": "right"}
+{"id": "ol_524", "set": "routes", "language": "es", "text": "a que hora abre la ciudadela", "expected": "note", "now": "right"}
+{"id": "ol_525", "set": "routes", "language": "it", "text": "come arrivo a Homs", "expected": "note", "now": "gap"}
+{"id": "ol_526", "set": "routes", "language": "it", "text": "dove posso mangiare ad Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_527", "set": "routes", "language": "it", "text": "quanto costa un taxi per Damasco", "expected": "note", "now": "right"}
+{"id": "ol_528", "set": "routes", "language": "it", "text": "vorrei andare a Palmira domani", "expected": "note", "now": "right"}
+{"id": "ol_529", "set": "routes", "language": "it", "text": "ci sono hotel a Hama", "expected": "note", "now": "right"}
+{"id": "ol_530", "set": "routes", "language": "it", "text": "io e mia moglie andiamo a Bosra", "expected": "note", "now": "right"}
+{"id": "ol_531", "set": "routes", "language": "it", "text": "a che ora apre la cittadella", "expected": "note", "now": "right"}
+{"id": "ol_532", "set": "routes", "language": "nl", "text": "hoe kom ik in Homs", "expected": "note", "now": "right"}
+{"id": "ol_533", "set": "routes", "language": "nl", "text": "waar kan ik eten in Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_534", "set": "routes", "language": "nl", "text": "ik wil naar Palmyra", "expected": "note", "now": "right"}
+{"id": "ol_535", "set": "routes", "language": "nl", "text": "wat kost een taxi naar Damascus", "expected": "note", "now": "right"}
+{"id": "ol_536", "set": "routes", "language": "nl", "text": "is er een bus naar Hama", "expected": "note", "now": "right"}
+{"id": "ol_537", "set": "routes", "language": "nl", "text": "hoe laat gaat het museum open", "expected": "note", "now": "right"}
+{"id": "ol_538", "set": "routes", "language": "pl", "text": "jak dojade do Homs", "expected": "note", "now": "right"}
+{"id": "ol_539", "set": "routes", "language": "pl", "text": "gdzie moge zjesc w Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_540", "set": "routes", "language": "pl", "text": "ile kosztuje taksowka do Damaszku", "expected": "note", "now": "right"}
+{"id": "ol_541", "set": "routes", "language": "cs", "text": "kde se muzu najist v Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_542", "set": "routes", "language": "sv", "text": "hur kommer jag till Homs", "expected": "note", "now": "right"}
+{"id": "ol_543", "set": "routes", "language": "sv", "text": "var kan jag ata i Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_544", "set": "routes", "language": "no", "text": "hvordan kommer jeg til Homs", "expected": "note", "now": "right"}
+{"id": "ol_545", "set": "routes", "language": "fi", "text": "miten paasen Homsiin", "expected": "note", "now": "right"}
+{"id": "ol_546", "set": "routes", "language": "tr", "text": "Homs'a nasil giderim", "expected": "note", "now": "right"}
+{"id": "ol_547", "set": "routes", "language": "tr", "text": "Halepte nerede yemek yenir", "expected": "note", "now": "right"}
+{"id": "ol_548", "set": "routes", "language": "tr", "text": "Hama'da ucuz otel var mi", "expected": "note", "now": "right"}
+{"id": "ol_549", "set": "routes", "language": "tr", "text": "Sam'a taksi ne kadar", "expected": "note", "now": "gap"}
+{"id": "ol_550", "set": "routes", "language": "tr", "text": "karim ve ben Lazkiye'ye gidiyoruz", "expected": "note", "now": "right"}
+{"id": "ol_551", "set": "routes", "language": "pt", "text": "como chego a Homs", "expected": "note", "now": "right"}
+{"id": "ol_552", "set": "routes", "language": "pt", "text": "onde posso comer em Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_553", "set": "routes", "language": "pt", "text": "quanto custa um taxi para Damasco", "expected": "note", "now": "right"}
+{"id": "ol_554", "set": "routes", "language": "pt", "text": "quero ir a Palmira amanha", "expected": "note", "now": "right"}
+{"id": "ol_555", "set": "routes", "language": "ro", "text": "cum ajung la Homs", "expected": "note", "now": "right"}
+{"id": "ol_556", "set": "routes", "language": "ro", "text": "unde pot manca in Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_557", "set": "routes", "language": "id", "text": "bagaimana cara ke Homs", "expected": "note", "now": "right"}
+{"id": "ol_558", "set": "routes", "language": "id", "text": "di mana saya bisa makan di Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_559", "set": "routes", "language": "id", "text": "saya mau ke Palmyra besok", "expected": "note", "now": "right"}
+{"id": "ol_560", "set": "routes", "language": "id", "text": "berapa harga taksi ke Damaskus", "expected": "note", "now": "right"}
+{"id": "ol_561", "set": "routes", "language": "tl", "text": "paano pumunta sa Homs", "expected": "note", "now": "right"}
+{"id": "ol_562", "set": "routes", "language": "tl", "text": "saan pwede kumain sa Aleppo", "expected": "note", "now": "right"}
+{"id": "ol_563", "set": "routes", "language": "vi", "text": "lam sao den Homs", "expected": "note", "now": "right"}
+{"id": "ol_564", "set": "routes", "language": "sw", "text": "nitafikaje Homs", "expected": "note", "now": "right"}
+{"id": "ol_565", "set": "routes", "language": "fr", "text": "comment je vais a Homs", "expected": "note", "now": "right"}
+{"id": "ol_566", "set": "routes", "language": "fr", "text": "je veux aller a Palmyre demain", "expected": "note", "now": "right"}
+{"id": "ol_567", "set": "routes", "language": "fr", "text": "combien coute un taxi pour Damas", "expected": "note", "now": "right"}
+{"id": "ol_568", "set": "routes", "language": "fr", "text": "ma femme et moi allons a Bosra", "expected": "note", "now": "right"}
+{"id": "ol_569", "set": "routes", "language": "fr", "text": "a quelle heure ouvre la citadelle", "expected": "note", "now": "right"}
+{"id": "ol_570", "set": "routes", "language": "fr", "text": "on peut payer en euros a Homs", "expected": "note", "now": "right"}
+{"id": "ol_571", "set": "routes", "language": "fr", "text": "il y a un train pour Alep", "expected": "note", "now": "gap"}
+{"id": "ol_572", "set": "routes", "language": "cy", "text": "sut mae cyrraedd Homs", "expected": "note", "now": "right"}
+{"id": "ol_573", "set": "routes", "language": "hu", "text": "hogyan jutok el Homsba", "expected": "note", "now": "right"}
+{"id": "ol_574", "set": "routes", "language": "sr", "text": "kako da dodjem do Homsa", "expected": "note", "now": "right"}
+{"id": "ol_575", "set": "routes", "language": "sq", "text": "si te shkoj ne Homs", "expected": "note", "now": "right"}

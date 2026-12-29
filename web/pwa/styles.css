@@ -375,6 +375,7 @@ pre.mono-box {
   padding: 10px 13px;
   border-radius: 12px;
   white-space: pre-wrap;
+  unicode-bidi: plaintext; /* English lines read from the left, also on the Arabic page */
   font-size: 0.93rem;
 }
 

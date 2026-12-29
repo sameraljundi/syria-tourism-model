@@ -1,7 +1,7 @@
 """Arabic in Latin letters: "halab amne hal2?" has to get the same answer as "حلب آمنة هلق؟".
 
 On 29 December 2026 it got a list of sights, and "fi nar bl fondo2" (a fire in the hotel) got no number to call, because every rule read Arabic
-letters or English words. `eval/syria_bench/latin_letters_v1.jsonl` holds 220 messages with their Arabic spelling. The set "new"
+letters or English words. `eval/syria_bench/latin_letters_v1.jsonl` holds 245 messages with their Arabic spelling. The set "new"
 was written after the reader and tried once before the reader was changed for it.
 """
 

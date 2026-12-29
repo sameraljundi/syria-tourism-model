@@ -128,7 +128,8 @@ def test_palmyra_answer_says_which_monuments_were_destroyed(service: SyriaChatSe
     slugs = [s["slug"] for s in out["sources"]]
     assert slugs[0] == "site_of_palmyra"
     assert "sz_mishwar_48" not in slugs, "the short import lists the destroyed arch as a sight"
-    assert "دُمّر قوس النصر ومعبدا بل وبعلشمين عام 2015" in out["reply"]
+    said = "The triumphal arch and the temples of Bel and Baalshamin were destroyed in 2015" if question.isascii() else "دُمّر قوس النصر ومعبدا بل وبعلشمين عام 2015"
+    assert said in out["reply"]
 
 
 def test_list_of_a_governorate_describes_places_with_verified_records(service: SyriaChatService) -> None:

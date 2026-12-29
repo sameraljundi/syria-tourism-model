@@ -18,6 +18,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.schemas import QueryFrame
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
+from core.retrieval.language import mark_language
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_top_places
 from core.safety import (
@@ -26,10 +27,12 @@ from core.safety import (
     FOOD_ALLERGY,
     NOT_KNOWN_IF_CARDS,
     NOT_KNOWN_IF_SAFE,
+    OTHER_LANGUAGE,
     AreaAdvisory,
     add_advisories,
     advisories_for,
     asks_something,
+    calls_for_help,
     emergency_reply,
     is_reference_only,
     tells_what_happened,
@@ -130,6 +133,19 @@ def _only_names_a_place(words: List[str], frame: QueryFrame, records: List[Retri
     return bool(records) and any(len(words) <= len(name.split()) for name in frame.canonical_names)
 
 
+def _is_the_name(text: str, record: RetrievedCandidate) -> bool:
+    words = [w for w in re.findall(r"\w+", text) if len(w) > 1]
+    return len(match_tokens(" ".join([record.name_ar, record.name_en, *record.other_names]), words)) == len(words)
+
+
+def _names_what_it_shows(frame: QueryFrame) -> bool:
+    """For a message in another language: whether it says where, and also what ("Que voir à Palmyre ?", "Welche Hotels in Aleppo?")."""
+    if frame.primary_intent in ("money_and_payment", "is_it_safe"):
+        return True
+    says_what = frame.primary_intent != "general_syria" or bool(frame.canonical_names)
+    return says_what and bool(frame.hard_constraints.get("governorate_ids"))
+
+
 def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGDecision, db_path) -> List[RetrievedCandidate]:
     """What to show when no record matches the words of a general question about one governorate ("What makes Homs special?").
 
@@ -159,12 +175,18 @@ def compile_evidence_pack(
 ) -> EvidencePack:
     """Run retrieval + CRAG gate and compile one canonical `EvidencePack`."""
     asked_words = list(frame.subject_tokens)  # retrieval adds dictionary names to the frame
+    mark_language(turn, frame, db_path=db_path)
     candidates = retrieve_for_frame(turn, frame, db_path=db_path, limit=limit)
+    if any(_is_the_name(turn.clean_text, c) for c in candidates):
+        frame.in_other_language = frame.answer_in_english = False  # "Tell Leilan" says nothing about the language
     has_food_allergy = bool(frame.hard_constraints.get("food_allergy"))
     if has_food_allergy:
         # The word "pistachio" finds the pistachio sweets, for a traveler who must not eat them
         candidates = [c for c in candidates if c.source_table not in _FOOD_TABLES]
     decision: CRAGDecision = evaluate_evidence(frame, candidates)
+    if frame.in_other_language and not _names_what_it_shows(frame):
+        # Records that share a few letters with "Wir haben uns verlaufen und es ist dunkel" say nothing about it
+        decision = CRAGDecision(verdict="UNKNOWN_NAMED_ENTITY", reason="other_language")
     top_places = _top_places_instead(turn, frame, decision, db_path)
     decision.accepted_candidates = decision.accepted_candidates or top_places
     for rec in decision.accepted_candidates:
@@ -215,8 +237,16 @@ def compile_evidence_pack(
     is_word_meaning = decision.reason == "dictionary_meaning"
     wants_history = asks_about_history(turn.normalized_ar)
     tells_history = wants_history and any(c.history for c in shown[:MAX_SHOWN_RECORDS])
-    if tells_what_happened(turn.clean_text) and frame.entity_resolution_type != "ACTION_OR_SAFETY":
+    nothing_understood = not frame.topic_recognised and not decision.accepted_candidates and not frame.named_entity_candidate
+    is_foreign_word = not (frame.answer_in_english or turn.latin_text or frame.hard_constraints.get("governorate_ids")) and not (
+        _ARABIC_LETTER_RE.search(turn.clean_text)
+    )
+    if frame.in_other_language:
+        advisories.insert(0, OTHER_LANGUAGE)
+    elif tells_what_happened(turn.clean_text) and frame.entity_resolution_type != "ACTION_OR_SAFETY":
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
+    elif not frame.topic_recognised and calls_for_help(turn.clean_text) or nothing_understood and is_foreign_word:
+        advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "ساعدوني السيارة عطلانة", "Hilfe!"
     elif frame.primary_intent == "is_it_safe" and not (
         asks_something(turn.clean_text) or frame.hard_constraints.get("governorate_ids") or frame.hard_constraints["whole_country"]
     ):
@@ -246,6 +276,7 @@ def compile_evidence_pack(
         asks_about_history=wants_history,
         fixed_text_only=(
             is_word_meaning
+            or frame.in_other_language
             or has_food_allergy
             or bool(frame.road)
             or frame.primary_intent in ("money_and_payment", "is_it_safe")
@@ -438,6 +469,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     if verdict == "UNKNOWN_NAMED_ENTITY":
         if pack.top_places_instead:
             return _render_top_places_instead(pack, is_en)
+        if pack.query_frame.in_other_language:
+            return ""  # `OTHER_LANGUAGE` above says it all
         entity = pack.query_frame.named_entity_candidate
         if is_en:
             if entity:

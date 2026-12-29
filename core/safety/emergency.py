@@ -90,6 +90,13 @@ def _load_rules() -> _RuleSet:
     return _RuleSet(services=raw["services"], groups=groups, rules=rules)
 
 
+def rule_words() -> List[str]:
+    """The Arabic words that the rules look for, for whoever has to spell them: "خطفو", "مخطوف", "قذيفه"."""
+    raw: Dict[str, Any] = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    looked_for = {group for rule in raw["rules"] for group in rule["all"]}
+    return sorted({word for group in looked_for for word in re.findall(r"[\u0621-\u064a]{3,}", " ".join(raw["groups"][group]))})
+
+
 def _within_window(spans: List[List[_Span]], window: int) -> bool:
     """True when one span can be picked from each list with at most `window` words between them."""
     for _, end in sorted({s for group in spans for s in group}):
@@ -135,6 +142,11 @@ def tells_what_happened(text: str) -> bool:
     An emergency in words that no rule knows still reads like this, and a travel question hardly ever does.
     """
     return not asks_something(text) and any(_has_group(text, group) for group in _SOMEBODY)
+
+
+def calls_for_help(text: str) -> bool:
+    """True for "ساعدوني" and "النجدة", whatever else the message says. "ساعدني" and "help me" also ask for a hotel."""
+    return _has_group(text, "cry_for_help")
 
 
 def _has_group(text: str, group: str) -> bool:

@@ -343,7 +343,9 @@ class SyriaChatService:
             frame.context_governorate = context_governorate.strip().lower().replace("-", "_").replace(" ", "_")
             frame.governorate_ids = frame.governorate_ids or [frame.context_governorate]
         pack = compile_evidence_pack(turn, frame, db_path=self.db_path, limit=max(top_k, 6))
-        effective_dialect = norm_dialect if norm_dialect in DIALECT_LABELS else turn.dialect
+        # An English question gets an English answer, also when nobody changed the menu. Emergency texts come in both languages
+        in_english = frame.answer_in_english and pack.crag_verdict != "SAFETY_OVERRIDE"
+        effective_dialect = "en" if in_english else norm_dialect if norm_dialect in DIALECT_LABELS else turn.dialect
 
         # Hard upstream verdicts never invoke the LLM (zero hallucination, instant latency)
         bypass_llm_verdicts = {

@@ -85,18 +85,18 @@ def _places_with_a_condition() -> list[sqlite3.Row]:
 
 @pytest.mark.parametrize("language", ["ar", "en"])
 def test_every_answer_says_that_a_place_is_closed_damaged_or_restricted(service: SyriaChatService, language: str) -> None:
-    is_en = language == "en"
     places = {row["slug"]: row for row in _places_with_a_condition()}
     assert len(places) > 150
     questions = {row[f"name_{language}"] for row in places.values()}
     for gid in GOVERNORATE_NAMES:
-        city = governorate_name(gid, is_en=is_en)
-        questions.add(f"What should I see in {city}?" if is_en else f"شو بشوف ب{city}؟")
+        city = governorate_name(gid, is_en=language == "en")
+        questions.add(f"What should I see in {city}?" if language == "en" else f"شو بشوف ب{city}؟")
 
     missing: set[str] = set()
     seen: set[str] = set()
     for question in sorted(q for q in questions if q):
-        out = service.reply(question, dialect="en" if is_en else "damascene")
+        out = service.reply(question, dialect="en" if language == "en" else "damascene")
+        is_en = out["dialect"] == "en"  # some places have only an English name, and a message in English is answered in English
         for source in out["sources"]:
             if source["slug"] not in places:
                 continue
@@ -104,7 +104,7 @@ def test_every_answer_says_that_a_place_is_closed_damaged_or_restricted(service:
             for line in out["reply"].split("\n"):
                 if line.startswith(f"• {name} — "):
                     seen.add(source["slug"])
-                    if not any(note in line for note in NOTES[language]):
+                    if not any(note in line for note in NOTES["en" if is_en else "ar"]):
                         missing.add(f"{name} ({source['slug']})")
     assert len(seen) > 120
     assert sorted(missing) == [], f"{len(missing)} of {len(seen)} places are shown without their condition"

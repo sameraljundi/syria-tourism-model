@@ -10,6 +10,8 @@ import re
 from functools import lru_cache
 from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
+from core.ingress.english_words import is_english_word
+from core.safety.emergency import detect_emergency, rule_words
 from search_geo.arabic_normalizer import KNOWN_PROCLITIC_TARGETS, normalize_arabic
 
 # How a sound is written, with a small cost for the less usual ways. "" is the sound that nobody writes
@@ -26,7 +28,7 @@ _LETTERS: Dict[str, Dict[str, float]] = {
 }
 # What it costs when the Arabic letter is not written: "mataam" has no ع, "7alab" no vowels to miss
 _NOT_WRITTEN = {"ا": 0.4, "و": 0.6, "ي": 0.6, "ة": 0.3, "ه": 0.5, "ع": 0.5, "ء": 0.1, "ق": 0.6}
-_SOUND_RE = re.compile("a(?=yy)|" + "|".join(sorted(map(re.escape, _LETTERS), key=len, reverse=True)))
+_SOUND_RE = re.compile("a(?=yy|y[aeiou])|" + "|".join(sorted(map(re.escape, _LETTERS), key=len, reverse=True)))
 _TOO_FAR = 9.0
 _CLOSE = 0.16
 
@@ -46,17 +48,17 @@ _ASKING = """
 امن امنة امان الوضع الاوضاع خطر خطرة خطير خطيرة خايف خايفة بخوف مشاكل الغام صار صاير عم رح بيصير نصيحة رايك بيعني معناها معناه رحت رحنا زرت زرنا جيت جينا رحلتي رحلتنا سفري حجزي حجزت حاجز حاجزين تذكرتي طيارتي الغيها بلغيها اجلها باجلها مسافر مسافرين رايح رايحة رايحين جاي جايين نازل رقم ارقام سعر اسعار سيارة نضيف نضيفة رخيص رخيصة مطاعم فنادق متاحف قلاع اسواق محلات حلويات كنائس جوامع معالم اثار
 """
 _TELLING = """
-مرتي زوجتي زوجي جوزي ابني بنتي ولدي ولادي عيلتي امي ابي بابا ماما اخي اختي رفيقي رفقاتي لحالي لوحدي ساعدوني ساعدني حريق نزيف وقعت وقع انكسر مات اغمى دم وجع صدري قلبي بلع بلعت شرب مريض مريضة عضني لدغني لدغتني انسرق سرقوني سرقولي سرقو ضايع ضايعة ضعت خطف خطفوا واعي وعي بكم عطيني عندو عندها عنده ساعدونا الحقوني يلحقني بيلحقني يلاحقني لحقوني ضربوني ضربني يضربني هددني يهددني هجموا سرقوا سرق سرقة جوازي حرامي سكين غرق غرقان يغرق
-نار دخان ولعت ولع احترق يحترق انحرقت محروق غاز انفجار انفجر قذيفة قنبلة يختنق مخنوق مخنوقة شرقان نوبة قلبية جلطة سكتة غيبوبة الوعي دايخ دايخة داخ انجرح جرح ينزف عرق يعرق ماسك ماسكو عضني فقد مسلحين رجال كلب شنطة شنطتي غريب غريبة لقيت غرقت عقرب حية قرصني قرصتني سممني تسممنا استفرغ يستفرغ يتشنج انكسرت وقعنا ايدي رجلي راسي بطني ضهري عيني ماما بابا حامل حبلى تولد انتحر حالي موت اموت بيموت يموت
+مرتي زوجتي زوجي جوزي ابني بنتي ولدي ولادي عيلتي امي ابي بابا ماما اخي اختي رفيقي رفقاتي لحالي لوحدي ساعدوني ساعدني النجدة نجدة حريق نزيف وقعت وقع انكسر مات اغمى دم وجع صدري قلبي بلع بلعت شرب مريض مريضة عضني لدغني لدغتني انسرق سرقوني سرقولي سرقو ضايع ضايعة ضعت خطف خطفوا واعي وعي بكم عطيني عندو عندها عنده ساعدونا الحقوني يلحقني بيلحقني يلاحقني لحقوني ضربوني ضربني يضربني هددني يهددني هجموا سرقوا سرق سرقة جوازي حرامي سكين غرق غرقان يغرق
+نار دخان ولعت ولع احترق يحترق انحرقت محروق غاز انفجار انفجر قذيفة قنبلة يختنق مخنوق مخنوقة شرقان نوبة قلبية جلطة سكتة غيبوبة الوعي دايخ دايخة داخ انجرح جرح ينزف عرق يعرق ماسك ماسكو عضني فقد مسلحين رجال كلب شنطة شنطتي غريب غريبة لقيت غرقت عقرب حية قرصني قرصتني عضتني لسعني لسعتني دعسني دعستو دعستني هجم مسدس سكينة يحرق ضاع ضاعت انجرح انجرحت سممني تسممنا استفرغ يستفرغ يتشنج انكسرت وقعنا ايدي رجلي راسي بطني ضهري عيني ماما بابا حامل حبلى تولد انتحر حالي موت اموت بيموت يموت
 """
 _TELLING_PARTICLES = {"b", "bl", "3a", "mn", "fi", "3am", "la2"}
 # Other words of the questions, beside those of the travel lexicons
 _EVERYDAY = """
 اي اليوم الليلة ليل بالليل صباح الصبح مسا الجمعة السبت الاحد اسبوع شهر سنة يوم يومين ايام ساعة الان الجاي بعد قبل انت هو هي هاد هدول يلي اللي اهلا سلام طيب حلو حلوة افضل غالي كبير صغير مشهور مشهورة قديم قديمة القديمة جديد جديدة مغلق مجاني اغلى منك فات قصة تاريخ مواعيد مواقيت الدوام وطني الوطني معنى يعني شي حدا كل كلشي اكتر اقل غير تاني تانية اول اخر
-عن على من الى في مع بدون بلا امين الامن لغم مخلفات حرب قصف اشتباكات يصير اخبار فكرة مناسب ضروري كلمة تكرم عينك لائحة قائمة يونسكو دليل سياحي صابون غار كرمال مشان منشان عيد رمضان حفلات فعاليات
+ارض حقل جسم تاريخي تاريخية عن على من الى في مع بدون بلا امين الامن لغم مخلفات حرب قصف اشتباكات يصير اخبار فكرة مناسب ضروري كلمة تكرم عينك لائحة قائمة يونسكو دليل سياحي صابون غار كرمال مشان منشان عيد رمضان حفلات فعاليات
 رحلة سفر سفرة حجز تذكرة طيارة طيران زيارة سياحة سياح سايح سوريا سورية بلد البلد مدينة قرية منطقة حارة حي شارع ساحة طريق مطار محطة كراج باص بولمان سرفيس تكسي قطار
 مطعم اكل اكلة اكلات طعام غدا عشا فطور قهوة شاي مي مية شاورما فلافل كباب كبة بوظة سمك مشاوي فندق اوتيل غرفة اوضة نوم مكان محل سوق متحف قلعة جامع اموي كنيسة دير حمام اثرية بحر شط جبل نهر طبيعة حديقة مسرح حفلة موسيقا سهرة سهر هدية هدايا ريحة شقة بطارية فترة وقت تحت فوق جنب جسر صورة صور غاب ظروف جيران غرض ناعورة نواعير ضيعة ضيع مسبح بهارات توما شرقي كارد شوفير غروب نباتي
-المانية فرنسية بريطانية امريكية كندية تركية لبنانية سعودية روسية مصاري فلوس ليرة ليرات دولار يورو كرت كرتا بطاقة فيزا صراف رخص اتفاق عداد تلفون شكوى لبيك سفارة شرطة اسعاف طوارئ دكتور مشفى صيدلية مستشفى دوا ولاد عيلة اهلي ابوي بنت بنات النجدة حادث ضغط سكري حرارة تسمم عضو جواز عربي عربية برنامج خطة عائلة عائلي
+المانية فرنسية بريطانية امريكية كندية تركية لبنانية سعودية روسية مصاري فلوس ليرة ليرات دولار يورو كرت كرتا بطاقة فيزا صراف رخص اتفاق عداد تلفون جزدان جزداني لابتوب موبايل شباك باب درج شكوى لبيك سفارة شرطة اسعاف طوارئ دكتور مشفى صيدلية مستشفى دوا ولاد عيلة اهلي ابوي بنت بنات حادث ضغط سكري حرارة تسمم عضو جواز عربي عربية برنامج خطة عائلة عائلي
 """
 # Verbs in every person: "روح" also gives "بروح", "منروح", "بتروح", "روحوا"
 _VERBS = "روح سافر زور نام اكل وصل قدر شوف عمل تعمل صرف دفع شرب اخد اخذ شتكي نزل طلع فوت جي رجع الغي لغي اجل كنسل كمل ستنى خاف نصحني نصحوني نصحونا نصح سكن ضل بقى قضي مشي تمشى قبل حجز لاقي عرف حكي سبح لبس شتري بعد سكر فتح ركب جيب سمع لحق دور فكر حس صور تغدى تعشى فطر سهر عطي دل عرفني احتاج لزم تنفس نزف حرك تحرك رد صحى توجع".split()
@@ -68,8 +70,10 @@ the is are am was were be been do does did have has had can could may might shou
 this that these those there here what where when which who why how much many any some all best good open closed today tomorrow now safe go visit see get find tell show give take book please thanks hello hi me us trip travel road day days night old new main hall dish meat bread white blue lake bay hill station street rose land fire lost sick call bank card car bus sea fish tea film club spring ride walk men man women woman son help
 le les des du de un une et est sont dans avec pour sur que qui quel quelle quels quelles ou au aux je nous vous il elle ce cette pas plus bonjour merci comment combien manger voyage ville
 ve bir bu ne mi mu var yok icin nerede nasil hangi kac nedir ile en gezi sehir merhaba tesekkurler
+ich wie wo der die das und oder nicht von nach mit ein eine einen kann wir sie komme kommt gibt bitte danke ik hoe waar een naar het van wat kost
+como donde esta para una quiero gracias come dove sono vorrei grazie onde quero
 """.split())
-_MIXED_WORD_RE = re.compile(r"(?=[a-z]*[235679])(?!\d+(?:st|nd|rd|th|km|kms|m|cm|kg|g|h|hr|hrs|min|mins|pm|am|star|stars|d|k|x|usd|eur|syp|lira|days?|nights?|people|persons?|gb|mb)$)(?=[2-9a-z]*[a-z])[a-z2-9']+$")
+MIXED_WORD_RE = re.compile(r"(?=[a-z]*[235679])(?!\d+(?:st|nd|rd|th|km|kms|m|cm|kg|g|h|hr|hrs|min|mins|pm|am|star|stars|d|k|x|usd|eur|syp|lira|days?|nights?|people|persons?|gb|mb)$)(?=[2-9a-z]*[a-z])[a-z2-9']+$")
 _WORD_RE = re.compile(r"[A-Za-z0-9']+")
 _DEIR_EZ_ZOR_RE = re.compile(r"\bd(?:ei|ay|ai|e)r[ -]?(?:[ae][zls]?[ -]?)?z+[aou]+w?r\b", re.IGNORECASE)
 _NOT_ARABIC_LETTERS_RE = re.compile(r"[\u00c0-\u024f\u0370-\u05ff\u0600-\u06ff]")
@@ -89,8 +93,8 @@ def _verbs() -> FrozenSet[str]:
 
 
 @lru_cache(maxsize=1)
-def _vocabulary() -> Tuple[Dict[str, List[str]], FrozenSet[str], FrozenSet[str]]:
-    """The known Arabic words by their consonants, the everyday words among them, and the telling words among those."""
+def _vocabulary() -> Tuple[Dict[str, List[str]], FrozenSet[str], FrozenSet[str], FrozenSet[str]]:
+    """The known Arabic words by their consonants. Then the everyday words, the telling words, and those of the emergency rules alone."""
     from core.nlu import lexicons  # the lexicons are data, but their package needs this one
 
     telling = dict.fromkeys(normalize_arabic(w) for w in [*_ASKING.split(), *_TELLING.split(), *_COMMANDS, *sorted(_verbs())])
@@ -111,13 +115,15 @@ def _vocabulary() -> Tuple[Dict[str, List[str]], FrozenSet[str], FrozenSet[str]]
         if name.isupper():
             add(getattr(lexicons, name))
     add(KNOWN_PROCLITIC_TARGETS)
+    emergency = frozenset(rule_words()) - words.keys()
+    words.update(dict.fromkeys(sorted(emergency)))
     for word in list(words):
         if word.startswith("ال") and len(word) > 4:
             words.setdefault(word[2:])
     index: Dict[str, List[str]] = {}
     for word in (w for w in words if w not in ("بصرة", "بصره")):  # the lexicons have this misspelling of "بصرى"
         index.setdefault(_consonants(word), []).append(word)
-    return index, everyday.union(telling), frozenset(telling) - everyday
+    return index, everyday.union(telling), frozenset(telling) - everyday, emergency
 
 
 # Consonants that one Latin letter can stand for share a key. Vowels, and sounds that are often left out, have none
@@ -170,7 +176,11 @@ def _closest_word(word: str, noun: bool = False) -> Tuple[str, float, bool]:
         without_n = _closest_word(word[:-1], noun)
         if without_n[0].endswith("ا"):
             return without_n
-    index, everyday, telling = _vocabulary()
+    if word.endswith("ah") and len(word) > 3:  # "maftou7ah" is "مفتوحة", but "sila7" is also written "silah"
+        with_h = _closest_word(word[:-1] + "7", noun)
+        without_h = _closest_word(word[:-1], noun)
+        return min(with_h, without_h, key=lambda found: found[1] + (0.15 if found is with_h else 0))
+    index, everyday, telling, emergency = _vocabulary()
     starts = _key_starts()
     sounds = _sounds(word)
     keys: Set[str] = {""}
@@ -179,7 +189,8 @@ def _closest_word(word: str, noun: bool = False) -> Tuple[str, float, bool]:
         keys = {key + option for key in keys for option in options} & starts
     best = ("", _TOO_FAR, False)
     for candidate in (c for key in sorted(keys) for c in index.get(key, ())):
-        cost = _distance(sounds, candidate) - (0.05 if candidate in everyday else 0) + (0.1 if noun and candidate in _verbs() else 0)
+        cost = _distance(sounds, candidate) - (0.05 if candidate in everyday else 0) + (0.15 if noun and candidate in _verbs() else 0)
+        cost += 0.1 if candidate in emergency else 0  # "2al3et sala7 el din" is about "صلاح" and not about "سلاح"
         if cost < best[1]:
             best = (candidate, cost, candidate in telling)
     return best if best[1] <= 0.3 + 0.08 * len(sounds) else ("", _TOO_FAR, False)
@@ -243,15 +254,16 @@ def write_in_arabic(text: str) -> Optional[str]:
     text = _DEIR_EZ_ZOR_RE.sub("دير الزور", text.lower() if text.isupper() else text)
     text = re.sub(r"\b(?:[ae]l-(?=\w)|[aei](sh|[tdrzsn])-(?=\1))", "el ", text, flags=re.IGNORECASE)
     typed = [w for w in _WORD_RE.findall(text) if not w.isdigit()]
-    if len(typed) < 2 or re.search(r"\w[_.@/]\w", text):
+    is_one_call = len(typed) == 1 and MIXED_WORD_RE.fullmatch(typed[0].lower()) and detect_emergency(_read(typed[0].lower())[0])  # "sa3douni!"
+    if len(typed) < 2 and not is_one_call or re.search(r"\w[_.@/]\w", text):
         return None  # one word is a name, and the dictionary has its spellings
     letters = [w.lower() for w in typed]
     is_title = sum(w[0].isupper() for w in typed) > 1
-    foreign = sum(w in _OTHER_LANGUAGES and w not in ("la", "al", "el") for w in letters)
-    mixed = sum(bool(_MIXED_WORD_RE.fullmatch(w)) for w in letters)
+    foreign = sum(w in _OTHER_LANGUAGES and w not in ("la", "al", "el") or len(w) > 4 and is_english_word(w) for w in letters)
+    mixed = sum(bool(MIXED_WORD_RE.fullmatch(w)) for w in letters)
     known = [_read(w, _PARTICLES.get(before, "").endswith("ال-")) for before, w in zip(["", *letters], letters)]
     # "Hammam Bakri" is a name, although "bakri" sounds like "بكرا"
-    told = [arabic for i, ((arabic, tells), w, t) in enumerate(zip(known, letters, typed)) if tells and w not in _OTHER_LANGUAGES and (t.islower() or i == 0 and not is_title)]
+    told = [arabic for i, ((arabic, tells), w, t) in enumerate(zip(known, letters, typed)) if tells and w not in _OTHER_LANGUAGES and not (len(w) > 4 and is_english_word(w)) and (t.islower() or i == 0 and not is_title)]
     if re.search(r"(?<!\S)(?:mn|men|min) .*\b(?:la|lal|3a|3al) ", text):  # "men el matar la ma3loula"
         told.append("من")
     unknown = sum(not arabic for arabic, _ in known)
