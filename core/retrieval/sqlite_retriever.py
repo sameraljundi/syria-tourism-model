@@ -23,6 +23,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import NearPlace, QueryFrame
+from core.nlu.stay_wishes import meet, wish_called
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.lexicon import (
     GENERIC_WORDS,
@@ -569,37 +570,29 @@ def _retrieve_faith_sites(
     return scored[:limit]
 
 
-def _stay_rows(conn: sqlite3.Connection, frame: QueryFrame, governorates: Sequence[str] = (), *, needs: bool = True) -> List[Dict[str, Any]]:
-    """Places to stay in `governorates`, or in the whole country, with what the traveler needs."""
-    clauses: List[str] = []
-    if governorates:
-        clauses.append(f"governorate_id IN ({', '.join('?' for _ in governorates)})")
-    wishes: List[str] = []
-    if needs and frame.hard_constraints.get("solar_24h"):
-        wishes.append("power_24h_solar = 1")
-    if needs and frame.hard_constraints.get("family_kids"):
-        wishes.append("(family_suitable IS NULL OR family_suitable = 1)")
-    for wanted in ([*clauses, *wishes], clauses):  # Without a hotel that is known to have solar power, the others are shown and say so
-        where = f"WHERE {' AND '.join(wanted)}" if wanted else ""
-        try:
-            rows = [dict(r) for r in conn.execute(f"SELECT * FROM stays_v2 {where};", list(governorates)).fetchall()]
-        except sqlite3.OperationalError:
-            return []
-        if rows or not governorates:
-            return rows
-    return []
+def _stay_rows(conn: sqlite3.Connection, frame: QueryFrame, governorates: Sequence[str] = ()) -> List[Dict[str, Any]]:
+    """Places to stay in `governorates`, or in the whole country."""
+    where = f"WHERE governorate_id IN ({', '.join('?' for _ in governorates)})" if governorates else ""
+    try:
+        rows = [dict(r) for r in conn.execute(f"SELECT * FROM stays_v2 {where};", list(governorates)).fetchall()]
+    except sqlite3.OperationalError:
+        return []
+    for_families = [r for r in rows if r["family_suitable"] != 0]
+    return for_families if for_families and frame.hard_constraints.get("family_kids") else rows
 
 
 def _retrieve_stays_v2(conn: sqlite3.Connection, frame: QueryFrame, limit: int = 5) -> List[RetrievedCandidate]:
     if not frame.governorate_ids:
         frame.governorate_ids, frame.hard_constraints["where_not_understood"] = ["damascus"], True
-    return [_stay_candidate(row) for row in _stay_rows(conn, frame, frame.governorate_ids)[:limit]]
+    rows = meet(_stay_rows(conn, frame, frame.governorate_ids), frame.stay_wishes)
+    return [_stay_candidate(row, wishes=frame.stay_wishes) for row in rows[:limit]]
 
 
-def _stay_candidate(s: Dict[str, Any], distance: Tuple[str, str] = ("", "")) -> RetrievedCandidate:
+def _stay_candidate(s: Dict[str, Any], distance: Tuple[str, str] = ("", ""), wishes: Sequence[str] = ()) -> RetrievedCandidate:
     solar_ar, solar_en = ("نعم", "yes") if s.get("power_24h_solar") == 1 else ("قيد التحقق", "not checked")
     cash_lbl = "نعم" if s.get("pay_on_arrival_cash") == 1 else "حسب المنصة"
-    far_ar, far_en = (f"{d} | " if d else "" for d in distance)
+    met = [wish.label for wish in map(wish_called, wishes) if wish.is_met and wish.is_met(s)]
+    first_ar, first_en = ("".join(f"{text} | " for text in texts if text) for texts in zip(distance, *met))
     return RetrievedCandidate(
         source_table="stays_v2",
         slug=str(s.get("slug", "")),
@@ -607,8 +600,8 @@ def _stay_candidate(s: Dict[str, Any], distance: Tuple[str, str] = ("", "")) -> 
         name_en=str(s.get("name_en", "")),
         governorate_id=str(s.get("governorate_id", "")),
         category=str(s.get("stay_type", "stay")),
-        summary_ar=f"{far_ar}طاقة شمسية: {solar_ar} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
-        summary_en=f"{far_en}Solar power: {solar_en} | Platform: {s.get('booking_platform','')}",
+        summary_ar=f"{first_ar}طاقة شمسية: {solar_ar} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
+        summary_en=f"{first_en}Solar power: {solar_en} | Platform: {s.get('booking_platform','')}",
         lat=s.get("lat"),
         lon=s.get("lon"),
         score=8.2,
@@ -631,8 +624,8 @@ def _retrieve_stays_near(
     if not spots and not named_hotel and (cities := cities_beside_another_stop(conn, turn.clean_text)):
         frame.governorate_ids = cities
         _is_a_list(frame)
-        rows = [_stay_rows(conn, frame, [city])[:limit] for city in cities]
-        return [_stay_candidate(row) for each in zip_longest(*rows) for row in each if row is not None][:limit]
+        having = [meet(_stay_rows(conn, frame, [city]), frame.stay_wishes) for city in cities]
+        return [_stay_candidate(row, wishes=frame.stay_wishes) for each in zip_longest(*having) for row in each if row is not None][:limit]
     if not spots:
         names = names_without_position(turn.normalized_ar, frame.neighborhoods)
         frame.near = [NearPlace(name_ar=name, name_en=name.capitalize()) for name in names]
@@ -643,17 +636,29 @@ def _retrieve_stays_near(
     lists: List[List[RetrievedCandidate]] = []
     for found in spots:
         hotels = nearest_first(_stay_rows(conn, frame), found.spot)
-        if frame.hard_constraints.get("solar_24h") and (not hotels or hotels[0][0] > IN_THE_PLACE_KM):
-            hotels = nearest_first(_stay_rows(conn, frame, needs=False), found.spot)  # The place matters more, and the answer says what is not known
+        # The place matters more than what a hotel has, and the answer says what is not known
+        there = [row for km, row in hotels if km <= IN_THE_PLACE_KM]
+        having = meet(there, frame.stay_wishes)
+        if len(having) < len(there):
+            hotels = [(km, row) for km, row in hotels if row in having]
         if hotels:
             frame.near.append(NearPlace(name_ar=found.spot.name_ar, name_en=found.spot.name_en, nearest_km=hotels[0][0]))
-        lists.append([_stay_candidate(row, (found.spot.distance(km, is_en=False), found.spot.distance(km, is_en=True))) for km, row in hotels[:limit]])
+        lists.append([
+            _stay_candidate(row, (found.spot.distance(km, is_en=False), found.spot.distance(km, is_en=True)), frame.stay_wishes) for km, row in hotels[:limit]
+        ])
     frame.governorate_ids = list(dict.fromkeys(s.spot.governorate_id for s in spots))
     if len(spots[0].governorates) > 1:
         frame.same_name_governorates = spots[0].governorates
     _is_a_list(frame)
     # Two hotels can be neighbours, so only the same record counts as shown already
     return list({c.slug: c for row in zip_longest(*lists) for c in row if c is not None}.values())[:limit]
+
+
+def _wishes_without_record(frame: QueryFrame, found: List[RetrievedCandidate], db_path: Path) -> List[str]:
+    """What none of the hotels found has as far as the records say, also when the question is about one hotel."""
+    with SyriaOfflineSearchDB(db_path) as db:
+        rows = [r for r in _stay_rows(db._conn, frame) if r["slug"] in {c.slug for c in found}]  # noqa: SLF001
+    return [w for w in frame.stay_wishes if not (is_met := wish_called(w).is_met) or not any(map(is_met, rows))]
 
 
 def _is_a_list(frame: QueryFrame) -> None:
@@ -1481,6 +1486,8 @@ def retrieve_for_frame(
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
     found = _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
+    if frame.stay_wishes and found:
+        frame.unknown_wishes = _wishes_without_record(frame, found, Path(db_path))
     return _whose_past_is_asked(turn, frame, found) if asks_about_history(turn.normalized_ar) else found
 
 

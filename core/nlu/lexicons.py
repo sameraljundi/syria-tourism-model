@@ -274,7 +274,7 @@ STAY_TERMS: Tuple[str, ...] = (
 CITY_COMMUTE_TERMS: Tuple[str, ...] = (
     "سرفيس", "سرافيس", "ميكروباص", "ميكرو", "باص داخلي", "نقل داخلي",
     "كراج", "موقف", "تكسي", "تاكسي", "يلا غو", "yallago", "zakinn",
-    "مواصلات", "commute", "microbus", "servis", "bus line", "how do i get from",
+    "مواصلات", "commute", "taxi", "microbus", "servis", "bus line", "how do i get from",
 )
 
 INTERCITY_TRANSIT_TERMS: Tuple[str, ...] = (
@@ -394,7 +394,7 @@ PLACE_KINDS: Set[str] = PLACE_NOUNS | set(
 )
 
 # What a place is like, which is no part of its name: "في فندق منيح بحلب؟"
-_LIKE_WHAT = "منيح كويس رخيص غالي فخم مريح بسيط نضيف نظيف راقي مرتب هادي هادئ مضمون معتبر رايق واسع تاني قريب حلو لطيف محترم عائلي اقتصادي"
+_LIKE_WHAT = "منيح كويس رخيص غالي فخم مريح بسيط نضيف نظيف راقي مرتب هادي هادئ مضمون معتبر رايق واسع تاني قريب حلو لطيف محترم عائلي اقتصادي عصري حديث مودرن فاخر"
 PLACE_ADJECTIVES: Set[str] = {word + end for word in _LIKE_WHAT.split() for end in ("", "ة", "ه")}
 
 # Generic / superlative / question words excluded from `subject_tokens`

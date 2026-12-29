@@ -51,7 +51,8 @@ from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
 from core.nlu.going_there import asks_whether_to_go
 from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
-from core.nlu.stay_questions import asks_for_a_bed
+from core.nlu.stay_questions import asks_for_a_bed, is_about_a_hotel
+from core.nlu.stay_wishes import begins_with_a_wish, find_wishes, without_wishes
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
@@ -69,6 +70,11 @@ _TWO_WORD_GOVERNORATES = {name for name, _ in MULTIWORD_GOVERNORATE_ALIASES}
 _NEARNESS = {"قريب", "قريبة", "قريبه", "قريبين", "قرب", "بقرب", "جنب", "بجنب", "بجانب", "جانب", "مقابل", "قبال", "حوالي", "حوالين", "حول", "قدام"}
 _SERVICES = ("dining_discovery", "specialty_coffee", "evening_culture", "stays")
 
+# "فندق فيه مسبح", "مطعم مناسب للأطفال"
+_WHAT_IT_HAS = ("فيه", "فيها", "فيو", "بيه", "بيها", "عنده", "عندو", "عندهم", "مناسب", "مناسبة", "مطل", "مطلة", "مجهز", "مجهزة")
+# "تكسي من الفندق للمطار", "bus from my hotel to the citadel": the traveler has a hotel already
+_MY_HOTEL_RE = re.compile(r"(?<!\S)(?:من|الي|علي|ل|ع) (?:ال)?(?:فندق|اوتيل)(?:ي|نا)?(?!\S)(?! (?:ب|في|قريب|جنب|رخيص))|(?<!\S)(?:ال)?(?:فندقي|فندقنا|اوتيلي|اوتيلنا)(?!\S)|\b(?:from|to|at|back to) (?:the|my|our) hotel\b")
+_FOR_WHOM_RE = re.compile(r"لل\S+|ل(?:شخص\S*|عيل\S*|عائل\S*|(?:ثلاث|تلات|تلت|اربع|خمس|ست|سبع|تمان|عشر)[ةه]?|\d+)")
 _WHAT_IT_DOES_RE = re.compile(r"(?:ب?[يت]|ب)(?:اخد|اخذ|قبل|فتح|سكر|قدم|عمل|وصل|سمح|ناسب|طل|شتغل|دفع|حكي)(?:و|وا)?")
 _NAMED_VENUE_EN_RE = re.compile(
     r"\b(?:named|called)\s+([A-Z][A-Za-z0-9'&\-\s]{1,35})\b"
@@ -292,7 +298,7 @@ def _extract_named_entity_candidate(
         return en_suffix_match.group(1).strip()
 
     # Check if user explicitly mentions a named-entity head noun + non-category proper words
-    norm = turn.normalized_ar
+    norm = _MY_HOTEL_RE.sub(" ", turn.normalized_ar)
     plural_category_signals = ("مطاعم", "مقاهي", "كافيهات", "فنادق", "اوتيلات", "محلات", "افضل", "احسن", "اقرب")
     has_explicit_name_marker = any(m in norm for m in ("اسمه", "اسمها", "باسم", "وين صاير", "وين موقع"))
 
@@ -320,6 +326,7 @@ def _extract_named_entity_candidate(
             tok in GENERIC_SUBJECT_STOPWORDS
             or st in GENERIC_SUBJECT_STOPWORDS
             or tok in _NEARNESS
+            or (tail_tokens and tok in _WHAT_IT_HAS)  # "فندق المرجة فيه واي فاي؟"
             or (tok in loc_tokens and tok not in ("الشام", "دمشق", "حلب", "حماة", "حمص", "اللاذقية", "طرطوس"))
             or (tok.startswith("ب") and len(tok) >= 4 and st in TOKEN_GOVERNORATE_ALIASES)
             or (tok.startswith("ع") and len(tok) >= 4 and st in TOKEN_GOVERNORATE_ALIASES)
@@ -368,8 +375,10 @@ def _extract_named_entity_candidate(
     ):
         return None
     # Guard: "قهوة على الفحم" / "كراج البولمان" (generic descriptors) remain category/route queries
-    function_words = ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول", "لما", "قبل", "بعد", "وقت", "اذا", "لو", "بس")
+    function_words = ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول", "لما", "قبل", "بعد", "وقت", "اذا", "لو", "بس", *_WHAT_IT_HAS)
     if tail_tokens[0] in function_words or tail_tokens[0].removeprefix("ب") in function_words:  # "فندق بوسط حمص"
+        return None
+    if _FOR_WHOM_RE.fullmatch(tail_tokens[0]) or (primary_intent == "stays" and begins_with_a_wish(" ".join(tail_tokens))):  # "فندق للعيلة", "فندق بمسبح"
         return None
     # Guard: "مطعم بياخد بطاقة" says what the restaurant does, not what its name is
     if _WHAT_IT_DOES_RE.fullmatch(tail_tokens[0]):
@@ -453,9 +462,9 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("intercity_transit", 0.89, "intercity_border_airport_terms"))
     if _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("specialty_coffee", 0.92, "specialty_coffee_roastery_terms"))
-    if _contains_any_phrase(topics, STAY_TERMS):
+    if _contains_any_phrase(_MY_HOTEL_RE.sub(" ", topics), STAY_TERMS):
         intents.append(("stays", 0.90, "accommodation_stay_terms"))
-    if asks_for_a_bed(norm):
+    if asks_for_a_bed(norm) or is_about_a_hotel(norm):
         intents.append(("stays", 0.93, "asks_for_a_place_to_sleep"))
     norm_for_outdoor = topics.replace("جبل العرب", " ").replace("جبل حوران", " ")
     if _contains_any_phrase(norm_for_outdoor, OUTDOOR_TERMS):
@@ -585,6 +594,11 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         hard_constraints["require_license_verified"] = True
         hard_constraints["disclaimer_required"] = True
 
+    stay_wishes = find_wishes(norm) if primary_intent == "stays" else []
+    if stay_wishes:
+        # A pool is a condition of the search, not its subject: "فندق بولمان الشهباء فيه مسبح؟" is about that hotel
+        subject_tokens = _extract_subject_tokens(without_wishes(norm), without_wishes(stripped), loc_tokens)
+
     return QueryFrame(
         primary_intent=primary_intent,
         secondary_intents=secondary_intents,
@@ -601,6 +615,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         needs_clarification=bool(missing_slots),
         confidence=confidence,
         topic_recognised=topic_recognised,
+        stay_wishes=stay_wishes,
         route_reason=route_reason,
     )
 

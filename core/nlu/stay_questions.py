@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 from typing import Tuple
 
+from core.nlu.stay_wishes import find_wishes
+
 
 def _words(*patterns: str) -> re.Pattern[str]:
     """Whole words, also after "و" ("وبدي")."""
@@ -67,6 +69,18 @@ _TRIP = _words(r"(?:ل|ب|ال|بال|لل)?(?:رحل\S*|خطه|برنامج)", 
 _WHERE_TO_SLEEP = re.compile(rf"(?<!\S)(?:و?(?:وين|فين|اين) (?:\S+ ){{0,3}}?(?:ب|م|من|ن|ا)?(?:نام|بات){_AFTER_A_VERB}|where (?:\S+ ){{0,3}}?sleep(?!\S))")
 
 
+# "فندق جنب كراج البولمان" and "hotel with parking" are about the hotel, "الباص جنب الفندق" is about the bus
+_HOTEL = r"(?:فندق|فنادق|اوتيل|اوتيلات|منتجع|شقه|hotels?|resorts?)"
+_HOTEL_NEAR = re.compile(rf"(?<!\S)\S?{_HOTEL} (?:\S+ ){{0,3}}?(?:قريب|قريبه|قرب|جنب|حد|مقابل|near|close to|next to) ")
+_HOTEL_WITH_PARKING = re.compile(rf"(?<!\S)\S{{0,2}}{_HOTEL}(?!\S)")
+
+
+def is_about_a_hotel(words: str) -> bool:
+    """True if a bus station or a parking lot in the question only says where the hotel should be or what it should have."""
+    text = words.replace("ة", "ه").lower()
+    return bool(_HOTEL_NEAR.search(text)) or ("parking" in find_wishes(text) and bool(_HOTEL_WITH_PARKING.search(text)))
+
+
 def asks_for_a_bed(words: str) -> bool:
     """`words` are normalized and without punctuation."""
     text = words.replace("ة", "ه")
@@ -74,4 +88,5 @@ def asks_for_a_bed(words: str) -> bool:
         return False
     if _TRIP.search(text):
         return bool(_WHERE_TO_SLEEP.search(text))
-    return any(p.search(text) for p in _PLAINLY) or bool(_BED.search(text) and _LOOKS_FOR.search(text))
+    # "شقة مع مطبخ" says what the flat should have
+    return any(p.search(text) for p in _PLAINLY) or bool(_BED.search(text) and (_LOOKS_FOR.search(text) or find_wishes(text)))

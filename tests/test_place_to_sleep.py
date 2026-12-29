@@ -40,7 +40,10 @@ def test_everyday_words_for_a_bed_find_the_hotels(service: SyriaChatService, gov
     assert hotels
     questions = [q.format(arabic) for q in ARABIC] + [q.format(english) for q in ENGLISH]
     replies = {q: [s["slug"] for s in service.reply(q, dialect="en" if q.isascii() else "damascene")["sources"]] for q in questions}
-    assert [q for q, found in replies.items() if found != hotels] == []
+    # who asks for a cheap bed gets the cheap ones first (tests/test_what_a_hotel_has.py checks their price class)
+    cheap = [s["slug"] for s in service.reply(f"فنادق رخيصة ب{arabic}", dialect="damascene")["sources"]]
+    assert cheap
+    assert [q for q, found in replies.items() if found != (cheap if "رخيص" in q else hotels)] == []
 
 
 @pytest.mark.parametrize("message", NO_BED)
