@@ -24,7 +24,7 @@ from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import NearPlace, QueryFrame
 from core.nlu.stay_wishes import find_wishes, meet, wish_called
-from core.nlu.visiting_rules import PHOTO_FORBIDDEN, fact_topics
+from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.kinds_of_sights import KINDS, Kind, Sight, kinds_asked_about, one_asked_about, sights_of, without_kinds
 from core.retrieval.lexicon import (
@@ -1199,6 +1199,8 @@ def _retrieve_traveler_facts(
 def _retrieve_visiting_rules(conn: sqlite3.Connection, frame: QueryFrame, named: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
     """What the records say about clothes and manners there or in the whole country, and the place itself, which can be closed."""
     topics, places = frame.hard_constraints["visit_topics"], frame.hard_constraints["places_to_visit"]
+    if ABOUT_TRAVEL_PAPERS.issuperset(topics):
+        return _retrieve_traveler_facts(conn, topics)
     rules = visiting_rules(conn, places, [(n.governorate_id, n.name_ar) for n in named])
     # "can I take photos in the mosque and of the soldiers?"
     has_own_rules = bool(rules) and {"checkpoint", "official"}.isdisjoint(places)
