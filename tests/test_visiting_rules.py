@@ -33,7 +33,7 @@ ASKS = {
     "هل يجب ارتداء الحجاب في المسجد الأموي؟": ["islamic"],
     "ما هو اللباس المناسب لزيارة الأديرة؟": ["christian"],
     "بنت أجنبية شو لازم تلبس لما تفوت عالجامع؟": ["islamic"],
-    "كيف لازم يكون لبسي في مقام السيدة زينب": ["islamic"],
+    "كيف لازم يكون لبسي بمقام السيدة زينب": ["islamic"],
     "شو لازم البس بكنيس جوبر؟": ["jewish"],
     "ممنوع التصوير بالجامع الأموي؟": ["islamic"],
     "what to wear in mosques in Damascus": ["islamic"],
@@ -137,7 +137,7 @@ def test_clothes_come_with_the_question_about_them(service: SyriaChatService) ->
 
 @pytest.mark.parametrize("site", SITES, ids=lambda s: s.slug)
 def test_a_named_place_has_the_rules_of_its_own_tradition(service: SyriaChatService, site: Site) -> None:
-    for question in (f"شو لازم البس في {site.name_ar}؟", f"what should I wear at {site.name_en}?"):
+    for question in (f"شو لازم البس ب{site.name_ar}؟", f"what should I wear at {site.name_en}?"):
         reply = _ask(service, question)
         # The records put some Armenian churches under "other" traditions, together with the shrines
         assert _traditions(reply) == ["christian" if re.match("كنيسة|كاتدرائية", site.name_ar) else site.tradition], (question, reply)

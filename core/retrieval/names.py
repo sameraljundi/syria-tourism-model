@@ -254,6 +254,12 @@ def _best_by_governorate(index: Dict[Key, List[NamedRecord]], records: Iterable[
     return {r.governorate_id: r for r in likeliest}
 
 
+def _after_a_letter(span: List[str]) -> List[Key]:
+    """The name after "ب", "ع", "ل" or "و", also when no list knows its first word: "بسيرجيلا"."""
+    first = span[0]
+    return [words_key([first[1:], *span[1:]])] if first[0] in "بعلو" and len(first) > (4 if len(span) == 1 else 2) else []
+
+
 def _find(index: Dict[Key, List[NamedRecord]], words: List[str], *, stays: bool) -> Optional[Tuple[int, int, Dict[str, NamedRecord]]]:
     """Start, end and records of the longest name in `words`."""
     for size in range(len(words), 0, -1):
@@ -261,7 +267,7 @@ def _find(index: Dict[Key, List[NamedRecord]], words: List[str], *, stays: bool)
             span = words[start : start + size]
             if span[0] in _FILLERS or span[-1] in _FILLERS:
                 continue
-            for key in (words_key(span), words_key([_bare(span[0]), *span[1:]])):
+            for key in (words_key(span), words_key([_bare(span[0]), *span[1:]]), *_after_a_letter(span)):
                 records = [r for r in index.get(key, ()) if _is_name(key) and r.is_stay == stays]
                 if records:
                     return start, start + size, _best_by_governorate(index, records)
@@ -315,7 +321,9 @@ def find_named_records(
             if not is_whole and len(name_words) < len(words_key(spelling[start:end])):
                 continue  # "صلاح الدين" in a longer question is the man, not his castle
             governorates = said_governorates(question, used)
-            if not set(governorates) & set(records) and any(asked <= r.name_words for r in records.values()):
+            if not set(governorates) & set(records) and any(
+                all(w in r.name_words or _bare(w) in r.name_words for w in asked) for r in records.values()
+            ):
                 governorates = []  # The city belongs to the name: "فندق بادية الشام" is in Deir ez-Zor
             known, covered = list(records), len(name_words)
             best = NameMatch(words_key(spelling[start:end]), known, known, records, governorates, is_whole, covered)

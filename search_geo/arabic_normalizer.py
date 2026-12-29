@@ -99,7 +99,16 @@ KNOWN_PROCLITIC_TARGETS: Set[str] = {
     "شاطئ", "غابات", "غابة", "قرية", "مدينة", "حي", "حارة", "منطقة", "باب",
     "قهوة", "قهوه", "شاليه", "منتجع", "بنسيون", "مزرعة", "مول", "حديقة", "حديقه", "حمام", "قصر", "خان", "كنيسة", "كنيسه", "جامع", "مسجد",
     "معبد", "مسرح", "سينما", "ضريح", "تكية", "برج", "نهر", "شلال", "محمية", "بيمارستان",
+    "مقام", "كاتدرائية", "بازيليكا", "كنيس", "صرح", "مدرسة", "مقبرة", "نصب", "تمثال", "قوس", "اسوار", "مدرج", "اثار", "موقع", "مملكة",
+    "دار", "بيت", "فيلا", "مركز", "مجمع", "قاعة", "صالة", "مكتب", "نادي", "ملعب", "استاد", "مسبح", "جمعية", "مشفي", "مستشفي", "صيدلية", "مصرف",
+    "شارع", "جسر", "دوار", "تقاطع", "كوع", "درج", "موقف", "محطة", "كراجات", "معبر", "مطار", "ميناء", "ضاحية", "مخبز", "مخبزة",
+    "ممشي", "ممر", "كورنيش", "درب", "شرفة", "مطل", "مرصد", "منتزه", "مصيف", "ناعورة", "بحيرة", "سد", "نبع", "صخرة", "جروف", "سبخة", "مغارة", "كهف",
+    # Their plurals: "شو في بجوامع حلب؟"
+    "ابراج", "اديرة", "اضرحة", "انهار", "اوتيلات", "بحيرات", "بيمارستانات", "تكايا", "جبال", "جوامع", "حدائق", "حدايق", "حمامات", "خانات", "شاليهات",
+    "شلالات", "شواطئ", "قصور", "قلاع", "كافيهات", "كنائس", "كنايس", "محميات", "مخيمات", "مساجد", "مسارات", "مسارح", "مسابح", "معابد", "مقاهي",
+    "منتجعات", "منتزهات", "مولات", "ملاعب", "نواعير", "ينابيع", "مصايف", "شوارع", "كاتدرائيات", "مقامات", "اوبرا",
 }
+_KNOWN_WITH_HA = {w.replace("ة", "ه") for w in KNOWN_PROCLITIC_TARGETS}  # "ببحيره" is "ببحيرة"
 
 # Multi-word & token-level Syrian dialect / nickname / code-switching expansions.
 # Ordered longest-phrase first so multi-word idioms trigger cleanly.
@@ -330,7 +339,7 @@ def strip_proclitic_token(token: str) -> str:
     # 4. Conjunction before a known name or before another proclitic (e.g. وحماة, وعمشقيتا, وبحلب, ولدمشق, وللرقة)
     if norm[0] == "و" and norm not in KNOWN_PROCLITIC_TARGETS:
         rem = norm[1:]
-        if rem in KNOWN_PROCLITIC_TARGETS:
+        if rem.replace("ة", "ه") in _KNOWN_WITH_HA:
             return rem
         stem = strip_proclitic_token(rem)
         if rem.startswith("لل") or (stem != rem and stem.removeprefix("ال") in KNOWN_PROCLITIC_TARGETS):
@@ -340,13 +349,7 @@ def strip_proclitic_token(token: str) -> str:
     #    بـ ("in/at", e.g. بدمشق, بحلب, بباب, ببلودان, بمشقيتا) and لـ ("to/for", e.g. لحلب, لتدمر)
     if norm[0] in ("ع", "ب", "ل") and len(norm) >= 4:
         rem = norm[1:]
-        rem_soft = rem.replace("ة", "ه")
-        rem_no_al = rem[2:] if rem.startswith("ال") else rem
-        if (
-            rem in KNOWN_PROCLITIC_TARGETS
-            or rem_soft in KNOWN_PROCLITIC_TARGETS
-            or rem_no_al in KNOWN_PROCLITIC_TARGETS
-        ):
+        if rem.removeprefix("ال").replace("ة", "ه") in _KNOWN_WITH_HA:
             return rem
         # Also handle ع + ال... or ب + ال... already caught above, or ع + مدينة/قرية/قلعة compounds
         for known_prefix in ("جزير", "قلع", "مدين", "قري", "بلد", "محافظ", "منطق", "ساح", "جامع", "مسجد", "متحف", "فندق", "مطعم"):
