@@ -368,7 +368,8 @@ def _extract_named_entity_candidate(
     ):
         return None
     # Guard: "قهوة على الفحم" / "كراج البولمان" (generic descriptors) remain category/route queries
-    if tail_tokens[0] in ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول", "لما", "قبل", "بعد", "وقت", "اذا", "لو", "بس"):
+    function_words = ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول", "لما", "قبل", "بعد", "وقت", "اذا", "لو", "بس")
+    if tail_tokens[0] in function_words or tail_tokens[0].removeprefix("ب") in function_words:  # "فندق بوسط حمص"
         return None
     # Guard: "مطعم بياخد بطاقة" says what the restaurant does, not what its name is
     if _WHAT_IT_DOES_RE.fullmatch(tail_tokens[0]):

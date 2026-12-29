@@ -38,6 +38,14 @@ EntityResolutionType = Literal[
 FaithTradition = Literal["islamic", "christian", "jewish", "druze_other"]
 
 
+class NearPlace(BaseModel):
+    """A town, quarter or sight that a hotel should be near, and how far the nearest one is."""
+
+    name_ar: str
+    name_en: str
+    nearest_km: Optional[float] = Field(default=None, description="In a straight line, to the nearest place to stay. None if no record says where the place is.")
+
+
 class QueryFrame(BaseModel):
     """Structured query representation emitted BEFORE retrieval or LLM generation.
 
@@ -60,6 +68,10 @@ class QueryFrame(BaseModel):
     same_name_governorates: List[str] = Field(
         default_factory=list,
         description="Every governorate that has a place with the name asked for, filled during retrieval when the question does not say which.",
+    )
+    near: List[NearPlace] = Field(
+        default_factory=list,
+        description="Set during retrieval when the question says where a hotel should be: \"فندق بتدمر\", \"hotel near the citadel\".",
     )
     road: Literal["", "between", "to", "unrecorded", "abroad"] = Field(
         default="",

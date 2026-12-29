@@ -44,6 +44,8 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
     ("تل موزان", "al_hasakah"),
     ("تل حلف", "al_hasakah"),
     ("rif dimashq", "rif_dimashq"),
+    ("rural damascus", "rif_dimashq"),
+    ("damascus countryside", "rif_dimashq"),
     ("deir ez-zor", "deir_ez_zor"),
     ("deir ezzor", "deir_ez_zor"),
     ("as-suwayda", "as_suwayda"),

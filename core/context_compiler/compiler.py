@@ -20,7 +20,9 @@ from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language
+from core.retrieval.lexicon import BRACKETS_RE
 from core.retrieval.names import SIGHT_TABLES
+from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_top_places
 from core.safety import (
     EMERGENCY_NUMBERS,
@@ -58,6 +60,10 @@ _DIALECT_GREETINGS: Dict[str, Tuple[str, str]] = {
     "tr": ("Doğrulanmış bilgiler:", "Mevcut bilgiler:"),
 }
 _STAY_TABLES = ("stays_v2", "stays_guide")
+_STRAIGHT_LINE = (
+    "ℹ️ المسافات تقديرية وبخط مستقيم، والطريق أطول منها.",
+    "ℹ️ Distances are estimates in a straight line. The way there is longer.",
+)
 _FOOD_TABLES = ("dishes", "multi_day_itineraries", "editorial_stories")  # Recipes, food trails and stories about food
 _STAYS_NOT_CHECKED = (
     "ℹ️ معلومات أماكن الإقامة من قوائم عامة ولم نتحقّق منها في المكان. تأكّد قبل الحجز من أن المكان يعمل ومن السعر.",
@@ -515,8 +521,28 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             else "ℹ️ لا أملك بعد سجلاً مؤرّخاً لما جرى في هذا المكان."
         )
     if has_stays:
+        lines[0] = _no_hotel_there(pack, is_en) or intro
+        lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(p.nearest_km is not None for p in pack.query_frame.near) else []
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
+
+
+def _no_hotel_there(pack: EvidencePack, is_en: bool) -> str:
+    """Says so when the question names no place, one that no record knows, or one without a hotel, above the hotels elsewhere."""
+    if pack.query_frame.hard_constraints.get("where_not_understood"):
+        if is_en:
+            return "I could not tell where you want to stay, so these are in Damascus. Name the town or quarter, and I will list the nearest ones:"
+        return "لم أعرف من سؤالك أين تريد الإقامة، لذلك هذه أماكن في دمشق. اكتب اسم المدينة أو الحي لأعطيك الأقرب إليه:"
+    near = {(p.name_en if is_en else p.name_ar): p.nearest_km for p in pack.query_frame.near}
+    if unknown := [name for name, km in near.items() if km is None]:
+        return f"I do not know how far these are from {unknown[0]}:" if is_en else f"لا أعرف كم تبعد هذه الأماكن عن {unknown[0]}:"
+    without = [name for name, km in near.items() if km > IN_THE_PLACE_KM]
+    if not without:
+        return ""
+    names = (" or " if is_en else " ولا قرب ").join(BRACKETS_RE.sub("", name).strip() for name in without)
+    if is_en:
+        return f"I know no place to stay near {names}. These are the nearest ones I know:"
+    return f"لا أعرف مكان إقامة قرب {names}. هذه أقرب الأماكن التي أعرفها:"
 
 
 _TRAIN_RE = re.compile(r"قطار|سكة|(?<!\w)trains?(?!\w)|railway")

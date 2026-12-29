@@ -15,16 +15,17 @@ from datetime import date
 from functools import partial
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Set
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from pydantic import BaseModel, Field
 
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
-from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
-from core.nlu.schemas import QueryFrame
+from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
+from core.nlu.schemas import NearPlace, QueryFrame
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.lexicon import (
+    GENERIC_WORDS,
     IMPORTED_TRUST_TIERS,
     VERIFIED_TRUST_TIER,
     explain_word,
@@ -43,7 +44,9 @@ from core.retrieval.names import (
     find_shared_word,
     is_named,
     name_key,
+    stems,
 )
+from core.retrieval.nearness import IN_THE_PLACE_KM, SpotInQuestion, asks_for_something_near, cities_beside_another_stop, find_spots, names_without_position, nearest_first
 from core.retrieval.roads import (
     RoadAnswer,
     border_terminals,
@@ -111,6 +114,7 @@ _RANKING_LISTS_BY_FOOD: Dict[str, tuple[str, ...]] = {
 _WHOLE_GOVERNORATE_NAMES: Dict[str, str] = {ar: gid for gid, (ar, _) in GOVERNORATE_NAMES.items()} | {"الشام": "damascus"}
 _GOVERNORATE_NAME_KEYS = {normalize_arabic(name, unify_teh_marbuta=True) for name in _WHOLE_GOVERNORATE_NAMES}
 _NO_NAME_MATCH = (0, 0, 0, 0)
+_KINDS_OF_PLACES = {word for kind in PLACE_KINDS for word in split_words(kind)}
 # Questions about a place itself; the others ask for food, a room, a bus or a contact near it
 _ABOUT_A_PLACE_INTENTS = frozenset({
     "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
@@ -565,63 +569,102 @@ def _retrieve_faith_sites(
     return scored[:limit]
 
 
-def _retrieve_stays_v2(
-    conn: sqlite3.Connection,
-    frame: QueryFrame,
-    limit: int = 5,
-) -> List[RetrievedCandidate]:
-    try:
-        clauses: List[str] = []
-        params: List[Any] = []
-        if frame.governorate_ids:
-            ph = ", ".join("?" for _ in frame.governorate_ids)
-            clauses.append(f"governorate_id IN ({ph})")
-            params.extend(frame.governorate_ids)
-        if frame.hard_constraints.get("solar_24h"):
-            clauses.append("power_24h_solar = 1")
-        if frame.hard_constraints.get("family_kids"):
-            clauses.append("(family_suitable IS NULL OR family_suitable = 1)")
-        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-        rows = [dict(r) for r in conn.execute(f"SELECT * FROM stays_v2 {where} LIMIT 20;", params).fetchall()]
-        # If strict solar_24h filter yielded 0 verified hits, relax to governorate + mark clearly
-        if not rows and frame.governorate_ids:
-            ph = ", ".join("?" for _ in frame.governorate_ids)
-            rows = [
-                dict(r)
-                for r in conn.execute(
-                    f"SELECT * FROM stays_v2 WHERE governorate_id IN ({ph}) LIMIT 10;",
-                    frame.governorate_ids,
-                ).fetchall()
-            ]
-    except sqlite3.OperationalError:
-        return []
+def _stay_rows(conn: sqlite3.Connection, frame: QueryFrame, governorates: Sequence[str] = (), *, needs: bool = True) -> List[Dict[str, Any]]:
+    """Places to stay in `governorates`, or in the whole country, with what the traveler needs."""
+    clauses: List[str] = []
+    if governorates:
+        clauses.append(f"governorate_id IN ({', '.join('?' for _ in governorates)})")
+    wishes: List[str] = []
+    if needs and frame.hard_constraints.get("solar_24h"):
+        wishes.append("power_24h_solar = 1")
+    if needs and frame.hard_constraints.get("family_kids"):
+        wishes.append("(family_suitable IS NULL OR family_suitable = 1)")
+    for wanted in ([*clauses, *wishes], clauses):  # Without a hotel that is known to have solar power, the others are shown and say so
+        where = f"WHERE {' AND '.join(wanted)}" if wanted else ""
+        try:
+            rows = [dict(r) for r in conn.execute(f"SELECT * FROM stays_v2 {where};", list(governorates)).fetchall()]
+        except sqlite3.OperationalError:
+            return []
+        if rows or not governorates:
+            return rows
+    return []
 
-    out: List[RetrievedCandidate] = []
-    for s in rows[:limit]:
-        solar_ar, solar_en = ("نعم", "yes") if s.get("power_24h_solar") == 1 else ("قيد التحقق", "not checked")
-        cash_lbl = "نعم" if s.get("pay_on_arrival_cash") == 1 else "حسب المنصة"
-        out.append(
-            RetrievedCandidate(
-                source_table="stays_v2",
-                slug=str(s.get("slug", "")),
-                name_ar=str(s.get("name_ar", "")),
-                name_en=str(s.get("name_en", "")),
-                governorate_id=str(s.get("governorate_id", "")),
-                category=str(s.get("stay_type", "stay")),
-                summary_ar=f"طاقة شمسية: {solar_ar} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
-                summary_en=f"Solar power: {solar_en} | Platform: {s.get('booking_platform','')}",
-                lat=s.get("lat"),
-                lon=s.get("lon"),
-                score=8.2,
-                matched_subject_tokens=["stay"],
-                extra={
-                    "power_24h_solar": s.get("power_24h_solar"),
-                    "booking_platform": s.get("booking_platform", ""),
-                    "booking_url": s.get("booking_url", ""),
-                },
-            )
-        )
-    return out
+
+def _retrieve_stays_v2(conn: sqlite3.Connection, frame: QueryFrame, limit: int = 5) -> List[RetrievedCandidate]:
+    if not frame.governorate_ids:
+        frame.governorate_ids, frame.hard_constraints["where_not_understood"] = ["damascus"], True
+    return [_stay_candidate(row) for row in _stay_rows(conn, frame, frame.governorate_ids)[:limit]]
+
+
+def _stay_candidate(s: Dict[str, Any], distance: Tuple[str, str] = ("", "")) -> RetrievedCandidate:
+    solar_ar, solar_en = ("نعم", "yes") if s.get("power_24h_solar") == 1 else ("قيد التحقق", "not checked")
+    cash_lbl = "نعم" if s.get("pay_on_arrival_cash") == 1 else "حسب المنصة"
+    far_ar, far_en = (f"{d} | " if d else "" for d in distance)
+    return RetrievedCandidate(
+        source_table="stays_v2",
+        slug=str(s.get("slug", "")),
+        name_ar=str(s.get("name_ar", "")),
+        name_en=str(s.get("name_en", "")),
+        governorate_id=str(s.get("governorate_id", "")),
+        category=str(s.get("stay_type", "stay")),
+        summary_ar=f"{far_ar}طاقة شمسية: {solar_ar} | الدفع عند الوصول: {cash_lbl} | المنصة: {s.get('booking_platform','')}",
+        summary_en=f"{far_en}Solar power: {solar_en} | Platform: {s.get('booking_platform','')}",
+        lat=s.get("lat"),
+        lon=s.get("lon"),
+        score=8.2,
+        matched_subject_tokens=["stay"],
+        extra={
+            "power_24h_solar": s.get("power_24h_solar"),
+            "booking_platform": s.get("booking_platform", ""),
+            "booking_url": s.get("booking_url", ""),
+        },
+    )
+
+
+def _retrieve_stays_near(
+    conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], *, limit: int
+) -> List[RetrievedCandidate]:
+    """The hotels nearest to the town, quarter or sight in the question, or none if it names only a governorate."""
+    dictionary = match_place_and_dish_names(conn, turn.clean_text)
+    spots = find_spots(conn, turn.clean_text, dictionary, frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
+    named_hotel = _asks_for_a_hotel_by_name(frame, match, spots)
+    if not spots and not named_hotel and (cities := cities_beside_another_stop(conn, turn.clean_text)):
+        frame.governorate_ids = cities
+        _is_a_list(frame)
+        rows = [_stay_rows(conn, frame, [city])[:limit] for city in cities]
+        return [_stay_candidate(row) for each in zip_longest(*rows) for row in each if row is not None][:limit]
+    if not spots:
+        names = names_without_position(turn.normalized_ar, frame.neighborhoods)
+        frame.near = [NearPlace(name_ar=name, name_en=name.capitalize()) for name in names]
+        if not names and asks_for_something_near(turn.clean_text):
+            frame.near = [NearPlace(name_ar="المكان الذي ذكرته", name_en="the place that you named")]
+    if not spots or named_hotel:
+        return []
+    lists: List[List[RetrievedCandidate]] = []
+    for found in spots:
+        hotels = nearest_first(_stay_rows(conn, frame), found.spot)
+        if frame.hard_constraints.get("solar_24h") and (not hotels or hotels[0][0] > IN_THE_PLACE_KM):
+            hotels = nearest_first(_stay_rows(conn, frame, needs=False), found.spot)  # The place matters more, and the answer says what is not known
+        if hotels:
+            frame.near.append(NearPlace(name_ar=found.spot.name_ar, name_en=found.spot.name_en, nearest_km=hotels[0][0]))
+        lists.append([_stay_candidate(row, (found.spot.distance(km, is_en=False), found.spot.distance(km, is_en=True))) for km, row in hotels[:limit]])
+    frame.governorate_ids = list(dict.fromkeys(s.spot.governorate_id for s in spots))
+    if len(spots[0].governorates) > 1:
+        frame.same_name_governorates = spots[0].governorates
+    _is_a_list(frame)
+    # Two hotels can be neighbours, so only the same record counts as shown already
+    return list({c.slug: c for row in zip_longest(*lists) for c in row if c is not None}.values())[:limit]
+
+
+def _is_a_list(frame: QueryFrame) -> None:
+    frame.entity_resolution_type, frame.named_entity_candidate, frame.needs_clarification = "CATEGORY_QUERY", None, False
+
+
+def _asks_for_a_hotel_by_name(frame: QueryFrame, match: Optional[NameMatch], spots: List[SpotInQuestion]) -> bool:
+    """True for "فندق النجمة بتدمر": without the place, a name is left. "Hotel in Kassab" is no name, although one hotel is called "… Hotel Kassab"."""
+    place = {stem for spot in spots for word in spot.name for stem in stems(word)} | _KINDS_OF_PLACES
+    name = [*split_words(frame.named_entity_candidate or ""), *(match.words if match and match.names_a_hotel else ())]
+    return any(stems(w).isdisjoint(place) and w not in GENERIC_WORDS for w in name)
 
 
 def _retrieve_outdoor_v2(
@@ -1348,6 +1391,10 @@ def _retrieve_by_name_and_intent(
         match = _find_name(conn, turn, frame)
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
+        if frame.primary_intent == "stays" and not (match and match.is_exact and (match.names_a_hotel or match.is_whole_question)):
+            near = _retrieve_stays_near(conn, turn, frame, match, limit=limit)
+            if near:
+                return near
         if len(named) < 2 and _is_a_place_to_go_to(conn, turn, frame, match if named else None):
             frame.primary_intent, frame.topic_recognised = "is_it_safe", True
             frame.hard_constraints |= {"asks_whether_to_go": True, "asks_for_news": False, "whole_country": False}
