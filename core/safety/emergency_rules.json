@@ -1,13 +1,18 @@
 {
  "version": 1,
- "about": "Emergency rules shared by the server (core/safety/emergency.py) and the offline phone page (web/pwa/safety.js). A rule fires when every group in 'all' matches with at most 'window' words between the matches and no 'unless' group matches. Rules are tried in the order of 'services'. Every pattern may be preceded by the Arabic conjunction waw or fa. Patterns run on normalized text: no hamza or diacritics, ta marbuta as ha, plural waw-alef as waw, lower-case Latin without accents. The rule 'call_for_help' fires only when the whole message is a call for help: one more word, as in \"help me find a hotel\", belongs to 'more_than_a_call'.",
+ "about": "Emergency rules shared by the server (core/safety/emergency.py) and the offline phone page (web/pwa/safety.js). A rule fires when every group in 'all' matches with at most 'window' words between the matches and no 'unless' group matches. Rules are tried in the order of 'services'. Every pattern may be preceded by the Arabic conjunction waw or fa. Patterns run on normalized text: no hamza or diacritics, ta marbuta as ha, plural waw-alef as waw, lower-case Latin without accents. The rule 'call_for_help' fires only when the whole message is a call for help: one more word, as in \"help me find a hotel\", belongs to 'more_than_a_call'. The rules 'news_of_...' are for a message that opens with what happened, as in \"fire in Aleppo\": 'opens' says that a match counts only at the first word.",
  "macros": {
   "PRE": "(?:بال|عال|لل|ال|هال|ب|ع|ل)?",
   "SUF": "(?:ي|و|ه|ها|ك|كي|نا|هن|هم|كن|كم|تي|تو|ته|تها)?",
   "ANY": "[a-z0-9]*",
   "IMP": "(?:(?:عم ?)?ب?[ياتن])",
   "HELP": "ساعدوني|ساعدونا|ساعدني|ساعدنا|يساعدني|يساعدنا|اغيثوني|اغيثونا|النجده|نجده|مساعده|المساعده|help|sos|mayday|rescue|aidez|aide|secours|yardim|imdat",
-  "WITH_HELP": "يا|ناس|عالم|شباب|حدا|احد|مين|بسرعه|فورا|ورا|هلق|هلا|الان|ضروري|عاجل|عاجله|رجاء|الرجاء|ارجوكم|ارجوك|من|فضلك|فضلكم|الله|يخليكم|يخليك|بليز|بدي|بدنا|اريد|احتاج|محتاج|محتاجه|محتاجين|انا|نحنا|نحن|لو|سمحت|سمحتو|i|im|we|need|want|some|me|us|please|pls|plz|now|quick|quickly|fast|urgent|urgently|someone|somebody|anyone|can|you|right|asap|immediately|my|god|oh|hey|hello|moi|nous|vite|s|il|vous|plait|svp|a|l|d|j|ai|besoin|edin|et|ediyorum|lutfen|acil|bana|bize|var"
+  "WITH_HELP": "يا|ناس|عالم|شباب|حدا|احد|مين|بسرعه|فورا|ورا|هلق|هلا|الان|ضروري|عاجل|عاجله|رجاء|الرجاء|ارجوكم|ارجوك|من|فضلك|فضلكم|الله|يخليكم|يخليك|بليز|بدي|بدنا|اريد|احتاج|محتاج|محتاجه|محتاجين|انا|نحنا|نحن|لو|سمحت|سمحتو|i|im|we|need|want|some|me|us|please|pls|plz|now|quick|quickly|fast|urgent|urgently|someone|somebody|anyone|can|you|right|asap|immediately|my|god|oh|hey|hello|moi|nous|vite|s|il|vous|plait|svp|a|l|d|j|ai|besoin|edin|et|ediyorum|lutfen|acil|bana|bize|var",
+  "OPEN": "(?:(?:help|sos|hi|hello|omg|please|a|an|the|our|my|big|huge|large|small|bad|serious|terrible|major|black|thick|armed|knife|terror|theres|there is|there are|there has been|we have|possible) )*",
+  "AT": "(?= (?:$|(?:here|now|right now|just now|outside|nearby|everywhere|help|please|in|inside|on|at|near|next to|close to|beside|behind|by|opposite|around|under|from|coming|im|am|an|bei|beim|auf|vor|neben|hier|a|au|aux|dans|pres|sur|devant|ici|en|el|al|cerca|aqui|nel|nella|sul|sulla|vicino|qui|{TOWN}) ))",
+  "TOWN": "damascus|aleppo|homs|hama|latakia|lattakia|tartus|tartous|idlib|daraa|deraa|palmyra|raqqa|suwayda|sweida|quneitra|qamishli|hasakah|hasaka|jableh|baniyas|safita|bosra|maaloula|slunfeh|kassab|deir ez zor|syria",
+  "OPEN_AR": "(?:(?:ساعدوني|ساعدونا|الحقوني|الحقونا|النجده|يا جماعه|عاجل|هلق|هلا|الان|في|فيه|صار|صاير|صارت) )*",
+  "AT_AR": "(?= (?:(?:كبير|كبيره|قوي|قويه|ضخم|ضخمه|خطير|خطيره|هلق|هلا|الان|كتير|كثيف) )*(?:$|(?!بغداد|بيروت|ع?ال(?:خشب|حطب|فحم|جمر))(?:ب|ع)\\S+ |(?:في|علي|عند|جنب|قرب|قريب|حد|جوا|داخل|خارج|برا|قدام|ورا|خلف|تحت|فوق|هون|هنا|وسط) ))"
  },
  "unless_any": [
   "prevention"
@@ -50,6 +55,34 @@
   }
  },
  "groups": {
+  "news_of_fire": [
+   "{OPEN_AR}(?:حريقه|حرايق|لهب|نار){AT_AR}",
+   "{OPEN_AR}(?:دخان|دخنه) (?:(?:اسود|كثيف|قوي|كتير|طالع) )*(?:ب|بال|جوا |جوات |داخل |في |من |من جوا |من تحت )(?:ال)?(?!سوق الحره)(?:غرف|باب|شباك|اوض|اوتيل|فندق|بنايه|مبني|شقه|بيت|مطبخ|باص|بولمان|سياره|سرفيس|تكسي|درج|ممر|كوريدور|طابق|مطعم|كافيه|قهوه|سوق|محل|مول|متحف|جامع|كنيسه|خيم|قطار)\\S*",
+   "{OPEN}(?:(?:kitchen|forest|house|car|bus|hotel|room|building|electrical) )?(?:fire|wildfire|smoke(?! (?:$|in (?:{TOWN}) ))|flames){AT}",
+   "{OPEN}(?:(?:gas|burning|burnt|smoke) smell|smell of (?:smoke|burning|gas)){AT}",
+   "{OPEN}(?:feuer|waldbrand|rauch|gasgeruch|feu|fumee|fuego|incendio|humo|fuoco){AT}|brand (?:im|in|am|bei|beim) \\S+|(?:hotel|haus|auto|bus|zimmer|gebaude|kuche|wohnung) (?:\\S+ )?in brand|es brennt"
+  ],
+  "news_of_danger": [
+   "{OPEN_AR}(?:انفجار|انفجارات|تفجير|تفجيرات|رصاص|قواص|اشتباك|اشتباكات|سرقه|سطو|حرامي|حراميه|لص|لصوص|نشال|نشالين|هجوم|طعن|طوشه|هوشه|خطف){AT_AR}",
+   "{OPEN}(?:(?:explosions|thieves|theft|pickpockets)(?! $)|explosion|blast(?! from)|bombing|shooting|shootout|gunfire|gunman|gunmen|robbery|burglary|thief|burglar|pickpocket|attack|stabbing|fight|street fight|riot|clashes|kidnapping){AT}|{OPEN}shots (?:near|outside|nearby|close to|around)",
+   "{OPEN}(?:uberfall|einbruch|dieb|diebe(?! $)|schusse|schiesserei|angriff|voleur|voleurs(?! $)|coups de feu|fusillade|attaque|agression|tiroteo|ladron|ladrones|atraco|ataque|esplosione|sparatoria|ladro|ladri|rapina|attacco){AT}"
+  ],
+  "news_of_accident": [
+   "{OPEN_AR}(?:حادث|حادث سير|غرق|غريق){AT_AR}",
+   "{OPEN}(?:accident|crash|collision|stroke|overdose|drowning|bleeding){AT}",
+   "{OPEN}(?:unfall|autounfall|verkehrsunfall|busunfall|accidente|incidente|ongeluk){AT}"
+  ],
+  "news_of_ordnance": [
+   "{OPEN_AR}(?:لغم|قنبله|قذيفه|عبوه ناسفه|جسم مشبوه|شنطه مشبوهه)(?! $){AT_AR}",
+   "{OPEN}(?:landmine|land mine|unexploded \\S+|grenade|bomb|car bomb|mortar shell|suspicious (?:bag|object|package))(?! $){AT}"
+  ],
+  "news_of_missing": [
+   "{OPEN}(?:lost|missing) (?:child|kid|boy|girl|son|daughter|baby|tourist|hiker){AT}|{OPEN}(?:child|kid|boy|girl|tourist|hiker) (?:lost|missing){AT}"
+  ],
+  "told_about": [
+   "(?:قصه|قصص|تاريخ|زمان|سنه|عام|قبل|الماضي|الماضيه|فيلم|مسلسل|روايه|تامين|احصاييات|\\d{4})",
+   "histor\\S+|year|years|ago|last (?:week|month|year)|stor(?:y|ies)|film|movie|book|novel|song|game|insurance|statistics|rules|policy|allowed|\\d{4}"
+  ],
   "person": [
    "اخت{SUF}|اخ{SUF}|حماي|حمايي|حماها|حماتي|حماته|حماتو|حماتها|ابن (?:اخ|اخت|عم|خال){SUF}|بنت (?:اخ|اخت|عم|خال){SUF}|(?:ابني|ابنه|ابنها|بنتي|بنته|ولدي|طفلي|طفل|طفله|ولد|مرتي|زوجتي|زوجي|جوزي|ابي|ابوي|بابا|امي|ماما|يما|اخي|اخوي|اختي|خالي|خالتي|عمي|عمتي|ستي|جدي|جدتي|تيتا|رفيقي|رفيقتي|رفيقنا|صاحبي|صديقي|صديقتي|زميلي|زلمه|رجال|شخص|واحد|واحده|سايح|مسافر|مريض)",
    "(?:my|our|his|her) (?:son|daughter|child|kid|baby|wife|husband|partner|friend|father|mother|dad|mom|brother|sister|guide|driver)",
@@ -1557,6 +1590,71 @@
     "shooting"
    ],
    "window": 0
+  },
+  {
+   "id": "news_of_ordnance",
+   "service": "unexploded_object",
+   "all": [
+    "news_of_ordnance"
+   ],
+   "window": 0,
+   "opens": true,
+   "unless": [
+    "told_about",
+    "slang_bomb"
+   ]
+  },
+  {
+   "id": "news_of_fire",
+   "service": "fire",
+   "all": [
+    "news_of_fire"
+   ],
+   "window": 0,
+   "opens": true,
+   "unless": [
+    "told_about",
+    "smoke_free",
+    "hot_liquid"
+   ]
+  },
+  {
+   "id": "news_of_accident",
+   "service": "ambulance",
+   "all": [
+    "news_of_accident"
+   ],
+   "window": 0,
+   "opens": true,
+   "unless": [
+    "told_about",
+    "ship"
+   ]
+  },
+  {
+   "id": "news_of_danger",
+   "service": "police",
+   "all": [
+    "news_of_danger"
+   ],
+   "window": 0,
+   "opens": true,
+   "unless": [
+    "told_about",
+    "overcharged"
+   ]
+  },
+  {
+   "id": "news_of_missing",
+   "service": "police",
+   "all": [
+    "news_of_missing"
+   ],
+   "window": 0,
+   "opens": true,
+   "unless": [
+    "told_about"
+   ]
   },
   {
    "id": "critical_condition",

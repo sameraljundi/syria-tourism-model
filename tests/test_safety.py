@@ -6,7 +6,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import pytest
 from fastapi.testclient import TestClient
@@ -44,6 +44,40 @@ def test_every_urgent_phrase_is_recognised_with_its_number() -> None:
 
 def test_ordinary_questions_are_not_treated_as_emergencies() -> None:
     assert [(p["text"], match) for p in NOT_URGENT if (match := detect_emergency(p["text"]))] == []
+
+
+NEWS = {
+    "113": (("fire", "big fire", "hotel fire", "burning smell", "smell of gas"), ("حريق", "حريقة", "ريحة غاز")),
+    "112": (("explosion", "shooting", "robbery", "a thief", "attack"), ("انفجار", "إطلاق نار", "سرقة", "حرامي", "اشتباكات")),
+    "110": (("accident", "bus crash", "bad accident"), ("حادث", "حادث سير", "حادث قوي")),
+}
+
+
+@pytest.mark.parametrize("code", NEWS)
+def test_a_message_that_opens_with_what_happened_gets_the_number_in_every_governorate(code: str) -> None:
+    """ "fire in Aleppo" showed a grilled fish dish: only whole sentences such as "the hotel is on fire" were known."""
+    english, arabic = NEWS[code]
+    said = [f"{news} {there}" for ar, en in GOVERNORATE_NAMES.values() for news in english for there in (f"in {en}", f"near {en}", f"at the hotel in {en}")]
+    said += [f"{news} {there}" for ar, en in GOVERNORATE_NAMES.values() for news in arabic for there in (f"ب{ar}", f"قرب {ar}", f"بالأوتيل ب{ar}")]
+    missed = [text for text in said if not (match := detect_emergency(text)) or match.code != code]
+    assert missed == [], f"{len(missed)} of {len(said)}"
+
+
+def test_a_short_emergency_shows_no_places(service: SyriaChatService) -> None:
+    for phrase in [p for p in URGENT if p["set"] == "short"][::6]:
+        reply = service.reply(phrase["text"], dialect="en" if phrase["text"].isascii() else "damascene")
+        assert reply["crag_verdict"] == "SAFETY_OVERRIDE" and phrase["expected_code"] in reply["reply"], phrase["text"]
+
+
+@pytest.mark.parametrize(("question", "code"), [
+    ("accident in Homs, who do I call?", "110"), ("انفجار بحمص، شو بعمل؟", "112"), ("fire in Aleppo?", "113"),
+    ("explosion in Homs in 2015", None), ("theft insurance", None), ("pickpockets", None), ("pickpockets at the hotel", "112"), ("fire station in Aleppo", None), ("سرقة الآثار بتدمر", None),
+    # Mines as a topic: the answer about safety says which paths in Palmyra are cleared
+    ("landmines near Palmyra", None), ("ألغام بتدمر", None), ("a landmine near Palmyra", "112"), ("لغم قرب تدمر", "112"),
+])
+def test_what_happened_is_told_from_what_is_only_talked_about(question: str, code: Optional[str]) -> None:
+    match = detect_emergency(question)
+    assert (match and match.code) == code
 
 
 def test_reply_shows_the_number_and_no_places(service: SyriaChatService) -> None:

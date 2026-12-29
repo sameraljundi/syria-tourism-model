@@ -1,5 +1,5 @@
-const CACHE_NAME = "syria-tourism-pwa-v2-13-shell";
-const API_CACHE = "syria-tourism-pwa-v2-13-api";
+const CACHE_NAME = "syria-tourism-pwa-v2-14-shell";
+const API_CACHE = "syria-tourism-pwa-v2-14-api";
 const PYTHON_CACHE = "syria-tourism-python"; // Filled by phone_engine.js; kept across app updates
 
 const APP_SHELL = [
