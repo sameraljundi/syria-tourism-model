@@ -26,6 +26,7 @@ _TRADITIONS = {
     "shrine": ("druze_other", "islamic"),
     "hammam": ("hammam",),
     "bridge": (),  # a travel warning says that one
+    "checkpoint": (),
 }
 PLACES_OF_WORSHIP = ("mosque", "church")
 

@@ -261,3 +261,10 @@ def test_a_model_never_writes_the_history(monkeypatch: pytest.MonkeyPatch) -> No
     assert service.reply("شو صار بالجامع الكبير بحلب؟", dialect="damascene")["mode"] == "rag_deterministic"
     out = service.reply("الجامع الكبير بحلب", dialect="damascene")
     assert "8 تشرين الأول 2026" in out["reply"], "the date must not depend on what the model wrote"
+
+
+@pytest.mark.parametrize("question", ["معبد عين دارة", "معبد عين دارة مفتوح؟", "Ain Dara temple", "temples in Aleppo", "معابد حلب"])
+def test_a_destroyed_temple_is_not_described_as_whole(service: SyriaChatService, question: str) -> None:
+    """Until 29 December 2026 the app told of the statues and the reliefs of Ain Dara, and not that most of it was destroyed in 2018."""
+    reply = service.reply(question, dialect="en" if question.isascii() else "damascene")["reply"]
+    assert ("A large part of the temple was destroyed in 2018" if question.isascii() else "دُمّر جزء كبير من المعبد عام 2018") in reply, reply

@@ -76,14 +76,14 @@ NOT_KNOWN_IF_CARDS = AreaAdvisory(
     en="ℹ️ I do not know which of these places take cards, and few places in Syria do. Bring cash, or ask before you go.",
 )
 
-# And for "مسموح التصوير بالمتحف؟": only the records of mosques, churches, shrines and bathhouses hold such rules
+# And for "مسموح التصوير بالمتحف؟": only the records of mosques, churches, shrines and bathhouses say what is allowed inside
 NOT_KNOWN_RULES = AreaAdvisory(
     id="not_known_rules",
     governorates=[],
     mentions=[],
     position="before",
-    ar="ℹ️ لا أملك معلومات موثّقة عن قواعد اللباس أو التصوير هناك. اسأل في المكان نفسه.",
-    en="ℹ️ I have no verified information about the rules on clothes or photos there. Ask at the place itself.",
+    ar="ℹ️ لا أملك معلومات موثّقة عن قواعد التصوير والزيارة هناك. اسأل في المكان نفسه.",
+    en="ℹ️ I have no verified information about the rules on photos and visits there. Ask at the place itself.",
 )
 
 

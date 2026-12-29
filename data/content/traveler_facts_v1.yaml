@@ -1,4 +1,5 @@
-# Facts that no place record holds. core/nlu/money_questions.py and core/nlu/safety_questions.py decide which `topic` a question is about.
+# Facts that no place record holds. core/nlu/money_questions.py, core/nlu/safety_questions.py and
+# core/nlu/visiting_rules.py decide which `topic` a question is about.
 # A fact is about the whole country, unless it has a `governorate_id`: `area_situation` has one fact for each of the 14 governorates.
 #
 # - The text says only what a source that was opened says. A price, a rate or an opening hour that changes every day is not a fact for this file.
@@ -53,6 +54,90 @@ traveler_facts:
   - https://syriagoapp.com/en/updates/money-and-cards-in-syria
   - https://comesyria.com/en/guides/money-in-syria-cash-and-rates
   - https://www.syria.tv/%D8%AA%D8%AD%D8%AA-%D8%B7%D8%A7%D8%A6%D9%84%D8%A9-%D8%A5%D8%BA%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%AD%D8%B5%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%84%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9
+- id: clothes
+  topic: clothes
+  name_ar: اللباس
+  name_en: Clothes
+  text_ar: >-
+    البس لباساً محتشماً يغطي الكتفين والركبتين، خصوصاً في المدن المحافظة ودائماً في الأماكن الدينية.
+    تحتاج المرأة إلى غطاء رأس لدخول الجامع، فاحمليه معك.
+    وتنصح كندا المسافرين بلباس محافظ، خصوصاً عند زيارة الأماكن الدينية.
+  text_en: >-
+    Dress modestly, more so in conservative towns and always at religious sites: cover your shoulders and knees.
+    Women need a scarf to enter a mosque, so carry one.
+    The Canadian travel advice says to dress conservatively, above all when you visit religious sites.
+  checked_at: '2026-12-29'
+  expires_at: '2027-03-29'
+  source_urls:
+  - https://travel.gc.ca/destinations/syria
+  - https://www.backpackingdiplomacy.com/guides/syria/
+- id: photos
+  topic: photos
+  name_ar: التصوير
+  name_en: Photos
+  text_ar: >-
+    يُمنع تصوير المباني الرسمية، كالمباني العسكرية والحكومية.
+    لا تصوّر الحواجز ولا الجنود.
+    واستأذن الناس قبل أن تصوّرهم.
+  text_en: >-
+    It is forbidden to photograph official buildings such as military or government buildings.
+    Do not photograph checkpoints or soldiers.
+    Ask people before you photograph them.
+  checked_at: '2026-12-29'
+  expires_at: '2027-03-29'
+  source_urls:
+  - https://travel.gc.ca/destinations/syria
+  - https://www.backpackingdiplomacy.com/guides/syria/
+- id: swimwear
+  topic: swimwear
+  name_ar: لباس السباحة
+  name_en: Swimwear
+  text_ar: >-
+    في حزيران 2025 طلبت وزارة السياحة من النساء على الشواطئ والمسابح العامة ارتداء البوركيني أو لباس سباحة يغطي أكثر، ورداء فضفاض بعيداً عن الماء، ومن الرجال ارتداء قميص عندما لا يسبحون.
+    وسمحت بلباس السباحة العادي في فنادق الأربع نجوم وما فوق وفي الشواطئ والنوادي الخاصة.
+    كان القرار لموسم 2025 ولم أجد قراراً أحدث، فاسأل عند الشاطئ.
+  text_en: >-
+    In June 2025 the Ministry of Tourism asked women on public beaches and at public pools to wear a burkini or swimwear that covers more, and a loose robe away from the water. It asked men to wear a shirt when they are not swimming.
+    Ordinary swimwear was allowed at hotels of four stars and more and at private beaches and clubs.
+    That decision was for the 2025 season and I have found no newer one, so ask at the beach.
+  checked_at: '2026-12-29'
+  expires_at: '2027-03-29'
+  source_urls:
+  - https://www.arabnews.com/node/2604143/middle-east
+  - https://www.skynewsarabia.com/varieties/1802220-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D9%84%D8%A8%D8%A7%D8%B3-%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D8%B7%D9%8A%D9%94-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D8%AD
+  - https://comesyria.com/en/guides/syria-beach-rules-and-sea-safety
+- id: ramadan
+  topic: ramadan
+  name_ar: رمضان
+  name_en: Ramadan
+  text_ar: >-
+    يُتوقع أن يبدأ رمضان نحو 7 شباط 2027.
+    في رمضان لا تأكل ولا تشرب ولا تدخّن نهاراً في الأماكن العامة، والبس لباساً أكثر احتشاماً، وتأكّد من مواعيد المحلات والمطاعم.
+  text_en: >-
+    Ramadan is expected to begin around 7 February 2027.
+    During Ramadan, do not eat, drink or smoke in public in the daytime, dress more modestly, and check the opening hours of shops and restaurants.
+  checked_at: '2026-12-29'
+  expires_at: '2027-03-09'
+  source_urls:
+  - https://travel.gc.ca/destinations/syria
+  - https://www.gov.uk/foreign-travel-advice/syria/safety-and-security
+- id: papers
+  topic: papers
+  name_ar: الأوراق التي تحملها معك
+  name_en: Papers to carry
+  text_ar: >-
+    احمل معك دائماً وثيقة عليها صورتك، مثل جواز السفر، ونسخاً عن صفحة الصورة وعن التأشيرة.
+    توجد حواجز على الطرق الرئيسية، وقد يُطلب منك إثبات هويتك في أي وقت.
+    واترك نسخة أخرى في مكان آمن.
+  text_en: >-
+    Carry photo identification such as your passport at all times, and copies of its photo page and of your visa.
+    There are checkpoints on the main roads, and you may be asked who you are at any time.
+    Keep another copy in a safe place.
+  checked_at: '2026-12-29'
+  expires_at: '2027-03-29'
+  source_urls:
+  - https://travel.gc.ca/destinations/syria
+  - https://www.gov.uk/foreign-travel-advice/syria/safety-and-security
 - id: how_safe
   topic: how_safe
   name_ar: السفر إلى سوريا كلها

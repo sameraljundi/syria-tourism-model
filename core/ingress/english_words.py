@@ -6,7 +6,7 @@ The names of places and dishes are not here: they come from the records and the 
 import re
 
 ENGLISH_WORDS = frozenset("""
-a abandoned abbasid able ablution about above abroad absolutely accent accept accessible accident accommodate according account accreditation accurate acre
+a abandoned abaya abbasid able ablution about above abroad absolutely accent accept accessible accident accommodate according account accreditation accurate acre
 across act action active activities activity actual adapter add address admission adult advance advantage adventure adventurous advice advise aerial afford
 affordable afraid after afternoon aftershave afterwards again against age aggressive ago agree agreement agricultural ahead aid aids aim air airbnb airfare
 airline airplane airport airsoft aisle alarm alawite album alcohol alcoholic algerian alike alive all allergic allergy alley allow allowance allowed almond
@@ -29,7 +29,7 @@ blew blind blister block blockade blocked blog blogger blood blossom blouse blow
 booked bookstore booth border bore bored born borrow boss both bother bottle bottled bottom bought boulevard bound bow bowl box boxes boy boycott boys
 bracelet braces brackish brain branch branches brand brass brave brazilian bread break breakdown breakfast breastfeed breath breathe breeze brewery bribe
 brick bride bridge brief briefcase bright bring british broad broadcast brochure broke broken bronze broom broth brother brought brown bruise brunch brush
-bucket budget buffet bug bugs build builder built bulb bullet bulletproof bump bumpy bunch bunk bureau bureaucracy burial burn burned burnt burst bury bus
+bucket budget buffet bug bugs build builder built bulb bullet bulletproof bump bumpy bunch bunk bureau bureaucracy burial burkini burn burned burnt burst bury bus
 buses bush busy but butcher butter butterfly button buy by bye byzantine cab cabin cable cactus cafeteria cage cake calendar call called calligraphy calm
 calorie came camel camera camp campaign campfire campsite campus can canaanite canadian canal cancel canceled cancellation cancelled cancer candle candy
 canned cannot canoe cant canyon cap capable capacity cape capital captain capture car caravan carbon card cardamom care career careful careless caretaker
@@ -101,7 +101,7 @@ here hermit hero heroes hers herself hes hesitate hey hi hibiscus hidden hide hi
 himself hire hired his historian historic historical history hit hitchhike hitchhiker hittite hobbies hobby hockey hold holder hole holiday hollow holy home
 homeland homemade homesick homestay homosexual honest honey honeymoon honor honour hook hookah hop hope horizon horn horrible horror horse horseback hose
 hospital hospitality host hosted hostel hot hotel hour hourly house household how however hows hug huge human humanitarian humble humid humidity humor hundred
-hung hunger hungry hunt hunter hurry hurt husband hut hygiene hygienic i ibuprofen ice iceberg icon iconic id idea ideal identify identity if ignore ill
+hung hunger hungry hunt hunter hurry hurt husband hut hygiene hygienic i ibuprofen ice iceberg icon iconic id idea ideal identify identity if iftar ignore ill
 illegal illness illnesses im image imagine immediate immediately immigrant immigration immunization impact impolite import important imported impossible
 impressive improve improved in incense inch incident include included inclusive income incorrect increase incredible indeed independence independent index
 indian indigestion individual indoor industrial industry inexpensive infant infected infection inflation influence influencer info inform informal information
@@ -155,7 +155,7 @@ pasta paste pastries pastry pasture patch path patience patient patriarch patrol
 peak peanut pear pearl peas peculiar pedestrian peel pen penalties penalty pencil penicillin peninsula pension people pepper per percent perfect perform
 performance performers perfume perhaps period permanent permission permit permitted persecuted persecution persian person personal personality persuade pest
 pesticide pet petition petrol petroleum pets pharmacies pharmacist pharmacy phase phenomenon phoenician phone phonetic photo photocopy photograph photographed
-photographer photography photojournalist phrase physical physician physiotherapy pianist piano pick picked pickle pickled pickpocket pickup picnic picture pie
+photographer photographing photography photojournalist phrase physical physician physiotherapy pianist piano pick picked pickle pickled pickpocket pickup picnic picture pie
 piece pig pigeon pigs pile pilgrim pilgrimage pill pillar pillow pilot pin pinch pine pineapple pink pint pipe pirate pistachio pistol pit pitch pity pizza
 pizzeria placard place plague plain plan plane planet planetarium planned plant plaster plastic plate plateau platform platter play player playground pleasant
 please pleasure plenty plow plug plum plumber plural pneumonia pocket podcast poem poet poetry point pointed poison poisoned poisonous pole police policeman
@@ -218,12 +218,12 @@ stomach stomachache stone stonework stony stood stool stop stopover stopped stor
 stranger strap strategic strategy straw strawberries strawberry stray stream street strength strengthen stress stressed stretch stretcher strict stricter
 strictly strike string strip stripe stroke stroll stroller strong strongest strongly structural structure struggle stubborn stuck student studied studies
 studio study stuff stuffed stuffy stung stupid style subject submarine submit subscribe subscription substance subtitle suburb subway succeed success
-successfully such suck sudanese sudden suddenly suffer suffered sufficient sugar sugary suggest suggested suggestion suicide suit suitable suitcase suite
+successfully such suck sudanese sudden suddenly suffer suffered sufficient sugar sugary suggest suggested suggestion suhoor suicide suit suitable suitcase suite
 sultan sum summary summer summit sun sunbathe sunblock sunburn sunburned sunburnt sunday sunflower sunglasses sunk sunny sunrise sunscreen sunset sunshine
 sunstroke super superb superior supermarket superstition supper supplies supply support supported supporter suppose supposed surcharge sure surely surf
 surface surgeon surgeries surgery surname surprise surprised surprisingly surrender surround surrounded surveillance survey survival survive survived survivor
 suspect suspected suspended suspicion suspicious sustainable swallow swallowed swam swamp swap swear sweat sweater swedish sweep sweeper sweet sweetened
-sweeter swell swept swift swim swimmer swimsuit swing swiss switch switched swollen sword swum symbol symbolic sympathy symptom synagogue syndicate synthetic
+sweeter swell swept swift swim swimmer swimsuit swimwear swing swiss switch switched swollen sword swum symbol symbolic sympathy symptom synagogue syndicate synthetic
 syriac syrian syringe syrup system table tablecloth tablet taboo tag tail tailor take takeaway taken takeoff takeover tale talent talk talked tall tallest
 tame tan tank tap tape taps target targeted tariff task taste tasted tasty tattoo taught tax taxes taxi tea teach teacher team teapot tear technical
 technician technique technology teenage teenager teeth telecom telegram telephone telescope television tell temper temperature temple temporarily temporary
@@ -234,7 +234,7 @@ third thirsty thirteen thirty this thorn thorough those though thought thousand 
 through throughout throw thrown thumb thunder thunderstorm thursday thus thyme tick ticket tide tidy tie tied ties tiger tight tile tiled till timber time
 timeline timetable tin tiny tip tips tire tired tissue title to toast tobacco today toddler toe toes together toilet toiletries told tolerance tolerant
 tolerate toll tomato tomatoes tomb tombstone tomorrow ton tone tongue tonic tonight tonsillitis too took tool tooth toothache toothbrush toothbrushes
-toothpaste top topic torch torches torn tornado tortoise torture tortured total touch touched tough tour tourism tourist touristic touristy tow toward towed
+toothpaste top topic topless torch torches torn tornado tortoise torture tortured total touch touched tough tour tourism tourist touristic touristy tow toward towed
 towel tower town townhouse toxic toy toys trace track trade traded trader tradition traditional traffic tragedy tragic trail train trained trainee trainer
 transaction transfer transferred transgender transit transition translate translated translation translator transport transportation transported trap trapped
 trash trauma traumatic travel traveled traveler travelled traveller traverse tray treasure treasury treat treated treatment treaty tree trek trekked trekker

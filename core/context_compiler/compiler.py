@@ -19,6 +19,7 @@ from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
+from core.nlu.visiting_rules import PHOTO_FORBIDDEN
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
@@ -271,7 +272,8 @@ def compile_evidence_pack(
 
     if frame.primary_intent == "visiting_rules" and "photos" in frame.hard_constraints["visit_topics"]:
         places = frame.hard_constraints["places_to_visit"]
-        if "bridge" in places or not places and not frame.hard_constraints.get("governorate_ids") and all(c.category == VISITING_RULES for c in shown):
+        is_general = not places and not frame.hard_constraints.get("governorate_ids") and all(c.category in (VISITING_RULES, "traveler_fact") for c in shown)
+        if is_general or not PHOTO_FORBIDDEN.isdisjoint(places):
             advisories = [a for a in advisories if a != no_bridge_photos()] + [no_bridge_photos()]
     if frame.primary_intent == "is_it_safe" and "war_remnants" in frame.hard_constraints["safety_topics"]:
         advisories = [a for a in advisories if a.id != "unexploded_ordnance"]  # the answer says the same, and more
@@ -385,7 +387,7 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
     around = [a for a in pack.area_advisories if a not in beside_places]
     if pack.top_places_instead and EMERGENCY_NUMBERS in around:
         around.remove(EMERGENCY_NUMBERS)  # It stands above the places, see `_render_top_places_instead`
-    if "bridge" in pack.query_frame.hard_constraints.get("places_to_visit", ()):
+    if not PHOTO_FORBIDDEN.isdisjoint(pack.query_frame.hard_constraints.get("places_to_visit", ())):
         around = [a for a in around if a != no_bridge_photos()]  # it is the answer, see `_render_visiting_rules`
     parts = [_render_answer_body(pack, d), also_in_line(pack, is_en=d == "en")]
     return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
@@ -710,25 +712,31 @@ def _render_safety(pack: EvidencePack, is_en: bool) -> str:
     return "\n".join(lines)
 
 
-_ABOUT_A_VISIT = {"clothes": ("اللباس", "clothes"), "shoes": ("اللباس", "clothes"), "photos": ("التصوير", "photos"), "behaviour": ("آداب السلوك", "manners")}
+_ABOUT_A_VISIT = {
+    "clothes": ("اللباس", "clothes"), "shoes": ("خلع الحذاء", "taking off shoes"), "photos": ("التصوير", "photos"), "behaviour": ("آداب السلوك", "manners"),
+    "swimwear": ("لباس السباحة", "swimwear"), "ramadan": ("رمضان", "Ramadan"), "papers": ("الأوراق التي تحملها معك", "the papers to carry"),
+}
 
 
 def _render_visiting_rules(pack: EvidencePack, is_en: bool) -> str:
-    """What to wear and how to behave, from the records of mosques, churches, synagogues, shrines and bathhouses."""
+    """What to wear and how to behave: what holds in the whole country, then the records of mosques, churches, synagogues, shrines and bathhouses."""
     rules = [r for r in pack.verified_records if r.category == VISITING_RULES]
-    places = [r for r in pack.verified_records if r not in rules]
+    facts = [r for r in pack.verified_records if r.source_table == "traveler_facts"]
+    places = [r for r in pack.verified_records if r not in rules and r not in facts]
     asks = pack.query_frame.hard_constraints
     topics = asks["visit_topics"]
     lines: List[str] = []
-    if "bridge" in asks["places_to_visit"]:
+    if not PHOTO_FORBIDDEN.isdisjoint(asks["places_to_visit"]):
         warning = no_bridge_photos()
         lines += [warning.en if is_en else warning.ar]
+    if "bridge" in asks["places_to_visit"]:
         lines.append(
-            "For the rest of Syria I have no verified rule on this, so ask before you take a picture." if is_en
-            else "في باقي سوريا لا أملك قاعدة موثّقة في هذا، فاسأل قبل أن تصوّر."
+            "For bridges in the rest of Syria I have no verified rule, so ask before you take a picture." if is_en
+            else "لا أملك قاعدة موثّقة عن تصوير الجسور في باقي سوريا، فاسأل قبل أن تصوّر."
         )
-    elif asks.get("asks_for_unknown_rules"):
-        about = (" and " if is_en else " و").join(dict.fromkeys(_ABOUT_A_VISIT[t][is_en] for t in topics))
+    lines += [f"**{r.name_en if is_en else r.name_ar}:** {r.summary_en if is_en else r.summary_ar}" for r in facts]
+    if unknown := asks.get("unknown_rules"):
+        about = (" and " if is_en else " و").join(dict.fromkeys(_ABOUT_A_VISIT[t][is_en] for t in unknown))
         if len(places) == 1:
             about += f" at {places[0].name_en or places[0].name_ar}" if is_en else f" في {places[0].name_ar}"
         lines.append(
@@ -743,6 +751,8 @@ def _render_visiting_rules(pack: EvidencePack, is_en: bool) -> str:
     lines += [f"• {(p.name_en or p.name_ar) if is_en else p.name_ar}: {note}" for p in places if (note := _before_you_go(p, is_en=is_en))]
     if rules:
         lines.append("The rules can differ from place to place, so ask at the entrance." if is_en else "قد تختلف القواعد من مكان إلى آخر، فاسأل عند المدخل.")
+    if facts:
+        lines.append(_last_checked(facts, is_en))
     return "\n".join(lines)
 
 
