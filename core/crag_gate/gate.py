@@ -125,6 +125,9 @@ def evaluate_evidence(
     if intent == "visiting_rules":  # without a record when it is about photos of bridges, the travel warning answers that
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="recorded_visiting_rules")
 
+    if frame.hard_constraints.get("asks_for_dishes") and candidates:
+        return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="recorded_dishes")
+
     # 4. Underspecified turn -> ask clarifying question instead of guessing
     if frame.needs_clarification:
         return CRAGDecision(

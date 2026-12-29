@@ -24,6 +24,8 @@ from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import NearPlace, QueryFrame
 from core.nlu.stay_wishes import find_wishes, meet, wish_called
+from core.nlu.dishes import only_an_occasion, which_dishes
+from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.kinds_of_sights import KINDS, Kind, Sight, kinds_asked_about, one_asked_about, sights_of, without_kinds
@@ -916,6 +918,76 @@ def _retrieve_dishes(
     return scored[:limit]
 
 
+# How the records name the place that a dish comes from. The Arabic for Homs is also the word for chickpeas, so in English
+_DISH_FROM: Dict[str, re.Pattern[str]] = {
+    governorate: re.compile(rf"\b(?:{names})", re.IGNORECASE)
+    for governorate, names in {
+        "damascus": "damas|shami\\b|shamiyeh", "rif_dimashq": "ghouta|qalamoun", "aleppo": "alepp|halabi", "idlib": "idlib", "homs": "homs", "hama": "hama\\b|hamaw",
+        "latakia": "latakia", "tartus": "tart(?:o?us)|arwad", "deir_ez_zor": "deir", "raqqa": "raqqa", "al_hasakah": "jazira|jazraw|hasakah",
+        "daraa": "hawran|hauran|daraa", "as_suwayda": "(?:as-)?suwayda|jabal al-arab", "quneitra": "golan|quneitra",
+    }.items()
+}
+_MEALS_FIRST = ("main", "main_dish", "grilled_main", "seafood")
+
+
+def _read_without_dishes(turn: NormalizedTurn, frame: QueryFrame) -> None:
+    """No dish fits the other words: "مأكولات وائل" is a restaurant, and "I got hives after a dish" asks for no dishes."""
+    other = parse_query_frame(turn, may_ask_for_dishes=False)
+    other.governorate_ids = other.governorate_ids or ([frame.context_governorate] if frame.context_governorate else [])
+    for field in (
+        "primary_intent", "secondary_intents", "entity_resolution_type", "governorate_ids", "subject_tokens", "named_entity_candidate", "hard_constraints",
+        "missing_required_slots", "needs_clarification", "confidence", "topic_recognised", "stay_wishes", "route_reason",
+    ):
+        setattr(frame, field, getattr(other, field))
+
+
+def _retrieve_known_dishes(conn: sqlite3.Connection, frame: QueryFrame, *, limit: int) -> List[RetrievedCandidate]:
+    """What the governorates in the question, or the whole country, are known for."""
+    if frame.neighborhoods:
+        return []
+    wanted = which_dishes(frame.subject_tokens)
+    in_turn: Dict[str, RetrievedCandidate] = {}
+    for row in zip_longest(*(_dishes_of(conn, governorate, wanted) for governorate in frame.governorate_ids or [""])):
+        for dish in filter(None, row):
+            in_turn.setdefault(dish.slug, dish)
+    return list(in_turn.values())[:limit]
+
+
+def _dishes_of(conn: sqlite3.Connection, asked: str, wanted: List[str]) -> List[RetrievedCandidate]:
+    """The cuisine of a governorate, then the dishes that carry its name, then others from that part of the country."""
+
+    def fits(row: Dict[str, Any], *columns: str) -> bool:
+        return not wanted or len(match_tokens(" ".join(str(row.get(c) or "") for c in columns), wanted)) == len(set(wanted))
+
+    found: List[Tuple[int, RetrievedCandidate]] = []
+    for row in map(dict, conn.execute("SELECT * FROM places WHERE category = 'food_heritage' ORDER BY id;")):
+        its_own = row["governorate_id"] == asked
+        # The cuisine of the coast is recorded at Latakia, and names Tartus
+        if (not asked or its_own or GOVERNORATE_NAMES[asked][0] in str(row["city_ar"])) and fits(row, "name_ar", "name_en", "aliases_ar", "summary_ar", "summary_en"):
+            order = ("cuisine" not in row["name_en"].lower()) + (bool(asked) and not its_own)
+            found.append((order, RetrievedCandidate(  # without its position: a cuisine is nowhere on the map
+                source_table="places", slug=row["slug"], name_ar=row["name_ar"], name_en=row["name_en"], category=row["category"], score=20.0,
+                governorate_id=asked or row["governorate_id"], summary_ar=row["summary_ar"], summary_en=row["summary_en"],
+            )))
+    cuisines = [name_key(c.name_ar) for _, c in found]
+    for row in map(dict, conn.execute("SELECT * FROM dishes WHERE category <> 'recipe_wasfatna' ORDER BY id;")):
+        text = f"{row['name_en']} {row['description_en']}"
+        origins = [g for g, names in _DISH_FROM.items() if names.search(text)]
+        if asked and (row["region_cluster"] != _GOV_TO_REGION_CLUSTER[asked] or origins and asked not in origins):
+            continue  # "شيش برك إدلبي" is not from Aleppo
+        if not fits(row, "name_ar", "name_en", "description_ar", "description_en"):
+            continue
+        if any(set(name_key(row["name_ar"])) <= set(cuisine) for cuisine in cuisines):
+            continue  # "حلاوة الجبن" is there already
+        order = 2 + 2 * (not origins) + (row["category"] not in _MEALS_FIRST)
+        found.append((order, RetrievedCandidate(
+            source_table="dishes", slug=row["slug"], name_ar=row["name_ar"], name_en=row["name_en"], category=row["category"], score=20.0 - order,
+            governorate_id=asked if asked in origins else origins[0] if len(origins) == 1 else "", summary_ar=row["description_ar"], summary_en=row["description_en"],
+            extra={"source": row["source"], "source_url": row["source_url"]},
+        )))
+    return [candidate for _, candidate in sorted(found, key=lambda f: f[0])]
+
+
 def _ranked_rows(
     conn: sqlite3.Connection,
     clauses: List[str],
@@ -1553,6 +1625,14 @@ def _retrieve_by_name_and_intent(
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
         if road := _retrieve_road(conn, turn, frame):
             return road
+        if frame.hard_constraints.get("asks_for_dishes"):
+            _apply_governorate_spellings(conn, turn, frame)
+            if dishes := _retrieve_known_dishes(conn, frame, limit=limit):
+                return dishes
+            if only_an_occasion(which_dishes(frame.subject_tokens)):  # "أكلات العرس": no dish says so
+                frame.needs_clarification, frame.missing_required_slots = True, ["city_or_governorate"]
+                return []
+            _read_without_dishes(turn, frame)
         if hotels := _retrieve_hotels_by_name(conn, turn, frame, limit=limit):
             return hotels[:limit]
         match = _find_name(conn, turn, frame)
