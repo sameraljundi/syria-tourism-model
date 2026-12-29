@@ -73,6 +73,8 @@ class QueryFrame(BaseModel):
         default_factory=list,
         description="Set during retrieval when the question says where a hotel should be: \"فندق بتدمر\", \"hotel near the citadel\".",
     )
+    stay_wishes: List[str] = Field(default_factory=list, description="What the hotel should have, keys of `WISHES`: \"فندق فيه مسبح\".")
+    unknown_wishes: List[str] = Field(default_factory=list, description="Those of them that no record of the hotels shown speaks about, set during retrieval.")
     road: Literal["", "between", "to", "unrecorded", "abroad"] = Field(
         default="",
         description="Set during retrieval for a question about the way: between two places, to one place, "

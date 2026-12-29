@@ -18,6 +18,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
+from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language
 from core.retrieval.lexicon import BRACKETS_RE
@@ -521,7 +522,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             else "ℹ️ لا أملك بعد سجلاً مؤرّخاً لما جرى في هذا المكان."
         )
     if has_stays:
-        lines[0] = _no_hotel_there(pack, is_en) or intro
+        notes = [note for note in (_no_hotel_there(pack, is_en), _what_the_hotels_have(pack, is_en)) if note]
+        lines[0] = f"{'. '.join(notes)}:" if notes else intro
         lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(p.nearest_km is not None for p in pack.query_frame.near) else []
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
@@ -531,18 +533,33 @@ def _no_hotel_there(pack: EvidencePack, is_en: bool) -> str:
     """Says so when the question names no place, one that no record knows, or one without a hotel, above the hotels elsewhere."""
     if pack.query_frame.hard_constraints.get("where_not_understood"):
         if is_en:
-            return "I could not tell where you want to stay, so these are in Damascus. Name the town or quarter, and I will list the nearest ones:"
-        return "لم أعرف من سؤالك أين تريد الإقامة، لذلك هذه أماكن في دمشق. اكتب اسم المدينة أو الحي لأعطيك الأقرب إليه:"
+            return "I could not tell where you want to stay, so these are in Damascus. Name the town or quarter, and I will list the nearest ones"
+        return "لم أعرف من سؤالك أين تريد الإقامة، لذلك هذه أماكن في دمشق. اكتب اسم المدينة أو الحي لأعطيك الأقرب إليه"
     near = {(p.name_en if is_en else p.name_ar): p.nearest_km for p in pack.query_frame.near}
     if unknown := [name for name, km in near.items() if km is None]:
-        return f"I do not know how far these are from {unknown[0]}:" if is_en else f"لا أعرف كم تبعد هذه الأماكن عن {unknown[0]}:"
+        return f"I do not know how far these are from {unknown[0]}" if is_en else f"لا أعرف كم تبعد هذه الأماكن عن {unknown[0]}"
     without = [name for name, km in near.items() if km > IN_THE_PLACE_KM]
     if not without:
         return ""
     names = (" or " if is_en else " ولا قرب ").join(BRACKETS_RE.sub("", name).strip() for name in without)
     if is_en:
-        return f"I know no place to stay near {names}. These are the nearest ones I know:"
-    return f"لا أعرف مكان إقامة قرب {names}. هذه أقرب الأماكن التي أعرفها:"
+        return f"I know no place to stay near {names}. These are the nearest ones I know"
+    return f"لا أعرف مكان إقامة قرب {names}. هذه أقرب الأماكن التي أعرفها"
+
+
+def _what_the_hotels_have(pack: EvidencePack, is_en: bool) -> str:
+    """Says which wishes no record speaks about, "فندق فيه مسبح", and that a price class is no price."""
+    frame = pack.query_frame
+    names = [wish.name_en if is_en else wish.name_ar for wish in map(wish_called, frame.unknown_wishes)]
+    is_one = len(pack.verified_records) == 1
+    if names and is_en:
+        return f"My records do not say {'whether it has' if is_one else 'which of these have'} {' or '.join(names)}. Ask before you book"
+    if names:
+        return f"لا تذكر سجلاتي {'إن كان فيه' if is_one else 'أي هذه الأماكن فيه'} {' أو '.join(names)}. اسأل قبل الحجز"
+    if any(w in PRICE_CLASSES for w in frame.stay_wishes):
+        return "I do not know the prices of today, only the price class in my records" if is_en else "لا أعرف أسعار اليوم، بل فئة السعر في سجلاتي فقط"
+    return ""
+
 
 
 _TRAIN_RE = re.compile(r"قطار|سكة|(?<!\w)trains?(?!\w)|railway")
