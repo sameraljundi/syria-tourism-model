@@ -29,9 +29,20 @@ WAYS_EN = [
     "Is it a good idea to go to {}?", "Should I postpone my trip to {}?", "Is {} open to tourists?", "Is it wise to visit {} with kids?",
     "I am planning to visit {} next month, is it a good idea?",
 ]
+# Has already booked, and asks whether to go. Other words may stand beside that
+WITH_A_TRIP_AR = [
+    "عندي رحلة على {}، أروح ولا أأجل؟", "حاجز على {}، بلغي ولا بروح؟", "حجزت تذكرة {to}، بتنصحني ألغيها؟", "حجزنا طيارة على {} الشهر الجاي، نلغي ولا لا؟", "عنا رحلة على {} بعد يومين، منروح ولا منأجل؟",
+    "رحلتي {to} بكرا، كمّل ولا ألغي؟", "معي حجز فندق بـ{}، بلغي؟", "مسافر على {} بكرا، شو بتنصحوني أروح ولا لأ؟", "رايح على {} بكرا، فكرة منيحة؟", "نازل على {} بعد أسبوع، منيح ولا أستنى؟",
+    "تذكرتي {to} ما بترجع مصاري، بروح ولا بخسرها؟", "هل أؤجل رحلتي إلى {}؟", "هل أسافر إلى {} أم أنتظر؟", "بدي أرجع على {} بعد 12 سنة، بتنصحوني؟",
+]
+WITH_A_TRIP_EN = [
+    "I have a trip to {}, should I go or postpone?", "I booked a flight to {} for next week, should I cancel?", "My flight to {} is tomorrow, should I still go?", "We already booked a hotel in {}, should we cancel?",
+    "I have tickets to {} next month. Cancel or go?", "Is it better to cancel my trip to {}?", "Would it be better to wait before going to {}?", "Should I reschedule my trip to {}?", "Should we call off our honeymoon in {}?",
+]
 ABOUT_SYRIA = [
     "هل السفر إلى سوريا مناسب الآن؟", "هل تنصح بزيارة سوريا حالياً؟", "الوقت مناسب لزيارة سوريا؟", "بتنصحوني إجي عسوريا؟", "بتنصحني سافر هالأيام؟",
     "هل السياحة في سوريا ممكنة الآن؟", "Can I visit Syria?", "Is it a good time to visit Syria?", "Should I cancel my trip to Syria?", "Should I travel now?",
+    "بلغي رحلتي ولا لا؟", "بدنا نجي عسوريا بالصيف، نحجز ولا نستنى؟", "أهلي بدهم يروحوا على سوريا، بتنصحوهم؟", "Our tour to Syria starts in two weeks, should we still come?",
 ]
 # A smaller place needs a clearer question
 PLACES = {
@@ -46,6 +57,10 @@ SOMETHING_ELSE = [
     "Can I visit the Umayyad Mosque on Friday?", "Where should I go in Damascus?", "What should I visit in Aleppo?", "Should I take a taxi or a bus to Homs?",
     "Should I book a hotel before I travel to Damascus?", "Can I visit Palmyra as a day trip from Damascus?", "Which cities should I visit in Syria?",
     "Can you plan a trip to Aleppo?", "Do I need a visa to travel to Syria?", "is Palmyra open?", "Is Aleppo citadel open to visitors?", "Can I take photos in Damascus?",
+    "عندي رحلة على حلب، وين بنام؟", "رحلتي لحلب بكرا، شو بلبس؟", "بحجز بالقطار ولا بالباص لحلب؟", "كيف بلغي حجز الفندق؟", "عندي رحلة على حلب، برنامج يومين", "روح بالباص ولا بالتكسي على حمص؟", "في طيران لحلب ولا لا؟",
+    "إلغاء الحجز مجاني بفنادق دمشق؟", "حجزي بدمشق انلغى، شو بعمل؟", "روح على حمص وكمل على حلب بنفس اليوم؟", "قلعة حلب مفتوحة ولا لا؟", "رايح على حلب، شو فيني زور؟", "بدي ألغي حجزي بفندق بدمشق",
+    "I have a trip to Aleppo, what should I see?", "Can I cancel my hotel booking in Damascus?", "How do I cancel my booking?", "Do trains still go to Aleppo?", "Which bus should I take when leaving Damascus?",
+    "When should I leave Damascus to reach Aleppo by noon?", "I am going to Aleppo tomorrow, where should I eat?",
 ]
 
 
@@ -62,7 +77,7 @@ def _to(name: str) -> str:
 def test_whether_to_go_to_a_governorate_begins_with_what_is_not_known(service: SyriaChatService, governorate: str) -> None:
     ar, en = GOVERNORATE_NAMES[governorate]
     wrong: List[tuple] = []
-    for question, is_en in [*((way.format(ar, to=_to(ar)), False) for way in WAYS_AR), *((way.format(en), True) for way in WAYS_EN)]:
+    for question, is_en in [*((way.format(ar, to=_to(ar)), False) for way in WAYS_AR + WITH_A_TRIP_AR), *((way.format(en), True) for way in WAYS_EN + WITH_A_TRIP_EN)]:
         out = service.reply(question, dialect="en" if is_en else "damascene")
         lines = [line for line in out["reply"].splitlines() if not line.startswith("⛔")]
         if not lines[0].startswith((UNKNOWN_EN if is_en else UNKNOWN_AR).format(en if is_en else ar)):

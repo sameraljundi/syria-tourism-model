@@ -339,7 +339,7 @@ def _render_emergency(pack: EvidencePack, is_en: bool) -> str:
     service = str(pack.query_frame.hard_constraints.get("emergency_service") or "ambulance")
     if is_en:
         return emergency_reply(service, is_en=True)
-    if not _ARABIC_LETTER_RE.search(pack.turn.clean_text):
+    if not _ARABIC_LETTER_RE.search(pack.turn.latin_text or pack.turn.clean_text):
         return f"{emergency_reply(service, is_en=True)}\n\n{emergency_reply(service)}"
     return emergency_reply(service)
 

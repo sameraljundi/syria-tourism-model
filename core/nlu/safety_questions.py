@@ -32,7 +32,7 @@ _FEAR = _words("[بن]?خاف", "خايف(?:ه|ين)?", "خوف", "[بي]خوف"
 _FINE = _words("عادي", "ok", "okay", "fine", "alright", before="")
 _GO = _words(
     "[ابن]?روح", "[ان]?ذهب", "الذهاب", "ذهاب", "[ابن]?سافر", "السفر", "سفر", "[ابن]?زور", "زياره", "[ابن]?نزل", "[ابن]?جي", "[ابن]?طلع", "[ابن]?فوت", "[ابن]?ت?مشي", "[ابن]?تمشي", "[ابن]?تجول",
-    "go(?:ing)?", "travel(?:ing|ling)?", "visit(?:ing)?", "trip", "walk(?:ing)?", "come", "coming", before="(?:و|ع|ب|ل)?",
+    "رحلتي", "رحلتنا", "طيارتي", "طيارتنا", "my flight", "our flight", "go(?:ing)?", "travel(?:ing|ling)?", "visit(?:ing)?", "trip", "walk(?:ing)?", "come", "coming", before="(?:و|ع|ب|ل)?",
 )
 _THERE_IS = r"(?:في|فيه|فيها|اكو|هل|صاير|عم يصير|بيصير|لسا|لسه|لساتو|بعد|مازال|ما زال|there(?: is| are)?|is there|are there|any|still)"
 _WAR_REMNANTS = _words("mukhallafat harb", "الغام", "لغم", "(?:مخلفات|بقايا) (?:ال)?حرب", "(?:ذخائر|قذايف|قذائف|قنابل|اجسام) (?:غير|ما|مو) \\S+", "(?:land)?mines?", "uxo", "unexploded \\w+", "algham", "remnants of war", "war remnants")
