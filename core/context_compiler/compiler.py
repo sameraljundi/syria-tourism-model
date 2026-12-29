@@ -20,7 +20,7 @@ from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
-from core.retrieval.language import mark_language
+from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
@@ -204,7 +204,9 @@ def compile_evidence_pack(
     mark_language(turn, frame, db_path=db_path)
     candidates = retrieve_for_frame(turn, frame, db_path=db_path, limit=limit)
     if any(_is_the_name(turn.clean_text, c) for c in candidates):
-        frame.in_other_language = frame.answer_in_english = False  # "Tell Leilan" says nothing about the language
+        # "Tell Leilan" says nothing about the language
+        frame.in_other_language = frame.has_english_words = False
+        frame.answer_in_english = frame.answer_in_english and says_only_what_and_where(turn.clean_text)
     has_food_allergy = bool(frame.hard_constraints.get("food_allergy"))
     if has_food_allergy:
         # The word "pistachio" finds the pistachio sweets, for a traveler who must not eat them
@@ -267,7 +269,7 @@ def compile_evidence_pack(
     wants_history = asks_about_history(turn.normalized_ar)
     tells_history = wants_history and any(c.history for c in shown[:MAX_SHOWN_RECORDS])
     nothing_understood = not frame.topic_recognised and not decision.accepted_candidates and not frame.named_entity_candidate
-    is_foreign_word = not (frame.answer_in_english or turn.latin_text or frame.hard_constraints.get("governorate_ids")) and not (
+    is_foreign_word = not (frame.has_english_words or turn.latin_text or frame.hard_constraints.get("governorate_ids")) and not (
         _ARABIC_LETTER_RE.search(turn.clean_text)
     )
     if frame.in_other_language:

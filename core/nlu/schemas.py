@@ -103,5 +103,6 @@ class QueryFrame(BaseModel):
     # False when the message says something the router cannot tie to a travel topic
     topic_recognised: bool = True
     in_other_language: bool = Field(default=False, description="Neither English nor Arabic. Filled during retrieval, which knows the words of the records.")
+    has_english_words: bool = Field(default=False, description="Has a word that no other language has, so that an emergency in German is not taken for English.")
     answer_in_english: bool = Field(default=False, description="Written in English, whichever dialect the menu of the app shows.")
     route_reason: str = ""

@@ -24,6 +24,11 @@ euro dollar
 SHARED_WORDS = TRAVEL_WORDS | frozenset("""
 a i in is am an as at on me my no so do to we her hat man men die was war will all her not but son main pain ten bin arm hand fast gift land rest brand den had ate van on or per par pour sur si es en el al la le il un una de des du der das dem di da do lo los las e o y et ou te se que am us it be he hen mine dog fin bar rat tag wit wen mal
 """.split())
+# Those of them that hold an English question together, and that nobody writes for an Arabic word: "men", "so" and "la" can be "من", "شو" and "لا"
+_ENGLISH_GLUE = frozenset("a i am in at to on as is it be or not no was will all her his but us my do we and of for".split())
+# Arabic took over these words, so one of them alone tells nothing
+_ARTICLE_RE = re.compile(r"\b(?:a[a-z]|ash|e[lz])-", re.IGNORECASE)  # "As-Suwayda" and "At-Tall" have no English word in front
+_LOAN_WORDS = frozenset("hotel bar taxi bus doctor internet wifi visa euro dollar".split())
 _WORD_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 _SCRIPT_RE = re.compile(r"^(LATIN|ARABIC|MODIFIER|COMBINING|FULLWIDTH LATIN)")
 # Letters of Persian, Urdu and Kurdish that no Arabic keyboard has
@@ -90,6 +95,21 @@ def is_in_other_language(text: str, in_records: Collection[str]) -> bool:
     unknown = [w for w in telling if not is_english_word(w) and w not in COMMON_WORDS and w not in in_records]
     known = len(telling) - len(unknown)
     return len(unknown) > known and (len(unknown) > 1 or not known and len(typed) > 1)
+
+
+def is_answered_in_english(text: str, in_records: Collection[str]) -> bool:
+    """Also true for "hotel in Homs" and "bus to Aleppo", whose words are not only English.
+
+    A German reads English better than Arabic. False for "hotel b homs" and for a name alone. Do not use it to tell that a
+    message is no emergency: "Hotel in Brand" is a hotel on fire.
+    """
+    if is_in_english(text):
+        return True
+    words = plain_words(_ARTICLE_RE.sub("", text))
+    if not words or any("\u0600" <= ch <= "\u06ff" for ch in text) or set(words) <= _LOAN_WORDS:
+        return False
+    telling = [w in _ENGLISH_GLUE or w in TRAVEL_WORDS for w in words]
+    return any(telling) and all(tells or len(w) > 2 and (w in _names() or w in in_records) for tells, w in zip(telling, words))
 
 
 def is_in_english(text: str) -> bool:
