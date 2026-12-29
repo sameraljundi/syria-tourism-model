@@ -1224,6 +1224,10 @@ def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn,
     for match in match_place_and_dish_names(conn, turn.clean_text):
         if (named := _WHOLE_GOVERNORATE_NAMES.get(match.canonical_ar)) is None:
             continue
+        if "regions" in frame.hard_constraints and set() < set(match.matched_words) & _words_of_the_region(frame) < set(match.matched_words):
+            # "عروس الساحل" is a name of Latakia
+            frame.hard_constraints.pop("regions")
+            frame.hard_constraints["governorate_ids"] = []
         # In "ريف الشام", the word "الشام" is not Damascus. In "Damascus and Rif Dimashq" another word is
         other_words = Counter(split_words(turn.clean_text)) - Counter(match.matched_words)
         elsewhere = {TOKEN_GOVERNORATE_ALIASES.get(form) for w in other_words for form in (w, strip_proclitic_token(w))}
@@ -1245,6 +1249,11 @@ def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn,
             frame.topic_recognised = True
 
 
+def _words_of_the_region(frame: QueryFrame) -> Set[str]:
+    """ "ساحل" and "الساحل" for "بالساحل"."""
+    return {form for word in frame.hard_constraints.get("region_words", ()) for form in (*name_key(word), normalize_arabic(word, unify_teh_marbuta=True))}
+
+
 def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
     """Add the canonical names behind spelling variants to the frame, so search and the evidence gate use them."""
     known = {normalize_arabic(t, unify_teh_marbuta=True) for t in frame.subject_tokens}
@@ -1253,6 +1262,8 @@ def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, fram
     for match in [*match_place_and_dish_names(conn, turn.clean_text), *in_latin]:
         if match.canonical_ar in _WHOLE_GOVERNORATE_NAMES:
             continue  # A governorate is a filter, not the name of the place to look for
+        if set(match.matched_words) <= _words_of_the_region(frame):
+            continue  # "المنطقة الوسطى" is not the quarter "الوسطى"
         if PLACE_ADJECTIVES.issuperset(match.matched_words) and not PLACE_NOUNS.isdisjoint(frame.subject_tokens):
             continue  # "في فندق منيح؟": the word is in the dictionary of street words, but nobody looks for it
         frame.canonical_names.append(match.canonical_ar)
@@ -1543,6 +1554,11 @@ def _retrieve_by_name_and_intent(
         if hotels := _retrieve_hotels_by_name(conn, turn, frame, limit=limit):
             return hotels[:limit]
         match = _find_name(conn, turn, frame)
+        if match and set(match.words) <= _words_of_the_region(frame):
+            match = None  # "شو في بالساحل؟" is not about the dish "كشك الساحل"
+        elif match and match.is_exact and match.is_whole_question and frame.hard_constraints.pop("regions", None):
+            frame.governorate_ids = []  # "كشك الساحل" is, and "Ancient Villages of Northern Syria" is one place
+            del frame.hard_constraints["governorate_ids"]
         if (asked := _asks_for_a_kind_of_sight(turn, frame, match)) and (sights := _retrieve_sights_of_a_kind(conn, turn, frame, asked, match, limit=limit)) is not None:
             return sights
         if match and match.names_a_hotel and frame.primary_intent in _PLACES_NEAR_A_HOTEL:
@@ -1880,7 +1896,11 @@ def _retrieve_from_each_governorate(
         # The evidence gate also needs the names that the search found behind other spellings
         frame.canonical_names += [n for n in part.canonical_names if n not in frame.canonical_names]
         frame.subject_tokens += [t for t in part.subject_tokens if t not in frame.subject_tokens]
-    return _dedup_candidates([c for row in zip_longest(*lists) for c in row if c is not None])[:limit]
+    # A dish of the whole country is in the list of each governorate
+    in_turn: Dict[Tuple[str, str], RetrievedCandidate] = {}
+    for cand in (c for row in zip_longest(*lists) for c in row if c is not None):
+        in_turn.setdefault((cand.source_table, cand.slug), cand)
+    return _dedup_candidates(list(in_turn.values()))[:limit]
 
 
 def _retrieve_for_intent(
@@ -1916,7 +1936,7 @@ def _retrieve_for_intent(
             return _retrieve_traveler_facts(conn, frame.hard_constraints["money_topics"])
         if intent == "is_it_safe":
             about = [] if frame.hard_constraints["whole_country"] else frame.governorate_ids
-            return _retrieve_traveler_facts(conn, frame.hard_constraints["safety_topics"], about=about[:_MAX_AREAS_IN_ONE_ANSWER])
+            return _retrieve_traveler_facts(conn, frame.hard_constraints["safety_topics"], about=about)  # never leave one out in silence
         _apply_dictionary_names(conn, turn, frame)
         named = _retrieve_named_places(conn, turn, frame) if intent in _ABOUT_A_PLACE_INTENTS else []
         search_text = turn.clean_text

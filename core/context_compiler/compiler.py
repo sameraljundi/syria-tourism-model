@@ -17,6 +17,7 @@ from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, ge
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_KINDS
+from core.nlu.regions import REGIONS, governorates_of
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
 from core.nlu.visiting_rules import PHOTO_FORBIDDEN, leaves_words_unread
@@ -266,6 +267,10 @@ def compile_evidence_pack(
         asked = [g for g in asked if g != frame.context_governorate or g in said]
     if frame.hard_constraints.get("whole_country"):
         asked = []
+    if len(turn.clean_text.split()) > len(frame.hard_constraints.get("region_words", ())) and any(_is_the_name(turn.clean_text, c) for c in shown):
+        frame.hard_constraints.pop("regions", None)  # "كشك الساحل" is a dish
+    if regions := frame.hard_constraints.get("regions"):
+        asked = list(dict.fromkeys([*asked, *governorates_of(regions)]))
     advisories: List[AreaAdvisory] = []
     if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
         advisories = advisories_for([*asked, *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
@@ -301,7 +306,9 @@ def compile_evidence_pack(
     elif not frame.topic_recognised and calls_for_help(turn.clean_text) or nothing_understood and is_foreign_word:
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "ساعدوني السيارة عطلانة", "Hilfe!"
     elif frame.primary_intent == "is_it_safe" and not (
-        asks_something(turn.clean_text) or frame.hard_constraints.get("governorate_ids") or frame.hard_constraints["whole_country"]
+        asks_something(turn.clean_text)
+        or frame.hard_constraints.get("governorate_ids") and "regions" not in frame.hard_constraints
+        or frame.hard_constraints["whole_country"]
     ):
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "خطر!" can come from somebody who is in danger
     elif frame.primary_intent == "visiting_rules" and any(c.source_table == "traveler_facts" for c in shown) and leaves_words_unread(asked_words):
@@ -391,8 +398,24 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
         around.remove(EMERGENCY_NUMBERS)  # It stands above the places, see `_render_top_places_instead`
     if not PHOTO_FORBIDDEN.isdisjoint(pack.query_frame.hard_constraints.get("places_to_visit", ())):
         around = [a for a in around if a != no_bridge_photos()]  # it is the answer, see `_render_visiting_rules`
-    parts = [_render_answer_body(pack, d), also_in_line(pack, is_en=d == "en")]
+    parts = [*_region_lines(pack, is_en=d == "en"), _render_answer_body(pack, d), also_in_line(pack, is_en=d == "en")]
     return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
+
+
+def _region_lines(pack: EvidencePack, *, is_en: bool) -> List[str]:
+    """Which governorates "the coast" means here. An answer about safety names them itself."""
+    frame = pack.query_frame
+    names = frame.hard_constraints.get("regions", [])
+    if not pack.verified_records or frame.primary_intent in ("is_it_safe", "money_and_payment", "visiting_rules"):
+        return []
+    if not set() < {r.governorate_id for r in pack.verified_records if r.governorate_id in GOVERNORATE_NAMES} <= set(governorates_of(names)):
+        return []  # "تل ابيض بشمال سوريا" is one place, and people draw these borders in different ways
+    lines = []
+    for region in (REGIONS[name] for name in names):
+        *first, last = (governorate_name(g, is_en=is_en) for g in region.governorates)
+        where = f"{', '.join(first)} and {last}" if is_en else " و".join([*first, last])
+        lines.append(f"**{region.name_en[0].upper()}{region.name_en[1:]}:** {where}." if is_en else f"**{region.name_ar}:** {where}.")
+    return lines
 
 
 def _advisories_beside_places(pack: EvidencePack) -> Dict[str, AreaAdvisory]:
@@ -506,7 +529,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
                 "For live listings, check **syrian.zone/mishwar**."
             )
             for rec in pack.verified_records[:3]:
-                parts.append(f"• {rec.name_en or rec.name_ar}{_how_far_outside(rec, is_en)} — {rec.summary_en or rec.summary_ar}")
+                parts.append(f"• {rec.name_en or rec.name_ar}{_which_city(pack, rec, is_en)}{_how_far_outside(rec, is_en)} — {rec.summary_en or rec.summary_ar}")
             return "\n".join([*parts, *_straight_line(pack.verified_records[:3], is_en)])
 
         if pack.district_note_ar:
@@ -515,7 +538,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         if has_ranked:
             parts.append("أبرز الخيارات الموثّقة حسب الأدلة العامة (تقييمات مرجعية غير حيّة — تحقّق من الساعات والأسعار محلياً):")
             for rec in pack.verified_records[:4]:
-                parts.append(f"• {rec.summary_ar}" if rec.source_table == "evidence_rankings" else f"• {rec.name_ar}{_how_far_outside(rec, is_en)}: {rec.summary_ar}")
+                parts.append(f"• {rec.name_ar}{_which_city(pack, rec, is_en)}{rec.summary_ar.removeprefix(rec.name_ar)}" if rec.source_table == "evidence_rankings" else f"• {rec.name_ar}{_how_far_outside(rec, is_en)}: {rec.summary_ar}")
             parts.append("وللمزيد من القوائم الحيّة: **مشوار — المساحة السورية (syrian.zone/mishwar)**.")
         else:
             parts.append(
@@ -796,6 +819,13 @@ def _no_sight_of_this_kind(pack: EvidencePack, is_en: bool) -> str:
 
 def _straight_line(shown: List[RetrievedCandidate], is_en: bool) -> List[str]:
     return [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
+
+
+def _which_city(pack: EvidencePack, rec: RetrievedCandidate, is_en: bool) -> str:
+    """For "مطاعم حمص وحماة", in which of the two a place to eat is."""
+    if len(pack.query_frame.governorate_ids) < 2 or rec.source_table != "evidence_rankings":
+        return ""
+    return f"{', ' if is_en else '، '}{governorate_name(rec.governorate_id, is_en=is_en)}"
 
 
 def _how_far_outside(rec: RetrievedCandidate, is_en: bool) -> str:

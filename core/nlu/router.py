@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from core.governorates import GOVERNORATE_NAMES
 from core.ingress.pipeline import process_ingress
 from core.ingress.schemas import NormalizedTurn
-from core.safety import detect_emergency, mentions_food_allergy, tells_what_happened
+from core.safety import detect_emergency, is_reference_only, mentions_food_allergy, tells_what_happened
 from core.nlu.lexicons import (
     BUDGET_CUES,
     CITY_COMMUTE_TERMS,
@@ -49,6 +49,7 @@ from core.nlu.lexicons import (
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
+from core.nlu.regions import find_regions, governorates_of
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
 from core.nlu.going_there import asks_whether_to_go
 from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
@@ -427,6 +428,10 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     norm = _words_only(turn.normalized_ar)
     stripped = turn.proclitic_stripped
     govs, neighborhoods, loc_tokens = extract_locations(norm, stripped)
+    regions, region_words = ([], set()) if _contains_any_phrase(norm, FOREIGN_OUT_OF_SCOPE) else find_regions(norm)
+    if regions and not govs:
+        govs = governorates_of(regions)
+        loc_tokens |= region_words | {bare for word in region_words for bare in (strip_proclitic_token(word), strip_proclitic_token(word).removeprefix("ال"))}
     all_words = _words_only(turn.normalized_ar.replace("$", " دولار "))
     if _MONEY_RE.search(norm):
         # "الليرة القديمة والجديدة" are not an old town and a new clock square
@@ -592,8 +597,16 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     hard_constraints: Dict[str, Any] = {}
     if mentions_food_allergy(norm):
         hard_constraints["food_allergy"] = True
+    if primary_intent == "is_it_safe":
+        # "هل دمشق والمنطقة الشرقية آمنين؟" is about all of them
+        govs = list(dict.fromkeys([*govs, *governorates_of(regions)]))
     if govs:
         hard_constraints["governorate_ids"] = govs
+    if regions and set(governorates_of(regions)) <= set(govs):
+        hard_constraints["regions"], hard_constraints["region_words"] = regions, sorted(region_words)
+        if primary_intent != "is_it_safe":
+            # As for the whole country: where travel is not advised, the answer has the warning and no sights
+            govs = hard_constraints["governorate_ids"] = [g for g in govs if not is_reference_only(g)]
     if neighborhoods:
         hard_constraints["neighborhoods"] = neighborhoods
     if primary_intent == "money_and_payment":
