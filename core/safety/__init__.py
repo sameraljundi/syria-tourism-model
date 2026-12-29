@@ -6,12 +6,14 @@ from core.safety.areas import (
     FOOD_ALLERGY,
     NOT_KNOWN_IF_CARDS,
     NOT_KNOWN_IF_SAFE,
+    NOT_KNOWN_RULES,
     OTHER_LANGUAGE,
     AreaAdvisory,
     add_advisories,
     advisories_for,
     is_reference_only,
     mentions_food_allergy,
+    no_bridge_photos,
 )
 from core.safety.emergency import (
     EmergencyMatch,
@@ -28,6 +30,7 @@ __all__ = [
     "FOOD_ALLERGY",
     "NOT_KNOWN_IF_CARDS",
     "NOT_KNOWN_IF_SAFE",
+    "NOT_KNOWN_RULES",
     "OTHER_LANGUAGE",
     "AreaAdvisory",
     "EmergencyMatch",
@@ -38,6 +41,7 @@ __all__ = [
     "detect_emergency",
     "emergency_reply",
     "is_reference_only",
+    "no_bridge_photos",
     "mentions_food_allergy",
     "tells_what_happened",
 ]

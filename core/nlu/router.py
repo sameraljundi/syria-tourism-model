@@ -54,6 +54,7 @@ from core.nlu.going_there import asks_whether_to_go
 from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
 from core.nlu.stay_questions import asks_for_a_bed, is_about_a_hotel
 from core.nlu.stay_wishes import begins_with_a_wish, find_wishes, without_wishes
+from core.nlu.visiting_rules import asks_for_unknown_rules, asks_may_i, places_to_visit, visit_topics
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
@@ -125,6 +126,7 @@ _LANDMARK_PHRASE_HEADS: Set[str] = {
 _WEAK_NAMES = {"حلبي", "حلبية", "حلبيه", "humus"} & set(TOKEN_GOVERNORATE_ALIASES)
 # Inside a city: "بتنصحني روح عالميدان؟" is about an evening out, not about a trip
 _PARTS_OF_A_CITY = {p + w for w in ("ميدان", "حميدية", "قاسيون") for p in ("", "ال", "عال", "بال", "لل", "ع", "ب", "ل")}
+_SIGHTS_OR_NOTHING = frozenset({"heritage_places", "religious_heritage", "cultural_music_events", "general_syria"})
 _WHOLE_GOVERNORATES = GOVERNORATE_NICKNAMES | {_words_only(ar).removeprefix("ال") for ar, _ in GOVERNORATE_NAMES.values()}
 # "فلافل وحمص بدمشق" are two dishes, "كباب بحلب وحمص" is about two cities
 _DISH_AND_HUMMUS_RE = re.compile(r"(?<!\S)(?:فلافل|فول|فتة|مسبحة|متبل|غنوج|تبولة|فتوش|خبز|شاورما|كباب|لحمة|مخلل|سلطة|بطاطا) وحمص(?!\S)")
@@ -536,6 +538,11 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     if about_safety:
         intents.append(("is_it_safe", 0.936, f"safety_topics={about_safety}"))
 
+    # "شو البس بالجامع الأموي؟" asks for the rules there, not for its history
+    about_a_visit = [] if tells_what_happened(turn.clean_text) and not asks_may_i(all_words) else visit_topics(all_words)
+    if about_a_visit and max(intents, key=lambda i: i[1])[0] in _SIGHTS_OR_NOTHING:
+        intents.append(("visiting_rules", 0.934, f"visit_topics={about_a_visit}"))
+
     intents.sort(key=lambda x: -x[1])
     primary_intent, confidence, route_reason = intents[0]
     secondary_intents = [i[0] for i in intents[1:] if i[0] != primary_intent][:3]
@@ -544,7 +551,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     named_entity: Optional[str] = None
     if primary_intent in ("complaints_audit", "official_contacts", "out_of_scope"):
         entity_type: EntityResolutionType = "ACTION_OR_SAFETY"
-    elif primary_intent in ("money_and_payment", "is_it_safe"):
+    elif primary_intent in ("money_and_payment", "is_it_safe", "visiting_rules"):
         entity_type = "CATEGORY_QUERY"
     elif primary_intent == "city_commute" and _contains_any_phrase(norm, ("كراج", "محطة", "موقف")):
         named_entity = _extract_named_entity_candidate(turn, primary_intent, food_categories, loc_tokens)
@@ -586,6 +593,10 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         hard_constraints["neighborhoods"] = neighborhoods
     if primary_intent == "money_and_payment":
         hard_constraints["money_topics"] = about_money
+    if primary_intent == "visiting_rules":
+        hard_constraints["visit_topics"], hard_constraints["places_to_visit"] = about_a_visit, places_to_visit(all_words)
+    elif asks_for_unknown_rules(all_words):
+        hard_constraints["asks_for_unknown_rules"] = True
     if primary_intent != "is_it_safe" and says_safe(norm):
         hard_constraints["asks_if_safe"] = True
     if unknown_places:

@@ -73,6 +73,7 @@ from core.retrieval.roads import (
     roads_to,
 )
 from core.retrieval.visit_facts import add_visit_facts
+from core.retrieval.visiting_rules import PLACES_OF_WORSHIP, VISITING_RULES, visiting_rules
 from core.safety import is_reference_only
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from search_geo.arabic_normalizer import normalize_arabic, normalize_query, strip_proclitic_token
@@ -134,7 +135,7 @@ _NO_NAME_MATCH = (0, 0, 0, 0)
 _KINDS_OF_PLACES = {word for kind in PLACE_KINDS for word in split_words(kind)}
 # Questions about a place itself; the others ask for food, a room, a bus or a contact near it
 _ABOUT_A_PLACE_INTENTS = frozenset({
-    "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events",
+    "heritage_places", "religious_heritage", "outdoor_activity", "general_syria", "cultural_music_events", "visiting_rules",
 })
 # Answered with a list of places, so with some from each governorate of the question
 _LISTS_PLACES_INTENTS = _ABOUT_A_PLACE_INTENTS | {"stays", "dining_discovery", "specialty_coffee", "evening_culture"}
@@ -1194,6 +1195,25 @@ def _retrieve_traveler_facts(
     ]
 
 
+def _retrieve_visiting_rules(conn: sqlite3.Connection, frame: QueryFrame, named: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
+    """What the records say about clothes and manners there, and the place itself, which can be closed."""
+    places = frame.hard_constraints["places_to_visit"]
+    rules = visiting_rules(conn, places, [(n.governorate_id, n.name_ar) for n in named])
+    if not rules and "bridge" not in places:
+        frame.hard_constraints["asks_for_unknown_rules"] = True
+        rules = visiting_rules(conn, PLACES_OF_WORSHIP)
+    return [
+        *(
+            RetrievedCandidate(
+                source_table="faith_sites", category=VISITING_RULES, score=10.0, slug=r.slug, name_ar=r.name_ar, name_en=r.name_en,
+                summary_ar=" ".join(r.lines_ar), summary_en=" ".join(r.lines_en), extra={"lines_ar": r.lines_ar, "lines_en": r.lines_en},
+            )
+            for r in rules
+        ),
+        *named,
+    ]
+
+
 def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
     """Read the governorate from the dictionary, which knows more spellings than the router ("Swaida", "بديرالزور")."""
     for match in match_place_and_dish_names(conn, turn.clean_text):
@@ -1526,6 +1546,8 @@ def _retrieve_by_name_and_intent(
             match = None
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
+        if frame.primary_intent == "visiting_rules":
+            return _retrieve_visiting_rules(conn, frame, named)
         if frame.primary_intent == "stays" and not (match and match.is_exact and (match.names_a_hotel or match.is_whole_question)):
             near = _retrieve_stays_near(conn, turn, frame, match, limit=limit)
             if near:
@@ -1580,7 +1602,7 @@ _SEVERAL_DAYS_RE = re.compile(r"(?<!\w)(?:(?:[2-9]|\d\d) ?-?(?:days?|weeks?|اي
 
 def _asks_for_a_kind_of_sight(turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> List[Tuple[Kind, str]]:
     """ "قصور حماة" and "في قصر بحماة؟", but not "أسواق حلب المسقوفة", which is the name of one record, or what happened to the churches."""
-    if frame.primary_intent not in _ABOUT_A_PLACE_INTENTS - {"outdoor_activity"} or asks_about_history(turn.normalized_ar):
+    if frame.primary_intent not in _ABOUT_A_PLACE_INTENTS - {"outdoor_activity", "visiting_rules"} or asks_about_history(turn.normalized_ar):
         return []
     if len(frame.governorate_ids) != 1 and _SEVERAL_DAYS_RE.search(turn.normalized_ar):
         return []  # "رحلة 5 أيام على القلاع" asks for a route
