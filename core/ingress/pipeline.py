@@ -10,6 +10,7 @@ import unicodedata
 from typing import List, Optional, Tuple
 
 from audio.gazetteer_hotwords import post_correct_syrian_transcript
+from core.ingress.latin_letters import write_in_arabic
 from core.ingress.schemas import DialectKey, LanguageCode, NormalizedTurn
 from search_geo.arabic_normalizer import (
     expand_syrian_dialect,
@@ -247,6 +248,11 @@ def process_ingress(
     # 1. Prompt-injection & untrusted markup removal
     clean_text, injection_detected = _strip_injection_and_markup(cleaned)
 
+    # Arabic in Latin letters, so that every later step reads it
+    latin_text = None
+    if in_arabic := write_in_arabic(clean_text):
+        latin_text, clean_text = clean_text, in_arabic
+
     # 2. Clipped voice opener repair (before hotword correction)
     clean_text, asr_repairs = _repair_clipped_openers(clean_text)
 
@@ -270,6 +276,7 @@ def process_ingress(
     return NormalizedTurn(
         raw_text=original,
         clean_text=clean_text,
+        latin_text=latin_text,
         redacted_text=redacted_text,
         normalized_ar=norm_ar,
         proclitic_stripped=stripped,

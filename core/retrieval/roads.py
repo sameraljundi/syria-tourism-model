@@ -36,13 +36,13 @@ _TRAVEL_RE = re.compile(
     r"(?<!\w)(?:ال|لل|عال|بال|ل|ب|ع)?(?:مسافه|طريق|طرقات|درب|سفر|بولمان|بولمانات|باص|باصات|حافله|حافلات|سرفيس|سرافيس|ميكرو|تكسي|تاكسي|"
     r"سياره|قطار|مواصلات|كراج|كراجات|كيلو|كيلومتر)(?!\w)"
     r"|(?<!\w)(?:[ابينتم]{1,3})?(?:روح|سافر|وصل|وصول|انتقل|تنقل)(?:و|وا|ه)?(?!\w)"
-    r"|(?<!\w)(?:بعيد|بعيده|بتبعد|تبعد|يبعد|ساعه|ساعات|بياخد|بتاخد|تستغرق|"
+    r"|(?<!\w)(?:بعيد|بعيده|بعد(?= (?:\S+ ){1,2}عن )|بتبعد|تبعد|يبعد|ساعه|ساعات|بياخد|بتاخد|تستغرق|"
     r"distance|far|road|route|drive|driving|get|go|going|travel|travelling|traveling|bus|buses|coach|pullman|train|taxi|car|"
     r"hours|km|kilometers|kilometres|miles|reach)(?!\w)"
 )
 # With only one end named, the question must be about the way itself: "بدي روح على حلب" is about Aleppo
 _ASKS_THE_WAY_RE = re.compile(
-    r"(?<!\w)(?:كيف|شلون|قديش|شقد|كم|طريق|الطريق|مسافه|المسافه|باص|باصات|بولمان|بولمانات|how|far|distance|road|route|bus|buses)(?!\w)"
+    r"(?<!\w)(?:كيف|شلون|قديش|اديش|شقد|كم|طريق|الطريق|مسافه|المسافه|باص|باصات|بولمان|بولمانات|how|far|distance|road|route|bus|buses)(?!\w)"
 )
 
 

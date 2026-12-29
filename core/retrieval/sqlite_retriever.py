@@ -1061,7 +1061,9 @@ def _apply_governorate_spellings(conn: sqlite3.Connection, turn: NormalizedTurn,
 def _apply_dictionary_names(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
     """Add the canonical names behind spelling variants to the frame, so search and the evidence gate use them."""
     known = {normalize_arabic(t, unify_teh_marbuta=True) for t in frame.subject_tokens}
-    for match in match_place_and_dish_names(conn, turn.clean_text):
+    # The dictionary has names in Latin letters too, also those that no rule could write in Arabic
+    in_latin = match_place_and_dish_names(conn, turn.latin_text) if turn.latin_text else []
+    for match in [*match_place_and_dish_names(conn, turn.clean_text), *in_latin]:
         if match.canonical_ar in _WHOLE_GOVERNORATE_NAMES:
             continue  # A governorate is a filter, not the name of the place to look for
         frame.canonical_names.append(match.canonical_ar)

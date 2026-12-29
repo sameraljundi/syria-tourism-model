@@ -116,7 +116,7 @@ _DISH_AND_HUMMUS_RE = re.compile(r"(?<!\S)(?:فلافل|فول|فتة|مسبحة
 # Other cities have a الميدان and a الحميدية too, and "معرة صيدنايا" is not معرة النعمان
 _NAMES_OF_MANY_PLACES = {"الميدان", "الحميدية", "حميدية", "معرة"}
 # These mean the one in Damascus only when the message names no other city: "الجامع الأموي بحلب"
-_IN_SEVERAL_CITIES = {"الجامع الاموي", "المسجد الاموي", "قصر العظم", "umayyad mosque"}
+_IN_SEVERAL_CITIES = {"الجامع الاموي", "جامع الاموي", "المسجد الاموي", "قصر العظم", "umayyad mosque"}
 # "Deir" alone is Deir ez-Zor; "Deir Mar Musa" is a monastery and "Deir Atiyah" a town, both in Rif Dimashq
 _OTHER_DEIR_RE = re.compile(r"\bdeir[ -](?=mar\b|att?iy?[ae]h)")
 
@@ -396,7 +396,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     subject_tokens = _extract_subject_tokens(norm, stripped, loc_tokens)
 
     # 1. Emergencies beat every other rule, including the Syria-only check
-    emergency = detect_emergency(turn.clean_text)
+    emergency = detect_emergency(turn.clean_text) or (detect_emergency(turn.latin_text) if turn.latin_text else None)
     if emergency is not None:
         return QueryFrame(
             primary_intent="official_contacts",

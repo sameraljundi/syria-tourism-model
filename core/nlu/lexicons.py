@@ -23,6 +23,7 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
     ("قلعة الحصن", "homs"),
     ("قلعة صلاح الدين", "latakia"),
     ("الجامع الاموي", "damascus"),
+    ("جامع الاموي", "damascus"),
     ("المسجد الاموي", "damascus"),
     ("سوق الحميدية", "damascus"),
     ("قصر العظم", "damascus"),
@@ -81,7 +82,7 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "مصياف": "hama", "masyaf": "hama", "شيزر": "hama", "السلمية": "hama", "سلمية": "hama",
     "النواعير": "hama", "نواعير": "hama",
     # Latakia
-    "اللاذقية": "latakia", "لاذقية": "latakia", "لاذقيه": "latakia", "latakia": "latakia",
+    "اللاذقية": "latakia", "لاذقية": "latakia", "لاذقيه": "latakia", "latakia": "latakia", "lattakia": "latakia",
     "lazkiye": "latakia", "اوغاريت": "latakia", "ugarit": "latakia", "كسب": "latakia",
     "kassab": "latakia", "صلنفة": "latakia", "صلنفه": "latakia", "slenfeh": "latakia",
     "مشقيتا": "latakia", "جبلة": "latakia", "الحفة": "latakia",
@@ -386,7 +387,7 @@ OPEN_OR_CLOSED: Set[str] = {
 GENERIC_SUBJECT_STOPWORDS: Set[str] = {
     *OPEN_OR_CLOSED,
     "في", "من", "الي", "علي", "عن", "مع", "هل", "ما", "ماذا", "اين", "متي", "كيف",
-    "كم", "اي", "شو", "وين", "لوين", "ليش", "قديش", "بدي", "بدنا", "بدك", "اريد",
+    "كم", "اي", "شو", "وين", "لوين", "ليش", "قديش", "اديش", "كيفو", "كيفها", "بدي", "بدنا", "بدك", "اريد",
     "عطيني", "اعطني", "انطيني", "احسن", "افضل", "احلي", "اهم", "ابرز", "اشهر",
     "مشهور", "مشهورة", "قريب", "قريبة", "جيد", "ممتاز", "خمس", "ثلاث", "تلات",
     "اربع", "عشر", "واحد", "واحدة", "شي", "مكان", "اماكن", "صاير", "موجود", "موجودة",
