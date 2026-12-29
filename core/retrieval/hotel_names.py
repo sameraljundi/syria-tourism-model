@@ -50,7 +50,7 @@ class Hotel(NamedTuple):
 
 
 def _is_house(word: str) -> bool:
-    return word in _HOUSES or word.removeprefix("ال") in _HOUSES or word.removeprefix("ب") in _HOUSES
+    return word in _HOUSES or word.removeprefix("ال") in _HOUSES or not stems(word).isdisjoint(_HOUSES)  # "بفندق", "عفندق", "وللفندق"
 
 
 def _bare(words: Sequence[str]) -> Key:
