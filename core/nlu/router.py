@@ -49,6 +49,7 @@ from core.nlu.lexicons import (
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
+from core.nlu.dishes import asks_for_dishes, whose_dishes
 from core.nlu.regions import find_regions, governorates_of
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
 from core.nlu.going_there import asks_whether_to_go
@@ -424,7 +425,7 @@ def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
     return _contains_any_phrase(norm_text, FOREIGN_OUT_OF_SCOPE)
 
 
-def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
+def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) -> QueryFrame:
     """Convert a `NormalizedTurn` into a deterministic, typed `QueryFrame`."""
     norm = _words_only(turn.normalized_ar)
     stripped = turn.proclitic_stripped
@@ -505,7 +506,10 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("heritage_places", 0.91, "unesco_heritage_verification_terms"))
     if (_contains_any_phrase(topics, EVENING_CAFE_TERMS) or NIGHT_OUT_RE.search(norm)) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("evening_culture", 0.85, "evening_cafe_social_terms"))
-    if food_categories or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
+    about_dishes = may_ask_for_dishes and not food_categories and not mentions_food_allergy(norm) and asks_for_dishes(all_words)
+    if about_dishes:
+        govs = govs or whose_dishes(all_words)
+    if food_categories or about_dishes or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
         intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))
 
     if not intents:
@@ -567,7 +571,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     named_entity: Optional[str] = None
     if primary_intent in ("complaints_audit", "official_contacts", "out_of_scope"):
         entity_type: EntityResolutionType = "ACTION_OR_SAFETY"
-    elif primary_intent in ("money_and_payment", "is_it_safe", "visiting_rules"):
+    elif primary_intent in ("money_and_payment", "is_it_safe", "visiting_rules") or primary_intent == "dining_discovery" and about_dishes:
         entity_type = "CATEGORY_QUERY"
     elif primary_intent == "city_commute" and _contains_any_phrase(norm, ("كراج", "محطة", "موقف")):
         named_entity = _extract_named_entity_candidate(turn, primary_intent, food_categories, loc_tokens)
@@ -594,7 +598,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     missing_slots: List[str] = []
     if primary_intent == "city_commute" and entity_type != "NAMED_ENTITY" and not govs and not neighborhoods:
         missing_slots.append("city_or_governorate")
-    if primary_intent == "dining_discovery" and entity_type == "CATEGORY_QUERY" and not govs and not neighborhoods and turn.lat is None:
+    if primary_intent == "dining_discovery" and not about_dishes and entity_type == "CATEGORY_QUERY" and not govs and not neighborhoods and turn.lat is None:
         # Specific named traditional dishes (e.g. الباطرش, الكبة الحلبية, المامونية) can be answered directly without forcing a city!
         if not food_categories or _contains_any_phrase(norm, ("مطعم", "مطاعم", "محل", "محلات", "وين اكل", "restaurant", "restaurants")):
             missing_slots.append("city_or_governorate")
@@ -603,6 +607,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     hard_constraints: Dict[str, Any] = {}
     if mentions_food_allergy(norm):
         hard_constraints["food_allergy"] = True
+    if primary_intent == "dining_discovery" and about_dishes:
+        hard_constraints["asks_for_dishes"] = True
     if primary_intent == "is_it_safe":
         # "هل دمشق والمنطقة الشرقية آمنين؟" is about all of them
         govs = list(dict.fromkeys([*govs, *governorates_of(regions)]))
