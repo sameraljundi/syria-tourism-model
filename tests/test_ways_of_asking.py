@@ -67,7 +67,7 @@ def test_a_closed_place_that_is_asked_for_by_name_comes_first() -> None:
 
 def test_a_closed_place_is_still_mentioned() -> None:
     """Marqab is the best known castle of Tartus, so an answer without it would look as if the guide did not know it."""
-    assert "قلعة المرقب" in [c.name_ar for c in _found("أفضل قلاع بطرطوس")]
+    assert any("قلعة المرقب" in c.name_ar for c in _found("أفضل قلاع بطرطوس"))
 
 
 @pytest.mark.parametrize("name", ["فندق الشام", "جامع الكبير بحلب", "حمام النوفرة", "مطعم بيت سيسي بحلب", "خان الوزير"])

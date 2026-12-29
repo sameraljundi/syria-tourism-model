@@ -73,6 +73,9 @@ class QueryFrame(BaseModel):
         default_factory=list,
         description="Set during retrieval when the question says where a hotel should be: \"فندق بتدمر\", \"hotel near the citadel\".",
     )
+    unknown_kind: str = Field(default="", description="Set during retrieval when a governorate has no recorded sight of the kind asked for, a key of `KINDS`: \"قلاع الحسكة\".")
+    unknown_kind_in: List[str] = Field(default_factory=list, description="Those governorates.")
+    shown_kind: str = Field(default="", description="The kind that is shown instead, churches for monasteries. Empty if there is none either.")
     stay_wishes: List[str] = Field(default_factory=list, description="What the hotel should have, keys of `WISHES`: \"فندق فيه مسبح\".")
     unknown_wishes: List[str] = Field(default_factory=list, description="Those of them that no record of the hotels shown speaks about, set during retrieval.")
     road: Literal["", "between", "to", "unrecorded", "abroad"] = Field(

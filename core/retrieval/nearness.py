@@ -286,13 +286,13 @@ def _is_another_stop(words: List[str], name: List[str]) -> bool:
 
 
 def _from_the_center(conn: sqlite3.Connection, spot: Spot) -> float:
-    city = _city(conn, spot.governorate_id)
+    city = city_of(conn, spot.governorate_id)
     return spot.km_to(city.lat, city.lon) if city else 0.0
 
 
 def is_outside_the_city(conn: sqlite3.Connection, spot: Spot) -> bool:
     """True for Palmyra, 143 km from the city of Homs, and for every town of Rif Dimashq."""
-    return _city(conn, spot.governorate_id) is None or _from_the_center(conn, spot) > _FROM_THE_CENTER_KM
+    return city_of(conn, spot.governorate_id) is None or _from_the_center(conn, spot) > _FROM_THE_CENTER_KM
 
 
 def km_outside_the_city(conn: sqlite3.Connection, governorate: str, name_ar: str, lat: Optional[float], lon: Optional[float]) -> Optional[Tuple[str, float]]:
@@ -300,8 +300,8 @@ def km_outside_the_city(conn: sqlite3.Connection, governorate: str, name_ar: str
 
     The city for Rif Dimashq is Damascus. A record without a position is where the town in its name is: "برج صافيتا الأبيض".
     """
-    center = governorate if _city(conn, governorate) else "damascus"
-    city = _city(conn, center)
+    center = governorate if city_of(conn, governorate) else "damascus"
+    city = city_of(conn, center)
     if lat is None or lon is None:
         town = town_in_name(conn, name_ar, governorate)
         if town is None:
@@ -323,7 +323,7 @@ def is_called_after(spot: Spot, name_ar: str) -> bool:
     return words.issuperset(split_words(BRACKETS_RE.sub("", spot.name_ar)))
 
 
-def _city(conn: sqlite3.Connection, governorate: str) -> Optional[Spot]:
+def city_of(conn: sqlite3.Connection, governorate: str) -> Optional[Spot]:
     """The city that a governorate is called after. Rif Dimashq has none."""
     row = conn.execute("SELECT lat, lon FROM corridor_places WHERE place_id = ?;", (governorate,)).fetchone()
     arabic, english = GOVERNORATE_NAMES[governorate]
@@ -495,7 +495,7 @@ def in_the_city_first(conn: sqlite3.Connection, question: str, rows: Iterable[Di
     cities: Dict[str, Optional[Spot]] = {}
     found = []
     for row in rows:
-        city = cities.setdefault(row["governorate_id"], _city(conn, row["governorate_id"]))
+        city = cities.setdefault(row["governorate_id"], city_of(conn, row["governorate_id"]))
         km = city.km_to(row["lat"], row["lon"]) if city and row["lat"] is not None else 0.0
         if city is None or km <= _FROM_THE_CENTER_KM:
             found.append((0.0, row, ("", "")))
