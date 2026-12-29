@@ -24,6 +24,8 @@ from core.safety import (
     EMERGENCY_NUMBERS,
     EMERGENCY_NUMBERS_FIRST,
     FOOD_ALLERGY,
+    NOT_KNOWN_IF_CARDS,
+    NOT_KNOWN_IF_SAFE,
     AreaAdvisory,
     add_advisories,
     advisories_for,
@@ -194,10 +196,18 @@ def compile_evidence_pack(
         # Which money is valid does not depend on the place that the conversation was about before
         said = frame.hard_constraints.get("governorate_ids") or []
         asked = [g for g in asked if g != frame.context_governorate or g in said]
+    if frame.hard_constraints.get("whole_country"):
+        asked = []
     advisories: List[AreaAdvisory] = []
     if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
         advisories = advisories_for([*asked, *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
 
+    if frame.primary_intent == "is_it_safe" and "war_remnants" in frame.hard_constraints["safety_topics"]:
+        advisories = [a for a in advisories if a.id != "unexploded_ordnance"]  # the answer says the same, and more
+    if frame.hard_constraints.get("asks_if_safe") and shown and not frame.road and frame.entity_resolution_type != "ACTION_OR_SAFETY":
+        advisories.insert(0, NOT_KNOWN_IF_SAFE)
+    if frame.hard_constraints.get("asks_for_cards") and shown:
+        advisories.insert(0, NOT_KNOWN_IF_CARDS)
     if has_food_allergy:
         advisories.insert(0, FOOD_ALLERGY)
 
@@ -207,6 +217,10 @@ def compile_evidence_pack(
     tells_history = wants_history and any(c.history for c in shown[:MAX_SHOWN_RECORDS])
     if tells_what_happened(turn.clean_text) and frame.entity_resolution_type != "ACTION_OR_SAFETY":
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
+    elif frame.primary_intent == "is_it_safe" and not (
+        asks_something(turn.clean_text) or frame.hard_constraints.get("governorate_ids") or frame.hard_constraints["whole_country"]
+    ):
+        advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "خطر!" can come from somebody who is in danger
     elif (
         not frame.topic_recognised
         and not is_word_meaning
@@ -234,7 +248,7 @@ def compile_evidence_pack(
             is_word_meaning
             or has_food_allergy
             or bool(frame.road)
-            or frame.primary_intent == "money_and_payment"
+            or frame.primary_intent in ("money_and_payment", "is_it_safe")
             or tells_history
             or any(a.reference_only for a in advisories)
         ),
@@ -435,6 +449,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
 
     if intent == "money_and_payment":
         return _render_facts(pack, is_en)
+    if intent == "is_it_safe":
+        return _render_safety(pack, is_en)
 
     # CORRECT verdict: render verified records cleanly
     lines = [intro, *_record_lines(pack, is_en)]
@@ -506,14 +522,45 @@ def _render_facts(pack: EvidencePack, is_en: bool) -> str:
     """Facts for the whole country, each with the day of its last check."""
     lines: List[str] = []
     for rec in pack.verified_records:
-        checked = date_text(rec.extra["checked_at"], is_en=is_en)
-        if is_en:
-            last = f"Last checked: {checked}.{' This can have changed since, so ask locally.' if rec.extra['is_out_of_date'] else ''}"
-            lines.append(f"**{rec.name_en}:** {rec.summary_en}\n{last}")
-        else:
-            last = f"آخر تحقّق: {checked}.{' قد تكون المعلومات تغيّرت منذ ذلك اليوم، فاسأل محلياً.' if rec.extra['is_out_of_date'] else ''}"
-            lines.append(f"**{rec.name_ar}:** {rec.summary_ar}\n{last}")
+        fact = f"**{rec.name_en}:** {rec.summary_en}" if is_en else f"**{rec.name_ar}:** {rec.summary_ar}"
+        lines += [fact, _last_checked([rec], is_en)]
     return "\n".join(lines)
+
+
+_SECURITY_UNKNOWN = (
+    "ℹ️ لا أعرف الوضع الأمني اليوم{where}، فلا أستطيع أن أقول لك إن ذلك آمن. هذا ما عندي:",
+    "ℹ️ I do not know the security situation{where} today, so I cannot tell you that it is safe. This is what I have:",
+)
+_NEWS_UNKNOWN = (
+    "ℹ️ لا أتابع أخبار اليوم، فلا أعرف ما يحدث الآن{where}. هذا ما عندي، بتاريخه:",
+    "ℹ️ I do not follow today's news, so I do not know what is happening{where} now. This is what I have, with dates:",
+)
+
+
+def _render_safety(pack: EvidencePack, is_en: bool) -> str:
+    """First what the guide does not know, then dated facts and where to check. Never a list of sights: it would read as a yes."""
+    facts = [r for r in pack.verified_records if r.source_table == "traveler_facts"]
+    places = [r for r in pack.verified_records if r not in facts]
+    asked = places or [r for r in facts if r.extra["topic"] == "area_situation"]
+    names = [(r.name_en or r.name_ar) if is_en else r.name_ar for r in asked]
+    if not names and pack.query_frame.hard_constraints["whole_country"]:
+        names = ["Syria" if is_en else "سوريا"]
+    where = f" {'in' if is_en else 'في'} {(' or ' if is_en else ' أو ').join(names)}" if names else ""
+    opening = _NEWS_UNKNOWN if pack.query_frame.hard_constraints["asks_for_news"] else _SECURITY_UNKNOWN
+    lines = [opening[is_en].format(where=where)]
+    lines += [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in places if (note := _before_you_go(r, is_en=is_en))]
+    lines += [f"• **{r.name_en if is_en else r.name_ar}:** {r.summary_en if is_en else r.summary_ar}" for r in facts]
+    lines.append(_last_checked(facts, is_en))
+    return "\n".join(lines)
+
+
+def _last_checked(facts: List[RetrievedCandidate], is_en: bool) -> str:
+    """The oldest day of a check, and that the facts can be out of date once one of them has ended."""
+    checked = date_text(min(r.extra["checked_at"] for r in facts), is_en=is_en)
+    is_out_of_date = any(r.extra["is_out_of_date"] for r in facts)
+    if is_en:
+        return f"Last checked: {checked}.{' This can have changed since, so ask locally.' if is_out_of_date else ''}"
+    return f"آخر تحقّق: {checked}.{' قد تكون المعلومات تغيّرت منذ ذلك اليوم، فاسأل محلياً.' if is_out_of_date else ''}"
 
 
 def _render_top_places_instead(pack: EvidencePack, is_en: bool) -> str:

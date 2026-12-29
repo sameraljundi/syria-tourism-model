@@ -20,6 +20,7 @@ import yaml
 from core.governorates import GOVERNORATE_NAMES
 from core.nlu import analyze_message
 from core.nlu.money_questions import MoneyTopic
+from core.nlu.safety_questions import SafetyTopic
 from core.retrieval import sqlite_retriever
 from core.safety import advisories_for
 from search_geo.query_engine import DEFAULT_DB_PATH
@@ -30,7 +31,7 @@ FACTS: List[Dict[str, Any]] = yaml.safe_load(PATH.read_text(encoding="utf-8"))["
 
 OLD_AND_NEW = [
     "شو الفرق بين الليرة القديمة والجديدة؟", "بدفع بالقديمة ولا بالجديدة؟", "شو العملة بسوريا؟", "كم صفر حذفوا من الليرة؟",
-    "معي ليرات قديمة شو بعمل فيها؟", "الليرة القديمة بتمشي؟", "لسا بتمشي العملة القديمة؟", "شو فئات الليرة الجديدة؟",
+    "معي ليرات قديمة شو بعمل فيها؟", "معي أوراق قديمة من 5000، شو بعمل؟", "الليرة القديمة بتمشي؟", "لسا بتمشي العملة القديمة؟", "شو فئات الليرة الجديدة؟",
     "ورقة 500 جديدة كم قديمة؟", "5000 ليرة قديمة كم جديدة؟", "هل ما زالت العملة القديمة صالحة", "حذف صفرين من الليرة السورية",
     "التكسي بيقبل الليرة القديمة؟", "المطاعم بتاخد الليرة القديمة؟", "What is the new Syrian pound?", "What currency is used in Syria?",
     "old vs new Syrian pounds", "Can I still use old Syrian banknotes?",
@@ -99,14 +100,16 @@ def test_every_spelling_in_the_dictionary_is_understood(slug: str, topic: str) -
 
 def test_every_topic_has_a_fact_in_the_pack() -> None:
     with closing(sqlite3.connect(DEFAULT_DB_PATH)) as conn:
-        in_pack = {topic: (ar, en) for topic, ar, en in conn.execute("SELECT topic, text_ar, text_en FROM traveler_facts;")}
-    assert in_pack == {f["topic"]: (f["text_ar"], f["text_en"]) for f in FACTS}
-    assert set(in_pack) == set(get_args(MoneyTopic))
+        in_pack = {(t, g): (ar, en) for t, g, ar, en in conn.execute("SELECT topic, governorate_id, text_ar, text_en FROM traveler_facts;")}
+    assert in_pack == {(f["topic"], f.get("governorate_id", "nationwide")): (f["text_ar"], f["text_en"]) for f in FACTS}
+    assert {topic for topic, governorate in in_pack if governorate == "nationwide"} == {*get_args(MoneyTopic), *get_args(SafetyTopic)}
+    assert {governorate for topic, governorate in in_pack if topic == "area_situation"} == set(GOVERNORATE_NAMES)
 
 
 @pytest.mark.parametrize("fact", FACTS, ids=lambda f: f["id"])
 def test_a_fact_has_sources_an_end_and_the_same_numbers_in_both_languages(fact: Dict[str, Any]) -> None:
-    assert len(fact["source_urls"]) >= 2 and all(u.startswith("https://") for u in fact["source_urls"])
+    # One source is enough for what the travel advice of a government itself says
+    assert len(fact["source_urls"]) >= (1 if fact["id"] == "woman_alone" else 2) and all(u.startswith("https://") for u in fact["source_urls"])
     assert timedelta(0) < date.fromisoformat(fact["expires_at"]) - date.fromisoformat(fact["checked_at"]) <= timedelta(days=90)
     numbers = [sorted(re.findall(r"\d+", fact[text].replace(",", ""))) for text in ("text_ar", "text_en")]
     # "50 جديدة" and "ليرة جديدة واحدة": the one new pound is a word in Arabic

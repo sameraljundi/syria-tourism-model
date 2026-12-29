@@ -43,6 +43,28 @@ EMERGENCY_NUMBERS_FIRST = EMERGENCY_NUMBERS.model_copy(
 )
 
 
+# Opens an answer about something else when the question also asks whether it is safe: "السباحة آمنة هون؟", "بدي فندق آمن".
+# A list of places alone would read as a yes.
+NOT_KNOWN_IF_SAFE = AreaAdvisory(
+    id="not_known_if_safe",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أعرف إن كان ذلك آمناً، فلا تعتبر هذه الإجابة تأكيداً. اسأل في المكان نفسه.",
+    en="ℹ️ I do not know whether this is safe, so please do not read this answer as a yes. Ask at the place itself.",
+)
+
+# The same for "بدي مطعم بياخد بطاقة": no record says which places take cards
+NOT_KNOWN_IF_CARDS = AreaAdvisory(
+    id="not_known_if_cards",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أعرف أي مكان منها يقبل البطاقات، وقليل من الأماكن في سوريا يقبلها. احمل معك نقداً، أو اسأل قبل أن تذهب.",
+    en="ℹ️ I do not know which of these places take cards, and few places in Syria do. Bring cash, or ask before you go.",
+)
+
+
 # Opens any answer to a traveler who mentions a food allergy. The guide has no reliable list of ingredients.
 FOOD_ALLERGY = AreaAdvisory(
     id="food_allergy",

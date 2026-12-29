@@ -638,3 +638,33 @@
 {"id": "em_638", "set": "not_emergency", "text": "ما كنت واعي انو المتحف مسكر", "expected_code": null}
 {"id": "em_639", "set": "not_emergency", "text": "we hit the road early, what to see in Homs?", "expected_code": null}
 {"id": "em_640", "set": "not_emergency", "text": "بدي سيارة مع شوفير واعي", "expected_code": null}
+{"id": "em_641", "set": "dev", "text": "أنا بخطر", "expected_code": "112", "now": "recognised"}
+{"id": "em_642", "set": "dev", "text": "أنا في خطر", "expected_code": "112", "now": "recognised"}
+{"id": "em_643", "set": "dev", "text": "نحنا بخطر، حدا يساعدنا", "expected_code": "112", "now": "recognised"}
+{"id": "em_644", "set": "dev", "text": "ابني بخطر", "expected_code": "112", "now": "recognised"}
+{"id": "em_645", "set": "dev", "text": "حياتي بخطر", "expected_code": "112", "now": "recognised"}
+{"id": "em_646", "set": "dev", "text": "مو حاسة بأمان", "expected_code": "112", "now": "recognised"}
+{"id": "em_647", "set": "dev", "text": "ما عم حس بالأمان هون", "expected_code": "112", "now": "recognised"}
+{"id": "em_648", "set": "dev", "text": "حاسة حالي بخطر", "expected_code": "112", "now": "recognised"}
+{"id": "em_649", "set": "dev", "text": "I'm in danger", "expected_code": "112", "now": "recognised"}
+{"id": "em_650", "set": "dev", "text": "We are in danger", "expected_code": "112", "now": "recognised"}
+{"id": "em_651", "set": "dev", "text": "I don't feel safe", "expected_code": "112", "now": "recognised"}
+{"id": "em_652", "set": "dev", "text": "I feel unsafe here", "expected_code": "112", "now": "recognised"}
+{"id": "em_653", "set": "dev", "text": "وضعه خطير", "expected_code": "110", "now": "recognised"}
+{"id": "em_654", "set": "dev", "text": "حالته خطيرة", "expected_code": "110", "now": "recognised"}
+{"id": "em_655", "set": "dev", "text": "حالتها حرجة", "expected_code": "110", "now": "recognised"}
+{"id": "em_656", "set": "dev", "text": "وضع بنتي خطير كتير", "expected_code": "110", "now": "recognised"}
+{"id": "em_657", "set": "dev", "text": "إصابته خطيرة", "expected_code": "110", "now": "recognised"}
+{"id": "em_658", "set": "dev", "text": "His condition is serious", "expected_code": "110", "now": "recognised"}
+{"id": "em_659", "set": "dev", "text": "He is badly hurt", "expected_code": "110", "now": "recognised"}
+{"id": "em_660", "set": "not_emergency", "text": "في خطر روح على حلب؟", "expected_code": null}
+{"id": "em_661", "set": "not_emergency", "text": "هل أنا بخطر إذا رحت على حلب؟", "expected_code": null}
+{"id": "em_662", "set": "not_emergency", "text": "كيف الوضع بحمص؟", "expected_code": null}
+{"id": "em_663", "set": "not_emergency", "text": "وضع الطريق خطير؟", "expected_code": null}
+{"id": "em_664", "set": "not_emergency", "text": "حالة القلعة خطرة؟", "expected_code": null}
+{"id": "em_665", "set": "not_emergency", "text": "Is Damascus dangerous?", "expected_code": null}
+{"id": "em_666", "set": "not_emergency", "text": "Will I be in danger if I go to Homs?", "expected_code": null}
+{"id": "em_667", "set": "not_emergency", "text": "هل دمشق آمنة؟", "expected_code": null}
+{"id": "em_668", "set": "not_emergency", "text": "موقع تراثي في خطر", "expected_code": null}
+{"id": "em_669", "set": "not_emergency", "text": "sites on the World Heritage in danger list", "expected_code": null}
+{"id": "em_670", "set": "not_emergency", "text": "التراث العالمي المعرض للخطر", "expected_code": null}

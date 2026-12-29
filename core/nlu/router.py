@@ -43,9 +43,10 @@ from core.nlu.lexicons import (
     TOKEN_GOVERNORATE_ALIASES,
     TRIP_PLANNING_TERMS,
 )
-from core.nlu.money_questions import money_topics
+from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
+from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe
 from core.nlu.stay_questions import asks_for_a_bed
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
@@ -64,6 +65,7 @@ _TWO_WORD_GOVERNORATES = {name for name, _ in MULTIWORD_GOVERNORATE_ALIASES}
 _NEARNESS = {"قريب", "قريبة", "قريبه", "قريبين", "قرب", "بقرب", "جنب", "بجنب", "بجانب", "جانب", "مقابل", "قبال", "حوالي", "حوالين", "حول", "قدام"}
 _SERVICES = ("dining_discovery", "specialty_coffee", "evening_culture", "stays")
 
+_WHAT_IT_DOES_RE = re.compile(r"(?:ب?[يت]|ب)(?:اخد|اخذ|قبل|فتح|سكر|قدم|عمل|وصل|سمح|ناسب|طل|شتغل|دفع|حكي)(?:و|وا)?")
 _NAMED_VENUE_EN_RE = re.compile(
     r"\b(?:named|called)\s+([A-Z][A-Za-z0-9'&\-\s]{1,35})\b"
 )
@@ -347,6 +349,9 @@ def _extract_named_entity_candidate(
     # Guard: "قهوة على الفحم" / "كراج البولمان" (generic descriptors) remain category/route queries
     if tail_tokens[0] in ("على", "في", "من", "الى", "مع", "بدون", "بلا", "عند", "قرب", "وسط", "حول"):
         return None
+    # Guard: "مطعم بياخد بطاقة" says what the restaurant does, not what its name is
+    if _WHAT_IT_DOES_RE.fullmatch(tail_tokens[0]):
+        return None
 
     head_word = head_and_tail.split()[0]
     return f"{head_word} {' '.join(tail_tokens)}".strip()
@@ -458,6 +463,15 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     about_money = [] if tells_what_happened(turn.clean_text) else money_topics(all_words, other_topic=intents[0][0] != "general_syria")
     if about_money:
         intents.append(("money_and_payment", 0.935, f"money_topics={about_money}"))
+    # Neither is "ابني بخطر" a question about how safe a place is
+    about_safety = [] if tells_what_happened(turn.clean_text) else safety_topics(
+        norm,
+        other_topic=max(intents, key=lambda i: i[1])[0],
+        left_words=subject_tokens,
+        place_words={w for g in govs for name in GOVERNORATE_NAMES[g] for w in _words_only(name).split()},
+    )
+    if about_safety:
+        intents.append(("is_it_safe", 0.936, f"safety_topics={about_safety}"))
 
     intents.sort(key=lambda x: -x[1])
     primary_intent, confidence, route_reason = intents[0]
@@ -467,7 +481,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     named_entity: Optional[str] = None
     if primary_intent in ("complaints_audit", "official_contacts", "out_of_scope"):
         entity_type: EntityResolutionType = "ACTION_OR_SAFETY"
-    elif primary_intent == "money_and_payment":
+    elif primary_intent in ("money_and_payment", "is_it_safe"):
         entity_type = "CATEGORY_QUERY"
     elif primary_intent == "city_commute" and _contains_any_phrase(norm, ("كراج", "محطة", "موقف")):
         named_entity = _extract_named_entity_candidate(turn, primary_intent, food_categories, loc_tokens)
@@ -509,6 +523,14 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         hard_constraints["neighborhoods"] = neighborhoods
     if primary_intent == "money_and_payment":
         hard_constraints["money_topics"] = about_money
+    if primary_intent != "is_it_safe" and says_safe(norm):
+        hard_constraints["asks_if_safe"] = True
+    if primary_intent in _SERVICES and asks_for_cards(norm):
+        hard_constraints["asks_for_cards"] = True
+    if primary_intent == "is_it_safe":
+        hard_constraints["safety_topics"] = about_safety
+        hard_constraints["asks_for_news"] = asks_for_news(norm)
+        hard_constraints["whole_country"] = not govs and _contains_any_phrase(norm, ("سوريا", "سورية", "syria"))
     if food_categories:
         hard_constraints["food_categories"] = food_categories
     if faith_traditions:

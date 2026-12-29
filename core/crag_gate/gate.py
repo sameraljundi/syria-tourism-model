@@ -118,6 +118,10 @@ def evaluate_evidence(
     if candidates and all(c.category == "word_meaning" for c in candidates):
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="dictionary_meaning")
 
+    # The facts about a governorate answer "is it safe?" for each place in it
+    if intent == "is_it_safe" and not frame.road and any(c.source_table == "traveler_facts" for c in candidates):
+        return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="dated_safety_facts")
+
     # 4. Underspecified turn -> ask clarifying question instead of guessing
     if frame.needs_clarification:
         return CRAGDecision(

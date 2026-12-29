@@ -22,6 +22,7 @@ QueryIntent = Literal[
     "complaints_audit",
     "official_contacts",
     "money_and_payment",
+    "is_it_safe",
     "general_syria",
     "out_of_scope",
 ]
