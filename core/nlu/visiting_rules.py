@@ -13,7 +13,7 @@ from typing import Collection, List, Literal, get_args
 
 FactTopic = Literal["swimwear", "clothes", "photos", "ramadan", "papers"]  # a fact for the whole country answers these
 VisitTopic = Literal["swimwear", "clothes", "shoes", "photos", "behaviour", "ramadan", "papers"]
-PlaceToVisit = Literal["mosque", "church", "synagogue", "shrine", "hammam", "bridge", "checkpoint"]  # the last two only for photos of them
+PlaceToVisit = Literal["mosque", "church", "synagogue", "shrine", "hammam", "bridge", "checkpoint", "official"]  # the last three only for photos of them
 PHOTO_FORBIDDEN = frozenset({"bridge", "checkpoint"})
 
 _BEFORE = r"(?:و|ف)?(?:عال|بال|لل|هال|ال|ب|ل|ع)?"
@@ -46,11 +46,24 @@ _CARRY = _words(
     rf"{_ME}(?:حمل|جيب|اخد|ورجي|فرجي)(?:ي|و|وا|ه|ها)?", rf"{_ME}(?:خلي|ضل|يكون|كون) (?:\S+ )?(?:\S+ )?معي", "معي", "نسخ(?:ه|ات)?", "صوره عن", "carry(?:ing)?", "bring", "keep", "take", "have", "show", "on me", "with me", "cop(?:y|ies)", "photocop(?:y|ies)",
 )
 _CHECKPOINTS = _words("حاجز", "حواجز", "check ?points?")
-_ASKED_FOR = _words(r"(?:[بيت]{0,3})(?:طلب|سال|فتش|شوف)(?:و|وا|وني|ونا|ني)?", "ask(?:ed)?(?: for)?", "check(?:ed)?", "need", "want", "show")
+_OFFICIAL = _words(
+    "جيش", "جند(?:ي|يه)", "جنود", "عسكر(?:ي|يه)?", "عساكر", "شرطه", "شرطي", "امن", "حكوم(?:ه|ي|يه)", "وزار(?:ه|ات)", "مطار(?:ات)?", "حدود", "سفار(?:ه|ات)",
+    "soldiers?", "army", "military", "police(?:m[ae]n)?", "government", "ministr(?:y|ies)", "official buildings?", "airports?", "borders?", "embass(?:y|ies)",
+)
+# "شو بيطلبوا عالحواجز؟", not "طلبوا مني مصاري على الحاجز", which tells what happened
+_ASKED_FOR = _words("ب?[يت](?:طلب|سال|شوف)(?:و|وا|وني|ونا)?", "(?:do|will|would) (?:they|soldiers|guards) (?:ask|check|need|want|see|look)(?: for)?", "(?:do|will|would) (?:i|we) need(?: to show)?", "(?:should|must) (?:i|we) show")
+# An illness, a threat or a demand: "do not eat or drink" is no answer to "can I take insulin during Ramadan?"
+_TROUBLE = _words(
+    "دوا(?:ء|ي)?", "ادويه", "حبوب", "انسولين", "سكري", "ضغط(?:ي|ه|ها)?", "حامل(?! (?:ال)?(?:جواز|باسبور|هوي))", "حبلي", "برضع", "مريض(?:ه)?", "مرض", "عمليه", "دكتور(?:ه)?", "طبيب(?:ه)?", "مشفي", "مشافي", "مستشف(?:ي|يات)", "صيدلي(?:ه|ات)", "اسعاف", "وجع\\S*", "دم", "دوخه", "قلبي",
+    "ساعد\\S*", "نجده", "خايف(?:ه)?", "خطر", "سلاح", "رصاص", "قواص", "(?:هدد|ضرب|اعتقل|حجز|وقف|فتش|اخد|اخذ|خطف|لحق)(?:و|وا|ون[اي]|وه|ني|تني)", "موقوف(?:ه)?", "رشوه", "مصاري", "فلوس", "موبايل(?:ي)?", "ما خلونا", "هرب", "اهرب",
+    "insulin", "medic\\w*", "pills?", "tablets?", "diabet\\w*", "pregnant", "breastfeed\\w*", "sick", "ill", "disease", "my heart", "heart (?:attack|disease|problems?|condition|patient)", "asthma", "doctors?", "nurse", "hospitals?", "clinics?", "pharmac\\w*", "pain", "hurt\\w*", "injur\\w*", "bleed\\w*", "blood", "faint\\w*",
+    "help", "guns?", "weapons?", "shoot\\w*", "shots?", "shot", "danger\\w*", "threat\\w*", "arrest\\w*", "detain\\w*", "kidnap\\w*", "beat\\w*", "attack\\w*", "(?:was|were|been|got) taken", "took (?:my|our|his|her|me|us|him)", "confiscat\\w*", "bribes?", "money", "run", "escape", "scared", "afraid",
+    "(?:want|wants|told|tell|telling|ordered|made|saw|stopped|let) (?:me|us)",
+)
 # Crossing the border, a visa and a lost passport need other papers
 _OTHER_PAPERS = _words(
     "حدود", "معبر", "سفاره", "قنصليه", rf"{_ME}(?:دخل|جدد|طلع)(?:و|وا)?", "دخول", "تجديد", "صلاحيه", "منتهي(?:ه)?", "خلصان(?:ه)?", "(?:ضيع|فقد)\\S*", "borders?", "embass(?:y|ies)", "consulate", "enter(?:ing)?", "entry", "renew\\w*", "expir\\w*", "valid(?:ity)?",
-    "months", "apply", "application",
+    "months", "apply", "application", "rent\\w*", "hire", "sim", "(?:[ابني]|ب[اني])?(?:ست)?اجر", "ايجار", "شريحه",
 )
 _TRAVEL = _words("سفر", rf"{_ME}(?:سافر|زور)", "زياره", "رحله", "travel(?:l?ing)?", "visit(?:ing)?", "trip", "tourism")
 _WHEN = _words("ايمت[اي]", "امت[اي]", "متي", "وقتيش", "(?:اي|باي) (?:شهر|تاريخ|يوم)", "تاريخ", "when", "what (?:date|month|day)", "dates?", "start\\w*", "begin\\w*")
@@ -72,7 +85,7 @@ _ALLOWED = _words(*_ALLOWED_WORDS)
 _MAY_I_RE = re.compile(
     r"(?:لو سمحت )?(?:(?:فين[اي]|فيي) (?:[ان]ت?|بن?)?(?:صور|تصور|فوت|دخل|لبس|زور|روح|خلي|ضل|[اي]?كل|شرب|دخن|حمل)|(?:لازم|ضروري) (?:[ان]ت?|بن?)?(?:غطي|لبس|شلح|خلع|تحجب))(?!\S)"
 )
-_SAYS_IT_ALL = _words("dress code", "etiquette", "ا[تد]اب (?:ال)?زياره", "قواعد (?:ال)?زياره", "ا[تد]اب (?:ال)?دخول")
+_SAYS_IT_ALL = _words("(?:photo\\w*|cloth\\w*|dress(?:ing)?) (?:rules?|advice|laws?)", "(?:قواعد|قوانين|نصايح|نصائح) (?:ال)?(?:لباس|لبس|تصوير)", "dress code", "etiquette", "ا[تد]اب (?:ال)?زياره", "قواعد (?:ال)?زياره", "ا[تد]اب (?:ال)?دخول")
 # Shopping, a hike, the weather, the camera that was lost, and pictures of a place
 _BUYS_OR_LOST_WORDS = (
     rf"{_ME}(?:شتري|بيع|غسل|كوي|ضيع|سرق)(?:و|وا|ت)?", "محل(?:ات)?", "سوق", "اسواق", "خياط", "مصبغه", "غسيل", "كوي", "انسرق\\S*", "ضاع\\S*", "نسيت",
@@ -102,6 +115,22 @@ _OTHER_PLACES = _words(
 
 
 HOLDS_EVERYWHERE = frozenset({"swimwear", "clothes", "ramadan", "papers"})  # in a restaurant and a hotel too
+
+
+_OTHER_SIGHTS = _words("متحف", "متاحف", "قلعه", "قلاع", "قصر", "museums?", "castles?", "citadels?", "palaces?")
+_EVENTS = _words("فعالي(?:ه|ات)", "حفل(?:ه|ات)", "مهرجان(?:ات)?", "سهر(?:ه|ات)", "events?", "concerts?", "festivals?", "activities", "اسم(?:ي|ه|ك)", "name")
+_ALL_OF_THESE = (
+    _CLOTHES, _SHOES, _PHOTOS, _BEHAVIOUR, _SWIMWEAR, _RAMADAN, _PAPERS, _CARRY, _CHECKPOINTS, _BRIDGES, _OFFICIAL, _BY_THE_WATER, _OTHER_PLACES, *_PLACES.values(),
+    _WHAT_IS_RIGHT, _WHEN, _OPEN, _EAT, _TRAVEL, _words(
+        "ناس", "نسوان", "نساء", "مراه", "بنت", "رجال", "سياح", "اجانب", "شارع", "سوق", "عام(?:ه)?", "مبن[اي]", "مباني", "نهار", "بحر", "قصير(?:ه)?", "اعرف", "جيت", "بسوريا", "سوريا",
+        "people", "wom[ae]n", "m[ae]n", "tourists?", "foreigners?", "public", "street", "buildings?", "day", "during", "rules?", "advice", "laws?", "قواعد", "قوانين", "نصايح", "نصائح", "hair", "legs?", "souqs?", "syrian?", "know", "ask", r"\d+",
+    ),
+)
+
+
+def leaves_words_unread(tokens: Collection[str]) -> bool:
+    """True when a question says more than these rules read: it can be an emergency in words that nobody foresaw."""
+    return any(len(t) > 2 and not any(p.fullmatch(t.replace("ة", "ه")) for p in _ALL_OF_THESE) for t in tokens)
 
 
 def _text(words: str) -> str:
@@ -136,16 +165,19 @@ def places_to_visit(words: str) -> List[PlaceToVisit]:
     text = _text(words)
     places: List[PlaceToVisit] = [place for place, pattern in _PLACES.items() if pattern.search(text)]  # type: ignore[misc]
     if _PHOTOS.search(text):
-        places += [place for place, pattern in (("bridge", _BRIDGES), ("checkpoint", _CHECKPOINTS)) if pattern.search(text)]  # type: ignore[misc]
+        places += [place for place, pattern in (("bridge", _BRIDGES), ("checkpoint", _CHECKPOINTS), ("official", _OFFICIAL)) if pattern.search(text)]  # type: ignore[misc]
     return places
 
 
 def _is_elsewhere(words: str) -> bool:
-    return bool(_OTHER_PLACES.search(_text(words))) and not places_to_visit(words)
+    text = _text(words)
+    return bool(_OTHER_PLACES.search(text) or _BY_THE_WATER.search(text)) and not places_to_visit(words)
 
 
 def _topics(words: str) -> List[VisitTopic]:
     text = _text(words)
+    if _TROUBLE.search(text):
+        return []
     asks = bool(_WHAT_IS_RIGHT.search(text) or _SAYS_IT_ALL.search(text))
     topics: List[VisitTopic] = []
     if asks:
@@ -166,13 +198,16 @@ def _is_about_ramadan(text: str) -> bool:
     """"بقدر اكل بالشارع برمضان؟" and "when is Ramadan?", but not "شو أحسن أكلات رمضان؟" or "iftar in Ramadan in Aleppo"."""
     if _BUYS_OR_LOST.search(text) or _BEST_OR_WHERE.search(text):
         return False
-    if _WHEN.search(text) or _OPEN.search(text) or _ALLOWED.search(text):
+    if _OPEN.search(text):
+        return not (_OTHER_SIGHTS.search(text) or any(p.search(text) for p in _PLACES.values()))  # "is the citadel open during Ramadan?" is about the citadel
+    if _WHEN.search(text) or _ALLOWED.search(text):
         return True
-    return bool(_WHAT_IS_RIGHT.search(text) or _TRAVEL.search(text) or len(text.split()) <= 2) and not _EAT.search(text)
+    is_alone = not _RAMADAN.sub(" ", re.sub(r"\d+|(?<!\S)(?:ب|في |in )?(?:سوريا|سوريه|syria)", " ", text)).strip()
+    return is_alone or bool(_WHAT_IS_RIGHT.search(text) or _TRAVEL.search(text)) and not (_EAT.search(text) or _EVENTS.search(text))
 
 
 def _is_about_papers(text: str) -> bool:
     if _BUYS_OR_LOST.search(text) or _OTHER_PAPERS.search(text):
         return False
-    at_a_checkpoint = _CHECKPOINTS.search(text) and _ASKED_FOR.search(text) and not _PHOTOS.search(text)
+    at_a_checkpoint = _CHECKPOINTS.search(text) and _ASKED_FOR.search(text) and _WHAT_IS_RIGHT.search(text) and not _PHOTOS.search(text)
     return bool(at_a_checkpoint or _PAPERS.search(text) and _CARRY.search(text) and _WHAT_IS_RIGHT.search(text) and not re.search("فيزا|visa", text))

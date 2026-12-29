@@ -19,7 +19,7 @@ from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
-from core.nlu.visiting_rules import PHOTO_FORBIDDEN
+from core.nlu.visiting_rules import PHOTO_FORBIDDEN, leaves_words_unread
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
@@ -304,6 +304,8 @@ def compile_evidence_pack(
         asks_something(turn.clean_text) or frame.hard_constraints.get("governorate_ids") or frame.hard_constraints["whole_country"]
     ):
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "خطر!" can come from somebody who is in danger
+    elif frame.primary_intent == "visiting_rules" and any(c.source_table == "traveler_facts" for c in shown) and leaves_words_unread(asked_words):
+        advisories.append(EMERGENCY_NUMBERS)
     elif (
         not frame.topic_recognised
         and not is_word_meaning

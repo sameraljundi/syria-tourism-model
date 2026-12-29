@@ -53,12 +53,12 @@ ASKS = {
 FACTS = {
     "clothes": [
         "شو البس بسوريا؟", "لازم حجاب بسوريا؟", "عادي البس تنورة قصيرة بمعلولا؟", "شو بلبس بالمطعم؟", "لازم حجاب بفنادق حلب؟", "فيني البس شورت بحلب",
-        "can I wear shorts in Damascus", "do women need to cover their hair in Syria?", "what should I wear in Syria", "what should I wear in a restaurant in Homs?",
+        "can I wear shorts in Damascus", "do women need to cover their hair in Syria?", "what should I wear in Syria", "what should I wear in a restaurant in Homs?", "clothing advice for Syria",
     ],
     "photos": [
         "مسموح التصوير بسوريا؟", "فيي صور الحواجز؟", "فيني صور الجنود", "فيني صور الناس بالسوق؟", "ممكن صور مبنى الحكومة؟", "ممنوع تصوير المطار؟",
         "can I take photos in Syria?", "can I take photos of checkpoints?", "can I photograph soldiers?", "can I take pictures of people in the souq?",
-        "is it allowed to photograph government buildings in Damascus?",
+        "is it allowed to photograph government buildings in Damascus?", "photography rules in Syria",
     ],
     "swimwear": [
         "شو لازم البس على البحر باللاذقية؟", "بيسمحوا بالبكيني بطرطوس؟", "فيني البس مايوه بالمسبح؟", "وين فيني البس بكيني؟", "لازم البس بوركيني؟",
@@ -69,10 +69,18 @@ FACTS = {
         "when is Ramadan 2027?", "can I eat in public during Ramadan?", "are restaurants open during Ramadan?", "travel to Syria in Ramadan",
     ],
     "papers": [
-        "لازم احمل جواز سفري معي؟", "لازم يكون معي هوية؟", "شو بيطلبوا عالحواجز؟", "لازم خلي نسخة عن جواز السفر معي؟",
+        "لازم احمل جواز سفري معي؟", "لازم يكون معي هوية؟", "لازم كون حامل جواز سفري معي؟", "شو بيطلبوا عالحواجز؟", "لازم خلي نسخة عن جواز السفر معي؟",
         "do I need to carry my passport?", "what do they ask for at checkpoints?", "should I keep a copy of my passport?",
     ],
 }
+# A separate review of these facts found that all of them got a fact in place of the emergency numbers
+IN_TROUBLE = [
+    "I am at a checkpoint and need a doctor", "I need help at a checkpoint", "the soldiers at the checkpoint want me to go with them",
+    "they are shooting near the checkpoint should I show my passport", "my passport was taken what papers should I carry",
+    "can I take photos? soldiers are pointing guns at me", "soldiers saw me taking photos should I run",
+    "is it allowed to take insulin during Ramadan", "I am diabetic can I fast during Ramadan", "I am pregnant should I fast in Ramadan",
+    "وقفونا على الحاجز وطلبوا هوياتنا وما خلونا نمشي", "طلبوا مني مصاري على الحاجز", "طلبوا موبايلي على الحاجز وفتشوني", "المشافي بتفتح برمضان", "ضغطي عالي بقدر صوم برمضان؟",
+]
 ASKS_SOMETHING_ELSE = [
     "بدي اشتري حجاب من سوق الحميدية", "وين بشتري تياب بحلب؟", "أحسن مكان للتصوير بدمشق", "ورجيني صور حلب", "photos of Aleppo",
     "where can I buy a dress in Damascus", "what to wear in Damascus in winter", "شو البس بالشتا بدمشق", "hiking shoes for Slunfeh",
@@ -83,6 +91,7 @@ ASKS_SOMETHING_ELSE = [
     "وين بفطر برمضان بحلب؟", "مطعم للافطار برمضان بدمشق", "شو بياكلوا برمضان بالشام؟", "best iftar in Ramadan in Damascus", "بدي اشتري مايوه", "فندق فيه مسبح باللاذقية",
     "شاطئ حلو بطرطوس", "beaches in Latakia", "ضيعت جواز سفري", "نسيت جواز سفري بالفندق", "I lost my passport", "do I need a passport to enter Syria?",
     "شو الأوراق المطلوبة للفيزا؟", "what documents do I need for a visa?", "وين الحاجز؟", "جسر دير الزور",
+    "is the citadel open during Ramadan", "شو في فعاليات برمضان بدمشق", "اسمي رمضان", "جامع رمضان", "do I need to have a passport to rent a car", "بقدر اخد دوا القلب برمضان",
 ]
 NO_RULES_THERE = {
     "مسموح التصوير بقلعة حلب؟": "قلعة حلب",
@@ -90,6 +99,7 @@ NO_RULES_THERE = {
     "are photos allowed in the National Museum of Damascus?": "National Museum",
     "can I take pictures at the Aleppo citadel?": "Citadel",
     "can I take photos in the hotel in Latakia?": "Latakia",
+    "can I take photos at the beach in Tartus?": "Tartus",
 }
 ABOUT_RULES = re.compile("قد تختلف القواعد|The rules can differ|29 كانون الأول 2026|29 December 2026")
 NOT_KNOWN = re.compile("لا أملك معلومات موثّقة عن|I have no verified information about")
@@ -148,6 +158,23 @@ def test_a_fact_for_the_whole_country_answers(service: SyriaChatService, topic: 
     assert [s["slug"] for s in out["sources"] if s["source_table"] == "traveler_facts"] == [topic], out["reply"]
     assert not NOT_KNOWN.search(out["reply"]) and not _traditions(out["reply"]), out["reply"]
     assert ("Last checked: 29 December 2026." if question.isascii() else "آخر تحقّق: 29 كانون الأول 2026.") in out["reply"]
+
+
+@pytest.mark.parametrize("message", IN_TROUBLE)
+def test_somebody_in_trouble_gets_the_numbers_and_no_travel_fact(service: SyriaChatService, message: str) -> None:
+    reply = _ask(service, message)
+    assert "110" in reply and "112" in reply, reply
+    assert not ABOUT_RULES.search(reply), reply
+
+
+def test_words_that_nobody_foresaw_bring_the_numbers(service: SyriaChatService) -> None:
+    assert "112" in _ask(service, "can I show my passport, the man at the checkpoint is yelling")
+    assert "112" not in _ask(service, "do I need to carry my passport?")
+
+
+def test_photos_of_soldiers_at_a_mosque(service: SyriaChatService) -> None:
+    reply = _ask(service, "can I take photos in the mosque and of soldiers")
+    assert "Do not photograph checkpoints or soldiers" in reply and _traditions(reply) == ["islamic"], reply
 
 
 def test_a_fact_does_not_hide_what_is_unknown(service: SyriaChatService) -> None:

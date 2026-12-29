@@ -1200,7 +1200,9 @@ def _retrieve_visiting_rules(conn: sqlite3.Connection, frame: QueryFrame, named:
     """What the records say about clothes and manners there or in the whole country, and the place itself, which can be closed."""
     topics, places = frame.hard_constraints["visit_topics"], frame.hard_constraints["places_to_visit"]
     rules = visiting_rules(conn, places, [(n.governorate_id, n.name_ar) for n in named])
-    facts = _retrieve_traveler_facts(conn, fact_topics(topics, has_own_rules=bool(rules)))
+    # "can I take photos in the mosque and of the soldiers?"
+    has_own_rules = bool(rules) and {"checkpoint", "official"}.isdisjoint(places)
+    facts = _retrieve_traveler_facts(conn, fact_topics(topics, has_own_rules=has_own_rules))
     if not rules and PHOTO_FORBIDDEN.isdisjoint(places):
         frame.hard_constraints["unknown_rules"] = [t for t in topics if t not in {f.extra["topic"] for f in facts}]
         rules = visiting_rules(conn, PLACES_OF_WORSHIP) if frame.hard_constraints["unknown_rules"] else []

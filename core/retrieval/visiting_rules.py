@@ -27,6 +27,7 @@ _TRADITIONS = {
     "hammam": ("hammam",),
     "bridge": (),  # a travel warning says that one
     "checkpoint": (),
+    "official": (),
 }
 PLACES_OF_WORSHIP = ("mosque", "church")
 
