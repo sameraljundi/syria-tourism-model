@@ -71,6 +71,8 @@ PROTECTED_INITIAL_WORDS: Set[str] = {
     "لوزة", "لوفر", "لندن", "ليرة", "ليلان", "ليلة", "ليلي", "ليلية", "لطيف",
     "لغة", "لقز", "لوح", "لائحة", "لازم", "لسا", "ليش", "لوين", "لكن", "لحالك",
     "لدي", "لوكيشن",
+    # A sheet of paper or a banknote, not "و" + الرقة
+    "ورقة", "ورقه",
 }
 
 # Known Syrian gazetteer & tourism stems (normalized) where attached عـ / بـ / لـ is always a proclitic
@@ -89,8 +91,9 @@ KNOWN_PROCLITIC_TARGETS: Set[str] = {
     "سلمية", "وادي", "نصاري", "نضاري", "نضارة", "مرمريتا", "حواش", "مشتاية", "قلعة", "قلعه",
     "قاسيون", "حميدية", "ميدان", "قيمرية", "شاغور", "ساروجة", "مزة", "ربوة",
     "جديدة", "عفرين", "سرجيلا", "بارة", "معرة", "شهبا", "قنوات", "صلخد",
-    "ماري", "دورا", "طبقة", "رصافة", "راس", "تل",
-    # Common tourism & facility nouns used with عـ / بـ (e.g. عمطعم, عأوتيل, بفندق, بسوق)
+    "ماري", "دورا", "طبقة", "رصافة", "راس", "تل", "معلوله", "نواعير", "حصن",
+    "جعبر", "اوركيش", "بوكمال",
+    # Common tourism & facility nouns used with عـ / بـ / لـ (e.g. عمطعم, عأوتيل, بفندق, لسوق)
     "مطعم", "مطاعم", "فندق", "فنادق", "اوتيل", "سوق", "اسواق", "متحف", "متاحف",
     "محل", "مقهي", "كافيه", "مخيم", "اسطبل", "مسار", "رحلة", "كراج", "مرفا",
     "شاطئ", "غابات", "غابة", "قرية", "مدينة", "حي", "حارة", "منطقة", "باب",
@@ -284,7 +287,8 @@ def strip_proclitic_token(token: str) -> str:
     Handles:
       - وعالـ / وبالـ / عالـ / بالـ / فالـ / كالـ / والـ -> ال...
       - للـ -> ال... (or ل... when stem itself starts with ل, e.g. للبيك -> لبيك)
-      - وعـ / وبـ / عـ / بـ -> stem (only when not in PROTECTED_INITIAL_WORDS)
+      - عـ / بـ / لـ -> stem (only when not in PROTECTED_INITIAL_WORDS)
+      - وـ before any of these, or before a known name (e.g. وعحلب, ولحلب, وللرقة, حمص وحماة)
     """
     if not token:
         return token
@@ -321,17 +325,18 @@ def strip_proclitic_token(token: str) -> str:
             return with_single_lam
         return "ال" + norm[2:]
 
-    # 4. Conjunction + single-letter Syrian proclitics: وعـ / وبـ (e.g. وعمشقيتا, وبحلب)
-    for prefix in ("وع", "وب"):
-        if norm.startswith(prefix) and len(norm) - len(prefix) >= 3:
-            rem = norm[len(prefix) :]
-            rem_no_al = rem[2:] if rem.startswith("ال") else rem
-            if rem in KNOWN_PROCLITIC_TARGETS or rem_no_al in KNOWN_PROCLITIC_TARGETS:
-                return rem
+    # 4. Conjunction before a known name or before another proclitic (e.g. وحماة, وعمشقيتا, وبحلب, ولدمشق, وللرقة)
+    if norm[0] == "و" and norm not in KNOWN_PROCLITIC_TARGETS:
+        rem = norm[1:]
+        if rem in KNOWN_PROCLITIC_TARGETS:
+            return rem
+        stem = strip_proclitic_token(rem)
+        if rem.startswith("لل") or (stem != rem and stem.removeprefix("ال") in KNOWN_PROCLITIC_TARGETS):
+            return stem
 
-    # 5. Single-letter Syrian Levantine proclitics: عـ ("to/on", e.g. عحلب, عبصرى, عتدمر, عجزيرة)
-    #    and بـ ("in/at", e.g. بدمشق, بحلب, بباب, ببلودان, بمشقيتا)
-    if norm[0] in ("ع", "ب") and len(norm) >= 4:
+    # 5. Single-letter Syrian Levantine proclitics: عـ ("to/on", e.g. عحلب, عبصرى, عتدمر, عجزيرة),
+    #    بـ ("in/at", e.g. بدمشق, بحلب, بباب, ببلودان, بمشقيتا) and لـ ("to/for", e.g. لحلب, لتدمر)
+    if norm[0] in ("ع", "ب", "ل") and len(norm) >= 4:
         rem = norm[1:]
         rem_soft = rem.replace("ة", "ه")
         rem_no_al = rem[2:] if rem.startswith("ال") else rem

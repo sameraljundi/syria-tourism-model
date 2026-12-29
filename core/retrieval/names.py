@@ -81,9 +81,13 @@ class NameMatch(NamedTuple):
     def is_exact(self) -> bool:
         return any(r.is_exact for r in self.records.values())
 
+    def holds(self, word: str) -> bool:
+        """True when `word` of the message is part of the name."""
+        return not _stems(word).isdisjoint(self.words)
+
     def spells_differently(self, word: str) -> bool:
         """True when `word` is part of the name here, but none of the records writes it that way."""
-        return not _stems(word).isdisjoint(self.words) and not any(word in r.name_words for r in self.records.values())
+        return self.holds(word) and not any(word in r.name_words for r in self.records.values())
 
 
 @lru_cache(maxsize=8192)

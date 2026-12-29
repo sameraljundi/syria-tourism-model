@@ -283,8 +283,5 @@ def evaluate_evidence(
 
 
 def get_curated_dining_district_note(governorate_ids: List[str], *, is_en: bool = False) -> str:
-    for gid in governorate_ids:
-        note = _CURATED_DINING_DISTRICTS.get(gid)
-        if note:
-            return note[1] if is_en else note[0]
-    return ""
+    notes = [_CURATED_DINING_DISTRICTS[gid] for gid in governorate_ids if gid in _CURATED_DINING_DISTRICTS]
+    return "\n".join(note[1] if is_en else note[0] for note in notes[:2])

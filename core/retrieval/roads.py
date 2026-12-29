@@ -26,6 +26,7 @@ _LONGEST_DETOUR = 1.5
 
 _START_WORDS = {"من", "from"}
 _END_WORDS = {"الي", "علي", "ع", "نحو", "باتجاه", "صوب", "لعند", "to", "towards", "toward", "and"}
+_OR_WORDS = {"او", "ام", "ولا", "or"}  # "to Aleppo or Homs" is a choice, not the way from one to the other
 _BETWEEN_WORDS = {"بين", "مابين", "between"}
 _ARTICLES = {"al", "el", "the", "as", "ad", "ar"}
 _JOINED = ("لل", "ل", "عال", "ع", "بال", "ب")  # "لحلب", "عطرطوس", "بحمص". The letter in front says which end it is
@@ -181,7 +182,9 @@ def _mentions(words: List[str], network: _Network) -> List[_Mention]:
             continue
         place, letters, size = hit
         role = ""
-        if before in _START_WORDS:
+        if before in _OR_WORDS:
+            role = "or"
+        elif before in _START_WORDS:
             role = "start"
         elif letters in ("ل", "لل", "ع", "عال") or before in _END_WORDS:
             role = "end"
@@ -225,7 +228,7 @@ def _ends(mentions: List[_Mention]) -> Tuple[Optional[Place], Optional[Place]]:
     unsaid = [m.place for m in mentions if not m.role]
     if start is None and end is not None:
         # "كيف بروح على تدمر وأنا بحمص"
-        start = next((m.place for m in mentions if m.role != "end" and m.place != end), None)
+        start = next((m.place for m in mentions if m.role not in ("end", "or") and m.place != end), None)
     elif end is None and start is not None and unsaid:
         end = unsaid[0]
     elif start is None and end is None and len(unsaid) >= 2:

@@ -531,6 +531,10 @@ _SECURITY_UNKNOWN = (
     "ℹ️ لا أعرف الوضع الأمني اليوم{where}، فلا أستطيع أن أقول لك إن ذلك آمن. هذا ما عندي:",
     "ℹ️ I do not know the security situation{where} today, so I cannot tell you that it is safe. This is what I have:",
 )
+_WHETHER_TO_GO_UNKNOWN = (
+    "ℹ️ لا أعرف الوضع الأمني اليوم{where}، فلا أستطيع أن أقول لك هل تذهب أم لا. هذا ما عندي:",
+    "ℹ️ I do not know the security situation{where} today, so I cannot tell you whether to go. This is what I have:",
+)
 _NEWS_UNKNOWN = (
     "ℹ️ لا أتابع أخبار اليوم، فلا أعرف ما يحدث الآن{where}. هذا ما عندي، بتاريخه:",
     "ℹ️ I do not follow today's news, so I do not know what is happening{where} now. This is what I have, with dates:",
@@ -546,11 +550,17 @@ def _render_safety(pack: EvidencePack, is_en: bool) -> str:
     if not names and pack.query_frame.hard_constraints["whole_country"]:
         names = ["Syria" if is_en else "سوريا"]
     where = f" {'in' if is_en else 'في'} {(' or ' if is_en else ' أو ').join(names)}" if names else ""
-    opening = _NEWS_UNKNOWN if pack.query_frame.hard_constraints["asks_for_news"] else _SECURITY_UNKNOWN
+    asks = pack.query_frame.hard_constraints
+    # Above the answer about As-Suwayda and Quneitra stands that travel there is not advised
+    may_go = asks["asks_whether_to_go"] and not any(is_reference_only(r.governorate_id) for r in asked)
+    opening = _NEWS_UNKNOWN if asks["asks_for_news"] else _WHETHER_TO_GO_UNKNOWN if may_go else _SECURITY_UNKNOWN
     lines = [opening[is_en].format(where=where)]
     lines += [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in places if (note := _before_you_go(r, is_en=is_en))]
     lines += [f"• **{r.name_en if is_en else r.name_ar}:** {r.summary_en if is_en else r.summary_ar}" for r in facts]
     lines.append(_last_checked(facts, is_en))
+    if may_go and not places and len(asked) == 1:
+        # The sights stay one question away, so that they do not read as a yes
+        lines.append(f"To see what there is to visit, ask me: “What can I see in {names[0]}?”" if is_en else f"لتعرف ما يُزار هناك، اسألني: «شو في ب{names[0]}؟»")
     return "\n".join(lines)
 
 

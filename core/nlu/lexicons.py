@@ -51,6 +51,11 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
     ("umayyad mosque", "damascus"),
 ]
 
+# Names of a whole governorate or its city. The other words of the table below are towns, quarters and sights
+GOVERNORATE_NICKNAMES = frozenset({
+    "شام", "شهباء", "damas", "şam", "dimashq", "alep", "halep", "halab", "7alab", "7oms", "humus", "7ama", "حماه", "لاذقيه", "lazkiye",
+    "tartous", "sweida", "deir",
+})
 TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     # Damascus
     "دمشق": "damascus", "الشام": "damascus", "شام": "damascus", "damascus": "damascus",
