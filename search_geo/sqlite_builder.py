@@ -2533,6 +2533,7 @@ def build_offline_sqlite_db(
                 etiquette_ar TEXT,
                 etiquette_en TEXT,
                 dress_code_note TEXT,
+                dress_code_note_ar TEXT,
                 contextual_header_ar TEXT,
                 contextual_header_en TEXT,
                 summary_ar TEXT NOT NULL,
@@ -3786,9 +3787,9 @@ def build_offline_sqlite_db(
                         slug, governorate_id, region_cluster, name_ar, name_en, lat, lon,
                         faith_tradition, sub_tradition, unesco_status, conservation_access_status,
                         family_friendly, accessible, recommended_dwell_minutes, etiquette_ar,
-                        etiquette_en, dress_code_note, contextual_header_ar,
+                        etiquette_en, dress_code_note, dress_code_note_ar, contextual_header_ar,
                         contextual_header_en, summary_ar, summary_en, verification_status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                     """,
                     (
                         str(r.get("id", "")),
@@ -3808,6 +3809,7 @@ def build_offline_sqlite_db(
                         str(r.get("etiquette_ar") or ""),
                         str(r.get("etiquette_en") or ""),
                         str(r.get("dress_code_note") or ""),
+                        str(r.get("dress_code_note_ar") or ""),
                         str(r.get("contextual_header_ar") or ""),
                         str(r.get("contextual_header_en") or ""),
                         str(r.get("summary_ar", "")),

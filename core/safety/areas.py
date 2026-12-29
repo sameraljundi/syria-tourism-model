@@ -76,6 +76,16 @@ NOT_KNOWN_IF_CARDS = AreaAdvisory(
     en="ℹ️ I do not know which of these places take cards, and few places in Syria do. Bring cash, or ask before you go.",
 )
 
+# And for "مسموح التصوير بالمتحف؟": only the records of mosques, churches, shrines and bathhouses hold such rules
+NOT_KNOWN_RULES = AreaAdvisory(
+    id="not_known_rules",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أملك معلومات موثّقة عن قواعد اللباس أو التصوير هناك. اسأل في المكان نفسه.",
+    en="ℹ️ I have no verified information about the rules on clothes or photos there. Ask at the place itself.",
+)
+
 
 # Opens any answer to a traveler who mentions a food allergy. The guide has no reliable list of ingredients.
 FOOD_ALLERGY = AreaAdvisory(
@@ -112,6 +122,10 @@ def advisories_for(governorate_ids: Iterable[str]) -> List[AreaAdvisory]:
     """Return the warnings that apply to any of the given governorates."""
     ids = set(governorate_ids)
     return [a for a in _load_advisories() if ids & set(a.governorates)]
+
+
+def no_bridge_photos() -> AreaAdvisory:
+    return next(a for a in _load_advisories() if a.id == "no_bridge_photos")
 
 
 def is_reference_only(governorate_id: str) -> bool:

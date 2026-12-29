@@ -122,6 +122,9 @@ def evaluate_evidence(
     if intent == "is_it_safe" and not frame.road and any(c.source_table == "traveler_facts" for c in candidates):
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="dated_safety_facts")
 
+    if intent == "visiting_rules":  # without a record when it is about photos of bridges, the travel warning answers that
+        return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="recorded_visiting_rules")
+
     # 4. Underspecified turn -> ask clarifying question instead of guessing
     if frame.needs_clarification:
         return CRAGDecision(
