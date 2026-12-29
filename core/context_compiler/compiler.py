@@ -16,6 +16,7 @@ from core.context_compiler.traveler_text import safety_note, site_danger_note, t
 from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
+from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language
@@ -37,6 +38,7 @@ from core.safety import (
     is_reference_only,
     tells_what_happened,
 )
+from search_geo.arabic_normalizer import normalize_arabic
 from search_geo.query_engine import DEFAULT_DB_PATH
 
 _DIALECT_OPENINGS: Dict[str, str] = {
@@ -63,6 +65,8 @@ _STAYS_NOT_CHECKED = (
     "Before you book, make sure the place is open and confirm the price.",
 )
 MAX_SHOWN_RECORDS = 4
+_KINDS_OF_PLACES = {normalize_arabic(kind) for kind in PLACE_KINDS}
+_TABLES_OF_ONE_KIND = {*SIGHT_TABLES, *_STAY_TABLES} - {"places"}
 
 
 _ARABIC_LETTER_RE = re.compile(r"[\u0621-\u064a]")
@@ -166,6 +170,20 @@ def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGD
     return retrieve_top_places(said[0], db_path=db_path, limit=MAX_SHOWN_RECORDS)
 
 
+def _open_ones_first(records: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
+    """A closed bathhouse stands behind the open ones that are shown with it, but not behind a museum that only fills up the list."""
+
+    def is_closed(rec: RetrievedCandidate) -> bool:
+        dated = rec.history.last_about_access if rec.history else None
+        return dated.access == "closed" if dated else rec.access_status in ("closed_needs_field_check", "restricted_access")
+
+    if any(rec.named_in_question for rec in records[:1]):
+        return records  # "قلعة المرقب"
+    shown = enumerate(records[:MAX_SHOWN_RECORDS], 1)
+    end = max((i for i, rec in shown if rec.source_table in _TABLES_OF_ONE_KIND and not is_closed(rec)), default=0)
+    return sorted(records[:end], key=is_closed) + records[end:]
+
+
 def compile_evidence_pack(
     turn: NormalizedTurn,
     frame: QueryFrame,
@@ -188,6 +206,8 @@ def compile_evidence_pack(
         # Records that share a few letters with "Wir haben uns verlaufen und es ist dunkel" say nothing about it
         decision = CRAGDecision(verdict="UNKNOWN_NAMED_ENTITY", reason="other_language")
     # Under "Ist Aleppo sicher?" a list of sights would read like a yes
+    if asked_words and _KINDS_OF_PLACES.issuperset(asked_words):
+        decision.accepted_candidates = _open_ones_first(decision.accepted_candidates)
     top_places = [] if frame.in_other_language else _top_places_instead(turn, frame, decision, db_path)
     decision.accepted_candidates = decision.accepted_candidates or top_places
     for rec in decision.accepted_candidates:

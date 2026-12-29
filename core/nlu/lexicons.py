@@ -264,7 +264,7 @@ MEDICAL_WELLNESS_TERMS: Tuple[str, ...] = (
 
 STAY_TERMS: Tuple[str, ...] = (
     "فندق", "فنادق", "اوتيل", "اوتيلات", "بيت عربي", "بيوت عربية", "بيت ضيافة",
-    "اقامة", "حجز", "مبيت", "شاليه", "مزرعة", "بوكينغ", "اهلين",
+    "اقامة", "حجز", "مبيت", "منتجع", "resort", "شاليه", "بنسيون", "مزرعة", "بوكينغ", "اهلين",
     "ahleen", "syriabooking", "halasyria", "hotel", "hotels", "guesthouse",
     "stay", "accommodation", "boutique", "airbnb", "otel",
 )
@@ -378,6 +378,23 @@ NAMED_VENUE_HEADS: Tuple[str, ...] = (
     "تكية", "بيمارستان", "برج", "نبع", "تل",
 )
 
+# Kinds of places that a traveler asks for behind "at", "for" or "and": "انصحني بفندق", "دلني عقلعة"
+PLACE_NOUNS: Set[str] = {
+    *NAMED_VENUE_HEADS, "شاليه", "منتجع", "بنسيون", "مزرعة", "مول", "حديقة", "بحيرة", "نهر", "جبل", "شاطئ", "محمية", "مسار", "مخيم", "سينما", "اوبرا",
+}
+
+# "شو أحسن متاحف حلب؟" asks for a kind of place, "المتحف الحربي" for one of them
+PLACE_KINDS: Set[str] = PLACE_NOUNS | set(
+    """فنادق اوتيلات شاليهات منتجعات مطاعم مقاهي كافيهات متاحف حمامات كنائس كنايس جوامع مساجد اديرة قلاع قصور خانات اسواق مسارح حدائق حدايق معابد
+    اضرحة ابراج شواطئ بحيرات انهار جبال محميات مسارات مخيمات مولات بيمارستانات تكايا hotel hotels resort resorts restaurant restaurants cafe cafes
+    museum museums hammam hammams church churches mosque mosques monastery monasteries castle castles citadel citadels palace palaces khan khans
+    souq souqs market markets theater theaters theatre theatres park parks temple temples beach beaches""".split()
+)
+
+# What a place is like, which is no part of its name: "في فندق منيح بحلب؟"
+_LIKE_WHAT = "منيح كويس رخيص غالي فخم مريح بسيط نضيف نظيف راقي مرتب هادي هادئ مضمون معتبر رايق واسع تاني قريب حلو لطيف محترم عائلي اقتصادي"
+PLACE_ADJECTIVES: Set[str] = {word + end for word in _LIKE_WHAT.split() for end in ("", "ة", "ه")}
+
 # Generic / superlative / question words excluded from `subject_tokens`
 # What a traveler asks about a place: "قلعة نجم مفتوحة؟"
 OPEN_OR_CLOSED: Set[str] = {
@@ -393,7 +410,7 @@ GENERIC_SUBJECT_STOPWORDS: Set[str] = {
     "اربع", "عشر", "واحد", "واحدة", "شي", "مكان", "اماكن", "صاير", "موجود", "موجودة",
     "حي", "حارة", "حاره", "شارع", "منطقة", "منطقه", "تقع", "يقع", "بمحافظة", "محافظة", "مدينة", "ريف", "سوريا", "السورية", "بسوريا",
     "السوري", "سوري", "سورية", "روح", "اروح", "اطلع", "بتنصح", "تنصحني", "تخبرني",
-    "معالم", "سياحة", "سياحي", "سياحية", "زيارة",
+    "اسم", "اسماء", "معالم", "سياحة", "سياحي", "سياحية", "زيارة",
     "معلومات", "معلومه", "معلومة", "نبذة", "نبذه", "تفاصيل", "اخبرني", "أخبرني", "حدثني", "احكيلي", "بتعرف", "تعرف", "بتعرفو",
     # Filler verbs, time words and adjectives that never name what the traveler is looking for
     "اعمل", "نعمل", "بقدر", "اقدر", "فيني", "فينا", "عندي", "عندنا", "معي", "معنا", "اذا", "لازم",
@@ -415,5 +432,5 @@ GENERIC_SUBJECT_STOPWORDS: Set[str] = {
 
 # What travelers say they want to do, in any person and tense: "بنروح", "منشوف", "بتنصحوني", "تزوروا". Never a subject.
 FILLER_VERB_RE = re.compile(
-    r"(?:ب?[انتي]?|من|عم[انتي]?)(?:روح|شوف|زور|عمل|قدر|نصح|قترح|كفي|عرف|قضي|تفرج)(?:و|وا|ي|ني|وني|ولي|لي|نا|ونا|ك|كن|كم|ه|ها)?"
+    r"(?:ب?[انتي]?|من|عم[انتي]?)(?:روح|شوف|زور|عمل|قدر|نصح|قترح|كفي|عرف|قضي|تفرج|دل|دور|لاقي)(?:و|وا|ي|ني|وني|ولي|لي|نا|ونا|ك|كن|كم|ه|ها)?"
 )

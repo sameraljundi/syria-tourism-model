@@ -37,6 +37,8 @@ from core.nlu.lexicons import (
     OFFICIAL_CONTACT_TERMS,
     OUTDOOR_TERMS,
     PERSONA_CUES,
+    PLACE_ADJECTIVES,
+    PLACE_NOUNS,
     SETTING_CUES,
     SPECIALTY_COFFEE_TERMS,
     STAY_TERMS,
@@ -240,6 +242,7 @@ def _extract_persona_deltas(norm_text: str) -> Dict[str, Any]:
 
 
 _NOT_A_SUBJECT = GENERIC_SUBJECT_STOPWORDS | {normalize_arabic(w) for w in ARABIC_STOPWORDS}
+_PLACE_NOUNS = {normalize_arabic(w) for w in PLACE_NOUNS}
 _FAMILY_WORDS = {normalize_arabic(w) for w in PERSONA_CUES["family_kids"]}
 
 
@@ -268,6 +271,8 @@ def _extract_subject_tokens(norm_text: str, stripped_text: str, loc_tokens: Set[
         if st not in seen:
             seen.add(st)
             tokens.append(st)
+    if not _PLACE_NOUNS.isdisjoint(tokens):
+        return [t for t in tokens if t not in PLACE_ADJECTIVES]  # "فندق منيح"
     return tokens
 
 
@@ -322,8 +327,8 @@ def _extract_named_entity_candidate(
             break
         tail_tokens.append(tok)
 
-    if not tail_tokens:
-        return None
+    if not tail_tokens or tail_tokens[0] in PLACE_ADJECTIVES:
+        return None  # "في سوق منيح للهدايا؟"
 
     # Critical anti-naive rule: if the tail consists only of food categories/adjectives, it is a CATEGORY_QUERY!
     non_food_tail = []
@@ -373,6 +378,11 @@ def _extract_named_entity_candidate(
     return f"{head_word} {' '.join(tail_tokens)}".strip()
 
 
+def _with_bare_place_nouns(norm_text: str) -> str:
+    """ "انصحني فندق" for "انصحني بفندق", so that every topic is found also behind "at", "for" and "and"."""
+    return " ".join(bare if (bare := strip_proclitic_token(word)) in _PLACE_NOUNS else word for word in norm_text.split())
+
+
 def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
     if govs:
         return False
@@ -390,8 +400,9 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     if _MONEY_RE.search(norm):
         # "الليرة القديمة والجديدة" are not an old town and a new clock square
         norm, stripped = (_OLD_OR_NEW_RE.sub(" ", text) for text in (norm, stripped))
+    topics = _with_bare_place_nouns(norm)
     food_categories = _extract_food_categories(norm, govs)
-    faith_traditions = _extract_faith_traditions(norm.replace("دير الزور", " "))  # the city is not a monastery
+    faith_traditions = _extract_faith_traditions(topics.replace("دير الزور", " "))  # the city is not a monastery
     persona_deltas = _extract_persona_deltas(norm)
     subject_tokens = _extract_subject_tokens(norm, stripped, loc_tokens)
 
@@ -441,20 +452,20 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("intercity_transit", 0.89, "intercity_border_airport_terms"))
     if _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("specialty_coffee", 0.92, "specialty_coffee_roastery_terms"))
-    if _contains_any_phrase(norm, STAY_TERMS):
+    if _contains_any_phrase(topics, STAY_TERMS):
         intents.append(("stays", 0.90, "accommodation_stay_terms"))
     if asks_for_a_bed(norm):
         intents.append(("stays", 0.93, "asks_for_a_place_to_sleep"))
-    norm_for_outdoor = norm.replace("جبل العرب", " ").replace("جبل حوران", " ")
+    norm_for_outdoor = topics.replace("جبل العرب", " ").replace("جبل حوران", " ")
     if _contains_any_phrase(norm_for_outdoor, OUTDOOR_TERMS):
         intents.append(("outdoor_activity", 0.87, "outdoor_hiking_camping_nature_terms"))
-    if _contains_any_phrase(norm, CULTURAL_EVENT_TERMS):
+    if _contains_any_phrase(topics, CULTURAL_EVENT_TERMS):
         intents.append(("cultural_music_events", 0.90, "music_theater_festival_terms"))
     if faith_traditions and not _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
         intents.append(("religious_heritage", 0.89, f"faith_traditions={faith_traditions}"))
     elif _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
         intents.append(("heritage_places", 0.91, "unesco_heritage_verification_terms"))
-    if _contains_any_phrase(norm, EVENING_CAFE_TERMS) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
+    if _contains_any_phrase(topics, EVENING_CAFE_TERMS) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("evening_culture", 0.85, "evening_cafe_social_terms"))
     if food_categories or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
         intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))
@@ -462,7 +473,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
     if not intents:
         # Check for canonical heritage landmark keywords or location overview
         if _contains_any_phrase(
-            norm,
+            topics,
             (
                 "قلعة", "قصر", "متحف", "سوق", "معبد", "مسرح", "مدرج", "آثار", "اثار",
                 "قلاع", "قصور", "متاحف", "اسواق", "خانات", "معابد", "مسارح",
