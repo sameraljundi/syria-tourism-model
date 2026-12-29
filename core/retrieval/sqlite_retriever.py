@@ -47,7 +47,16 @@ from core.retrieval.names import (
     name_key,
     stems,
 )
-from core.retrieval.nearness import IN_THE_PLACE_KM, SpotInQuestion, asks_for_something_near, cities_beside_another_stop, find_spots, names_without_position, nearest_first
+from core.retrieval.nearness import (
+    IN_THE_PLACE_KM,
+    SpotInQuestion,
+    asks_for_something_near,
+    cities_beside_another_stop,
+    find_spots,
+    in_the_city_first,
+    names_without_position,
+    nearest_first,
+)
 from core.retrieval.roads import (
     RoadAnswer,
     border_terminals,
@@ -581,11 +590,11 @@ def _stay_rows(conn: sqlite3.Connection, frame: QueryFrame, governorates: Sequen
     return for_families if for_families and frame.hard_constraints.get("family_kids") else rows
 
 
-def _retrieve_stays_v2(conn: sqlite3.Connection, frame: QueryFrame, limit: int = 5) -> List[RetrievedCandidate]:
+def _retrieve_stays_v2(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, limit: int = 5) -> List[RetrievedCandidate]:
     if not frame.governorate_ids:
         frame.governorate_ids, frame.hard_constraints["where_not_understood"] = ["damascus"], True
     rows = meet(_stay_rows(conn, frame, frame.governorate_ids), frame.stay_wishes)
-    return [_stay_candidate(row, wishes=frame.stay_wishes) for row in rows[:limit]]
+    return [_stay_candidate(row, distance, frame.stay_wishes) for row, distance in in_the_city_first(conn, turn.clean_text, rows)[:limit]]
 
 
 def _stay_candidate(s: Dict[str, Any], distance: Tuple[str, str] = ("", ""), wishes: Sequence[str] = ()) -> RetrievedCandidate:
@@ -610,6 +619,7 @@ def _stay_candidate(s: Dict[str, Any], distance: Tuple[str, str] = ("", ""), wis
             "power_24h_solar": s.get("power_24h_solar"),
             "booking_platform": s.get("booking_platform", ""),
             "booking_url": s.get("booking_url", ""),
+            "says_how_far": any(distance),
         },
     )
 
@@ -624,8 +634,8 @@ def _retrieve_stays_near(
     if not spots and not named_hotel and (cities := cities_beside_another_stop(conn, turn.clean_text)):
         frame.governorate_ids = cities
         _is_a_list(frame)
-        having = [meet(_stay_rows(conn, frame, [city]), frame.stay_wishes) for city in cities]
-        return [_stay_candidate(row, wishes=frame.stay_wishes) for each in zip_longest(*having) for row in each if row is not None][:limit]
+        having = [in_the_city_first(conn, turn.clean_text, meet(_stay_rows(conn, frame, [city]), frame.stay_wishes)) for city in cities]
+        return [_stay_candidate(*found, frame.stay_wishes) for each in zip_longest(*having) for found in each if found is not None][:limit]
     if not spots:
         names = names_without_position(turn.normalized_ar, frame.neighborhoods)
         frame.near = [NearPlace(name_ar=name, name_en=name.capitalize()) for name in names]
@@ -1611,7 +1621,7 @@ def _retrieve_for_intent(
                 return _attach_crowd_hints(conn, _attach_directions_if_asked(conn, turn, deduped), max_items=3)
 
         if intent == "stays":
-            v2_stays = _retrieve_stays_v2(conn, frame, limit=limit)
+            v2_stays = _retrieve_stays_v2(conn, turn, frame, limit=limit)
             if v2_stays:
                 return v2_stays
             gov = frame.governorate_ids[0] if frame.governorate_ids else None

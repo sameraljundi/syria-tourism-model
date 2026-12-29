@@ -143,7 +143,9 @@ def test_a_governorate_alone_is_no_place_to_measure_from(service: SyriaChatServi
     for question in (f"فندق ب{arabic}", f"hotel in {english}"):
         reply, found = _ask(service, question)
         assert {HOTELS[s]["governorate_id"] for s in found} == {governorate}
-        assert not DISTANCE_RE.search(reply) and not any(text in reply for text in (*WHERE, *HOW_FAR, *NO_HOTEL_THERE))
+        # Only the city itself, for the hotels outside it: tests/test_hotel_in_the_city.py checks that distance
+        assert all(reply[m.end() :].startswith((" من مدينة", " the city of")) for m in DISTANCE_RE.finditer(reply))
+        assert not any(text in reply for text in (*WHERE, *HOW_FAR, *NO_HOTEL_THERE))
 
 
 @pytest.mark.parametrize("name", sorted(n for n in GOVERNORATE_NICKNAMES | {"الشام", "الشهباء"} if n != "şam"))
