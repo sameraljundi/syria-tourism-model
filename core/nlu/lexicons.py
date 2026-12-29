@@ -239,9 +239,12 @@ SPECIALTY_COFFEE_TERMS: Tuple[str, ...] = (
 EVENING_CAFE_TERMS: Tuple[str, ...] = (
     "مقهى", "مقاهي", "كافيه", "كافيهات", "قهوة", "قهوه", "قعدة مسائية", "قعدة", "سهر", "سهرة",
     "مسائية", "مسائي", "ارجيلة", "أرجيلة", "نرجيلة", "اركيلة", "حكواتي",
-    "طاولة", "كورنيش", "night", "nightlife", "evening", "cafe", "shisha",
+    "طاولة", "كورنيش", "night", "nightlife", "evening", "cafe", "cafes", "coffee", "shisha",
     "hookah", "hakawati", "sunset", "غروب",
 )
+
+# "وين منسهر بحمص؟"
+NIGHT_OUT_RE = re.compile(r"(?<!\S)(?:(?:ب|من?|عم|رح|ح|ل)?[اتني]سهر(?:و|وا|ي)?|ال?سهر)(?!\S)")
 
 COMPLAINT_TERMS: Tuple[str, ...] = (
     "شكوى", "شكوي", "شكاوي", "لبيك", "labbaik", "011137", "119", "فاتورة",

@@ -34,6 +34,7 @@ from core.nlu.lexicons import (
     MEDICAL_WELLNESS_TERMS,
     MULTIWORD_GOVERNORATE_ALIASES,
     NAMED_VENUE_HEADS,
+    NIGHT_OUT_RE,
     OFFICIAL_CONTACT_TERMS,
     OUTDOOR_TERMS,
     PERSONA_CUES,
@@ -68,6 +69,8 @@ _FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
 _TWO_WORD_GOVERNORATES = {name for name, _ in MULTIWORD_GOVERNORATE_ALIASES}
 # "فندق جنب سوق الحميدية": what follows says where, it is not the name of the hotel
 _NEARNESS = {"قريب", "قريبة", "قريبه", "قريبين", "قرب", "بقرب", "جنب", "بجنب", "بجانب", "جانب", "مقابل", "قبال", "حوالي", "حوالين", "حول", "قدام"}
+_BESIDE = _NEARNESS | {"حد", "اقرب", "near", "nearest", "closest", "beside", "opposite", "next"}
+_SERVICE_TERMS = (DINING_TERMS, SPECIALTY_COFFEE_TERMS, EVENING_CAFE_TERMS, STAY_TERMS)
 _SERVICES = ("dining_discovery", "specialty_coffee", "evening_culture", "stays")
 
 # "فندق فيه مسبح", "مطعم مناسب للأطفال"
@@ -397,6 +400,14 @@ def _with_bare_place_nouns(norm_text: str) -> str:
     return " ".join(bare if (bare := strip_proclitic_token(word)) in _PLACE_NOUNS else word for word in norm_text.split())
 
 
+def _without_what_is_beside(text: str) -> str:
+    """ "restaurants" of "restaurants near Bosra theatre", which does not ask what is on at the theatre."""
+    words = text.split()
+    near = next((i for i, w in enumerate(words) if w in _BESIDE), None)
+    service = next((i for i, w in enumerate(words) if any(_contains_any_phrase(w, terms) for terms in _SERVICE_TERMS) or EATING_RE.search(w)), None)
+    return text if near is None or service is None else " ".join(words[: max(near, service + 1)])
+
+
 def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
     if govs:
         return False
@@ -460,6 +471,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("medical_wellness", 0.92, "medical_or_thermal_wellness_terms"))
     if _contains_any_phrase(norm, TRIP_PLANNING_TERMS):
         intents.append(("trip_planning", 0.91, "multi_day_itinerary_terms"))
+    asked = _without_what_is_beside(topics)
     if _contains_any_phrase(norm, CITY_COMMUTE_TERMS):
         intents.append(("city_commute", 0.90, "intra_city_commute_servis_terms"))
     if _contains_any_phrase(norm, INTERCITY_TRANSIT_TERMS):
@@ -470,16 +482,16 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("stays", 0.90, "accommodation_stay_terms"))
     if asks_for_a_bed(norm) or is_about_a_hotel(norm):
         intents.append(("stays", 0.93, "asks_for_a_place_to_sleep"))
-    norm_for_outdoor = topics.replace("جبل العرب", " ").replace("جبل حوران", " ")
+    norm_for_outdoor = asked.replace("جبل العرب", " ").replace("جبل حوران", " ")
     if _contains_any_phrase(norm_for_outdoor, OUTDOOR_TERMS):
         intents.append(("outdoor_activity", 0.87, "outdoor_hiking_camping_nature_terms"))
-    if _contains_any_phrase(topics, CULTURAL_EVENT_TERMS):
+    if _contains_any_phrase(asked, CULTURAL_EVENT_TERMS):
         intents.append(("cultural_music_events", 0.90, "music_theater_festival_terms"))
-    if faith_traditions and not _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
+    if faith_traditions and _extract_faith_traditions(asked) and not _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
         intents.append(("religious_heritage", 0.89, f"faith_traditions={faith_traditions}"))
     elif _contains_any_phrase(norm, ("يونسكو", "unesco", "القائمة الدائمة", "قائمة اليونسكو")):
         intents.append(("heritage_places", 0.91, "unesco_heritage_verification_terms"))
-    if _contains_any_phrase(topics, EVENING_CAFE_TERMS) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
+    if (_contains_any_phrase(topics, EVENING_CAFE_TERMS) or NIGHT_OUT_RE.search(norm)) and not _contains_any_phrase(norm, SPECIALTY_COFFEE_TERMS):
         intents.append(("evening_culture", 0.85, "evening_cafe_social_terms"))
     if food_categories or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
         intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))

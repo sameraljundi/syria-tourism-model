@@ -15,7 +15,7 @@ from typing import Any, Dict, Iterable, Iterator, List, NamedTuple, Optional, Se
 
 from core.governorates import GOVERNORATE_NAMES
 from core.ingress.latin_letters import sounds_like
-from core.nlu.lexicons import GOVERNORATE_NICKNAMES, NEIGHBORHOOD_MAP, PLACE_KINDS, TOKEN_GOVERNORATE_ALIASES
+from core.nlu.lexicons import GOVERNORATE_NICKNAMES, NEIGHBORHOOD_MAP, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.quarters import EVERYDAY_WORDS, Quarter, find_quarters
 from core.retrieval.lexicon import BRACKETS_RE, GENERIC_WORDS, GOVERNORATE_KEYS, LexiconMatch, index_for, match_verified_places, split_words, unjoined_forms
 from core.retrieval.names import Key, NamedRecord, find_shared_word, find_sights, said_governorates, stems, words_key
@@ -41,7 +41,8 @@ _WHOLE_CITY = set(split_words(
 _IN_MANY_TOWNS = {words_key(split_words(n)) for n in ("Old City", "الكورنيش", "شارع الكورنيش", "الكورنيش البحري", "Corniche Street", "Maritime Corniche")}
 _SQUARES = set(split_words("ساحة حي منطقة خليج دوار"))
 _STREET, _QUARTER = split_words("شارع حي")
-_BEFORE_A_PLACE = set(split_words("في قرب جنب بجانب مقابل حي منطقة شارع حوالي in at near around by"))
+_KINDS_OF_PLACES = {w for kind in PLACE_KINDS - PLACE_NOUNS for w in split_words(kind)}
+_BEFORE_A_PLACE = set(split_words("في قرب جنب بجانب مقابل حي منطقة شارع حوالي in at near around by")) | _KINDS_OF_PLACES
 _KNOWN_NAMES = {split_words(name)[0]: name for name in TOKEN_GOVERNORATE_ALIASES if len(split_words(name)) == 1}
 _NICKNAMES = {split_words(name)[0].removeprefix("ال") for name in GOVERNORATE_NICKNAMES}
 _NICKNAMES |= {split_words(en)[-1] for _, en in GOVERNORATE_NAMES.values() if en.startswith(("Al-", "As-"))}  # "Hasakah"
@@ -289,6 +290,17 @@ def _from_the_center(conn: sqlite3.Connection, spot: Spot) -> float:
     return spot.km_to(city.lat, city.lon) if city else 0.0
 
 
+def is_outside_the_city(conn: sqlite3.Connection, spot: Spot) -> bool:
+    """True for Palmyra, 143 km from the city of Homs, and for every town of Rif Dimashq."""
+    return _city(conn, spot.governorate_id) is None or _from_the_center(conn, spot) > _FROM_THE_CENTER_KM
+
+
+def is_called_after(spot: Spot, name_ar: str) -> bool:
+    """True for "صيدنايا ومعلولا" and Maaloula: one record for two towns has the position of only one of them."""
+    words = {form for w in split_words(name_ar) for form in (w, w.removeprefix("و"))}
+    return words.issuperset(split_words(BRACKETS_RE.sub("", spot.name_ar)))
+
+
 def _city(conn: sqlite3.Connection, governorate: str) -> Optional[Spot]:
     """The city that a governorate is called after. Rif Dimashq has none."""
     row = conn.execute("SELECT lat, lon FROM corridor_places WHERE place_id = ?;", (governorate,)).fetchone()
@@ -337,13 +349,13 @@ def _quarter(conn: sqlite3.Connection, quarter: Quarter) -> List[Spot]:
 
 
 def _part_of_a_district(conn: sqlite3.Connection, words: List[str]) -> Tuple[List[str], List[Spot]]:
-    """A word that says where, "بجرمانا" or "in Jaramana", and that is part of the name of one district."""
+    """A word that says where, "بجرمانا", "مطاعم جرمانا" or "in Jaramana", and that is part of the name of one district."""
     index = index_for(conn, _words_of_districts)
-    for before, word in zip(words, words[1:]):
-        joined = word.startswith("ب")
+    for before, word, after in zip(["", *words], words, [*words[1:], ""]):
+        says_where = (before and not _BEFORE_A_PLACE.isdisjoint(_first_words(before))) or (word.isascii() and after in _KINDS_OF_PLACES)  # "Jaramana restaurants"
         for form in _first_words(word):
-            if (joined and form != word or not _BEFORE_A_PLACE.isdisjoint(_first_words(before))) and (spots := index.get((form,))):
-                name = [word] if _SQUARES.isdisjoint(_first_words(before)) else [before, word]  # "بحي الفرقان"
+            if (word.startswith("ب") and form != word or says_where) and (spots := index.get((form,))):
+                name = [word] if not before or _SQUARES.isdisjoint(_first_words(before)) else [before, word]  # "بحي الفرقان"
                 return name, [spots[0]._replace(name_ar=form, name_en=form.capitalize())]
     return [], []
 
@@ -351,9 +363,11 @@ def _part_of_a_district(conn: sqlite3.Connection, words: List[str]) -> Tuple[Lis
 def _the_one_in_town(conn: sqlite3.Connection, words: List[str], governorates: Sequence[Optional[str]]) -> Tuple[List[str], List[Spot]]:
     here = next(filter(None, governorates), None)
     for pair in zip(words, words[1:]):
-        if here and pair in _OLD_CITY:
-            spots = _town_or_area(conn, [GOVERNORATE_NAMES[here][0], _OLD])[1]
-            return list(pair), [s._replace(name_en=f"the old city of {GOVERNORATE_NAMES[here][1]}") for s in spots]
+        # "old Damascus", "الشام القديمة", but not "old hotel in Damascus"
+        named = said_governorates(pair[1] if pair[0] == "old" else pair[0] if pair[1] == _OLD else "", set())
+        if city := named[0] if len(named) == 1 else here if pair in _OLD_CITY else None:
+            spots = _town_or_area(conn, [GOVERNORATE_NAMES[city][0], _OLD])[1]
+            return list(pair), [s._replace(name_en=f"the old city of {GOVERNORATE_NAMES[city][1]}") for s in spots]
     for word in words:
         first = next((w for w in _first_words(word) if w in _THE_ONE_IN_TOWN), None)
         if first and here:
@@ -389,6 +403,10 @@ def _town_or_area(conn: sqlite3.Connection, words: List[str]) -> Tuple[List[str]
                 if spots := index.get(_key([first, *span[1:]])):
                     return span, spots
     return [], []
+
+
+def all_towns_and_areas(conn: sqlite3.Connection) -> List[Spot]:
+    return list(dict.fromkeys(spot for spots in index_for(conn, _towns_and_areas).values() for spot in spots))
 
 
 def is_place_name(conn: sqlite3.Connection, words: Sequence[str]) -> bool:
