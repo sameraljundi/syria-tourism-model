@@ -11,10 +11,11 @@ from pathlib import Path
 from typing import Any, FrozenSet, List, Tuple
 
 from core.ingress.english_spelling import correct_spelling
-from core.ingress.other_languages import is_in_english, is_in_other_language, plain_words
+from core.ingress.other_languages import TRAVEL_WORDS, is_answered_in_english, is_in_english, is_in_other_language, plain_words
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.router import analyze_message
 from core.nlu.schemas import QueryFrame
+from core.retrieval.lexicon import GOVERNORATE_KEYS
 
 _WITH_DIGIT_RE = re.compile(r"[^\W\d]*\d\w*")
 _FOREIGN_RE = re.compile(r"\((?:FR|TR)\)$")
@@ -52,14 +53,23 @@ def words_in_records(db_path: str) -> FrozenSet[str]:
 
 
 def mark_language(turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path | str) -> None:
-    """Fill `in_other_language` and `answer_in_english`. A message that says "Berlin" or "112" in any language is understood."""
+    """Fill `in_other_language`, `has_english_words` and `answer_in_english`. A message that says "Berlin" or "112" in any language is understood."""
     if turn.latin_text or not Path(db_path).exists():
         return
     is_bare_name = " ".join(plain_words(turn.clean_text)) in _dictionary(str(db_path))[0]
     understood = is_bare_name or frame.primary_intent in ("out_of_scope", "official_contacts")
-    frame.in_other_language = not understood and is_in_other_language(turn.clean_text, words_in_records(str(db_path)))
+    in_records = words_in_records(str(db_path))
+    frame.in_other_language = not understood and is_in_other_language(turn.clean_text, in_records)
     has_arabic_letters = any("\u0600" <= ch <= "\u06ff" for ch in turn.clean_text)
-    frame.answer_in_english = is_in_english(turn.clean_text) or frame.in_other_language and not has_arabic_letters
+    frame.has_english_words = is_in_english(turn.clean_text) or frame.in_other_language and not has_arabic_letters
+    says_a_name = is_bare_name and not says_only_what_and_where(turn.clean_text)
+    frame.answer_in_english = frame.has_english_words or not says_a_name and is_answered_in_english(turn.clean_text, in_records)
+
+
+def says_only_what_and_where(text: str) -> bool:
+    """True for "ambulance" and "hotel Aleppo", which are no names, although a record is called "Shahba Aleppo Hotel"."""
+    rest = tuple(w for w in plain_words(text) if w not in TRAVEL_WORDS)
+    return not rest or rest in GOVERNORATE_KEYS
 
 
 def _long_names(words: List[str], spellings: FrozenSet[str]) -> FrozenSet[str]:
