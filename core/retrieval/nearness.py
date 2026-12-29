@@ -295,6 +295,28 @@ def is_outside_the_city(conn: sqlite3.Connection, spot: Spot) -> bool:
     return _city(conn, spot.governorate_id) is None or _from_the_center(conn, spot) > _FROM_THE_CENTER_KM
 
 
+def km_outside_the_city(conn: sqlite3.Connection, governorate: str, name_ar: str, lat: Optional[float], lon: Optional[float]) -> Optional[Tuple[str, float]]:
+    """The city and the distance for Palmyra in the governorate of Homs, None for a sight in the city.
+
+    The city for Rif Dimashq is Damascus. A record without a position is where the town in its name is: "برج صافيتا الأبيض".
+    """
+    center = governorate if _city(conn, governorate) else "damascus"
+    city = _city(conn, center)
+    if lat is None or lon is None:
+        town = town_in_name(conn, name_ar, governorate)
+        if town is None:
+            return None
+        lat, lon = town.lat, town.lon
+    km = city.km_to(lat, lon) if city else 0.0
+    return (center, km) if km > _FROM_THE_CENTER_KM else None
+
+
+def town_in_name(conn: sqlite3.Connection, name_ar: str, governorate: str) -> Optional[Spot]:
+    """Safita for "برج صافيتا الأبيض"."""
+    _, towns = _town_or_area(conn, split_words(name_ar))
+    return next((t for t in towns if t.is_town and t.governorate_id == governorate), None)
+
+
 def is_called_after(spot: Spot, name_ar: str) -> bool:
     """True for "صيدنايا ومعلولا" and Maaloula: one record for two towns has the position of only one of them."""
     words = {form for w in split_words(name_ar) for form in (w, w.removeprefix("و"))}

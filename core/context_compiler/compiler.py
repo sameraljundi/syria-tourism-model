@@ -184,7 +184,7 @@ def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGD
         or not asks_something(turn.clean_text)
     ):
         return []
-    return retrieve_top_places(said[0], db_path=db_path, limit=MAX_SHOWN_RECORDS)
+    return retrieve_top_places(said[0], question=turn.clean_text, db_path=db_path, limit=MAX_SHOWN_RECORDS)
 
 
 def _open_ones_first(records: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
@@ -477,8 +477,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
 
     if verdict == "CATEGORY_DISTRICT_FALLBACK" and pack.query_frame.near and shown:
         lines = [_places_to_eat_near(pack, is_en), *_record_lines(pack, is_en)]
-        lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
-        lines.append(_FOOD_NOT_CHECKED[1 if is_en else 0])
+        lines += [*_straight_line(shown, is_en), _FOOD_NOT_CHECKED[1 if is_en else 0]]
         return "\n".join(lines)
 
     if verdict == "CATEGORY_DISTRICT_FALLBACK":
@@ -491,8 +490,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
                 "For live listings, check **syrian.zone/mishwar**."
             )
             for rec in pack.verified_records[:3]:
-                parts.append(f"• {rec.name_en or rec.name_ar} — {rec.summary_en or rec.summary_ar}")
-            return "\n".join(parts)
+                parts.append(f"• {rec.name_en or rec.name_ar}{_how_far_outside(rec, is_en)} — {rec.summary_en or rec.summary_ar}")
+            return "\n".join([*parts, *_straight_line(pack.verified_records[:3], is_en)])
 
         if pack.district_note_ar:
             parts.append(pack.district_note_ar)
@@ -500,7 +499,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         if has_ranked:
             parts.append("أبرز الخيارات الموثّقة حسب الأدلة العامة (تقييمات مرجعية غير حيّة — تحقّق من الساعات والأسعار محلياً):")
             for rec in pack.verified_records[:4]:
-                parts.append(f"• {rec.summary_ar}" if rec.source_table == "evidence_rankings" else f"• {rec.name_ar}: {rec.summary_ar}")
+                parts.append(f"• {rec.summary_ar}" if rec.source_table == "evidence_rankings" else f"• {rec.name_ar}{_how_far_outside(rec, is_en)}: {rec.summary_ar}")
             parts.append("وللمزيد من القوائم الحيّة: **مشوار — المساحة السورية (syrian.zone/mishwar)**.")
         else:
             parts.append(
@@ -510,8 +509,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             if pack.verified_records:
                 parts.append("ومن أبرز المأكولات أو المحطات الموثّقة:")
                 for rec in pack.verified_records[:3]:
-                    parts.append(f"• {rec.name_ar}: {rec.summary_ar}")
-        return "\n".join(parts)
+                    parts.append(f"• {rec.name_ar}{_how_far_outside(rec, is_en)}: {rec.summary_ar}")
+        return "\n".join([*parts, *_straight_line(pack.verified_records[: 4 if has_ranked else 3], is_en)])
 
     if verdict == "UNKNOWN_NAMED_ENTITY":
         if pack.top_places_instead:
@@ -540,10 +539,10 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             if is_en
             else "ℹ️ لا أملك بعد سجلاً مؤرّخاً لما جرى في هذا المكان."
         )
+    lines += _straight_line(shown, is_en)
     if has_stays:
         notes = [note for note in (_no_hotel_there(pack, is_en), _what_the_hotels_have(pack, is_en)) if note]
         lines[0] = f"{'. '.join(notes)}:" if notes else intro
-        lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
 
@@ -711,7 +710,15 @@ def _render_top_places_instead(pack: EvidencePack, is_en: bool) -> str:
         lines.append(EMERGENCY_NUMBERS.en if is_en else EMERGENCY_NUMBERS.ar)
     where = governorate_name(pack.verified_records[0].governorate_id, is_en=is_en)
     lines.append(f"These are the best-known places in {where}:" if is_en else f"وهذه أشهر الأماكن في {where}:")
-    return "\n".join([*lines, *_record_lines(pack, is_en)])
+    return "\n".join([*lines, *_record_lines(pack, is_en), *_straight_line(pack.verified_records[:MAX_SHOWN_RECORDS], is_en)])
+
+
+def _straight_line(shown: List[RetrievedCandidate], is_en: bool) -> List[str]:
+    return [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
+
+
+def _how_far_outside(rec: RetrievedCandidate, is_en: bool) -> str:
+    return rec.extra.get("outside_en" if is_en else "outside_ar", "")
 
 
 def _record_lines(pack: EvidencePack, is_en: bool) -> List[str]:
@@ -728,7 +735,7 @@ def _record_lines(pack: EvidencePack, is_en: bool) -> List[str]:
             badge = f" (UNESCO Inscribed{year})" if is_en else f" (يونسكو: مسجل رسمياً{year})"
         elif rec.unesco_status == "tentative":
             badge = " (UNESCO Tentative List)" if is_en else " (يونسكو: قائمة مؤقتة غير مسجّل نهائياً)"
-        place = "" if rec.category == "word_meaning" else f" — {gov}"
+        place = "" if rec.category == "word_meaning" else f" — {gov}{_how_far_outside(rec, is_en)}"
         shows_events = pack.asks_about_history and rec.history is not None
         note = _before_you_go(rec, is_en=is_en, events_follow=shows_events)
         lines.append(f"• {name}{place}{badge}: {f'{note} ' if note else ''}{summary}")
