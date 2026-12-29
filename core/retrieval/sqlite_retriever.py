@@ -23,7 +23,7 @@ from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import NearPlace, QueryFrame
-from core.nlu.stay_wishes import meet, wish_called
+from core.nlu.stay_wishes import find_wishes, meet, wish_called
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.lexicon import (
     GENERIC_WORDS,
@@ -47,6 +47,7 @@ from core.retrieval.names import (
     name_key,
     stems,
 )
+from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
 from core.retrieval.nearness import (
     IN_THE_PLACE_KM,
     SpotInQuestion,
@@ -1285,7 +1286,8 @@ def _settle_governorate(frame: QueryFrame, match: NameMatch) -> List[str]:
     else:
         # A part of the name can suggest another place: "شاطئ الحميدية" is not the souq in Damascus
         chosen = suggested or (known if match.is_whole_question else [])
-    about_a_place = match.is_whole_question or frame.primary_intent in _ABOUT_A_PLACE_INTENTS
+    is_that_hotel = frame.primary_intent == "stays" and match.names_a_hotel and match.is_exact  # "price of Park Hotel"
+    about_a_place = match.is_whole_question or is_that_hotel or frame.primary_intent in _ABOUT_A_PLACE_INTENTS
     if len(chosen) > 1 and not about_a_place:
         # Food, a room or a bus near the place: one city, and the answer says that there are others
         chosen = [g for g in chosen if g in suggested] or chosen[:1]
@@ -1297,16 +1299,22 @@ def _settle_governorate(frame: QueryFrame, match: NameMatch) -> List[str]:
 
 def _named_record(conn: sqlite3.Connection, match: NameMatch, governorate: str, frame: QueryFrame) -> RetrievedCandidate:
     record = match.records[governorate]
+    return _named_candidate(conn, record.table, record.slug, frame)
+
+
+def _named_candidate(conn: sqlite3.Connection, table: str, slug: str, frame: QueryFrame) -> RetrievedCandidate:
     row = conn.execute(
         "SELECT c.*, p.aliases_ar, p.trust_tier FROM catalog_index c "
         "LEFT JOIN places p ON c.source_table = 'places' AND p.slug = c.slug WHERE c.source_table = ? AND c.slug = ?;",
-        (record.table, record.slug),
+        (table, slug),
     ).fetchone()
     candidate = _catalog_candidate(dict(row), frame, score=30.0)
     candidate.named_in_question = True
     return candidate
 
 
+_SPA = {"spa", "سبا", "وسبا"}
+_PLACES_NEAR_A_HOTEL = ("dining_discovery", "specialty_coffee", "evening_culture", "city_commute", "intercity_transit")
 # A question about food, a room or a plan stays one, also when it says where the trip begins and ends
 _NOT_ABOUT_A_ROAD = (
     "dining_discovery", "specialty_coffee", "evening_culture", "stays", "trip_planning", "cultural_music_events",
@@ -1403,13 +1411,19 @@ def _retrieve_by_name_and_intent(
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
         if road := _retrieve_road(conn, turn, frame):
             return road
+        if hotels := _retrieve_hotels_by_name(conn, turn, frame):
+            return hotels[:limit]
         match = _find_name(conn, turn, frame)
+        if match and match.names_a_hotel and frame.primary_intent in _PLACES_NEAR_A_HOTEL:
+            match = None  # "مطعم جنب فندق تاليسمان" asks for a restaurant
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
         if frame.primary_intent == "stays" and not (match and match.is_exact and (match.names_a_hotel or match.is_whole_question)):
             near = _retrieve_stays_near(conn, turn, frame, match, limit=limit)
             if near:
                 return near
+        elif frame.primary_intent == "stays" and named and match.covered_words > 1 and all(n.source_table in ("stays_v2", "stays_guide") for n in named):
+            return named  # "price of Park Hotel" is not about the other hotels in Aleppo
         if len(named) < 2 and _is_a_place_to_go_to(conn, turn, frame, match if named else None):
             frame.primary_intent, frame.topic_recognised = "is_it_safe", True
             frame.hard_constraints |= {"asks_whether_to_go": True, "asks_for_news": False, "whole_country": False}
@@ -1447,6 +1461,35 @@ def _retrieve_by_name_and_intent(
         if frame.primary_intent == "medical_wellness" and named[0].source_table == "stays_v2":
             frame.primary_intent = "stays"  # A hotel with "Spa" in its name
     return [*named, *candidates]
+
+
+def _retrieve_hotels_by_name(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """The hotel in "أوتيل بولمان الشهباء فيه مسبح؟", and all of them if several have this name."""
+    if frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language:
+        return []
+    name, hotels = find_hotels(conn, turn.clean_text, frame.subject_tokens)
+    is_beside_it = frame.primary_intent not in ("stays", "general_syria", "medical_wellness") or (
+        frame.primary_intent == "medical_wellness" and _SPA.isdisjoint(split_words(turn.clean_text))
+    )
+    if hotels and is_beside_it:  # "restaurant near Talisman hotel"
+        _is_a_list(frame)
+        # What the question says comes before the conversation: `hard_constraints` has only the question
+        if not frame.hard_constraints.get("governorate_ids") and len({h.governorate_id for h in hotels}) == 1:
+            frame.governorate_ids, frame.missing_required_slots = [hotels[0].governorate_id], []
+    if not hotels and frame.primary_intent == "stays" and not turn.latin_text:
+        if unknown := find_unknown_hotel(conn, turn.clean_text, frame.subject_tokens):
+            frame.entity_resolution_type, frame.named_entity_candidate = "NAMED_ENTITY", f"{unknown.capitalize()} hotel"
+    if not hotels or is_beside_it:
+        return []
+    governorates = sorted({h.governorate_id for h in hotels}, key=lambda g: (is_reference_only(g), list(GOVERNORATE_NAMES).index(g)))
+    if frame.context_governorate in governorates:
+        governorates, hotels = [frame.context_governorate], [h for h in hotels if h.governorate_id == frame.context_governorate]
+    if frame.primary_intent != "stays":
+        frame.primary_intent, frame.stay_wishes = "stays", find_wishes(" ".join(split_words(turn.clean_text)))
+    frame.governorate_ids, frame.same_name_governorates = governorates, governorates if len(governorates) > 1 else []
+    frame.entity_resolution_type, frame.named_entity_candidate, frame.needs_clarification = "NAMED_ENTITY", " ".join(name), False
+    hotels.sort(key=lambda h: governorates.index(h.governorate_id))
+    return [_named_candidate(conn, h.table, h.slug, frame) for h in hotels]
 
 
 def _is_a_place_to_go_to(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> bool:
