@@ -211,7 +211,7 @@ FOOD_CATEGORY_MAP: Dict[str, str] = {
 
 # 4. Intent trigger lexicons (normalized forms)
 DINING_TERMS: Set[str] = {
-    "مطعم", "مطاعم", "اكل", "ماكولات", "غداء", "غدا", "عشاء", "عشا", "فطور",
+    "مطعم", "مطاعم", "اكل", "ماكولات", "غداء", "غدا", "عشاء", "عشا", "فطور", "افطار", "سحور", "iftar", "suhoor", "suhur",
     "شاورما", "فلافل", "مشاوي", "مشويات", "كباب", "كبة", "بروستد", "سمك",
     "بحريات", "ساندويش", "سندويش", "حلويات", "بوظة", "بوظه", "فتة", "فول",
     "مسبحة", "restaurant", "restaurants", "dining", "eat", "food", "shawarma",
@@ -282,8 +282,7 @@ CITY_COMMUTE_TERMS: Tuple[str, ...] = (
 
 INTERCITY_TRANSIT_TERMS: Tuple[str, ...] = (
     "بولمان", "حافلات", "سفر بين المحافظات", "معبر", "معابر", "مطار",
-    "مطارات", "حدود", "فيزا", "تاشيرة", "جواز", "pullman", "border",
-    "crossing", "airport", "visa", "intercity",
+    "مطارات", "حدود", "pullman", "border", "crossing", "airport", "intercity",
 )
 
 TRIP_PLANNING_TERMS: Tuple[str, ...] = (

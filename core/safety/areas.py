@@ -77,6 +77,27 @@ NOT_KNOWN_IF_CARDS = AreaAdvisory(
 )
 
 # And for "مسموح التصوير بالمتحف؟": only the records of mosques, churches, shrines and bathhouses say what is allowed inside
+# These two are used as long as no accepted fact in `traveler_facts` answers
+NOT_KNOWN_ENTRY = AreaAdvisory(
+    id="not_known_entry",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أملك معلومات موثّقة عن التأشيرة وشروط الدخول إلى سوريا، وقد تختلف حسب جنسيتك وتتغيّر. اسأل سفارة سورية أو قنصلية سورية قبل السفر، واقرأ نصيحة السفر الرسمية لبلدك. "
+    "إذا كنت في سوريا الآن، فاسأل سفارة بلدك.",
+    en="ℹ️ I have no verified information about visas and the rules for entering Syria. They can depend on your nationality and change. "
+    "Ask a Syrian embassy or consulate before you travel, and read the official travel advice of your country. If you are in Syria now, ask the embassy of your country.",
+)
+LOST_PAPERS = AreaAdvisory(
+    id="lost_papers",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أملك خطوات موثّقة لمن ضاعت أوراقه. إذا تركتها في فندق أو مطعم أو سيارة، فاسأل هناك أولاً. ثم بلّغ **الشرطة 112**، "
+    "وإذا كنت من بلد آخر فتواصل مع سفارة بلدك أو وزارة خارجيته.",
+    en="ℹ️ I have no verified steps for lost papers. If you left them in a hotel, a restaurant or a car, ask there first. "
+    "Then tell the **police on 112**, and if you are from another country, contact its embassy or foreign ministry.",
+)
 NOT_KNOWN_RULES = AreaAdvisory(
     id="not_known_rules",
     governorates=[],

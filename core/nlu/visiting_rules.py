@@ -9,10 +9,10 @@ food, so a question also has to ask what is right.
 from __future__ import annotations
 
 import re
-from typing import Collection, List, Literal, get_args
+from typing import Collection, FrozenSet, List, Literal, get_args
 
-FactTopic = Literal["swimwear", "clothes", "photos", "ramadan", "papers"]  # a fact for the whole country answers these
-VisitTopic = Literal["swimwear", "clothes", "shoes", "photos", "behaviour", "ramadan", "papers"]
+FactTopic = Literal["swimwear", "clothes", "photos", "ramadan", "papers", "entry", "lost_papers"]  # a fact for the whole country answers these
+VisitTopic = Literal["swimwear", "clothes", "shoes", "photos", "behaviour", "ramadan", "papers", "entry", "lost_papers"]
 PlaceToVisit = Literal["mosque", "church", "synagogue", "shrine", "hammam", "bridge", "checkpoint", "official"]  # the last three only for photos of them
 PHOTO_FORBIDDEN = frozenset({"bridge", "checkpoint"})
 
@@ -42,6 +42,7 @@ _PAPERS = _words(
     "(?:جواز(?:ات)?|باسبور(?:ت)?)(?:ي|نا)?(?: (?:ال)?سفر(?:ي|نا)?)?", "هوي(?:ه|تي|اتنا|ات)", "[اأ]?وراقي", "وراق", "اوراق", "وثائق", "اثبات (?:ال)?(?:شخصيه|هويه)",
     "passports?", "id", "ids", "id cards?", "identification", "papers?", "documents?",
 )
+_PASSPORT = _words("(?:جواز(?:ات)?|باسبور(?:ت)?)(?:ي|نا)?(?: (?:ال)?سفر(?:ي|نا)?)?", "passports?", "jaw[ae]z(?:i|e)?(?: safari?)?")
 _CARRY = _words(
     rf"{_ME}(?:حمل|جيب|اخد|ورجي|فرجي)(?:ي|و|وا|ه|ها)?", rf"{_ME}(?:خلي|ضل|يكون|كون) (?:\S+ )?(?:\S+ )?معي", "معي", "نسخ(?:ه|ات)?", "صوره عن", "carry(?:ing)?", "bring", "keep", "take", "have", "show", "on me", "with me", "cop(?:y|ies)", "photocop(?:y|ies)",
 )
@@ -64,6 +65,24 @@ _TROUBLE = _words(
 _OTHER_PAPERS = _words(
     "حدود", "معبر", "سفاره", "قنصليه", rf"{_ME}(?:دخل|جدد|طلع)(?:و|وا)?", "دخول", "تجديد", "صلاحيه", "منتهي(?:ه)?", "خلصان(?:ه)?", "(?:ضيع|فقد)\\S*", "borders?", "embass(?:y|ies)", "consulate", "enter(?:ing)?", "entry", "renew\\w*", "expir\\w*", "valid(?:ity)?",
     "months", "apply", "application", "rent\\w*", "hire", "sim", "(?:[ابني]|ب[اني])?(?:ست)?اجر", "ايجار", "شريحه",
+)
+_VISA = _words("فيز[اه]", "فيز", "تاشير(?:ه|ات|تي|تنا)", "e ?visas?", "visas?", "viza", "ta2?shir(?:a|e|eh|ah|at)")
+# "كم بدفع للفيزا؟" and "visa fees" are about the visa, "بدفع بالفيزا" about a card
+_VISA_ITSELF = re.compile(
+    r"(?<!\S)(?:(?:حق|سعر|رسوم|رسم|تكلفه|كلفه|طلب|معامله|شروط|مده|تمديد|تجديد) (?:ال)?(?:فيز[اه]|تاشير\S*)|لل?(?:فيز[اه]|تاشير\S*)|\S{0,3}تاشير\S*"
+    r"|(?:for|get|getting|extend|renew) (?:a |the |my |an )?(?:\w+ )?visas?(?! cards?)|visas? (?:fees?|costs?|prices?|applications?|extensions?|requirements?|on arrival|expired))(?!\S)"
+)
+_BANK_CARD = _words("كارد", "كا?رت", "كروت", "بطا[قا](?:ه|ات|تي)", "ماستر\\S*", rf"{_ME}دفع(?:و|وا)?", "(?:[بت]?[يت])?(?:قبل|مشي|شتغل)(?:و|وا)?", "cards?", "master\\w*", "atms?", "pay(?:ing|ment)?", "accept(?:ed|s)?")
+_ENTER = _words(rf"{_ME}(?:[اي]?دخل|فوت)(?:و|وا)?", "دخول", "(?:get|let|allowed|come) in(?:to)?", "enter(?:ing)?", "entry", "admitted")
+_ENTER_SYRIA = re.compile(rf"{_ENTER.pattern}\s(?:(?:على|علي|الى|الي|ع|to|into|for|in|requirements? for|rules for) )?(?:{_BEFORE}(?:سوري[اه]|بلد)|syria(?! s )|the country(?= (?:with|without|if|on)(?!\S)|$))(?!\S)")
+_FROM_WHERE = _words("من", "عن طريق", "from", "by", "via", "through")
+_NEEDED = _words("شروط", "متطلبات", "مطلوب(?:ه)?", "وصول", "requirements?", "regulations", "rules", "nationalit(?:y|ies)", "arrival", "جنسي(?:ه|ات|تي)")
+_CAN_THEY = _words("can", "may", "do", "هل")
+_VALID = _words("تجديد", "صلاحي(?:ه|ته|تو)", "منتهي(?:ه)?", "خلصان(?:ه)?", "ختم", "expir\\w*", "valid(?:ity)?", "renew\\w*", "stamps?", "blank pages?")
+_LOST = _words(
+    "(?:ضيع|فقد)(?:ت|نا|تو|تها|و)?", "ضا(?:ع|عت|عو|يع|يعه|يعين)", "نسي(?:ت|نا|تو|تها|ان|انه)", "وقع(?:ت)? مني", "راح(?:ت)? مني", "(?:ما|مو|مش) (?:عم )?(?:لاقي|لقيت|بلاقي|لاقيه|لقيتو)",
+    "lost", "los(?:e|ing)", "missing", "gone", "misplaced", "forgot(?:ten)?", "(?:i|we|he|she|and|have) left", "can ?(?:no|)t find", "dropped",
+    "d[ae]?yy?a3(?:et|t|na)?", "da3", "nsee?t",
 )
 _TRAVEL = _words("سفر", rf"{_ME}(?:سافر|زور)", "زياره", "رحله", "travel(?:l?ing)?", "visit(?:ing)?", "trip", "tourism")
 _WHEN = _words("ايمت[اي]", "امت[اي]", "متي", "وقتيش", "(?:اي|باي) (?:شهر|تاريخ|يوم)", "تاريخ", "when", "what (?:date|month|day)", "dates?", "start\\w*", "begin\\w*")
@@ -114,16 +133,18 @@ _OTHER_PLACES = _words(
 )
 
 
-HOLDS_EVERYWHERE = frozenset({"swimwear", "clothes", "ramadan", "papers"})  # in a restaurant and a hotel too
+# No record answers these yet. The guide says so, and whom to ask
+ABOUT_TRAVEL_PAPERS: FrozenSet[VisitTopic] = frozenset({"entry", "lost_papers"})
+HOLDS_EVERYWHERE = frozenset({"swimwear", "clothes", "ramadan", "papers"}) | ABOUT_TRAVEL_PAPERS  # in a restaurant and a hotel too
 
 
 _OTHER_SIGHTS = _words("متحف", "متاحف", "قلعه", "قلاع", "قصر", "museums?", "castles?", "citadels?", "palaces?")
 _EVENTS = _words("فعالي(?:ه|ات)", "حفل(?:ه|ات)", "مهرجان(?:ات)?", "سهر(?:ه|ات)", "events?", "concerts?", "festivals?", "activities", "اسم(?:ي|ه|ك)", "name")
 _ALL_OF_THESE = (
     _CLOTHES, _SHOES, _PHOTOS, _BEHAVIOUR, _SWIMWEAR, _RAMADAN, _PAPERS, _CARRY, _CHECKPOINTS, _BRIDGES, _OFFICIAL, _BY_THE_WATER, _OTHER_PLACES, *_PLACES.values(),
-    _WHAT_IS_RIGHT, _WHEN, _OPEN, _EAT, _TRAVEL, _words(
+    _VISA, _ENTER, _NEEDED, _VALID, _LOST, _WHAT_IS_RIGHT, _WHEN, _OPEN, _EAT, _TRAVEL, _words(
         "ناس", "نسوان", "نساء", "مراه", "بنت", "رجال", "سياح", "اجانب", "شارع", "سوق", "عام(?:ه)?", "مبن[اي]", "مباني", "نهار", "بحر", "قصير(?:ه)?", "اعرف", "جيت", "بسوريا", "سوريا",
-        "people", "wom[ae]n", "m[ae]n", "tourists?", "foreigners?", "public", "street", "buildings?", "day", "during", "rules?", "advice", "laws?", "قواعد", "قوانين", "نصايح", "نصائح", "hair", "legs?", "souqs?", "syrian?", "know", "ask", r"\d+",
+        "people", "wom[ae]n", "m[ae]n", "tourists?", "foreigners?", "public", "street", "buildings?", "day", "during", "rules?", "advice", "laws?", "قواعد", "قوانين", "نصايح", "نصائح", "سفر(?:ي|نا)?", "سياره", "تاكسي", "تكسي", "باص", "car", "taxi", "bus", "border", "حدود", "معبر", rf"{_ME}(?:طلع|طلب|حتاج)(?:و|وا)?", "month", "hair", "legs?", "souqs?", "syrian?", "know", "ask", r"\d+",
     ),
 )
 
@@ -176,8 +197,12 @@ def _is_elsewhere(words: str) -> bool:
 
 def _topics(words: str) -> List[VisitTopic]:
     text = _text(words)
+    if (_PAPERS.search(text) or _PASSPORT.search(text)) and _LOST.search(text):
+        return ["lost_papers"]
     if _TROUBLE.search(text):
         return []
+    if _is_about_entry(text):
+        return ["entry"]
     asks = bool(_WHAT_IS_RIGHT.search(text) or _SAYS_IT_ALL.search(text))
     topics: List[VisitTopic] = []
     if asks:
@@ -199,11 +224,33 @@ def _is_about_ramadan(text: str) -> bool:
     if _BUYS_OR_LOST.search(text) or _BEST_OR_WHERE.search(text):
         return False
     if _OPEN.search(text):
-        return not (_OTHER_SIGHTS.search(text) or any(p.search(text) for p in _PLACES.values()))  # "is the citadel open during Ramadan?" is about the citadel
+        return not names_sights(text)  # "is the citadel open during Ramadan?" is about the citadel
     if _WHEN.search(text) or _ALLOWED.search(text):
         return True
     is_alone = not _RAMADAN.sub(" ", re.sub(r"\d+|(?<!\S)(?:ب|في |in )?(?:سوريا|سوريه|syria)", " ", text)).strip()
     return is_alone or bool(_WHAT_IS_RIGHT.search(text) or _TRAVEL.search(text)) and not (_EAT.search(text) or _EVENTS.search(text))
+
+
+def names_sights(words: str) -> bool:
+    text = _text(words)
+    return bool(_OTHER_SIGHTS.search(text) or any(p.search(text) for p in _PLACES.values()))
+
+
+def asks_about_a_visa(words: str) -> bool:
+    """A visa to enter a country, in words that no bank card has."""
+    return bool(_VISA_ITSELF.search(words.replace("ة", "ه")))
+
+
+def _is_about_entry(text: str) -> bool:
+    """A visa, the validity of a passport, or who may enter the country. "بيقبلوا فيزا؟" is about a bank card."""
+    if _VISA.search(text):
+        return asks_about_a_visa(text) or not _BANK_CARD.search(text)
+    if _PASSPORT.search(text) and (_VALID.search(text) or _ENTER.search(text)):
+        return not (_OTHER_PLACES.search(text) or any(p.search(text) for p in _PLACES.values()))  # "do I need my passport to enter the citadel?"
+    if not (_ENTER_SYRIA.search(text) or re.search(r"(?<!\S)cross(?:ing)? (?:the )?(?:\w+ )?border (?:in)?to syria(?!\S)", text)):
+        return False  # "فيني ادخل عالقلاع بسوريا؟"
+    # "can I enter Syria by land from Jordan?" asks for a road
+    return bool(_NEEDED.search(text) or _PAPERS.search(text) or (_ALLOWED.search(text) or _CAN_THEY.search(text)) and not _FROM_WHERE.search(text))
 
 
 def _is_about_papers(text: str) -> bool:

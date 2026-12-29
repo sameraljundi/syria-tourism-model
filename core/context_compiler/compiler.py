@@ -20,7 +20,7 @@ from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.regions import REGIONS, governorates_of
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
-from core.nlu.visiting_rules import PHOTO_FORBIDDEN, leaves_words_unread
+from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, leaves_words_unread
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
@@ -35,6 +35,8 @@ from core.safety import (
     FOOD_ALLERGY,
     NOT_KNOWN_IF_CARDS,
     NOT_KNOWN_IF_SAFE,
+    LOST_PAPERS,
+    NOT_KNOWN_ENTRY,
     NOT_KNOWN_RULES,
     OTHER_LANGUAGE,
     AreaAdvisory,
@@ -288,6 +290,8 @@ def compile_evidence_pack(
         advisories.insert(0, NOT_KNOWN_IF_CARDS)
     if frame.hard_constraints.get("asks_for_unknown_rules") and frame.primary_intent != "visiting_rules" and shown:
         advisories.insert(0, NOT_KNOWN_RULES)
+    if frame.hard_constraints.get("asks_about_entry") and frame.entity_resolution_type != "ACTION_OR_SAFETY":
+        advisories.insert(0, NOT_KNOWN_ENTRY)
     if has_food_allergy:
         advisories.insert(0, FOOD_ALLERGY)
 
@@ -296,6 +300,7 @@ def compile_evidence_pack(
     wants_history = asks_about_history(turn.normalized_ar)
     tells_history = wants_history and any(c.history for c in shown[:MAX_SHOWN_RECORDS])
     nothing_understood = not frame.topic_recognised and not decision.accepted_candidates and not frame.named_entity_candidate
+    about_a_visit = frame.hard_constraints.get("visit_topics", [])
     is_foreign_word = not (frame.has_english_words or turn.latin_text or frame.hard_constraints.get("governorate_ids")) and not (
         _ARABIC_LETTER_RE.search(turn.clean_text)
     )
@@ -311,7 +316,10 @@ def compile_evidence_pack(
         or frame.hard_constraints["whole_country"]
     ):
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "خطر!" can come from somebody who is in danger
-    elif frame.primary_intent == "visiting_rules" and any(c.source_table == "traveler_facts" for c in shown) and leaves_words_unread(asked_words):
+    elif frame.primary_intent == "visiting_rules" and (
+        "lost_papers" in about_a_visit
+        or ("entry" in about_a_visit or any(c.source_table == "traveler_facts" for c in shown)) and leaves_words_unread(asked_words)
+    ):
         advisories.append(EMERGENCY_NUMBERS)
     elif (
         not frame.topic_recognised
@@ -750,6 +758,9 @@ def _render_visiting_rules(pack: EvidencePack, is_en: bool) -> str:
     places = [r for r in pack.verified_records if r not in rules and r not in facts]
     asks = pack.query_frame.hard_constraints
     topics = asks["visit_topics"]
+    if not facts and ABOUT_TRAVEL_PAPERS.issuperset(topics):
+        texts = [NOT_KNOWN_ENTRY if topic == "entry" else LOST_PAPERS for topic in topics]
+        return "\n".join(t.en if is_en else t.ar for t in texts)
     lines: List[str] = []
     if not PHOTO_FORBIDDEN.isdisjoint(asks["places_to_visit"]):
         warning = no_bridge_photos()

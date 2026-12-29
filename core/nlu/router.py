@@ -55,7 +55,7 @@ from core.nlu.going_there import asks_whether_to_go
 from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
 from core.nlu.stay_questions import asks_for_a_bed, is_about_a_hotel
 from core.nlu.stay_wishes import begins_with_a_wish, find_wishes, without_wishes
-from core.nlu.visiting_rules import HOLDS_EVERYWHERE, asks_for_unknown_rules, asks_may_i, places_to_visit, visit_topics
+from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, HOLDS_EVERYWHERE, asks_about_a_visa, asks_for_unknown_rules, asks_may_i, names_sights, places_to_visit, visit_topics
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
@@ -132,6 +132,7 @@ _SIGHTS_OR_NOTHING = frozenset({"heritage_places", "religious_heritage", "cultur
 _BEHIND_A_RULE_OF_THE_COUNTRY = _SIGHTS_OR_NOTHING | {
     "dining_discovery", "specialty_coffee", "evening_culture", "stays", "intercity_transit", "city_commute", "outdoor_activity",
 }
+_ROADS_OR_NOTHING = frozenset({"general_syria", "intercity_transit", "city_commute"})
 _WHOLE_GOVERNORATES = GOVERNORATE_NICKNAMES | {_words_only(ar).removeprefix("ال") for ar, _ in GOVERNORATE_NAMES.values()}
 # "فلافل وحمص بدمشق" are two dishes, "كباب بحلب وحمص" is about two cities
 _DISH_AND_HUMMUS_RE = re.compile(r"(?<!\S)(?:فلافل|فول|فتة|مسبحة|متبل|غنوج|تبولة|فتوش|خبز|شاورما|كباب|لحمة|مخلل|سلطة|بطاطا) وحمص(?!\S)")
@@ -524,7 +525,7 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         else:
             intents.append(("general_syria", 0.55, "fallback_general_syria"))
     # A message that says what happened to somebody ("ابني بلع ليرة") is not about money
-    about_money = [] if tells_what_happened(turn.clean_text) else money_topics(all_words, other_topic=intents[0][0] != "general_syria")
+    about_money = [] if tells_what_happened(turn.clean_text) or asks_about_a_visa(all_words) else money_topics(all_words, other_topic=intents[0][0] != "general_syria")
     if about_money:
         intents.append(("money_and_payment", 0.935, f"money_topics={about_money}"))
     # Neither is "ابني بخطر" a question about how safe a place is
@@ -548,8 +549,13 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         intents.append(("is_it_safe", 0.936, f"safety_topics={about_safety}"))
 
     # "شو البس بالجامع الأموي؟" asks for the rules there, not for its history
-    about_a_visit = [] if tells_what_happened(turn.clean_text) and not asks_may_i(all_words) else visit_topics(all_words)
+    about_a_visit = visit_topics(all_words)
+    if tells_what_happened(turn.clean_text) and not asks_may_i(all_words):
+        about_a_visit = [t for t in about_a_visit if t in ABOUT_TRAVEL_PAPERS]  # "ضيعت جواز سفري"
     may_be_about_rules = _SIGHTS_OR_NOTHING if HOLDS_EVERYWHERE.isdisjoint(about_a_visit) else _BEHIND_A_RULE_OF_THE_COUNTRY
+    if about_a_visit == ["entry"]:
+        # "شو أحسن فندق بالشام وهل بحتاج فيزا؟" also wants the hotels
+        may_be_about_rules = frozenset() if names_sights(all_words) else _ROADS_OR_NOTHING
     if about_a_visit and max(intents, key=lambda i: i[1])[0] in may_be_about_rules:
         intents.append(("visiting_rules", 0.934, f"visit_topics={about_a_visit}"))
 
@@ -613,6 +619,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
         hard_constraints["money_topics"] = about_money
     if primary_intent == "visiting_rules":
         hard_constraints["visit_topics"], hard_constraints["places_to_visit"] = about_a_visit, places_to_visit(all_words)
+    elif about_a_visit == ["entry"]:
+        hard_constraints["asks_about_entry"] = True
     elif asks_for_unknown_rules(all_words):
         hard_constraints["asks_for_unknown_rules"] = True
     if primary_intent != "is_it_safe" and says_safe(norm):
