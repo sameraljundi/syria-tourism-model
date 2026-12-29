@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from core.context_compiler.compiler import compile_evidence_pack
-from core.nlu.router import analyze_message
+from core.retrieval.language import read_message
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from search_geo.query_engine import DEFAULT_DB_PATH
 
@@ -114,7 +114,7 @@ def _tool_search_catalog(db_path: Path, query: str, governorate: Optional[str] =
     q = (query or "").strip()
     if not q:
         return "Error: 'query' must be non-empty."
-    turn, frame = analyze_message(q)
+    turn, frame = read_message(q, db_path=db_path)
     if governorate and not frame.governorate_ids:
         frame.governorate_ids = [governorate.strip().lower().replace("-", "_").replace(" ", "_")]
     pack = compile_evidence_pack(turn, frame, db_path=db_path, limit=5)
