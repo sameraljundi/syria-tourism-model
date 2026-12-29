@@ -25,6 +25,7 @@ from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_
 from core.nlu.schemas import NearPlace, QueryFrame
 from core.nlu.stay_wishes import find_wishes, meet, wish_called
 from core.retrieval.history import PlaceHistory, asks_about_history
+from core.retrieval.kinds_of_sights import KINDS, Kind, Sight, kinds_asked_about, one_asked_about, sights_of, without_kinds
 from core.retrieval.lexicon import (
     GENERIC_WORDS,
     IMPORTED_TRUST_TIERS,
@@ -55,6 +56,7 @@ from core.retrieval.nearness import (
     SpotInQuestion,
     asks_for_something_near,
     cities_beside_another_stop,
+    city_of,
     find_spots,
     in_the_city_first,
     km_outside_the_city,
@@ -1516,6 +1518,8 @@ def _retrieve_by_name_and_intent(
         if hotels := _retrieve_hotels_by_name(conn, turn, frame, limit=limit):
             return hotels[:limit]
         match = _find_name(conn, turn, frame)
+        if (asked := _asks_for_a_kind_of_sight(turn, frame, match)) and (sights := _retrieve_sights_of_a_kind(conn, turn, frame, asked, match, limit=limit)) is not None:
+            return sights
         if match and match.names_a_hotel and frame.primary_intent in _PLACES_NEAR_A_HOTEL:
             match = None  # "مطعم جنب فندق تاليسمان" asks for a restaurant
         if match and frame.primary_intent == "dining_discovery" and _is_part_of_a_dish(conn, turn, match):
@@ -1567,6 +1571,116 @@ def _retrieve_by_name_and_intent(
         if frame.primary_intent == "medical_wellness" and named[0].source_table == "stays_v2":
             frame.primary_intent = "stays"  # A hotel with "Spa" in its name
     return [*named, *candidates]
+
+
+_A_SHORT_TRIP_KM = 60.0
+_SYRIA_RE = re.compile(r"(?<!\w)[وب]{0,2}(?:سوري[اهة]|syria)(?!\w)")
+_SEVERAL_DAYS_RE = re.compile(r"(?<!\w)(?:(?:[2-9]|\d\d) ?-?(?:days?|weeks?|ايام|يوم|اسابيع)|(?:تلت|تلات|ثلاث|اربع|خمس|ست|سبع|عشر)\w* (?:ايام|تيام)|ب?يومين|ب?اسبوع(?:ين)?|(?:a|one|two) weeks?)(?!\w)")
+
+
+def _asks_for_a_kind_of_sight(turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> List[Tuple[Kind, str]]:
+    """ "قصور حماة" and "في قصر بحماة؟", but not "أسواق حلب المسقوفة", which is the name of one record, or what happened to the churches."""
+    if frame.primary_intent not in _ABOUT_A_PLACE_INTENTS - {"outdoor_activity"} or asks_about_history(turn.normalized_ar):
+        return []
+    if len(frame.governorate_ids) != 1 and _SEVERAL_DAYS_RE.search(turn.normalized_ar):
+        return []  # "رحلة 5 أيام على القلاع" asks for a route
+    asked = kinds_asked_about(turn.clean_text)
+    if asked and not frame.hard_constraints.get("governorate_ids") and _SYRIA_RE.search(turn.normalized_ar):
+        frame.governorate_ids = []  # not only in the governorate that the conversation was about before
+    if not asked and frame.governorate_ids:
+        asked = one_asked_about([*frame.subject_tokens, *(match.words if match else ())])  # not "متحف أفاميا"
+    is_a_name = match and match.is_exact and match.covered_words > 1 and any(match.holds(word) for _, word in asked)
+    return [] if is_a_name else asked
+
+
+def _retrieve_sights_of_a_kind(
+    conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, asked: List[Tuple[Kind, str]], match: Optional[NameMatch], *, limit: int
+) -> Optional[List[RetrievedCandidate]]:
+    """The sights of these kinds, or of a related one if the governorate has none. None when the records have nothing to say."""
+    kinds, words = [kind for kind, _ in asked], {word for _, word in asked}
+    _apply_governorate_spellings(conn, turn, frame)
+    spots = find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
+    if (others := [s for s in spots if words.isdisjoint(s.name)]) != spots and not kinds_asked_about(turn.clean_text):
+        return None  # "حميدية الدير" is a name with الدير in it
+    if spots := others:  # "أسواق حلب القديمة" is no question about what is beside سوق المدينة
+        return _sights_near(conn, turn, frame, kinds, spots, limit=limit)
+    if frame.governorate_ids:
+        found = {(kind.name, g): _near_ones_first(conn, sights_of(conn, kind, [g])) for g in frame.governorate_ids[:_MAX_AREAS_IN_ONE_ANSWER] for kind in kinds}
+    else:
+        found = {(kind.name, ""): _first_of_each_governorate(sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)])) for kind in kinds}
+    if not any(found.values()) and match and not words.isdisjoint(match.words) and not set(match.governorates).isdisjoint(frame.governorate_ids):
+        return None  # "وين القصور بإدلب؟" asks for a quarter
+    if missing := [key for key, sights in found.items() if not sights]:
+        frame.unknown_kind, frame.unknown_kind_in = missing[0][0], [g for kind, g in missing if kind == missing[0][0]]
+    if not any(found.values()):
+        if nearest := _sights_near_the_city(conn, frame, kinds[0], limit=limit):
+            return nearest
+        frame.shown_kind = next((k for k in kinds[0].related if sights_of(conn, KINDS[k], frame.governorate_ids)), "")
+        found = {(frame.shown_kind, g): sights_of(conn, KINDS[frame.shown_kind], [g]) for g in frame.governorate_ids} if frame.shown_kind else {}
+    in_turn = dict.fromkeys(s for row in zip_longest(*found.values()) for s in row if s is not None)
+    sights = _as_answers(conn, frame, list(in_turn))
+    sights.sort(key=lambda s: -len(s.matched_subject_tokens))  # "museums of war in Damascus"
+    return sights[:limit]
+
+
+def _sights_near(
+    conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, kinds: List[Kind], spots: List[SpotInQuestion], *, limit: int
+) -> Optional[List[RetrievedCandidate]]:
+    """ "كنائس معلولا", "museums near the Umayyad Mosque". None if there is none in that town."""
+    spot, _, same_name = spots[0]
+    near = _around(spot, [s for kind in kinds for s in sights_of(conn, kind, [spot.governorate_id])], IN_THE_PLACE_KM)[:limit]
+    if not near:
+        return None
+    frame.governorate_ids = [spot.governorate_id]
+    if len(same_name) > 1:
+        frame.same_name_governorates = same_name
+    return [_with_distance(sight, spot, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near]))]
+
+
+def _sights_near_the_city(conn: sqlite3.Connection, frame: QueryFrame, kind: Kind, *, limit: int) -> List[RetrievedCandidate]:
+    """ "أديرة دمشق": Damascus has none, Saidnaya and Maaloula are less than an hour away."""
+    city = city_of(conn, frame.governorate_ids[0])
+    if city is None:
+        return []
+    near = _around(city, sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)]), _A_SHORT_TRIP_KM)[:limit]
+    frame.shown_kind = kind.name if near else ""
+    return [_with_distance(sight, city, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near]))]
+
+
+def _around(spot: Spot, sights: List[Sight], within_km: float) -> List[Tuple[float, Sight]]:
+    """The nearest first, and the best-known one of those less than 1 km away."""
+    found = {s: spot.km_to(s.lat, s.lon) for s in sights if s.lat is not None and s.lon is not None}
+    return sorted(((km, s) for s, km in found.items() if km <= within_km), key=lambda near: (int(near[0]), near[1].order, near[0]))
+
+
+def _as_answers(conn: sqlite3.Connection, frame: QueryFrame, sights: List[Sight]) -> List[RetrievedCandidate]:
+    frame.primary_intent = "religious_heritage" if frame.primary_intent == "religious_heritage" else "heritage_places"
+    frame.topic_recognised = True
+    _is_a_list(frame)
+    other_words = without_kinds(frame.subject_tokens)
+    answers = [_named_candidate(conn, s.table, s.slug, frame) for s in sights]
+    for answer in answers:
+        answer.named_in_question = False
+        answer.matched_subject_tokens = [
+            *match_tokens(f"{answer.name_ar} {answer.name_en} {answer.summary_ar} {answer.summary_en}", other_words),
+            *frame.subject_tokens[:1],
+        ]
+    return answers
+
+
+def _near_ones_first(conn: sqlite3.Connection, sights: List[Sight]) -> List[Sight]:
+    """Palmyra is in the governorate of Homs and two hours from the city: its mosque comes behind those of Homs."""
+    return sorted(sights, key=lambda s: (s.order[0], (km_outside_the_city(conn, s.governorate_id, "", s.lat, s.lon) or ("", 0.0))[1] > _A_SHORT_TRIP_KM))
+
+
+def _first_of_each_governorate(sights: List[Sight]) -> List[Sight]:
+    """The best-known castle of each governorate before the second one of any. Imported names, which say nothing of damage, last."""
+    seen: Counter[str] = Counter()
+    order = {}
+    for sight in sights:
+        order[sight] = seen[sight.governorate_id]
+        seen[sight.governorate_id] += 1
+    return sorted(sights, key=lambda s: (s.is_imported, order[s]))
 
 
 def _is_part_of_a_dish(conn: sqlite3.Connection, turn: NormalizedTurn, match: NameMatch) -> bool:

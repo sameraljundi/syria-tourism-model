@@ -24,6 +24,7 @@ from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
+from core.retrieval.kinds_of_sights import KINDS
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_top_places
 from core.safety import (
     EMERGENCY_NUMBERS,
@@ -174,14 +175,14 @@ def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGD
     that the guide does not know gets no list, because the list would read as if it were about that. Neither does a
     message that asks nothing: it can be an emergency in words that the rules do not know.
     """
-    said = frame.hard_constraints.get("governorate_ids") or []  # not the one the conversation was about before
+    said = frame.hard_constraints.get("governorate_ids") or frame.unknown_kind_in  # not the one the conversation was about before
     if (
         decision.verdict != "UNKNOWN_NAMED_ENTITY"
-        or frame.primary_intent != "general_syria"
+        or (frame.primary_intent != "general_syria" and not frame.unknown_kind)
         or frame.named_entity_candidate
         or frame.hard_constraints.get("food_allergy")
         or len(said) != 1
-        or not asks_something(turn.clean_text)
+        or not (asks_something(turn.clean_text) or frame.unknown_kind)
     ):
         return []
     return retrieve_top_places(said[0], question=turn.clean_text, db_path=db_path, limit=MAX_SHOWN_RECORDS)
@@ -515,6 +516,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     if verdict == "UNKNOWN_NAMED_ENTITY":
         if pack.top_places_instead:
             return _render_top_places_instead(pack, is_en)
+        if pack.query_frame.unknown_kind:
+            return _no_sight_of_this_kind(pack, is_en)
         if pack.query_frame.in_other_language:
             return ""  # `OTHER_LANGUAGE` above says it all
         entity = pack.query_frame.named_entity_candidate
@@ -532,7 +535,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         return _render_safety(pack, is_en)
 
     # CORRECT verdict: render verified records cleanly
-    lines = [intro, *_record_lines(pack, is_en)]
+    lines = [_no_sight_of_this_kind(pack, is_en) or intro, *_record_lines(pack, is_en)]
     if asks_what_happened(pack.turn.normalized_ar) and shown[0].source_table in SIGHT_TABLES and not any(r.history for r in shown):
         lines.append(
             "ℹ️ I have no dated record yet of what happened at this place."
@@ -705,12 +708,29 @@ def _last_checked(facts: List[RetrievedCandidate], is_en: bool) -> str:
 
 def _render_top_places_instead(pack: EvidencePack, is_en: bool) -> str:
     """Says first that nothing matches. An emergency in unknown words gets its numbers before any place to visit."""
-    lines = ["I found no record that matches your question." if is_en else "لم أجد سجلاً يطابق سؤالك."]
+    lines = [_no_sight_of_this_kind(pack, is_en) or ("I found no record that matches your question." if is_en else "لم أجد سجلاً يطابق سؤالك.")]
     if EMERGENCY_NUMBERS in pack.area_advisories:
         lines.append(EMERGENCY_NUMBERS.en if is_en else EMERGENCY_NUMBERS.ar)
     where = governorate_name(pack.verified_records[0].governorate_id, is_en=is_en)
     lines.append(f"These are the best-known places in {where}:" if is_en else f"وهذه أشهر الأماكن في {where}:")
     return "\n".join([*lines, *_record_lines(pack, is_en), *_straight_line(pack.verified_records[:MAX_SHOWN_RECORDS], is_en)])
+
+
+def _no_sight_of_this_kind(pack: EvidencePack, is_en: bool) -> str:
+    """ "I know no monasteries in Latakia", and what is shown instead."""
+    frame = pack.query_frame
+    if not frame.unknown_kind:
+        return ""
+    unknown, where = KINDS[frame.unknown_kind], [governorate_name(g, is_en=is_en) for g in frame.unknown_kind_in]
+    said = f"I know no {unknown.unknown_en} in {' or '.join(where)}." if is_en else f"لا أعرف {unknown.unknown_ar} في {' أو '.join(where)}."
+    if frame.shown_kind == frame.unknown_kind:
+        return f"{said} These are the nearest that I know:" if is_en else f"{said} هذه أقرب ما أعرفه:"
+    if frame.shown_kind:
+        shown = KINDS[frame.shown_kind]
+        return f"{said} I know these {shown.unknown_en} there:" if is_en else f"{said} لكني أعرف هناك {shown.unknown_ar}:"
+    if pack.verified_records and not pack.top_places_instead:  # in the other governorate, or of the other kind that was asked about
+        return f"{said} This is what I do know:" if is_en else f"{said} وهذا ما أعرفه:"
+    return said
 
 
 def _straight_line(shown: List[RetrievedCandidate], is_en: bool) -> List[str]:
