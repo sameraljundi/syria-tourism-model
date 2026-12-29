@@ -54,6 +54,7 @@ _NEAR_WORDS = set(split_words("قريب قريبة قراب اقرب قرب جن
 _BESIDE_THE_NAME = set(split_words("من على ل to the of a is في"))
 _NOT_A_PLACE = set(split_words("me us here by with for and in or that which under from please هون علي عليي علينا مني مننا و ورخيص رخيص"))
 _FROM_THE_CENTER_KM = 15.0
+_ALL_OF_IT = set(split_words("محافظة المحافظة ريف الريف قرى مناطق governorate province countryside region villages"))
 # "القلعة" in a question about Aleppo is the citadel of Aleppo
 _THE_ONE_IN_TOWN = set(split_words("القلعة النواعير citadel norias"))
 _OLD = split_words("القديمة")[0]
@@ -284,8 +285,15 @@ def _is_another_stop(words: List[str], name: List[str]) -> bool:
 
 
 def _from_the_center(conn: sqlite3.Connection, spot: Spot) -> float:
-    center = conn.execute("SELECT lat, lon FROM corridor_places WHERE place_id = ?;", (spot.governorate_id,)).fetchone()
-    return spot.km_to(*center) if center else 0.0
+    city = _city(conn, spot.governorate_id)
+    return spot.km_to(city.lat, city.lon) if city else 0.0
+
+
+def _city(conn: sqlite3.Connection, governorate: str) -> Optional[Spot]:
+    """The city that a governorate is called after. Rif Dimashq has none."""
+    row = conn.execute("SELECT lat, lon FROM corridor_places WHERE place_id = ?;", (governorate,)).fetchone()
+    arabic, english = GOVERNORATE_NAMES[governorate]
+    return Spot(f"مدينة {arabic}", f"the city of {english}", governorate, *row) if row else None
 
 
 def asks_for_something_near(question: str) -> bool:
@@ -431,6 +439,28 @@ def nearest_first(rows: Iterable[Dict[str, Any]], spot: Spot) -> List[Tuple[floa
         key=lambda d: d[0],
     )
     return [d for d in by_distance if d[0] <= by_distance[0][0] + _FARTHER_THAN_THE_NEAREST_KM]
+
+
+def in_the_city_first(conn: sqlite3.Connection, question: str, rows: Iterable[Dict[str, Any]]) -> List[Tuple[Dict[str, Any], Tuple[str, str]]]:
+    """Places to stay, and for those outside the city how far away they are, in Arabic and English.
+
+    "فندق بالحسكة" is about the city, and Qamishli is 74 km away although it is in the same governorate. Who asks about the
+    whole governorate gets the same order as in the records.
+    """
+    cities: Dict[str, Optional[Spot]] = {}
+    found = []
+    for row in rows:
+        city = cities.setdefault(row["governorate_id"], _city(conn, row["governorate_id"]))
+        km = city.km_to(row["lat"], row["lon"]) if city and row["lat"] is not None else 0.0
+        if city is None or km <= _FROM_THE_CENTER_KM:
+            found.append((0.0, row, ("", "")))
+        elif _says_where(row):
+            found.append((km, row, (city.distance(km, is_en=False), city.distance(km, is_en=True))))
+        else:
+            found.append((km, row, (f"خارج {city.name_ar}", f"outside {city.name_en}")))
+    if _ALL_OF_IT.isdisjoint(form for word in split_words(question) for form in _first_words(word)):
+        found.sort(key=lambda f: f[0])
+    return [(row, distance) for _, row, distance in found]
 
 
 def _says_where(row: Dict[str, Any]) -> bool:

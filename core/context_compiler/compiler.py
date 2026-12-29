@@ -61,6 +61,7 @@ _DIALECT_GREETINGS: Dict[str, Tuple[str, str]] = {
     "tr": ("Doğrulanmış bilgiler:", "Mevcut bilgiler:"),
 }
 _STAY_TABLES = ("stays_v2", "stays_guide")
+_PRICE_WISHES = [wish_called(name) for name in PRICE_CLASSES]
 _STRAIGHT_LINE = (
     "ℹ️ المسافات تقديرية وبخط مستقيم، والطريق أطول منها.",
     "ℹ️ Distances are estimates in a straight line. The way there is longer.",
@@ -524,7 +525,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     if has_stays:
         notes = [note for note in (_no_hotel_there(pack, is_en), _what_the_hotels_have(pack, is_en)) if note]
         lines[0] = f"{'. '.join(notes)}:" if notes else intro
-        lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(p.nearest_km is not None for p in pack.query_frame.near) else []
+        lines += [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
 
@@ -550,12 +551,15 @@ def _no_hotel_there(pack: EvidencePack, is_en: bool) -> str:
 def _what_the_hotels_have(pack: EvidencePack, is_en: bool) -> str:
     """Says which wishes no record speaks about, "فندق فيه مسبح", and that a price class is no price."""
     frame = pack.query_frame
-    names = [wish.name_en if is_en else wish.name_ar for wish in map(wish_called, frame.unknown_wishes)]
+    names = [wish.name_en if is_en else wish.name_ar for wish in map(wish_called, frame.unknown_wishes) if wish not in _PRICE_WISHES]
     is_one = len(pack.verified_records) == 1
     if names and is_en:
         return f"My records do not say {'whether it has' if is_one else 'which of these have'} {' or '.join(names)}. Ask before you book"
     if names:
         return f"لا تذكر سجلاتي {'إن كان فيه' if is_one else 'أي هذه الأماكن فيه'} {' أو '.join(names)}. اسأل قبل الحجز"
+    if missing := [w for w in PRICE_CLASSES if w in frame.unknown_wishes]:  # The records know the class of nearly every hotel
+        arabic, english = {"cheap": ("الاقتصادية", "budget"), "luxury": ("الفاخرة", "luxury")}[missing[0]]
+        return f"None of these is in the {english} price class in my records" if is_en else f"ليس بين هذه الأماكن ما هو من الفئة {arabic} في سجلاتي"
     if any(w in PRICE_CLASSES for w in frame.stay_wishes):
         return "I do not know the prices of today, only the price class in my records" if is_en else "لا أعرف أسعار اليوم، بل فئة السعر في سجلاتي فقط"
     return ""
