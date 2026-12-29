@@ -30,4 +30,4 @@ def shareable_question(turn: NormalizedTurn, frame: QueryFrame) -> Optional[str]
         return None
     if any(_contains_any_phrase(text, _HEALTH_WORDS) for text in (turn.normalized_ar, turn.proclitic_stripped)):
         return None
-    return redact_for_sharing(turn.latin_text or turn.clean_text)
+    return redact_for_sharing(turn.latin_text or turn.misspelled_text or turn.clean_text)

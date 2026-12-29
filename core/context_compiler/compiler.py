@@ -187,7 +187,8 @@ def compile_evidence_pack(
     if frame.in_other_language and not _names_what_it_shows(frame):
         # Records that share a few letters with "Wir haben uns verlaufen und es ist dunkel" say nothing about it
         decision = CRAGDecision(verdict="UNKNOWN_NAMED_ENTITY", reason="other_language")
-    top_places = _top_places_instead(turn, frame, decision, db_path)
+    # Under "Ist Aleppo sicher?" a list of sights would read like a yes
+    top_places = [] if frame.in_other_language else _top_places_instead(turn, frame, decision, db_path)
     decision.accepted_candidates = decision.accepted_candidates or top_places
     for rec in decision.accepted_candidates:
         rec.summary_ar = traveler_text(rec.summary_ar)

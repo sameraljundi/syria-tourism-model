@@ -26,7 +26,8 @@ from core.context_compiler import (
     visit_note_lines,
 )
 from core.governorates import governorate_name
-from core.nlu import analyze_message, shareable_question
+from core.nlu import shareable_question
+from core.retrieval.language import read_message
 from core.safety import add_advisories
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB, retrieve_rag_sources
 
@@ -338,7 +339,7 @@ class SyriaChatService:
         t0 = _time.perf_counter()
         norm_dialect = dialect if dialect in DIALECT_LABELS else "msa"
         # Upstream Phase A–C pipeline: Ingress -> NLU -> Multi-table Retrieval -> CRAG -> EvidencePack
-        turn, frame = analyze_message(message, dialect_hint=norm_dialect, lat=lat, lon=lon)
+        turn, frame = read_message(message, db_path=self.db_path, dialect_hint=norm_dialect, lat=lat, lon=lon)
         if context_governorate and context_governorate not in ("nationwide", "national", "Syria") and frame.primary_intent != "out_of_scope":
             frame.context_governorate = context_governorate.strip().lower().replace("-", "_").replace(" ", "_")
             frame.governorate_ids = frame.governorate_ids or [frame.context_governorate]

@@ -27,6 +27,7 @@ class NormalizedTurn(BaseModel):
     raw_text: str
     clean_text: str
     latin_text: Optional[str] = Field(None, description="The message as it was typed, when it was Arabic in Latin letters.")
+    misspelled_text: Optional[str] = Field(None, description="The message as it was typed, when it was English with typing mistakes.")
     redacted_text: str = Field(
         ..., description="Safe text for logs/telemetry with personal phone/card PII redacted."
     )

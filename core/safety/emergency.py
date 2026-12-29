@@ -92,9 +92,18 @@ def _load_rules() -> _RuleSet:
 
 def rule_words() -> List[str]:
     """The Arabic words that the rules look for, for whoever has to spell them: "خطفو", "مخطوف", "قذيفه"."""
+    return _words_looked_for(r"[\u0621-\u064a]{3,}")
+
+
+def english_rule_words() -> List[str]:
+    """The same in Latin letters: "fire", "breathing", "stolen"."""
+    return _words_looked_for(r"(?<![a-z\\])[a-z]{3,}(?![a-z?*])")
+
+
+def _words_looked_for(pattern: str) -> List[str]:
     raw: Dict[str, Any] = json.loads(RULES_PATH.read_text(encoding="utf-8"))
     looked_for = {group for rule in raw["rules"] for group in rule["all"]}
-    return sorted({word for group in looked_for for word in re.findall(r"[\u0621-\u064a]{3,}", " ".join(raw["groups"][group]))})
+    return sorted({word for group in looked_for for word in re.findall(pattern, " ".join(raw["groups"][group]))})
 
 
 def _within_window(spans: List[List[_Span]], window: int) -> bool:

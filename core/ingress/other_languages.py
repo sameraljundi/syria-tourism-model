@@ -10,15 +10,19 @@ from __future__ import annotations
 import re
 import unicodedata
 from functools import lru_cache
-from typing import Callable, FrozenSet, List
+from typing import Collection, FrozenSet, List
 
+from core.ingress.common_words import COMMON_WORDS
 from core.ingress.english_words import ENGLISH_WORDS, is_english_word
 from core.ingress.latin_letters import MIXED_WORD_RE
 
 # Short words that English shares with German, French, Spanish, Italian, Dutch, Polish and others. They tell nothing
-_SHARED = frozenset("""
+TRAVEL_WORDS = frozenset("""
+hotel hotels restaurant restaurants bar taxi bus museum museums park route tour tourist police ambulance hospital doctor internet wifi visa passport
+euro dollar
+""".split())
+SHARED_WORDS = TRAVEL_WORDS | frozenset("""
 a i in is am an as at on me my no so do to we her hat man men die was war will all her not but son main pain ten bin arm hand fast gift land rest brand den had ate van on or per par pour sur si es en el al la le il un una de des du der das dem di da do lo los las e o y et ou te se que am us it be he hen mine dog fin bar rat tag wit wen mal
-hotel hotels restaurant restaurants bar taxi bus museum museums park route tour tourist police ambulance hospital doctor internet wifi visa passport euro dollar
 """.split())
 _WORD_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 _SCRIPT_RE = re.compile(r"^(LATIN|ARABIC|MODIFIER|COMBINING|FULLWIDTH LATIN)")
@@ -27,7 +31,7 @@ _NOT_ARABIC_RE = re.compile(r"[پچژگڤکیےۓںٹڈڑێۆڵڕەھۀۇۋ]")
 
 
 @lru_cache(maxsize=1)
-def _rule_words() -> FrozenSet[str]:
+def lexicon_words() -> FrozenSet[str]:
     """Latin words that the lexicons have: names of places, dishes and the topics of the guide."""
     from core.nlu import lexicons
 
@@ -46,7 +50,12 @@ def _rule_words() -> FrozenSet[str]:
     for name in vars(lexicons):
         if name.isupper():
             add(getattr(lexicons, name))
-    return frozenset(found) - ENGLISH_WORDS
+    return frozenset(found)
+
+
+@lru_cache(maxsize=1)
+def _names() -> FrozenSet[str]:
+    return lexicon_words() - ENGLISH_WORDS
 
 
 def _plain(word: str) -> str:
@@ -66,8 +75,8 @@ def is_in_other_script(text: str) -> bool:
     return other * 2 > len(letters)
 
 
-def is_in_other_language(text: str, in_records: Callable[[str], bool]) -> bool:
-    """True for a message that is neither in English nor in Arabic. `in_records` looks a word up in the guide's records."""
+def is_in_other_language(text: str, in_records: Collection[str]) -> bool:
+    """True for a message that is neither in English nor in Arabic. `in_records` has the words of the guide's records."""
     if is_in_other_script(text):
         return True
     words = _WORD_RE.findall(text)
@@ -76,9 +85,9 @@ def is_in_other_language(text: str, in_records: Callable[[str], bool]) -> bool:
     if any(MIXED_WORD_RE.fullmatch(w) for w in re.split(r"[\s-]+", text.lower())):
         return False  # "qal3et 7alab": digits inside words are Arabic in Latin letters
     typed = plain_words(text)
-    telling = [w for w in typed if w and w not in _SHARED and w not in _rule_words()]
-    telling = [w for w in telling if len(w) > 3 or is_english_word(w) or not in_records(w)]  # "abo" and "hay" of names tell nothing
-    unknown = [w for w in telling if not is_english_word(w) and not in_records(w)]
+    telling = [w for w in typed if w and w not in SHARED_WORDS and w not in _names()]
+    telling = [w for w in telling if len(w) > 3 or is_english_word(w) or w not in in_records]  # "abo" and "hay" of names tell nothing
+    unknown = [w for w in telling if not is_english_word(w) and w not in COMMON_WORDS and w not in in_records]
     known = len(telling) - len(unknown)
     return len(unknown) > known and (len(unknown) > 1 or not known and len(typed) > 1)
 
@@ -88,10 +97,10 @@ def is_in_english(text: str) -> bool:
     if any("\u0600" <= ch <= "\u06ff" for ch in text):
         return False
     words = plain_words(text)
-    return any(is_english_word(w) and w not in _SHARED for w in words)
+    return any(is_english_word(w) and w not in SHARED_WORDS for w in words)
 
 
-def _mostly_unknown_arabic(words: List[str], in_records: Callable[[str], bool]) -> bool:
+def _mostly_unknown_arabic(words: List[str], in_records: Collection[str]) -> bool:
     """Arabic typed on a Persian keyboard has the same words as any Arabic, Persian and Urdu have others."""
     spelled = [w.replace("ک", "ك").replace("ی", "ي").replace("ھ", "ه") for w in words]
-    return sum(bool(_NOT_ARABIC_RE.search(w)) or not in_records(w) for w in spelled) * 2 > len(spelled)
+    return sum(bool(_NOT_ARABIC_RE.search(w)) or w not in in_records for w in spelled) * 2 > len(spelled)
