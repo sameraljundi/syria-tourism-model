@@ -169,6 +169,12 @@ def _distance(sounds: List[str], word: str) -> float:
     return row[-1]
 
 
+def sounds_like(latin: str, arabic: str) -> bool:
+    """True for "Jaramana" and "جرمانا", so for a name. "Bridge" and "الجسر" is a translation."""
+    sounds = _sounds(latin.lower())
+    return min(_distance(sounds, arabic), _distance(sounds, arabic.removeprefix("ال"))) < 0.8
+
+
 @lru_cache(maxsize=2048)
 def _closest_word(word: str, noun: bool = False) -> Tuple[str, float, bool]:
     """The known Arabic word that `word` sounds like, what it costs, and whether it is a telling word."""

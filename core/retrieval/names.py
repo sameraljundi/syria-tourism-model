@@ -13,6 +13,7 @@ from itertools import combinations
 from typing import Dict, FrozenSet, Iterable, Iterator, List, NamedTuple, Optional, Set, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
+from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.router import extract_locations
 from core.retrieval.lexicon import (
     BRACKETS_RE,
@@ -46,6 +47,7 @@ _FILLERS = {"في", "the", "of", "in", "at", "and", "al", "el"}
 _SAME_WORD = {"مسجد": "جامع", "castle": "citadel", "fortress": "citadel", "convent": "monastery", "basilica": "church", "cathedral": "church"}
 _ENGLISH_KINDS = {"citadel", "castle", "fortress", "monastery", "convent", "church", "basilica", "cathedral", "mosque", "museum"}
 _MAX_NAME_WORDS = 6
+_KINDS_OF_PLACES = {word for kind in PLACE_KINDS for word in split_words(kind)}
 
 
 class NamedRecord(NamedTuple):
@@ -81,9 +83,13 @@ class NameMatch(NamedTuple):
     def is_exact(self) -> bool:
         return any(r.is_exact for r in self.records.values())
 
+    @property
+    def names_a_hotel(self) -> bool:
+        return any(r.is_stay for r in self.records.values()) and (self.covered_words > 1 or self.is_whole_question)
+
     def holds(self, word: str) -> bool:
         """True when `word` of the message is part of the name."""
-        return not _stems(word).isdisjoint(self.words)
+        return not stems(word).isdisjoint(self.words)
 
     def spells_differently(self, word: str) -> bool:
         """True when `word` is part of the name here, but none of the records writes it that way."""
@@ -95,7 +101,7 @@ def _bare(word: str) -> str:
     return normalize_arabic(strip_proclitic_token(word), unify_teh_marbuta=True)
 
 
-def _stems(word: str) -> Set[str]:
+def stems(word: str) -> Set[str]:
     return {w.removeprefix("ال") for w in (normalize_arabic(word, unify_teh_marbuta=True), _bare(word))}
 
 
@@ -123,7 +129,7 @@ def _kind_first(words: List[str]) -> List[str]:
     return [words[kinds[-1]], *words[: kinds[-1]], *words[kinds[-1] + 1 :]] if kinds else words
 
 
-def _key(words: Iterable[str]) -> Key:
+def words_key(words: Iterable[str]) -> Key:
     """Words of a name without articles and small words. One word keeps its article: "الشهباء" is not "شهبا"."""
     kept = [_one_spelling(w) for w in _kind_first(list(words)) if w not in _FILLERS]
     if len(kept) < 2:
@@ -132,7 +138,9 @@ def _key(words: Iterable[str]) -> Key:
 
 
 def _is_name(key: Key) -> bool:
-    return len(key) >= 2 or (len(key) == 1 and len(key[0]) >= 4 and key[0] not in GENERIC_WORDS and key not in _CITY_KEYS)
+    if len(key) == 1 and (key[0] in GENERIC_WORDS or key[0] in _KINDS_OF_PLACES):
+        return False  # "The City Hotel" is not every "hotel"
+    return len(key) >= 2 or (len(key) == 1 and len(key[0]) >= 4 and key not in _CITY_KEYS)
 
 
 def name_key(name: str) -> Key:
@@ -141,8 +149,8 @@ def name_key(name: str) -> Key:
     The city stays where it makes the name: "قلعة حلب", "القنيطرة الجديدة".
     """
     words = split_words(_SUBTITLE_RE.split(BRACKETS_RE.sub(" ", name).strip())[0])
-    key = _key(_without_cities(words))
-    return key if len(key) >= 2 else _key(words)
+    key = words_key(_without_cities(words))
+    return key if len(key) >= 2 else words_key(words)
 
 
 def _names_of(name_ar: str, name_en: str, aliases_ar: str) -> Iterator[Tuple[Key, bool]]:
@@ -253,16 +261,21 @@ def _find(index: Dict[Key, List[NamedRecord]], words: List[str], *, stays: bool)
             span = words[start : start + size]
             if span[0] in _FILLERS or span[-1] in _FILLERS:
                 continue
-            for key in (_key(span), _key([_bare(span[0]), *span[1:]])):
+            for key in (words_key(span), words_key([_bare(span[0]), *span[1:]])):
                 records = [r for r in index.get(key, ()) if _is_name(key) and r.is_stay == stays]
                 if records:
                     return start, start + size, _best_by_governorate(index, records)
     return None
 
 
-def _said_governorates(question: str, name_words: Set[str]) -> List[str]:
+def find_sights(conn: sqlite3.Connection, words: List[str]) -> Optional[Tuple[int, int, Dict[str, NamedRecord]]]:
+    """Start and end of the longest name of a sight or another record in `words`, hotels left out, and its record in each governorate."""
+    return _find(index_for(conn, _record_index), words, stays=False)
+
+
+def said_governorates(question: str, name_words: Set[str]) -> List[str]:
     """Governorates that the question says outside the name: "بحماة" in "قصر العظم بحماة"."""
-    rest = [w for w in _WORD_RE.findall(normalize_arabic(question)) if name_words.isdisjoint(_stems(w))]
+    rest = [w for w in _WORD_RE.findall(normalize_arabic(question)) if name_words.isdisjoint(stems(w))]
     return extract_locations(" ".join(rest), " ".join(map(strip_proclitic_token, rest)))[0]
 
 
@@ -294,23 +307,23 @@ def find_named_records(
             # Of two readings of the same words, the whole name wins: "Qalat al-Hosn" is the castle, not its museum
             if (len(name_words), any(r.is_exact for r in records.values())) <= (covered, best is not None and best.is_exact):
                 continue
-            used = {stem for word in name_words for stem in _stems(word)}
+            used = {stem for word in name_words for stem in stems(word)}
             is_whole = _is_all(subject_tokens, used) or any(
                 # "Serjilla (Dead Cities)", "Monastery of Saint Moses (Deir Mar Musa)": the rest is its other name
                 r.is_exact and _is_all(subject_tokens, set(r.name_words)) for r in records.values()
             )
-            if not is_whole and len(name_words) < len(_key(spelling[start:end])):
+            if not is_whole and len(name_words) < len(words_key(spelling[start:end])):
                 continue  # "صلاح الدين" in a longer question is the man, not his castle
-            governorates = _said_governorates(question, used)
+            governorates = said_governorates(question, used)
             if not set(governorates) & set(records) and any(asked <= r.name_words for r in records.values()):
                 governorates = []  # The city belongs to the name: "فندق بادية الشام" is in Deir ez-Zor
             known, covered = list(records), len(name_words)
-            best = NameMatch(_key(spelling[start:end]), known, known, records, governorates, is_whole, covered)
+            best = NameMatch(words_key(spelling[start:end]), known, known, records, governorates, is_whole, covered)
     return best
 
 
 def _is_all(subject_tokens: Iterable[str], name_words: Set[str]) -> bool:
-    return not any(t not in _FILLERS and name_words.isdisjoint(_stems(t)) for t in subject_tokens)
+    return not any(t not in _FILLERS and name_words.isdisjoint(stems(t)) for t in subject_tokens)
 
 
 def find_shared_word(conn: sqlite3.Connection, question: str, subject_tokens: Iterable[str]) -> Optional[NameMatch]:
@@ -322,13 +335,13 @@ def find_shared_word(conn: sqlite3.Connection, question: str, subject_tokens: It
             records.setdefault(governorate, NamedRecord("places", slug, governorate, True, True, False, False, frozenset()))
         order = list(GOVERNORATE_NAMES)
         known = sorted({e.governorate_id for e in similar}, key=lambda g: (is_reference_only(g), order.index(g)))
-        used = _stems(word)
+        used = stems(word)
         return NameMatch(
             words=(word,),
             governorates=known,
             likeliest=[g for g in known if g in {e.governorate_id for e in spelled}],
             records={g: records[g] for g in known if g in records},
-            named_governorates=_said_governorates(question, used),
+            named_governorates=said_governorates(question, used),
             is_whole_question=_is_all(subject_tokens, used),
             covered_words=1,
         )
