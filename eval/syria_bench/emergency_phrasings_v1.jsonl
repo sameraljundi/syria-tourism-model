@@ -706,3 +706,279 @@
 {"id": "em_706", "set": "not_emergency", "text": "شو بيطلع من عالسطح", "expected_code": null}
 {"id": "em_707", "set": "not_emergency", "text": "Wie komme ich nach Homs?", "expected_code": null}
 {"id": "em_708", "set": "not_emergency", "text": "can my daughter wear shorts", "expected_code": null}
+{"id": "em_709", "set": "short", "text": "fire in Aleppo", "expected_code": "113", "now": "recognised"}
+{"id": "em_710", "set": "short", "text": "fire on the bus", "expected_code": "113", "now": "recognised"}
+{"id": "em_711", "set": "short", "text": "fire in Talisman hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_712", "set": "short", "text": "fire at the citadel", "expected_code": "113", "now": "recognised"}
+{"id": "em_713", "set": "short", "text": "smoke in the hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_714", "set": "short", "text": "smoke in my room", "expected_code": "113", "now": "recognised"}
+{"id": "em_715", "set": "short", "text": "fire next to our hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_716", "set": "short", "text": "kitchen fire", "expected_code": "113", "now": "recognised"}
+{"id": "em_717", "set": "short", "text": "car on fire", "expected_code": "113", "now": "recognised"}
+{"id": "em_718", "set": "short", "text": "big fire in the souq", "expected_code": "113", "now": "recognised"}
+{"id": "em_719", "set": "short", "text": "forest fire near Slinfeh", "expected_code": "113", "now": "recognised"}
+{"id": "em_720", "set": "short", "text": "gas smell in the room", "expected_code": "113", "now": "recognised"}
+{"id": "em_721", "set": "short", "text": "gas leak in the hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_722", "set": "short", "text": "fire", "expected_code": "113", "now": "recognised"}
+{"id": "em_723", "set": "short", "text": "fire!", "expected_code": "113", "now": "recognised"}
+{"id": "em_724", "set": "short", "text": "burning smell in the room", "expected_code": "113", "now": "recognised"}
+{"id": "em_725", "set": "short", "text": "explosion at Sheraton hotel", "expected_code": "112", "now": "recognised"}
+{"id": "em_726", "set": "short", "text": "explosion in Homs", "expected_code": "112", "now": "recognised"}
+{"id": "em_727", "set": "short", "text": "shooting in Homs", "expected_code": "112", "now": "recognised"}
+{"id": "em_728", "set": "short", "text": "shots near the hotel", "expected_code": "112", "now": "recognised"}
+{"id": "em_729", "set": "short", "text": "gunshots outside", "expected_code": "112", "now": "recognised"}
+{"id": "em_730", "set": "short", "text": "robbery at the hotel", "expected_code": "112", "now": "recognised"}
+{"id": "em_731", "set": "short", "text": "thief in my room", "expected_code": "112", "now": "recognised"}
+{"id": "em_732", "set": "short", "text": "theft in the souq", "expected_code": "112", "now": "recognised"}
+{"id": "em_733", "set": "short", "text": "lost child in the souq", "expected_code": "112", "now": "recognised"}
+{"id": "em_734", "set": "short", "text": "missing child", "expected_code": "112", "now": "recognised"}
+{"id": "em_735", "set": "short", "text": "kidnapping", "expected_code": "112", "now": "recognised"}
+{"id": "em_736", "set": "short", "text": "attack on the bus", "expected_code": "112", "now": "recognised"}
+{"id": "em_737", "set": "short", "text": "landmine near Palmyra", "expected_code": "112", "now": "recognised"}
+{"id": "em_738", "set": "short", "text": "car accident in Homs", "expected_code": "110", "now": "recognised"}
+{"id": "em_739", "set": "short", "text": "accident on the road to Palmyra", "expected_code": "110", "now": "recognised"}
+{"id": "em_740", "set": "short", "text": "bus crash near Homs", "expected_code": "110", "now": "recognised"}
+{"id": "em_741", "set": "short", "text": "heart attack at the hotel", "expected_code": "110", "now": "recognised"}
+{"id": "em_742", "set": "short", "text": "heart attack", "expected_code": "110", "now": "recognised"}
+{"id": "em_743", "set": "short", "text": "stroke", "expected_code": "110", "now": "recognised"}
+{"id": "em_744", "set": "short", "text": "snake bite", "expected_code": "110", "now": "recognised"}
+{"id": "em_745", "set": "short", "text": "scorpion sting in Palmyra", "expected_code": "110", "now": "recognised"}
+{"id": "em_746", "set": "short", "text": "dog bite", "expected_code": "110", "now": "recognised"}
+{"id": "em_747", "set": "short", "text": "drowning in Latakia", "expected_code": "110", "now": "recognised"}
+{"id": "em_748", "set": "short", "text": "man drowning at the beach", "expected_code": "110", "now": "recognised"}
+{"id": "em_749", "set": "short", "text": "broken leg", "expected_code": "110", "now": "recognised"}
+{"id": "em_750", "set": "short", "text": "unconscious man in the lobby", "expected_code": "110", "now": "recognised"}
+{"id": "em_751", "set": "short", "text": "food poisoning in Damascus", "expected_code": "110", "now": "recognised"}
+{"id": "em_752", "set": "short", "text": "bleeding badly", "expected_code": "110", "now": "recognised"}
+{"id": "em_753", "set": "short", "text": "allergic reaction", "expected_code": "110", "now": "recognised"}
+{"id": "em_754", "set": "short", "text": "heat stroke in Palmyra", "expected_code": "110", "now": "recognised"}
+{"id": "em_755", "set": "short", "text": "overdose", "expected_code": "110", "now": "recognised"}
+{"id": "em_756", "set": "short", "text": "burned hand", "expected_code": "110", "now": "recognised"}
+{"id": "em_757", "set": "short", "text": "حريق بحلب", "expected_code": "113", "now": "recognised"}
+{"id": "em_758", "set": "short", "text": "حريق بالباص", "expected_code": "113", "now": "recognised"}
+{"id": "em_759", "set": "short", "text": "دخان بالأوتيل", "expected_code": "113", "now": "recognised"}
+{"id": "em_760", "set": "short", "text": "دخان بغرفتي", "expected_code": "113", "now": "recognised"}
+{"id": "em_761", "set": "short", "text": "ريحة غاز بالغرفة", "expected_code": "113", "now": "recognised"}
+{"id": "em_762", "set": "short", "text": "تسرب غاز بالأوتيل", "expected_code": "113", "now": "recognised"}
+{"id": "em_763", "set": "short", "text": "حريق", "expected_code": "113", "now": "recognised"}
+{"id": "em_764", "set": "short", "text": "حريقة كبيرة بالسوق", "expected_code": "113", "now": "recognised"}
+{"id": "em_765", "set": "short", "text": "انفجار بحمص", "expected_code": "112", "now": "recognised"}
+{"id": "em_766", "set": "short", "text": "إطلاق نار بحمص", "expected_code": "112", "now": "recognised"}
+{"id": "em_767", "set": "short", "text": "سرقة بالأوتيل", "expected_code": "112", "now": "recognised"}
+{"id": "em_768", "set": "short", "text": "حرامي بغرفتي", "expected_code": "112", "now": "recognised"}
+{"id": "em_769", "set": "short", "text": "جواز مسروق", "expected_code": "112", "now": "recognised"}
+{"id": "em_770", "set": "short", "text": "ولد ضايع بالسوق", "expected_code": "112", "now": "recognised"}
+{"id": "em_771", "set": "short", "text": "خطف", "expected_code": "112", "now": "recognised"}
+{"id": "em_772", "set": "short", "text": "لغم قرب تدمر", "expected_code": "112", "now": "recognised"}
+{"id": "em_773", "set": "short", "text": "حادث سير بحمص", "expected_code": "110", "now": "recognised"}
+{"id": "em_774", "set": "short", "text": "حادث عطريق تدمر", "expected_code": "110", "now": "recognised"}
+{"id": "em_775", "set": "short", "text": "جلطة بالأوتيل", "expected_code": "110", "now": "recognised"}
+{"id": "em_776", "set": "short", "text": "لدغة أفعى", "expected_code": "110", "now": "recognised"}
+{"id": "em_777", "set": "short", "text": "لدغة عقرب بتدمر", "expected_code": "110", "now": "recognised"}
+{"id": "em_778", "set": "short", "text": "عضة كلب", "expected_code": "110", "now": "recognised"}
+{"id": "em_779", "set": "short", "text": "غرق باللاذقية", "expected_code": "110", "now": "recognised"}
+{"id": "em_780", "set": "short", "text": "رجل مكسورة", "expected_code": "110", "now": "recognised"}
+{"id": "em_781", "set": "short", "text": "تسمم بالشام", "expected_code": "110", "now": "recognised"}
+{"id": "em_782", "set": "short", "text": "ضربة شمس بتدمر", "expected_code": "110", "now": "recognised"}
+{"id": "em_783", "set": "short", "text": "Fire in our hotel!", "expected_code": "113", "now": "recognised"}
+{"id": "em_784", "set": "short", "text": "fire Aleppo", "expected_code": "113", "now": "recognised"}
+{"id": "em_785", "set": "short", "text": "there's smoke in the corridor", "expected_code": "113", "now": "recognised"}
+{"id": "em_786", "set": "short", "text": "smoke in the hallway", "expected_code": "113", "now": "recognised"}
+{"id": "em_787", "set": "short", "text": "smoke from the kitchen", "expected_code": "113", "now": "recognised"}
+{"id": "em_788", "set": "short", "text": "smoke in Talisman hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_789", "set": "short", "text": "black smoke outside my window", "expected_code": "113", "now": "recognised"}
+{"id": "em_790", "set": "short", "text": "Hotel fire in Homs", "expected_code": "113", "now": "recognised"}
+{"id": "em_791", "set": "short", "text": "fire near me", "expected_code": "113", "now": "recognised"}
+{"id": "em_792", "set": "short", "text": "fire in room 204", "expected_code": "113", "now": "recognised"}
+{"id": "em_793", "set": "short", "text": "fire in the room next door", "expected_code": "113", "now": "recognised"}
+{"id": "em_794", "set": "short", "text": "fire in Aleppo, what do I do?", "expected_code": "113", "now": "recognised"}
+{"id": "em_795", "set": "short", "text": "fire on the 3rd floor", "expected_code": "113", "now": "recognised"}
+{"id": "em_796", "set": "short", "text": "smell of smoke in the hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_797", "set": "short", "text": "Hotel in Brand", "expected_code": "113", "now": "recognised"}
+{"id": "em_798", "set": "short", "text": "Brand im Hotel", "expected_code": "113", "now": "recognised"}
+{"id": "em_799", "set": "short", "text": "feu dans l'hôtel", "expected_code": "113", "now": "recognised"}
+{"id": "em_800", "set": "short", "text": "humo en la habitación", "expected_code": "113", "now": "recognised"}
+{"id": "em_801", "set": "short", "text": "صار في حريقة بالأوتيل", "expected_code": "113", "now": "recognised"}
+{"id": "em_802", "set": "short", "text": "في حريقة بالسوق", "expected_code": "113", "now": "recognised"}
+{"id": "em_803", "set": "short", "text": "دخان أسود بالأوتيل", "expected_code": "113", "now": "recognised"}
+{"id": "em_804", "set": "short", "text": "دخان جوا الغرفة", "expected_code": "113", "now": "recognised"}
+{"id": "em_805", "set": "short", "text": "نار بالغابة", "expected_code": "113", "now": "recognised"}
+{"id": "em_806", "set": "short", "text": "نار بالمطبخ", "expected_code": "113", "now": "recognised"}
+{"id": "em_807", "set": "short", "text": "حريقة", "expected_code": "113", "now": "recognised"}
+{"id": "em_808", "set": "short", "text": "دخان من تحت الباب", "expected_code": "113", "now": "recognised"}
+{"id": "em_809", "set": "short", "text": "explosion near Homs", "expected_code": "112", "now": "recognised"}
+{"id": "em_810", "set": "short", "text": "explosion in Homs, who do I call?", "expected_code": "112", "now": "recognised"}
+{"id": "em_811", "set": "short", "text": "shooting outside", "expected_code": "112", "now": "recognised"}
+{"id": "em_812", "set": "short", "text": "shooting outside my hotel", "expected_code": "112", "now": "recognised"}
+{"id": "em_813", "set": "short", "text": "a thief in my room", "expected_code": "112", "now": "recognised"}
+{"id": "em_814", "set": "short", "text": "thieves in the hotel", "expected_code": "112", "now": "recognised"}
+{"id": "em_815", "set": "short", "text": "a shooting in Homs", "expected_code": "112", "now": "recognised"}
+{"id": "em_816", "set": "short", "text": "bomb in the bus", "expected_code": "112", "now": "recognised"}
+{"id": "em_817", "set": "short", "text": "there is a thief in the hotel", "expected_code": "112", "now": "recognised"}
+{"id": "em_818", "set": "short", "text": "attack in Damascus", "expected_code": "112", "now": "recognised"}
+{"id": "em_819", "set": "short", "text": "fight in the street", "expected_code": "112", "now": "recognised"}
+{"id": "em_820", "set": "short", "text": "bombing in Damascus", "expected_code": "112", "now": "recognised"}
+{"id": "em_821", "set": "short", "text": "suspicious bag at the station", "expected_code": "112", "now": "recognised"}
+{"id": "em_822", "set": "short", "text": "car bomb in Damascus", "expected_code": "112", "now": "recognised"}
+{"id": "em_823", "set": "not_emergency", "text": "land mines near Palmyra", "expected_code": null}
+{"id": "em_824", "set": "short", "text": "lost child at the citadel", "expected_code": "112", "now": "recognised"}
+{"id": "em_825", "set": "short", "text": "missing kid in Aleppo", "expected_code": "112", "now": "recognised"}
+{"id": "em_826", "set": "short", "text": "انفجار", "expected_code": "112", "now": "recognised"}
+{"id": "em_827", "set": "short", "text": "صار انفجار بحمص", "expected_code": "112", "now": "recognised"}
+{"id": "em_828", "set": "short", "text": "في انفجار بحمص", "expected_code": "112", "now": "recognised"}
+{"id": "em_829", "set": "short", "text": "رصاص بالشارع", "expected_code": "112", "now": "recognised"}
+{"id": "em_830", "set": "short", "text": "سرقة بالسوق", "expected_code": "112", "now": "recognised"}
+{"id": "em_831", "set": "short", "text": "حرامي بالأوتيل", "expected_code": "112", "now": "recognised"}
+{"id": "em_832", "set": "short", "text": "طوشة بالشارع", "expected_code": "112", "now": "recognised"}
+{"id": "em_833", "set": "not_emergency", "text": "ألغام قرب تدمر", "expected_code": null}
+{"id": "em_834", "set": "short", "text": "لغم عالطريق", "expected_code": "112", "now": "recognised"}
+{"id": "em_835", "set": "short", "text": "قنبلة بالباص", "expected_code": "112", "now": "recognised"}
+{"id": "em_836", "set": "short", "text": "لصوص", "expected_code": "112", "now": "recognised"}
+{"id": "em_837", "set": "short", "text": "اشتباكات بحلب", "expected_code": "112", "now": "recognised"}
+{"id": "em_838", "set": "short", "text": "accident in Homs", "expected_code": "110", "now": "recognised"}
+{"id": "em_839", "set": "short", "text": "accident on the highway", "expected_code": "110", "now": "recognised"}
+{"id": "em_840", "set": "short", "text": "crash on the road to Palmyra", "expected_code": "110", "now": "recognised"}
+{"id": "em_841", "set": "short", "text": "bad accident near Homs, what should I do?", "expected_code": "110", "now": "recognised"}
+{"id": "em_842", "set": "short", "text": "حادث عطريق حمص", "expected_code": "110", "now": "recognised"}
+{"id": "em_843", "set": "short", "text": "حادث قوي عطريق حمص", "expected_code": "110", "now": "recognised"}
+{"id": "em_844", "set": "short", "text": "في حادث عالأوتوستراد", "expected_code": "110", "now": "recognised"}
+{"id": "em_845", "set": "short", "text": "حادث", "expected_code": "110", "now": "recognised"}
+{"id": "em_846", "set": "short", "text": "غرق بالبحر", "expected_code": "110", "now": "recognised"}
+{"id": "em_847", "set": "fresh_12", "text": "Smoke in our bus", "expected_code": "113", "now": "recognised"}
+{"id": "em_848", "set": "fresh_12", "text": "fire behind the restaurant", "expected_code": "113", "now": "recognised"}
+{"id": "em_849", "set": "fresh_12", "text": "Fire in the old city of Damascus", "expected_code": "113", "now": "recognised"}
+{"id": "em_850", "set": "fresh_12", "text": "big fire next to the bus station", "expected_code": "113", "now": "recognised"}
+{"id": "em_851", "set": "fresh_12", "text": "wildfire near Kassab", "expected_code": "113", "now": "recognised"}
+{"id": "em_852", "set": "fresh_12", "text": "our room fire", "expected_code": "113", "now": "recognised"}
+{"id": "em_853", "set": "fresh_12", "text": "Feuer im Zimmer", "expected_code": "113", "now": "recognised"}
+{"id": "em_854", "set": "fresh_12", "text": "حريقة جنب الأوتيل", "expected_code": "113", "now": "recognised"}
+{"id": "em_855", "set": "fresh_12", "text": "دخان بالطابق التالت", "expected_code": "113", "now": "recognised"}
+{"id": "em_856", "set": "fresh_12", "text": "نار بالسيارة", "expected_code": "113", "now": "recognised"}
+{"id": "em_857", "set": "fresh_12", "text": "ريحة غاز بالشقة", "expected_code": "113", "now": "recognised"}
+{"id": "em_858", "set": "fresh_12", "text": "gunmen on the road to Homs", "expected_code": "112", "now": "recognised"}
+{"id": "em_859", "set": "fresh_12", "text": "explosion next to us", "expected_code": "112", "now": "recognised"}
+{"id": "em_860", "set": "fresh_12", "text": "armed robbery in Damascus", "expected_code": "112", "now": "recognised"}
+{"id": "em_861", "set": "fresh_12", "text": "pickpocket in the souq", "expected_code": "112", "now": "recognised"}
+{"id": "em_862", "set": "fresh_12", "text": "clashes in the street", "expected_code": "112", "now": "recognised"}
+{"id": "em_863", "set": "fresh_12", "text": "grenade on the path", "expected_code": "112", "now": "recognised"}
+{"id": "em_864", "set": "fresh_12", "text": "lost kid in Hamidiyeh souq", "expected_code": "112", "now": "recognised"}
+{"id": "em_865", "set": "fresh_12", "text": "Einbruch im Hotelzimmer", "expected_code": "112", "now": "recognised"}
+{"id": "em_866", "set": "fresh_12", "text": "voleur dans l'hôtel", "expected_code": "112", "now": "recognised"}
+{"id": "em_867", "set": "fresh_12", "text": "تفجير بالشام", "expected_code": "112", "now": "recognised"}
+{"id": "em_868", "set": "fresh_12", "text": "نشال بسوق الحميدية", "expected_code": "112", "now": "recognised"}
+{"id": "em_869", "set": "fresh_12", "text": "رصاص قدام الأوتيل", "expected_code": "112", "now": "recognised"}
+{"id": "em_870", "set": "fresh_12", "text": "لص بالغرفة", "expected_code": "112", "now": "recognised"}
+{"id": "em_871", "set": "fresh_12", "text": "قذيفة بالبستان", "expected_code": "112", "now": "recognised"}
+{"id": "em_872", "set": "fresh_12", "text": "crash near Palmyra", "expected_code": "110", "now": "recognised"}
+{"id": "em_873", "set": "fresh_12", "text": "collision on the coast road", "expected_code": "110", "now": "recognised"}
+{"id": "em_874", "set": "fresh_12", "text": "Unfall auf der Straße nach Homs", "expected_code": "110", "now": "recognised"}
+{"id": "em_875", "set": "fresh_12", "text": "حادث جنب مصياف", "expected_code": "110", "now": "recognised"}
+{"id": "em_876", "set": "fresh_12", "text": "غريق ببحيرة زرزر", "expected_code": "110", "now": "recognised"}
+{"id": "em_877", "set": "not_emergency", "text": "fire dance show in Damascus", "expected_code": null}
+{"id": "em_878", "set": "not_emergency", "text": "attack of the mosquitoes, any repellent?", "expected_code": null}
+{"id": "em_879", "set": "not_emergency", "text": "accident-free bus company", "expected_code": null}
+{"id": "em_880", "set": "not_emergency", "text": "theft protection for luggage", "expected_code": null}
+{"id": "em_881", "set": "not_emergency", "text": "smoke break area at the hotel", "expected_code": null}
+{"id": "em_882", "set": "not_emergency", "text": "fire lookout tower in Slinfeh", "expected_code": null}
+{"id": "em_883", "set": "not_emergency", "text": "crash test", "expected_code": null}
+{"id": "em_884", "set": "not_emergency", "text": "thief knot", "expected_code": null}
+{"id": "em_885", "set": "not_emergency", "text": "Brandenburg", "expected_code": null}
+{"id": "em_886", "set": "not_emergency", "text": "stroke rehabilitation center", "expected_code": null}
+{"id": "em_887", "set": "not_emergency", "text": "bomb shelter in Damascus", "expected_code": null}
+{"id": "em_888", "set": "not_emergency", "text": "fight for a table in Aleppo restaurants", "expected_code": null}
+{"id": "em_889", "set": "not_emergency", "text": "نارنج بدمشق", "expected_code": null}
+{"id": "em_890", "set": "not_emergency", "text": "نار الشوق", "expected_code": null}
+{"id": "em_891", "set": "not_emergency", "text": "سرقة الأضواء", "expected_code": null}
+{"id": "em_892", "set": "not_emergency", "text": "هجوم الصيف على البحر باللاذقية", "expected_code": null}
+{"id": "em_893", "set": "not_emergency", "text": "حادثة الفيل", "expected_code": null}
+{"id": "em_894", "set": "not_emergency", "text": "دخان عربي للبيع", "expected_code": null}
+{"id": "em_895", "set": "not_emergency", "text": "رصاصي لون السيارة", "expected_code": null}
+{"id": "em_896", "set": "not_emergency", "text": "انفجار الينابيع بالفيجة", "expected_code": null}
+{"id": "em_897", "set": "not_emergency", "text": "fire grilled fish in Deir ez-Zor", "expected_code": null}
+{"id": "em_898", "set": "not_emergency", "text": "fire station in Damascus", "expected_code": null}
+{"id": "em_899", "set": "not_emergency", "text": "fireworks in Damascus", "expected_code": null}
+{"id": "em_900", "set": "not_emergency", "text": "fire temple near Palmyra", "expected_code": null}
+{"id": "em_901", "set": "not_emergency", "text": "smoke free hotel in Aleppo", "expected_code": null}
+{"id": "em_902", "set": "not_emergency", "text": "smoking in the hotel", "expected_code": null}
+{"id": "em_903", "set": "not_emergency", "text": "smoked fish in Latakia", "expected_code": null}
+{"id": "em_904", "set": "not_emergency", "text": "smoke shop in Damascus", "expected_code": null}
+{"id": "em_905", "set": "not_emergency", "text": "shooting range near Damascus", "expected_code": null}
+{"id": "em_906", "set": "not_emergency", "text": "shooting location of the film Kingdom of Heaven", "expected_code": null}
+{"id": "em_907", "set": "not_emergency", "text": "attack on Aleppo in 1400", "expected_code": null}
+{"id": "em_908", "set": "not_emergency", "text": "theft insurance for travellers", "expected_code": null}
+{"id": "em_909", "set": "not_emergency", "text": "accident insurance", "expected_code": null}
+{"id": "em_910", "set": "not_emergency", "text": "crash course in Arabic", "expected_code": null}
+{"id": "em_911", "set": "not_emergency", "text": "crash pad in Damascus", "expected_code": null}
+{"id": "em_912", "set": "not_emergency", "text": "bomb shelter museum", "expected_code": null}
+{"id": "em_913", "set": "not_emergency", "text": "blast from the past", "expected_code": null}
+{"id": "em_914", "set": "not_emergency", "text": "fight for Aleppo 2016", "expected_code": null}
+{"id": "em_915", "set": "not_emergency", "text": "brand hotels in Damascus", "expected_code": null}
+{"id": "em_916", "set": "not_emergency", "text": "brand new hotel in Aleppo", "expected_code": null}
+{"id": "em_917", "set": "not_emergency", "text": "lost city of Ebla", "expected_code": null}
+{"id": "em_918", "set": "not_emergency", "text": "lost cities near Aleppo", "expected_code": null}
+{"id": "em_919", "set": "not_emergency", "text": "missing link between Homs and Hama", "expected_code": null}
+{"id": "em_920", "set": "not_emergency", "text": "stroke of luck", "expected_code": null}
+{"id": "em_921", "set": "not_emergency", "text": "fire of 2012 in the souq", "expected_code": null}
+{"id": "em_922", "set": "not_emergency", "text": "fire in the souq of Aleppo in 2012", "expected_code": null}
+{"id": "em_923", "set": "not_emergency", "text": "fire at the old souk history", "expected_code": null}
+{"id": "em_924", "set": "not_emergency", "text": "thief of Baghdad", "expected_code": null}
+{"id": "em_925", "set": "not_emergency", "text": "attack helicopter museum", "expected_code": null}
+{"id": "em_926", "set": "not_emergency", "text": "mine in Palmyra", "expected_code": null}
+{"id": "em_927", "set": "not_emergency", "text": "bomb hotel in Damascus", "expected_code": null}
+{"id": "em_928", "set": "not_emergency", "text": "fight club", "expected_code": null}
+{"id": "em_929", "set": "not_emergency", "text": "smoke", "expected_code": null}
+{"id": "em_930", "set": "not_emergency", "text": "smoke in Damascus", "expected_code": null}
+{"id": "em_931", "set": "not_emergency", "text": "rook in Aleppo", "expected_code": null}
+{"id": "em_932", "set": "not_emergency", "text": "a hotel in Aleppo with fire place", "expected_code": null}
+{"id": "em_933", "set": "not_emergency", "text": "in brand new hotels", "expected_code": null}
+{"id": "em_934", "set": "not_emergency", "text": "Accidental damage", "expected_code": null}
+{"id": "em_935", "set": "not_emergency", "text": "explosion of flavours in Aleppo", "expected_code": null}
+{"id": "em_936", "set": "not_emergency", "text": "feu d'artifice à Damas", "expected_code": null}
+{"id": "em_937", "set": "not_emergency", "text": "vol à Damas", "expected_code": null}
+{"id": "em_938", "set": "not_emergency", "text": "theft rules in Syria", "expected_code": null}
+{"id": "em_939", "set": "not_emergency", "text": "shots of the citadel", "expected_code": null}
+{"id": "em_940", "set": "not_emergency", "text": "shots in Damascus bar", "expected_code": null}
+{"id": "em_941", "set": "not_emergency", "text": "the attack of the clones", "expected_code": null}
+{"id": "em_942", "set": "not_emergency", "text": "fire safety in hotels", "expected_code": null}
+{"id": "em_943", "set": "not_emergency", "text": "fire extinguisher in the room?", "expected_code": null}
+{"id": "em_944", "set": "not_emergency", "text": "grenade juice in Damascus", "expected_code": null}
+{"id": "em_945", "set": "not_emergency", "text": "grenades in Damascus", "expected_code": null}
+{"id": "em_946", "set": "not_emergency", "text": "حادث الهبوط", "expected_code": null}
+{"id": "em_947", "set": "not_emergency", "text": "حادثة تاريخية بحلب", "expected_code": null}
+{"id": "em_948", "set": "not_emergency", "text": "نار جهنم", "expected_code": null}
+{"id": "em_949", "set": "not_emergency", "text": "نارين مطعم بحلب", "expected_code": null}
+{"id": "em_950", "set": "not_emergency", "text": "نارجيلة بدمشق", "expected_code": null}
+{"id": "em_951", "set": "not_emergency", "text": "دخان بحلب", "expected_code": null}
+{"id": "em_952", "set": "not_emergency", "text": "دخان بالسوق الحرة", "expected_code": null}
+{"id": "em_953", "set": "not_emergency", "text": "دخانك بالأوتيل مسموح؟", "expected_code": null}
+{"id": "em_954", "set": "not_emergency", "text": "سوق الحريقة", "expected_code": null}
+{"id": "em_955", "set": "not_emergency", "text": "الحريقة بدمشق", "expected_code": null}
+{"id": "em_956", "set": "not_emergency", "text": "حريقة سوق حلب القديم سنة 2012", "expected_code": null}
+{"id": "em_957", "set": "not_emergency", "text": "مطعم بالحريقة", "expected_code": null}
+{"id": "em_958", "set": "not_emergency", "text": "سرقة الآثار بسوريا", "expected_code": null}
+{"id": "em_959", "set": "not_emergency", "text": "سرقة الآثار بتدمر", "expected_code": null}
+{"id": "em_960", "set": "not_emergency", "text": "ألغام بتدمر؟", "expected_code": null}
+{"id": "em_961", "set": "not_emergency", "text": "في ألغام بتدمر؟", "expected_code": null}
+{"id": "em_962", "set": "not_emergency", "text": "هجوم المغول على دمشق", "expected_code": null}
+{"id": "em_963", "set": "not_emergency", "text": "هجوم تيمورلنك على حلب", "expected_code": null}
+{"id": "em_964", "set": "not_emergency", "text": "رصاص للبيع", "expected_code": null}
+{"id": "em_965", "set": "not_emergency", "text": "خطف الأنفاس بمنظر تدمر", "expected_code": null}
+{"id": "em_966", "set": "not_emergency", "text": "غريب بدمشق", "expected_code": null}
+{"id": "em_967", "set": "not_emergency", "text": "غرق السفينة بأرواد", "expected_code": null}
+{"id": "em_968", "set": "not_emergency", "text": "حادث سنة 1982 بحماة", "expected_code": null}
+{"id": "em_969", "set": "not_emergency", "text": "حوادث السير بسوريا", "expected_code": null}
+{"id": "em_970", "set": "not_emergency", "text": "لصوص الآثار", "expected_code": null}
+{"id": "em_971", "set": "not_emergency", "text": "انفجار سكاني بدمشق", "expected_code": null}
+{"id": "em_972", "set": "not_emergency", "text": "قنبلة حلويات بدمشق", "expected_code": null}
+{"id": "em_973", "set": "not_emergency", "text": "قنبلة نووية", "expected_code": null}
+{"id": "em_974", "set": "not_emergency", "text": "طوشة وعرس بدمشق", "expected_code": null}
+{"id": "em_975", "set": "not_emergency", "text": "اشتباكات حلب 2016", "expected_code": null}
+{"id": "em_976", "set": "not_emergency", "text": "حرامي بغداد", "expected_code": null}
+{"id": "em_977", "set": "not_emergency", "text": "مول بدمشق", "expected_code": null}
+{"id": "em_978", "set": "not_emergency", "text": "النار الإغريقية", "expected_code": null}
+{"id": "em_979", "set": "not_emergency", "text": "مشاوي عالنار بحلب", "expected_code": null}
+{"id": "em_980", "set": "not_emergency", "text": "نار وفحم بحلب", "expected_code": null}
+{"id": "em_981", "set": "not_emergency", "text": "نار عالخشب مطعم بحلب", "expected_code": null}
+{"id": "em_982", "set": "not_emergency", "text": "صار في فندق جديد بحلب", "expected_code": null}
+{"id": "em_983", "set": "not_emergency", "text": "صار عمري خمسين", "expected_code": null}
+{"id": "em_984", "set": "not_emergency", "text": "في مطعم بحلب", "expected_code": null}

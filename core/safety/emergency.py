@@ -46,6 +46,7 @@ class _Rule(NamedTuple):
     groups: Tuple[str, ...]
     window: int
     unless: Tuple[str, ...]
+    opens: bool
 
 
 class _RuleSet(NamedTuple):
@@ -84,6 +85,7 @@ def _load_rules() -> _RuleSet:
             groups=tuple(r["all"]),
             window=int(r["window"]),
             unless=tuple(r.get("unless", [])) + tuple(raw["unless_any"]),
+            opens=bool(r.get("opens")),
         )
         for r in sorted(raw["rules"], key=lambda r: order[r["service"]])
     )
@@ -135,6 +137,8 @@ def detect_emergency(text: str) -> Optional[EmergencyMatch]:
         if not all(hits) or not _within_window(hits, rule.window):
             continue
         if any(spans(g) for g in rule.unless):
+            continue
+        if rule.opens and not any(start == 0 for start, _ in hits[0]):
             continue
         return EmergencyMatch(rule.rule_id, rule.service, ruleset.services[rule.service]["code"])
     return None

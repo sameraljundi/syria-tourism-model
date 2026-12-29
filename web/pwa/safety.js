@@ -66,6 +66,7 @@ export class SafetyRules {
       const hits = rule.all.map(spans);
       if (hits.some((h) => !h.length) || !withinWindow(hits, rule.window)) continue;
       if (rule.unless.some((group) => spans(group).length)) continue;
+      if (rule.opens && !hits[0].some(([start]) => start === 0)) continue;
       return { ruleId: rule.id, service: rule.service, code: this.services[rule.service].code };
     }
     return null;
