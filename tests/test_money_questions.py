@@ -21,6 +21,7 @@ from core.governorates import GOVERNORATE_NAMES
 from core.nlu import analyze_message
 from core.nlu.money_questions import MoneyTopic
 from core.nlu.safety_questions import SafetyTopic
+from core.nlu.visiting_rules import FactTopic
 from core.retrieval import sqlite_retriever
 from core.safety import advisories_for
 from search_geo.query_engine import DEFAULT_DB_PATH
@@ -103,7 +104,7 @@ def test_every_topic_has_a_fact_in_the_pack() -> None:
     with closing(sqlite3.connect(DEFAULT_DB_PATH)) as conn:
         in_pack = {(t, g): (ar, en) for t, g, ar, en in conn.execute("SELECT topic, governorate_id, text_ar, text_en FROM traveler_facts;")}
     assert in_pack == {(f["topic"], f.get("governorate_id", "nationwide")): (f["text_ar"], f["text_en"]) for f in FACTS}
-    assert {topic for topic, governorate in in_pack if governorate == "nationwide"} == {*get_args(MoneyTopic), *get_args(SafetyTopic)}
+    assert {topic for topic, governorate in in_pack if governorate == "nationwide"} == {*get_args(MoneyTopic), *get_args(SafetyTopic), *get_args(FactTopic)}
     assert {governorate for topic, governorate in in_pack if topic == "area_situation"} == set(GOVERNORATE_NAMES)
 
 

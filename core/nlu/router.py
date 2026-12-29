@@ -54,7 +54,7 @@ from core.nlu.going_there import asks_whether_to_go
 from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
 from core.nlu.stay_questions import asks_for_a_bed, is_about_a_hotel
 from core.nlu.stay_wishes import begins_with_a_wish, find_wishes, without_wishes
-from core.nlu.visiting_rules import asks_for_unknown_rules, asks_may_i, places_to_visit, visit_topics
+from core.nlu.visiting_rules import HOLDS_EVERYWHERE, asks_for_unknown_rules, asks_may_i, places_to_visit, visit_topics
 from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, strip_proclitic_token
 
 _TOKEN_RE = re.compile(r"[^\w\u0621-\u064A\u0660-\u0669\u0671-\u06D3]+", flags=re.UNICODE)
@@ -127,6 +127,10 @@ _WEAK_NAMES = {"حلبي", "حلبية", "حلبيه", "humus"} & set(TOKEN_GOVE
 # Inside a city: "بتنصحني روح عالميدان؟" is about an evening out, not about a trip
 _PARTS_OF_A_CITY = {p + w for w in ("ميدان", "حميدية", "قاسيون") for p in ("", "ال", "عال", "بال", "لل", "ع", "ب", "ل")}
 _SIGHTS_OR_NOTHING = frozenset({"heritage_places", "religious_heritage", "cultural_music_events", "general_syria"})
+# "بقدر اكل بالشارع برمضان؟" asks for no restaurant, and "what should I wear in a restaurant?" neither
+_BEHIND_A_RULE_OF_THE_COUNTRY = _SIGHTS_OR_NOTHING | {
+    "dining_discovery", "specialty_coffee", "evening_culture", "stays", "intercity_transit", "city_commute", "outdoor_activity",
+}
 _WHOLE_GOVERNORATES = GOVERNORATE_NICKNAMES | {_words_only(ar).removeprefix("ال") for ar, _ in GOVERNORATE_NAMES.values()}
 # "فلافل وحمص بدمشق" are two dishes, "كباب بحلب وحمص" is about two cities
 _DISH_AND_HUMMUS_RE = re.compile(r"(?<!\S)(?:فلافل|فول|فتة|مسبحة|متبل|غنوج|تبولة|فتوش|خبز|شاورما|كباب|لحمة|مخلل|سلطة|بطاطا) وحمص(?!\S)")
@@ -540,7 +544,8 @@ def parse_query_frame(turn: NormalizedTurn) -> QueryFrame:
 
     # "شو البس بالجامع الأموي؟" asks for the rules there, not for its history
     about_a_visit = [] if tells_what_happened(turn.clean_text) and not asks_may_i(all_words) else visit_topics(all_words)
-    if about_a_visit and max(intents, key=lambda i: i[1])[0] in _SIGHTS_OR_NOTHING:
+    may_be_about_rules = _SIGHTS_OR_NOTHING if HOLDS_EVERYWHERE.isdisjoint(about_a_visit) else _BEHIND_A_RULE_OF_THE_COUNTRY
+    if about_a_visit and max(intents, key=lambda i: i[1])[0] in may_be_about_rules:
         intents.append(("visiting_rules", 0.934, f"visit_topics={about_a_visit}"))
 
     intents.sort(key=lambda x: -x[1])

@@ -1769,3 +1769,46 @@ place_histories:
     text_en: Military positions surround it. Do not go there.
     source_urls:
     - https://comesyria.com/en/places/quneitra-ruined-city
+- id: ain_dara_temple
+  name_ar: معبد عين دارة
+  name_en: Temple of Ain Dara
+  governorate: Aleppo
+  records:
+  - places/sz_mishwar_200
+  - places/pleiades_658369_ain_dara
+  checked_at: '2026-12-29'
+  expires_at: '2027-03-29'
+  events:
+  - date: '1955'
+    text_ar: عُثر فيه على أسد بازلتي ضخم، وقاد ذلك إلى اكتشاف المعبد.
+    text_en: A giant basalt lion was found there, which led to the discovery of the temple.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Ain_Dara_(archaeological_site)
+  - date: 2018-01
+    condition: damaged
+    text_ar: دمّرت غارات جوية جزءاً كبيراً من المعبد، منه واجهته.
+    text_en: Air strikes destroyed a large part of the temple, including its front.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Ain_Dara_(archaeological_site)
+  - date: '2019'
+    condition: damaged
+    text_ar: سُرق الأسد البازلتي.
+    text_en: The basalt lion was stolen.
+    source_urls:
+    - https://en.wikipedia.org/wiki/Ain_Dara_(archaeological_site)
+    - https://www.rudaw.net/english/categories/syria/1078616
+  - date: 2022-01
+    condition: damaged
+    text_ar: أظهرت صور الأقمار الصناعية أن الجرافات جرفت كل التل تقريباً حول المعبد.
+    text_en: Satellite pictures show that nearly the whole mound around the temple had been dug away by bulldozers.
+    source_urls:
+    - https://phys.org/news/2026-07-syria-ancient-sites-widespread-looting.html
+    - https://www.rudaw.net/english/categories/syria/1078616
+  - date: 2026-07
+    condition: damaged
+    access: unknown
+    text_ar: دُمّر جزء كبير من المعبد عام 2018. نظّف متطوّعون الموقع من الأعشاب والأنقاض لحماية حجارته. لم أجد مصدراً يقول إن كانت زيارته ممكنة، فاسأل قبل أن تذهب.
+    text_en: A large part of the temple was destroyed in 2018. Volunteers cleared plants and debris to protect the stones. I found no source that says whether visitors can go in, so ask before you go.
+    source_urls:
+    - https://sana.sy/en/culture-and-arts/2330146/
+    - https://en.wikipedia.org/wiki/Ain_Dara_(archaeological_site)
