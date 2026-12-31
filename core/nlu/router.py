@@ -52,6 +52,7 @@ from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, names_no_place
 from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
 from core.nlu.regions import find_regions, governorates_of
+from core.nlu.shopping import what_to_buy
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
 from core.nlu.going_there import asks_whether_to_go
 from core.nlu.safety_questions import asks_for_news, safety_topics, says_safe, topics_for_a_traveler
@@ -617,6 +618,8 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
         elif asks_what_to_see_in_syria(all_words, subject_tokens) and not persona_deltas.get("family_kids"):
             hard_constraints["sights_of_syria"] = "where_to_go"
             hard_constraints["names_no_place"] = names_no_place(all_words)
+    if primary_intent in ("general_syria", "heritage_places", "dining_discovery") and (goods := what_to_buy(all_words, subject_tokens)) is not None:
+        hard_constraints["goods"] = goods
     if primary_intent == "dining_discovery" and what_to_eat:
         hard_constraints["asks_what_to_eat"] = True
     if primary_intent == "is_it_safe":

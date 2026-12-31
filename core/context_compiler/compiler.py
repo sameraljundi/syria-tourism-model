@@ -27,6 +27,7 @@ from core.retrieval.lexicon import BRACKETS_RE
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.kinds_of_sights import KINDS
+from core.nlu.shopping import GOODS
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
 from core.safety import (
@@ -596,7 +597,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         return _render_sights_of_syria(pack, is_en)
 
     # CORRECT verdict: render verified records cleanly
-    lines = [_no_sight_of_this_kind(pack, is_en) or _without_the_unwanted(pack, is_en) or intro, *_record_lines(pack, is_en)]
+    markets = _markets_for_these_goods(pack, is_en)
+    lines = [_no_sight_of_this_kind(pack, is_en) or "\n".join(filter(None, [_without_the_unwanted(pack, is_en), markets])) or intro, *_record_lines(pack, is_en)]
     if asks_what_happened(pack.turn.normalized_ar) and shown[0].source_table in SIGHT_TABLES and not any(r.history for r in shown):
         lines.append(
             "ℹ️ I have no dated record yet of what happened at this place."
@@ -843,6 +845,20 @@ def _no_sight_of_this_kind(pack: EvidencePack, is_en: bool) -> str:
 
 def _straight_line(shown: List[RetrievedCandidate], is_en: bool) -> List[str]:
     return [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
+
+
+def _markets_for_these_goods(pack: EvidencePack, is_en: bool) -> str:
+    """Says that the records know the markets, not the shops or what is on sale today."""
+    asked = pack.query_frame.hard_constraints
+    if not asked.get("lists_markets"):
+        return ""
+    names = [GOODS[g].name_en if is_en else GOODS[g].name_ar for g in asked["goods"]]
+    if asked.get("no_market_for_these_goods"):
+        goods = " and ".join(names) if is_en else " و".join(names)
+        return f"I have no recorded market for {goods} here. These are the markets that I have:" if is_en else f"لا أملك هنا سوقاً مسجّلاً يُعرف ب{goods}. هذه الأسواق المسجّلة عندي:"
+    if is_en:
+        return f"Markets that my records know for {' and '.join(names)}. I have no verified shops or prices:" if names else "The markets in my records. I have no verified shops or prices:"
+    return f"أسواق تُعرف في سجلاتي ب{' و'.join(names)}. لا أملك محلات أو أسعاراً موثّقة:" if names else "هذه الأسواق المسجّلة عندي. لا أملك محلات أو أسعاراً موثّقة:"
 
 
 def _without_the_unwanted(pack: EvidencePack, is_en: bool) -> str:

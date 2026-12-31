@@ -29,7 +29,9 @@ from core.nlu.dishes import only_an_occasion, which_dishes
 from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
+from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
+from core.retrieval.markets import Market, markets_for
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.kinds_of_sights import KINDS, Kind, Sight, kinds_asked_about, one_asked_about, sights_of, without_kinds
 from core.retrieval.left_out import LeftOut, governorates_named_in, is_one_word, kind_or_governorate, place
@@ -1748,6 +1750,8 @@ def _retrieve_by_name_and_intent(
         elif match and match.is_exact and match.is_whole_question and frame.hard_constraints.pop("regions", None):
             frame.governorate_ids = []  # "كشك الساحل" is, and "Ancient Villages of Northern Syria" is one place
             del frame.hard_constraints["governorate_ids"]
+        if "goods" in frame.hard_constraints and (markets := _retrieve_markets(conn, turn, frame, match, limit=limit)) is not None:
+            return markets
         if (asked := _asks_for_a_kind_of_sight(turn, frame, match)) and (sights := _retrieve_sights_of_a_kind(conn, turn, frame, asked, match, limit=limit)) is not None:
             return sights
         if match and match.names_a_hotel and frame.primary_intent in _PLACES_NEAR_A_HOTEL:
@@ -1808,6 +1812,43 @@ def _retrieve_by_name_and_intent(
 _A_SHORT_TRIP_KM = 60.0
 _SYRIA_RE = re.compile(r"(?<!\w)[وب]{0,2}(?:سوري[اهة]|syria)(?!\w)")
 _SEVERAL_DAYS_RE = re.compile(r"(?<!\w)(?:(?:[2-9]|\d\d) ?-?(?:days?|weeks?|ايام|يوم|اسابيع)|(?:تلت|تلات|ثلاث|اربع|خمس|ست|سبع|عشر)\w* (?:ايام|تيام)|ب?يومين|ب?اسبوع(?:ين)?|(?:a|one|two) weeks?)(?!\w)")
+
+
+def _retrieve_markets(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], *, limit: int) -> Optional[List[RetrievedCandidate]]:
+    """Where to buy what the question asks for, or the markets of the governorate if none is known for it. None when that is not the answer."""
+    goods = frame.hard_constraints["goods"]
+    _apply_governorate_spellings(conn, turn, frame)
+    if match and match.is_exact and match.covered_words > 1 and (not frame.governorate_ids or set(match.governorates) & set(frame.governorate_ids)):
+        return None  # "سوق الحرير بحمص" is one market. "سوق العطارين باللاذقية" is not the one in Aleppo
+    frame.topic_recognised = True
+    if not frame.hard_constraints.get("governorate_ids") and _SYRIA_RE.search(turn.normalized_ar):
+        frame.governorate_ids = []
+    elif not frame.governorate_ids and not asks_for_a_price(turn.normalized_ar):
+        frame.needs_clarification, frame.missing_required_slots = True, ["city_or_governorate"]
+        return []
+    found = markets_for(conn, goods, frame.governorate_ids)
+    if not found and goods:
+        found = markets_for(conn, [], frame.governorate_ids)
+        frame.hard_constraints["no_market_for_these_goods"] = bool(found)
+    if not found:
+        return None
+    frame.entity_resolution_type, frame.hard_constraints["lists_markets"] = "LOCATION_OVERVIEW", True
+    return [_market_candidate(conn, market, frame) for market in found[:limit]]
+
+
+_WHERE_AR = {"Old City": "المدينة القديمة", "Branch of Tawil": "متفرّع من السوق الطويل", "North of Bazar / Hanano": "شمال البازار / هنانو"}
+
+
+def _market_candidate(conn: sqlite3.Connection, market: Market, frame: QueryFrame) -> RetrievedCandidate:
+    if market.table == "souqs_and_khans":
+        return _named_candidate(conn, market.table, market.slug, frame).model_copy(update={"named_in_question": False})
+    where = market.ranking.get("neighborhood")
+    where_ar = _WHERE_AR.get(where, where)
+    return RetrievedCandidate(
+        source_table=market.table, slug=market.slug, name_ar=market.ranking["name_ar"], name_en=market.ranking["name_en"], governorate_id=market.governorate_id, category="market_ranked",
+        summary_ar=f"{where_ar}. تحقّق محلياً قبل الذهاب." if where else "تحقّق محلياً قبل الذهاب.", summary_en=f"{where}. Check locally before you go." if where else "Check locally before you go.",
+        score=20.0, matched_subject_tokens=["market"],
+    )
 
 
 def _asks_for_a_kind_of_sight(turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> List[Tuple[Kind, str]]:
