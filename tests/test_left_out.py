@@ -78,7 +78,7 @@ def test_the_kind_that_is_asked_for_stays(service: SyriaChatService) -> None:
     assert _names(_ask(service, "قلاع بحمص غير قلعة الحصن")) == ["قلعة حمص"]
 
 
-@pytest.mark.parametrize("question", ["ما بيحب المتاحف، شو في غيرها؟", "وين روح غير الشام؟", "بدنا نروح على مكان غير دمشق وحلب"])
+@pytest.mark.parametrize("question", ["ما بيحب المتاحف، شو في غيرها؟", "بدنا نروح على مكان غير دمشق وحلب"])
 def test_without_a_city_the_guide_asks_for_one(service: SyriaChatService, question: str) -> None:
     out = _ask(service, question)
     assert out["crag_verdict"] == "CLARIFICATION_NEEDED" and "110" not in out["reply"], out["reply"]

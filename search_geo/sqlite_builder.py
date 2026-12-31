@@ -487,7 +487,7 @@ CURATED_PLACES: List[Dict[str, Any]] = [
         "lat": 36.1993,
         "lon": 37.1627,
         "summary_ar": "أُدرجت مدينة حلب القديمة رسميًا على قائمة التراث العالمي لليونسكو عام 1986، وتتمحور حول قلعة حلب وأسواقها المسقوفة التاريخية وخاناتها وجامعها الكبير وحي الجديدة، وتشهد مشاريع ترميم تدريجية بعد أضرار النزاع وزلزال 2023.",
-        "summary_en": "Officially inscribed on the UNESCO World Heritage List in 1986, centered on the Citadel of Aleppo, covered souqs, historic khans, Great Mosque, and Al-Jdayde quarter.",
+        "summary_en": "Officially inscribed on the UNESCO World Heritage List in 1986, centered on the Citadel of Aleppo, covered souqs, historic khans, Great Mosque, and Al-Jdayde quarter, with gradual restoration after damage from the conflict and the 2023 earthquake.",
         "access_notes_ar": "قلب المدينة التاريخي مناسب للمشي بين محيط القلعة والأسواق المرممة.",
     },
     {

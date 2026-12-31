@@ -592,6 +592,9 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     if intent == "visiting_rules":
         return _render_visiting_rules(pack, is_en)
 
+    if "sights_of_syria" in pack.query_frame.hard_constraints:
+        return _render_sights_of_syria(pack, is_en)
+
     # CORRECT verdict: render verified records cleanly
     lines = [_no_sight_of_this_kind(pack, is_en) or _without_the_unwanted(pack, is_en) or intro, *_record_lines(pack, is_en)]
     if asks_what_happened(pack.turn.normalized_ar) and shown[0].source_table in SIGHT_TABLES and not any(r.history for r in shown):
@@ -870,11 +873,32 @@ def _how_far_outside(rec: RetrievedCandidate, is_en: bool) -> str:
     return rec.extra.get("outside_en" if is_en else "outside_ar", "")
 
 
-def _record_lines(pack: EvidencePack, is_en: bool) -> List[str]:
+def _render_sights_of_syria(pack: EvidencePack, is_en: bool) -> str:
+    """The world heritage sites, which are not a ranking of ours, and how to ask for more."""
+    asks_for_the_list = pack.query_frame.hard_constraints["sights_of_syria"] == "world_heritage"
+    if left_out := _without_the_unwanted(pack, is_en):
+        head = left_out
+    elif is_en:
+        head = "Syria has six UNESCO World Heritage sites. Crac des Chevaliers and Qal'at Salah El-Din count as one:"
+        head = head if asks_for_the_list else f"I do not rank the sights of the whole country. A place to start: {head}"
+    else:
+        head = "في سوريا ستة مواقع على قائمة التراث العالمي لليونسكو، وقلعة الحصن وقلعة صلاح الدين تُحسبان موقعاً واحداً:"
+        head = head if asks_for_the_list else f"لا أرتّب معالم سوريا كلها، وهذه بداية مناسبة. {head}"
+    if asks_for_the_list:
+        end = (
+            "In 2013 UNESCO put all of them on its List of World Heritage in Danger. Twelve more entries are on the Tentative List and are not inscribed, among them Ugarit, Apamea, Maaloula, Arwad and the norias of Hama." if is_en
+            else "وضعتها اليونسكو كلها عام 2013 على قائمة التراث العالمي المعرّض للخطر. وعلى القائمة المؤقتة 12 ملفاً آخر غير مسجّل، منها أوغاريت وأفاميا ومعلولا وأرواد ونواعير حماة."
+        )
+    else:
+        end = "Ask me about a governorate for more, such as “What is there in Tartus?”" if is_en else "اسألني عن أي محافظة لأعرض لك معالمها، مثل: «شو في بطرطوس؟»"
+    return "\n".join([head, *_record_lines(pack, is_en, limit=len(pack.verified_records)), end])
+
+
+def _record_lines(pack: EvidencePack, is_en: bool, *, limit: int = MAX_SHOWN_RECORDS) -> List[str]:
     """One line for each record shown: name, governorate, UNESCO status, what to know before going, description."""
     lines: List[str] = []
     beside_places = _advisories_beside_places(pack)
-    for rec in pack.verified_records[:MAX_SHOWN_RECORDS]:
+    for rec in pack.verified_records[:limit]:
         name = (rec.name_en or rec.name_ar) if is_en else rec.name_ar
         gov = rec.governorate_label if is_en else rec.governorate_label_ar
         summary = (rec.summary_en or rec.summary_ar) if is_en else rec.summary_ar
