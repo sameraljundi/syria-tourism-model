@@ -125,6 +125,9 @@ def evaluate_evidence(
     if intent == "visiting_rules":  # without a record when it is about photos of bridges, the travel warning answers that
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="recorded_visiting_rules")
 
+    if "service_not_on_record" in frame.hard_constraints:
+        return CRAGDecision(verdict="UNKNOWN_NAMED_ENTITY", reason="service_not_on_record")
+
     if "sights_of_syria" in frame.hard_constraints and candidates:
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="world_heritage_of_syria")
 

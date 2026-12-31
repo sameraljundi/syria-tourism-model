@@ -1726,6 +1726,17 @@ def _retrieve_by_name_and_intent(
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
         if (others := _retrieve_all_but_the_unwanted(conn, turn, frame, db_path=db_path, limit=limit)) is not None:
             return others
+        if "service_not_on_record" in frame.hard_constraints:
+            frame.topic_recognised = frame.hard_constraints["service_not_on_record"] != "pharmacy"  # somebody may be ill
+            return []
+        if frame.hard_constraints.get("asks_where_to_pray") and frame.governorate_ids:
+            governorates, prayer_houses = frame.governorate_ids, process_ingress("جوامع وكنائس")
+            _read_as(frame, parse_query_frame(prayer_houses))
+            frame.governorate_ids = frame.hard_constraints["governorate_ids"] = governorates
+            return _retrieve_by_name_and_intent(prayer_houses, frame, db_path=db_path, limit=limit)
+        if not {"asks_what_is_near", "asks_where_to_pray"}.isdisjoint(frame.hard_constraints) and not frame.governorate_ids and turn.lat is None:
+            frame.needs_clarification, frame.missing_required_slots, frame.topic_recognised = True, ["city_or_governorate"], True
+            return []
         if frame.hard_constraints.get("names_no_place") and frame.context_governorate:
             del frame.hard_constraints["sights_of_syria"], frame.hard_constraints["names_no_place"]
             frame.entity_resolution_type, frame.topic_recognised = "LOCATION_OVERVIEW", True

@@ -49,6 +49,7 @@ from core.nlu.lexicons import (
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
+from core.nlu.where_here import asks_what_is_near, asks_where_to_pray, service_not_on_record
 from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, names_no_place
 from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
 from core.nlu.regions import find_regions, governorates_of
@@ -427,6 +428,11 @@ def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
     return _contains_any_phrase(norm_text, FOREIGN_OUT_OF_SCOPE)
 
 
+_MAY_BE_WHAT_IS_NEAR = ("general_syria", "heritage_places", "religious_heritage", "evening_culture", "specialty_coffee", "outdoor_activity", "city_commute")
+# An emergency, an illness and a hotel "with a bathroom" are decided before
+_NOT_ABOUT_WHAT_IS_NEAR = ("medical_wellness", "official_contacts", "stays", "is_it_safe", "out_of_scope", "complaints_audit", "dining_discovery")
+
+
 def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) -> QueryFrame:
     """Convert a `NormalizedTurn` into a deterministic, typed `QueryFrame`."""
     norm = _words_only(turn.normalized_ar)
@@ -618,6 +624,13 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
         elif asks_what_to_see_in_syria(all_words, subject_tokens) and not persona_deltas.get("family_kids"):
             hard_constraints["sights_of_syria"] = "where_to_go"
             hard_constraints["names_no_place"] = names_no_place(all_words)
+    says_where = bool(govs or neighborhoods or regions)
+    if primary_intent not in _NOT_ABOUT_WHAT_IS_NEAR and (service := service_not_on_record(all_words, subject_tokens, says_where=says_where)):
+        hard_constraints["service_not_on_record"] = service
+    elif primary_intent in ("general_syria", "heritage_places", "religious_heritage") and asks_where_to_pray(all_words, subject_tokens):
+        hard_constraints["asks_where_to_pray"] = True
+    elif primary_intent in _MAY_BE_WHAT_IS_NEAR and not says_where and asks_what_is_near(all_words, subject_tokens):
+        hard_constraints["asks_what_is_near"] = True
     if primary_intent in ("general_syria", "heritage_places", "dining_discovery") and (goods := what_to_buy(all_words, subject_tokens)) is not None:
         hard_constraints["goods"] = goods
     if primary_intent == "dining_discovery" and what_to_eat:
