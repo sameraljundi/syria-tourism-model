@@ -28,6 +28,7 @@ from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.kinds_of_sights import KINDS
 from core.nlu.shopping import GOODS
+from core.nlu.where_here import SERVICES
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
 from core.safety import (
@@ -193,6 +194,7 @@ def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGD
         or frame.hard_constraints.get("food_allergy")
         or len(said) != 1
         or not (asks_something(turn.clean_text) or frame.unknown_kind)
+        or "service_not_on_record" in frame.hard_constraints
     ):
         return []
     return retrieve_top_places(said[0], question=turn.clean_text, db_path=db_path, limit=MAX_SHOWN_RECORDS)
@@ -573,6 +575,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     if verdict == "UNKNOWN_NAMED_ENTITY":
         if pack.top_places_instead:
             return _render_top_places_instead(pack, is_en)
+        if service := pack.query_frame.hard_constraints.get("service_not_on_record"):
+            return _render_no_such_service(service, is_en)
         if pack.query_frame.unknown_kind:
             return _no_sight_of_this_kind(pack, is_en)
         if pack.query_frame.in_other_language:
@@ -887,6 +891,15 @@ def _which_city(pack: EvidencePack, rec: RetrievedCandidate, is_en: bool) -> str
 
 def _how_far_outside(rec: RetrievedCandidate, is_en: bool) -> str:
     return rec.extra.get("outside_en" if is_en else "outside_ar", "")
+
+
+def _render_no_such_service(service: str, is_en: bool) -> str:
+    asked = SERVICES[service]
+    if is_en:
+        rest = "Try asking at the nearest restaurant, hotel or mosque. If you mean a historic bathhouse, write the name of the city, such as “hammams in Aleppo”." if service == "toilet" else "Ask at your hotel, or somebody nearby."
+        return f"I have no records of {asked.name_en}. {rest}"
+    rest = "جرّب أن تسأل في أقرب مطعم أو فندق أو جامع. وإن كنت تقصد حمّاماً تاريخياً، فاكتب اسم المدينة، مثل: «حمامات حلب»." if service == "toilet" else "اسأل في فندقك أو أحد المارّة."
+    return f"لا أملك سجلاً {asked.name_ar}. {rest}"
 
 
 def _render_sights_of_syria(pack: EvidencePack, is_en: bool) -> str:
