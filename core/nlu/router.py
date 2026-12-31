@@ -49,7 +49,7 @@ from core.nlu.lexicons import (
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
-from core.nlu.dishes import asks_for_dishes, whose_dishes
+from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
 from core.nlu.regions import find_regions, governorates_of
 from core.nlu.schemas import EntityResolutionType, FaithTradition, QueryFrame, QueryIntent
 from core.nlu.going_there import asks_whether_to_go
@@ -509,7 +509,8 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
     about_dishes = may_ask_for_dishes and not food_categories and not mentions_food_allergy(norm) and asks_for_dishes(all_words)
     if about_dishes:
         govs = govs or whose_dishes(all_words)
-    if food_categories or about_dishes or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
+    what_to_eat = not food_categories and not about_dishes and not mentions_food_allergy(norm) and asks_what_to_eat(all_words, subject_tokens)
+    if food_categories or about_dishes or what_to_eat or _contains_any_phrase(norm, DINING_TERMS) or EATING_RE.search(norm):
         intents.append(("dining_discovery", 0.90, f"dining_or_food_categories={food_categories}"))
 
     if not intents:
@@ -609,6 +610,8 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
         hard_constraints["food_allergy"] = True
     if primary_intent == "dining_discovery" and about_dishes:
         hard_constraints["asks_for_dishes"] = True
+    if primary_intent == "dining_discovery" and what_to_eat:
+        hard_constraints["asks_what_to_eat"] = True
     if primary_intent == "is_it_safe":
         # "هل دمشق والمنطقة الشرقية آمنين؟" is about all of them
         govs = list(dict.fromkeys([*govs, *governorates_of(regions)]))

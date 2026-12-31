@@ -946,11 +946,29 @@ def _retrieve_known_dishes(conn: sqlite3.Connection, frame: QueryFrame, *, limit
     if frame.neighborhoods:
         return []
     wanted = which_dishes(frame.subject_tokens)
+    return _one_of_each_in_turn([_dishes_of(conn, governorate, wanted) for governorate in frame.governorate_ids or [""]])[:limit]
+
+
+def _one_of_each_in_turn(lists: List[List[RetrievedCandidate]]) -> List[RetrievedCandidate]:
     in_turn: Dict[str, RetrievedCandidate] = {}
-    for row in zip_longest(*(_dishes_of(conn, governorate, wanted) for governorate in frame.governorate_ids or [""])):
+    for row in zip_longest(*lists):
         for dish in filter(None, row):
             in_turn.setdefault(dish.slug, dish)
-    return list(in_turn.values())[:limit]
+    return list(in_turn.values())
+
+
+def retrieve_local_dishes(governorate_ids: List[str], *, db_path: Path | str = DEFAULT_DB_PATH, limit: int) -> List[RetrievedCandidate]:
+    """Dishes that the records give to these governorates by name, not only to their part of the country."""
+    with SyriaOfflineSearchDB(Path(db_path)) as db:
+        conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        own = [[d for d in _dishes_of(conn, g, []) if d.governorate_id == g] for g in governorate_ids]
+    return _one_of_each_in_turn([sorted(dishes, key=_is_no_meal) for dishes in own])[:limit]
+
+
+def _is_no_meal(dish: RetrievedCandidate) -> bool:
+    if dish.source_table == "dishes":
+        return dish.category not in _MEALS_FIRST
+    return "cuisine" not in dish.name_en.lower() and bool(re.search(r"\b(?:sweets?|desserts?|ice cream)\b", f"{dish.name_en} {dish.summary_en}", re.IGNORECASE))
 
 
 def _dishes_of(conn: sqlite3.Connection, asked: str, wanted: List[str]) -> List[RetrievedCandidate]:
