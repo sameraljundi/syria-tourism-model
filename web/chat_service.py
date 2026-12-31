@@ -386,6 +386,7 @@ class SyriaChatService:
         choices = pack.same_name_choices
         # After an answer about several places with one name, the conversation is not yet about one of them
         undecided = bool(choices) and len(pack.shown_governorates) > 1 or not {"regions", "sights_of_syria"}.isdisjoint(frame.hard_constraints)
+        undecided = undecided or "lists_markets" in frame.hard_constraints and not frame.governorate_ids  # "سعر الذهب بسوريا"
         out: Dict[str, Any] = {
             "reply": answer,
             "dialect": effective_dialect,
