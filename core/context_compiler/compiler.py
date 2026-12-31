@@ -27,7 +27,7 @@ from core.retrieval.lexicon import BRACKETS_RE
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.kinds_of_sights import KINDS
-from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_top_places
+from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
 from core.safety import (
     EMERGENCY_NUMBERS,
@@ -114,6 +114,8 @@ class EvidencePack(BaseModel):
     reason: str = ""
     # True when nothing matches the question, and the records are the top places of the governorate it names
     top_places_instead: bool = False
+    # For "شو ناكل بحلب؟", shown above the places to eat
+    local_dishes: List[RetrievedCandidate] = Field(default_factory=list)
     asks_about_history: bool = False
     # True when the reply must be the built-in text, because a model would only distort it
     fixed_text_only: bool = False
@@ -237,7 +239,12 @@ def compile_evidence_pack(
         decision.accepted_candidates = _open_ones_first(decision.accepted_candidates)
     top_places = [] if frame.in_other_language else _top_places_instead(turn, frame, decision, db_path)
     decision.accepted_candidates = decision.accepted_candidates or top_places
-    for rec in decision.accepted_candidates:
+    local_dishes: List[RetrievedCandidate] = []
+    if decision.verdict == "CATEGORY_DISTRICT_FALLBACK" and frame.hard_constraints.get("asks_what_to_eat") and not frame.near:
+        local_dishes = retrieve_local_dishes(frame.governorate_ids, db_path=db_path, limit=max(2, len(frame.governorate_ids)))
+        already_there = {dish.slug for dish in local_dishes}
+        decision.accepted_candidates = [c for c in decision.accepted_candidates if c.slug not in already_there]
+    for rec in [*local_dishes, *decision.accepted_candidates]:
         rec.summary_ar = traveler_text(rec.summary_ar)
         rec.summary_en = traveler_text(rec.summary_en)
 
@@ -334,7 +341,7 @@ def compile_evidence_pack(
         query_frame=frame,
         crag_verdict=decision.verdict,
         verified_records=decision.accepted_candidates,
-        filtered_ui_sources=[_to_ui_source(c) for c in decision.accepted_candidates],
+        filtered_ui_sources=[_to_ui_source(c) for c in [*local_dishes, *decision.accepted_candidates]],
         policy_directives=directives,
         disclosures=list(decision.disclosures),
         area_advisories=advisories,
@@ -343,6 +350,7 @@ def compile_evidence_pack(
         district_note_en=district_en,
         reason=decision.reason,
         top_places_instead=bool(top_places),
+        local_dishes=local_dishes,
         asks_about_history=wants_history,
         fixed_text_only=(
             is_word_meaning
@@ -363,6 +371,8 @@ def render_sources_prompt(pack: EvidencePack) -> str:
         lines.append("RULES: " + " | ".join(pack.policy_directives))
     if pack.district_note_ar:
         lines.append(f"[مناطق الطعام الموثقة] {pack.district_note_ar}")
+    for dish in pack.local_dishes:
+        lines.append(f"[أكلة محلية] {dish.name_ar}: {dish.summary_ar}")
     for idx, rec in enumerate(pack.verified_records[:MAX_SHOWN_RECORDS], start=1):
         badge = ""
         if rec.unesco_status == "inscribed":
@@ -528,7 +538,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         return "\n".join(lines)
 
     if verdict == "CATEGORY_DISTRICT_FALLBACK":
-        parts: List[str] = []
+        parts: List[str] = _local_dish_lines(pack, is_en)
         if is_en:
             if pack.district_note_en:
                 parts.append(pack.district_note_en)
@@ -830,6 +840,15 @@ def _no_sight_of_this_kind(pack: EvidencePack, is_en: bool) -> str:
 
 def _straight_line(shown: List[RetrievedCandidate], is_en: bool) -> List[str]:
     return [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
+
+
+def _local_dish_lines(pack: EvidencePack, is_en: bool) -> List[str]:
+    several = len(pack.query_frame.governorate_ids) > 1
+    lines = []
+    for dish in pack.local_dishes:
+        where = f" — {governorate_name(dish.governorate_id, is_en=is_en)}" if several else ""
+        lines.append(f"• {dish.name_en or dish.name_ar}{where}: {dish.summary_en or dish.summary_ar}" if is_en else f"• {dish.name_ar}{where}: {dish.summary_ar}")
+    return [("**Local dishes:**" if is_en else "**أكلات محلية:**"), *lines] if lines else []
 
 
 def _which_city(pack: EvidencePack, rec: RetrievedCandidate, is_en: bool) -> str:

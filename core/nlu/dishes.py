@@ -30,6 +30,7 @@ _ANOTHER_QUESTION = _words(
 _LEAVES_OPEN = _words(
     "احسن", "افضل", "اطيب", "اشهي", "الذ", "طيب(?:ه|ين)?", "لازم", "ضروري", "اللي", "يلي", "فيني", "بقدر", "انواع", "اسم(?:اء)?", "بدي", "[ابن]?جرب(?:ها|ه|و|هن|هم)?", "[ابن]?[ذد]وق(?:ها|ه|و|هن|هم)?", "ناكل", "اكل", "باكل", "فيها", "هي", "هنيك", "عندكن", "عندكم", "عندهم", "عندها", "المدينه", "مدينه", "محافظه", "اهل", "سوريا", "سوريه", "syria",
     "best", "tast(?:e|y|iest)", "try", "eat", "should", "must", "good", "kinds?", "names?", "people", "city", "town", "area", "from", "there", "tell", "about", "list", "some", "most", "what", "which", "are", "the", "for", "want", "know", "its",
+    "غدا(?:ء)?", "عشا(?:ء)?", "بكرا", "الليله", "lunch", "dinner", "tonight", "tomorrow", "today",
 )
 
 
@@ -60,6 +61,23 @@ def asks_for_dishes(words: str) -> bool:
     if _ANOTHER_QUESTION.search(text):
         return False
     return bool(_DISHES.search(text) or _FOOD.search(text) and (_KNOWN_FOR.search(text) or _BY_WHOM.search(text)))
+
+
+# "شو ناكل؟", "what food is there?"
+_WHAT = _words("شو", "ايش", "شنو", "شنهو", "اش", "وش", "ماذا", "what")
+_EATING = _words("[بتني]{0,2}اكل(?:و|وا)?", "eat", "food")
+_NOT_WHAT_TO_EAT = _words("ما", "لا", "مو", "مش", "بدون", "بلا", "غير", "الا", "امتي", "not", "don t", "dont", "never", "avoid", "without", "except", "time", "when")
+_WHERE_AND_CAN_I = _words("وين", "فين", "اين", "فيني", "بقدر", "where", "can i")
+
+
+def asks_what_to_eat(words: str, subject_tokens: Collection[str]) -> bool:
+    """ "شو ناكل بحلب؟" leaves open whether it means dishes or restaurants. "شو آكل وأنا حامل؟" has a word more, and is about something else."""
+    text = words.replace("ة", "ه")
+    return bool(
+        _WHAT.search(text) and _EATING.search(text) and not _NOT_WHAT_TO_EAT.search(text)
+        and not _ANOTHER_QUESTION.search(_WHERE_AND_CAN_I.sub(" ", text))
+        and not [t for t in which_dishes(subject_tokens) if not _WHAT.fullmatch(t)]
+    )
 
 
 def which_dishes(tokens: Collection[str]) -> List[str]:
