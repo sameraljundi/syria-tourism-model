@@ -20,15 +20,18 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 from pydantic import BaseModel, Field
 
 from core.governorates import GOVERNORATE_NAMES, governorate_name
+from core.ingress import process_ingress
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import NearPlace, QueryFrame
 from core.nlu.stay_wishes import find_wishes, meet, wish_called
 from core.nlu.dishes import only_an_occasion, which_dishes
+from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.kinds_of_sights import KINDS, Kind, Sight, kinds_asked_about, one_asked_about, sights_of, without_kinds
+from core.retrieval.left_out import LeftOut, governorates_named_in, is_one_word, kind_or_governorate, place
 from core.retrieval.lexicon import (
     GENERIC_WORDS,
     IMPORTED_TRUST_TIERS,
@@ -78,6 +81,7 @@ from core.retrieval.roads import (
 from core.retrieval.visit_facts import add_visit_facts
 from core.retrieval.visiting_rules import PLACES_OF_WORSHIP, VISITING_RULES, visiting_rules
 from core.safety import is_reference_only
+from core.safety.emergency import asks_something
 from planner.crowd_timing import format_crowd_advisory, lookup_crowd_overlay
 from search_geo.arabic_normalizer import normalize_arabic, normalize_query, strip_proclitic_token
 from search_geo.query_engine import DEFAULT_DB_PATH, SyriaOfflineSearchDB
@@ -932,7 +936,10 @@ _MEALS_FIRST = ("main", "main_dish", "grilled_main", "seafood")
 
 def _read_without_dishes(turn: NormalizedTurn, frame: QueryFrame) -> None:
     """No dish fits the other words: "مأكولات وائل" is a restaurant, and "I got hives after a dish" asks for no dishes."""
-    other = parse_query_frame(turn, may_ask_for_dishes=False)
+    _read_as(frame, parse_query_frame(turn, may_ask_for_dishes=False))
+
+
+def _read_as(frame: QueryFrame, other: QueryFrame) -> None:
     other.governorate_ids = other.governorate_ids or ([frame.context_governorate] if frame.context_governorate else [])
     for field in (
         "primary_intent", "secondary_intents", "entity_resolution_type", "governorate_ids", "subject_tokens", "named_entity_candidate", "hard_constraints",
@@ -1633,6 +1640,63 @@ def _station_candidate(conn: sqlite3.Connection, slug: str) -> RetrievedCandidat
     )
 
 
+_SAYS_NOTHING_ELSE = frozenset({"anything", "something", "please", "things", "places", "visit", "nice", "شي", "شيء", "مكان", "مطرح", "اماكن", "محل", "حلو", "حلوين", "حلوة"})
+_SIGHTS_OR_HOW_TO_GET_THERE = _ABOUT_A_PLACE_INTENTS - {"visiting_rules"} | {"intercity_transit", "city_commute"}
+
+
+def _retrieve_all_but_the_unwanted(
+    conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path, limit: int
+) -> Optional[List[RetrievedCandidate]]:
+    """ "شو في بحلب غير القلعة؟" without the citadel. None when the message excludes no sight, no kind of sight and no governorate."""
+    if frame.primary_intent not in _SIGHTS_OR_HOW_TO_GET_THERE or frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language:
+        return None
+    phrases, rest = split_off_the_unwanted(turn.clean_text)
+    unwanted = [(phrase, found) for phrase in phrases if (found := _what_is_unwanted(conn, phrase))]
+    if not unwanted:
+        return None
+    rest_turn = process_ingress(rest).model_copy(update={"lat": turn.lat, "lon": turn.lon})
+    other = parse_query_frame(rest_turn)
+    if other.primary_intent not in _SIGHTS_OR_HOW_TO_GET_THERE - {"intercity_transit", "city_commute"}:
+        return None  # "كيف بروح على حلب من غير دمشق؟" is about the road
+    before = frame.hard_constraints.get("governorate_ids") or []
+    _read_as(frame, other)
+    frame.hard_constraints["left_out"] = [" ".join(w for w in phrase.split() if not (w.startswith("ب") and governorates_named_in(w))) for phrase, _ in unwanted]
+    kinds_wanted = {kind for kind, _ in kinds_asked_about(rest)}
+    says_nothing_else = frame.primary_intent == "general_syria" and _SAYS_NOTHING_ELSE.issuperset(frame.subject_tokens)
+    unwanted_governorates = {g for _, found in unwanted for g in found.governorates}
+    if not frame.hard_constraints.get("governorate_ids") and not _SYRIA_RE.search(rest_turn.normalized_ar):
+        # "زرنا تدمر، شو في غيرها؟" means the same part of the country, "مواقع اليونسكو غير تدمر" all of it
+        said = list(dict.fromkeys(g for phrase in phrases for g in governorates_named_in(phrase))) or (before if says_nothing_else else [])
+        if said := [g for g in said if g not in unwanted_governorates]:
+            frame.governorate_ids = frame.hard_constraints["governorate_ids"] = said
+    frame.governorate_ids = [g for g in frame.governorate_ids if g not in unwanted_governorates]
+    # "ابني ما بدو يطلع من القلعة" asks nothing, and keeps the emergency numbers
+    frame.topic_recognised = frame.topic_recognised or asks_something(turn.clean_text)
+    if says_nothing_else:
+        frame.entity_resolution_type, frame.named_entity_candidate, frame.subject_tokens = "LOCATION_OVERVIEW", None, []
+    if not frame.governorate_ids and not kinds_wanted and says_nothing_else:
+        frame.needs_clarification, frame.missing_required_slots = True, ["city_or_governorate"]
+        return []
+
+    def is_unwanted(c: RetrievedCandidate) -> bool:
+        return any(found.is_about(c.name_ar, c.name_en, c.governorate_id, kinds_wanted) for _, found in unwanted)
+
+    more = limit + 12
+    found = [c for c in _retrieve_by_name_and_intent(rest_turn, frame, db_path=db_path, limit=more) if not is_unwanted(c)]
+    if len(found) < 2 and not kinds_wanted and len(frame.governorate_ids) == 1:
+        known = {c.slug for c in found}
+        found += [c for c in _retrieve_governorate_overview(conn, frame.governorate_ids[0], limit=more) if c.slug not in known and not is_unwanted(c)]
+    return found[:limit]
+
+
+def _what_is_unwanted(conn: sqlite3.Connection, phrase: str) -> Optional[LeftOut]:
+    turn = process_ingress(phrase)
+    frame = parse_query_frame(turn)
+    named = place(conn, phrase, _find_name(conn, turn, frame))
+    # "قلعة الحصن" is one castle, "القلاع" are all of them
+    return named if named and not is_one_word(phrase) else kind_or_governorate(phrase, frame.subject_tokens) or named
+
+
 def _retrieve_by_name_and_intent(
     turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path, limit: int
 ) -> List[RetrievedCandidate]:
@@ -1641,6 +1705,8 @@ def _retrieve_by_name_and_intent(
         return []
     with SyriaOfflineSearchDB(db_path) as db:
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        if (others := _retrieve_all_but_the_unwanted(conn, turn, frame, db_path=db_path, limit=limit)) is not None:
+            return others
         if road := _retrieve_road(conn, turn, frame):
             return road
         if frame.hard_constraints.get("asks_for_dishes"):
