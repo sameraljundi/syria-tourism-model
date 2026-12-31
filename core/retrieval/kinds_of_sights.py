@@ -101,6 +101,20 @@ def one_asked_about(subject: Sequence[str]) -> List[Tuple[Kind, str]]:
     return kinds if len(kinds) == 1 and all(_is_one_of(_LIKE_WHAT, word) for word in words if word != kinds[0][1]) else []
 
 
+def is_called(kind: Kind, name: str) -> bool:
+    """True when the name of a record has the word for this kind: "متحف" in "قصر العظم (متحف التقاليد الشعبية)"."""
+    return any(kind in (_kind_called(word, _ONE), _kind_called(word, _ASKED)) for word in split_words(name))
+
+
+def says_what_it_is_like(word: str) -> bool:
+    return _is_one_of(_LIKE_WHAT, word)
+
+
+def names_of_sights(conn: sqlite3.Connection) -> List[Tuple[str, str]]:
+    """Every name, in Arabic and in English."""
+    return [(row[3], row[4]) for row in conn.execute(_RECORDS)]
+
+
 def without_kinds(subject: Sequence[str]) -> List[str]:
     """What else the question says of the sights: "صليبي" for "قلاع صليبية", as in "القرن الصليبي"."""
     words = split_words(" ".join(subject))

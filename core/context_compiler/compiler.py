@@ -593,7 +593,7 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
         return _render_visiting_rules(pack, is_en)
 
     # CORRECT verdict: render verified records cleanly
-    lines = [_no_sight_of_this_kind(pack, is_en) or intro, *_record_lines(pack, is_en)]
+    lines = [_no_sight_of_this_kind(pack, is_en) or _without_the_unwanted(pack, is_en) or intro, *_record_lines(pack, is_en)]
     if asks_what_happened(pack.turn.normalized_ar) and shown[0].source_table in SIGHT_TABLES and not any(r.history for r in shown):
         lines.append(
             "ℹ️ I have no dated record yet of what happened at this place."
@@ -840,6 +840,14 @@ def _no_sight_of_this_kind(pack: EvidencePack, is_en: bool) -> str:
 
 def _straight_line(shown: List[RetrievedCandidate], is_en: bool) -> List[str]:
     return [_STRAIGHT_LINE[1 if is_en else 0]] if any(r.extra.get("says_how_far") for r in shown) else []
+
+
+def _without_the_unwanted(pack: EvidencePack, is_en: bool) -> str:
+    """Says what the list leaves out, so that a phrase that was read wrongly does not go unseen."""
+    left_out = pack.query_frame.hard_constraints.get("left_out")
+    if not left_out:
+        return ""
+    return f"Here is what I have, without {' or '.join(f'“{p}”' for p in left_out)}:" if is_en else f"هذا ما عندي، من دون {' و'.join(f'«{p}»' for p in left_out)}:"
 
 
 def _local_dish_lines(pack: EvidencePack, is_en: bool) -> List[str]:
