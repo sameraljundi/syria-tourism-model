@@ -1,0 +1,425 @@
+# The stops of the city bus and microbus lines, in both languages.
+#
+# The lines come from syrian.zone (data/registry/syrian_zone_city_transit.json) and from
+# data/content/commute_hubs_and_corridors_v2.yaml. Nobody checked them on the spot, and no fare is kept: the recorded ones
+# are older than the change of the pound in 2026. The names here are only written in other letters, nothing is added.
+schema_version: 1
+
+# The name of a line as recorded, and the stops that it names, in their order
+lines:
+  الأعظمية: [الأعظمية]
+  الإذاعة: [الإذاعة]
+  الحمدانية شرقي - باب جنين: [الحمدانية الشرقية, باب جنين]
+  المعري بعد الظهر: [المعري]
+  المعري صباحي: [المعري]
+  باب جنين - جمعية الزهراء: [باب جنين, جمعية الزهراء]
+  باب جنين - جمعية الصحة: [باب جنين, جمعية الصحة]
+  باب جنين_الخالدية: [باب جنين, الخالدية]
+  جمعية المهندسين: [جمعية المهندسين]
+  حلب - مران: [حلب, مران]
+  حلب الجديدة جنوبي: [حلب الجديدة الجنوبية]
+  سيف دولة - شعار: [سيف الدولة, الشعار]
+  طريق الباب - ذهاب: [طريق الباب]
+  كراج الراموسة - باب جنين: [كراج الراموسة, باب جنين]
+  خط ذهاب برزة البلد - شارع الثورة: [برزة البلد, شارع الثورة]
+  خط اياب برزة البلد - شارع الثورة: [برزة البلد, شارع الثورة]
+  خط الذهب مساكن برزة - شارع الثورة: [مساكن برزة, شارع الثورة]
+  خط اياب مساكن برزة - شارع الثورة: [مساكن برزة, شارع الثورة]
+  ابن النفيس - كراجات العباسيين - همك (ذهاب): [ابن النفيس, كراجات العباسيين, كلية الهمك]
+  الدوار الشمالي: [الدوار الشمالي]
+  السومرية_كناكر: [السومرية, كناكر]
+  السيدة زينب ببيلا الست: [السيدة زينب, ببيلا, الست]
+  جادات - سلمية: [الجادات, سلمية]
+  جمرايا(ضاحية الفردوس)-جسر الحرية: [جمرايا, جسر الحرية]
+  دف الشوك-فحامة: [دف الشوك, الفحامة]
+  دمر البلد: [دمر البلد]
+  دمشق دوما (بلدية): [دمشق, دوما]
+  دمشق ضاحية قدسيا: [دمشق, ضاحية قدسيا]
+  دوار شمالي / مساكن برزة_ خط إياب: [الدوار الشمالي, مساكن برزة]
+  زاهرة اداب مزة اتوستراد: [الزاهرة, كلية الآداب, المزة أوتوستراد]
+  ساحة الاشمر-حميدية: [ساحة الأشمر, الحميدية]
+  ساحة الهامة - جسر الحرية: [الهامة, جسر الحرية]
+  فلسطين_كراجات العباسيين: [فلسطين, كراجات العباسيين]
+  قدم عسالي -فحامة: [القدم, العسالي, الفحامة]
+  قدم عسالي-كراج البولمان: [القدم, العسالي, كراج البولمان]
+  كراجات / جوبر / زملكا / عربين: [الكراجات, جوبر, زملكا, عربين]
+  كفرسوسة-آداب: [كفرسوسة, كلية الآداب]
+  كفرسوسة-اللوان: [كفرسوسة, اللوان]
+  مزة جبل - كراجات اياب: [المزة جبل, الكراجات]
+  مزة جبل - كراجات ذهاب من المزة للكراج: [المزة جبل, الكراجات]
+  مزة فيلات غربية: [المزة فيلات غربية]
+  مهاجرين _ باب توما: [المهاجرين, باب توما]
+  مهاجرين _ باب توما ( ذهاب): [المهاجرين, باب توما]
+  مهاجرين _ باب توما (إياب): [المهاجرين, باب توما]
+  مهاجرين صناعة: [المهاجرين, الصناعة]
+  ميدان-برزة: [الميدان, برزة]
+  نهر عيشة_كراجات العباسيين: [نهر عيشة, كراجات العباسيين]
+  الرحيبة - دمشق: [الرحيبة, دمشق]
+  الضمير - دمشق: [الضمير, دمشق]
+  الغزلانية_كراج الست: [الغزلانية, كراج الست]
+  الكسوة- دمشق (نهر عيشة ): [الكسوة, نهر عيشة]
+  الكسوة_دنون_خيارة دنون: [الكسوة, دنون, خيارة دنون]
+  الكسوة_غباغب: [الكسوة, غباغب]
+  جديدة عرطوز البلد - برامكة: [جديدة عرطوز البلد, البرامكة]
+  جرمانا - دويلعة - باب توما: [جرمانا, الدويلعة, باب توما]
+  جسر الحرية - قدسيا: [جسر الحرية, قدسيا]
+  حمورية _ دمشق: [حمورية, دمشق]
+  داريا - فحامة: [داريا, الفحامة]
+  دويلعة - كراجات العباسيين - كراجات البولمان: [الدويلعة, كراجات العباسيين, كراج البولمان]
+  سعسع_السومرية: [سعسع, السومرية]
+  صحنايا: [صحنايا]
+  صحنايا - نهر عيشة ذهاب: [صحنايا, نهر عيشة]
+  ضاحية الشام - مشفى تشرين - كراجات: [ضاحية الشام, مشفى تشرين, الكراجات]
+  عقربا-كراج الست: [عقربا, كراج الست]
+  كراج الست -عقربا: [كراج الست, عقربا]
+  كراجات العباسيين _ زملكا البلد: [كراجات العباسيين, زملكا]
+  كناكر_نهر عيشة: [كناكر, نهر عيشة]
+  ميدان_برزة اياب: [الميدان, برزة]
+  الشيخ مسكين - درعا: [الشيخ مسكين, درعا]
+  الحركة - حي الجورة: [الحركة, حي الجورة]
+  حي الموظفين - حي الجورة: [حي الموظفين, حي الجورة]
+  حي الموظفين - حي القصور - حي الجورة: [حي الموظفين, حي القصور, حي الجورة]
+  حي الموظفين - كلية الآداب: [حي الموظفين, كلية الآداب]
+  ديرالزور - المسرب: [دير الزور, المسرب]
+  كراج غويران - بلد: [كراج غويران, البلد]
+  "Directions from 4Q57+5F5, Hama, Syria to موقف الملجأ": [الملجأ]
+  "Directions from موقف الجب to موقف الملجأ": [الجب, الملجأ]
+  "Directions from موقف الشريعة to موقف الأسنان والصيدلة": [الشريعة, كليتا طب الأسنان والصيدلة]
+  "Directions from موقف الملجأ to موقف الجب": [الملجأ, الجب]
+  "Directions from موقف الملجأ to موقف دوار الإسكان": [الملجأ, دوار الإسكان]
+  "Directions from موقف دوار الإسكان to موقف الملجأ": [دوار الإسكان, الملجأ]
+  "Directions from موقف كازو to موقف حي الكرامة(حي البعث سابقاً) وحي التتان": [كازو, حي الكرامة, حي التتان]
+  خط الشريعة والصابونية: [الشريعة, الصابونية]
+  مسار كازو(ذهاب): [كازو]
+  الغوطة - الوعر (قصر عدلي/محكمة) (من الغوطة الى الوعر): [الغوطة, الوعر]
+  الكراج البولمان الشمالي - دوار الجامعة: [كراج البولمان الشمالي, دوار الجامعة]
+  خط السوق - الغوطة - الوعر (قصر عدلي/محكمة) (من السوق الى الوعر): [السوق, الغوطة, الوعر]
+  خط وعر قصر عدلي (المحكمة) - غوطة - السوق (من الوعر الى السوق): [الوعر, الغوطة, السوق]
+  دوار ( 9-4 ) تسعة أربعة أو خلف المركز الثقافي _ التربية _ مشفى الأمين _ دوار باباعمرو _ دوار المؤسسة _ السلطانية _ جوبر _ تل الشور:
+    [المركز الثقافي, التربية, مشفى الأمين, دوار بابا عمرو, دوار المؤسسة, السلطانية, جوبر, تل الشور]
+  دوار الجامعة - دوار بابا عمرو - شارع البرازيل - طريق طرابلس - شارع الملعب - دوار الغوطة - الدبلان - مشفى الكندي - البريد الجديد - الكورنيش الغربي - حديقة الدبلان - دوار جامع الدروبي - المركز الثقافي - الميدان - طريق الشام - الصالة الرياضية - دوار الجامعة:
+    [دوار الجامعة, دوار بابا عمرو, شارع البرازيل, طريق طرابلس, شارع الملعب, دوار الغوطة, الدبلان, مشفى الكندي, البريد الجديد, الكورنيش الغربي, حديقة الدبلان, جامع الدروبي, المركز الثقافي, الميدان, طريق الشام, الصالة الرياضية]
+  دوارة الكرة - ساحة الساعة: [دوار الكرة, ساحة الساعة]
+  اللاذقية الحفة: [اللاذقية, الحفة]
+  القنيطرة _كناكر: [القنيطرة, كناكر]
+  دوار حزيمة _ الساعة: [دوار حزيمة, ساحة الساعة]
+  شارع القطار _ الساعة: [شارع القطار, ساحة الساعة]
+  السويداء_جرمانا: [السويداء, جرمانا]
+  "Directions from الكراج القديم to VVRQ+3M3, Tartus, Syria": [الكراج القديم]
+
+# "Outbound line", "junction": the name does not say where the bus goes, so no answer shows it
+say_no_place:
+  - خط الذهاب
+  - خط العودة
+  - خط ذهاب
+  - خط عودة
+  - مسار الذهاب
+  - مسار العودة
+  - مسار الذهاب (الرئيسي)
+  - مسار العودة (الرئيسي)
+  - مسار ذهاب (اختياري على كيف الشوفير)
+  - مسار العيادات(في أوقات الصباح فقط)
+  - مسار نزلة البلدية ( اختياري حسب رواق الشوفير)
+  - مسار نزلة طيبة (اختياري حسب رواق الشوفير)
+  - دوار
+  - تقاطع
+  - ذهاب 1
+  - ذهاب 2
+  - ذهاب 3
+  - اياب 1
+  - اياب 2
+  - ذهاب 1 - اياب 3
+  - ذهاب 2 - اياب 1
+
+# A line of Homs that the list has once more under Damascus. Bab Amr, Al-Dablan and the Druby mosque are in Homs
+in_the_wrong_city:
+  - city_id: damascus
+    starts_with: دوار الجامعة - دوار بابا عمرو
+
+# Every stop above, and those in `major_stops_ar` of the other file, in English letters
+stops:
+  الست: Al-Sitt
+  البلد: the town centre
+  أبو رمانة: Abu Rummaneh
+  أوتوستراد الثورة: Al-Thawra Highway
+  أوتوستراد القنيطرة: Quneitra Highway
+  أوتوستراد عمان: Amman Highway
+  ابن النفيس: Ibn al-Nafis
+  الآثار: the ruins
+  الأعظمية: Al-Azamiyah
+  الأمريكان: Al-Amerikan
+  الأوتوستراد: the highway
+  الأوقاف: Al-Awqaf
+  الإذاعة: Al-Idhaa
+  البانوراما: Panorama
+  البرامكة: Baramkeh
+  البريد الجديد: the new post office
+  البلدية: the municipality
+  البولمان: Pullman garage
+  التربية: the education directorate
+  التلل: Al-Tilal
+  الجادات: Al-Jadat
+  الجب: Al-Jub
+  الجسر الجديد: the new bridge
+  الجورة: Al-Joura
+  الحركة: Al-Haraka
+  الحفة: Al-Haffah
+  الحمدانية الشرقية: East Hamdaniyah
+  الحميدية: Al-Hamidiyah
+  الحي الجنوبي: the southern quarter
+  الحي الغربي: the western quarter
+  الخالدية: Al-Khalidiyah
+  الدبلان: Al-Dablan
+  الدوار: the roundabout
+  الدوار الشمالي: the northern roundabout
+  الدويلعة: Dweila
+  الرحيبة: Al-Ruhaybah
+  الزاهرة: Al-Zahera
+  الساعة القديمة: the old clock
+  السبع بحرات: Seven Fountains Square
+  السبيل: Al-Sabil
+  السلطانية: Al-Sultaniyah
+  السوق: the market
+  السوق القديم: the old market
+  السوق المركزي: the central market
+  السومرية: Al-Sumariyah
+  السويداء: As-Suwayda
+  السيدة زينب: Sayyidah Zaynab
+  الشارع الرئيسي: the main street
+  الشارع العام: the main street
+  الشاطئ الأزرق: Blue Beach
+  الشريعة: Al-Sharia
+  الشعار: Al-Shaar
+  الشيخ مسكين: Al-Shaykh Maskin
+  الصابونية: Al-Sabuniyah
+  الصالة الرياضية: the sports hall
+  الصليبة: Al-Saliba
+  الصناعة: Al-Sinaa
+  الضمير: Al-Dumayr
+  الطريق العام M5: the M5 highway
+  العباسيين: Abbasiyyin
+  العزيزية: Al-Aziziyah
+  العسالي: Al-Assali
+  الغزلانية: Al-Ghizlaniyah
+  الغوطة: Al-Ghouta
+  الفج: Al-Fajj
+  الفحامة: Al-Fahhama
+  الفرقان: Al-Furqan
+  القدم: Al-Qadam
+  القلعة: the citadel
+  القنيطرة: Quneitra
+  الكراج: the garage
+  الكراج الجديد: the new garage
+  الكراج الجنوبي: the southern garage
+  الكراج الغربي: the western garage
+  الكراج القديم: the old garage
+  الكراج المركزي: the central garage
+  الكراجات: the garages
+  الكسوة: Al-Kiswah
+  الكورنيش: the corniche
+  الكورنيش البحري: the sea corniche
+  الكورنيش الجنوبي: the southern corniche
+  الكورنيش الغربي: the western corniche
+  اللاذقية: Latakia
+  اللوان: Al-Lawan
+  المحطة: Al-Mahatta
+  المدرج الروماني: the Roman theatre
+  المدينة القديمة: the old city
+  المرفأ: the port
+  المركز الثقافي: the cultural centre
+  المزة: Mezzeh
+  المزة أوتوستراد: Mezzeh Highway
+  المزة جبل: Mezzeh Jabal
+  المزة فيلات غربية: Mezzeh West Villas
+  المسرب: Al-Masrab
+  المشروع السابع: the Seventh Project
+  المشفى الوطني: the National Hospital
+  المطار: the airport
+  المعري: Al-Maarri
+  الملجأ: Al-Malja
+  المنطقة الشمالية: the northern quarter
+  المهاجرين: Al-Muhajirin
+  الموكامبو: Al-Mocambo
+  الميدان: Al-Midan
+  المينا: Al-Mina
+  الهامة: Al-Hamah
+  الهلالية: Al-Hilaliyah
+  الوادي: Al-Wadi
+  الوعر: Al-Waer
+  باب أنطاكية: Bab Antakya
+  باب السباع: Bab al-Sebaa
+  باب الفرج: Bab al-Faraj
+  باب النصر: Bab al-Nasr
+  باب توما: Bab Touma
+  باب جنين: Bab Jnein
+  باب شرقي: Bab Sharqi
+  ببيلا: Babbila
+  برج صافيتا: Safita Tower
+  برزة: Barzeh
+  برزة البلد: Barzeh al-Balad
+  بلودان: Bloudan
+  تل الشور: Tell al-Shur
+  جامع الدروبي: Al-Droubi Mosque
+  جامعة الفرات: Al-Furat University
+  جباتا الخشب: Jubata al-Khashab
+  جديدة عرطوز البلد: Jdeidet Artouz al-Balad
+  جرمانا: Jaramana
+  جسر البيروتي: Al-Bayruti Bridge
+  جسر الحرية: Al-Hurriya Bridge
+  جسر الرئيس: President's Bridge
+  جسر العاصي: the Orontes bridge
+  جمرايا: Jamraya
+  جمعية الزهراء: Jamiyat al-Zahraa
+  جمعية الصحة: Jamiyat al-Sihha
+  جمعية المهندسين: Jamiyat al-Muhandisin
+  جوبر: Jobar
+  حديقة الدبلان: Al-Dablan Park
+  حرستا: Harasta
+  حضر: Hader
+  حلب: Aleppo
+  حلب الجديدة الجنوبية: South New Aleppo
+  حمورية: Hammouriyah
+  حي التتان: Al-Tatan
+  حي الجورة: Al-Joura
+  حي السبيل: Al-Sabil
+  حي القصور: Al-Qusour
+  حي الكاشف: Al-Kashef
+  حي الكرامة: Al-Karama
+  حي المشلب: Al-Mashlab
+  حي المفتي: Al-Mufti
+  حي الموظفين: Al-Muwazzafin
+  حي النشوة: Al-Nashwa
+  خان أرنبة: Khan Arnabah
+  خيارة دنون: Khiyarat Dannun
+  داريا: Darayya
+  درعا: Daraa
+  درعا البلد: Daraa al-Balad
+  درعا المحطة: Daraa al-Mahatta
+  دف الشوك: Daff al-Shawk
+  دمر: Dummar
+  دمر البلد: Dummar al-Balad
+  دمشق: Damascus
+  دنون: Dannun
+  دوار الأزهري: Al-Azhari Roundabout
+  دوار الإسكان: Al-Iskan Roundabout
+  دوار البصة: Al-Bassa Roundabout
+  دوار الثورة: Al-Thawra Roundabout
+  دوار الجامعة: University Roundabout
+  دوار الزراعة: Al-Ziraa Roundabout
+  دوار الساعة: Clock Roundabout
+  دوار السبع بحرات: Seven Fountains Roundabout
+  دوار السيد الرئيس: President Roundabout
+  دوار الغوطة: Al-Ghouta Roundabout
+  دوار الكرة: Al-Kora Roundabout
+  دوار المؤسسة: Al-Muassasa Roundabout
+  دوار المحراب: Al-Mihrab Roundabout
+  دوار المشنقة: Al-Mashnaqa Roundabout
+  دوار النعيم: Al-Naim Roundabout
+  دوار بابا عمرو: Baba Amr Roundabout
+  دوار حزيمة: Hazima Roundabout
+  دوار غسان عبود: Ghassan Abboud Roundabout
+  دوار هارون: Harun Roundabout
+  دوما: Douma
+  دير الزور: Deir ez-Zor
+  زملكا: Zamalka
+  ساحة 18 آذار: March 18 Square
+  ساحة الأشمر: Al-Ashmar Square
+  ساحة الأمويين: Umayyad Square
+  ساحة البلد: the town square
+  ساحة الرئيس: President Square
+  ساحة الساعة: Clock Square
+  ساحة السوق: Market Square
+  ساحة السير: Al-Seer Square
+  ساحة الشيخ ضاهر: Sheikh Daher Square
+  ساحة العاصي: Al-Asi Square
+  ساحة العمارة: Al-Amara Square
+  ساحة اليمن: Yemen Square
+  سد الفرات: the Euphrates Dam
+  سعد الله الجابري: Saadallah al-Jabiri Square
+  سعسع: Sasa
+  سلمية: Salamiyah
+  سيف الدولة: Sayf al-Dawla
+  شارع 23 شباط: February 23 Street
+  شارع 30: Street 30
+  شارع 8 آذار: March 8 Street
+  شارع البرازيل: Brazil Street
+  شارع الثورة: Al-Thawra Street
+  شارع الجلاء: Al-Jalaa Street
+  شارع الجمهورية: Al-Jumhuriya Street
+  شارع العلمين: Al-Alamein Street
+  شارع القطار: Al-Qitar Street
+  شارع القنوات: Al-Qanawat Street
+  شارع المحوري: Al-Mihwari Street
+  شارع الملعب: Stadium Street
+  شارع الوحدة: Al-Wahda Street
+  شارع تل أبيض: Tell Abyad Street
+  شارع فلسطين: Palestine Street
+  شارع هنانو: Hananu Street
+  صحنايا: Sahnaya
+  ضاحية الشام: Dahiyat al-Sham
+  ضاحية قدسيا: Dahiyat Qudsaya
+  طريق أوتوستراد درعا: the Daraa highway
+  طريق الباب: Tariq al-Bab
+  طريق الرحبة: Al-Rahba Road
+  طريق الشام: Damascus Road
+  طريق القنوات: Qanawat Road
+  طريق المصفاة: Refinery Road
+  طريق المطار: Airport Road
+  طريق باب الهوى: Bab al-Hawa Road
+  طريق بلودان: Bloudan Road
+  طريق دمشق: Damascus Road
+  طريق طرابلس: Tripoli Road
+  عربين: Arbin
+  عقربا: Aqraba
+  غباغب: Ghabaghib
+  فلسطين: Filastin
+  قدسيا: Qudsaya
+  قلعة مصياف: Masyaf Castle
+  كازو: Kazo
+  كراج إزرع: Izra Garage
+  كراج البانوراما: Panorama Garage
+  كراج البولمان: Pullman Garage
+  كراج البولمان الشمالي: Northern Pullman Garage
+  كراج الراموسة: Al-Ramousa Garage
+  كراج الزبداني: Al-Zabadani Garage
+  كراج الست: Al-Sitt Garage
+  كراج القرداحة: Qardaha Garage
+  كراج الميادين: Al-Mayadin Garage
+  كراج بانياس: Baniyas Garage
+  كراج بصرى: Bosra Garage
+  كراج تدمر: Palmyra Garage
+  كراج جبلة: Jableh Garage
+  كراج خان أرنبة: Khan Arnabah Garage
+  كراج دوما: Douma Garage
+  كراج سرمدا: Sarmada Garage
+  كراج سلمية: Salamiyah Garage
+  كراج شهبا: Shahba Garage
+  كراج صافيتا: Safita Garage
+  كراج صلخد: Salkhad Garage
+  كراج غويران: Ghuwayran Garage
+  كراج مصياف: Masyaf Garage
+  كراج يبرود: Yabroud Garage
+  كراجات العباسيين: Abbasiyyin Garage
+  كشكول: Kashkoul
+  كفرسوسة: Kafr Sousa
+  كلية الآداب: the Faculty of Arts
+  كلية الهمك: the Faculty of Mechanical and Electrical Engineering
+  كليتا طب الأسنان والصيدلة: the Faculties of Dentistry and Pharmacy
+  كناكر: Kanaker
+  مار تقلا: Mar Takla
+  متحف شهبا: Shahba Museum
+  مدخل معلولا: the entrance of Maaloula
+  مدينة البعث: Madinat al-Baath
+  مران: Marran
+  مرفأ أرواد: the Arwad ferry
+  مركز الباب: the centre of Al-Bab
+  مركز المدينة: the city centre
+  مساكن برزة: Masaken Barzeh
+  مشفى الأمين: Al-Amin Hospital
+  مشفى الكندي: Al-Kindi Hospital
+  مشفى تشرين: Tishreen Hospital
+  مضايا: Madaya
+  معبر نصيب: the Nasib crossing
+  مفرق الأوتوستراد: the highway junction
+  موقف صلنفة: the Slunfeh stand
+  نهر عيشة: Nahr Aisha

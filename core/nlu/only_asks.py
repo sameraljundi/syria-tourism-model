@@ -62,6 +62,11 @@ def words_left(text: str, also_known: Iterable[str] = (), *, asks_only_where: bo
     return beside_places(_WISHES.sub(" ", " ".join(_split(text))), asks | _bare(also_known))
 
 
+def only_asks(word: str) -> bool:
+    """True for "how" and "nearest", not for the name of a place."""
+    return not words_left(word) and bool(beside_places(word))
+
+
 def beside_places(text: str, also_known: Collection[str] = ()) -> List[str]:
     """The words that do not name a part of Syria."""
     message = " ".join(_split(text))

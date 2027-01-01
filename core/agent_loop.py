@@ -178,7 +178,7 @@ def _tool_get_transit(db_path: Path, governorate: str) -> str:
     conn.row_factory = sqlite3.Row
     try:
         terms = conn.execute("SELECT name_ar, terminal_type FROM pullman_terminals WHERE governorate_id = ? LIMIT 4;", (gid,)).fetchall()
-        routes = conn.execute("SELECT name_ar FROM city_transit_routes WHERE governorate_id = ? LIMIT 4;", (gid,)).fetchall()
+        routes = conn.execute("SELECT name_ar FROM city_transit_routes WHERE governorate_id = ? AND stops_json <> '[]' LIMIT 4;", (gid,)).fetchall()
     except sqlite3.OperationalError as exc:
         return f"Error: transit lookup failed: {exc}"
     finally:
