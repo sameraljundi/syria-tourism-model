@@ -15,8 +15,7 @@ from itertools import zip_longest
 from typing import Callable, Collection, FrozenSet, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
-from core.ingress.common_words import COMMON_WORDS
-from core.ingress.english_words import is_english_word
+from core.ingress.common_words import is_plain_english
 from core.ingress.latin_letters import SOUNDS_LIKE, sound_distance
 from core.nlu.lexicons import GOVERNORATE_NICKNAMES, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.only_asks import only_asks, words_left
@@ -76,12 +75,16 @@ _A_BUS = re.compile(
     r"(?<!\S)(?:[وبل]?(?:ال)?|عال)(?:باص(?:ات)?|سرفيس(?:ات)?|سرافيس|م[ي]?كرو(?:باص(?:ات)?)?|نقل داخلي|مواصلات(?: عامه)?)(?!\S)"
     r"|\b(?:bus(?:es)?|mini ?bus(?:es)?|micro ?bus(?:es)?|servi[sc]e? taxis?|servis|(?:public|local) transport(?:ation)?|get(?:ting)? around)\b"
 )
+_A_TAXI = re.compile(r"(?<!\S)(?:taxi|cab|(?:ب?ال|ب)?تا?كسي)(?!\S)")  # the lines go there too
 _BUS_OF_A_STATION = re.compile(r"\b(?:mini ?|micro ?)?bus (?=(?:garage|station|terminal)\b)")  # "Raqqa bus garage" is a place
 _ALL_OF_THEM = re.compile(r"(?<!\S)(?:\S*(?:خطوط|باصات|سرافيس|مواصلات)|lines|routes|buses|transport(?:ation)?)(?!\S)")
 _THE_FARE = re.compile(r"(?<!\S)(?:[وبل]?(?:ال)?(?:اجر[هة]|اجرته|سعر|تعرف[هة])|بكم|ب?قديش(?! (?:بياخد|بدو|بعيد|وقت|مد[هة]))|fares?|costs?|prices?|how much)(?!\S)")
 _WHAT_TIME = re.compile(r"(?<!\S)(?:ال)?ساعه (?:كم|قديش)(?!\S)|(?<!\S)(?:كم|قديش|اي) (?:ال)?ساعه(?!\S)")  # no Clock Square
 _THE_TIMES = re.compile(r"(?<!\S)(?:الساعه (?:كم|قديش)|ايمتي|امتي|متي|ساعه|اخر|اول|مواعيد|what time|times?|when|last|first|schedules?|timetables?)(?!\S)")
-_THE_WAY = re.compile(r"(?<!\S)(?:how (?:do|can|could|would) (?:i|we|you)|كيف)(?!\S).*(?:(?<!\S)from .+ to |(?<!\S)من .+)")
+_THE_WAY = re.compile(
+    r"(?<!\S)(?:how (?:do|can|could|would) (?:i|we|you)|كيف|taxi|cab|(?:ب?ال|ب)?تا?كسي)(?!\S).*(?:(?<!\S)from .+ to |(?<!\S)من .+)"
+    r"|(?<!\S)(?:how (?:do|can|could|would) (?:i|we|you)|كيف)(?!\S).*(?<!\S)(?:airport|\S{0,3}مطار)(?!\S)"  # only the airport of Damascus and that of Qamishli have a line
+)
 _ALSO_ASKS = """وسط لوسط بوسط downtown 3al 3a 3ala bil bi la lal min mn line lines route routes stop stops take takes catch ride riding goes going run runs from to between which do does i we get around can use work works city local public transport transportation
 خط خطوط نقل داخلي مواصلات عامة بروح بتروح بيروح يروح منروح بروحو بيروحو بتوصل بيوصل يوصل يوصلني بيوصلني اركب بركب نركب باخد اخد ناخد بيمر بتمر يمر موقف مواقف اللي يلي بين لعند لحد عند على شغال شغالة اجرة اجرته سعر بكم بقديش قديش كم لوصل لاوصل لروح ايمتى امتى متى ساعة اخر اول مواعيد بيطلع بيبلش بيوقف want need like by leave leaves depart departs start starts time times last first when schedule timetable daily fare fares cost costs price much""".split()
 _ALSO_ASKED = frozenset(split_words(" ".join(_ALSO_ASKS)))
@@ -134,7 +137,7 @@ def find_lines(conn: sqlite3.Connection, question: str, governorates: Sequence[s
     if not a_bus and not _THE_WAY.search(text) or _A_HOSPITAL.search(text):  # a hospital comes with the number of the ambulance
         return None
     buses = _buses(conn)
-    words, stops, used, unread = _read(text, said, buses)
+    words, stops, used, unread = _read(text if a_bus else _A_TAXI.sub(" ", text), said, buses)
     if unread:
         return None
     places = _without_governorates(words)
@@ -215,7 +218,7 @@ def _as_recorded(words: Sequence[str], lines: Sequence[Line]) -> List[str]:
     stops = list(dict.fromkeys(stop for line in lines for stop in (*line.stops, *line.ends)))
     english = {w for stop in stops for w in split_words(stop.name_en)} | {w for key in _GOVERNORATES for w in key}
     arabic = tuple(dict.fromkeys(w for stop in stops for w in split_words(stop.name_ar))) + _ONE_WORD_GOVERNORATES
-    return [_nearest(w, arabic) if w.isascii() and len(w) > 2 and w not in english and not _is_plain_english(w) else w for w in words]
+    return [_nearest(w, arabic) if w.isascii() and len(w) > 2 and w not in english and not is_plain_english(w) else w for w in words]
 
 
 @lru_cache(maxsize=256)
@@ -295,11 +298,6 @@ def _parts(name: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
         return tuple(place), tuple(_without_governorates(words))
     shorter = (without(_WHICH_ONE | _NEW_OR_OLD), without(_WHICH_ONE))  # "Clock Square" for the old one, but "the new garage" and "New Aleppo"
     return tuple(next((some for some in shorter if len(some) > 1), words)), tuple(words)
-
-
-def _is_plain_english(word: str) -> bool:
-    """"Help" sounds like "حلب", and "last" like "الست"."""
-    return word in COMMON_WORDS or is_english_word(word)
 
 
 @lru_cache(maxsize=8192)

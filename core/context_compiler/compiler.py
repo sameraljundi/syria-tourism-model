@@ -478,7 +478,13 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
         around = [a for a in around if a != no_bridge_photos()]  # it is the answer, see `_render_visiting_rules`
     body = _render_answer_body(pack, d)
     around = [a for a in around if a != EMERGENCY_NUMBERS or not {a.ar, a.en} & set(body.splitlines())]  # above the best-known places or the note on bus lines
-    parts = [*_region_lines(pack, is_en=d == "en"), body, also_in_line(pack, is_en=d == "en")]
+    if pack.query_frame.hard_constraints.get("at_the_airport"):
+        parts = ["I have no records of what there is at the airport. This is what I have about the rest of your question:" if d == "en" else "لا أملك سجلاً لما يوجد في المطار. هذا ما عندي عن باقي سؤالك:"]
+    elif place := pack.query_frame.hard_constraints.get("no_road_to"):
+        parts = [f"I have no record of a road to {place['en']}. This is what I have about the place:" if d == "en" else f"لا أملك سجلاً لطريق إلى {place['ar']}. هذا ما عندي عن المكان:"]
+    else:
+        parts = []
+    parts += [*_region_lines(pack, is_en=d == "en"), body, also_in_line(pack, is_en=d == "en")]
     return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
 
 
@@ -802,13 +808,21 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
             first = "This is what I have about the crossing:" if is_en else "هذا ما عندي عن المعبر:"
         elif asked["called"] or not asked["country"]:
             first = "These are the border crossings in my records:" if is_en else "هذه المعابر الحدودية في سجلاتي:"
+        if asked["is_unknown"]:
+            first = f"{'I have no record of that crossing.' if is_en else 'لا أملك سجلاً لهذا المعبر.'} {first}"
         if asked["may_come_by_air"]:
             first = f"{'I have no records of flights.' if is_en else 'لا أملك سجلاً للرحلات الجوية.'} {first}"
         crossings = [first, *(f"• {name}: {text}" for name, text in named)]
         return "\n".join([_BORDER_NOT_CHECKED[is_en], *before, *crossings] if asks_state else [*crossings, *before, _BORDER_NOT_CHECKED[is_en]])
-    if pack.query_frame.road in ("to", "unrecorded"):
+    if pack.query_frame.road in ("to", "from", "towns", "region", "unrecorded"):
         if pack.query_frame.road == "to":
             first = "Where do you start from? These are the roads I have:" if is_en else "من أين تنطلق؟ هذه الطرق المسجّلة عندي:"
+        elif pack.query_frame.road == "from":
+            first = "Where do you want to go? These are some of the roads I have from there:" if is_en else "إلى أين تريد الذهاب؟ هذه بعض الطرق المسجّلة عندي من هناك:"
+        elif pack.query_frame.road == "towns":
+            first = "These are the nearest cities and towns in my records:" if is_en else "هذه أقرب المدن والبلدات في سجلاتي:"
+        elif pack.query_frame.road == "region":
+            first = "These are the roads I have:" if is_en else "هذه الطرق المسجّلة عندي:"
         else:
             first = (
                 "I have no record of that road. These are the roads I have to the same place:"
@@ -818,7 +832,7 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
         roads = [first, *(f"• {name}: {text}" for name, text in named)]
         return "\n".join([state, *before, *roads] if asks_state else [*roads, *before, state])
     (way, text), *stations = named
-    lines = [f"**{way}:** {text}"]
+    lines = [*_beside_the_road(pack, is_en), f"**{way}:** {text}"]
     if stations:
         lines.append(f"{'🚌 Coaches and buses' if is_en else '🚌 البولمان والباصات'} {records[0].extra['first_leg_en' if is_en else 'first_leg_ar']}: {' / '.join(name for name, _ in stations)}.")
     if _TRAIN_RE.search(pack.turn.normalized_ar):
@@ -826,6 +840,19 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
     if SERVICES[FLIGHT].asked.search(pack.turn.normalized_ar.replace("ة", "ه")):
         lines.append("I have no information about airports and flights." if is_en else "لا أملك معلومات عن المطارات والرحلات الجوية.")
     return "\n".join([state, *before, *lines] if asks_state else [*lines, *before, state])
+
+
+def _beside_the_road(pack: EvidencePack, is_en: bool) -> List[str]:
+    """Why the answer to "from Homs to Jaramana" is the road to Damascus."""
+    found = pack.query_frame.hard_constraints.get("beside_the_road")
+    if not found:
+        return []
+    from_or_to = ("from", "من") if found["is_start"] else ("to", "إلى")
+    if is_en:
+        where = f"It is in {found['town_en']}" if found["is_in_town"] else f"It lies about {found['km']} km from {found['town_en']} in a straight line"
+        return [f"I have no record of a road {from_or_to[0]} {found['name_en']}. {where}, and this is the road {'from there' if found['is_start'] else 'there'}:"]
+    where = f"المكان في {found['town_ar']}" if found["is_in_town"] else f"يبعد المكان نحو {found['km']} كم بخط مستقيم عن {found['town_ar']}"
+    return [f"لا أملك سجلاً لطريق {from_or_to[1]} {found['name_ar']}. {where}، وهذا الطريق {from_or_to[1]} هناك:"]
 
 
 def _render_facts(pack: EvidencePack, is_en: bool) -> str:

@@ -7,6 +7,8 @@ import re
 import sqlite3
 from typing import FrozenSet, List, NamedTuple, Optional, Tuple
 
+from core.ingress.common_words import is_plain_english
+from core.ingress.latin_letters import sounds_like
 from core.nlu.lexicons import FAR_COUNTRIES, NEIGHBOUR_COUNTRIES
 from core.retrieval.lexicon import split_words
 from core.retrieval.roads import ASKS_THE_WAY_RE, END_WORDS, START_WORDS, TRAVEL_RE, Place, country_abroad, ends_of_the_way, without_joined_letters
@@ -30,8 +32,13 @@ _ABOUT_THE_WAY_IN = frozenset(split_words(
     "كيف شلون وين اي شو هل في فيني بقدر ممكن بدي بدنا لازم من الي على ع عن مع بين و او هي هو كل مفتوحه مفتوح مفتوحين مسكره مسكر مغلقه مغلق شغاله شغال فاتحه فاتح بيسكر بيفتح هلق هلا اليوم حاليا الان "
     "بري بريه البري البريه برا حدوديه الحدوديه الحدودي حدودي عدد كم دوام وقت اوقات متي رسوم رسم سوريه السوريه السوري طريق الطريق "
     "how can i we do does to from into the a an is are there any which what where when with between at of by via and or out open closed close closes hours time fee fees now today currently land overland way ways best syrian point points "
-    "post it possible many number"
+    "post it possible many number nearest closest near opening pay cost easy hard difficult entry tell me about "
+    "اقرب قريب قريبه ادفع بدفع سهل صعب دخوليه احكيلي"
 ))
+# What stands beside "crossing" is its name: "معبر جرابلس", "the Jussiyeh crossing"
+_ITS_NAME = re.compile(r"(?<!\S)(?:و|ف)?(?:ال|لل|عال|بال|ل|ب|ع)?معبر (?P<after>.+)|(?P<before>.+) crossing(?!\S)(?! (?:the|a|into|from|to)(?!\S))|(?<!\S)crossing (?:of|at) (?P<of>.+)")
+_SAYS_WHAT_KIND = frozenset(split_words("رسمي شرعي غير قانوني انساني عسكري تجاري مدني داخلي خارجي دولي امن امان خطر خطير جديد قديم بديل تاني اخر مزدحم زحمه فاضي سريع مشاه سيارات انقصف انضرب احترق"))
+_NEAREST_RE = re.compile(r"(?<!\S)(?:\S{0,3}(?:اقرب|قريب|قريبه|قرب)|nearest|closest|near|close|nearby)(?!\S)")
 _FAR = frozenset(w for name in FAR_COUNTRIES for w in split_words(name))
 
 
@@ -42,6 +49,7 @@ class CrossingQuestion(NamedTuple):
     called: Tuple[str, ...] = ()  # the crossings called by name, as `slug`
     may_come_by_air: bool = False  # "how to get to Syria"
     leaves_syria: bool = False
+    is_unknown: bool = False  # it calls a crossing by a name that is not on record
 
 
 class Crossing(NamedTuple):
@@ -69,10 +77,10 @@ def find_crossing_question(conn: sqlite3.Connection, text: str) -> Optional[Cros
     from_and_to = not START_WORDS.isdisjoint(words) and not END_WORDS.isdisjoint(words)
     if not (at_the_border or to_syria or country and (from_and_to or comes_in)):
         return None
-    called = [c for c in _all_crossings(conn) if any(name <= set(words) for name in c.names)] if at_the_border else []
-    if not (called or country or not (start or end)):
+    called = [c for c in _all_crossings(conn) if any(name <= set(words) or _sounds_like_it(name, words) for name in c.names)] if at_the_border else []
+    if not (called or country or not (start or end) or _NEAREST_RE.search(joined)):
         return None
-    known = _ABOUT_THE_WAY_IN | _SYRIA | NEIGHBOUR_COUNTRIES.keys() | _OF_A_COUNTRY.keys() | {w for c in called for name in c.names for w in name}
+    known = _ABOUT_THE_WAY_IN | _SYRIA | NEIGHBOUR_COUNTRIES.keys() | _OF_A_COUNTRY.keys() | {w for c in called for name in c.names for w in (*name, *_spelled_like(name, words))}
     known |= {w for place in (start, end) if place for key in place.keys for w in key}
     if to_syria:
         known |= _FAR
@@ -81,9 +89,33 @@ def find_crossing_question(conn: sqlite3.Connection, text: str) -> Optional[Cros
         forms = (word, word.removeprefix("ال"), *(rest for _, rest in without_joined_letters(word)))
         return any(pattern.fullmatch(word) for pattern in (_BORDER_RE, _COMES_IN_RE, TRAVEL_RE)) or not known.isdisjoint(forms)
 
-    if not all(map(is_known, words)):
+    unknown = [w for w in words if not is_known(w)]
+    if unknown and (called or country or not _is_the_name_of_one(unknown, joined)):
         return None
-    return CrossingQuestion(start, end, country, tuple(c.slug for c in called), may_come_by_air=not country and not at_the_border, leaves_syria=_leaves(words, comes_in=comes_in))
+    return CrossingQuestion(
+        start, end, country, tuple(c.slug for c in called), may_come_by_air=not country and not at_the_border, leaves_syria=_leaves(words, comes_in=comes_in),
+        is_unknown=bool(unknown),
+    )
+
+
+def _spelled_like(name: FrozenSet[str], words: List[str]) -> List[str]:
+    """ "Jussiyeh" for "جوسيه", which the records write "Jousieh"."""
+    plain = _ABOUT_THE_WAY_IN | _SYRIA
+    return [w for w in words if w.isascii() and len(w) > 4 and w not in plain and any(not part.isascii() and sounds_like(w, part) for part in name)]
+
+
+def _sounds_like_it(name: FrozenSet[str], words: List[str]) -> bool:
+    return len(name) == 1 and bool(_spelled_like(name, words))
+
+
+def _is_the_name_of_one(unknown: List[str], text: str) -> bool:
+    """Not "the official crossing" or "معبر انساني"."""
+    found = _ITS_NAME.search(text)
+    if not found or len(unknown) > 3 or any(is_plain_english(w) or w.removeprefix("ال") in _SAYS_WHAT_KIND for w in unknown):
+        return False
+    if found["before"]:
+        return found["before"].split()[-len(unknown) :] == unknown
+    return (found["after"] or found["of"]).split()[: len(unknown)] == unknown
 
 
 def _is_an_end(words: List[str], names: set[str], *, comes_in: bool) -> bool:
@@ -110,13 +142,13 @@ def _leaves(words: List[str], *, comes_in: bool) -> bool:
     return False
 
 
-def crossings_for(conn: sqlite3.Connection, question: CrossingQuestion) -> List[Crossing]:
-    """Those called by name, or those of the country, nearest to the town of the question first. A restricted one only by its name."""
+def crossings_for(conn: sqlite3.Connection, question: CrossingQuestion, here: Optional[Place] = None) -> List[Crossing]:
+    """Those called by name, or those of the country, nearest to the town of the question, or to `here`, first. A restricted one only by its name."""
     every = _all_crossings(conn)
     if question.called:
         return [c for c in every if c.slug in question.called]
     found = [c for c in every if not c.is_restricted and question.country in ("", c.country)]
-    if town := question.start or question.end:
+    if town := question.start or question.end or here:
         found.sort(key=lambda c: haversine_km(town.lat, town.lon, c.lat, c.lon))
     return found
 

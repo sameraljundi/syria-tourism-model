@@ -12,9 +12,11 @@ import math
 import re
 import sqlite3
 from functools import lru_cache
-from typing import Dict, FrozenSet, Iterator, List, NamedTuple, Optional, Set, Tuple
+from typing import Dict, FrozenSet, Iterable, Iterator, List, NamedTuple, Optional, Set, Tuple
 
 from core.nlu.lexicons import NEIGHBOUR_COUNTRIES
+from core.nlu.only_asks import words_left
+from core.nlu.regions import find_regions, governorates_of
 from core.retrieval.lexicon import split_words
 from core.safety import is_reference_only
 
@@ -33,20 +35,39 @@ _JOINED = ("لل", "ل", "عال", "ع", "بال", "ب")  # "لحلب", "عطر�
 
 # Words about travelling, on normalized text
 TRAVEL_RE = re.compile(
-    r"(?<!\w)(?:ال|لل|عال|بال|ل|ب|ع)?(?:مسافه|طريق|طرقات|درب|سفر|بولمان|بولمانات|باص|باصات|حافله|حافلات|سرفيس|سرافيس|ميكرو|تكسي|تاكسي|"
+    r"(?<!\w)(?:ال|لل|عال|بال|ل|ب|ع)?(?:مسافه|طريق|طرقات|درب|سفر|بولمان|بولمانات|باص|باصات|حافله|حافلات|سرفيس|سرافيس|ميكرو|ميكروباص|ميكروباصات|تكسي|تاكسي|"
     r"سياره|قطار|مواصلات|كراج|كراجات|كيلو|كيلومتر)(?!\w)"
     r"|(?<!\w)(?:[ابينتم]{1,3})?(?:روح|سافر|وصل|وصول|انتقل|تنقل)(?:و|وا|ه)?(?!\w)"
     r"|(?<!\w)(?:بعيد|بعيده|بعد(?= (?:\S+ ){1,2}عن )|بتبعد|تبعد|يبعد|ساعه|ساعات|بياخد|بتاخد|تستغرق|"
-    r"distance|far|road|route|drive|driving|get|go|going|travel|travelling|traveling|bus|buses|coach|pullman|train|taxi|car|"
+    r"distance|far|road|route|drive|driving|get|go|going|travel|travelling|traveling|bus|buses|microbus|minibus|servis|coach|pullman|train|taxi|car|roads|"
     r"hours|km|kilometers|kilometres|miles|reach)(?!\w)"
 )
 # With only one end named, the question must be about the way itself: "بدي روح على حلب" is about Aleppo
 ASKS_THE_WAY_RE = re.compile(
     r"(?<!\w)(?:كيف|شلون|قديش|اديش|شقد|كم|طريق|الطريق|مسافه|المسافه|باص|باصات|بولمان|بولمانات|how|far|distance|road|route|bus|buses)(?!\w)"
 )
+# These do too when the message says nothing else: "سرفيس عحمص", but not "السرفيس عحمص عمل حادث"
+_A_RIDE_RE = re.compile(
+    r"(?<!\w)(?:ال|لل|عال|بال|ب|ل|و)?(?:باص|باصات|بولمان|بولمانات|سرفيس|سرافيس|ميكرو|ميكروباص|ميكروباصات|حافله|حافلات|تكسي|تاكسي|مواصلات)(?!\w)"
+    r"|(?<!\w)(?:bus|buses|microbus|minibus|servis|coach|pullman|taxi|transport|drive)(?!\w)"  # "should I travel to Aleppo?" asks whether to go
+)
+_TOWNS_NEAR_RE = re.compile(
+    r"(?<!\w)(?:cit(?:y|ies)|towns?)(?!\w).*(?<!\w)(?:near|nearby|nearest|close|closest|around|next)(?!\w)|(?<!\w)(?:near|nearby|nearest|closest)(?!\w).*(?<!\w)(?:cit(?:y|ies)|towns?)(?: to| from)?(?!\w)"
+    r"|(?<!\w)(?:ال)?(?:مدينه|مدن|بلده|بلدات)(?!\w).*(?<!\w)(?:قريب|قريبه|قرب|جنب|حوالي|حوالين|حول|اقرب)(?!\w)|(?<!\w)(?:اقرب|قريب|قريبه)(?!\w).*(?<!\w)(?:مدينه|مدن|بلده|بلدات)(?!\w)"
+)
+_ROADS_RE = re.compile(r"(?<!\w)(?:ال|لل|عال|بال|ب|ل|و)?(?:طريق|طرق|طرقات)(?!\w)|(?<!\w)roads?(?!\w)")
+_SAYS_NO_MORE = """باص باصات بولمان بولمانات سرفيس سرافيس ميكرو ميكروباص ميكروباصات حافلة حافلات تكسي تاكسي سيارة قطار مواصلات كراج كراجات محطة طريق طرق طرقات درب سفر سفرة مسافة كيلو كيلومتر ساعة ساعات
+    اسافر بسافر نسافر منسافر سافر وصل وصول يوصلني بيوصلني بيوصل بتوصل يوصل بيروح بتروح يروح رايح رايحة رايحين اطلع بطلع نطلع طالع بعيد بعيدة بعد بتبعد تبعد يبعد بياخد بتاخد بيطول تستغرق وقت مدة بالسيارة انتقل تنقل
+    مدن بلدات بلدة وضع حالة مفتوح مفتوحة سالك سالكة مسكر مسكرة بين لعند صوب نحو باتجاه يومي اليوم بكرا هلق اجرة حجز احجز تذكرة بكم لازم اركب بركب نركب اخد باخد ناخد
+    cities towns bus buses microbus minibus servis coach coaches pullman taxi car train transport transportation road roads route routes way drive driving travel travelling traveling trip journey ride distance far long hours hour km kilometers
+    kilometres miles take takes get getting reach leave leaves run runs going go from between towards toward than it is if i we my me can does do have need want would state condition conditions open closed today tomorrow now ticket tickets
+    book fare cost cheap cheapest fastest quickest fast quick direct daily public by via station garage much many time best"""
 
 
-_NOT_A_ROAD_RE = re.compile(r"طريق الحرير|silk road")
+# Words about a road that the answer has a note for, or that change nothing
+_STATE_OF_THE_ROAD = """امن امنة امان خطر خطير خطيرة حواجز حاجز زحمة تلج ثلج ليل بالليل safe safety danger dangerous risky checkpoint checkpoints traffic snow snowy night paved good bad
+    الصبح صباحا المسا مساء الضهر العصر الليلة بعدين باكر morning evening afternoon noon tonight early late without بدون بلا schedule timetable times جدول مواعيد رحلات رحلة طيارة طيران flight flights plane fly airport مطار""".split()
+_NOT_A_ROAD_RE = re.compile(r"طريق الحرير|silk road|(?<!\w)(?:\w{0,3}(?:سجن|معتقل)|prison|jail)(?!\w)")  # nobody asks for the way to "سجن صيدنايا" as a traveler
 
 
 class Place(NamedTuple):
@@ -78,10 +99,15 @@ class Road(NamedTuple):
 
 
 class RoadQuestion(NamedTuple):
+    """With only a start it asks where one can go from there."""
+
     start: Optional[Place]
     end: Optional[Place]
     names_a_start: bool = False  # also when that place is not on any recorded road
     abroad: str = ""  # the country at the other end, one of the values of `NEIGHBOUR_COUNTRIES`
+    region: Tuple[Place, ...] = ()  # the cities of "the coast", when that is the other end
+    asks_for_towns: bool = False  # "which city is near Homs?"
+    may_be_a_line: bool = False  # "سرفيس عالباب" can be the town or a stop in Aleppo
 
 
 class _Network(NamedTuple):
@@ -154,19 +180,88 @@ def find_road_question(conn: sqlite3.Connection, text: str) -> Optional[RoadQues
     if start and end:
         says_both = {m.role for m in mentions} >= {"start", "end"} and "between" not in joined and "بين" not in words
         return RoadQuestion(start, end) if travels or says_both else None
+    if len(mentions) == 1 and _TOWNS_NEAR_RE.search(joined) and not says_more_than_the_way(text, [mentions[0].place]):
+        return RoadQuestion(mentions[0].place, None, asks_for_towns=True)
+    if abroad := country_abroad(words):
+        says_both = end and not START_WORDS.isdisjoint(words) and not says_more_than_the_way(text, [end], NEIGHBOUR_COUNTRIES)  # "من الأردن لبصرى"
+        return RoadQuestion(start, end, abroad=abroad) if travels or says_both else None
+    if len(mentions) < 2 and (region := _region_at_the_other_end(text, words, network, mentions)):
+        return region
     if not travels:
         return None
-    abroad = country_abroad(words)
-    if abroad:
-        return RoadQuestion(start, end, abroad=abroad)
+    if re.search(r"(?<!\S)(?:airport|\S{0,3}مطار)(?!\S)", joined):
+        return None  # the airport of Damascus is not the city
     if end and ASKS_THE_WAY_RE.search(joined):
         return RoadQuestion(None, end, names_a_start=not START_WORDS.isdisjoint(words))
+    if len(mentions) != 1 or says_more_than_the_way(text, [mentions[0].place]):
+        return None
+    if end and _A_RIDE_RE.search(joined):
+        return RoadQuestion(None, end, may_be_a_line=True)
+    if start and _A_RIDE_RE.search(joined) or not end and _ROADS_RE.search(joined):  # "bus from Homs", "roads in Homs"
+        return RoadQuestion(mentions[0].place, None, may_be_a_line=bool(start))
     return None
+
+
+def _region_at_the_other_end(text: str, words: List[str], network: _Network, mentions: List["_Mention"]) -> Optional[RoadQuestion]:
+    """ "من الشام عالساحل": the roads to Latakia and to Tartus. "Stranded on the road to the coast" asks for no road."""
+    joined = " ".join(words)
+    regions, named = find_regions(joined)
+    if len(regions) != 1 or says_more_than_the_way(text, [m.place for m in mentions], named):
+        return None
+    if not (ASKS_THE_WAY_RE.search(joined) or _A_RIDE_RE.search(joined) or mentions and not START_WORDS.isdisjoint(words)):
+        return None
+    cities = tuple(network.places[g] for g in governorates_of(regions) if not is_reference_only(g) and all(m.place.id != g for m in mentions))
+    at = min(words.index(w) for w in named)
+    is_start = at > 0 and (words[at - 1] in START_WORDS or words[at - 1] in _ARTICLES and words[at - 2 : at - 1] and words[at - 2] in START_WORDS)
+    place = mentions[0].place if mentions else None
+    return RoadQuestion(None, place, region=cities) if is_start else RoadQuestion(place, None, region=cities)
+
+
+def says_more_than_the_way(text: str, places: Iterable[Place] = (), also_known: Iterable[str] = ()) -> bool:
+    """True for "the bus to Homs crashed", which must not read like an answered question."""
+    return bool(words_left(text, [_SAYS_NO_MORE, *also_known, *(w for place in places for key in place.keys for w in key)], asks_only_where=True, knows_places=False))
+
+
+def asks_for_towns_near(conn: sqlite3.Connection, text: str) -> bool:
+    """ "What city is near Homs?" asks for no sights."""
+    question = find_road_question(conn, text)
+    return question is not None and question.asks_for_towns
+
+
+def says_something_else_too(conn: sqlite3.Connection, text: str, also_known: Iterable[str] = ()) -> bool:
+    """ "Lost on the road from Homs to Tartus": the emergency numbers go with the road."""
+    words = split_words(text)
+    places = [m.place for m in _mentions(words, _load(conn))]
+    return says_more_than_the_way(text, places, (*also_known, *_STATE_OF_THE_ROAD, *NEIGHBOUR_COUNTRIES, *find_regions(" ".join(words))[1]))
 
 
 def ends_of_the_way(conn: sqlite3.Connection, text: str) -> Tuple[Optional[Place], Optional[Place]]:
     network = _load(conn)
     return _ends(_mentions(split_words(text), network)) if network.places else (None, None)
+
+
+def one_end_of_the_way(conn: sqlite3.Connection, text: str) -> Optional["_Mention"]:
+    """Homs in "from Homs to Jaramana", when the other end is on no road."""
+    words, network = split_words(text), _load(conn)
+    found = [m for m in _mentions(words, network) if m.role in ("start", "end")] if network.places else []
+    both = not START_WORDS.isdisjoint(words) and (not END_WORDS.isdisjoint(words) or any(letters in ("ل", "لل", "ع", "عال") for w in words for letters, _ in without_joined_letters(w)))
+    return found[0] if len(found) == 1 and both else None
+
+
+def name_of_the_other_end(text: str, place: Place) -> List[str]:
+    """ "jaramana" of "how do I get from Homs to Jaramana", with `place` for Homs."""
+    return words_left(text, [_SAYS_NO_MORE, *(w for key in place.keys for w in key)], asks_only_where=True, knows_places=False)
+
+
+def towns_near(conn: sqlite3.Connection, place: Place) -> List["RoadAnswer"]:
+    """The nearest ones in a straight line, each with its road, or without one when none is on record."""
+    others = [p for p in places_with_a_road(conn) if p.id not in (place.id, *_NOT_A_TOWN) and not is_reference_only(p.governorate_id)]
+    nearest = [t for i, t in enumerate(sorted(others, key=place.straight_km)[:MAX_ROADS_SHOWN]) if i < 2 or place.straight_km(t) <= _NEAR_KM]
+    return sorted((find_way(conn, place, town) or RoadAnswer([place, town], []) for town in nearest), key=lambda w: w.km or place.straight_km(w.stops[-1]))
+
+
+def places_with_a_road(conn: sqlite3.Connection) -> List[Place]:
+    return list(_load(conn).places.values())
 
 
 def names_two_towns(conn: sqlite3.Connection, text: str) -> bool:
@@ -278,6 +373,9 @@ class RoadAnswer(NamedTuple):
         return f"{first} → {last}" if is_en else f"من {first} إلى {last}"
 
     def text(self, is_en: bool) -> str:
+        if not self.roads:
+            km = round(self.stops[0].straight_km(self.stops[-1]))
+            return f"about {km} km in a straight line. I have no record of the road." if is_en else f"نحو {km} كم بخط مستقيم. لا أملك سجلاً للطريق."
         parts = [distance_and_time(self.km, self.minutes, is_en=is_en)]
         if len(self.roads) > 1:
             legs = [
@@ -317,6 +415,21 @@ def _duration_ar(minutes: int) -> str:
     return " و".join(filter(None, (in_hours, in_minutes)))
 
 
+_BESIDE_KM = 35.0
+_NEAR_KM = 80.0
+_NOT_A_TOWN = ("krak_des_chevaliers", "bab_al_hawa", "nasib_border")  # the ids of a castle and two crossings
+
+
+def town_beside(conn: sqlite3.Connection, lat: float, lon: float, *, other_end: Place) -> Optional[Tuple[Place, float]]:
+    """Damascus for Jaramana, which has no road on record, and how far it is: the nearest place, or the nearest city when that one has no way to `other_end`. None when it is not much nearer than that."""
+    here = other_end._replace(lat=lat, lon=lon)
+    farthest = min(_BESIDE_KM, here.straight_km(other_end) / 3)
+    near = [p for p in places_with_a_road(conn) if p.id != other_end.id and p.id not in _NOT_A_TOWN and not is_reference_only(p.governorate_id) and here.straight_km(p) <= farthest]
+    near.sort(key=here.straight_km)
+    nearest = next((p for p in near if (p is near[0] or p.id == p.governorate_id) and find_way(conn, p, other_end)), None)
+    return (nearest, here.straight_km(nearest)) if nearest else None
+
+
 def find_way(conn: sqlite3.Connection, start: Place, end: Place) -> Optional[RoadAnswer]:
     """The recorded corridor between the two, or else the quickest chain of corridors. None if that is a detour.
 
@@ -348,6 +461,11 @@ def find_way(conn: sqlite3.Connection, start: Place, end: Place) -> Optional[Roa
 
 def roads_to(conn: sqlite3.Connection, end: Place) -> List[RoadAnswer]:
     """The recorded roads that lead to a place, those from Damascus and the big cities first."""
+    ways = sorted(_ways_to(conn, end), key=lambda w: (w.stops[0].id != "damascus", w.stops[0].id != w.stops[0].governorate_id, w.minutes))
+    return ways[:MAX_ROADS_SHOWN]
+
+
+def _ways_to(conn: sqlite3.Connection, end: Place) -> List[RoadAnswer]:
     network = _load(conn)
     ways = []
     for road in network.roads:
@@ -355,11 +473,14 @@ def roads_to(conn: sqlite3.Connection, end: Place) -> List[RoadAnswer]:
             other = network.places[road.ends[1] if road.ends[0] == end.id else road.ends[0]]
             if not is_reference_only(other.governorate_id):
                 ways.append(RoadAnswer([other, end], [road]))
-    ways.sort(key=lambda w: (w.stops[0].id != "damascus", w.stops[0].id != w.stops[0].governorate_id, w.minutes))
-    return ways[:MAX_ROADS_SHOWN]
+    return ways
 
 
 # --- where the coaches leave from -----------------------------------------------------------------------------------
+
+
+def roads_from(conn: sqlite3.Connection, start: Place) -> List[RoadAnswer]:
+    return [RoadAnswer(way.stops[::-1], way.roads) for way in roads_to(conn, start)]
 
 
 def departure_terminals(conn: sqlite3.Connection, way: RoadAnswer) -> List[Dict[str, str]]:

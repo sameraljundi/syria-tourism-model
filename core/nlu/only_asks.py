@@ -56,10 +56,14 @@ _ONE_WORD_PLACES = _bare(name for name in _PLACES if " " not in name)
 _LONGER_PLACES = re.compile(r"(?<!\S)(?:[وفبل]|عال?)?(?:%s)(?!\S)" % "|".join(sorted({re.escape(name) for name in _PLACES if " " in name}, key=len, reverse=True)))
 
 
-def words_left(text: str, also_known: Iterable[str] = (), *, asks_only_where: bool = False) -> List[str]:
-    """The words of a message that neither ask, nor name a part of Syria, nor are in `also_known`. With `asks_only_where` a wish to swim or a price is left too."""
-    asks = _ASKS_WHERE if asks_only_where else _ASKS_WHERE | _ASKS_ALSO
-    return beside_places(_WISHES.sub(" ", " ".join(_split(text))), asks | _bare(also_known))
+def words_left(text: str, also_known: Iterable[str] = (), *, asks_only_where: bool = False, knows_places: bool = True) -> List[str]:
+    """The words of a message that neither ask, nor name a part of Syria, nor are in `also_known`.
+
+    With `asks_only_where` a wish to swim or a price is left too, and without `knows_places` also the names of places.
+    """
+    known = (_ASKS_WHERE if asks_only_where else _ASKS_WHERE | _ASKS_ALSO) | _bare(also_known)
+    rest = _WISHES.sub(" ", " ".join(_split(text)))
+    return beside_places(rest, known) if knows_places else [w for w in _split(rest) if known.isdisjoint(_forms(w))]
 
 
 def only_asks(word: str) -> bool:

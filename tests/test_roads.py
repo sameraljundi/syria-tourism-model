@@ -151,7 +151,7 @@ def test_what_is_not_known_about_a_road_is_said(service: SyriaChatService, quest
         "مطاعم على الطريق بين دمشق وحمص", "شو الفرق بين حلب ودمشق", "تاريخ طريق الحرير بين حلب وتدمر", "كيف بوصل على قلعة حلب",
         "كيف بروح على سوق الحميدية بدمشق", "كيف بروح من البرامكة للمزة", "بدي روح على حلب", "وين بروح بحلب؟", "شو في بحمص وحماة؟",
         "رحلة من دمشق لحلب بثلاث أيام", "فندق قريب من الكراج بحلب",
-        "How do I get to Bab Touma from Homs?", "Which is better, Homs or Hama?", "museums in Aleppo and Homs",
+        "Which is better, Homs or Hama?", "museums in Aleppo and Homs",
     ],
 )
 def test_a_question_about_something_else_is_not_about_a_road(service: SyriaChatService, question: str) -> None:
