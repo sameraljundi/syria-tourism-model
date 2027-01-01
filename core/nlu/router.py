@@ -17,6 +17,7 @@ from core.governorates import GOVERNORATE_NAMES
 from core.ingress.pipeline import process_ingress
 from core.ingress.schemas import NormalizedTurn
 from core.safety import detect_emergency, is_reference_only, mentions_food_allergy, tells_what_happened
+from core.nlu.hours_and_prices import asks_what_is_not_on_record
 from core.nlu.lexicons import (
     BUDGET_CUES,
     CITY_COMMUTE_TERMS,
@@ -81,6 +82,9 @@ _NEARNESS = {"قريب", "قريبة", "قريبه", "قريبين", "قرب", "
 _BESIDE = _NEARNESS | {"حد", "اقرب", "near", "nearest", "closest", "beside", "opposite", "next"}
 _SERVICE_TERMS = (DINING_TERMS, SPECIALTY_COFFEE_TERMS, EVENING_CAFE_TERMS, STAY_TERMS)
 _SERVICES = ("dining_discovery", "specialty_coffee", "evening_culture", "stays")
+
+# Their answers say what is known of prices and hours, or begin with a phone number
+_SAY_IT_THEMSELVES = ("money_and_payment", "visiting_rules", "is_it_safe", "medical_wellness", "complaints_audit", "official_contacts", "out_of_scope")
 
 # "فندق فيه مسبح", "مطعم مناسب للأطفال"
 _WHAT_IT_HAS = ("فيه", "فيها", "فيو", "بيه", "بيها", "عنده", "عندو", "عندهم", "مناسب", "مناسبة", "صالح", "مطل", "مطلة", "مجهز", "مجهزة")
@@ -680,6 +684,8 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
         # Search decides whether these words are the name of a place
         hard_constraints["asks_whether_to_go_to"] = unknown_places
         hard_constraints["safety_topics"] = topics_for_a_traveler(norm)
+    if primary_intent not in _SAY_IT_THEMSELVES and (not_on_record := asks_what_is_not_on_record(all_words)):
+        hard_constraints["asks_what_is_not_on_record"] = not_on_record
     if primary_intent in _SERVICES and asks_for_cards(norm):
         hard_constraints["asks_for_cards"] = True
     if primary_intent == "is_it_safe":

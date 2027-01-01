@@ -98,6 +98,24 @@ LOST_PAPERS = AreaAdvisory(
     en="ℹ️ I have no verified steps for lost papers. If you left them in a hotel, a restaurant or a car, ask there first. "
     "Then tell the **police on 112**, and if you are from another country, contact its embassy or foreign ministry.",
 )
+NOT_KNOWN_HOURS = AreaAdvisory(
+    id="not_known_hours",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أملك أوقات دوام موثّقة. اسأل في المكان نفسه أو في فندقك قبل أن تذهب.",
+    en="ℹ️ I have no verified opening hours. Ask at the place itself or at your hotel before you go.",
+)
+
+NOT_KNOWN_PRICES = AreaAdvisory(
+    id="not_known_prices",
+    governorates=[],
+    mentions=[],
+    position="before",
+    ar="ℹ️ لا أملك أسعاراً أو رسوماً موثّقة، وهي تتغيّر. اسأل عن السعر قبل أن تدفع.",
+    en="ℹ️ I have no verified prices or fees, and they change. Ask for the price before you pay.",
+)
+
 NOT_KNOWN_RULES = AreaAdvisory(
     id="not_known_rules",
     governorates=[],
