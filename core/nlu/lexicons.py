@@ -413,8 +413,11 @@ OPEN_OR_CLOSED: Set[str] = {
     f"{state}{end}" for state in ("مفتوح", "مغلق", "مسكر", "مقفل", "فاتح", "شغال", "امن") for end in ("", "ة", "ه", "ين")
 }
 
+# "Al-Kiswah" is no reason to show the stadium of Al-Hasakah
+LATIN_ARTICLES = frozenset({"al", "el", "ash", "ad", "ar", "az", "ez"})
+
 GENERIC_SUBJECT_STOPWORDS: Set[str] = {
-    *OPEN_OR_CLOSED,
+    *OPEN_OR_CLOSED, *LATIN_ARTICLES,
     "في", "من", "الي", "علي", "عن", "مع", "هل", "ما", "ماذا", "اين", "متي", "كيف",
     "كم", "اي", "شو", "وين", "لوين", "ليش", "قديش", "اديش", "كيفو", "كيفها", "بدي", "بدنا", "بدك", "اريد",
     "عطيني", "اعطني", "انطيني", "احسن", "افضل", "احلي", "اهم", "ابرز", "اشهر",
