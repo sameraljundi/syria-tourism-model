@@ -131,6 +131,9 @@ def evaluate_evidence(
     if "sights_of_syria" in frame.hard_constraints and candidates:
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="world_heritage_of_syria")
 
+    if frame.road == "abroad" and candidates:
+        return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="recorded_border_crossings")
+
     if frame.hard_constraints.get("lists_markets") and candidates:
         return CRAGDecision(verdict="CORRECT", accepted_candidates=candidates, reason="recorded_markets")
 
