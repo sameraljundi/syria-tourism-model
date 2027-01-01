@@ -547,6 +547,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     has_stays = any(rec.source_table in _STAY_TABLES for rec in shown)
     has_lines = any(r.source_table == "city_transit_routes" for r in shown)
     intro = _DIALECT_GREETINGS.get(d, _DIALECT_GREETINGS["msa"])[1 if has_stays or has_lines else 0]
+    if town := pack.query_frame.hard_constraints.get("no_places_in"):
+        intro = f"I have no places to visit on record in {town[1]}. These are some of the nearest ones I know:" if is_en else f"لا أملك سجلاً لأماكن تزورها في {town[0]}. هذه بعض أقرب الأماكن التي أعرفها:"
     verdict = pack.crag_verdict
     intent = pack.query_frame.primary_intent
 
