@@ -2037,6 +2037,7 @@
     },
     {
       "slug": "sz_mishwar_106",
+      "not_offered": "Its name means Suicide Rock, and it was the answer to people who wrote that they want to throw themselves from a rock.",
       "governorate_id": "latakia",
       "city_ar": "اللاذقية",
       "category": "natural",
@@ -3168,7 +3169,7 @@
       "name_en": "Pizzeria Al-Kabbas",
       "lat": 35.51772,
       "lon": 35.77648,
-      "summary_ar": "افضل مطعم بيتزا باللاذقية لصاحبه الأستاذ منير كباس",
+      "summary_ar": "مطعم بيتزا في اللاذقية.",
       "summary_en": "Pizzeria Al-Kabbas (source: syrian.zone / Mishwar)",
       "source": "syrian.zone",
       "source_url": "https://syrian.zone/mishwar/212-pizzeria-al-kabbas",
