@@ -191,7 +191,7 @@ def _says_more_than_a_name(turn: NormalizedTurn, frame: QueryFrame, records: Lis
 
 def _says_there_is_no_fee(rec: RetrievedCandidate) -> bool:
     last = rec.history.last_about_access if rec.history else None
-    return bool(last and "without a fee" in last.text_en)
+    return bool(last and re.search(r"\b(?:without a fee|is free)\b", last.text_en))
 
 
 def _is_a_dish(turn: NormalizedTurn, records: List[RetrievedCandidate]) -> bool:
@@ -361,8 +361,9 @@ def compile_evidence_pack(
     if frame.road and _asks_if_the_road_is_open(turn):
         not_on_record = [what for what in not_on_record if what != "opening_hours"]  # the answer begins with what is not known of it
     if not_on_record and _SAYS_IT_IS_NOT_KNOWN.isdisjoint(frame.hard_constraints) and not tells_what_happened(turn.clean_text):
+        says_it_is_free = any(_says_there_is_no_fee(r) for r in shown if r is shown[0] or r.named_in_question)
         notes = {"opening_hours": NOT_KNOWN_HOURS, "prices": NOT_KNOWN_PRICES}
-        advisories[:0] = [notes[what] for what in not_on_record if not (what == "prices" and shown and _says_there_is_no_fee(shown[0]))]
+        advisories[:0] = [notes[what] for what in not_on_record if not (what == "prices" and says_it_is_free)]
     if frame.hard_constraints.get("asks_about_entry") and frame.entity_resolution_type != "ACTION_OR_SAFETY":
         advisories.insert(0, NOT_KNOWN_ENTRY)
     if has_food_allergy:
@@ -406,7 +407,7 @@ def compile_evidence_pack(
         not frame.topic_recognised
         and not is_word_meaning
         and not tells_history
-        and (_says_more_than_a_name(turn, frame, decision.accepted_candidates) or not _only_names_a_place(asked_words, frame, decision.accepted_candidates))
+        and (frame.hard_constraints.get("says_more_than_a_name") or _says_more_than_a_name(turn, frame, decision.accepted_candidates) or not _only_names_a_place(asked_words, frame, decision.accepted_candidates))
     ):
         if frame.hard_constraints.get("warned_by_a_name") and not shown:
             advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "تهت بأم باطنة": somebody who is lost there reads them before the warning

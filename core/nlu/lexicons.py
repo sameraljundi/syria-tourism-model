@@ -48,6 +48,8 @@ MULTIWORD_GOVERNORATE_ALIASES: List[Tuple[str, str]] = [
     ("damascus countryside", "rif_dimashq"),
     ("deir ez-zor", "deir_ez_zor"),
     ("deir ezzor", "deir_ez_zor"),
+    ("der ezzor", "deir_ez_zor"),
+    ("dayr az zawr", "deir_ez_zor"),
     ("as-suwayda", "as_suwayda"),
     ("al-hasakah", "al_hasakah"),
     ("krak des chevaliers", "homs"),
@@ -85,7 +87,7 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "النواعير": "hama", "نواعير": "hama",
     # Latakia
     "اللاذقية": "latakia", "لاذقية": "latakia", "لاذقيه": "latakia", "latakia": "latakia", "lattakia": "latakia",
-    "lazkiye": "latakia", "lattaquie": "latakia", "اوغاريت": "latakia", "ugarit": "latakia", "كسب": "latakia",
+    "lazkiye": "latakia", "lattaquie": "latakia", "ladhiqiyah": "latakia", "ladhiqiya": "latakia", "اوغاريت": "latakia", "ugarit": "latakia", "كسب": "latakia",
     "kassab": "latakia", "صلنفة": "latakia", "صلنفه": "latakia", "slenfeh": "latakia",
     "مشقيتا": "latakia", "جبلة": "latakia", "الحفة": "latakia",
     # Tartus
@@ -94,26 +96,28 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "بانياس": "tartus", "صافيتا": "tartus", "safita": "tartus", "دريكيش": "tartus",
     "المرقب": "tartus", "الكفرون": "tartus", "كفرون": "tartus",
     # Idlib
-    "ادلب": "idlib", "idlib": "idlib", "ايبلا": "idlib", "ebla": "idlib",
+    "ادلب": "idlib", "idlib": "idlib", "edlib": "idlib", "ايبلا": "idlib", "ebla": "idlib",
     "سرجيلا": "idlib", "البارة": "idlib", "معرة": "idlib",
     # Daraa
     "درعا": "daraa", "daraa": "daraa", "بصري": "daraa", "bosra": "daraa",
     "حوران": "daraa", "شهاب": "daraa",
     # As-Suwayda
     "السويداء": "as_suwayda", "سويداء": "as_suwayda", "suwayda": "as_suwayda",
-    "sweida": "as_suwayda", "شهبا": "as_suwayda", "قنوات": "as_suwayda",
+    "sweida": "as_suwayda", "soueida": "as_suwayda", "soueidah": "as_suwayda", "souaida": "as_suwayda", "swayda": "as_suwayda", "شهبا": "as_suwayda", "قنوات": "as_suwayda",
     "صلخد": "as_suwayda", "salkhad": "as_suwayda",
     # Quneitra
     "القنيطرة": "quneitra", "قنيطرة": "quneitra", "quneitra": "quneitra",
+    "kuneitra": "quneitra", "kuneitrah": "quneitra", "kunaitra": "quneitra", "qunaytirah": "quneitra", "qunaytra": "quneitra",
     "الجولان": "quneitra", "جولان": "quneitra", "golan": "quneitra",
     # Deir ez-Zor
     "دير الزور": "deir_ez_zor", "ماري": "deir_ez_zor", "البوكمال": "deir_ez_zor",
     "deir": "deir_ez_zor",
     # Raqqa
-    "الرقة": "raqqa", "رقة": "raqqa", "raqqa": "raqqa", "الرافقة": "raqqa",
+    "الرقة": "raqqa", "رقة": "raqqa", "raqqa": "raqqa", "raqqah": "raqqa", "rakka": "raqqa", "rakkah": "raqqa", "الرافقة": "raqqa",
     "جعبر": "raqqa", "الرصافة": "raqqa", "الطبقة": "raqqa",
     # Al-Hasakah
     "الحسكة": "al_hasakah", "حسكة": "al_hasakah", "hasakah": "al_hasakah",
+    "hassakeh": "al_hasakah", "hassake": "al_hasakah", "hassaka": "al_hasakah", "hassakah": "al_hasakah", "hasake": "al_hasakah",
     "القامشلي": "al_hasakah", "قامشلي": "al_hasakah", "qamishli": "al_hasakah",
     "اوركيش": "al_hasakah",
 }

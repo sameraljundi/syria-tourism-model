@@ -13,19 +13,22 @@ from typing import Any, FrozenSet, List, Tuple
 from core.ingress.english_spelling import correct_spelling
 from core.ingress.other_languages import TRAVEL_WORDS, is_answered_in_english, is_in_english, is_in_other_language, plain_words
 from core.ingress.schemas import NormalizedTurn
+from core.nlu.only_asks import words_left
 from core.nlu.router import analyze_message
 from core.nlu.schemas import QueryFrame
 from core.retrieval.lexicon import GOVERNORATE_KEYS
+from core.retrieval.other_spellings import with_recorded_names
 
 _WITH_DIGIT_RE = re.compile(r"[^\W\d]*\d\w*")
 _FOREIGN_RE = re.compile(r"\((?:FR|TR)\)$")
 
 
 @lru_cache(maxsize=4)
-def _dictionary(db_path: str) -> Tuple[FrozenSet[str], FrozenSet[str]]:
+def _dictionary(db_path: str) -> Tuple[FrozenSet[str], FrozenSet[str], FrozenSet[str]]:
     """All spellings in the dictionaries ("mont qassioun"), and the words of the Arabic and English ones ("rummaneh", "maydan").
 
     The search index does not have them. Spellings marked "(FR)" or "(TR)" are French and Turkish, and pieces of "mana2ish" are no words.
+    The last set has the spellings without the French and Turkish ones, which the search does not know.
     """
     with closing(sqlite3.connect(db_path)) as conn:
         rows = conn.execute(
@@ -36,6 +39,7 @@ def _dictionary(db_path: str) -> Tuple[FrozenSet[str], FrozenSet[str]]:
     return (
         frozenset(" ".join(plain_words(_FOREIGN_RE.sub("", text))) for text in spellings),
         frozenset(plain_words(_WITH_DIGIT_RE.sub(" ", known))),
+        frozenset(" ".join(plain_words(text)) for text in spellings if not _FOREIGN_RE.search(text)),
     )
 
 
@@ -95,11 +99,18 @@ def read_message(message: str, *, db_path: Path | str, **hints: Any) -> Tuple[No
     as_typed, dictionary = turn.clean_text, _dictionary(str(db_path))[1]
     index = _index_words(str(db_path)) | _names_of_towns(str(db_path)) | _long_names(plain_words(as_typed), _dictionary(str(db_path))[0])
     best = turn, frame
-    if corrected := correct_spelling(as_typed, index | dictionary):
+    text, name = with_recorded_names(as_typed, _dictionary(str(db_path))[2], db_path=str(db_path))
+    if text != as_typed:
+        best = analyze_message(text, **hints)
+    if corrected := correct_spelling(text, index | dictionary):
         best = analyze_message(corrected, **hints)
     # The dictionaries have spellings such as "shwarma", which the rules do not know. They count as mistakes when no topic or no place was understood
-    if not (best[1].topic_recognised and best[1].governorate_ids) and (corrected := correct_spelling(as_typed, index, dictionary)):
+    if not (best[1].topic_recognised and best[1].governorate_ids) and (corrected := correct_spelling(text, index, dictionary)):
         best = analyze_message(corrected, **hints)
     if best[0] is turn or frame.primary_intent in ("official_contacts", "out_of_scope") and best[1].primary_intent != "official_contacts":
         return turn, frame  # an emergency is never corrected away
+    if text != as_typed and not frame.topic_recognised and words_left(text, [name]):
+        # "men with guns in Hamidiyeh souk" and "I am stuck in Krak de Chevalier" keep the emergency numbers
+        best[1].topic_recognised = False
+        best[1].hard_constraints["says_more_than_a_name"] = True
     return best[0].model_copy(update={"raw_text": turn.raw_text, "misspelled_text": as_typed}), best[1]

@@ -45,7 +45,7 @@ _WORD_RE = re.compile(r"[^\W_]+")
 _FILLERS = {"في", "the", "of", "in", "at", "and", "al", "el"}
 # "Masyaf Citadel" and "Masyaf Castle" are one place, and so are "Convent" and "Monastery" of Saint Thecla
 _SAME_WORD = {"مسجد": "جامع", "castle": "citadel", "fortress": "citadel", "convent": "monastery", "basilica": "church", "cathedral": "church"}
-_ENGLISH_KINDS = {"citadel", "castle", "fortress", "monastery", "convent", "church", "basilica", "cathedral", "mosque", "museum"}
+ENGLISH_KINDS = {"citadel", "castle", "fortress", "monastery", "convent", "church", "basilica", "cathedral", "mosque", "museum"}
 _MAX_NAME_WORDS = 6
 _KINDS_OF_PLACES = {word for kind in PLACE_KINDS for word in split_words(kind)}
 
@@ -125,7 +125,7 @@ def _one_spelling(word: str) -> str:
 def _kind_first(words: List[str]) -> List[str]:
     """English can say what a place is at the end: "Homs Citadel" is "Citadel of Homs", "Arwad Citadel Museum" is a museum."""
     before_of = words[: words.index("of")] if "of" in words else words
-    kinds = [i for i, w in enumerate(before_of) if w in _ENGLISH_KINDS] or [i for i, w in enumerate(words) if w in _ENGLISH_KINDS]
+    kinds = [i for i, w in enumerate(before_of) if w in ENGLISH_KINDS] or [i for i, w in enumerate(words) if w in ENGLISH_KINDS]
     return [words[kinds[-1]], *words[: kinds[-1]], *words[kinds[-1] + 1 :]] if kinds else words
 
 
