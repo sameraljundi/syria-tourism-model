@@ -238,7 +238,11 @@ def _inner_index(db_file: str, mtime: float) -> Dict[Key, List[NamedRecord]]:
 
 def _best_by_governorate(index: Dict[Key, List[NamedRecord]], records: Iterable[NamedRecord]) -> Dict[str, NamedRecord]:
     best: Dict[str, NamedRecord] = {}
+    asked_for: Dict[str, NamedRecord] = {}  # the record that has the name in the question
     for record in records:
+        known = asked_for.get(record.governorate_id)
+        if known is None or record.rank < known.rank:
+            asked_for[record.governorate_id] = record
         # The same place can have a better record under its other name ("Krak des Chevaliers", "قلعة الحصن")
         same_place = [
             r for name in sorted(record.names) for r in index.get(name, ())
@@ -250,8 +254,8 @@ def _best_by_governorate(index: Dict[Key, List[NamedRecord]], records: Iterable[
                 best[record.governorate_id] = candidate
     order = list(GOVERNORATE_NAMES)
     # Areas the guide only describes come last, so that they never push another place out of the answer
-    likeliest = sorted(best.values(), key=lambda r: (is_reference_only(r.governorate_id), r.rank[:3], order.index(r.governorate_id)))
-    return {r.governorate_id: r for r in likeliest}
+    likeliest = sorted(best, key=lambda gid: (is_reference_only(gid), asked_for[gid].rank[:3], order.index(gid)))
+    return {gid: best[gid] for gid in likeliest}
 
 
 def _after_a_letter(span: List[str]) -> List[Key]:

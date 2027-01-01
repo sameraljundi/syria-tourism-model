@@ -100,3 +100,10 @@ def test_places_that_are_not_offered_have_a_reason(conn: sqlite3.Connection) -> 
     withheld = {record["slug"]: record["not_offered"] for record in records if "not_offered" in record}
     assert set(withheld) == {"sz_mishwar_106"} and all(len(reason) > 20 for reason in withheld.values())
     assert not conn.execute("SELECT slug FROM places WHERE slug = 'sz_mishwar_106';").fetchall()
+
+
+@pytest.mark.parametrize("question", ["الجامع الأموي", "مين مدفون بالجامع الأموي؟", "وين الجامع الأموي؟"])
+def test_the_umayyad_mosques_stay_before_the_mosque_of_maarrat(service: SyriaChatService, question: str) -> None:
+    """An English name that two records share joins them, and the joined record must not move up in the Arabic answer."""
+    lines = [line for line in service.reply(question, dialect="damascene")["reply"].split("\n") if line.startswith("• ")]
+    assert "دمشق" in lines[0] and "بحلب" in lines[1] and "معرة النعمان" in lines[2], lines
