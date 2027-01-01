@@ -200,7 +200,9 @@ def test_an_unknown_hotel_stays_unknown_beside_another_stop(service: SyriaChatSe
     assert found == [] and "النجمة" in reply
 
 
-@pytest.mark.parametrize("question, quarter", [("فندق بعفرين", "عفرين"), ("فندق بالبرامكة", "البرامكة"), ("فندق بباب السباع", "باب السباع"), ("فندق بساروجة", "ساروجة")])
+@pytest.mark.parametrize("question, quarter", [
+    ("فندق بعفرين", "عفرين في محافظة حلب"), ("فندق بالبرامكة", "البرامكة في دمشق"), ("فندق بباب السباع", "باب السباع في محافظة حمص"), ("فندق بساروجة", "ساروجة في دمشق"),
+])
 def test_a_quarter_without_a_position_is_said_to_be_unknown(service: SyriaChatService, question: str, quarter: str) -> None:
     reply, _ = _ask(service, question)
     assert f"{HOW_FAR[0]} {quarter}:" in reply

@@ -15,7 +15,7 @@ from datetime import date
 from functools import partial
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from pydantic import BaseModel, Field
 
@@ -46,6 +46,7 @@ from core.retrieval.lexicon import (
     GENERIC_WORDS,
     IMPORTED_TRUST_TIERS,
     VERIFIED_TRUST_TIER,
+    LexiconMatch,
     explain_word,
     find_name,
     match_place_and_dish_names,
@@ -82,6 +83,7 @@ from core.retrieval.nearness import (
     km_outside_the_city,
     names_without_position,
     nearest_first,
+    town_of_the_dictionary,
     town_in_name,
     where_it_is,
 )
@@ -466,7 +468,9 @@ def _retrieve_food_near(
     dictionary = match_place_and_dish_names(conn, turn.clean_text)
     spots = find_spots(conn, turn.clean_text, dictionary, frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
     asked = [w for w in split_words(turn.clean_text) if w not in ("al", "el", "the", "a", "an")]
-    if _asks_for_one_by_name(frame, match, spots) or (match and match.covered_words >= len(asked)):
+    if not spots and _is_in_a_known_town(conn, turn, frame, match, dictionary):
+        return _food_of_the_governorate(conn, frame, limit=limit)
+    if _asks_for_one_by_name(frame, match, [s.name for s in spots]) or (match and match.covered_words >= len(asked)):
         return []  # "مشتى حلو" is the name of a town and asks for nothing sweet
     spots = [s for s in spots if not _is_food(conn, s, dictionary)]
     if match and any(is_food_record(conn, r.table, r.slug) for r in match.records.values()):
@@ -482,10 +486,22 @@ def _is_food(conn: sqlite3.Connection, spot: SpotInQuestion, dictionary: Sequenc
     return bool(dishes) or is_name_of_food(conn, spot.spot.name_ar)
 
 
+def _places_for_food(conn: sqlite3.Connection, frame: QueryFrame, governorates: Iterable[str]) -> List[RetrievedCandidate]:
+    there = frame.model_copy(update={"governorate_ids": list(governorates), "neighborhoods": []})
+    food = [*_retrieve_culinary_districts(conn, there, limit=None), *(r for r in _restaurants(conn) if r.governorate_id in there.governorate_ids)]
+    return for_this(frame.primary_intent, _retrieve_evening_zones(conn, there, limit=None), food)
+
+
+def _food_of_the_governorate(conn: sqlite3.Connection, frame: QueryFrame, *, limit: int) -> List[RetrievedCandidate]:
+    """For a town without a position: first the places known for the food that is asked for."""
+    records = _places_for_food(conn, frame, frame.governorate_ids)
+    records.sort(key=lambda r: -len(set(r.matched_subject_tokens) & set(frame.food_categories)))
+    ranked = _retrieve_ranked_food_places(conn, frame, limit=2) if frame.primary_intent == "dining_discovery" else []
+    return [*records[:2], *ranked, *records[2:]][:limit]
+
+
 def _food_near(conn: sqlite3.Connection, frame: QueryFrame, spots: List[SpotInQuestion], *, limit: int) -> List[RetrievedCandidate]:
-    everywhere = frame.model_copy(update={"governorate_ids": list(GOVERNORATE_NAMES), "neighborhoods": []})
-    food = [*_retrieve_culinary_districts(conn, everywhere, limit=None), *_restaurants(conn)]
-    records = for_this(frame.primary_intent, _retrieve_evening_zones(conn, everywhere, limit=None), food)
+    records = _places_for_food(conn, frame, GOVERNORATE_NAMES)
     lists: List[List[RetrievedCandidate]] = []
     near: List[NearPlace] = []
     for spot, *_ in spots:
@@ -764,7 +780,9 @@ def _retrieve_stays_near(
     """The hotels nearest to the town, quarter or sight in the question, or none if it names only a governorate."""
     dictionary = match_place_and_dish_names(conn, turn.clean_text)
     spots = find_spots(conn, turn.clean_text, dictionary, frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
-    named_hotel = _asks_for_one_by_name(frame, match, spots)
+    if not spots and _is_in_a_known_town(conn, turn, frame, match, dictionary):
+        return []
+    named_hotel = _asks_for_one_by_name(frame, match, [s.name for s in spots])
     if not spots and not named_hotel and (cities := cities_beside_another_stop(conn, turn.clean_text)):
         frame.governorate_ids = cities
         _is_a_list(frame)
@@ -809,9 +827,24 @@ def _is_a_list(frame: QueryFrame) -> None:
     frame.entity_resolution_type, frame.named_entity_candidate, frame.needs_clarification = "CATEGORY_QUERY", None, False
 
 
-def _asks_for_one_by_name(frame: QueryFrame, match: Optional[NameMatch], spots: List[SpotInQuestion]) -> bool:
+def _is_in_a_known_town(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], dictionary: Sequence[LexiconMatch]) -> bool:
+    """True for "hotels in Al-Rastan". The places of its governorate are the answer, which says that the distance is not known."""
+    town = town_of_the_dictionary(conn, turn.clean_text, dictionary)
+    if town is None or _asks_for_one_by_name(frame, match, [town.matched_words]):
+        return False
+    here_ar, here = GOVERNORATE_NAMES[town.governorate_id]
+    is_city = town.governorate_id == "damascus"
+    frame.near = [NearPlace(
+        name_ar=f"{town.canonical_ar} في {'' if is_city else 'محافظة '}{here_ar}", name_en=f"{town.canonical_en.split(',')[0]} in {'' if is_city else 'the governorate of '}{here}",
+    )]
+    frame.governorate_ids = frame.hard_constraints["governorate_ids"] = [town.governorate_id]
+    _is_a_list(frame)
+    return True
+
+
+def _asks_for_one_by_name(frame: QueryFrame, match: Optional[NameMatch], places: Iterable[Sequence[str]]) -> bool:
     """True for "فندق النجمة بتدمر": without the place, a name is left. "Hotel in Kassab" is no name, although one hotel is called "… Hotel Kassab"."""
-    place = {stem for spot in spots for word in spot.name for stem in stems(word)} | _KINDS_OF_PLACES
+    place = {stem for name in places for word in name for stem in stems(word)} | _KINDS_OF_PLACES
     name = [*split_words(frame.named_entity_candidate or ""), *(match.words if match and match.names_a_hotel else ())]
     return any(stems(w).isdisjoint(place) and w not in GENERIC_WORDS for w in name)
 
