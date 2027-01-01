@@ -91,6 +91,7 @@ from core.retrieval.nearness import (
     where_it_is,
 )
 from core.retrieval.plans import TravelPlan, months_of, months_text, plan_called, plans_for, plans_through, stages_text
+from core.retrieval.closed_areas import closed_areas_called, is_called_by_its_name, is_said_to_be_a_quarter, short_name_asked_about
 from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
 from core.retrieval.roads import (
     TRAVEL_RE,
@@ -1970,7 +1971,9 @@ def _without_vowels(name: str) -> str:
 
 _IN_TOWN_KM = 4.0
 _MAX_LINES_NAMED = 3
+_MAX_SHOWN = 4  # an answer names no more records than this
 _MAX_RECORDS_OF_A_PLACE = 3
+_MAX_HOMES_OF_A_TOWN = 2  # Al-Qusour is a quarter of three cities, and the facts of each are long
 _STREET_OR_QUARTER = set(split_words("شارع حي ساحة دوار street quarter square roundabout neighborhood neighbourhood"))
 _AND_ANOTHER_PLACE_RE = re.compile(r"\s*[,،&/]\s*|\s+and\s+|\s+و(?=\w)")
 
@@ -2463,6 +2466,8 @@ def _retrieve_by_name_and_intent(
                 frame.primary_intent = "general_syria"  # "شو صار بتدمر؟": the place has dated events of its own
             if named and not frame.hard_constraints.get("governorate_ids"):
                 frame.governorate_ids = list(dict.fromkeys(n.governorate_id for n in named))
+            elif not named:
+                _look_up_the_town_that_may_be_unsafe(conn, turn, frame)
         if len(named) > 1 and frame.primary_intent != "is_it_safe":
             return _attach_crowd_hints(conn, named[:limit])
         if match is None and frame.primary_intent == "general_syria" and _AT_THE_AIRPORT_RE.search(" ".join(split_words(turn.clean_text))):
@@ -2821,12 +2826,40 @@ def _place_that_is_asked_about(
     conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch], named: List[RetrievedCandidate]
 ) -> List[RetrievedCandidate]:
     """The place in "هل تدمر آمنة؟". "السفر لدير الزور آمن؟" is about the governorate, not about "السوق المقبّى (دير الزور)"."""
+    words = split_words(turn.clean_text)
+    everyday = [m for m in match_place_and_dish_names(conn, turn.clean_text) if m.is_place and not is_called_by_its_name(m, words)]
+    if any(match is None or match.covered_words <= len(m.matched_words) for m in everyday):
+        frame.governorate_ids = frame.hard_constraints.get("governorate_ids") or [g for g in (frame.context_governorate,) if g]
+        return []  # "هل البلد آمنة؟" is not about Daraa al-Balad
     if named and match:
         area = GOVERNORATE_NAMES.get(named[0].governorate_id, ("", ""))
         if not any(is_named(*area, words) for words in (match.words, tuple(map(strip_proclitic_token, match.words)))):
             return named
     _apply_dictionary_names(conn, turn, frame)
     return _retrieve_named_places(conn, turn, frame)[:1]
+
+
+def _look_up_the_town_that_may_be_unsafe(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> None:
+    """ "Is Manbij safe?": no record has that name, but the dictionary knows that it is in Aleppo Governorate, which has facts of its own."""
+    asks = frame.hard_constraints
+    words = split_words(turn.clean_text)
+    called = match_place_and_dish_names(conn, turn.clean_text) or short_name_asked_about(conn, words)
+    towns = [
+        m for m in called
+        if m.is_place and m.governorate_id in GOVERNORATE_NAMES and is_called_by_its_name(m, words)
+        # "Al-Ghouta, Homs" is a quarter. Who asks about "الغوطة" means the one around Damascus
+        and ("," not in m.canonical_en or is_reference_only(m.governorate_id) or is_said_to_be_a_quarter(m, words))
+    ]
+    if asks.get("governorate_ids") or asks["whole_country"]:
+        return
+    if not towns and (areas := closed_areas_called(conn, turn.clean_text).named):
+        frame.governorate_ids = sorted(areas)  # "هل عتيل آمنة؟": the dictionary does not have that village
+    if len(towns) != 1:
+        return
+    homes = governorates_called(conn, towns[0], with_what_it_is_not=False)
+    if len(homes) <= _MAX_HOMES_OF_A_TOWN:
+        frame.governorate_ids = [g for g in GOVERNORATE_NAMES if g in homes]
+        asks["town_that_may_be_unsafe"] = (towns[0].canonical_ar, towns[0].canonical_en.split(",")[0])
 
 
 def _names_another_first(match: NameMatch, first: RetrievedCandidate) -> bool:
@@ -2852,11 +2885,37 @@ def retrieve_for_frame(
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
     found = _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
+    found = _warn_of_the_areas_named(turn, frame, found, Path(db_path))
     if not frame.near and frame.road != "abroad" and frame.entity_resolution_type != "NAMED_ENTITY" and any(c.source_table in _OUTINGS for c in found):
         found = _say_what_is_outside_the_city(turn, frame, found, Path(db_path))
     if frame.stay_wishes and found:
         frame.unknown_wishes = _wishes_without_record(frame, found, Path(db_path))
-    return _whose_past_is_asked(turn, frame, found) if asks_about_history(turn.normalized_ar) else found
+    # "مشروع دمر" is a quarter of Damascus, and the word also means "destroyed"
+    return _whose_past_is_asked(turn, frame, found) if asks_about_history(turn.normalized_ar) and frame.primary_intent != "is_it_safe" else found
+
+
+def _warn_of_the_areas_named(turn: NormalizedTurn, frame: QueryFrame, found: List[RetrievedCandidate], db_path: Path) -> List[RetrievedCandidate]:
+    """The warning for Quneitra goes with every answer to a question that names Umm Batna, whatever was found or not."""
+    if not db_path.exists():
+        return found
+    said = frame.hard_constraints.get("governorate_ids") or ()
+    with SyriaOfflineSearchDB(db_path) as db:
+        conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        areas, also_in = closed_areas_called(conn, turn.clean_text, says_where=bool(said))
+        if turn.latin_text and not areas:
+            areas = closed_areas_called(conn, turn.latin_text).named  # "7adar aman?"
+    beside = {word for place in frame.near for word in split_words(f"{place.name_ar} {place.name_en}")}
+    if areas and frame.governorate_ids and not any(map(is_reference_only, frame.governorate_ids)) and all(beside.issuperset(name) for name in areas.values()):
+        also_in, areas = set(areas), {}  # "hotels in Qanawat" are those of the quarter in Damascus, which the dictionary does not have
+    if areas:
+        also_in = set()
+        frame.hard_constraints["warned_by_a_name"] = set(areas).isdisjoint([*said, *frame.hard_constraints.get("areas", ())])
+        frame.hard_constraints["areas"] = sorted({*areas, *frame.hard_constraints.get("areas", ())})
+    if also_in.difference(c.governorate_id for c in found[:_MAX_SHOWN]) and not frame.same_name_governorates:
+        frame.same_name_governorates = [*frame.governorate_ids, *sorted(also_in.difference(frame.governorate_ids))]
+    if areas and not said and not frame.road and frame.primary_intent in _ABOUT_A_PLACE_INTENTS and all(c.governorate_id not in areas and not c.named_in_question for c in found):
+        return []  # a beach in Latakia called Umm al-Tuyour is no answer to "can I go to Umm Batna?"
+    return found
 
 
 def _say_what_is_outside_the_city(turn: NormalizedTurn, frame: QueryFrame, found: List[RetrievedCandidate], db_path: Path) -> List[RetrievedCandidate]:
