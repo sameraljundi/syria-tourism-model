@@ -108,6 +108,14 @@ NOT_KNOWN_RULES = AreaAdvisory(
 )
 
 
+# Above a list that does not have what was asked: other museums for "museum of cars"
+CLOSEST_RESULTS = AreaAdvisory(
+    id="closest_results", governorates=[], mentions=[], position="before",
+    ar="ℹ️ لم أجد هذا بالضبط. وهذه أقرب النتائج.",
+    en="ℹ️ I did not find exactly that. These are the closest results.",
+)
+
+
 # Opens any answer to a traveler who mentions a food allergy. The guide has no reliable list of ingredients.
 FOOD_ALLERGY = AreaAdvisory(
     id="food_allergy",

@@ -96,9 +96,11 @@ _NAMED_VENUE_EN_RE = re.compile(
 _EN_VENUE_SUFFIX_RE = re.compile(
     r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}\s+(?:Bistro|Inn|Restaurant|Cafe|Coffee|Hotel|Lounge|Bakery|Diner|Eatery|Grill|Pizzeria|Suites|Resort))\b"
 )
+# A word may join what stands before the kind of place ("بالقلعة", "عهالمطعم"), but "تل" is no hill in "كتل", nor "دير" a monastery in "مدير"
 _AR_NAMED_VENUE_RE = re.compile(
-    r"(?:(?:مطعم|مقهى|مقهي|كافيه|قهوة|قهوه|فندق|اوتيل|(?<![\u0621-\u064A])نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح|حمام|خان|سوق|كراج|تكية|تكيه|بيمارستان|برج|نبع|تل)\s+)"
-    r"((?:[\u0621-\u064A\u0671-\u06D3]+(?:\s+[\u0621-\u064A\u0671-\u06D3]+){0,2}))"
+    r"(?<![\u0621-\u064A])(?:[وفبلعه]{0,2}(?:ال|ل)?)(?=[\u0621-\u064A])"
+    r"(?P<name>(?:(?:مطعم|مقهى|مقهي|كافيه|قهوة|قهوه|فندق|اوتيل|(?<![\u0621-\u064A])نزل|بيتزا|قلعة|قلعه|قصر|جامع|مسجد|دير|كنيسة|كنيسه|كنيس|متحف|شلال|شلالات|جزيرة|جزيره|معبد|مسرح|ضريح|حمام|خان|سوق|كراج|تكية|تكيه|بيمارستان|برج|نبع|تل)\s+)"
+    r"(?P<tail>(?:[\u0621-\u064A\u0671-\u06D3]+(?:\s+[\u0621-\u064A\u0671-\u06D3]+){0,2})))"
 )
 
 
@@ -329,11 +331,11 @@ def _extract_named_entity_candidate(
     if not m or (primary_intent in _SERVICES and not _NEARNESS.isdisjoint(norm[: m.start()].split())):
         return None
 
-    head_and_tail = m.group(0).strip()
+    head_and_tail = m.group("name").strip()
     # Never misparse the governorate name "دير الزور" as a monastery/venue named "الزور"!
     if head_and_tail.startswith(("دير الزور", "دير زور")):
         return None
-    tail_raw = m.group(1).strip()
+    tail_raw = m.group("tail").strip()
     tail_tokens: List[str] = []
     tail_words = tail_raw.split()
     for tok in tail_words:

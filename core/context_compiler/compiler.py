@@ -13,8 +13,9 @@ from typing import Any, Dict, List, Optional, Tuple
 from pydantic import BaseModel, Field
 
 from core.context_compiler.traveler_text import safety_note, site_danger_note, traveler_text, visit_note
-from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note
+from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, get_curated_dining_district_note, is_kind_of_place
 from core.governorates import GOVERNORATE_NAMES, governorate_name
+from core.ingress.english_spelling import is_known
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.only_asks import words_left
@@ -26,7 +27,7 @@ from core.retrieval.crossings import BORDER_CROSSING
 from core.retrieval.plans import months_text
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language, says_only_what_and_where
-from core.retrieval.lexicon import BRACKETS_RE
+from core.retrieval.lexicon import BRACKETS_RE, split_words
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.kinds_of_sights import KINDS, nature_asked_about
@@ -36,6 +37,7 @@ from core.nlu.where_here import EMBASSY, FLIGHT, SERVICES
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
 from core.safety import (
+    CLOSEST_RESULTS,
     EMERGENCY_NUMBERS,
     EMERGENCY_NUMBERS_FIRST,
     FOOD_ALLERGY,
@@ -178,6 +180,34 @@ def _says_more_than_a_name(turn: NormalizedTurn, frame: QueryFrame, records: Lis
     return all(words_left(turn.clean_text, [*kinds, r.name_ar, r.name_en, *r.other_names]) for r in records)
 
 
+def _is_a_dish(turn: NormalizedTurn, records: List[RetrievedCandidate]) -> bool:
+    """ "رز ببزاليا وجزر", where جزر are carrots and no islands."""
+    asked = set(split_words(turn.clean_text))
+    return any(asked <= set(split_words(name)) for r in records if r.source_table == "dishes" for name in (r.name_ar, r.name_en))
+
+
+def _lacks_what_was_asked(turn: NormalizedTurn, frame: QueryFrame, asked_words: List[str], candidates: List[RetrievedCandidate], decision: CRAGDecision) -> bool:
+    """True for "museum of cars in Damascus": the list has museums, and no museum that was found says anything of cars.
+
+    Only for English, as Arabic names begin with the kind of place and the evidence gate says when it does not know one. A word
+    that is not English can be another spelling of a name on the list ("Azem Palace"), and a message that says anything else
+    can come from somebody in trouble.
+    """
+    if decision.reason != "subject_match_gate_passed" or any(r.named_in_question for r in decision.accepted_candidates):
+        return False
+    asked = re.search(r"\b(?:(\w+) of (?:the )?(\w+)|(\w+) (\w+))(?= (?:in|near|at)\b|$)", " ".join(split_words(turn.clean_text)))
+    if not asked:
+        return False
+    kind, what = (asked[1], asked[2]) if asked[1] else (asked[4], asked[3])
+    if not is_kind_of_place(kind) or is_kind_of_place(what) or what not in asked_words or not (what.isascii() and is_known(what)):
+        return False
+    is_a_question = bool(asked[1]) or asks_something(turn.clean_text) or bool(frame.hard_constraints.get("governorate_ids"))
+    if not is_a_question or not words_left(what) or words_left(turn.clean_text, [kind, what]):
+        return False
+    texts = [" ".join([r.name_ar, r.name_en, r.summary_ar, r.summary_en, *r.other_names]).lower() for r in candidates]
+    return not any(match_tokens(text, [what]) or re.search(rf"\b{what[:5]}", text) for text in texts)  # "medicine" for "medical"
+
+
 def _is_the_name(text: str, record: RetrievedCandidate) -> bool:
     words = [w for w in re.findall(r"\w+", text) if len(w) > 1]
     return len(match_tokens(" ".join([record.name_ar, record.name_en, *record.other_names]), words)) == len(words)
@@ -245,7 +275,7 @@ def compile_evidence_pack(
     if has_food_allergy:
         # The word "pistachio" finds the pistachio sweets, for a traveler who must not eat them
         candidates = [c for c in candidates if c.source_table not in _FOOD_TABLES]
-    decision: CRAGDecision = evaluate_evidence(frame, candidates)
+    decision: CRAGDecision = evaluate_evidence(frame, candidates, turn.clean_text)
     if frame.in_other_language and not _names_what_it_shows(frame):
         # Records that share a few letters with "Wir haben uns verlaufen und es ist dunkel" say nothing about it
         decision = CRAGDecision(verdict="UNKNOWN_NAMED_ENTITY", reason="other_language")
@@ -316,6 +346,8 @@ def compile_evidence_pack(
         advisories.insert(0, NOT_KNOWN_ENTRY)
     if has_food_allergy:
         advisories.insert(0, FOOD_ALLERGY)
+    if "tells_where_somebody_is" not in frame.hard_constraints and _lacks_what_was_asked(turn, frame, asked_words, candidates, decision):
+        advisories.insert(0, CLOSEST_RESULTS)
 
     # An emergency in words the rules do not know ends up here, so the numbers go with the answer
     is_word_meaning = decision.reason == "dictionary_meaning"
@@ -330,7 +362,9 @@ def compile_evidence_pack(
         advisories.insert(0, OTHER_LANGUAGE)
     elif tells_what_happened(turn.clean_text) and frame.entity_resolution_type != "ACTION_OR_SAFETY":
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
-    elif frame.hard_constraints.get("tells_where_somebody_is"):  # "where are my children in the caves?"
+    elif (where := frame.hard_constraints.get("tells_where_somebody_is")) and (
+        where == "inside" or not _is_a_dish(turn, decision.accepted_candidates)
+    ):  # "where are my children in the caves?"
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
     elif not frame.topic_recognised and calls_for_help(turn.clean_text) or nothing_understood and is_foreign_word:
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "ساعدوني السيارة عطلانة", "Hilfe!"

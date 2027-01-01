@@ -9,11 +9,13 @@ Hard quality firewall between retrieval and generation (CS329Z Lecture 3 & 17):
 
 from __future__ import annotations
 
-from typing import Dict, List, Literal, Tuple
+from typing import Dict, Iterable, List, Literal, Set, Tuple
 
 from pydantic import BaseModel, Field
 
+from core.nlu.lexicons import PLACE_KINDS
 from core.nlu.schemas import QueryFrame
+from core.retrieval.lexicon import BRACKETS_RE, split_words, unjoined_forms
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens
 
 CRAGVerdict = Literal[
@@ -45,6 +47,53 @@ def _is_strong_match(cand: RetrievedCandidate, subject_tokens: List[str]) -> boo
         return True
     needed = min(2, len(subject_tokens))
     return len(cand.matched_subject_tokens) >= needed or bool(match_tokens(f"{cand.name_ar} {cand.name_en}", subject_tokens))
+
+
+_PLACE_WORDS = frozenset(split_words(" ".join(PLACE_KINDS))) | {"ساحه", "حي", "شارع", "حاره", "square", "street", "quarter", "neighborhood", "neighbourhood"}
+
+
+def is_kind_of_place(word: str) -> bool:
+    """True for "market", "بسوق" and "الحي"."""
+    return any(form.removeprefix("ال") in _PLACE_WORDS for form in (word, *unjoined_forms(word)))
+
+
+def _bare_forms(words: Iterable[str]) -> Set[str]:
+    return {form.removeprefix("ال") for word in words for form in unjoined_forms(word)}
+
+
+def _named_after(question: str) -> Set[str]:
+    """ "الجمعه" in "وين سوق الجمعة؟", "friday" in "Friday market", "cars" in "museum of the cars". Nothing in "قطايف بالسوق القديم"."""
+    words = split_words(question)
+    found: List[str] = []
+    for i, word in enumerate(words):
+        if not is_kind_of_place(word):
+            continue
+        after = next((w for w in words[i + 1:] if w not in ("of", "the")), "")
+        if word.isascii():
+            found += [after] if words[i + 1:i + 2] == ["of"] else words[max(i - 1, 0):i]
+        elif after.startswith("ال") or any(form in _PLACE_WORDS for form in unjoined_forms(word)):
+            found.append(after)
+    return _bare_forms(filter(None, found))
+
+
+def _is_no_dish_question(cand: RetrievedCandidate, subject_tokens: List[str], question: str) -> bool:
+    """True for a recipe in answer to "سوق الجمعة بدمشق" (a cake for Friday mornings) or "I lost my gold ring" (ring cookies)."""
+    if cand.source_table != "dishes" or cand.named_in_question:
+        return False
+    asked = _bare_forms(split_words(question))
+    of_places = _named_after(question)
+    matched = {word.removeprefix("ال") for token in cand.matched_subject_tokens for word in split_words(token)}
+    says_more = [t for t in subject_tokens if t.removeprefix("ال") in asked - of_places and not is_kind_of_place(t)]
+    if of_places and matched & asked <= of_places and not (says_more and matched - asked):  # the dictionary adds "قطايف" to "katayef"
+        # "قيمق جبل العرب" has the mountain in its own name
+        return not any(is_kind_of_place(word) and word.removeprefix("ال") in asked for word in split_words(cand.name_ar))
+    return len(subject_tokens) > 1 and len(matched) == 1 and not match_tokens(BRACKETS_RE.sub(" ", f"{cand.name_ar} {cand.name_en}"), subject_tokens)
+
+
+def _is_house_of_another_kind(cand: RetrievedCandidate, kind: str) -> bool:
+    """True for "فندق المرجة" in answer to "جامع المرجة". A street or a quarter with this name stays: it says where to look."""
+    is_house = cand.source_table in ("stays_guide", "stays_v2") or not set(_VENUE_NAME_WORDS).isdisjoint((cand.name_ar or cand.name_en).lower().split())
+    return is_house and not cand.named_in_question and not match_tokens(f"{cand.name_ar} {cand.name_en}", [kind])
 
 
 # Known stable culinary/dining neighborhoods (fallback before full culinary_districts_v1.yaml lands)
@@ -90,6 +139,7 @@ class CRAGDecision(BaseModel):
 def evaluate_evidence(
     frame: QueryFrame,
     candidates: List[RetrievedCandidate],
+    question: str = "",
 ) -> CRAGDecision:
     """Apply strict Subject-Match, safety, and fallback rules before generation."""
     intent = frame.primary_intent
@@ -216,6 +266,7 @@ def evaluate_evidence(
         from search_geo.arabic_normalizer import normalize_arabic
 
         asks_for_venue = frame.named_entity_candidate.split()[0] in _VENUE_HEAD_NOUNS
+        names_a_sight = not asks_for_venue and frame.named_entity_candidate.split()[0] in _HEAD_NOUNS
         # Dictionary names of two words or more that stand behind the spelling the traveler used
         canonical = [name for name in frame.canonical_names if len(name.split()) >= 2]
         verified: List[RetrievedCandidate] = []
@@ -225,6 +276,9 @@ def evaluate_evidence(
                 continue
             # A mosque or a market never proves that a café or restaurant with the same name exists
             if asks_for_venue and not _is_venue_record(c):
+                continue
+            # Nor does a recipe, a hotel or a restaurant prove that there is a market or a mosque with this name
+            if names_a_sight and (_is_no_dish_question(c, frame.subject_tokens, question or frame.named_entity_candidate) or _is_house_of_another_kind(c, frame.named_entity_candidate.split()[0])):
                 continue
             name_blob = normalize_arabic(f"{c.name_ar} {c.name_en}", unify_teh_marbuta=True)
             hits = 0
@@ -260,6 +314,7 @@ def evaluate_evidence(
         gated = [
             c for c in candidates
             if c.category != "governorate_hub"
+            and not _is_no_dish_question(c, frame.subject_tokens, question or " ".join(frame.subject_tokens))
             and (
                 c.named_in_question
                 or (require_head is not None and require_head in c.matched_subject_tokens)

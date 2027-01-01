@@ -1,6 +1,7 @@
 """Deterministic safety rules: emergencies and area warnings."""
 
 from core.safety.areas import (
+    CLOSEST_RESULTS,
     EMERGENCY_NUMBERS,
     EMERGENCY_NUMBERS_FIRST,
     FOOD_ALLERGY,
@@ -27,6 +28,7 @@ from core.safety.emergency import (
 )
 
 __all__ = [
+    "CLOSEST_RESULTS",
     "EMERGENCY_NUMBERS",
     "EMERGENCY_NUMBERS_FIRST",
     "FOOD_ALLERGY",
