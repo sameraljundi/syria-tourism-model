@@ -22,6 +22,7 @@ from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, leaves_words_unread
 from core.retrieval.crossings import BORDER_CROSSING
+from core.retrieval.plans import months_text
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
@@ -29,6 +30,7 @@ from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.kinds_of_sights import KINDS
 from core.nlu.shopping import GOODS
+from core.nlu.plans import PLAN, WEATHER
 from core.nlu.where_here import EMBASSY, FLIGHT, SERVICES
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
@@ -600,6 +602,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     if intent == "visiting_rules":
         return _render_visiting_rules(pack, is_en)
 
+    if "trip" in pack.query_frame.hard_constraints:
+        return _render_trip(pack, is_en)
     if "sights_of_syria" in pack.query_frame.hard_constraints:
         return _render_sights_of_syria(pack, is_en)
 
@@ -928,6 +932,58 @@ def _render_no_such_service(service: str, is_en: bool) -> str:
         return f"I have no records of {asked.name_en}. {rest}"
     rest = "جرّب أن تسأل في أقرب مطعم أو فندق أو جامع. وإن كنت تقصد حمّاماً تاريخياً، فاكتب اسم المدينة، مثل: «حمامات حلب»." if service == "toilet" else "اسأل في فندقك أو أحد المارّة."
     return f"لا أملك سجلاً {asked.name_ar}. {rest}"
+
+
+def _render_trip(pack: EvidencePack, is_en: bool) -> str:
+    """The travel plans on record with the best-known places, or the months that the plans are for."""
+    trip = pack.query_frame.hard_constraints["trip"]
+    either = trip["of_a_region"] or not trip["goes_to_all"]
+    where = ((" or " if is_en else " أو ") if either else (" and " if is_en else " و")).join(governorate_name(g, is_en=is_en) for g in trip["where"])
+    plans = [r for r in pack.verified_records if r.source_table == "multi_day_itineraries"]
+    lines = [f"• {r.name_en if is_en else r.name_ar}: {r.summary_en if is_en else r.summary_ar}" for r in plans]
+    months = months_text(trip["recorded_months"], is_en=is_en)
+    if trip["kind"] != PLAN:
+        if is_en:
+            said = f"Most travel plans in my records{f' with {where}' if where else ''} are for {months}."
+            unknown = f"I have no weather records{f' for {where}' if where else ''}. Look at a forecast before you travel."
+        else:
+            said = f"أغلب خطط الرحلات في سجلاتي{f' التي تمرّ في {where}' if where else ''} هي لأشهر {months}."
+            unknown = f"لا أملك سجلات عن الطقس{f' في {where}' if where else ''}. راجع نشرة الطقس قبل السفر."
+        if trip["kind"] == WEATHER:
+            return f"{unknown}\n{said}"
+        return "\n".join([" ".join([said, *_whether_in_these_months(trip, is_en)]), *lines, unknown])
+    days, sights = trip["days"], _record_lines(pack, is_en, limit=len(pack.verified_records))[len(plans):]
+    exact = [r for r in plans if days and f"({days} " in (r.name_en)]
+    length = (f" for {days} days" if days > 1 else " for one day") if days and is_en else {1: " ليوم واحد", 2: " ليومين"}.get(days, f" لمدة {days} {'أيام' if days < 11 else 'يوماً'}") if days else ""
+    if not trip["goes_to_all"]:
+        days, length = None, ""
+    if is_en:
+        there, known_for = f" in {where}" if where else "", f"The best-known places in {where}:"
+        head = f"I have no plan{length}{there}. These come nearest:" if days and not exact else f"The travel plans in my records{f' with {where}' if where else ''}:"
+        end = "These are outlines, without prices, bookings or opening hours. Ask me about each stop, such as “What is there in Homs?”"
+    else:
+        there, known_for = f" في {where}" if where else "", f"أشهر الأماكن في {where}:"
+        head = f"ليس عندي خطة{length}{there}. هذه أقربها:" if days and not exact else f"خطط الرحلات في سجلاتي{f' التي تمرّ في {where}' if where else ''}:"
+        end = "هذه خطوط عامة بلا أسعار ولا حجوزات ولا أوقات دوام. اسألني عن كل محطة، مثل: «شو في بحمص؟»"
+    if not trip["goes_to_all"]:
+        every = (" and " if is_en else " و").join(governorate_name(g, is_en=is_en) for g in trip["where"])
+        head = f"I have no plan that goes to {every} together. These go to one of them:" if is_en else f"ليس عندي خطة تجمع {every}. هذه تمرّ في واحدة منها:"
+    if not plans:
+        return "\n".join([f"{head.split('. ')[0]}. {known_for}", *sights, *_straight_line(pack.verified_records, is_en)])
+    return "\n".join([head, *lines, *([known_for, *sights] if sights else []), end, *_straight_line(pack.verified_records, is_en)])
+
+
+def _whether_in_these_months(trip: Dict[str, Any], is_en: bool) -> List[str]:
+    """ "Syria in December"."""
+    asked = trip["months"]
+    if not asked:
+        return []
+    known, names = [m for m in asked if m in trip["recorded_months"]], months_text(asked, is_en=is_en)
+    if len(known) == len(asked):
+        return [f"That includes {names}." if is_en else f"ومنها {names}."]
+    if not known:
+        return [f"They do not include {names}." if is_en else f"وليس منها {names}."]
+    return [f"Of the months you ask about, that is {months_text(known, is_en=True)}." if is_en else f"ومن الأشهر التي تسأل عنها: {months_text(known, is_en=False)}."]
 
 
 def _render_sights_of_syria(pack: EvidencePack, is_en: bool) -> str:

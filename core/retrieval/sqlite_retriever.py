@@ -29,6 +29,7 @@ from core.nlu.dishes import only_an_occasion, which_dishes
 from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
+from core.nlu.plans import PLAN, WEATHER
 from core.nlu.where_here import FLIGHT, MAY_BE_IN_TROUBLE
 from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
@@ -68,12 +69,14 @@ from core.retrieval.nearness import (
     cities_beside_another_stop,
     city_of,
     find_spots,
+    names_a_town,
     in_the_city_first,
     km_outside_the_city,
     names_without_position,
     nearest_first,
     town_in_name,
 )
+from core.retrieval.plans import months_of, months_text, plans_for, stages_text
 from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
 from core.retrieval.roads import (
     RoadAnswer,
@@ -1670,6 +1673,50 @@ def _station_candidate(conn: sqlite3.Connection, slug: str) -> RetrievedCandidat
     )
 
 
+
+
+def _retrieve_plans(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """The travel plans for "3 days in Aleppo", and the best-known places there. None for a town, or where no plan goes."""
+    trip = frame.hard_constraints.pop("trip")
+    _apply_governorate_spellings(conn, turn, frame)
+    named, of_a_region = frame.hard_constraints.get("governorate_ids") or [], "regions" in frame.hard_constraints
+    if named and not of_a_region and (
+        names_a_town(conn, turn.clean_text) or find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), named, None, [])
+    ):
+        return []  # "ليلة وحدة بتدمر" is not about a trip to Homs
+    # "الشام والسويداء ٣ أيام" gets the warning, and plans for Damascus
+    where = [g for g in named if not is_reference_only(g)]
+    if named and not where:
+        return []
+    where = where or ([] if _SYRIA_RE.search(turn.normalized_ar) or not frame.context_governorate else [frame.context_governorate])
+    wanted = {"days": trip["days"], "with_children": bool(frame.hard_constraints.get("family_kids"))}
+    plans = plans_for(conn, where, of_a_region=of_a_region, **wanted)
+    goes_to_all = bool(plans)
+    if not plans:  # no plan has both Raqqa and Deir ez-Zor
+        plans = list({p.slug: p for g in where for p in plans_for(conn, [g], **wanted)[:1]}.values())
+    if not plans:
+        return []
+    is_plan, is_short = trip["kind"] == PLAN, trip["days"] == 1
+    frame.hard_constraints["trip"] = {**trip, "where": where, "goes_to_all": goes_to_all, "of_a_region": of_a_region, "recorded_months": months_of(plans)}
+    # Also those that only get a warning
+    frame.governorate_ids, frame.entity_resolution_type, frame.needs_clarification = named or where, "ROUTE_OR_PLAN", False
+    frame.topic_recognised = trip["kind"] != WEATHER  # somebody can be out in the cold
+    shown = [] if is_plan and is_short and where else plans[: 2 if where or not is_plan else 4]
+    found = [
+        RetrievedCandidate(
+            source_table="multi_day_itineraries", slug=p.slug, name_ar=p.name_ar, name_en=p.name_en, governorate_id="nationwide", category="travel_plan", score=9.5,
+            summary_ar=f"{stages_text(p, is_en=False)}. أشهرها في السجل: {months_text(p.months, is_en=False)}.",
+            summary_en=f"{stages_text(p, is_en=True)}. Its months on record: {months_text(p.months, is_en=True)}.",
+        )
+        for p in shown
+    ]
+    if is_plan and len(where) == 1:
+        sights = _retrieve_governorate_overview(conn, where[0], limit=4)
+        _mark_what_is_outside_the_city(conn, sights)
+        found += _city_first_in_one_day(turn.clean_text, sights)[: 3 if found else 4]
+    return found
+
+
 _SAYS_NOTHING_ELSE = frozenset({"anything", "something", "please", "things", "places", "visit", "nice", "شي", "شيء", "مكان", "مطرح", "اماكن", "محل", "حلو", "حلوين", "حلوة"})
 # The six inscriptions in the order of `unesco_registry`. The two castles are one of them
 _WORLD_HERITAGE = (
@@ -1766,6 +1813,8 @@ def _retrieve_by_name_and_intent(
         if not {"asks_what_is_near", "asks_where_to_pray"}.isdisjoint(frame.hard_constraints) and not frame.governorate_ids and turn.lat is None:
             frame.needs_clarification, frame.missing_required_slots, frame.topic_recognised = True, ["city_or_governorate"], True
             return []
+        if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
+            return plans
         if frame.hard_constraints.get("names_no_place") and frame.context_governorate:
             del frame.hard_constraints["sights_of_syria"], frame.hard_constraints["names_no_place"]
             frame.entity_resolution_type, frame.topic_recognised = "LOCATION_OVERVIEW", True

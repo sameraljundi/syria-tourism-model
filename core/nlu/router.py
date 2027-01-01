@@ -49,6 +49,7 @@ from core.nlu.lexicons import (
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
+from core.nlu.plans import asks_about_a_trip
 from core.nlu.where_here import EMBASSY, FLIGHT, asks_what_is_near, asks_where_to_pray, service_not_on_record
 from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, names_no_place
 from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
@@ -428,6 +429,8 @@ def _is_foreign_out_of_scope(norm_text: str, govs: List[str]) -> bool:
     return _contains_any_phrase(norm_text, FOREIGN_OUT_OF_SCOPE)
 
 
+_SYRIA = ("سوريا", "سورية", "syria")
+_MAY_BE_A_TRIP = ("trip_planning", "general_syria", "stays", "outdoor_activity")
 _MAY_BE_WHAT_IS_NEAR = ("general_syria", "heritage_places", "religious_heritage", "evening_culture", "specialty_coffee", "outdoor_activity", "city_commute")
 # An emergency, an illness and a hotel "with a bathroom" are decided before
 _NOT_ABOUT_WHAT_IS_NEAR = ("medical_wellness", "official_contacts", "stays", "is_it_safe", "out_of_scope", "complaints_audit", "dining_discovery")
@@ -615,17 +618,19 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
 
     # 6. Build hard constraints dict (kept separate from soft persona deltas)
     hard_constraints: Dict[str, Any] = {}
+    says_where = bool(govs or neighborhoods or regions)
+    if primary_intent in _MAY_BE_A_TRIP and not neighborhoods and (trip := asks_about_a_trip(all_words, loc_tokens, says_where=says_where or _contains_any_phrase(norm, _SYRIA))):
+        hard_constraints["trip"] = trip._asdict()
     if mentions_food_allergy(norm):
         hard_constraints["food_allergy"] = True
     if primary_intent == "dining_discovery" and about_dishes:
         hard_constraints["asks_for_dishes"] = True
-    if primary_intent in ("general_syria", "heritage_places") and not govs and not neighborhoods and not regions:
+    if primary_intent in ("general_syria", "heritage_places") and not says_where and "trip" not in hard_constraints:
         if asks_for_world_heritage(all_words, subject_tokens):
             hard_constraints["sights_of_syria"] = "world_heritage"
         elif asks_what_to_see_in_syria(all_words, subject_tokens) and not persona_deltas.get("family_kids"):
             hard_constraints["sights_of_syria"] = "where_to_go"
             hard_constraints["names_no_place"] = names_no_place(all_words)
-    says_where = bool(govs or neighborhoods or regions)
     if primary_intent not in _NOT_ABOUT_WHAT_IS_NEAR and (service := service_not_on_record(
         all_words, subject_tokens, says_where=says_where, asks_for_nothing_known=primary_intent == "general_syria"
     )) and not (service == FLIGHT and primary_intent == "city_commute"):  # the city buses go to the airport of Damascus
@@ -670,7 +675,7 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
         hard_constraints["safety_topics"] = about_safety
         hard_constraints["asks_for_news"] = asks_for_news(norm)
         hard_constraints["asks_whether_to_go"] = unknown_places is not None
-        hard_constraints["whole_country"] = not govs and _contains_any_phrase(norm, ("سوريا", "سورية", "syria"))
+        hard_constraints["whole_country"] = not govs and _contains_any_phrase(norm, _SYRIA)
     if food_categories:
         hard_constraints["food_categories"] = food_categories
     if faith_traditions:
