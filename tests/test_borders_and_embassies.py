@@ -15,7 +15,7 @@ from web.chat_service import SyriaChatService
 COMPLAINTS_OFFICE = "011137"
 NOT_CHECKED = ("لا أعرف أي معبر مفتوح اليوم", "I do not know which crossing is open today")
 LEBANON, JORDAN, TURKEY, IRAQ = ["جديدة يابوس", "العريضة", "جوسية", "الدبوسية"], ["نصيب"], ["باب الهوى", "كسب"], ["البوكمال"]
-IN_ENGLISH = {"جديدة يابوس": "Jdeidet Yabous", "العريضة": "Arida", "نصيب": "Nasib", "باب الهوى": "Bab al-Hawa", "البوكمال": "Al-Bukamal", "التنف": "Al-Tanf", "جوسية": "جوسية", "الدبوسية": "الدبوسية", "كسب": "كسب"}
+IN_ENGLISH = {"جديدة يابوس": "Jdeidet Yabous", "العريضة": "Arida", "نصيب": "Nasib", "باب الهوى": "Bab al-Hawa", "البوكمال": "Al-Bukamal", "التنف": "Al-Tanf", "جوسية": "Jousieh", "الدبوسية": "Dabousieh", "كسب": "Kassab"}
 
 
 @pytest.fixture(scope="module")
@@ -74,7 +74,7 @@ def test_the_crossings_to_one_country(service: SyriaChatService, question: str, 
     assert any(said in out["reply"] for said in NOT_CHECKED) and "https://syrian.zone/crossings" in out["reply"]
 
 
-@pytest.mark.parametrize("question, crossing", [("معبر المصنع", "جديدة يابوس"), ("معبر نصيب", "نصيب"), ("Bab al-Hawa crossing", "باب الهوى"), ("معبر باب الهوى مفتوح؟", "باب الهوى"), ("معبر البوكمال", "البوكمال"), ("وين معبر كسب", "كسب"), ("معبر جوسية", "جوسية")])
+@pytest.mark.parametrize("question, crossing", [("معبر المصنع", "جديدة يابوس"), ("معبر نصيب", "نصيب"), ("Bab al-Hawa crossing", "باب الهوى"), ("معبر باب الهوى مفتوح؟", "باب الهوى"), ("معبر البوكمال", "البوكمال"), ("وين معبر كسب", "كسب"), ("معبر جوسية", "جوسية"), ("Jousieh border crossing", "جوسية")])
 def test_a_crossing_called_by_name(service: SyriaChatService, question: str, crossing: str) -> None:
     out = _ask(service, question)
     assert _crossings(out) == [crossing] and any(said in out["reply"] for said in NOT_CHECKED), out["reply"]

@@ -24,6 +24,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from core.governorates import GOVERNORATE_NAMES
 from search_geo.arabic_normalizer import normalize_for_fts
 from search_geo.query_engine import DEFAULT_DB_PATH
 
@@ -2168,6 +2169,14 @@ _STATUS_OF_ACCESS = {
 }
 
 
+def _english_of_imported_places() -> Dict[str, Tuple[str, str]]:
+    """Name and text for the places that syrian.zone / Mishwar describes in Arabic only."""
+    import yaml
+
+    content = yaml.safe_load((REPO_ROOT / "data" / "content" / "english_of_imported_places_v1.yaml").read_text(encoding="utf-8"))
+    return {slug: (name, text) for slug, (name, text) in content["english"].items()}
+
+
 def _insert_place_histories(conn: sqlite3.Connection, path: Path, gov_to_id: Dict[str, str]) -> None:
     """Load the dated events of the landmarks, and stop when a record of the same place says something else."""
     import yaml
@@ -3178,7 +3187,7 @@ def build_offline_sqlite_db(
                     t["governorate_id"],
                     t["city_ar"],
                     t["note_ar"],
-                    f"{t['name_en']} ({t['city_ar']}) — UNESCO Tentative List site (not yet officially inscribed).",
+                    f"{t['name_en']} ({GOVERNORATE_NAMES[t['governorate_id']][1]}) — UNESCO Tentative List site (not yet officially inscribed).",
                 ),
             )
 
@@ -3218,12 +3227,14 @@ def build_offline_sqlite_db(
         nw_path = REPO_ROOT / "data" / "registry" / "nationwide_places_pack.json"
         if nw_path.exists():
             nw_data = json.loads(nw_path.read_text(encoding="utf-8"))
+            english = _english_of_imported_places()
             for np_rec in nw_data.get("places", []):
                 slug = np_rec.get("slug", "")
                 gid = np_rec.get("governorate_id", "")
-                if not slug or slug in existing_slugs or gid not in gov_lookup:
+                if not slug or slug in existing_slugs or gid not in gov_lookup or np_rec.get("not_offered"):
                     continue
                 src_label = np_rec.get("source", "open_source")
+                name_en, summary_en = english.get(slug) or (np_rec.get("name_en", ""), np_rec.get("summary_en", ""))
                 all_places.append(
                     {
                         "slug": slug,
@@ -3234,15 +3245,15 @@ def build_offline_sqlite_db(
                         "unesco_year": None,
                         "unesco_id": np_rec.get("unesco_id"),
                         "name_ar": np_rec.get("name_ar", ""),
-                        "name_en": np_rec.get("name_en", ""),
-                        "name_fr": np_rec.get("name_en", ""),
-                        "name_tr": np_rec.get("name_en", ""),
+                        "name_en": name_en,
+                        "name_fr": name_en,
+                        "name_tr": name_en,
                         "aliases_ar": f"{src_label}",
                         "lat": float(np_rec["lat"]),
                         "lon": float(np_rec["lon"]),
                         "trust_tier": f"SOURCE_{src_label.upper().replace('.', '_')}",
                         "summary_ar": np_rec.get("summary_ar", ""),
-                        "summary_en": np_rec.get("summary_en", ""),
+                        "summary_en": summary_en,
                         "access_notes_ar": f"المصدر: {src_label}" + (
                             f" ({np_rec['source_url']})" if np_rec.get("source_url") else ""
                         ),

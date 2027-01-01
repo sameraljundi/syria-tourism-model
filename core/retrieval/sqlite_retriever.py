@@ -1646,9 +1646,9 @@ def _crossing_candidate(conn: sqlite3.Connection, crossing: Crossing) -> Retriev
         if crossing.is_restricted:
             station.summary_ar, station.summary_en = f"{_RESTRICTED[0]} {station.summary_ar}", f"{_RESTRICTED[1]} {station.summary_en}"
         return station
-    name, summary_ar, summary_en = crossing.place
+    name_ar, name_en, summary_ar, summary_en = crossing.place
     return RetrievedCandidate(
-        source_table="places", slug=crossing.slug, name_ar=name, name_en=name, governorate_id=crossing.governorate_id, category=BORDER_CROSSING,
+        source_table="places", slug=crossing.slug, name_ar=name_ar, name_en=name_en, governorate_id=crossing.governorate_id, category=BORDER_CROSSING,
         summary_ar=summary_ar, summary_en=summary_en, lat=crossing.lat, lon=crossing.lon, score=9.5,
     )
 

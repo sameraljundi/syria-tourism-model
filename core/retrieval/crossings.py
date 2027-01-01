@@ -7,7 +7,6 @@ import re
 import sqlite3
 from typing import FrozenSet, List, NamedTuple, Optional, Tuple
 
-from core.governorates import GOVERNORATE_NAMES
 from core.nlu.lexicons import FAR_COUNTRIES, NEIGHBOUR_COUNTRIES
 from core.retrieval.lexicon import split_words
 from core.retrieval.roads import ASKS_THE_WAY_RE, END_WORDS, START_WORDS, TRAVEL_RE, Place, country_abroad, ends_of_the_way, without_joined_letters
@@ -24,8 +23,7 @@ _OF_A_COUNTRY = {
     "لبنانيه": "lebanon", "لبناني": "lebanon", "lebanese": "lebanon", "اردنيه": "jordan", "اردني": "jordan", "jordanian": "jordan",
     "تركيه": "turkey", "تركي": "turkey", "turkish": "turkey", "عراقيه": "iraq", "عراقي": "iraq", "iraqi": "iraq",
 }
-# The word in the text of a record, and the name of the country for the answer
-_COUNTRIES = {"lebanon": ("لبنان", "Lebanon"), "jordan": ("اردن", "Jordan"), "iraq": ("عراق", "Iraq"), "turkey": ("ترك", "Turkey")}
+_IN_A_RECORD = {"lebanon": "لبنان", "jordan": "اردن", "iraq": "عراق", "turkey": "ترك"}
 _TO = ("ل", "لل", "ع", "عال")
 # Any other word can mean that somebody is in trouble there: "they detained me at the border with Jordan"
 _ABOUT_THE_WAY_IN = frozenset(split_words(
@@ -53,7 +51,7 @@ class Crossing(NamedTuple):
     names: Tuple[FrozenSet[str], ...]  # the words that people call it by
     lat: float
     lon: float
-    place: Optional[Tuple[str, str, str]] = None  # name, Arabic and English text, for a crossing without a border station on record
+    place: Optional[Tuple[str, str, str, str]] = None  # Arabic and English name and text, for a crossing without a border station on record
     is_restricted: bool = False
 
 
@@ -131,11 +129,11 @@ def _all_crossings(conn: sqlite3.Connection) -> List[Crossing]:
     ):
         names = [_what_it_is_called(n) for n in (re.sub(r"\(.*?\)|/.*", "", name), *json.loads(others or "[]"))]
         found.append(Crossing(slug, gid, _country_in(text), tuple(n for n in names if n and NEIGHBOUR_COUNTRIES.keys().isdisjoint(n)), lat, lon, is_restricted=hours.startswith("Restricted")))
-    for slug, gid, name, text, lat, lon in conn.execute("SELECT slug, governorate_id, name_ar, summary_ar, lat, lon FROM places WHERE name_ar LIKE 'معبر %' ORDER BY id;"):
+    for slug, gid, name, name_en, text, text_en, lat, lon in conn.execute("SELECT slug, governorate_id, name_ar, name_en, summary_ar, summary_en, lat, lon FROM places WHERE name_ar LIKE 'معبر %' ORDER BY id;"):
         called, country = _what_it_is_called(name), _country_in(text)
         if country and called and not any(called in c.names for c in found):
-            in_english = f"On the border with {_COUNTRIES[country][1]}, in {GOVERNORATE_NAMES[gid][1]} Governorate."
-            found.append(Crossing(slug, gid, country, (called,), lat, lon, place=(name, text, in_english)))
+            names = (called, _what_it_is_called(name_en))
+            found.append(Crossing(slug, gid, country, names, lat, lon, place=(name, name_en, text, text_en)))
     return found
 
 
@@ -146,4 +144,4 @@ def _what_it_is_called(name: str) -> FrozenSet[str]:
 
 def _country_in(text: str) -> str:
     words = " ".join(split_words(text))
-    return next((country for country, (name, _) in _COUNTRIES.items() if name in words), "")
+    return next((country for country, name in _IN_A_RECORD.items() if name in words), "")
