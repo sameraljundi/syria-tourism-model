@@ -17,6 +17,7 @@ from core.crag_gate.gate import CRAGDecision, CRAGVerdict, evaluate_evidence, ge
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.lexicons import PLACE_KINDS
+from core.nlu.only_asks import words_left
 from core.nlu.regions import REGIONS, governorates_of
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
@@ -28,7 +29,7 @@ from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
 from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
-from core.retrieval.kinds_of_sights import KINDS
+from core.retrieval.kinds_of_sights import KINDS, nature_asked_about
 from core.nlu.shopping import GOODS
 from core.nlu.plans import PLAN, WEATHER
 from core.nlu.where_here import EMBASSY, FLIGHT, SERVICES
@@ -169,6 +170,14 @@ def _only_names_a_place(words: List[str], frame: QueryFrame, records: List[Retri
     return bool(records) and any(len(words) <= len(name.split()) for name in frame.canonical_names)
 
 
+def _says_more_than_a_name(turn: NormalizedTurn, frame: QueryFrame, records: List[RetrievedCandidate]) -> bool:
+    """ "My children swimming, Latakia", but not "Lake Assad"."""
+    if "tells_where_somebody_is" not in frame.hard_constraints:
+        return False
+    kinds = [word for _, word in nature_asked_about(turn.clean_text)]
+    return all(words_left(turn.clean_text, [*kinds, r.name_ar, r.name_en, *r.other_names]) for r in records)
+
+
 def _is_the_name(text: str, record: RetrievedCandidate) -> bool:
     words = [w for w in re.findall(r"\w+", text) if len(w) > 1]
     return len(match_tokens(" ".join([record.name_ar, record.name_en, *record.other_names]), words)) == len(words)
@@ -197,7 +206,7 @@ def _top_places_instead(turn: NormalizedTurn, frame: QueryFrame, decision: CRAGD
         or frame.hard_constraints.get("food_allergy")
         or len(said) != 1
         or not (asks_something(turn.clean_text) or frame.unknown_kind)
-        or "service_not_on_record" in frame.hard_constraints
+        or not {"service_not_on_record", "is_no_visit"}.isdisjoint(frame.hard_constraints)
     ):
         return []
     return retrieve_top_places(said[0], question=turn.clean_text, db_path=db_path, limit=MAX_SHOWN_RECORDS)
@@ -321,6 +330,8 @@ def compile_evidence_pack(
         advisories.insert(0, OTHER_LANGUAGE)
     elif tells_what_happened(turn.clean_text) and frame.entity_resolution_type != "ACTION_OR_SAFETY":
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
+    elif frame.hard_constraints.get("tells_where_somebody_is"):  # "where are my children in the caves?"
+        advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
     elif not frame.topic_recognised and calls_for_help(turn.clean_text) or nothing_understood and is_foreign_word:
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "ساعدوني السيارة عطلانة", "Hilfe!"
     elif frame.primary_intent == "is_it_safe" and not (
@@ -340,7 +351,7 @@ def compile_evidence_pack(
         not frame.topic_recognised
         and not is_word_meaning
         and not tells_history
-        and not _only_names_a_place(asked_words, frame, decision.accepted_candidates)
+        and (_says_more_than_a_name(turn, frame, decision.accepted_candidates) or not _only_names_a_place(asked_words, frame, decision.accepted_candidates))
     ):
         advisories.append(EMERGENCY_NUMBERS)
 

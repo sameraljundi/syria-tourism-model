@@ -51,7 +51,7 @@ from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.plans import asks_about_a_trip
 from core.nlu.where_here import EMBASSY, FLIGHT, asks_what_is_near, asks_where_to_pray, service_not_on_record
-from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, names_no_place
+from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, is_first_visit, names_no_place, without_first_visit
 from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
 from core.nlu.regions import find_regions, governorates_of
 from core.nlu.shopping import what_to_buy
@@ -453,7 +453,9 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
     food_categories = _extract_food_categories(norm, govs)
     faith_traditions = _extract_faith_traditions(topics.replace("دير الزور", " "))  # the city is not a monastery
     persona_deltas = _extract_persona_deltas(norm)
-    subject_tokens = _extract_subject_tokens(norm, stripped, loc_tokens)
+    first_visit = is_first_visit(norm, loc_tokens)
+    said = (without_first_visit(norm), without_first_visit(stripped)) if first_visit else (norm, stripped)
+    subject_tokens = _extract_subject_tokens(*said, loc_tokens)
 
     # 1. Emergencies beat every other rule, including the Syria-only check
     emergency = detect_emergency(turn.clean_text) or (detect_emergency(turn.latin_text) if turn.latin_text else None)
@@ -628,7 +630,7 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
     if primary_intent in ("general_syria", "heritage_places") and not says_where and "trip" not in hard_constraints:
         if asks_for_world_heritage(all_words, subject_tokens):
             hard_constraints["sights_of_syria"] = "world_heritage"
-        elif asks_what_to_see_in_syria(all_words, subject_tokens) and not persona_deltas.get("family_kids"):
+        elif (asks_what_to_see_in_syria(all_words, subject_tokens) or first_visit and not names_no_place(all_words)) and not persona_deltas.get("family_kids"):
             hard_constraints["sights_of_syria"] = "where_to_go"
             hard_constraints["names_no_place"] = names_no_place(all_words)
     if primary_intent not in _NOT_ABOUT_WHAT_IS_NEAR and (service := service_not_on_record(

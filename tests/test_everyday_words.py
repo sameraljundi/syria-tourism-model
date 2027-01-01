@@ -125,4 +125,5 @@ def test_a_common_word_in_the_dictionary_moves_no_question_to_its_city(word: str
         turn, frame = analyze_message(f"وين {word} ب{ar}؟")
         assert frame.governorate_ids == [gid]
         first = next((c.governorate_id for c in retrieve_for_frame(turn, frame)), gid)
-        assert first in (gid, "nationwide"), f"{word} in {gid}"
+        says_that_none_is_there = frame.unknown_kind_in == [gid]  # "I know no places to swim in Idlib. These are the nearest"
+        assert first in (gid, "nationwide") or says_that_none_is_there, f"{word} in {gid}"

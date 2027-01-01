@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress import process_ingress
 from core.ingress.schemas import NormalizedTurn
+from core.nlu.only_asks import words_left
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.schemas import NearPlace, QueryFrame
 from core.nlu.stay_wishes import find_wishes, meet, wish_called
@@ -35,7 +36,10 @@ from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
 from core.retrieval.markets import Market, markets_for
 from core.retrieval.history import PlaceHistory, asks_about_history
-from core.retrieval.kinds_of_sights import KINDS, Kind, Sight, kinds_asked_about, one_asked_about, sights_of, without_kinds
+from core.retrieval.kinds_of_sights import (
+    KINDS, NATURE, Kind, Sight, denies, is_inside, is_no_visit, kinds_asked_about, nature_asked_about, one_asked_about,
+    risk_at, says_where_somebody_is, sights_of, without_kinds,
+)
 from core.retrieval.left_out import LeftOut, governorates_named_in, is_one_word, kind_or_governorate, place
 from core.retrieval.lexicon import (
     GENERIC_WORDS,
@@ -789,6 +793,14 @@ def _asks_for_one_by_name(frame: QueryFrame, match: Optional[NameMatch], spots: 
     return any(stems(w).isdisjoint(place) and w not in GENERIC_WORDS for w in name)
 
 
+def _length_and_difficulty(walk: Dict[str, Any]) -> Tuple[str, str]:
+    """ "7.5 كم · الصعوبة: متوسط" and "7.5 km · difficulty: moderate"."""
+    km, difficulty = walk.get("distance_km"), walk.get("difficulty")
+    arabic = (f"{km} كم" if km else "", f"الصعوبة: {_DIFFICULTY_AR.get(difficulty, difficulty)}" if difficulty else "")
+    english = (f"{km} km" if km else "", f"difficulty: {difficulty.replace('_', ' ')}" if difficulty else "")
+    return " · ".join(filter(None, arabic)), " · ".join(filter(None, english))
+
+
 def _retrieve_outdoor_v2(
     conn: sqlite3.Connection,
     frame: QueryFrame,
@@ -811,8 +823,7 @@ def _retrieve_outdoor_v2(
         except sqlite3.OperationalError:
             rows = []
         for r in rows[:limit]:
-            dist = f"{r['distance_km']} كم · " if r.get("distance_km") else ""
-            diff = f"الصعوبة: {_DIFFICULTY_AR.get(r['difficulty'], r['difficulty'])}" if r.get("difficulty") else ""
+            details_ar, details_en = _length_and_difficulty(r)
             out.append(
                 RetrievedCandidate(
                     source_table=tbl,
@@ -821,8 +832,8 @@ def _retrieve_outdoor_v2(
                     name_en=str(r.get("name_en", "")),
                     governorate_id=str(r.get("governorate_id", "")),
                     category=str(r.get("activity_type") or cat_lbl),
-                    summary_ar=f"{dist}{diff}",
-                    summary_en=str(r.get("contextual_header_en") or ""),
+                    summary_ar=details_ar,
+                    summary_en=details_en,
                     lat=r.get("lat"),
                     lon=r.get("lon"),
                     score=8.6,
@@ -1810,7 +1821,12 @@ def _retrieve_by_name_and_intent(
             _read_as(frame, parse_query_frame(prayer_houses))
             frame.governorate_ids = frame.hard_constraints["governorate_ids"] = governorates
             return _retrieve_by_name_and_intent(prayer_houses, frame, db_path=db_path, limit=limit)
-        if not {"asks_what_is_near", "asks_where_to_pray"}.isdisjoint(frame.hard_constraints) and not frame.governorate_ids and turn.lat is None:
+        in_nature = nature_asked_about(turn.clean_text)
+        if in_nature and is_no_visit(turn.clean_text):
+            frame.hard_constraints["is_no_visit"], frame.topic_recognised = True, False
+            return []
+        is_anywhere = in_nature and _SYRIA_RE.search(turn.normalized_ar) and not words_left(turn.clean_text, [word for _, word in in_nature])  # "وين في بحر بسوريا؟"
+        if not {"asks_what_is_near", "asks_where_to_pray"}.isdisjoint(frame.hard_constraints) and not frame.governorate_ids and turn.lat is None and not is_anywhere:
             frame.needs_clarification, frame.missing_required_slots, frame.topic_recognised = True, ["city_or_governorate"], True
             return []
         if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
@@ -1841,7 +1857,7 @@ def _retrieve_by_name_and_intent(
             del frame.hard_constraints["governorate_ids"]
         if "goods" in frame.hard_constraints and (markets := _retrieve_markets(conn, turn, frame, match, limit=limit)) is not None:
             return markets
-        if (asked := _asks_for_a_kind_of_sight(turn, frame, match)) and (sights := _retrieve_sights_of_a_kind(conn, turn, frame, asked, match, limit=limit)) is not None:
+        if (asked := _asks_for_a_kind_of_sight(conn, turn, frame, match)) and (sights := _retrieve_sights_of_a_kind(conn, turn, frame, asked, match, limit=limit)) is not None:
             return sights
         if match and match.names_a_hotel and frame.primary_intent in _PLACES_NEAR_A_HOTEL:
             match = None  # "مطعم جنب فندق تاليسمان" asks for a restaurant
@@ -1940,19 +1956,59 @@ def _market_candidate(conn: sqlite3.Connection, market: Market, frame: QueryFram
     )
 
 
-def _asks_for_a_kind_of_sight(turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> List[Tuple[Kind, str]]:
+def _spots_in_question(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[SpotInQuestion]:
+    return find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
+
+
+def _asks_for_a_kind_of_sight(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> List[Tuple[Kind, str]]:
     """ "قصور حماة" and "في قصر بحماة؟", but not "أسواق حلب المسقوفة", which is the name of one record, or what happened to the churches."""
-    if frame.primary_intent not in _ABOUT_A_PLACE_INTENTS - {"outdoor_activity", "visiting_rules"} or asks_about_history(turn.normalized_ar):
+    if frame.primary_intent not in _ABOUT_A_PLACE_INTENTS - {"visiting_rules"} or asks_about_history(turn.normalized_ar):
         return []
     if len(frame.governorate_ids) != 1 and _SEVERAL_DAYS_RE.search(turn.normalized_ar):
         return []  # "رحلة 5 أيام على القلاع" asks for a route
-    asked = kinds_asked_about(turn.clean_text)
+    is_outdoors, in_nature = frame.primary_intent == "outdoor_activity", _asks_for_nature(conn, turn, frame, match)
+    if is_outdoors and not in_nature:
+        return []  # "hiking near the castles"
+    asked = [*in_nature, *((kind, word) for kind, word in kinds_asked_about(turn.clean_text) if kind.name not in NATURE)]
     if asked and not frame.hard_constraints.get("governorate_ids") and _SYRIA_RE.search(turn.normalized_ar):
         frame.governorate_ids = []  # not only in the governorate that the conversation was about before
     if not asked and frame.governorate_ids:
-        asked = one_asked_about([*frame.subject_tokens, *(match.words if match else ())])  # not "متحف أفاميا"
-    is_a_name = match and match.is_exact and match.covered_words > 1 and any(match.holds(word) for _, word in asked)
+        asked = [(kind, word) for kind, word in one_asked_about([*frame.subject_tokens, *(match.words if match else ())]) if kind.name not in NATURE]  # not "متحف أفاميا"
+    is_elsewhere = match and in_nature and match.is_whole_question and frame.governorate_ids and set(match.governorates).isdisjoint(frame.governorate_ids)  # "شاطئ الحميدية" is not in Damascus
+    is_a_name = match and (match.is_exact or is_elsewhere) and match.covered_words > 1 and any(match.holds(word) for _, word in asked)
     return [] if is_a_name else asked
+
+
+def _asks_for_nature(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, match: Optional[NameMatch]) -> List[Tuple[Kind, str]]:
+    """ "Beaches in Syria", "beach near Jableh", but not "شاطئ جبلة", which can be a name.
+
+    "Where are my children in the caves?" says more than that. The answer can list the caves, but the emergency numbers come first.
+    """
+    asked = nature_asked_about(turn.clean_text)
+    if not asked:
+        return []
+    words, text, is_near = [word for _, word in asked], turn.clean_text, asks_for_something_near(turn.clean_text)
+    spots = {word for spot in _spots_in_question(conn, turn, frame) for word in spot.name}
+    name = [word for word in split_words(text) if match.holds(word)] if match else []
+    if set(words).isdisjoint(name):
+        name = []
+    if words_left(" ".join(name), words) and not (is_near and spots) and not words_left(text, [*words, *name]):
+        return []  # "Tell Shihab waterfalls"
+    asks_for_several = any(kind in asked for kind in kinds_asked_about(text))
+    says_more = words_left(text, [*words, *(spots if asks_for_several or is_near else [])])
+    if not is_inside(text, asked, begins_so=True):
+        if not says_more:
+            frame.topic_recognised = True
+            return asked
+        if not words_left(text, [*words, *spots, *name]):
+            return []
+    asks_about_rules = not {"asks_for_unknown_rules", "asks_if_safe"}.isdisjoint(frame.hard_constraints)
+    if frame.primary_intent in ("general_syria", "outdoor_activity"):  # not "castle in the sea"
+        frame.hard_constraints["tells_where_somebody_is"] = not asks_about_rules and says_where_somebody_is(text, asked)
+    if says_more and not asks_for_several and (frame.primary_intent != "outdoor_activity" or denies(text)):
+        return []  # "ما عم اقدر اطلع من المغارة"
+    frame.topic_recognised = False
+    return asked
 
 
 def _retrieve_sights_of_a_kind(
@@ -1960,16 +2016,19 @@ def _retrieve_sights_of_a_kind(
 ) -> Optional[List[RetrievedCandidate]]:
     """The sights of these kinds, or of a related one if the governorate has none. None when the records have nothing to say."""
     kinds, words = [kind for kind, _ in asked], {word for _, word in asked}
+    in_nature = all(kind.name in NATURE for kind in kinds)
     _apply_governorate_spellings(conn, turn, frame)
-    spots = find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, frame.context_governorate, frame.neighborhoods)
+    spots = _spots_in_question(conn, turn, frame)
     if (others := [s for s in spots if words.isdisjoint(s.name)]) != spots and not kinds_asked_about(turn.clean_text):
         return None  # "حميدية الدير" is a name with الدير in it
     if spots := others:  # "أسواق حلب القديمة" is no question about what is beside سوق المدينة
-        return _sights_near(conn, turn, frame, kinds, spots, limit=limit)
+        if (near := _sights_near(conn, turn, frame, kinds, spots, limit=limit)) or not in_nature:
+            return near
+        frame.governorate_ids = [spots[0].spot.governorate_id]
     if frame.governorate_ids:
-        found = {(kind.name, g): _near_ones_first(conn, sights_of(conn, kind, [g])) for g in frame.governorate_ids[:_MAX_AREAS_IN_ONE_ANSWER] for kind in kinds}
+        found = {(kind.name, g): _near_ones_first(conn, sights_of(conn, kind, [g]), in_nature=in_nature) for g in frame.governorate_ids[:_MAX_AREAS_IN_ONE_ANSWER] for kind in kinds}
     else:
-        found = {(kind.name, ""): _first_of_each_governorate(sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)])) for kind in kinds}
+        found = {(kind.name, ""): _first_of_each_governorate(sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)]), in_nature=in_nature) for kind in kinds}
     if not any(found.values()) and match and not words.isdisjoint(match.words) and not set(match.governorates).isdisjoint(frame.governorate_ids):
         return None  # "وين القصور بإدلب؟" asks for a quarter
     if missing := [key for key, sights in found.items() if not sights]:
@@ -1980,9 +2039,21 @@ def _retrieve_sights_of_a_kind(
         frame.shown_kind = next((k for k in kinds[0].related if sights_of(conn, KINDS[k], frame.governorate_ids)), "")
         found = {(frame.shown_kind, g): sights_of(conn, KINDS[frame.shown_kind], [g]) for g in frame.governorate_ids} if frame.shown_kind else {}
     in_turn = dict.fromkeys(s for row in zip_longest(*found.values()) for s in row if s is not None)
-    sights = _as_answers(conn, frame, list(in_turn))
-    sights.sort(key=lambda s: -len(s.matched_subject_tokens))  # "museums of war in Damascus"
-    return sights[:limit]
+    answers = _as_answers(conn, frame, list(in_turn), in_nature=in_nature)
+    if in_nature and (named := _named_by_the_other_words(turn, frame, words, list(in_turn))):  # "lakes near Afrin", "غابات الفرلق"
+        return [answer for sight, answer in zip(in_turn, answers) if sight in named][:limit]
+    answers = sorted(zip(in_turn, answers), key=lambda pair: (in_nature and risk_at(pair[0]), -len(pair[1].matched_subject_tokens)))  # "museums of war in Damascus"
+    return [answer for _, answer in answers[:limit]]
+
+
+def _named_by_the_other_words(turn: NormalizedTurn, frame: QueryFrame, kind_words: Set[str], sights: List[Sight]) -> List[Sight]:
+    """Those whose names have every word that is not known as a word for asking."""
+    others = [{word, word.removeprefix("ال"), *unjoined_forms(word)} for word in words_left(turn.clean_text, kind_words)]
+    named = [s for s in sights if all(not forms.isdisjoint(s.names) for forms in others)] if others else []
+    if named and not frame.hard_constraints.get("tells_where_somebody_is"):
+        frame.hard_constraints.pop("tells_where_somebody_is", None)
+        frame.topic_recognised = True
+    return named
 
 
 def _sights_near(
@@ -1990,13 +2061,14 @@ def _sights_near(
 ) -> Optional[List[RetrievedCandidate]]:
     """ "كنائس معلولا", "museums near the Umayyad Mosque". None if there is none in that town."""
     spot, _, same_name = spots[0]
-    near = _around(spot, [s for kind in kinds for s in sights_of(conn, kind, [spot.governorate_id])], IN_THE_PLACE_KM)[:limit]
+    in_nature = all(kind.name in NATURE for kind in kinds)
+    near = _around(spot, [s for kind in kinds for s in sights_of(conn, kind, [spot.governorate_id])], _A_SHORT_TRIP_KM if in_nature else IN_THE_PLACE_KM, in_nature=in_nature)[:limit]
     if not near:
         return None
     frame.governorate_ids = [spot.governorate_id]
     if len(same_name) > 1:
         frame.same_name_governorates = same_name
-    return [_with_distance(sight, spot, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near]))]
+    return [_with_distance(sight, spot, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near], in_nature=in_nature))]
 
 
 def _sights_near_the_city(conn: sqlite3.Connection, frame: QueryFrame, kind: Kind, *, limit: int) -> List[RetrievedCandidate]:
@@ -2004,25 +2076,31 @@ def _sights_near_the_city(conn: sqlite3.Connection, frame: QueryFrame, kind: Kin
     city = city_of(conn, frame.governorate_ids[0])
     if city is None:
         return []
-    near = _around(city, sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)]), _A_SHORT_TRIP_KM)[:limit]
+    near = _around(city, sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)]), _A_SHORT_TRIP_KM, in_nature=kind.name in NATURE)[:limit]
     frame.shown_kind = kind.name if near else ""
-    return [_with_distance(sight, city, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near]))]
+    return [_with_distance(sight, city, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near], in_nature=kind.name in NATURE))]
 
 
-def _around(spot: Spot, sights: List[Sight], within_km: float) -> List[Tuple[float, Sight]]:
-    """The nearest first, and the best-known one of those less than 1 km away."""
+def _around(spot: Spot, sights: List[Sight], within_km: float, *, in_nature: bool) -> List[Tuple[float, Sight]]:
+    """The nearest first, and the best-known one of those less than 1 km away. A lake with war remnants or a border around it comes last."""
     found = {s: spot.km_to(s.lat, s.lon) for s in sights if s.lat is not None and s.lon is not None}
-    return sorted(((km, s) for s, km in found.items() if km <= within_km), key=lambda near: (int(near[0]), near[1].order, near[0]))
+    return sorted(((km, s) for s, km in found.items() if km <= within_km), key=lambda near: (in_nature and risk_at(near[1]), int(near[0]), near[1].order, near[0]))
 
 
-def _as_answers(conn: sqlite3.Connection, frame: QueryFrame, sights: List[Sight]) -> List[RetrievedCandidate]:
-    frame.primary_intent = "religious_heritage" if frame.primary_intent == "religious_heritage" else "heritage_places"
-    frame.topic_recognised = True
-    _is_a_list(frame)
+def _as_answers(conn: sqlite3.Connection, frame: QueryFrame, sights: List[Sight], *, in_nature: bool) -> List[RetrievedCandidate]:
     other_words = without_kinds(frame.subject_tokens)
+    if in_nature:
+        frame.primary_intent = "outdoor_activity"
+    else:
+        frame.primary_intent = "religious_heritage" if frame.primary_intent == "religious_heritage" else "heritage_places"
+        frame.topic_recognised = True
+    _is_a_list(frame)
     answers = [_named_candidate(conn, s.table, s.slug, frame) for s in sights]
-    for answer in answers:
-        answer.named_in_question = False
+    for answer, sight in zip(answers, sights):
+        answer.named_in_question, answer.safety_advisory = False, sight.danger
+        if sight.table == "nature_trails":
+            row = conn.execute("SELECT * FROM nature_trails WHERE slug = ?;", (sight.slug,)).fetchone()
+            answer.summary_ar, answer.summary_en = _length_and_difficulty(dict(row))
         answer.matched_subject_tokens = [
             *match_tokens(f"{answer.name_ar} {answer.name_en} {answer.summary_ar} {answer.summary_en}", other_words),
             *frame.subject_tokens[:1],
@@ -2030,19 +2108,23 @@ def _as_answers(conn: sqlite3.Connection, frame: QueryFrame, sights: List[Sight]
     return answers
 
 
-def _near_ones_first(conn: sqlite3.Connection, sights: List[Sight]) -> List[Sight]:
+def _near_ones_first(conn: sqlite3.Connection, sights: List[Sight], *, in_nature: bool) -> List[Sight]:
     """Palmyra is in the governorate of Homs and two hours from the city: its mosque comes behind those of Homs."""
-    return sorted(sights, key=lambda s: (s.order[0], (km_outside_the_city(conn, s.governorate_id, "", s.lat, s.lon) or ("", 0.0))[1] > _A_SHORT_TRIP_KM))
+    return sorted(sights, key=lambda s: (in_nature and risk_at(s), s.order[0], (km_outside_the_city(conn, s.governorate_id, "", s.lat, s.lon) or ("", 0.0))[1] > _A_SHORT_TRIP_KM))
 
 
-def _first_of_each_governorate(sights: List[Sight]) -> List[Sight]:
-    """The best-known castle of each governorate before the second one of any. Imported names, which say nothing of damage, last."""
-    seen: Counter[str] = Counter()
+def _first_of_each_governorate(sights: List[Sight], *, in_nature: bool) -> List[Sight]:
+    """The best-known castle of each governorate before the second one of any. Imported names, which say nothing of damage, last.
+
+    An imported lake is as good as another, but one with war remnants around it comes last.
+    """
+    seen: Counter[Tuple[str, int]] = Counter()
     order = {}
     for sight in sights:
-        order[sight] = seen[sight.governorate_id]
-        seen[sight.governorate_id] += 1
-    return sorted(sights, key=lambda s: (s.is_imported, order[s]))
+        comes_last = risk_at(sight) if in_nature else int(sight.is_imported)
+        order[sight] = (comes_last, seen[sight.governorate_id, comes_last])
+        seen[sight.governorate_id, comes_last] += 1
+    return sorted(sights, key=order.__getitem__)
 
 
 def _is_part_of_a_dish(conn: sqlite3.Connection, turn: NormalizedTurn, match: NameMatch) -> bool:
