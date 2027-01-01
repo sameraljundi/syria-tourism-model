@@ -336,6 +336,25 @@ def city_of(conn: sqlite3.Connection, governorate: str) -> Optional[Spot]:
     return Spot(f"مدينة {arabic}", f"the city of {english}", governorate, *row) if row else None
 
 
+_DIRECTIONS = (
+    ("شمال", "north"), ("شمال شرق", "northeast"), ("شرق", "east"), ("جنوب شرق", "southeast"), ("جنوب", "south"), ("جنوب غرب", "southwest"), ("غرب", "west"), ("شمال غرب", "northwest"),
+)
+
+
+def where_it_is(conn: sqlite3.Connection, town: Spot) -> Tuple[str, str]:
+    """ "Azaz is in the governorate of Aleppo, about 43 km north of the city of Aleppo in a straight line.", in Arabic and in English."""
+    governorate_ar, governorate_en = GOVERNORATE_NAMES[town.governorate_id]
+    arabic, english = (BRACKETS_RE.sub("", name).strip() for name in (town.name_ar, town.name_en))
+    said = f"{arabic} في محافظة {governorate_ar}", f"{english} is in the governorate of {governorate_en}"
+    city = city_of(conn, town.governorate_id) or city_of(conn, "damascus")
+    km = round(city.km_to(town.lat, town.lon)) if city else 0
+    if not city or km < 2:
+        return f"{said[0]}.", f"{said[1]}."
+    east = (town.lon - city.lon) * math.cos(math.radians((town.lat + city.lat) / 2))
+    direction_ar, direction_en = _DIRECTIONS[round(math.degrees(math.atan2(east, town.lat - city.lat)) / 45) % 8]
+    return f"{said[0]}، نحو {km} كم {direction_ar} {city.name_ar} بخط مستقيم.", f"{said[1]}, about {km} km {direction_en} of {city.name_en} in a straight line."
+
+
 def asks_for_something_near(question: str) -> bool:
     """True for "near the airport", also when the guide does not know the place. "Near the center of Homs" is any hotel in Homs."""
     words = [w for w in split_words(question) if w not in _BESIDE_THE_NAME]
