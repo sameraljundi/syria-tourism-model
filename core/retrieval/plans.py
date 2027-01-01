@@ -3,16 +3,32 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import Counter
 from itertools import groupby
-from typing import List, NamedTuple, Optional, Sequence, Tuple
+from typing import Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
+from core.nlu.only_asks import only_asks
+from core.nlu.plans import only_asks_for_a_plan, without_plan_words
 from core.retrieval.history import MONTHS_AR, MONTHS_EN
+from core.retrieval.lexicon import split_words
 from core.safety import is_reference_only
 
 _BY_NAME = {english: gid for gid, (_, english) in GOVERNORATE_NAMES.items()}
+_SMALL_WORDS = frozenset("the of and to via vs a in al من الى عبر".split())
+# "Express Inland Spine" can only be a plan, "Basalt Heritage" can be a question about basalt
+_A_ROUTE = frozenset(split_words("spine trail trek survey discovery محور المحور جولة درب مسار عبور اكتشاف"))
+_CITIES = frozenset(word for names in GOVERNORATE_NAMES.values() for name in names for word in split_words(name))
+_BEFORE_DARK = re.compile(r"before (?:dusk|dark|nightfall|evening)|daylight", re.IGNORECASE)
+
+
+class PlanDay(NamedTuple):
+    number: int
+    governorate: str
+    parts: Dict[str, List[str]]  # the records to see in the "morning", "afternoon" and "evening", and for "food"
+    back_in_daylight: bool  # "Return west to Homs base before nightfall"
 
 
 class TravelPlan(NamedTuple):
@@ -24,6 +40,7 @@ class TravelPlan(NamedTuple):
     months: Tuple[int, ...]
     travelers: Tuple[str, ...]
     stages: Tuple[Tuple[str, int, int], ...]  # governorate, first day, last day
+    each_day: Tuple[PlanDay, ...]
 
 
 def plans_for(conn: sqlite3.Connection, governorates: Sequence[str], *, of_a_region: bool = False, days: Optional[int] = None, with_children: bool = False) -> List[TravelPlan]:
@@ -41,6 +58,25 @@ def plans_for(conn: sqlite3.Connection, governorates: Sequence[str], *, of_a_reg
         return for_them, no_day_there, (abs(plan.days - days) if days else 0) + elsewhere, first_time, width, plan.days
 
     return sorted(found, key=order)
+
+
+def plan_called(conn: sqlite3.Connection, words: str) -> Optional[TravelPlan]:
+    """The plan of "Express Inland Spine" or "محور دمشق حمص حماة حلب الكلاسيكي". None when the message says more, or when it could be about a place."""
+    message = " ".join(split_words(words))
+    said, says_plan = _naming_words(message), without_plan_words(message).split() != message.split()
+    for plan in _all_plans(conn):
+        for name in (plan.name_ar, plan.name_en):
+            whole, short, first = (_naming_words(text) for text in (name, name.split("(")[0], name.split(":")[0].split("(")[0]))
+            named = said & whole
+            if named <= _CITIES or not all(only_asks(w) or only_asks_for_a_plan(w) for w in said - whole):
+                continue
+            if says_plan and len(named & first) >= 0.8 * len(first) or named in (whole, short) or first <= named and not _A_ROUTE.isdisjoint(first):
+                return plan
+    return None
+
+
+def _naming_words(name: str) -> FrozenSet[str]:
+    return frozenset(without_plan_words(" ".join(split_words(name))).split()) - _SMALL_WORDS
 
 
 def months_of(plans: Sequence[TravelPlan]) -> Tuple[int, ...]:
@@ -82,8 +118,9 @@ def _all_plans(conn: sqlite3.Connection) -> List[TravelPlan]:
         "SELECT slug, title_ar, title_en, duration_days, governorates_json, best_season_months_json, persona_tags_json, days_json FROM multi_day_itineraries ORDER BY id;"
     ):
         through = tuple(_BY_NAME[name] for name in json.loads(governorates))
-        nights = [(_BY_NAME[day["base_city"]], day["day_number"]) for day in json.loads(days)]
+        each_day = tuple(PlanDay(day["day_number"], _BY_NAME[day["base_city"]], day.get("places", {}), bool(_BEFORE_DARK.search(day["evening_anchor"]))) for day in json.loads(days))
+        nights = [(day.governorate, day.number) for day in each_day]
         grouped = [(gid, [number for _, number in part]) for gid, part in groupby(nights, key=lambda night: night[0])]
         if not any(map(is_reference_only, through)):
-            found.append(TravelPlan(slug, name_ar, name_en, length, through, tuple(json.loads(months)), tuple(json.loads(travelers)), tuple((gid, n[0], n[-1]) for gid, n in grouped)))
+            found.append(TravelPlan(slug, name_ar, name_en, length, through, tuple(json.loads(months)), tuple(json.loads(travelers)), tuple((gid, n[0], n[-1]) for gid, n in grouped), each_day))
     return found

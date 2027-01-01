@@ -34,7 +34,7 @@ from core.retrieval.kinds_of_sights import KINDS, nature_asked_about
 from core.nlu.shopping import GOODS
 from core.nlu.plans import PLAN, WEATHER
 from core.nlu.where_here import EMBASSY, FLIGHT, SERVICES
-from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
+from core.retrieval.sqlite_retriever import DayOfPlan, RetrievedCandidate, match_tokens, retrieve_days_of_plan, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
 from core.safety import (
     CLOSEST_RESULTS,
@@ -128,6 +128,7 @@ class EvidencePack(BaseModel):
     top_places_instead: bool = False
     # For "شو ناكل بحلب؟", shown above the places to eat
     local_dishes: List[RetrievedCandidate] = Field(default_factory=list)
+    days_of_plan: List[DayOfPlan] = Field(default_factory=list, description="Each day of the first plan shown, with its places.")
     asks_about_history: bool = False
     # True when the reply must be the built-in text, because a model would only distort it
     fixed_text_only: bool = False
@@ -393,6 +394,8 @@ def compile_evidence_pack(
     ):
         advisories.append(EMERGENCY_NUMBERS)
 
+    first_plan = frame.hard_constraints.get("trip", {}).get("days_of")
+    days_of_plan = retrieve_days_of_plan(first_plan, frame, db_path=db_path) if first_plan else []
     return EvidencePack(
         turn=turn,
         query_frame=frame,
@@ -408,6 +411,7 @@ def compile_evidence_pack(
         reason=decision.reason,
         top_places_instead=bool(top_places),
         local_dishes=local_dishes,
+        days_of_plan=days_of_plan,
         asks_about_history=wants_history,
         fixed_text_only=(
             is_word_meaning
@@ -416,6 +420,7 @@ def compile_evidence_pack(
             or bool(frame.road)
             or frame.primary_intent in ("money_and_payment", "is_it_safe", "visiting_rules")
             or tells_history
+            or bool(days_of_plan)
             or any(a.reference_only for a in advisories)
         ),
     )
@@ -1035,25 +1040,55 @@ def _render_trip(pack: EvidencePack, is_en: bool) -> str:
         if trip["kind"] == WEATHER:
             return f"{unknown}\n{said}"
         return "\n".join([" ".join([said, *_whether_in_these_months(trip, is_en)]), *lines, unknown])
-    days, sights = trip["days"], _record_lines(pack, is_en, limit=len(pack.verified_records))[len(plans):]
+    each_day, places = _days_of_plan(pack, is_en), [place for day in pack.days_of_plan for part in day.parts.values() for place in part]
+    known = [r for r in pack.verified_records[len(plans):] if not any(r.described_by[1] == p.slug or r.history and r.history == p.history for p in places)]
+    days, sights = trip["days"], _record_lines(pack.model_copy(update={"verified_records": known}), is_en, limit=len(known))
     exact = [r for r in plans if days and f"({days} " in (r.name_en)]
     length = (f" for {days} days" if days > 1 else " for one day") if days and is_en else {1: " ليوم واحد", 2: " ليومين"}.get(days, f" لمدة {days} {'أيام' if days < 11 else 'يوماً'}") if days else ""
     if not trip["goes_to_all"]:
         days, length = None, ""
     if is_en:
-        there, known_for = f" in {where}" if where else "", f"The best-known places in {where}:"
+        there, known_for = f" in {where}" if where else "", f"{'Other well-known' if len(known) < len(pack.verified_records) - len(plans) else 'The best-known'} places in {where}:"
         head = f"I have no plan{length}{there}. These come nearest:" if days and not exact else f"The travel plans in my records{f' with {where}' if where else ''}:"
-        end = "These are outlines, without prices, bookings or opening hours. Ask me about each stop, such as “What is there in Homs?”"
+        end = "These are outlines, without prices, bookings or opening hours. " + ("For the days of another plan, write its name." if each_day and len(plans) > 1 else "Ask me about each stop, such as “What is there in Homs?”" if each_day or not plans else f"For the places of each day, write “{plans[0].name_en}”.")
     else:
-        there, known_for = f" في {where}" if where else "", f"أشهر الأماكن في {where}:"
+        there, known_for = f" في {where}" if where else "", f"{'أماكن أخرى معروفة' if len(known) < len(pack.verified_records) - len(plans) else 'أشهر الأماكن'} في {where}:"
         head = f"ليس عندي خطة{length}{there}. هذه أقربها:" if days and not exact else f"خطط الرحلات في سجلاتي{f' التي تمرّ في {where}' if where else ''}:"
-        end = "هذه خطوط عامة بلا أسعار ولا حجوزات ولا أوقات دوام. اسألني عن كل محطة، مثل: «شو في بحمص؟»"
+        end = "هذه خطوط عامة بلا أسعار ولا حجوزات ولا أوقات دوام. " + ("ولأيام خطة أخرى اكتب اسمها." if each_day and len(plans) > 1 else "اسألني عن كل محطة، مثل: «شو في بحمص؟»" if each_day or not plans else f"ولأماكن كل يوم اكتب: «{plans[0].name_ar}».")
     if not trip["goes_to_all"]:
         every = (" and " if is_en else " و").join(governorate_name(g, is_en=is_en) for g in trip["where"])
         head = f"I have no plan that goes to {every} together. These go to one of them:" if is_en else f"ليس عندي خطة تجمع {every}. هذه تمرّ في واحدة منها:"
     if not plans:
         return "\n".join([f"{head.split('. ')[0]}. {known_for}", *sights, *_straight_line(pack.verified_records, is_en)])
-    return "\n".join([head, *lines, *([known_for, *sights] if sights else []), end, *_straight_line(pack.verified_records, is_en)])
+    return "\n".join([head, *lines, *each_day, *([known_for, *sights] if sights else []), end, *_straight_line([*pack.verified_records, *places], is_en)])
+
+
+_PARTS_OF_A_DAY = {"morning": ("صباحاً", "Morning"), "afternoon": ("بعد الظهر", "Afternoon"), "evening": ("مساءً", "Evening"), "food": ("للطعام", "Food")}
+
+
+def _days_of_plan(pack: EvidencePack, is_en: bool) -> List[str]:
+    """A line for each day of the first plan, and below it what to know before going to its places."""
+    if not pack.days_of_plan:
+        return []
+    name = pack.verified_records[0].name_en if is_en else pack.verified_records[0].name_ar
+    lines, noted = [f"The days of “{name}”:" if is_en else f"أيام «{name}»:"], set()
+    for day in pack.days_of_plan:
+        city = governorate_name(day.governorate_id, is_en=is_en)
+        parts = [f"{_PARTS_OF_A_DAY[part][is_en]}: {('; ' if is_en else '؛ ').join(_name_and_way(place, is_en) for place in places)}." for part, places in day.parts.items()]
+        if day.back_in_daylight:
+            parts.append("Travel back in daylight." if is_en else "ارجع في ضوء النهار.")
+        lines.append(" ".join([f"• **Day {day.number}, {city}.**" if is_en else f"• **اليوم {day.number}، {city}.**", *parts]))
+        for place in (place for places in day.parts.values() for place in places):
+            note = _before_you_go(place, is_en=is_en)
+            if note and place.slug not in noted:
+                noted.add(place.slug)
+                lines.append(f"  - {place.name_en if is_en else place.name_ar}: {note}")
+    return lines
+
+
+def _name_and_way(place: RetrievedCandidate, is_en: bool) -> str:
+    far = _how_far_outside(place, is_en).lstrip("،, ")
+    return f"{place.name_en if is_en else place.name_ar}{f' ({far})' if far else ''}"
 
 
 def _whether_in_these_months(trip: Dict[str, Any], is_en: bool) -> List[str]:

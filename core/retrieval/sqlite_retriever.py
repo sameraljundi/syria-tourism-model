@@ -30,7 +30,7 @@ from core.nlu.dishes import only_an_occasion, which_dishes
 from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
-from core.nlu.plans import PLAN, WEATHER
+from core.nlu.plans import PLAN, WEATHER, TripQuestion
 from core.nlu.where_here import FLIGHT, MAY_BE_IN_TROUBLE
 from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
@@ -64,7 +64,7 @@ from core.retrieval.names import (
     stems,
 )
 from core.retrieval.bus_lines import Line, asks_for_all, asks_the_fare, asks_the_times, find_lines, lines_on_record, names_a_bus, says_something_else
-from core.retrieval.around_a_city import DangersAround, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around
+from core.retrieval.around_a_city import DangersAround, add_dangers_around, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around
 from core.retrieval.food_places import IN_THE_QUARTER_KM, for_this, is_food_record, is_name_of_food, nearest_places, quarter_of
 from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
 from core.retrieval.nearness import (
@@ -82,7 +82,7 @@ from core.retrieval.nearness import (
     nearest_first,
     town_in_name,
 )
-from core.retrieval.plans import months_of, months_text, plans_for, stages_text
+from core.retrieval.plans import TravelPlan, months_of, months_text, plan_called, plans_for, stages_text
 from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
 from core.retrieval.roads import (
     RoadAnswer,
@@ -1700,6 +1700,68 @@ def _station_candidate(conn: sqlite3.Connection, slug: str) -> RetrievedCandidat
 
 
 
+class DayOfPlan(BaseModel):
+    """One day of a travel plan with the places to see, "morning" to "evening", and where to eat."""
+
+    number: int
+    governorate_id: str
+    parts: Dict[str, List[RetrievedCandidate]]
+    back_in_daylight: bool
+
+
+def retrieve_days_of_plan(slug: str, frame: QueryFrame, *, db_path: Path | str = DEFAULT_DB_PATH) -> List[DayOfPlan]:
+    """The places of each day with their condition and dangers."""
+    with SyriaOfflineSearchDB(Path(db_path)) as db:
+        conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
+        days = [
+            DayOfPlan(number=day.number, governorate_id=day.governorate, parts={part: [_catalog_record(conn, place, frame) for place in places] for part, places in day.parts.items()}, back_in_daylight=day.back_in_daylight)
+            for plan in plans_for(conn, []) if plan.slug == slug for day in plan.each_day
+        ]
+        places = [place for day in days for part in day.parts.values() for place in part]
+        _mark_what_is_outside_the_city(conn, places)
+        for day in days:
+            _say_how_far_from_the_city_of_the_day(conn, day)
+        add_dangers_around(conn, places)
+    _with_facts(places, db_path)
+    return days
+
+
+def _say_how_far_from_the_city_of_the_day(conn: sqlite3.Connection, day: DayOfPlan) -> None:
+    """Bosra on a day in Damascus, and the corniche of Latakia in the evening of a day in Homs."""
+    city, (arabic, english) = city_of(conn, day.governorate_id), GOVERNORATE_NAMES[day.governorate_id]
+    for stop in (stop for part in day.parts.values() for stop in part if stop.governorate_id != day.governorate_id):
+        there_ar, there_en = GOVERNORATE_NAMES[stop.governorate_id]
+        if city is not None and stop.lat is not None and stop.lon is not None:
+            km = round(city.km_to(stop.lat, stop.lon))
+            there_ar, there_en = f"{there_ar}، نحو {km} كم من مدينة {arabic}", f"{there_en}, about {km} km from {english} city"
+            stop.extra["says_how_far"] = True
+        stop.extra |= {"outside_ar": there_ar, "outside_en": there_en}
+
+
+def _catalog_record(conn: sqlite3.Connection, slug: str, frame: QueryFrame) -> RetrievedCandidate:
+    (table,) = conn.execute("SELECT source_table FROM catalog_index WHERE slug = ?;", (slug,)).fetchone()
+    return _named_candidate(conn, table, slug, frame)
+
+
+def _the_plan_of_this_name(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """ "Express Inland Spine", which a list of plans has named before."""
+    plan = plan_called(conn, turn.clean_text)
+    if plan is None:
+        return []
+    trip = TripQuestion(PLAN, days=plan.days, day_by_day=True)
+    frame.hard_constraints["trip"] = {**trip._asdict(), "where": [], "goes_to_all": True, "of_a_region": False, "recorded_months": plan.months, "days_of": plan.slug}
+    frame.entity_resolution_type, frame.topic_recognised = "ROUTE_OR_PLAN", True
+    return [_plan_candidate(plan)]
+
+
+def _plan_candidate(p: TravelPlan) -> RetrievedCandidate:
+    return RetrievedCandidate(
+        source_table="multi_day_itineraries", slug=p.slug, name_ar=p.name_ar, name_en=p.name_en, governorate_id="nationwide", category="travel_plan", score=9.5,
+        summary_ar=f"{stages_text(p, is_en=False)}. أشهرها في السجل: {months_text(p.months, is_en=False)}.",
+        summary_en=f"{stages_text(p, is_en=True)}. Its months on record: {months_text(p.months, is_en=True)}.",
+    )
+
+
 def _retrieve_plans(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
     """The travel plans for "3 days in Aleppo", and the best-known places there. None for a town, or where no plan goes."""
     trip = frame.hard_constraints.pop("trip")
@@ -1727,14 +1789,9 @@ def _retrieve_plans(conn: sqlite3.Connection, turn: NormalizedTurn, frame: Query
     frame.governorate_ids, frame.entity_resolution_type, frame.needs_clarification = named or where, "ROUTE_OR_PLAN", False
     frame.topic_recognised = trip["kind"] != WEATHER  # somebody can be out in the cold
     shown = [] if is_plan and is_short and where else plans[: 2 if where or not is_plan else 4]
-    found = [
-        RetrievedCandidate(
-            source_table="multi_day_itineraries", slug=p.slug, name_ar=p.name_ar, name_en=p.name_en, governorate_id="nationwide", category="travel_plan", score=9.5,
-            summary_ar=f"{stages_text(p, is_en=False)}. أشهرها في السجل: {months_text(p.months, is_en=False)}.",
-            summary_en=f"{stages_text(p, is_en=True)}. Its months on record: {months_text(p.months, is_en=True)}.",
-        )
-        for p in shown
-    ]
+    if is_plan and shown and not is_short and (trip["day_by_day"] or not trip["how_long"] and (trip["days"] or where)):  # a plan for the whole country needs a number of days
+        frame.hard_constraints["trip"]["days_of"] = shown[0].slug
+    found = [_plan_candidate(p) for p in shown]
     if is_plan and len(where) == 1:
         sights = _retrieve_governorate_overview(conn, where[0], limit=4)
         _mark_what_is_outside_the_city(conn, sights)
@@ -1850,6 +1907,8 @@ def _retrieve_by_name_and_intent(
             return around
         if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
             return plans
+        if frame.entity_resolution_type != "ACTION_OR_SAFETY" and (plan := _the_plan_of_this_name(conn, turn, frame)):
+            return plan
         if frame.hard_constraints.get("names_no_place") and frame.context_governorate:
             del frame.hard_constraints["sights_of_syria"], frame.hard_constraints["names_no_place"]
             frame.entity_resolution_type, frame.topic_recognised = "LOCATION_OVERVIEW", True
@@ -1938,7 +1997,7 @@ def _retrieve_by_name_and_intent(
 
 
 _A_SHORT_TRIP_KM = 60.0
-_SYRIA_RE = re.compile(r"(?<!\w)[وب]{0,2}(?:سوري[اهة]|syria)(?!\w)")
+_SYRIA_RE = re.compile(r"(?<!\w)[وبلع]{0,2}(?:سوري[اهة]|syria)(?!\w)")
 _SEVERAL_DAYS_RE = re.compile(r"(?<!\w)(?:(?:[2-9]|\d\d) ?-?(?:days?|weeks?|ايام|يوم|اسابيع)|(?:تلت|تلات|ثلاث|اربع|خمس|ست|سبع|عشر)\w* (?:ايام|تيام)|ب?يومين|ب?اسبوع(?:ين)?|(?:a|one|two) weeks?)(?!\w)")
 
 
