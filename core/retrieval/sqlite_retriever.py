@@ -2000,6 +2000,54 @@ def _retrieve_plans_through_a_town(conn: sqlite3.Connection, turn: NormalizedTur
     return [*(_plan_candidate(s.plan) for s in stops), *once[:4]]
 
 
+_NOT_FAR_FROM_THE_TOWN_KM = 60.0
+# "How do I get to Azaz?" and "can I go to Azaz?" ask for the road
+_ASKS_WHAT_TO_SEE_RE = re.compile(
+    r"(?<!\w)(?:what (?:to|can|could|should) (?:i |we |you )?(?:see|visit|do)|what (?:is|s)(?: there)?(?: to (?:see|visit|do))? in|(?:places|sights|things|attractions)(?: to (?:see|visit|do))?|sightseeing|"
+    r"شو (?:في|فيه|فيها)|(?:شو|وين) (?:فيني |بقدر |ممكن )?[ابن]?(?:شوف|زور)|اماكن|معالم)(?!\w)"
+)
+
+
+def _retrieve_nearest_to_a_town_without_places(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """ "What to see in Al-Sukhnah?": no record is there, and a park in Al-Hasakah with a similar name is no answer. The nearest places are, with their distance."""
+    if frame.primary_intent not in _MAY_BE_A_PLAN or frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language:
+        return []
+    spots = find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, None, [])
+    if len(spots) != 1 or not spots[0].spot.is_town or len(spots[0].governorates) > 1 or is_reference_only(spots[0].spot.governorate_id):
+        return []
+    town, name = spots[0].spot, [form for w in spots[0].name for form in (w, *unjoined_forms(w))]
+    words = " ".join(split_words(turn.clean_text))
+    asks_to_see = asks_about_a_trip(words, name, says_where=True) or _ASKS_WHAT_TO_SEE_RE.search(words) and not words_left(words, name)
+    if not (asks_to_see or len(words.split()) == len(spots[0].name)) or sights_in_town(conn, town):
+        return []
+    has_its_name = "SELECT 1 FROM catalog_index WHERE governorate_id = ? AND instr(name_ar, ?) LIMIT 1;"
+    if not asks_to_see and conn.execute(has_its_name, (town.governorate_id, town.name_ar)).fetchone():
+        return []  # "Nasib" is also the border crossing
+    sights = sorted((s for s in sights_around(conn, town, [town.governorate_id]) if town.km_to(s.lat or 0.0, s.lon or 0.0) <= _NOT_FAR_FROM_THE_TOWN_KM), key=lambda s: town.km_to(s.lat or 0.0, s.lon or 0.0))[:3]
+    if not sights:
+        return []
+    dangers = DangersAround(conn, sights)
+    places = _as_answers(conn, frame.model_copy(update={"subject_tokens": []}, deep=True), sights, in_nature=False)
+    for place_there, sight in zip(places, sights):
+        km = round(town.km_to(sight.lat or 0.0, sight.lon or 0.0))
+        dangers.add_to(place_there, sight.lat or 0.0, sight.lon or 0.0)
+        place_there.extra |= {"says_how_far": True, "outside_ar": f"، نحو {km} كم من {town.name_ar}", "outside_en": f", about {km} km from {town.name_en}"}
+    frame.hard_constraints.pop("trip", None)
+    # Hierapolis is the ancient city of Manbij. An atlas that is not sure of a place writes "Seleukobelos?"
+    ancient = [
+        _catalog_record(conn, slug, frame)
+        for slug, *there in conn.execute("SELECT slug, lat, lon FROM catalog_index WHERE source_table = 'places' AND category = 'archaeological_site' AND lat IS NOT NULL AND lon IS NOT NULL AND instr(name_en, '?') = 0;")
+        if town.km_to(*there) <= IN_THE_PLACE_KM / 2
+    ]
+    if ancient:
+        places = [*ancient[:1], *places]
+    else:
+        frame.hard_constraints["no_places_in"] = (town.name_ar, town.name_en)
+    frame.governorate_ids, frame.entity_resolution_type, frame.needs_clarification, frame.subject_tokens = [town.governorate_id], "CATEGORY_QUERY", False, []
+    frame.primary_intent, frame.topic_recognised = "heritage_places", asks_something(turn.clean_text)
+    return places
+
+
 _SAYS_NOTHING_ELSE = frozenset({"anything", "something", "please", "things", "places", "visit", "nice", "شي", "شيء", "مكان", "مطرح", "اماكن", "محل", "حلو", "حلوين", "حلوة"})
 # The six inscriptions in the order of `unesco_registry`. The two castles are one of them
 _WORLD_HERITAGE = (
@@ -2114,6 +2162,8 @@ def _retrieve_by_name_and_intent(
             return around
         if stops := _retrieve_plans_through_a_town(conn, turn, frame):
             return stops
+        if nearest := _retrieve_nearest_to_a_town_without_places(conn, turn, frame):
+            return nearest
         if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
             return plans
         if frame.entity_resolution_type != "ACTION_OR_SAFETY" and (plan := _the_plan_of_this_name(conn, turn, frame)):
