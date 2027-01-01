@@ -32,7 +32,7 @@ from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
 from core.nlu.plans import PLAN, WEATHER, TripQuestion
-from core.nlu.where_here import FLIGHT, MAY_BE_IN_TROUBLE
+from core.nlu.where_here import FLIGHT, LANGUAGE, MAY_BE_IN_TROUBLE
 from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
 from core.retrieval.markets import Market, markets_for
@@ -94,6 +94,7 @@ from core.retrieval.roads import (
     departure_terminals,
     find_road_question,
     find_way,
+    governorates_of_the_towns,
     name_of_the_other_end,
     names_two_towns,
     one_end_of_the_way,
@@ -962,6 +963,7 @@ def _retrieve_dishes(
     return scored[:limit]
 
 
+_ON_A_LANGUAGE_RE = re.compile(r"aramaic|language|[اآ]رامي|لغة", re.IGNORECASE)
 # How the records name the place that a dish comes from. The Arabic for Homs is also the word for chickpeas, so in English
 _DISH_FROM: Dict[str, re.Pattern[str]] = {
     governorate: re.compile(rf"\b(?:{names})", re.IGNORECASE)
@@ -1366,7 +1368,7 @@ def _retrieve_visiting_rules(conn: sqlite3.Connection, frame: QueryFrame, named:
     has_own_rules = bool(rules) and {"checkpoint", "official"}.isdisjoint(places)
     facts = _retrieve_traveler_facts(conn, fact_topics(topics, has_own_rules=has_own_rules))
     if not rules and PHOTO_FORBIDDEN.isdisjoint(places):
-        frame.hard_constraints["unknown_rules"] = [t for t in topics if t not in {f.extra["topic"] for f in facts}]
+        frame.hard_constraints["unknown_rules"] = [t for t in topics if t != "packing" and t not in {f.extra["topic"] for f in facts}]
         rules = visiting_rules(conn, PLACES_OF_WORSHIP) if frame.hard_constraints["unknown_rules"] else []
     return [
         *facts,
@@ -2047,8 +2049,14 @@ def _retrieve_by_name_and_intent(
         elif frame.hard_constraints.get("service_not_on_record") == FLIGHT and (buses := _retrieve_bus_lines(conn, turn, frame, limit=limit, only_to_a_stop=True)):
             del frame.hard_constraints["service_not_on_record"]  # "كيف بروح من المطار عالشام": there is a bus line
             return buses
+        elif frame.hard_constraints.get("service_not_on_record") == LANGUAGE and (spot := _find_name(conn, turn, frame)) and any(
+            _ON_A_LANGUAGE_RE.search(f"{c.name_en} {c.summary_en} {c.summary_ar}") for c in (_named_record(conn, spot, g, frame) for g in spot.governorates)
+        ):
+            del frame.hard_constraints["service_not_on_record"]  # the records of Maaloula speak of Aramaic
         if "service_not_on_record" in frame.hard_constraints:
-            frame.topic_recognised = frame.hard_constraints["service_not_on_record"] not in MAY_BE_IN_TROUBLE
+            asked = frame.hard_constraints["service_not_on_record"]
+            # "ما بيحكوا عربي" and "they speak Kurdish" tell something, and can go on with what happened
+            frame.topic_recognised = asked not in MAY_BE_IN_TROUBLE and (asked != LANGUAGE or asks_something(turn.clean_text) or turn.clean_text.lower().startswith(("do ", "does ", "is ", "are ")))
             return []
         if frame.hard_constraints.get("asks_where_to_pray") and frame.governorate_ids:
             governorates, prayer_houses = frame.governorate_ids, process_ingress("جوامع وكنائس")
@@ -2108,6 +2116,8 @@ def _retrieve_by_name_and_intent(
         chosen = _settle_governorate(frame, match) if match else []
         named = [_named_record(conn, match, g, frame) for g in chosen]
         if frame.primary_intent == "visiting_rules":
+            # "شو آخد معي عالسويدا", "what should I wear in Shahba": the warnings of the area go with the clothes
+            frame.hard_constraints["areas"] = list(dict.fromkeys([*governorates_of_the_towns(conn, turn.clean_text), *(match.governorates if match else ())]))
             return _retrieve_visiting_rules(conn, frame, named)
         if frame.primary_intent == "stays" and not (match and match.is_exact and (match.names_a_hotel or match.is_whole_question)):
             near = _retrieve_stays_near(conn, turn, frame, match, limit=limit)

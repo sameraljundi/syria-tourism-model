@@ -22,7 +22,7 @@ from core.nlu.only_asks import words_left
 from core.nlu.regions import REGIONS, governorates_of
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
-from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, leaves_words_unread
+from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, leaves_words_unread, mentions_the_weather
 from core.retrieval.crossings import BORDER_CROSSING
 from core.retrieval.plans import months_text
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
@@ -332,7 +332,7 @@ def compile_evidence_pack(
         asked = list(dict.fromkeys([*asked, *governorates_of(regions)]))
     advisories: List[AreaAdvisory] = []
     if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
-        advisories = advisories_for([*asked, *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
+        advisories = advisories_for([*asked, *frame.hard_constraints.get("areas", ()), *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
 
     if frame.primary_intent == "visiting_rules" and "photos" in frame.hard_constraints["visit_topics"]:
         places = frame.hard_constraints["places_to_visit"]
@@ -371,7 +371,7 @@ def compile_evidence_pack(
         where == "inside" or not _is_a_dish(turn, decision.accepted_candidates)
     ):  # "where are my children in the caves?"
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)
-    elif not frame.topic_recognised and calls_for_help(turn.clean_text) or nothing_understood and is_foreign_word:
+    elif not frame.topic_recognised and calls_for_help(turn.clean_text) or nothing_understood and is_foreign_word and "service_not_on_record" not in frame.hard_constraints:  # not for "wifi?"
         advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "ساعدوني السيارة عطلانة", "Hilfe!"
     elif frame.primary_intent == "is_it_safe" and not (
         asks_something(turn.clean_text)
@@ -903,7 +903,7 @@ def _render_safety(pack: EvidencePack, is_en: bool) -> str:
 
 _ABOUT_A_VISIT = {
     "clothes": ("اللباس", "clothes"), "shoes": ("خلع الحذاء", "taking off shoes"), "photos": ("التصوير", "photos"), "behaviour": ("آداب السلوك", "manners"),
-    "swimwear": ("لباس السباحة", "swimwear"), "ramadan": ("رمضان", "Ramadan"), "papers": ("الأوراق التي تحملها معك", "the papers to carry"),
+    "who_may_enter": ("الدخول", "who may go in"), "packing": ("ما تأخذه معك", "what to take with you"), "swimwear": ("لباس السباحة", "swimwear"), "ramadan": ("رمضان", "Ramadan"), "papers": ("الأوراق التي تحملها معك", "the papers to carry"),
 }
 
 
@@ -926,6 +926,12 @@ def _render_visiting_rules(pack: EvidencePack, is_en: bool) -> str:
             "For bridges in the rest of Syria I have no verified rule, so ask before you take a picture." if is_en
             else "لا أملك قاعدة موثّقة عن تصوير الجسور في باقي سوريا، فاسأل قبل أن تصوّر."
         )
+    if {"clothes", "packing"} & set(topics) and mentions_the_weather(pack.turn.normalized_ar):
+        lines.append("I have no weather records. Look at a forecast before you pack." if is_en else "لا أملك سجلات عن الطقس. راجع نشرة الطقس قبل أن تحضّر ثيابك.")
+    if "packing" in topics:
+        lines.append("I have no packing list. These facts matter for what you take with you:" if is_en else "لا أملك قائمة بما تأخذه معك. هذه معلومات تفيدك وأنت تحضّر أغراضك:")
+    if "who_may_enter" in topics:
+        lines.append("ℹ️ I have no verified information about who may go in and when. Ask at the entrance." if is_en else "ℹ️ لا أملك معلومات موثّقة عمّن يُسمح له بالدخول ومتى. اسأل عند المدخل.")
     lines += [f"**{r.name_en if is_en else r.name_ar}:** {r.summary_en if is_en else r.summary_ar}" for r in facts]
     if unknown := asks.get("unknown_rules"):
         about = (" and " if is_en else " و").join(dict.fromkeys(_ABOUT_A_VISIT[t][is_en] for t in unknown))
@@ -939,7 +945,7 @@ def _render_visiting_rules(pack: EvidencePack, is_en: bool) -> str:
         name = places[0] if len(places) == len(rules) == 1 else rule
         lines.append(f"**{(name.name_en or name.name_ar) if is_en else name.name_ar}**")
         said = rule.extra["lines_en" if is_en else "lines_ar"]
-        lines += [f"• {line}" for line in (said if {"clothes", "behaviour"} & set(topics) else said[-1:])]  # the last one is on shoes and photos
+        lines += [f"• {line}" for line in (said if {"clothes", "behaviour", "who_may_enter"} & set(topics) else said[-1:])]  # the last one is on shoes and photos
     lines += [f"• {(p.name_en or p.name_ar) if is_en else p.name_ar}: {note}" for p in places if (note := _before_you_go(p, is_en=is_en))]
     if rules:
         lines.append("The rules can differ from place to place, so ask at the entrance." if is_en else "قد تختلف القواعد من مكان إلى آخر، فاسأل عند المدخل.")

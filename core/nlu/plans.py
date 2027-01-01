@@ -87,9 +87,14 @@ class TripQuestion(NamedTuple):
     how_long: bool = False  # "how many days do I need?"
 
 
+_HOW_LONG_IS_THE_WAY = re.compile(r"(?<!\S)(?:مده (?:ال)?(?:رحله|طريق|سفر\S*) (?:(?:ل|ع|الي |علي )\S+|ال\S+$)|how long (?:is|does|will|would) (?:the |a |my |our )?(?:trip|journey|ride|drive|bus|way)(?!\S))")
+
+
 def asks_about_a_trip(words: str, place_words: Collection[str], *, says_where: bool) -> Optional[TripQuestion]:
     """None when the message says anything else: "3 days without water" is not about a plan. `words` are normalized, and `says_where` is true for a governorate, a region or Syria."""
     text = words.replace("ة", "ه").strip()
+    if _HOW_LONG_IS_THE_WAY.search(text):
+        return None
     places = {w.replace("ة", "ه") for w in place_words} | {"سوريا", "سوريه", "syria", "الساحل", "ساحل"}
 
     def says_no_more(rest: str) -> bool:
