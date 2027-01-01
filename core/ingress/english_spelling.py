@@ -28,9 +28,9 @@ _SOUND_ALIKE = frozenset({*"ck kc cs sc sz zs".split(), *(a + b for a in "aeiouy
 @lru_cache(maxsize=1)
 def _topics() -> FrozenSet[str]:
     """English words that the rules look for, and the place and dish names of the lexicons."""
-    from core.nlu import going_there, money_questions, safety_questions, stay_questions
+    from core.nlu import going_there, money_questions, plans, safety_questions, stay_questions
 
-    modules = (going_there, money_questions, safety_questions, stay_questions)
+    modules = (going_there, money_questions, plans, safety_questions, stay_questions)
     patterns = [p.pattern for module in modules for p in vars(module).values() if isinstance(p, re.Pattern)]
     stems = {*english_rule_words(), *re.findall(r"(?<![a-z\\])[a-z]{4,}", " ".join(patterns))}
     listed = ENGLISH_WORDS | {s for s in stems if is_english_word(s)}

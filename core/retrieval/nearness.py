@@ -248,6 +248,12 @@ def find_spots(
     return [first, *_other_towns(conn, words, first)] if first.spot.is_town else [first]
 
 
+def names_a_town(conn: sqlite3.Connection, question: str) -> bool:
+    """ "5 days in Damascus and Palmyra": Palmyra is no name for its governorate."""
+    found = (_town_or_area(conn, [word]) for word in split_words(question))
+    return any(spots and not _is_governorate(name) and not _is_everyday_word(name) for name, spots in found)
+
+
 def cities_beside_another_stop(conn: sqlite3.Connection, question: str) -> List[str]:
     """Damascus for "hotel in Damascus before I go to Bosra", nothing for a question without a place on the way."""
     words = split_words(question)

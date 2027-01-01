@@ -15,10 +15,10 @@ from typing import Dict, List, NamedTuple, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
-_MONTHS_AR = (
+MONTHS_AR = (
     "كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول",
 )
-_MONTHS_EN = (
+MONTHS_EN = (
     "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
 )
 # "شو صار بالجامع الكبير؟", "رمموا القلعة؟", "history of". On normalized text, where "تدمر" is always the city
@@ -66,7 +66,7 @@ def asks_about_history(normalized_text: str) -> bool:
 def date_text(date: str, *, is_en: bool = False) -> str:
     """ "8 تشرين الأول 2026", "March 2025", "2018"."""
     year, *rest = date.split("-")
-    month = (_MONTHS_EN if is_en else _MONTHS_AR)[int(rest[0]) - 1] if rest else ""
+    month = (MONTHS_EN if is_en else MONTHS_AR)[int(rest[0]) - 1] if rest else ""
     day = str(int(rest[1])) if len(rest) > 1 else ""
     return " ".join(filter(None, (day, month, year)))
 
