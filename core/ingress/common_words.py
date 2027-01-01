@@ -10,6 +10,8 @@ notice appears in all copies and that both that copyright notice and this permis
 makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty.
 """
 
+from core.ingress.english_words import is_english_word
+
 COMMON_WORDS = frozenset("""
 aardvark abandon abandoning abandons abbreviate abbreviated abbreviates abbreviating abbreviation abbreviations abide abilities ability abnormal
 abnormally abolish abolished abolishes abolishing abolition abort aborted aborting abortion aborts absence absent absolute absorb absorbed absorbing
@@ -405,3 +407,8 @@ willingly winded winding windowing winning wins wiped wiping wired wiring wiry w
 witty wive wizard wombat wonderful wonderfully wondering wondrous worded wording workable working workings workload workstation workstations worrying
 worthless wrapper wrappers wrapping wrapt wrath wrecked wrecker wrecking wren wrest wretched wriest writing writings writs wrongly yawn yeti zeroes
 """.split())
+
+
+def is_plain_english(word: str) -> bool:
+    """"Help" sounds like "حلب", and "last" like "الست"."""
+    return word in COMMON_WORDS or is_english_word(word)

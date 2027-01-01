@@ -15,12 +15,13 @@ from datetime import date
 from functools import partial
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from pydantic import BaseModel, Field
 
 from core.governorates import GOVERNORATE_NAMES, governorate_name
 from core.ingress import process_ingress
+from core.ingress.common_words import is_plain_english
 from core.ingress.schemas import NormalizedTurn
 from core.nlu.only_asks import words_left
 from core.nlu.lexicons import PLACE_ADJECTIVES, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
@@ -85,13 +86,25 @@ from core.retrieval.nearness import (
 from core.retrieval.plans import TravelPlan, months_of, months_text, plan_called, plans_for, stages_text
 from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
 from core.retrieval.roads import (
+    TRAVEL_RE,
+    Place,
     RoadAnswer,
     RoadQuestion,
+    asks_for_towns_near,
     departure_terminals,
     find_road_question,
     find_way,
+    name_of_the_other_end,
     names_two_towns,
+    one_end_of_the_way,
+    places_with_a_road,
+    roads_from,
     roads_to,
+    says_more_than_the_way,
+    says_something_else_too,
+    town_beside,
+    towns_near,
+    without_joined_letters,
 )
 from core.retrieval.visit_facts import add_visit_facts
 from core.retrieval.visiting_rules import PLACES_OF_WORSHIP, VISITING_RULES, visiting_rules
@@ -309,6 +322,8 @@ def _search_catalog_fts(
         ph = ", ".join("?" for _ in allowed_domains)
         clauses.append(f"c.domain_group IN ({ph})")
         params.extend(allowed_domains)
+    if not (frame.road or TRAVEL_RE.search(" ".join(split_words(question or query_text)))):
+        exclude_tables += ("inter_city_corridors",)  # "hot spring in Homs" is not the road to Ras al-Ayn
     if _A_STREET_RE.search(question or query_text):
         exclude_tables += ("dishes",)  # "شارع أرواد" is not the shrimps of Arwad
     if exclude_tables:
@@ -973,6 +988,28 @@ def _read_as(frame: QueryFrame, other: QueryFrame) -> None:
         setattr(frame, field, getattr(other, field))
 
 
+_AT_THE_AIRPORT_RE = re.compile(r"(?<!\S)(?:(?:at|in|near|from|inside|around) )?(?:the )?(?:\S+ )?airport(?!\S)|(?<!\S)(?:(?:في|قرب|جنب|داخل|من) )?(?:بال|ال|عال|ب)?مطار(?!\S)")
+# These say of a place where it is. Anything else is not read without its place: "help airport", "I am stuck at the airport"
+_CAN_BE_AT_AN_AIRPORT = frozenset({"money_and_payment", "visiting_rules", "dining_discovery", "specialty_coffee", "stays"})
+
+
+def _without_the_airport(turn: NormalizedTurn, frame: QueryFrame) -> Optional[NormalizedTurn]:
+    """ "exchange money" of "exchange money at the airport". The answer says that nothing is on record about the airport itself."""
+    text = " ".join(split_words(turn.clean_text))
+    rest = _AT_THE_AIRPORT_RE.sub(" ", text).strip()
+    if rest == text or not rest:
+        return None
+    read = process_ingress(rest)
+    other = parse_query_frame(read)
+    if other.entity_resolution_type == "ACTION_OR_SAFETY" or other.primary_intent not in _CAN_BE_AT_AN_AIRPORT and "service_not_on_record" not in other.hard_constraints:
+        return None
+    governorates = frame.governorate_ids
+    _read_as(frame, other)
+    frame.governorate_ids = governorates or frame.governorate_ids
+    frame.hard_constraints["at_the_airport"] = True
+    return read
+
+
 def _retrieve_known_dishes(conn: sqlite3.Connection, frame: QueryFrame, *, limit: int) -> List[RetrievedCandidate]:
     """What the governorates in the question, or the whole country, are known for."""
     if frame.neighborhoods:
@@ -1599,6 +1636,16 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
         return []
     crossing = find_crossing_question(conn, turn.clean_text)
     question = crossing or find_road_question(conn, turn.clean_text)
+    if frame.primary_intent == "is_it_safe" and (crossing and crossing.is_unknown or isinstance(question, RoadQuestion) and question.abroad):
+        return []  # "safest crossing", "is it safe from Turkey to Aleppo"
+    beside = None
+    if question is None or isinstance(question, RoadQuestion) and not (question.start and question.end or question.abroad or question.region):
+        if off_the_roads := _place_off_the_roads(conn, turn, frame):
+            question, beside = _road_to_the_town_beside(conn, off_the_roads) or (question, None)
+            if question is None:
+                return _place_without_a_road(conn, off_the_roads, frame)
+        elif question and question.may_be_a_line and (buses := _retrieve_bus_lines(conn, turn, frame, limit=limit, only_to_a_stop=True)):
+            return buses
     if question is None:
         return []
     if isinstance(question, RoadQuestion) and question.abroad:
@@ -1606,7 +1653,8 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
     if crossing:
         kind = "abroad"
         guide = conn.execute("SELECT * FROM transit_and_crossings WHERE category = 'border_crossings';").fetchall()
-        found = [_crossing_candidate(conn, c) for c in crossings_for(conn, crossing)]
+        here = next((p for p in places_with_a_road(conn) if p.id == frame.context_governorate), None)
+        found = [_crossing_candidate(conn, c) for c in crossings_for(conn, crossing, here)]
         found += [
             RetrievedCandidate(
                 source_table="transit_and_crossings", slug=r["slug"], name_ar=r["name_ar"], name_en=r["name_en"],
@@ -1615,8 +1663,18 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
             )
             for r in guide
         ]
-        asked = [p.governorate_id for p in (question.start, question.end) if p]
-        frame.hard_constraints["crossings"] = {"called": len(crossing.called), "country": crossing.country, "may_come_by_air": crossing.may_come_by_air, "leaves_syria": crossing.leaves_syria}
+        asked = [p.governorate_id for p in (question.start, question.end) if p] or (frame.governorate_ids if crossing.is_unknown else [])
+        frame.hard_constraints["crossings"] = {
+            "called": len(crossing.called), "country": crossing.country, "may_come_by_air": crossing.may_come_by_air, "leaves_syria": crossing.leaves_syria, "is_unknown": crossing.is_unknown,
+        }
+    elif question.region:
+        kind = "to" if not (question.start or question.end) else "region"
+        found = [_road_candidate(way) for way in _roads_of_a_region(conn, question)]
+        asked = [p.governorate_id for p in (*question.region, question.start, question.end) if p]
+    elif question.end is None:
+        kind = "towns" if question.asks_for_towns else "from"
+        found = [_road_candidate(way) for way in (towns_near if question.asks_for_towns else roads_from)(conn, question.start)]
+        asked = [question.start.governorate_id]
     elif question.start and (way := find_way(conn, question.start, question.end)):
         kind = "between"
         found = [_road_candidate(way), *(_station_candidate(conn, t["slug"]) for t in departure_terminals(conn, way))]
@@ -1631,7 +1689,7 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
         return []
     if question.end:
         # Its closure, damage and dangers belong on the answer about the way there
-        found[1:1] = _place_candidates(conn, match_verified_places(conn, question.end.name_ar)[:1], frame)
+        found[1:1] = _place_candidates(conn, match_verified_places(conn, beside["name_ar"] if beside and not beside["is_start"] else question.end.name_ar)[:1], _without_governorates(frame) if beside else frame)
     frame.road = kind
     frame.primary_intent = "intercity_transit"
     frame.entity_resolution_type = "ROUTE_OR_PLAN"
@@ -1640,15 +1698,117 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
     frame.named_entity_candidate = None
     frame.missing_required_slots = []
     frame.needs_clarification = False
-    frame.topic_recognised = True
+    if crossing:
+        frame.topic_recognised = not crossing.is_unknown and (crossing is question or not says_something_else_too(conn, turn.clean_text))
+    else:
+        frame.topic_recognised = not says_something_else_too(conn, turn.clean_text, beside.pop("called") if beside else ())
     frame.route_reason = f"road:{kind}"
+    if beside:
+        frame.hard_constraints["beside_the_road"] = beside
+        frame.governorate_ids = list(dict.fromkeys([*frame.governorate_ids, beside.pop("governorate_id")]))
     return found
+
+
+class _OffTheRoads(NamedTuple):
+    """Jaramana, which no road on record leads to, in "from Homs to Jaramana"."""
+
+    city: Place  # the other end
+    begins_in_the_city: bool
+    spot: Spot
+    called: List[str]  # the words of the question for the spot
+
+
+def _place_without_a_road(conn: sqlite3.Connection, off_the_roads: _OffTheRoads, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """What is on record about Serjilla, for "from Damascus to Serjilla"."""
+    spot = off_the_roads.spot
+    found = _place_candidates(conn, match_verified_places(conn, spot.name_ar)[:1], _without_governorates(frame))
+    if not found or not off_the_roads.begins_in_the_city:
+        return []
+    frame.hard_constraints["no_road_to"] = {"ar": spot.name_ar, "en": spot.name_en}
+    frame.primary_intent, frame.entity_resolution_type, frame.topic_recognised = "general_syria", "NAMED_ENTITY", True
+    frame.governorate_ids, frame.needs_clarification, frame.missing_required_slots = [spot.governorate_id], False, []
+    return found
+
+
+def _roads_of_a_region(conn: sqlite3.Connection, question: RoadQuestion) -> List[RoadAnswer]:
+    """One to each of its cities, or from each, or the two best-known to each when the other end is not said."""
+    if question.start:
+        ways = [find_way(conn, question.start, city) for city in question.region]
+    elif question.end:
+        ways = [find_way(conn, city, question.end) for city in question.region]
+    else:
+        ways = [way for city in question.region for way in roads_to(conn, city)[:2]]
+    return [way for way in ways if way]
+
+
+def _without_governorates(frame: QueryFrame) -> QueryFrame:
+    """The question names where the way begins, and the other end is somewhere else."""
+    return frame.model_copy(update={"governorate_ids": []})
+
+
+def _place_off_the_roads(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> Optional[_OffTheRoads]:
+    one = one_end_of_the_way(conn, turn.clean_text)
+    name = name_of_the_other_end(turn.clean_text, one.place) if one else []
+    if not name:
+        return None
+    other_end = f"{'in' if name[0].isascii() else 'في'} {' '.join(name)}"  # "from Homs to …" would read as a place in Homs
+    places = match_place_and_dish_names(conn, other_end)
+    def is_far_enough(lat: float, lon: float) -> bool:
+        return one.place.straight_km(one.place._replace(lat=lat, lon=lon)) > IN_THE_PLACE_KM  # "from Damascus to Mount Qasioun" stays in the city
+
+    for found in find_spots(conn, other_end, places, (), None, []):
+        if not is_far_enough(found.spot.lat, found.spot.lon):
+            return None
+        if set(name) <= set(found.name) and not found.governorates[1:] and not is_reference_only(found.spot.governorate_id) and not _is_elsewhere_too(conn, found.spot):
+            return _OffTheRoads(one.place, one.role == "start", found.spot, name)
+    records = [r for r in _place_candidates(conn, match_verified_places(conn, " ".join(name)), _without_governorates(frame)) if r.lat is not None and r.lon is not None]
+    if records and not _are_all_of_its_name(conn, name, records[0]):
+        return None
+    if records and not is_reference_only(records[0].governorate_id) and is_far_enough(records[0].lat, records[0].lon):  # "صيدنايا" is the convent, and stands for its governorate too
+        r = records[0]
+        return _OffTheRoads(one.place, one.role == "start", Spot(r.name_ar, r.name_en, r.governorate_id, r.lat, r.lon), name)
+    return None
+
+
+def _are_all_of_its_name(conn: sqlite3.Connection, words: List[str], record: RetrievedCandidate) -> bool:
+    """Not "اخدوه" of "اخدوه من حمص لصيدنايا"."""
+    aliases = conn.execute("SELECT aliases_ar FROM places WHERE slug = ?;", (record.slug,)).fetchone()
+    its_words = {w.removeprefix("ال") for w in split_words(f"{record.name_ar} {record.name_en} {aliases[0] if aliases else ''}")}
+    return all(w.removeprefix("ال") in its_words or any(rest.removeprefix("ال") in its_words for _, rest in without_joined_letters(w)) or w.isascii() and not is_plain_english(w) for w in words)
+
+
+def _is_elsewhere_too(conn: sqlite3.Connection, spot: Spot) -> bool:
+    """Al-Qusour is a quarter of Idlib and one of Deir ez-Zor, where the records write "Al-Qusur"."""
+    names = conn.execute("SELECT name_ar, name_en FROM catalog_index WHERE governorate_id NOT IN (?, 'nationwide') AND source_table != 'city_transit_routes';", (spot.governorate_id,))
+    if not spot.name_ar.isascii():
+        return any(spot.name_ar.removeprefix("حي ") in name_ar for name_ar, _ in names)
+    called = _without_vowels(spot.name_en)
+    return any(called in _without_vowels(name_en) for _, name_en in names)
+
+
+def _without_vowels(name: str) -> str:
+    return " ".join(["", *filter(None, (re.sub(r"[aeiou]", "", w) for w in split_words(name))), ""])
+
+
+_IN_TOWN_KM = 4.0
+
+
+def _road_to_the_town_beside(conn: sqlite3.Connection, off_the_roads: _OffTheRoads) -> Optional[Tuple[RoadQuestion, Dict[str, Any]]]:
+    """The road from Homs to Damascus, for Jaramana."""
+    city, is_start, spot, called = off_the_roads
+    if (town := town_beside(conn, spot.lat, spot.lon, other_end=city)) is None:
+        return None
+    place, km = town
+    return RoadQuestion(city, place) if is_start else RoadQuestion(place, city), {
+        "name_ar": spot.name_ar, "name_en": spot.name_en, "governorate_id": spot.governorate_id, "town_ar": place.name_ar, "town_en": place.name_en, "km": round(km), "is_start": not is_start, "called": called,
+        "is_in_town": km < _IN_TOWN_KM and spot.governorate_id == place.id,
+    }
 
 
 def _road_candidate(way: RoadAnswer) -> RetrievedCandidate:
     return RetrievedCandidate(
         source_table="inter_city_corridors",
-        slug=way.roads[0].slug,
+        slug=way.roads[0].slug if way.roads else "-".join(p.id for p in way.stops),
         name_ar=way.name(is_en=False),
         name_en=way.name(is_en=True),
         governorate_id="nationwide",
@@ -1903,7 +2063,7 @@ def _retrieve_by_name_and_intent(
         if not {"asks_what_is_near", "asks_where_to_pray"}.isdisjoint(frame.hard_constraints) and not frame.governorate_ids and turn.lat is None and not is_anywhere:
             frame.needs_clarification, frame.missing_required_slots, frame.topic_recognised = True, ["city_or_governorate"], True
             return []
-        if asks_what_is_around(conn, turn.clean_text, frame.governorate_ids) and (around := _what_is_around(conn, turn, frame)):
+        if asks_what_is_around(conn, turn.clean_text, frame.governorate_ids) and not asks_for_towns_near(conn, turn.clean_text) and (around := _what_is_around(conn, turn, frame)):
             return around
         if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
             return plans
@@ -1968,6 +2128,9 @@ def _retrieve_by_name_and_intent(
                 frame.governorate_ids = list(dict.fromkeys(n.governorate_id for n in named))
         if len(named) > 1 and frame.primary_intent != "is_it_safe":
             return _attach_crowd_hints(conn, named[:limit])
+        if match is None and frame.primary_intent == "general_syria" and _AT_THE_AIRPORT_RE.search(" ".join(split_words(turn.clean_text))):
+            frame.topic_recognised = False  # "اعتقلوني بالمطار" asks for no sights
+            return []
     candidates = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
     if not named or frame.primary_intent == "is_it_safe":
         return [*named, *candidates]
@@ -2550,7 +2713,7 @@ def _retrieve_for_intent(
                 return ev_hits
 
         if intent == "intercity_transit":
-            corridors: List[RetrievedCandidate] = []
+            stations: List[RetrievedCandidate] = []
             # Batch P3b: Pullman terminals & central microbus hubs (40 records, 14/14 govs)
             if any(k in turn.normalized_ar for k in ("كراج", "بولمان", "محطة", "انطلاق", "pullman", "terminal", "garage")):
                 try:
@@ -2566,7 +2729,7 @@ def _retrieve_for_intent(
                     else:
                         t_rows = [dict(r) for r in conn.execute("SELECT * FROM pullman_terminals LIMIT 8;").fetchall()]
                     for t in t_rows:
-                        corridors.append(
+                        stations.append(
                             RetrievedCandidate(
                                 source_table="pullman_terminals",
                                 slug=str(t.get("slug", "")),
@@ -2584,32 +2747,14 @@ def _retrieve_for_intent(
                         )
                 except sqlite3.OperationalError:
                     pass
-            try:
-                rows = conn.execute(
-                    "SELECT c.*, a.name_ar AS origin_ar, b.name_ar AS destination_ar, a.governorate_id AS origin_gov, "
-                    "b.governorate_id AS destination_gov FROM inter_city_corridors c "
-                    "JOIN corridor_places a ON a.name = c.origin JOIN corridor_places b ON b.name = c.destination ORDER BY c.id;"
-                ).fetchall()
-                for c in map(dict, rows):
-                    if not frame.governorate_ids or {c["origin_gov"], c["destination_gov"]} & set(frame.governorate_ids):
-                        corridors.append(
-                            RetrievedCandidate(
-                                source_table="inter_city_corridors",
-                                slug=str(c.get("slug", "")),
-                                name_ar=f"{c['origin_ar']} ↔ {c['destination_ar']}",
-                                name_en=f"{c['origin']} <-> {c['destination']}",
-                                governorate_id="nationwide",
-                                category="inter_city_corridor",
-                                summary_ar=str(c.get("contextual_header_ar") or c.get("route_note") or ""),
-                                summary_en=str(c.get("contextual_header_en") or ""),
-                                score=8.2,
-                                matched_subject_tokens=["corridor"],
-                            )
-                        )
-            except sqlite3.OperationalError:
-                pass
-            if corridors:
-                return corridors[:limit]
+            if stations:
+                return stations[:limit]
+            if _AT_THE_AIRPORT_RE.search(" ".join(split_words(turn.clean_text))):
+                if (at_the_airport := _without_the_airport(turn, frame)) is not None:
+                    return _retrieve_by_name_and_intent(at_the_airport, frame, db_path=db_path, limit=limit)
+                if not says_more_than_the_way(turn.clean_text, [p for p in places_with_a_road(conn) if p.id in frame.governorate_ids], ("airport", "مطار")):
+                    frame.hard_constraints["service_not_on_record"], frame.topic_recognised = FLIGHT, False  # "كيف بوصل على مطار حلب"
+                return []
             for tr in db.get_transit_and_ecosystem(category=turn.clean_text)[:limit]:
                 candidates.append(
                     RetrievedCandidate(
