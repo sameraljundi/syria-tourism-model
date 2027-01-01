@@ -82,6 +82,7 @@ from core.retrieval.nearness import (
     names_without_position,
     nearest_first,
     town_in_name,
+    where_it_is,
 )
 from core.retrieval.plans import TravelPlan, months_of, months_text, plan_called, plans_for, plans_through, stages_text
 from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
@@ -2003,12 +2004,35 @@ def _retrieve_plans_through_a_town(conn: sqlite3.Connection, turn: NormalizedTur
 _NOT_FAR_FROM_THE_TOWN_KM = 60.0
 # "How do I get to Azaz?" and "can I go to Azaz?" ask for the road
 _ASKS_WHAT_TO_SEE_RE = re.compile(
-    r"(?<!\w)(?:what (?:to|can|could|should) (?:i |we |you )?(?:see|visit|do)|what (?:is|s)(?: there)?(?: to (?:see|visit|do))? in|(?:places|sights|things|attractions)(?: to (?:see|visit|do))?|sightseeing|"
-    r"شو (?:في|فيه|فيها)|(?:شو|وين) (?:فيني |بقدر |ممكن )?[ابن]?(?:شوف|زور)|اماكن|معالم)(?!\w)"
+    r"(?<!\w)(?:what (?:to|can|could|should) (?:i |we |you )?(?:see|visit|do)|what (?:is|s)(?: there)?(?: to (?:see|visit|do))? in|(?:places|sights|things|attractions)(?: to (?:see|visit|do))?|sightseeing|where (?:to|can|could|should|do) (?:i |we |you )?go in|"
+    r"وين (?:فيني |فينا |بقدر |منقدر |ممكن )?[ابنم]{0,2}روح(?= ب| في )|شو (?:في|فيه|فيها)|(?:شو|وين) (?:فيني |بقدر |ممكن )?[ابن]?(?:شوف|زور)|اماكن|معالم)(?!\w)"
 )
 
 
-def _retrieve_nearest_to_a_town_without_places(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+_ASKS_WHERE_IT_IS_RE = re.compile(
+    r"(?<!\w)(?:where (?:exactly |in syria )?(?:is|s)|(?:in )?(?:what|which) (?:governorate|province|region|part of syria) is|(?:located|situated)|"
+    r"(?:وين|فين|اين)(?: (?:ب?تقع|موجوده?|صايره?|بتصير|بتجي))?|(?:ب|في )(?:اي|ايا|انو) (?:محافظه|منطقه))(?!\w)"
+)
+
+
+_BESIDE_A_TOWN = frozenset("the city town village of in syria syrian map on please and مدينه بلده قريه منطقه في بسوريا سوريا سوريه بسوريه الخريطه عالخريطه علي هي هو يا لو سمحت".split())
+
+
+def _town_whose_place_is_asked(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> Optional[Spot]:
+    """Azaz for "where is Azaz?" and "in which governorate is Azaz?", and for nothing that says more."""
+    words = " ".join(split_words(turn.clean_text))
+    if frame.primary_intent not in _MAY_BE_A_PLAN or frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language or not _ASKS_WHERE_IT_IS_RE.search(words):
+        return None
+    spots = find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, None, [])
+    if len(spots) != 1 or not spots[0].spot.is_town or len(spots[0].governorates) > 1:
+        return None
+    return spots[0].spot if _BESIDE_A_TOWN.issuperset(set(_ASKS_WHERE_IT_IS_RE.sub(" ", words).split()) - set(spots[0].name)) else None
+
+
+_TELL_ME_ABOUT_RE = re.compile(r"(?<!\w)(?:tell (?:me|us) about|(?:احكي|خبر)(?:لي|لنا|ني|نا)? عن)(?!\w)")
+
+
+def _retrieve_nearest_to_a_town_without_places(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, *, nothing_has_its_name: bool = False) -> List[RetrievedCandidate]:
     """ "What to see in Al-Sukhnah?": no record is there, and a park in Al-Hasakah with a similar name is no answer. The nearest places are, with their distance."""
     if frame.primary_intent not in _MAY_BE_A_PLAN or frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language:
         return []
@@ -2017,11 +2041,12 @@ def _retrieve_nearest_to_a_town_without_places(conn: sqlite3.Connection, turn: N
         return []
     town, name = spots[0].spot, [form for w in spots[0].name for form in (w, *unjoined_forms(w))]
     words = " ".join(split_words(turn.clean_text))
-    asks_to_see = asks_about_a_trip(words, name, says_where=True) or _ASKS_WHAT_TO_SEE_RE.search(words) and not words_left(words, name)
-    if not (asks_to_see or len(words.split()) == len(spots[0].name)) or sights_in_town(conn, town):
+    asks_to_see = asks_about_a_trip(words, name, says_where=True) or _ASKS_WHAT_TO_SEE_RE.search(words) and not words_left(_ASKS_WHAT_TO_SEE_RE.sub(" ", words), name)
+    asks_about_it = "where_it_is" in frame.hard_constraints or len(_TELL_ME_ABOUT_RE.sub("", words).split()) == len(spots[0].name)
+    if not (asks_to_see or asks_about_it) or sights_in_town(conn, town):
         return []
-    has_its_name = "SELECT 1 FROM catalog_index WHERE governorate_id = ? AND instr(name_ar, ?) LIMIT 1;"
-    if not asks_to_see and conn.execute(has_its_name, (town.governorate_id, town.name_ar)).fetchone():
+    has_its_name = f"SELECT 1 FROM catalog_index WHERE governorate_id = ? AND instr(name_ar, ?) AND source_table != 'city_transit_routes' AND category NOT IN {_GARAGES} LIMIT 1;"
+    if asks_about_it and not nothing_has_its_name and conn.execute(has_its_name, (town.governorate_id, town.name_ar)).fetchone():
         return []  # "Nasib" is also the border crossing
     sights = sorted((s for s in sights_around(conn, town, [town.governorate_id]) if town.km_to(s.lat or 0.0, s.lon or 0.0) <= _NOT_FAR_FROM_THE_TOWN_KM), key=lambda s: town.km_to(s.lat or 0.0, s.lon or 0.0))[:3]
     if not sights:
@@ -2044,7 +2069,8 @@ def _retrieve_nearest_to_a_town_without_places(conn: sqlite3.Connection, turn: N
     else:
         frame.hard_constraints["no_places_in"] = (town.name_ar, town.name_en)
     frame.governorate_ids, frame.entity_resolution_type, frame.needs_clarification, frame.subject_tokens = [town.governorate_id], "CATEGORY_QUERY", False, []
-    frame.primary_intent, frame.topic_recognised = "heritage_places", asks_something(turn.clean_text)
+    # "What should we do in Azaz?" can be a cry for help
+    frame.primary_intent, frame.topic_recognised = "heritage_places", asks_something(turn.clean_text) and not re.search(r"\b(?:should|can|could) (?:i|we) do\b", words)
     return places
 
 
@@ -2121,6 +2147,32 @@ def _what_is_unwanted(conn: sqlite3.Connection, phrase: str) -> Optional[LeftOut
     return named if named and not is_one_word(phrase) else kind_or_governorate(phrase, frame.subject_tokens) or named
 
 
+_GARAGES = ("regional_microbus_garage", "pullman_intercity")  # a border crossing is a place that people ask about
+_NAMES_A_GARAGE_RE = re.compile(r"كراج|بولمان|محطه|موقف|garage|station|terminal|pullman|karaj", re.IGNORECASE)
+
+
+def _without_lines_and_stations(turn: NormalizedTurn, frame: QueryFrame, found: List[RetrievedCandidate]) -> List[RetrievedCandidate]:
+    """ "What to see in Jaramana?": the line "As-Suwayda – Jaramana" is no place to see, and the warning about As-Suwayda would come with it."""
+    if _is_about_transport(turn.clean_text, frame) or _NAMES_A_GARAGE_RE.search(" ".join(split_words(turn.clean_text))):
+        return found
+    words = " ".join(split_words(turn.clean_text))
+    asks_to_see = frame.primary_intent in _MAY_BE_A_PLAN and _ASKS_WHAT_TO_SEE_RE.search(words)
+    asks_about_it = "where_it_is" in frame.hard_constraints or _TELL_ME_ABOUT_RE.search(words)
+    left_out = [
+        c for c in found
+        if c.source_table == "city_transit_routes" or (asks_to_see or asks_about_it) and c.category in _GARAGES or asks_to_see and c.source_table in ("stays_v2", "stays_guide")
+    ]
+    lines = {c.governorate_id for c in left_out if c.source_table == "city_transit_routes"}
+    if lines and all(is_reference_only(g) for g in lines):
+        frame.hard_constraints["areas"] = [*frame.hard_constraints.get("areas", ()), *sorted(lines)]  # Hader is known only from a line in Quneitra
+    # The line to Kafr Sousa has the whole name, Al-Kafroun a part of it
+    words_of_it = max((len(c.matched_subject_tokens) for c in left_out), default=0)
+    places = [c for c in found if c not in left_out]
+    if any(c.named_in_question or len(c.matched_subject_tokens) >= words_of_it and (asks_to_see or len(match_tokens(f"{c.name_ar} {c.name_en}", frame.subject_tokens)) >= words_of_it) for c in places):
+        return places
+    return [] if asks_to_see or asks_about_it else found
+
+
 def _retrieve_by_name_and_intent(
     turn: NormalizedTurn, frame: QueryFrame, *, db_path: Path, limit: int
 ) -> List[RetrievedCandidate]:
@@ -2160,6 +2212,8 @@ def _retrieve_by_name_and_intent(
             return []
         if asks_what_is_around(conn, turn.clean_text, frame.governorate_ids) and not asks_for_towns_near(conn, turn.clean_text) and (around := _what_is_around(conn, turn, frame)):
             return around
+        if town := _town_whose_place_is_asked(conn, turn, frame):
+            frame.hard_constraints |= {"where_it_is": where_it_is(conn, town), "areas": [town.governorate_id]}
         if stops := _retrieve_plans_through_a_town(conn, turn, frame):
             return stops
         if nearest := _retrieve_nearest_to_a_town_without_places(conn, turn, frame):
@@ -2232,7 +2286,14 @@ def _retrieve_by_name_and_intent(
         if match is None and frame.primary_intent == "general_syria" and _AT_THE_AIRPORT_RE.search(" ".join(split_words(turn.clean_text))):
             frame.topic_recognised = False  # "اعتقلوني بالمطار" asks for no sights
             return []
-    candidates = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
+    found = _retrieve_by_intent(turn, frame, db_path=db_path, limit=limit)
+    named_places, candidates = named and _without_lines_and_stations(turn, frame, named), _without_lines_and_stations(turn, frame, found)
+    if not named_places and not candidates and ("where_it_is" in frame.hard_constraints or _TELL_ME_ABOUT_RE.search(" ".join(split_words(turn.clean_text)))):
+        with SyriaOfflineSearchDB(db_path) as db:
+            if nearest := _retrieve_nearest_to_a_town_without_places(db._conn, turn, frame, nothing_has_its_name=True):  # noqa: SLF001
+                return nearest
+        named_places, candidates = named, found  # "tell me about Sahnaya": only the line is known
+    named = named_places
     if not named or frame.primary_intent == "is_it_safe":
         return [*named, *candidates]
     has_name = [

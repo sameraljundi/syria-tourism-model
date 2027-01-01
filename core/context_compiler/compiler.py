@@ -484,6 +484,10 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
         parts = [f"I have no record of a road to {place['en']}. This is what I have about the place:" if d == "en" else f"لا أملك سجلاً لطريق إلى {place['ar']}. هذا ما عندي عن المكان:"]
     else:
         parts = []
+    if where := pack.query_frame.hard_constraints.get("where_it_is"):
+        parts.append(where[d == "en"])
+        if not pack.verified_records:
+            body = "I have no places to visit on record there." if d == "en" else "لا أملك سجلاً لأماكن تزورها هناك."
     parts += [*_region_lines(pack, is_en=d == "en"), body, also_in_line(pack, is_en=d == "en")]
     return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
 
