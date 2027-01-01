@@ -930,8 +930,7 @@ activities:
   - 8
   - 9
   - 10
-  safety_uxo_border_advisory: Popular family promenade after sunset; note distinct coordinate cross-check with Folder 11 /mishwar
-    id=16.
+  safety_uxo_border_advisory: Popular family promenade after sunset.
   contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ممشى كورنيش الإذاعة الليلي في محافظة Aleppo (النطاق الحلبي)
     بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس ملهى أو مطعماً.
   contextual_header_en: 'Sports, fitness, outdoor activity, or night-nature record for Al-Idha''a Corniche Evening Walk in
@@ -1544,8 +1543,8 @@ activities:
   - 7
   - 8
   - 9
-  safety_uxo_border_advisory: Seasonal algal bioluminescence is rare and weather-dependent—marked needs_field_check; never
-    guarantee sightings. Carry red flashlight.
+  safety_uxo_border_advisory: Seasonal algal bioluminescence is rare and depends on the weather, so do not count on it.
+    Carry red flashlight.
   contextual_header_ar: سجل نشاط رياضي أو خارجي أو طبيعة ليلية باسم ممشى شاطئ وادي قنديل الليلي (تحقق موسمي للضياء الحيوي)
     في محافظة Latakia (النطاق الساحلي) بسوريا، ضمن فئة night_nature. هذا السجل موقع طبيعة ليلية/رصد نجوم/مشي مسائي هادئ وليس
     ملهى أو مطعماً.

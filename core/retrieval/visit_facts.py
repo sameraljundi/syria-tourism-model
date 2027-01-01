@@ -126,7 +126,7 @@ def add_visit_facts(candidates: List["RetrievedCandidate"], db_path: Path | str)
             cand.passes_through = cand.passes_through or [
                 gid for gid, (ar, en) in GOVERNORATE_NAMES.items() if ar in cand.name_ar or en in cand.name_en
             ]
-        elif cand.source_table in _WALK_TABLES:
+        elif cand.source_table in _WALK_TABLES and not cand.safety_advisory:  # a list of lakes has looked at the walks around each
             with closing(sqlite3.connect(path)) as conn:
                 row = conn.execute(f"SELECT safety_advisory FROM {cand.source_table} WHERE slug = ?;", (cand.slug,)).fetchone()
             cand.safety_advisory = str(row[0] or "") if row else ""

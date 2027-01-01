@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from typing import Collection
 
+from core.nlu.only_asks import words_left
+
 _BEFORE = r"(?:و|ف)?(?:عال|بال|لل|هال|ال|ب|ل|ع)?"
 
 
@@ -66,3 +68,21 @@ def asks_what_to_see_in_syria(words: str, subject_tokens: Collection[str]) -> bo
 
 
 _NO_PLACE_AT_ALL = frozenset({"وين اروح", "وين روح", "وين نروح", "وين بروح", "where should i go", "where to go", "where should we go", "اماكن سياحيه", "الاماكن السياحيه", "tourist attractions", "اهم الاماكن السياحيه", "سوريا", "سوريه", "syria"})
+
+
+# "ما زرت سوريا من قبل، شو بشوف؟" says who asks, as "أول مرة بزور سوريا" does. "ما شفت ولادي" and "I have not been well" do not
+_NEVER_HERE = re.compile(
+    r"(?<!\S)(?:(?:ب|و)?(?:عمري|عمرنا|حياتي) )?(?:لس[اه] )?(?:ما|ولا مر[هة]) (?:زرت|زرنا|رحت|رحنا|جيت|جينا|اجيت|اجينا)(?!\S| من (?!قبل))"  # "ما رحنا من حلب": they are still there
+    r"|(?<!\S)(?:(?:ب|و)?(?:عمري|عمرنا) )?ما (?:كنت|كنا)(?= .*(?<!\S)من قبل(?!\S))"
+    r"|\b(?:(?:i|we|it s|it is) )?(?:have |had |has |ve )?(?:never|not|n t|haven t|hasn t|haven't|hasn't) (?:ever )?(?:been (?=to\b|in\b|here\b|there\b)|visited\b)", re.I
+)
+_BEFORE_NOW = re.compile(r"(?<!\S)(?:(?:من )?قبل|بنوب|بالمر[هة]|ابدا|بحياتي|before|yet|ever)(?!\S)", re.I)
+
+
+def is_first_visit(text: str, also_known: Collection[str]) -> bool:
+    """False if the message says more: "ما زرت حلب من قبل وما عم اقدر اطلع" comes from somebody who cannot get out."""
+    return bool(_NEVER_HERE.search(text)) and not words_left(without_first_visit(text), also_known)
+
+
+def without_first_visit(text: str) -> str:
+    return _BEFORE_NOW.sub(" ", _NEVER_HERE.sub(" ", text))
