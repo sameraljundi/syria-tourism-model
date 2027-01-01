@@ -17,7 +17,7 @@ from search_geo.arabic_normalizer import normalize_arabic
 _OPEN_FIRST = ("open_to_visitors", "partly_open_needs_field_check", "partially_restored_needs_field_check", "damaged_needs_field_check")
 # These goods passed through a khan centuries ago
 _LONG_AGO = re.compile(r"caravan|imported|imports|trade goods|historical")
-_NOT_FOR_TRAVELERS = ("quneitra", "as_suwayda")
+NOT_FOR_TRAVELERS = ("quneitra", "as_suwayda")
 
 
 class Market(NamedTuple):
@@ -58,7 +58,7 @@ def markets_for(conn: sqlite3.Connection, goods: Sequence[str], governorates: Se
 
 
 def _is_asked_about(row: sqlite3.Row, governorates: Sequence[str]) -> bool:
-    return row["governorate_id"] not in _NOT_FOR_TRAVELERS and (not governorates or row["governorate_id"] in governorates)
+    return row["governorate_id"] not in NOT_FOR_TRAVELERS and (not governorates or row["governorate_id"] in governorates)
 
 
 def _normalized(name: str) -> str:

@@ -303,15 +303,15 @@ def find_named_records(
     covered = 0
     # A name as the guide writes it, "Al-Bara (Dead Cities)": the brackets only explain it
     without_brackets = BRACKETS_RE.sub(" ", question)
-    for text, asked_words in ((without_brackets, None), (question, None), *((m.canonical_ar, m.matched_words) for m in dictionary)):
+    for text, asked_words, governorate in ((without_brackets, None, ""), (question, None, ""), *((m.canonical_ar, m.matched_words, m.governorate_id) for m in dictionary)):
         if best and without_brackets != question:
             break
         words = split_words(text)
         # "جامع حلب الكبير" is found without its city, "قلعة حلب" only with it
         for spelling in (_without_cities(words), words):
             found = _find(index, spelling, stays=stays)
-            if found is None:
-                continue
+            if found is None or governorate in GOVERNORATE_NAMES and governorate not in found[2]:
+                continue  # "Qatana" is a town near Damascus. The dictionary writes it like Qatna, the ancient city in Homs
             start, end, records = found
             name_words = _without_cities(list(asked_words)) if asked_words else spelling[start:end]
             # Of two readings of the same words, the whole name wins: "Qalat al-Hosn" is the castle, not its museum
@@ -329,8 +329,14 @@ def find_named_records(
                 all(w in r.name_words or _bare(w) in r.name_words for w in asked) for r in records.values()
             ):
                 governorates = []  # The city belongs to the name: "فندق بادية الشام" is in Deir ez-Zor
-            known, covered = list(records), len(name_words)
-            best = NameMatch(words_key(spelling[start:end]), known, known, records, governorates, is_whole, covered)
+            # "قطنا" is Qatna in Homs, and a town near Damascus that no record has for its name
+            elsewhere = [
+                m.governorate_id for m in dictionary
+                if is_whole and not asked_words and m.governorate_id in GOVERNORATE_NAMES and set(m.matched_words) == set(spelling[start:end])
+                and any(words_key(split_words(m.canonical_ar)) in r.names for r in records.values())
+            ]
+            known, covered = list(dict.fromkeys([*records, *elsewhere])), len(name_words)
+            best = NameMatch(words_key(spelling[start:end]), known, list(records), records, governorates, is_whole, covered)
     return best
 
 
