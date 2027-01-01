@@ -60,7 +60,7 @@ def nearest_places(
     for record in records:
         if record.governorate_id != spot.governorate_id and is_reference_only(record.governorate_id):
             continue
-        if is_called_after(spot, record.name_ar):
+        if record.governorate_id == spot.governorate_id and is_called_after(spot, record.name_ar):  # many towns have a "السوق القديم"
             found.append((0.0, record))
         elif record.lat is not None and record.lon is not None:
             km = spot.km_to(record.lat, record.lon)

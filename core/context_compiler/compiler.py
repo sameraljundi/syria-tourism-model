@@ -8,7 +8,7 @@ Single source of truth consumed identically by:
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
@@ -728,12 +728,21 @@ def _places_to_eat_near(pack: EvidencePack, is_en: bool) -> str:
     """Says whether the places below are there, or only the nearest ones that the guide knows."""
     near = {BRACKETS_RE.sub("", p.name_en if is_en else p.name_ar).strip(): p.nearest_km for p in pack.query_frame.near}
     arabic, english = _NO_PLACE_FOR[pack.query_frame.primary_intent]
+    if unknown := _distance_not_known(near, is_en):
+        return f"{unknown}:"
     if without := [name for name, km in near.items() if km > IN_THE_PLACE_KM]:
         if is_en:
             return f"I know no {english} in or near {' or '.join(without)}. These are the nearest places I know:"
         return f"لا أعرف {arabic} في {' ولا في '.join(without)} أو بالقرب. هذه أقرب الأماكن التي أعرفها:"
     names = (" and " if is_en else " و").join(near)
     return f"In or near {names} I know:" if is_en else f"في {names} أو بالقرب أعرف:"
+
+
+def _distance_not_known(near: Mapping[str, Optional[float]], is_en: bool) -> str:
+    unknown = next((name for name, km in near.items() if km is None), None)
+    if unknown is None:
+        return ""
+    return f"I do not know how far these are from {unknown}" if is_en else f"لا أعرف كم تبعد هذه الأماكن عن {unknown}"
 
 
 def _no_hotel_there(pack: EvidencePack, is_en: bool) -> str:
@@ -743,8 +752,8 @@ def _no_hotel_there(pack: EvidencePack, is_en: bool) -> str:
             return "I could not tell where you want to stay, so these are in Damascus. Name the town or quarter, and I will list the nearest ones"
         return "لم أعرف من سؤالك أين تريد الإقامة، لذلك هذه أماكن في دمشق. اكتب اسم المدينة أو الحي لأعطيك الأقرب إليه"
     near = {(p.name_en if is_en else p.name_ar): p.nearest_km for p in pack.query_frame.near}
-    if unknown := [name for name, km in near.items() if km is None]:
-        return f"I do not know how far these are from {unknown[0]}" if is_en else f"لا أعرف كم تبعد هذه الأماكن عن {unknown[0]}"
+    if unknown := _distance_not_known(near, is_en):
+        return unknown
     without = [name for name, km in near.items() if km > IN_THE_PLACE_KM]
     if not without:
         return ""

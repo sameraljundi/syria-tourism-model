@@ -13,7 +13,7 @@ import re
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, Iterator, List, NamedTuple, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, Iterator, List, NamedTuple, Optional, Set, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
 from core.nlu.lexicons import GENERIC_SUBJECT_STOPWORDS, NAMED_VENUE_HEADS
@@ -23,6 +23,7 @@ from search_geo.arabic_normalizer import ARABIC_STOPWORDS, normalize_arabic, str
 _NAME_CATEGORIES = (
     "arabizi", "stt_orthographic", "neighborhood_nickname", "homonym_trap", "food_dish", "activity_craft",
 )
+_CATEGORIES_OF_PLACES = ("arabizi", "stt_orthographic", "neighborhood_nickname")
 _MAX_VARIANT_WORDS = 6
 _SHORT = 4  # "كسب" is a town and also "he won"
 _JOINED_LETTERS = "بعلو"
@@ -47,6 +48,7 @@ class LexiconMatch(NamedTuple):
     governorate_id: str
     category: str
     matched_words: Tuple[str, ...]
+    is_place: bool = False  # a town, quarter or sight
 
 
 class WordMeaning(NamedTuple):
@@ -93,10 +95,11 @@ def _name_index(db_file: str, _mtime: float) -> Dict[Tuple[str, ...], List[Lexic
     ph = ", ".join("?" for _ in _NAME_CATEGORIES)
     with sqlite3.connect(db_file) as conn:
         rows = conn.execute(
-            f"SELECT canonical_ar, canonical_en, governorate_id, category, variants_json FROM syrian_lexicon WHERE category IN ({ph}) ORDER BY id;",
+            f"SELECT canonical_ar, canonical_en, governorate_id, category, variants_json, target_table FROM syrian_lexicon WHERE category IN ({ph}) ORDER BY id;",
             _NAME_CATEGORIES,
         ).fetchall()
-    for canonical_ar, canonical_en, gov, category, variants_json in rows:
+    for canonical_ar, canonical_en, gov, category, variants_json, table in rows:
+        is_place = table == "places" and category in _CATEGORIES_OF_PLACES
         if normalize_arabic(canonical_ar, unify_teh_marbuta=True) in GENERIC_WORDS:
             continue
         for key in {_variant_key(v) for v in [canonical_ar, *json.loads(variants_json or "[]")]}:
@@ -109,7 +112,7 @@ def _name_index(db_file: str, _mtime: float) -> Dict[Tuple[str, ...], List[Lexic
                 continue
             if key in GOVERNORATE_KEYS and _variant_key(canonical_ar) not in GOVERNORATE_KEYS:
                 continue
-            index.setdefault(key, []).append(LexiconMatch(canonical_ar, canonical_en, gov, category, key))
+            index.setdefault(key, []).append(LexiconMatch(canonical_ar, canonical_en, gov, category, key, is_place))
     return index
 
 
@@ -159,6 +162,13 @@ def match_place_and_dish_names(conn: sqlite3.Connection, text: str) -> List[Lexi
         seen = {m.canonical_ar for m in out}
         out.extend({e.canonical_ar: e for e in reversed(entries[:2]) if e.canonical_ar not in seen}.values())
     return out
+
+
+def governorates_called(conn: sqlite3.Connection, match: LexiconMatch) -> Set[str]:
+    """Every governorate with a place of this name: "القصور" is a quarter of Hama, Idlib and Deir ez-Zor."""
+    index = index_for(conn, _name_index)
+    same = [e for name in (match.canonical_ar, match.canonical_en) for e in index.get(_variant_key(name), ())]
+    return {match.governorate_id, *(e.governorate_id for e in same if e.is_place or e.category == "homonym_trap")}
 
 
 def _loose_spelling(word: str) -> str:

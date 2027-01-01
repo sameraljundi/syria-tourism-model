@@ -17,7 +17,7 @@ from core.governorates import GOVERNORATE_NAMES
 from core.ingress.latin_letters import sounds_like
 from core.nlu.lexicons import GOVERNORATE_NICKNAMES, NEIGHBORHOOD_MAP, PLACE_KINDS, PLACE_NOUNS, TOKEN_GOVERNORATE_ALIASES
 from core.nlu.quarters import EVERYDAY_WORDS, Quarter, find_quarters
-from core.retrieval.lexicon import BRACKETS_RE, GENERIC_WORDS, GOVERNORATE_KEYS, LexiconMatch, index_for, match_verified_places, split_words, unjoined_forms
+from core.retrieval.lexicon import BRACKETS_RE, GENERIC_WORDS, GOVERNORATE_KEYS, LexiconMatch, governorates_called, index_for, match_verified_places, split_words, unjoined_forms
 from core.retrieval.names import Key, NamedRecord, find_shared_word, find_sights, said_governorates, stems, words_key
 from core.safety import is_reference_only
 from search_geo.arabic_normalizer import normalize_arabic
@@ -54,6 +54,9 @@ _NEARNESS = set(split_words("قريب قريبة قراب اقرب قرب بعي
 _NEAR_WORDS = set(split_words("قريب قريبة قراب اقرب قرب جنب بجانب حد مقابل near close next beside opposite"))
 _BESIDE_THE_NAME = set(split_words("من على ل to the of a is في"))
 _NOT_A_PLACE = set(split_words("me us here by with for and in or that which under from please هون علي عليي علينا مني مننا و ورخيص رخيص"))
+_IN_A_PLACE = set(split_words("في حي منطقة ضاحية بلدة مدينة قرية جنب قرب من in at near around district quarter town city of"))
+_KINDS_OF_LAND = set(split_words("جبل وادي نهر بحيرة قلعة جامع كنيسة دير جامعة مطار جسر mount mountain jabal wadi river lake castle mosque church university airport bridge"))
+_ARTICLES = ("al", "el", "the")
 _FROM_THE_CENTER_KM = 15.0
 _ALL_OF_IT = set(split_words("محافظة المحافظة ريف الريف قرى مناطق governorate province countryside region villages"))
 # "القلعة" in a question about Aleppo is the citadel of Aleppo
@@ -206,12 +209,15 @@ def find_spots(
     """
     words = split_words(question)
     readings = [_town_or_area(conn, words), _sight(conn, words), _the_one_in_town(conn, words, [*suggested, context_governorate])]
+    dictionary = list(dictionary)
     for match in dictionary:
         # "أفاميا" for "Apamea": the name is as long as what the traveler wrote
         canonical = split_words(match.canonical_ar)
         spots = [s for find in (_town_or_area, _sight, _verified_place) for s in find(conn, canonical)[1]]
         readings.append((list(match.matched_words), spots))
     readings = [(name, spots) for name, spots in readings if spots and not is_governorate(name) and not _is_everyday_word(name)]
+    asked_in = said_governorates(question, set())  # "فندق بحلب جنب القلعة" is about the citadel of Aleppo, whatever else has that name
+    readings = [(name, spots) for name, spots in readings if any(s.governorate_id in asked_in for s in spots) or not any(_is_another_place(conn, words, match, name, spots) for match in dictionary)]
     if shared := find_shared_word(conn, question, ()):  # "Shahba" is a town, and a name for Aleppo
         spelled = [w for w in words if not {w.removeprefix("ال") for w in shared.words}.isdisjoint(stems(w))]
         readings.insert(0, (spelled[:1] or list(shared.words), _spots(conn, shared.records)))
@@ -244,8 +250,55 @@ def find_spots(
         order.index(s.governorate_id) if s.governorate_id in order else len(order),
         is_reference_only(s.governorate_id), not s.is_town, list(GOVERNORATE_NAMES).index(s.governorate_id),
     ))
-    first = SpotInQuestion((chosen or found)[0], name, [] if chosen else [s.governorate_id for s in found])
+    namesakes = [m.governorate_id for m in dictionary if m.is_place and list(m.matched_words) == name and m.governorate_id not in by_governorate and _is_the_place(words, m)]
+    first = SpotInQuestion((chosen or found)[0], name, [] if chosen else [*(s.governorate_id for s in found), *namesakes])
     return [first, *_other_towns(conn, words, first)] if first.spot.is_town else [first]
+
+
+def _is_another_place(conn: sqlite3.Connection, words: List[str], match: LexiconMatch, name: List[str], spots: Sequence[Spot]) -> bool:
+    """True for "شهبا الجديدة", a quarter of Aleppo, beside "شهبا" in As-Suwayda, and for the town of Qatana beside the ancient Qatna in Homs."""
+    if not match.is_place or match.governorate_id not in GOVERNORATE_NAMES or not governorates_called(conn, match).isdisjoint(s.governorate_id for s in spots):
+        return False
+    if not _is_the_place(words, match):
+        return False
+    longer = len(match.matched_words) - len(name)
+    return (longer > 0 or longer == 0 and not any(s.is_town or _is_written_like(name, s) for s in spots)) and {s for w in name for s in stems(w)} <= {s for w in match.matched_words for s in stems(w)}
+
+
+def _is_written_like(name: List[str], spot: Spot) -> bool:
+    """True for "قطنا", which is also how the ancient Qatna is written, and not for "Qatana"."""
+    own = {w for called in (spot.name_ar, spot.name_en) for w in split_words(called)}
+    return all(w in _ARTICLES or not own.isdisjoint(_first_words(w)) for w in name)
+
+
+def _is_the_place(words: List[str], match: LexiconMatch) -> bool:
+    """True for "hotels in Al-Jubayla". Many quarters are called like something else: "the airport", "فندق للعمال", "مطعم الفرسان"."""
+    name = list(match.matched_words)
+    if all(any(first.removeprefix("ال") in _NO_NAME | _KINDS_OF_LAND | _IN_A_PLACE for first in _first_words(w)) for w in name if w not in _ARTICLES):
+        return False
+    start = next((i for i in range(len(words) - len(name) + 1) if all(part in _first_words(w) for part, w in zip(name, words[i:]))), 0)
+    before = next((_first_words(w) for w in reversed(words[:start]) if w not in _ARTICLES), [])
+    if not _KINDS_OF_LAND.isdisjoint(before):
+        return False  # "جبل الأربعين" in Idlib is not the quarter Al-Arba'in of Hama
+    if match.category != "neighborhood_nickname":
+        return True  # a town
+    is_joined = words[start].startswith("ب") and words[start] not in split_words(match.canonical_ar)
+    return is_joined or _QUARTER in name or not _IN_A_PLACE.isdisjoint(before)
+
+
+def town_of_the_dictionary(conn: sqlite3.Connection, question: str, dictionary: Iterable[LexiconMatch]) -> Optional[LexiconMatch]:
+    """Al-Rastan for "hotels in Al-Rastan": no record says where the town is, but the dictionary knows that it is in Homs."""
+    words = split_words(question)
+    towns = [m for m in dictionary if m.is_place and m.governorate_id in GOVERNORATE_NAMES]
+    for town in towns:
+        name = list(town.matched_words)
+        if is_governorate(name) or is_governorate(split_words(town.canonical_ar)) or _is_another_stop(words, name) or not _is_the_place(words, town):
+            return None  # "رايح على الرستن وبدي فندق بحمص"
+    said = said_governorates(question, {stem for m in towns for word in m.matched_words for stem in stems(word)})
+    governorates = {g for m in towns for g in governorates_called(conn, m)}
+    if len(governorates) != 1 or said and governorates.isdisjoint(said):
+        return None  # "Al-Qusur" is a quarter of four cities
+    return max(towns, key=lambda m: len(m.matched_words))
 
 
 def names_a_town(conn: sqlite3.Connection, question: str) -> bool:
