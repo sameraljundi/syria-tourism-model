@@ -21,6 +21,7 @@ from core.nlu.regions import REGIONS, governorates_of
 from core.nlu.schemas import QueryFrame
 from core.nlu.stay_wishes import PRICE_CLASSES, wish_called
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, leaves_words_unread
+from core.retrieval.crossings import BORDER_CROSSING
 from core.retrieval.history import asks_about_history, asks_what_happened, date_text
 from core.retrieval.language import mark_language, says_only_what_and_where
 from core.retrieval.lexicon import BRACKETS_RE
@@ -28,7 +29,7 @@ from core.retrieval.names import SIGHT_TABLES
 from core.retrieval.nearness import IN_THE_PLACE_KM
 from core.retrieval.kinds_of_sights import KINDS
 from core.nlu.shopping import GOODS
-from core.nlu.where_here import SERVICES
+from core.nlu.where_here import EMBASSY, FLIGHT, SERVICES
 from core.retrieval.sqlite_retriever import RetrievedCandidate, match_tokens, retrieve_for_frame, retrieve_local_dishes, retrieve_top_places
 from core.retrieval.visiting_rules import VISITING_RULES
 from core.safety import (
@@ -330,6 +331,8 @@ def compile_evidence_pack(
         "lost_papers" in about_a_visit
         or ("entry" in about_a_visit or any(c.source_table == "traveler_facts" for c in shown)) and leaves_words_unread(asked_words)
     ):
+        advisories.append(EMERGENCY_NUMBERS)
+    elif frame.hard_constraints.get("crossings", {}).get("leaves_syria"):  # somebody may have to
         advisories.append(EMERGENCY_NUMBERS)
     elif (
         not frame.topic_recognised
@@ -672,6 +675,10 @@ _ROAD_NOT_CHECKED = (
 )
 
 
+_BORDER_NOT_CHECKED = (
+    "ℹ️ لا أعرف أي معبر مفتوح اليوم، وقد توجد معابر أخرى، ولا أملك شروط الدخول. تحقّق من ذلك قبل السفر، واسأل سفارة البلد الذي تتوجّه إليه.",
+    "ℹ️ I do not know which crossing is open today, there may be others, and I do not have the rules for entering. Check before you travel, and ask the embassy of the country that you are going to.",
+)
 _ROAD_STATE_UNKNOWN = (
     "ℹ️ لا أعرف حالة الطريق الآن. اسأل السائق أو الكراج قبل أن تنطلق. المسافة والوقت هنا تقديريان.",
     "ℹ️ I do not know the state of the road now. Ask the driver or the bus station before you leave. Distance and time are estimates.",
@@ -685,8 +692,9 @@ _ROAD_STATE_RE = re.compile(
 
 def _render_road(pack: EvidencePack, is_en: bool) -> str:
     """The way between two places, the ways to one place, or the crossings to another country."""
-    destination = [r for r in pack.verified_records if r.source_table == "places"]
-    records = [r for r in pack.verified_records if r not in destination][:MAX_SHOWN_RECORDS]
+    destination = [r for r in pack.verified_records if r.source_table == "places" and r.category != BORDER_CROSSING]
+    limit = len(pack.verified_records) if pack.query_frame.road == "abroad" else MAX_SHOWN_RECORDS
+    records = [r for r in pack.verified_records if r not in destination][:limit]
     named = [((r.name_en if is_en else r.name_ar), (r.summary_en if is_en else r.summary_ar)) for r in records]
     asks_state = bool(_ROAD_STATE_RE.search(pack.turn.normalized_ar.replace("ة", "ه")))
     state = (_ROAD_STATE_UNKNOWN if asks_state else _ROAD_NOT_CHECKED)[is_en]
@@ -697,7 +705,15 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
             if is_en
             else "لا أملك إلا طرقاً داخل سوريا. هذه المعابر الحدودية من تلك الجهة:"
         )
-        return "\n".join([first, *(f"• {name}: {text}" for name, text in named)])
+        asked = pack.query_frame.hard_constraints["crossings"]
+        if asked["called"] == 1:
+            first = "This is what I have about the crossing:" if is_en else "هذا ما عندي عن المعبر:"
+        elif asked["called"] or not asked["country"]:
+            first = "These are the border crossings in my records:" if is_en else "هذه المعابر الحدودية في سجلاتي:"
+        if asked["may_come_by_air"]:
+            first = f"{'I have no records of flights.' if is_en else 'لا أملك سجلاً للرحلات الجوية.'} {first}"
+        crossings = [first, *(f"• {name}: {text}" for name, text in named)]
+        return "\n".join([_BORDER_NOT_CHECKED[is_en], *before, *crossings] if asks_state else [*crossings, *before, _BORDER_NOT_CHECKED[is_en]])
     if pack.query_frame.road in ("to", "unrecorded"):
         if pack.query_frame.road == "to":
             first = "Where do you start from? These are the roads I have:" if is_en else "من أين تنطلق؟ هذه الطرق المسجّلة عندي:"
@@ -715,6 +731,8 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
         lines.append(f"{'🚌 Coaches and buses' if is_en else '🚌 البولمان والباصات'} {records[0].extra['first_leg_en' if is_en else 'first_leg_ar']}: {' / '.join(name for name, _ in stations)}.")
     if _TRAIN_RE.search(pack.turn.normalized_ar):
         lines.append("I have no information about trains." if is_en else "لا أملك معلومات عن القطارات.")
+    if SERVICES[FLIGHT].asked.search(pack.turn.normalized_ar.replace("ة", "ه")):
+        lines.append("I have no information about airports and flights." if is_en else "لا أملك معلومات عن المطارات والرحلات الجوية.")
     return "\n".join([state, *before, *lines] if asks_state else [*lines, *before, state])
 
 
@@ -895,6 +913,16 @@ def _how_far_outside(rec: RetrievedCandidate, is_en: bool) -> str:
 
 def _render_no_such_service(service: str, is_en: bool) -> str:
     asked = SERVICES[service]
+    if service == FLIGHT:
+        return (
+            "I have no records of airports and flights, so I do not know which flights there are or whether an airport is open today. Ask the airline before you travel." if is_en
+            else "لا أملك سجلاً للمطارات والرحلات الجوية، فلا أعرف الرحلات المتوفرة ولا إن كان المطار مفتوحاً اليوم. اسأل شركة الطيران قبل السفر."
+        )
+    if service == EMBASSY:
+        return (
+            "I have no records of embassies and consulates. The address and the phone number are on the official website of that country's foreign ministry. If your country has no embassy in Syria, its foreign ministry says who can help you." if is_en
+            else "لا أملك سجلاً للسفارات والقنصليات. تجد العنوان ورقم الهاتف على الموقع الرسمي لوزارة خارجية ذلك البلد. وإن لم تكن لبلدك سفارة في سوريا، فوزارة خارجيته تدلّك على من يساعدك."
+        )
     if is_en:
         rest = "Try asking at the nearest restaurant, hotel or mosque. If you mean a historic bathhouse, write the name of the city, such as “hammams in Aleppo”." if service == "toilet" else "Ask at your hotel, or somebody nearby."
         return f"I have no records of {asked.name_en}. {rest}"

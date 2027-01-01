@@ -29,6 +29,7 @@ from core.nlu.dishes import only_an_occasion, which_dishes
 from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
+from core.nlu.where_here import FLIGHT, MAY_BE_IN_TROUBLE
 from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
 from core.retrieval.markets import Market, markets_for
@@ -73,12 +74,14 @@ from core.retrieval.nearness import (
     nearest_first,
     town_in_name,
 )
+from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
 from core.retrieval.roads import (
     RoadAnswer,
-    border_terminals,
+    RoadQuestion,
     departure_terminals,
     find_road_question,
     find_way,
+    names_two_towns,
     roads_to,
 )
 from core.retrieval.visit_facts import add_visit_facts
@@ -1568,21 +1571,26 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
     """The recorded road between the two places of the question, and the bus stations where it begins."""
     if frame.primary_intent in _NOT_ABOUT_A_ROAD or frame.entity_resolution_type == "ACTION_OR_SAFETY":
         return []
-    question = find_road_question(conn, turn.clean_text)
+    crossing = find_crossing_question(conn, turn.clean_text)
+    question = crossing or find_road_question(conn, turn.clean_text)
     if question is None:
         return []
-    if question.abroad:
+    if isinstance(question, RoadQuestion) and question.abroad:
+        crossing = CrossingQuestion(question.start, question.end, question.abroad)
+    if crossing:
         kind = "abroad"
         guide = conn.execute("SELECT * FROM transit_and_crossings WHERE category = 'border_crossings';").fetchall()
-        found = [_station_candidate(conn, t["slug"]) for t in border_terminals(conn, question.abroad)]
+        found = [_crossing_candidate(conn, c) for c in crossings_for(conn, crossing)]
         found += [
             RetrievedCandidate(
                 source_table="transit_and_crossings", slug=r["slug"], name_ar=r["name_ar"], name_en=r["name_en"],
-                governorate_id="nationwide", category=r["category"], summary_ar=r["details_ar"], summary_en=r["details_en"], score=9.0,
+                governorate_id="nationwide", category=r["category"], score=9.0,
+                summary_ar=f"{r['details_ar']} {r['reference_url']}", summary_en=f"{r['details_en']} {r['reference_url']}",
             )
             for r in guide
         ]
         asked = [p.governorate_id for p in (question.start, question.end) if p]
+        frame.hard_constraints["crossings"] = {"called": len(crossing.called), "country": crossing.country, "may_come_by_air": crossing.may_come_by_air, "leaves_syria": crossing.leaves_syria}
     elif question.start and (way := find_way(conn, question.start, question.end)):
         kind = "between"
         found = [_road_candidate(way), *(_station_candidate(conn, t["slug"]) for t in departure_terminals(conn, way))]
@@ -1623,6 +1631,25 @@ def _road_candidate(way: RoadAnswer) -> RetrievedCandidate:
         passes_through=way.governorates,
         # The stations are those of the first corridor, which can end before the place that was asked for
         extra={"first_leg_ar": f"إلى {way.stops[1].name_ar}", "first_leg_en": f"to {way.stops[1].name_en}"},
+    )
+
+
+_RESTRICTED = (
+    "⚠️ هذا المعبر مقيّد بحسب سجلاتي، فلا تبنِ رحلتك عليه قبل أن تؤكّد جهة رسمية أنه مفتوح للمسافرين.",
+    "⚠️ My records mark this crossing as restricted. Do not plan your trip through it before an official source confirms that it is open to travelers.",
+)
+
+
+def _crossing_candidate(conn: sqlite3.Connection, crossing: Crossing) -> RetrievedCandidate:
+    if crossing.place is None:
+        station = _station_candidate(conn, crossing.slug)
+        if crossing.is_restricted:
+            station.summary_ar, station.summary_en = f"{_RESTRICTED[0]} {station.summary_ar}", f"{_RESTRICTED[1]} {station.summary_en}"
+        return station
+    name, summary_ar, summary_en = crossing.place
+    return RetrievedCandidate(
+        source_table="places", slug=crossing.slug, name_ar=name, name_en=name, governorate_id=crossing.governorate_id, category=BORDER_CROSSING,
+        summary_ar=summary_ar, summary_en=summary_en, lat=crossing.lat, lon=crossing.lon, score=9.5,
     )
 
 
@@ -1726,8 +1753,10 @@ def _retrieve_by_name_and_intent(
         conn = db._conn  # noqa: SLF001 - intentional internal read-only adapter reuse
         if (others := _retrieve_all_but_the_unwanted(conn, turn, frame, db_path=db_path, limit=limit)) is not None:
             return others
+        if frame.hard_constraints.get("service_not_on_record") == FLIGHT and names_two_towns(conn, turn.clean_text):
+            del frame.hard_constraints["service_not_on_record"]  # "طيارة من حلب للشام": there is a road
         if "service_not_on_record" in frame.hard_constraints:
-            frame.topic_recognised = frame.hard_constraints["service_not_on_record"] != "pharmacy"  # somebody may be ill
+            frame.topic_recognised = frame.hard_constraints["service_not_on_record"] not in MAY_BE_IN_TROUBLE
             return []
         if frame.hard_constraints.get("asks_where_to_pray") and frame.governorate_ids:
             governorates, prayer_houses = frame.governorate_ids, process_ingress("جوامع وكنائس")
@@ -2057,7 +2086,7 @@ def retrieve_for_frame(
 ) -> List[RetrievedCandidate]:
     """Retrieve candidates for `QueryFrame.primary_intent`, labelled with canonical governorate names."""
     found = _with_facts(_retrieve_by_name_and_intent(turn, frame, db_path=Path(db_path), limit=limit), db_path)
-    if not frame.near and frame.entity_resolution_type != "NAMED_ENTITY" and any(c.source_table in _OUTINGS for c in found):
+    if not frame.near and frame.road != "abroad" and frame.entity_resolution_type != "NAMED_ENTITY" and any(c.source_table in _OUTINGS for c in found):
         found = _say_what_is_outside_the_city(turn, frame, found, Path(db_path))
     if frame.stay_wishes and found:
         frame.unknown_wishes = _wishes_without_record(frame, found, Path(db_path))

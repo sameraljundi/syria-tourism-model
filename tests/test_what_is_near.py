@@ -10,7 +10,7 @@ from typing import Any, Dict, List
 
 import pytest
 
-from core.nlu.where_here import SERVICES
+from core.nlu.where_here import MAY_BE_IN_TROUBLE, SERVICES
 from web.chat_service import SyriaChatService
 
 
@@ -28,7 +28,7 @@ def _names(out: Dict[str, Any]) -> List[str]:
 
 
 @pytest.mark.parametrize("question", [
-    "وين أقرب جامع؟", "nearest mosque", "وين الكنيسة؟", "is there a church nearby?", "في كنيسة قريبة؟", "وين المتحف؟", "where is the museum?", "وين القلعة؟", "وين الكراج؟", "nearest bus station", "وين المطار؟", "وين المرفأ؟",
+    "وين أقرب جامع؟", "nearest mosque", "وين الكنيسة؟", "is there a church nearby?", "في كنيسة قريبة؟", "وين المتحف؟", "where is the museum?", "وين القلعة؟", "وين الكراج؟", "nearest bus station", "وين المرفأ؟",
     "وين الشاطئ؟", "بدي أقرب شاطئ", "وين أقرب حديقة؟", "وين مركز المدينة؟", "وين السوق؟", "وين أقرب كافيه؟", "وين بصلي؟", "where can I pray?", "في شي قريب مني؟", "what is near me?", "شو في حواليي؟", "شو في هون؟",
 ])
 def test_asks_for_the_city(service: SyriaChatService, question: str) -> None:
@@ -52,12 +52,13 @@ def test_where_to_pray_lists_mosques_and_churches(service: SyriaChatService, que
     ("وين الحمام؟", "toilet"), ("بدي حمام ضروري", "toilet"), ("where is the toilet", "toilet"), ("where is the bathroom?", "toilet"), ("وين في تواليت؟", "toilet"), ("public toilets in Damascus", "toilet"), ("وين التواليت بدمشق؟", "toilet"),
     ("وين أقرب محطة بنزين؟", "fuel"), ("محطة بنزين بحمص", "fuel"), ("gas station near Palmyra", "fuel"), ("موقف سيارات بدمشق", "parking"), ("وين موقف السيارات؟", "parking"), ("parking near the Umayyad Mosque", "parking"),
     ("وين أقرب صيدلية؟", "pharmacy"), ("nearest pharmacy", "pharmacy"), ("وين أقرب سوبرماركت؟", "supermarket"), ("مغسلة ثياب باللاذقية", "laundry"),
+    ("وين المطار؟", "flight"), ("أقرب مطار لحلب", "flight"),
 ])
 def test_says_that_it_has_no_such_record(service: SyriaChatService, question: str, key: str) -> None:
     out = _ask(service, question)
-    said = f"I have no records of {SERVICES[key].name_en}." if question.isascii() else f"لا أملك سجلاً {SERVICES[key].name_ar}."
+    said = f"I have no records of {SERVICES[key].name_en}" if question.isascii() else f"لا أملك سجلاً {SERVICES[key].name_ar}"
     assert out["reply"].startswith(said) and not _names(out), out["reply"]
-    assert ("110" in out["reply"]) == (key == "pharmacy"), "somebody who looks for a pharmacy may be ill"
+    assert ("110" in out["reply"]) == (key in MAY_BE_IN_TROUBLE), "somebody who looks for a pharmacy may be ill"
 
 
 @pytest.mark.parametrize("question", ["حمامات حلب", "hammam in Aleppo", "حمام سوق بدمشق", "وين الحمام بحلب؟"])
@@ -66,7 +67,7 @@ def test_historic_bathhouses_are_still_found(service: SyriaChatService, question
 
 
 @pytest.mark.parametrize("question", [
-    "وين الجامع الأموي؟", "وين الجامع الكبير؟", "وين القلعة بحلب؟", "وين حديقة تشرين", "nearest beach to Damascus", "أقرب مطار لحلب", "churches near Damascus", "وين أقرب مشفى؟", "وين أقرب مركز شرطة؟", "nearest ATM", "وين أقرب فندق؟",
+    "وين الجامع الأموي؟", "وين الجامع الكبير؟", "وين القلعة بحلب؟", "وين حديقة تشرين", "nearest beach to Damascus", "churches near Damascus", "وين أقرب مشفى؟", "وين أقرب مركز شرطة؟", "nearest ATM", "وين أقرب فندق؟",
     "هل في حمام بالغرفة؟", "tell me about Syria", "tell me about the citadel in Aleppo", "وين أقرب محل شاورما", "هل الوضع آمن هون؟",
 ])
 def test_other_questions_are_read_as_before(service: SyriaChatService, question: str) -> None:

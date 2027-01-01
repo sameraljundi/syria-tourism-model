@@ -254,7 +254,7 @@ COMPLAINT_TERMS: Tuple[str, ...] = (
 
 OFFICIAL_CONTACT_TERMS: Tuple[str, ...] = (
     "طوارئ", "شرطة", "نجدة", "النجدة", "اسعاف", "اطفاء", "مرور", "امن الطرق", "112",
-    "110", "113", "115", "هوتلاين", "ارقام رسمية", "سفارة", "emergency",
+    "110", "113", "115", "هوتلاين", "ارقام رسمية", "emergency",
     "police", "ambulance", "fire brigade", "hotline",
 )
 
@@ -347,6 +347,14 @@ NEIGHBOUR_COUNTRIES: Dict[str, str] = {
     "العراق": "iraq", "عراق": "iraq", "بغداد": "iraq", "اربيل": "iraq", "iraq": "iraq", "baghdad": "iraq", "erbil": "iraq",
     "تركيا": "turkey", "اسطنبول": "turkey", "انطاكيا": "turkey", "عنتاب": "turkey",
     "turkey": "turkey", "turkiye": "turkey", "istanbul": "turkey", "antakya": "turkey", "gaziantep": "turkey",
+}
+
+# Where many travelers set out from. Only for "how to get to Syria from Germany"
+FAR_COUNTRIES: Set[str] = FOREIGN_OUT_OF_SCOPE | {
+    "السعودية", "الرياض", "جدة", "الكويت", "قطر", "الدوحة", "البحرين", "مصر", "القاهرة", "ايران", "طهران", "اوروبا", "هولندا", "السويد", "النمسا", "فيينا", "سويسرا", "بلجيكا", "الدنمارك", "النرويج", "اليونان",
+    "قبرص", "روسيا", "موسكو", "كندا", "امريكا", "اميركا", "استراليا", "الجزائر", "تونس", "المغرب", "ليبيا",
+    "saudi arabia", "riyadh", "jeddah", "kuwait", "qatar", "doha", "bahrain", "uae", "abu dhabi", "emirates", "egypt", "cairo", "iran", "tehran", "europe", "germany", "uk", "england", "britain", "ireland", "spain", "netherlands",
+    "holland", "amsterdam", "sweden", "stockholm", "austria", "vienna", "switzerland", "belgium", "brussels", "denmark", "norway", "greece", "cyprus", "russia", "moscow", "canada", "usa", "america", "australia", "india",
 }
 
 # Persona trait cues detected implicitly from a single message

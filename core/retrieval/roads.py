@@ -24,15 +24,15 @@ MAX_ROADS_SHOWN = 4
 # A chain of corridors much longer than the straight line is a detour, not the road that people take
 _LONGEST_DETOUR = 1.5
 
-_START_WORDS = {"من", "from"}
-_END_WORDS = {"الي", "علي", "ع", "نحو", "باتجاه", "صوب", "لعند", "to", "towards", "toward", "and"}
+START_WORDS = {"من", "from"}
+END_WORDS = {"الي", "علي", "ع", "نحو", "باتجاه", "صوب", "لعند", "to", "towards", "toward", "and"}
 _OR_WORDS = {"او", "ام", "ولا", "or"}  # "to Aleppo or Homs" is a choice, not the way from one to the other
 _BETWEEN_WORDS = {"بين", "مابين", "between"}
 _ARTICLES = {"al", "el", "the", "as", "ad", "ar"}
 _JOINED = ("لل", "ل", "عال", "ع", "بال", "ب")  # "لحلب", "عطرطوس", "بحمص". The letter in front says which end it is
 
 # Words about travelling, on normalized text
-_TRAVEL_RE = re.compile(
+TRAVEL_RE = re.compile(
     r"(?<!\w)(?:ال|لل|عال|بال|ل|ب|ع)?(?:مسافه|طريق|طرقات|درب|سفر|بولمان|بولمانات|باص|باصات|حافله|حافلات|سرفيس|سرافيس|ميكرو|تكسي|تاكسي|"
     r"سياره|قطار|مواصلات|كراج|كراجات|كيلو|كيلومتر)(?!\w)"
     r"|(?<!\w)(?:[ابينتم]{1,3})?(?:روح|سافر|وصل|وصول|انتقل|تنقل)(?:و|وا|ه)?(?!\w)"
@@ -41,7 +41,7 @@ _TRAVEL_RE = re.compile(
     r"hours|km|kilometers|kilometres|miles|reach)(?!\w)"
 )
 # With only one end named, the question must be about the way itself: "بدي روح على حلب" is about Aleppo
-_ASKS_THE_WAY_RE = re.compile(
+ASKS_THE_WAY_RE = re.compile(
     r"(?<!\w)(?:كيف|شلون|قديش|اديش|شقد|كم|طريق|الطريق|مسافه|المسافه|باص|باصات|بولمان|بولمانات|how|far|distance|road|route|bus|buses)(?!\w)"
 )
 
@@ -145,7 +145,7 @@ def find_road_question(conn: sqlite3.Connection, text: str) -> Optional[RoadQues
     joined = " ".join(words)
     if _NOT_A_ROAD_RE.search(joined):
         return None
-    travels = bool(_TRAVEL_RE.search(joined))
+    travels = bool(TRAVEL_RE.search(joined))
     network = _load(conn)
     if not network.places:
         return None
@@ -156,13 +156,21 @@ def find_road_question(conn: sqlite3.Connection, text: str) -> Optional[RoadQues
         return RoadQuestion(start, end) if travels or says_both else None
     if not travels:
         return None
-    only = start or end
-    abroad = _country_abroad(words)
+    abroad = country_abroad(words)
     if abroad:
-        return RoadQuestion(only, None, abroad=abroad)
-    if end and _ASKS_THE_WAY_RE.search(joined):
-        return RoadQuestion(None, end, names_a_start=not _START_WORDS.isdisjoint(words))
+        return RoadQuestion(start, end, abroad=abroad)
+    if end and ASKS_THE_WAY_RE.search(joined):
+        return RoadQuestion(None, end, names_a_start=not START_WORDS.isdisjoint(words))
     return None
+
+
+def ends_of_the_way(conn: sqlite3.Connection, text: str) -> Tuple[Optional[Place], Optional[Place]]:
+    network = _load(conn)
+    return _ends(_mentions(split_words(text), network)) if network.places else (None, None)
+
+
+def names_two_towns(conn: sqlite3.Connection, text: str) -> bool:
+    return all(ends_of_the_way(conn, text))
 
 
 def _mentions(words: List[str], network: _Network) -> List[_Mention]:
@@ -184,9 +192,9 @@ def _mentions(words: List[str], network: _Network) -> List[_Mention]:
         role = ""
         if before in _OR_WORDS:
             role = "or"
-        elif before in _START_WORDS:
+        elif before in START_WORDS:
             role = "start"
-        elif letters in ("ل", "لل", "ع", "عال") or before in _END_WORDS:
+        elif letters in ("ل", "لل", "ع", "عال") or before in END_WORDS:
             role = "end"
         elif letters in ("ب", "بال"):
             role = "inside"
@@ -205,13 +213,13 @@ def _place_at(words: List[str], i: int, by_key: Dict[Key, Place], longest: int) 
         span = tuple(words[i : i + size])
         if span in by_key:
             return by_key[span], "", size
-        for letters, first in _splits(span[0]):
+        for letters, first in without_joined_letters(span[0]):
             if (key := (first, *span[1:])) in by_key:
                 return by_key[key], letters, size
     return None
 
 
-def _splits(word: str) -> Iterator[Tuple[str, str]]:
+def without_joined_letters(word: str) -> Iterator[Tuple[str, str]]:
     """The word without the letters that can be joined to its front: "وبانياس" is "و" and "بانياس", or "وب" and "انياس"."""
     for whole in (word, word[1:]) if word.startswith("و") else (word,):
         if whole != word:
@@ -236,9 +244,9 @@ def _ends(mentions: List[_Mention]) -> Tuple[Optional[Place], Optional[Place]]:
     return start, end
 
 
-def _country_abroad(words: List[str]) -> str:
+def country_abroad(words: List[str]) -> str:
     for word in words:
-        for form in (word, *(rest for _, rest in _splits(word))):
+        for form in (word, *(rest for _, rest in without_joined_letters(word))):
             if form in NEIGHBOUR_COUNTRIES:
                 return NEIGHBOUR_COUNTRIES[form]
     return ""
@@ -379,13 +387,3 @@ def _town_of(terminal_ar: str, governorate_id: str, network: _Network) -> str:
     name = re.sub(r"\(.*?\)", " ", terminal_ar)
     towns = [m.place for m in _mentions(split_words(name), network)]
     return next((t.id for t in towns if t.governorate_id == governorate_id), governorate_id)
-
-
-def border_terminals(conn: sqlite3.Connection, country: str) -> List[Dict[str, str]]:
-    """The recorded crossings on the way to a country."""
-    word = {"lebanon": "لبنان", "jordan": "الأردن", "iraq": "العراق", "turkey": "تركيا"}[country]
-    rows = conn.execute(
-        "SELECT slug, governorate_id, name_ar, name_en, terminal_type, contextual_header_ar FROM pullman_terminals "
-        "WHERE terminal_type = 'border_transit_hub' ORDER BY id;"
-    ).fetchall()
-    return [dict(r) for r in rows if word in r["contextual_header_ar"]]

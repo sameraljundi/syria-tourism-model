@@ -29,8 +29,11 @@ class Service(NamedTuple):
     name_ar: str
     name_en: str
     asked: re.Pattern[str]
+    also: re.Pattern[str] = _words("في")  # words that ask for the same: "رقم السفارة", "is the airport open?"
 
 
+EMBASSY, FLIGHT = "embassy", "flight"
+MAY_BE_IN_TROUBLE = frozenset({"pharmacy", EMBASSY, FLIGHT})  # these answers keep the emergency numbers
 # What travelers ask for and no table has. A shop or a bus stop with a similar name is no answer
 SERVICES: Dict[str, Service] = {
     "toilet": Service("للمراحيض العامة", "public toilets", _words("تواليت(?:ات)?", "توليت", "مرحاض", "مراحيض", "دور(?:ه|ات) (?:ال)?مياه", "حمام(?:ات)? (?:ال)?عام(?:ه)?", "(?:public )?(?:toilets?|restrooms?|bathrooms?|washrooms?)", "wc")),
@@ -38,18 +41,38 @@ SERVICES: Dict[str, Service] = {
     "pharmacy": Service("للصيدليات", "pharmacies", _words("صيدلي(?:ه|ات)", "pharmac(?:y|ies)", "drug ?stores?")),
     "parking": Service("لمواقف السيارات", "car parks", _words("موقف (?:ال)?سيارات", "مواقف (?:ال)?سيارات", "موقف (?:ال)?سياره", "صف (?:ال)?سيار(?:ه|تي)", "parking(?: lot| space)?", "car parks?")),
     "supermarket": Service("للسوبرماركت", "supermarkets", _words("سوبر ?ماركت", "بقالي(?:ه|ات)", "supermarkets?", "grocer(?:y|ies)(?: stores?| shops?)?")),
+    # "السفارة الألمانية", "قنصلية تركيا", "the US embassy": the word next to it is the country
+    EMBASSY: Service(
+        "للسفارات والقنصليات", "embassies and consulates",
+        _words(r"(?:سفار(?:ه|ات|تي|تنا)|قنصلي(?:ه|ات))(?: (?!و)\S+)?", r"(?:\S+ )?(?:embass(?:y|ies)|consulates?)(?: of (?:the )?\S+)?"),
+        _words("رقم", "ارقام", "تلفون", "هاتف", "عنوان", "موقع", "احتاج", "محتاج(?:ه)?", "my", "need", "phone", "number", "address", "contact", "call", "website"),
+    ),
+    FLIGHT: Service(
+        "للمطارات والرحلات الجوية", "airports and flights",
+        # "طيران فوق دمشق" and "طيارات على إدلب" are warplanes, so a plane alone is not enough
+        _words(
+            "مطار(?:ات)?", "رحل(?:ه|ات) (?:طيران|جويه)", "(?:تذكره|تذاكر|حجز|احجز|شرك(?:ه|ات)|خطوط) (?:ال)?(?:طيران|طياره|جويه)", r"(?:طيران|طياره) من \S+ (?:ل|الي |ع|علي )\S+", r"طيران ل\S+",
+            "airports?", "flights?", "airlines?", "(?:air|plane) tickets?", r"fly (?:to|from) \S+",
+        ),
+        _words(
+            r"(?:من|الي|علي|from|to) (?:the )?\S+", "دولي", "مفتوح(?:ه)?", "مسكر(?:ه)?", "مغلق(?:ه)?", "شغال(?:ه)?", "بيشتغل", "فاتح", "تذكره", "تذاكر", "حجز", "احجز", "شركات?", "بعيد", "ابعد", "بيبعد", "يبعد", "كم", "عن", "سوريا", "سوريه", "international", "open", "closed", "working", "operating",
+            "tickets?", "book", "direct", "far", "how", "which", "do", "does", "syria",
+        ),
+    ),
     "laundry": Service("للمغاسل", "laundries", _words("(?:مغسل(?:ه)?|مغاسل)(?: (?:ثياب|تياب|ملابس|غسيل))?", "laundr(?:y|ies|omat)")),
 }
 # "وين الحمام؟" without a city is not about a historic bathhouse
 _THE_BATHROOM = re.compile(r"(?:وين|فين|اين|بدي|بدي فوت|بدي روح|محتاج(?:ه)?|لازمني) (?:عال|لل|ال|ع)?حمام(?: ضروري| بسرعه| هون| لو سمحت(?:و|وا)?)?")
 
 
-def service_not_on_record(words: str, subject_tokens: Collection[str], *, says_where: bool) -> Optional[str]:
+def service_not_on_record(words: str, subject_tokens: Collection[str], *, says_where: bool, asks_for_nothing_known: bool = False) -> Optional[str]:
     """A key of `SERVICES`, when the message asks for that and nothing else. `words` are normalized."""
     text = words.replace("ة", "ه").strip()
     if not says_where and _THE_BATHROOM.fullmatch(text):
         return "toilet"
-    return next((key for key, service in SERVICES.items() if service.asked.search(text) and not _is_left_over(service.asked.sub(" ", text), subject_tokens)), None)
+    if asks_for_nothing_known and SERVICES[EMBASSY].asked.search(text):
+        return EMBASSY  # "they arrested my friend, where is the embassy?"
+    return next((key for key, service in SERVICES.items() if service.asked.search(text) and not _is_left_over(service.also.sub(" ", service.asked.sub(" ", text)), subject_tokens)), None)
 
 
 def asks_what_is_near(words: str, subject_tokens: Collection[str]) -> bool:

@@ -49,7 +49,7 @@ from core.nlu.lexicons import (
 )
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
-from core.nlu.where_here import asks_what_is_near, asks_where_to_pray, service_not_on_record
+from core.nlu.where_here import EMBASSY, FLIGHT, asks_what_is_near, asks_where_to_pray, service_not_on_record
 from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, names_no_place
 from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
 from core.nlu.regions import find_regions, governorates_of
@@ -471,7 +471,8 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
         )
 
     # 2. Hard out-of-scope check
-    if _is_foreign_out_of_scope(norm, govs):
+    asks_for_an_embassy = service_not_on_record(all_words, subject_tokens, says_where=bool(govs)) == EMBASSY  # "سفارة بريطانيا"
+    if _is_foreign_out_of_scope(norm, govs) and not asks_for_an_embassy:
         return QueryFrame(
             primary_intent="out_of_scope",
             entity_resolution_type="ACTION_OR_SAFETY",
@@ -625,7 +626,9 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
             hard_constraints["sights_of_syria"] = "where_to_go"
             hard_constraints["names_no_place"] = names_no_place(all_words)
     says_where = bool(govs or neighborhoods or regions)
-    if primary_intent not in _NOT_ABOUT_WHAT_IS_NEAR and (service := service_not_on_record(all_words, subject_tokens, says_where=says_where)):
+    if primary_intent not in _NOT_ABOUT_WHAT_IS_NEAR and (service := service_not_on_record(
+        all_words, subject_tokens, says_where=says_where, asks_for_nothing_known=primary_intent == "general_syria"
+    )) and not (service == FLIGHT and primary_intent == "city_commute"):  # the city buses go to the airport of Damascus
         hard_constraints["service_not_on_record"] = service
     elif primary_intent in ("general_syria", "heritage_places", "religious_heritage") and asks_where_to_pray(all_words, subject_tokens):
         hard_constraints["asks_where_to_pray"] = True
