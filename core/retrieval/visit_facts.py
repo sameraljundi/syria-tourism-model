@@ -187,5 +187,5 @@ def _add_site_facts(
         same_place = _same_place_by_other_name(cand, records)
     # A closed part does not close the place, but its dangers count ("قلعة المضيق" for Apamea)
     cand.access_status = _strictest([cand.access_status, *sorted(r.status for r in same_place)])
-    cand.site_advisory = " ".join(sorted({r.advisory for r in same_place | part_of_it if r.advisory}))
+    cand.site_advisory = " ".join(sorted({r.advisory for r in same_place | part_of_it if r.advisory} | {cand.site_advisory} - {""}))  # a list of places around a city knows the ground
     return same_place

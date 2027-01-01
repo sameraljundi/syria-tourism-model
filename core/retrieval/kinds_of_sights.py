@@ -366,12 +366,12 @@ def _with_the_worst_around(place: Sight, walks: List[Sight]) -> str:
 
 def risk_at(sight: Sight) -> int:
     """2 for war remnants, 1 for a border or a permit, 0 for any other place. An answer names the places with 0 first."""
-    return max(2 - _how_harmless(sight.danger), int(_is_near_the_ceasefire_line(sight)), 0)
+    return max(2 - _how_harmless(sight.danger), int(is_near_the_ceasefire_line(sight.governorate_id, sight.lon)), 0)
 
 
-def _is_near_the_ceasefire_line(sight: Sight) -> bool:
+def is_near_the_ceasefire_line(governorate: str, lon: Optional[float]) -> bool:
     """Quneitra and the west of Daraa, where most of the incidents on record were. Tasil Dam has no walk that would say so."""
-    return sight.governorate_id in ("daraa", "quneitra") and sight.lon is not None and sight.lon < 36.05
+    return governorate in ("daraa", "quneitra") and lon is not None and lon < 36.05
 
 
 def _how_harmless(danger: str) -> int:

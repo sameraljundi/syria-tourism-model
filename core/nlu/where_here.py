@@ -32,8 +32,8 @@ class Service(NamedTuple):
     also: re.Pattern[str] = _words("في")  # words that ask for the same: "رقم السفارة", "is the airport open?"
 
 
-EMBASSY, FLIGHT = "embassy", "flight"
-MAY_BE_IN_TROUBLE = frozenset({"pharmacy", EMBASSY, FLIGHT})  # these answers keep the emergency numbers
+EMBASSY, FLIGHT, AID = "embassy", "flight", "aid"
+MAY_BE_IN_TROUBLE = frozenset({"pharmacy", EMBASSY, FLIGHT, AID})  # these answers keep the emergency numbers
 # What travelers ask for and no table has. A shop or a bus stop with a similar name is no answer
 SERVICES: Dict[str, Service] = {
     "toilet": Service("للمراحيض العامة", "public toilets", _words("تواليت(?:ات)?", "توليت", "مرحاض", "مراحيض", "دور(?:ه|ات) (?:ال)?مياه", "حمام(?:ات)? (?:ال)?عام(?:ه)?", "(?:public )?(?:toilets?|restrooms?|bathrooms?|washrooms?)", "wc")),
@@ -55,9 +55,14 @@ SERVICES: Dict[str, Service] = {
             "airports?", "flights?", "airlines?", "(?:air|plane) tickets?", r"fly (?:to|from) \S+",
         ),
         _words(
-            r"(?:من|الي|علي|from|to) (?:the )?\S+", "دولي", "مفتوح(?:ه)?", "مسكر(?:ه)?", "مغلق(?:ه)?", "شغال(?:ه)?", "بيشتغل", "فاتح", "تذكره", "تذاكر", "حجز", "احجز", "شركات?", "بعيد", "ابعد", "بيبعد", "يبعد", "كم", "عن", "سوريا", "سوريه", "international", "open", "closed", "working", "operating",
+            r"(?:من|الي|علي|from|to) (?:the )?\S+", "دولي", "مفتوح(?:ه)?", "مسكر(?:ه)?", "مغلق(?:ه)?", "شغال(?:ه)?", "بيشتغل", "فاتح", "رقم", "تلفون", "هاتف", "phone", "number", "contact", "تذكره", "تذاكر", "حجز", "احجز", "شركات?", "بعيد", "ابعد", "بيبعد", "يبعد", "كم", "عن", "سوريا", "سوريه", "international", "open", "closed", "working", "operating",
             "tickets?", "book", "direct", "far", "how", "which", "do", "does", "syria",
         ),
+    ),
+    AID: Service(
+        "للهلال الأحمر ومنظمات الإغاثة", "the Red Crescent and relief organisations",
+        _words("هلال (?:ال)?احمر", "صليب (?:ال)?احمر", "خوذ (?:ال)?بيض(?:اء|ا)?", "red (?:crescent|cross)", "white helmets"),
+        _words("رقم", "ارقام", "تلفون", "هاتف", "عنوان", "مركز", "مقر", "السوري", "phone", "number", "address", "contact", "call", "office", "syrian?"),
     ),
     "laundry": Service("للمغاسل", "laundries", _words("(?:مغسل(?:ه)?|مغاسل)(?: (?:ثياب|تياب|ملابس|غسيل))?", "laundr(?:y|ies|omat)")),
 }

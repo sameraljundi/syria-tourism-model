@@ -38,7 +38,7 @@ from core.retrieval.markets import Market, markets_for
 from core.retrieval.history import PlaceHistory, asks_about_history
 from core.retrieval.kinds_of_sights import (
     KINDS, NATURE, Kind, Sight, denies, is_inside, is_no_visit, kinds_asked_about, nature_asked_about, one_asked_about,
-    risk_at, says_where_somebody_is, sights_of, without_kinds,
+    is_near_the_ceasefire_line, risk_at, says_where_somebody_is, sights_of, without_kinds,
 )
 from core.retrieval.left_out import LeftOut, governorates_named_in, is_one_word, kind_or_governorate, place
 from core.retrieval.lexicon import (
@@ -63,6 +63,7 @@ from core.retrieval.names import (
     name_key,
     stems,
 )
+from core.retrieval.around_a_city import DangersAround, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around
 from core.retrieval.food_places import IN_THE_QUARTER_KM, for_this, is_food_record, is_name_of_food, nearest_places, quarter_of
 from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
 from core.retrieval.nearness import (
@@ -1233,6 +1234,8 @@ def _retrieve_contacts(
 ) -> List[RetrievedCandidate]:
     topic = "emergency" if frame.hard_constraints.get("emergency_service") else turn.clean_text
     rows = db.get_verified_contacts(topic=topic)
+    if offices := frame.hard_constraints.get("offices"):
+        rows = sorted((r for r in db.get_verified_contacts() if r["topic"] in offices), key=lambda r: offices.index(r["topic"]))
     out: List[RetrievedCandidate] = []
     for r in rows[:limit]:
         bits = [f"الرقم: {r.get('short_code','')}"]
@@ -1829,6 +1832,8 @@ def _retrieve_by_name_and_intent(
         if not {"asks_what_is_near", "asks_where_to_pray"}.isdisjoint(frame.hard_constraints) and not frame.governorate_ids and turn.lat is None and not is_anywhere:
             frame.needs_clarification, frame.missing_required_slots, frame.topic_recognised = True, ["city_or_governorate"], True
             return []
+        if asks_what_is_around(conn, turn.clean_text, frame.governorate_ids) and (around := _what_is_around(conn, turn, frame)):
+            return around
         if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
             return plans
         if frame.hard_constraints.get("names_no_place") and frame.context_governorate:
@@ -2070,6 +2075,49 @@ def _sights_near(
     if len(same_name) > 1:
         frame.same_name_governorates = same_name
     return [_with_distance(sight, spot, km) for (km, _), sight in zip(near, _as_answers(conn, frame, [s for _, s in near], in_nature=in_nature))]
+
+
+def _what_is_around(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, *, limit: int = 4) -> List[RetrievedCandidate]:
+    """One place in each town: the ranked ones of the governorate, a world heritage site in the next one, then any other sight.
+
+    Each says what is known of war remnants and borders around it. Of the other sights, those without come first.
+    """
+    asked = frame.governorate_ids[0]
+    city = city_of(conn, asked) or city_of(conn, "damascus")
+    if city is None or is_reference_only(asked):
+        return []
+    of_damascus = city.governorate_id == "damascus"
+    here = ["rif_dimashq", "damascus"] if of_damascus else [asked]
+    sights = sights_around(conn, city, here)
+    dangers = DangersAround(conn, sights)
+    ranked: List[Tuple[RetrievedCandidate, float, float]] = []
+    for record in _retrieve_governorate_overview(conn, here[0], limit=12):
+        town = town_in_name(conn, record.name_ar, here[0]) if record.lat is None or record.lon is None else None
+        lat, lon = (town.lat, town.lon) if town else (record.lat or 0.0, record.lon or 0.0)
+        # A bare score says nothing about a place, and the falls of Tell Shihab come after Izra
+        if (town or record.lat is not None) and "نتيجة" not in record.summary_ar and not is_near_the_ceasefire_line(asked, lon):
+            dangers.add_to(record, lat, lon)
+            ranked.append((record, lat, lon))
+    frame.subject_tokens = []
+    others = [(answer, sight.lat or 0.0, sight.lon or 0.0) for sight, answer in zip(sights, _as_answers(conn, frame, sights, in_nature=False))]
+    others.sort(key=lambda o: (o[0].governorate_id not in here, dangers.add_to(*o)))
+    heritage = [o for o in others if o[0].governorate_id not in here and o[0].unesco_status.startswith("inscribed")]
+    chosen: List[Tuple[RetrievedCandidate, float, float]] = []
+    for group, most in ((ranked, limit - 1), (heritage, 1), (ranked, limit), (others, limit)):
+        for found in group:
+            if most and len(chosen) < limit and is_a_day_trip(city.km_to(*found[1:])) and not is_in_one_of([c[1:] for c in chosen], *found[1:]):
+                chosen.append(found)
+                most -= 1
+    for asked_for in ("trip", "asks_for_dishes", "asks_what_to_eat", "regions"):
+        frame.hard_constraints.pop(asked_for, None)
+    frame.topic_recognised = asks_something(turn.clean_text)
+    if may_not_be_a_question(turn.clean_text):
+        frame.hard_constraints["tells_where_somebody_is"] = "inside"  # the numbers come first
+    arabic, english = GOVERNORATE_NAMES[city.governorate_id]
+    for record, *where in chosen:
+        km = round(city.km_to(*where))
+        record.extra |= {"says_how_far": True, "outside_ar": f"، نحو {km} كم من مدينة {arabic}", "outside_en": f", about {km} km from {english} city"}
+    return [record for record, *_ in chosen]
 
 
 def _sights_near_the_city(conn: sqlite3.Connection, frame: QueryFrame, kind: Kind, *, limit: int) -> List[RetrievedCandidate]:

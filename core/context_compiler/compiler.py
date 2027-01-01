@@ -379,7 +379,7 @@ def compile_evidence_pack(
         or ("entry" in about_a_visit or any(c.source_table == "traveler_facts" for c in shown)) and leaves_words_unread(asked_words)
     ):
         advisories.append(EMERGENCY_NUMBERS)
-    elif frame.hard_constraints.get("crossings", {}).get("leaves_syria"):  # somebody may have to
+    elif frame.hard_constraints.get("crossings", {}).get("leaves_syria") or "offices" in frame.hard_constraints and not frame.topic_recognised:  # somebody may have to
         advisories.append(EMERGENCY_NUMBERS)
     elif (
         not frame.topic_recognised
