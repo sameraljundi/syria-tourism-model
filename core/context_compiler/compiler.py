@@ -45,6 +45,8 @@ from core.safety import (
     NOT_KNOWN_IF_SAFE,
     LOST_PAPERS,
     NOT_KNOWN_ENTRY,
+    NOT_KNOWN_HOURS,
+    NOT_KNOWN_PRICES,
     NOT_KNOWN_RULES,
     OTHER_LANGUAGE,
     AreaAdvisory,
@@ -92,6 +94,8 @@ _FOOD_NOT_CHECKED = (
     "ℹ️ لم نتحقّق من هذه الأماكن حديثاً. اسأل عن الدوام والأسعار قبل أن تذهب. قوائم أحدث: **syrian.zone/mishwar**.",
     "ℹ️ These places were not checked recently. Ask about opening hours and prices before you go. For newer lists, see **syrian.zone/mishwar**.",
 )
+# Answers that already say so: about bus lines, about what comes from abroad, and about services without records
+_SAYS_IT_IS_NOT_KNOWN = frozenset({"bus_lines", "asks_about_entry", "service_not_on_record"})
 _LINES_NOT_CHECKED = (
     "ℹ️ خطوط الباص والسرفيس من قوائم عامة ولم نتحقّق منها في المكان، وقد تكون تغيّرت. اسأل السائق قبل أن تركب. لا أعرف الأجرة الحالية ولا المواعيد.",
     "ℹ️ The lines come from public lists and were not checked on site, and they may have changed. Ask the driver before you get in. I do not know the current fare or the times.",
@@ -183,6 +187,11 @@ def _says_more_than_a_name(turn: NormalizedTurn, frame: QueryFrame, records: Lis
         return False
     kinds = [word for _, word in nature_asked_about(turn.clean_text)]
     return all(words_left(turn.clean_text, [*kinds, r.name_ar, r.name_en, *r.other_names]) for r in records)
+
+
+def _says_there_is_no_fee(rec: RetrievedCandidate) -> bool:
+    last = rec.history.last_about_access if rec.history else None
+    return bool(last and "without a fee" in last.text_en)
 
 
 def _is_a_dish(turn: NormalizedTurn, records: List[RetrievedCandidate]) -> bool:
@@ -348,6 +357,12 @@ def compile_evidence_pack(
         advisories.insert(0, NOT_KNOWN_IF_CARDS)
     if frame.hard_constraints.get("asks_for_unknown_rules") and frame.primary_intent != "visiting_rules" and shown:
         advisories.insert(0, NOT_KNOWN_RULES)
+    not_on_record = frame.hard_constraints.get("asks_what_is_not_on_record", [])
+    if frame.road and _asks_if_the_road_is_open(turn):
+        not_on_record = [what for what in not_on_record if what != "opening_hours"]  # the answer begins with what is not known of it
+    if not_on_record and _SAYS_IT_IS_NOT_KNOWN.isdisjoint(frame.hard_constraints) and not tells_what_happened(turn.clean_text):
+        notes = {"opening_hours": NOT_KNOWN_HOURS, "prices": NOT_KNOWN_PRICES}
+        advisories[:0] = [notes[what] for what in not_on_record if not (what == "prices" and shown and _says_there_is_no_fee(shown[0]))]
     if frame.hard_constraints.get("asks_about_entry") and frame.entity_resolution_type != "ACTION_OR_SAFETY":
         advisories.insert(0, NOT_KNOWN_ENTRY)
     if has_food_allergy:
@@ -794,6 +809,10 @@ _ROAD_NOT_CHECKED = (
 )
 
 
+def _asks_if_the_road_is_open(turn: NormalizedTurn) -> bool:
+    return bool(_ROAD_STATE_RE.search(turn.normalized_ar.replace("ة", "ه")))
+
+
 _BORDER_NOT_CHECKED = (
     "ℹ️ لا أعرف أي معبر مفتوح اليوم، وقد توجد معابر أخرى، ولا أملك شروط الدخول. تحقّق من ذلك قبل السفر، واسأل سفارة البلد الذي تتوجّه إليه.",
     "ℹ️ I do not know which crossing is open today, there may be others, and I do not have the rules for entering. Check before you travel, and ask the embassy of the country that you are going to.",
@@ -818,7 +837,7 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
     limit = len(pack.verified_records) if pack.query_frame.road == "abroad" else MAX_SHOWN_RECORDS
     records = [r for r in pack.verified_records if r not in destination][:limit]
     named = [((r.name_en if is_en else r.name_ar), (r.summary_en if is_en else r.summary_ar)) for r in records]
-    asks_state = bool(_ROAD_STATE_RE.search(pack.turn.normalized_ar.replace("ة", "ه")))
+    asks_state = _asks_if_the_road_is_open(pack.turn)
     state = (_ROAD_STATE_UNKNOWN if asks_state else _ROAD_NOT_CHECKED)[is_en]
     before = [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in destination if (note := _before_you_go(r, is_en=is_en))][:1]  # the best record with a note
     if pack.query_frame.road == "abroad":
