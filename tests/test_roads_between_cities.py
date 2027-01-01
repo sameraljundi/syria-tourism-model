@@ -79,7 +79,7 @@ def test_the_roads_of_a_city(service: SyriaChatService, question: str, first: st
     ("كيف بروح من جرمانا لحلب", ["لا أملك سجلاً لطريق من جرمانا. يبعد المكان نحو 6 كم بخط مستقيم عن دمشق", "**من دمشق إلى حلب:**"]),
     ("from Latakia to Amrit", ["no record of a road to Amrit", "km from Tartus in a straight line", "**Latakia → Tartus:**"]), ("كيف بروح من حمص على بلودان", ["إلى بلودان", "عن دمشق", "**من حمص إلى دمشق:**"]),
     ("هل في باص من حمص لعند صيدنايا", ["صيدنايا", "عن دمشق", "**من حمص إلى دمشق:**"]),
-    ("how do I get from Damascus to Serjilla", ["no record of a road to Serjilla", "Ancient Villages of Northern Syria", "⚠️ Danger from remnants of war"]), ("from Aleppo to Ebla", ["no record of a road to Kingdom of Ebla", "⚠️ Danger from remnants of war"]),
+    ("how do I get from Damascus to Serjilla", ["no record of a road to Serjilla", "• Serjilla (Dead Cities): **", "⚠️ Danger from remnants of war"]), ("from Aleppo to Ebla", ["no record of a road to Kingdom of Ebla", "⚠️ Danger from remnants of war"]),
 ])
 def test_a_place_without_a_road_is_never_dropped(service: SyriaChatService, question: str, said: List[str]) -> None:
     reply = _reply(service, question)

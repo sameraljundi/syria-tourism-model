@@ -117,11 +117,11 @@ def _each_once(lines: Iterable[Line]) -> List[Line]:
     """There and back is one line."""
     once: dict[FrozenSet[str], Line] = {}
     for line in lines:
-        once.setdefault(frozenset({_area(line.governorate_id), line.mode, *(stop.name_ar for stop in line.stops)}), line)
+        once.setdefault(frozenset({area_of_the_lines(line.governorate_id), line.mode, *(stop.name_ar for stop in line.stops)}), line)
     return list(once.values())
 
 
-def _area(governorate: str) -> str:
+def area_of_the_lines(governorate: str) -> str:
     """Damascus and its countryside share their lines."""
     return "damascus" if governorate == "rif_dimashq" else governorate
 
@@ -151,21 +151,21 @@ def find_lines(conn: sqlite3.Connection, question: str, governorates: Sequence[s
         return None
 
     by_stop = [[line for line in buses if same.intersection((*line.stops, *line.ends))] for same in stops]
-    areas = frozenset.intersection(*(frozenset(_area(line.governorate_id) for line in some) for some in by_stop))  # every town has its market
-    implied = frozenset(_area(g) for g in governorates)
+    areas = frozenset.intersection(*(frozenset(area_of_the_lines(line.governorate_id) for line in some) for some in by_stop))  # every town has its market
+    implied = frozenset(area_of_the_lines(g) for g in governorates)
     if names_its_governorate:
         if not implied <= areas:
             return None  # "from Hama to Qamishli" is a road
         areas = implied
-    elif context and _area(context) in areas:
-        areas = frozenset({_area(context)})
+    elif context and area_of_the_lines(context) in areas:
+        areas = frozenset({area_of_the_lines(context)})
     if areas:
-        by_stop = [[line for line in some if _area(line.governorate_id) in areas] for some in by_stop]
+        by_stop = [[line for line in some if area_of_the_lines(line.governorate_id) in areas] for some in by_stop]
     direct = [line for line in by_stop[0] if all(line in some for some in by_stop)]
     lines = direct or list(dict.fromkeys(line for some in zip_longest(*by_stop) for line in some if line))
     if direct and len(areas) > 1:  # one of each city first, and the city that the name makes one think of before the others
         in_turn = {line: sum(other.governorate_id == line.governorate_id for other in direct[:i]) for i, line in enumerate(direct)}
-        lines = sorted(direct, key=lambda line: (in_turn[line], _area(line.governorate_id) not in implied))
+        lines = sorted(direct, key=lambda line: (in_turn[line], area_of_the_lines(line.governorate_id) not in implied))
     return LinesFound(lines, [_shortest_name(same, some) for same, some in zip(stops, by_stop)], bool(direct) and not elsewhere, elsewhere)
 
 

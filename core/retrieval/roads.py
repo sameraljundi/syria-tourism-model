@@ -56,6 +56,11 @@ _TOWNS_NEAR_RE = re.compile(
     r"(?<!\w)(?:cit(?:y|ies)|towns?)(?!\w).*(?<!\w)(?:near|nearby|nearest|close|closest|around|next)(?!\w)|(?<!\w)(?:near|nearby|nearest|closest)(?!\w).*(?<!\w)(?:cit(?:y|ies)|towns?)(?: to| from)?(?!\w)"
     r"|(?<!\w)(?:ال)?(?:مدينه|مدن|بلده|بلدات)(?!\w).*(?<!\w)(?:قريب|قريبه|قرب|جنب|حوالي|حوالين|حول|اقرب)(?!\w)|(?<!\w)(?:اقرب|قريب|قريبه)(?!\w).*(?<!\w)(?:مدينه|مدن|بلده|بلدات)(?!\w)"
 )
+# "how do I get to Bloudan", "كيف بوصل لبلودان"
+_ASKS_THE_WAY_TO_RE = re.compile(
+    r"^(?:how (?:(?:do|can|could|should|would) (?:i|we|you|one) |to )(?:best )?(?:(?:get|go|travel|drive|come) to|reach)|(?:(?:what|which) is |whats )?(?:the )?(?:best |easiest |fastest )?way (?:to (?:get|go) )?to|directions to)(?!\w)"
+    r"|^(?:كيف|شلون) (?:(?:فيني|فينا|بقدر|منقدر|ممكن|لازم) )?[ابنم]{0,2}(?:روح|وصل|سافر|طلع)(?!\w)|^(?:كيف |شو |وين )?(?:ال)?طريق (?=ال[ىي] |ل)"
+)
 _ROADS_RE = re.compile(r"(?<!\w)(?:ال|لل|عال|بال|ب|ل|و)?(?:طريق|طرق|طرقات)(?!\w)|(?<!\w)roads?(?!\w)")
 _SAYS_NO_MORE = """باص باصات بولمان بولمانات سرفيس سرافيس ميكرو ميكروباص ميكروباصات حافلة حافلات تكسي تاكسي سيارة قطار مواصلات كراج كراجات محطة طريق طرق طرقات درب سفر سفرة مسافة كيلو كيلومتر ساعة ساعات
     اسافر بسافر نسافر منسافر سافر وصل وصول يوصلني بيوصلني بيوصل بتوصل يوصل بيروح بتروح يروح رايح رايحة رايحين اطلع بطلع نطلع طالع بعيد بعيدة بعد بتبعد تبعد يبعد بياخد بتاخد بيطول تستغرق وقت مدة بالسيارة انتقل تنقل
@@ -265,6 +270,15 @@ def name_of_the_other_end(text: str, place: Place) -> List[str]:
     return words_left(text, [_SAYS_NO_MORE, *(w for key in place.keys for w in key)], asks_only_where=True, knows_places=False)
 
 
+def name_of_the_goal(text: str) -> List[str]:
+    """ "bloudan" of "how do I get to Bloudan?". Nothing when the question also says where the way begins."""
+    message = " ".join(split_words(text))
+    asks = _ASKS_THE_WAY_TO_RE.search(message)
+    if asks is None or not START_WORDS.isdisjoint(message.split()):
+        return []
+    return words_left(message[asks.end() :], [_SAYS_NO_MORE], asks_only_where=True, knows_places=False)
+
+
 def towns_near(conn: sqlite3.Connection, place: Place) -> List["RoadAnswer"]:
     """The nearest ones in a straight line, each with its road, or without one when none is on record."""
     others = [p for p in places_with_a_road(conn) if p.id not in (place.id, *_NOT_A_TOWN) and not is_reference_only(p.governorate_id)]
@@ -440,6 +454,18 @@ def town_beside(conn: sqlite3.Connection, lat: float, lon: float, *, other_end: 
     near.sort(key=here.straight_km)
     nearest = next((p for p in near if (p is near[0] or p.id == p.governorate_id) and find_way(conn, p, other_end)), None)
     return (nearest, here.straight_km(nearest)) if nearest else None
+
+
+def town_nearest_to(conn: sqlite3.Connection, lat: float, lon: float, governorate_id: str) -> Optional[Tuple[Place, float]]:
+    """Al-Zabadani for Bloudan: where the recorded roads lead that end near a place of this governorate, its city if that is not much farther.
+
+    Slinfeh is nearer to Apamea than Hama is, but lies behind the mountains.
+    """
+    here = ("damascus", "rif_dimashq") if governorate_id == "rif_dimashq" else (governorate_id,)
+    near = [(p.straight_km(p._replace(lat=lat, lon=lon)), p) for p in places_with_a_road(conn) if p.governorate_id in here and p.id not in _NOT_A_TOWN]
+    near = sorted(((km, p) for km, p in near if km < _NEAR_KM), key=lambda t: t[0])
+    km, town = next(((km, p) for km, p in near if p.id == here[0] and km < 2 * near[0][0]), near[0] if near else (0.0, None))
+    return (town, km) if town else None
 
 
 def find_way(conn: sqlite3.Connection, start: Place, end: Place) -> Optional[RoadAnswer]:

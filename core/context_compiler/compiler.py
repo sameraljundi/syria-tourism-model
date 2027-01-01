@@ -803,15 +803,18 @@ _ROAD_STATE_RE = re.compile(
 )
 
 
+_BY_BOAT_RE = re.compile(r"(?<!\w)(?:by|only) (?:boat|ferry)")
+
+
 def _render_road(pack: EvidencePack, is_en: bool) -> str:
     """The way between two places, the ways to one place, or the crossings to another country."""
-    destination = [r for r in pack.verified_records if r.source_table == "places" and r.category != BORDER_CROSSING]
+    destination = [r for r in pack.verified_records if r.source_table in SIGHT_TABLES and r.category != BORDER_CROSSING]
     limit = len(pack.verified_records) if pack.query_frame.road == "abroad" else MAX_SHOWN_RECORDS
     records = [r for r in pack.verified_records if r not in destination][:limit]
     named = [((r.name_en if is_en else r.name_ar), (r.summary_en if is_en else r.summary_ar)) for r in records]
     asks_state = bool(_ROAD_STATE_RE.search(pack.turn.normalized_ar.replace("ة", "ه")))
     state = (_ROAD_STATE_UNKNOWN if asks_state else _ROAD_NOT_CHECKED)[is_en]
-    before = [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in destination if (note := _before_you_go(r, is_en=is_en))]
+    before = [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in destination if (note := _before_you_go(r, is_en=is_en))][:1]  # the best record with a note
     if pack.query_frame.road == "abroad":
         first = (
             "I only have roads inside Syria. These are the border crossings on that side:"
@@ -832,6 +835,8 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
     if pack.query_frame.road in ("to", "from", "towns", "region", "unrecorded"):
         if pack.query_frame.road == "to":
             first = "Where do you start from? These are the roads I have:" if is_en else "من أين تنطلق؟ هذه الطرق المسجّلة عندي:"
+            if beside := pack.query_frame.hard_constraints.get("beside_the_road"):
+                first = _near_the_end_of_these_roads(beside, is_en)
         elif pack.query_frame.road == "from":
             first = "Where do you want to go? These are some of the roads I have from there:" if is_en else "إلى أين تريد الذهاب؟ هذه بعض الطرق المسجّلة عندي من هناك:"
         elif pack.query_frame.road == "towns":
@@ -844,7 +849,12 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
                 if is_en
                 else "لا أملك سجلاً لهذا الطريق. هذه الطرق المسجّلة عندي إلى المكان نفسه:"
             )
+            if km := pack.query_frame.hard_constraints.get("straight_km"):
+                no_road, others = first.split(". ", 1)
+                first = f"{no_road}. {f'It is about {km} km in a straight line' if is_en else f'المسافة نحو {km} كم بخط مستقيم'}. {others}"
         roads = [first, *(f"• {name}: {text}" for name, text in named)]
+        roads += _lines_that_stop_there(pack.query_frame.hard_constraints.get("beside_the_road", {}), is_en)
+        roads += [f"• {r.name_en}: {r.summary_en}" if is_en else f"• {r.name_ar}: {r.summary_ar}" for r in destination[:1] if _BY_BOAT_RE.search(r.summary_en)]  # Arwad has no bridge
         return "\n".join([state, *before, *roads] if asks_state else [*roads, *before, state])
     (way, text), *stations = named
     lines = [*_beside_the_road(pack, is_en), f"**{way}:** {text}"]
@@ -855,6 +865,23 @@ def _render_road(pack: EvidencePack, is_en: bool) -> str:
     if SERVICES[FLIGHT].asked.search(pack.turn.normalized_ar.replace("ة", "ه")):
         lines.append("I have no information about airports and flights." if is_en else "لا أملك معلومات عن المطارات والرحلات الجوية.")
     return "\n".join([state, *before, *lines] if asks_state else [*lines, *before, state])
+
+
+def _near_the_end_of_these_roads(found: Dict[str, Any], is_en: bool) -> str:
+    """ "How do I get to Bloudan?": the roads to the nearest town that has one."""
+    if is_en:
+        where = f"{found['name_en']} is in {found['town_en']}. I have no directions inside the city." if found["is_in_town"] else f"I have no record of a road to {found['name_en']}. It lies about {found['km']} km from {found['town_en']} in a straight line."
+        return f"{where} Where do you start from? These are the roads I have to {found['town_en']}:"
+    where = f"{found['name_ar']} في {found['town_ar']}. لا أملك وصفاً للطريق داخل المدينة." if found["is_in_town"] else f"لا أملك سجلاً لطريق إلى {found['name_ar']}. يبعد المكان نحو {found['km']} كم بخط مستقيم عن {found['town_ar']}."
+    return f"{where} من أين تنطلق؟ هذه الطرق المسجّلة عندي إلى {found['town_ar']}:"
+
+
+def _lines_that_stop_there(found: Dict[str, Any], is_en: bool) -> List[str]:
+    if not (lines := found.get("lines")):
+        return []
+    if is_en:
+        return [f"🚐 Bus lines on record that stop at {found['stop_en']}: {'; '.join(en for _, en in lines)}. They come from public lists, so ask the driver before you get in."]
+    return [f"🚐 خطوط مسجّلة تمر عند {found['stop_ar']}: {'؛ '.join(ar for ar, _ in lines)}. مصدرها قوائم عامة، فاسأل السائق قبل أن تركب."]
 
 
 def _beside_the_road(pack: EvidencePack, is_en: bool) -> List[str]:

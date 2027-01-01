@@ -164,11 +164,14 @@ def match_place_and_dish_names(conn: sqlite3.Connection, text: str) -> List[Lexi
     return out
 
 
-def governorates_called(conn: sqlite3.Connection, match: LexiconMatch) -> Set[str]:
-    """Every governorate with a place of this name: "القصور" is a quarter of Hama, Idlib and Deir ez-Zor."""
+def governorates_called(conn: sqlite3.Connection, match: LexiconMatch, *, with_what_it_is_not: bool = True) -> Set[str]:
+    """Every governorate with a place of this name: "القصور" is a quarter of Hama, Idlib and Deir ez-Zor.
+
+    Without what it is not, Arwad Island is only in Tartus. The entry for the Jazira region, which is no island, has that name too.
+    """
     index = index_for(conn, _name_index)
     same = [e for name in (match.canonical_ar, match.canonical_en) for e in index.get(_variant_key(name), ())]
-    return {match.governorate_id, *(e.governorate_id for e in same if e.is_place or e.category == "homonym_trap")}
+    return {match.governorate_id, *(e.governorate_id for e in same if e.is_place or with_what_it_is_not and e.category == "homonym_trap")}
 
 
 def _loose_spelling(word: str) -> str:
