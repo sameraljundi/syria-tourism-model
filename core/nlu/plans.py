@@ -124,6 +124,12 @@ def asks_about_a_trip(words: str, place_words: Collection[str], *, says_where: b
     return TripQuestion(PLAN, days=days, months=months, day_by_day=day_by_day, how_long=how_long) if says_no_more(_without(rest, _HOW_LONG, _DURATION, _A_PLAN, _ASKS_FOR_IT)) else None
 
 
+def may_ask_for_a_plan(words: str) -> bool:
+    """A quick look: "2 days", "plan", "رحلة"."""
+    text = words.replace("ة", "ه")
+    return bool(_DURATION.search(text) or _A_PLAN.search(text) or _HOW_LONG.search(text))
+
+
 def without_plan_words(words: str) -> str:
     """ "classic damascus spine" of "the classic damascus spine plan, day by day"."""
     return _without(words.replace("ة", "ه"), _EACH_DAY, _DURATION, _A_PLAN)

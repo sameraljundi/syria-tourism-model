@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sqlite3
 from collections import Counter
@@ -58,6 +59,26 @@ def plans_for(conn: sqlite3.Connection, governorates: Sequence[str], *, of_a_reg
         return for_them, no_day_there, (abs(plan.days - days) if days else 0) + elsewhere, first_time, width, plan.days
 
     return sorted(found, key=order)
+
+
+_WITH_ITS_NAME_KM = 8.0  # "Bloudan and Zabadani" is 3 km from Zabadani
+
+
+class StopsInTown(NamedTuple):
+    plan: TravelPlan
+    days: Tuple[int, ...]  # those with a place in the town
+
+
+def plans_through(conn: sqlite3.Connection, name_ar: str, lat: float, lon: float, *, within_km: float, days: Optional[int] = None) -> List[StopsInTown]:
+    """The plans with a stop in a town, such as Palmyra on the third day. Those with most of their days there come first."""
+    near = ((slug, name, _km_between(lat, lon, *there)) for slug, name, *there in conn.execute("SELECT slug, name_ar, lat, lon FROM catalog_index WHERE lat IS NOT NULL AND lon IS NOT NULL;"))
+    here = {slug for slug, name, km in near if km <= within_km or km <= _WITH_ITS_NAME_KM and name_ar.removeprefix("ال") in name}
+    found = [StopsInTown(plan, tuple(day.number for day in plan.each_day if not here.isdisjoint(slug for places in day.parts.values() for slug in places))) for plan in _all_plans(conn)]
+    return sorted((f for f in found if f.days), key=lambda f: (f.plan.days - len(f.days), abs(f.plan.days - days) if days else 0))
+
+
+def _km_between(lat: float, lon: float, other_lat: float, other_lon: float) -> float:
+    return math.hypot(other_lat - lat, (other_lon - lon) * math.cos(math.radians((lat + other_lat) / 2))) * 111.2
 
 
 def plan_called(conn: sqlite3.Connection, words: str) -> Optional[TravelPlan]:

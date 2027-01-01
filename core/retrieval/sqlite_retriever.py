@@ -31,7 +31,7 @@ from core.nlu.dishes import only_an_occasion, which_dishes
 from core.nlu.exclusions import split_off_the_unwanted
 from core.nlu.router import parse_query_frame
 from core.nlu.visiting_rules import ABOUT_TRAVEL_PAPERS, PHOTO_FORBIDDEN, fact_topics
-from core.nlu.plans import PLAN, WEATHER, TripQuestion
+from core.nlu.plans import PLAN, WEATHER, TripQuestion, asks_about_a_trip, may_ask_for_a_plan
 from core.nlu.where_here import FLIGHT, LANGUAGE, MAY_BE_IN_TROUBLE
 from core.nlu.shopping import asks_for_a_price
 from core.nlu.whole_country import leaves_nothing_of_the_list
@@ -65,7 +65,7 @@ from core.retrieval.names import (
     stems,
 )
 from core.retrieval.bus_lines import Line, asks_for_all, asks_the_fare, asks_the_times, find_lines, lines_on_record, names_a_bus, says_something_else
-from core.retrieval.around_a_city import DangersAround, add_dangers_around, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around
+from core.retrieval.around_a_city import DangersAround, add_dangers_around, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around, sights_in_town
 from core.retrieval.food_places import IN_THE_QUARTER_KM, for_this, is_food_record, is_name_of_food, nearest_places, quarter_of
 from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
 from core.retrieval.nearness import (
@@ -83,7 +83,7 @@ from core.retrieval.nearness import (
     nearest_first,
     town_in_name,
 )
-from core.retrieval.plans import TravelPlan, months_of, months_text, plan_called, plans_for, stages_text
+from core.retrieval.plans import TravelPlan, months_of, months_text, plan_called, plans_for, plans_through, stages_text
 from core.retrieval.crossings import BORDER_CROSSING, Crossing, CrossingQuestion, crossings_for, find_crossing_question
 from core.retrieval.roads import (
     TRAVEL_RE,
@@ -1961,6 +1961,45 @@ def _retrieve_plans(conn: sqlite3.Connection, turn: NormalizedTurn, frame: Query
     return found
 
 
+_A_STOP_THERE_KM = 2.0  # the monastery of Saint George is 3 km from Krak des Chevaliers, and no stop there
+_HOW_LONG_TO_GET_THERE_RE = re.compile(r"(?<!\S)how long to (?!stay|spend|visit|see)")
+_MAY_BE_A_PLAN = ("trip_planning", "general_syria", "heritage_places", "religious_heritage", "outdoor_activity")
+
+
+def _retrieve_plans_through_a_town(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+    """ "2 days in Palmyra": the recorded plans that stop there, and the places in the town. Nothing when the message says anything else."""
+    if frame.primary_intent not in _MAY_BE_A_PLAN or frame.entity_resolution_type == "ACTION_OR_SAFETY" or frame.in_other_language or not may_ask_for_a_plan(turn.normalized_ar) or _HOW_LONG_TO_GET_THERE_RE.search(turn.clean_text.lower()) or find_road_question(conn, turn.clean_text):
+        return []  # "مدة رحلة تدمر" asks for the road
+    spots = find_spots(conn, turn.clean_text, match_place_and_dish_names(conn, turn.clean_text), frame.governorate_ids, None, [])
+    # A quarter or a sight is too close to others to say which plan stops there
+    if len(spots) != 1 or not spots[0].spot.is_town or len(spots[0].governorates) > 1 or is_reference_only(spots[0].spot.governorate_id):
+        return []  # "Shahba" is a town in As-Suwayda, and a name for Aleppo
+    town = spots[0].spot
+    trip = asks_about_a_trip(" ".join(split_words(turn.clean_text)), [form for w in spots[0].name for form in (w, *unjoined_forms(w))], says_where=True)
+    if trip is None or trip.kind != PLAN:
+        return []
+    stops = plans_through(conn, town.name_ar, town.lat, town.lon, within_km=_A_STOP_THERE_KM, days=trip.days)[:3]
+    sights = sights_in_town(conn, town)
+    dangers = DangersAround(conn, sights)
+    match = _find_name(conn, turn, frame)
+    # The record of Maaloula itself says since when its monasteries are open again
+    own = [_named_record(conn, match, g, frame) for g, r in match.records.items() if g == town.governorate_id and not r.is_stay] if match else []
+    own = [r for r in own if r.source_table in ("places", "unesco_registry", "faith_sites", "museums", "archaeological_sites")]
+    places = _as_answers(conn, frame.model_copy(update={"subject_tokens": []}, deep=True), sights, in_nature=False)
+    for place_there, sight in zip(places, sights):
+        dangers.add_to(place_there, sight.lat or 0.0, sight.lon or 0.0)
+    places = [*own, *places]
+    if not stops and not places:
+        return []
+    frame.hard_constraints["trip"] = {
+        **trip._asdict(), "where": [], "goes_to_all": True, "of_a_region": False, "recorded_months": (), "town": (town.name_ar, town.name_en), "days_there": {s.plan.slug: s.days for s in stops},
+    }
+    frame.governorate_ids, frame.entity_resolution_type, frame.needs_clarification, frame.topic_recognised = [town.governorate_id], "ROUTE_OR_PLAN", False, True
+    frame.primary_intent, frame.subject_tokens = "trip_planning", []
+    once = list({p.name_ar.split(" (")[0]: p for p in reversed(places)}.values())[::-1]  # the forests of Kassab are a sight and a walk
+    return [*(_plan_candidate(s.plan) for s in stops), *once[:4]]
+
+
 _SAYS_NOTHING_ELSE = frozenset({"anything", "something", "please", "things", "places", "visit", "nice", "شي", "شيء", "مكان", "مطرح", "اماكن", "محل", "حلو", "حلوين", "حلوة"})
 # The six inscriptions in the order of `unesco_registry`. The two castles are one of them
 _WORLD_HERITAGE = (
@@ -2073,6 +2112,8 @@ def _retrieve_by_name_and_intent(
             return []
         if asks_what_is_around(conn, turn.clean_text, frame.governorate_ids) and not asks_for_towns_near(conn, turn.clean_text) and (around := _what_is_around(conn, turn, frame)):
             return around
+        if stops := _retrieve_plans_through_a_town(conn, turn, frame):
+            return stops
         if "trip" in frame.hard_constraints and (plans := _retrieve_plans(conn, turn, frame)):
             return plans
         if frame.entity_resolution_type != "ACTION_OR_SAFETY" and (plan := _the_plan_of_this_name(conn, turn, frame)):
