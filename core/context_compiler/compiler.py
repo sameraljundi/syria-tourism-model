@@ -1058,6 +1058,8 @@ def _render_no_such_service(service: str, is_en: bool) -> str:
 def _render_trip(pack: EvidencePack, is_en: bool) -> str:
     """The travel plans on record with the best-known places, or the months that the plans are for."""
     trip = pack.query_frame.hard_constraints["trip"]
+    if "town" in trip:
+        return _render_plans_through_a_town(pack, is_en)
     either = trip["of_a_region"] or not trip["goes_to_all"]
     where = ((" or " if is_en else " أو ") if either else (" and " if is_en else " و")).join(governorate_name(g, is_en=is_en) for g in trip["where"])
     plans = [r for r in pack.verified_records if r.source_table == "multi_day_itineraries"]
@@ -1094,6 +1096,30 @@ def _render_trip(pack: EvidencePack, is_en: bool) -> str:
     if not plans:
         return "\n".join([f"{head.split('. ')[0]}. {known_for}", *sights, *_straight_line(pack.verified_records, is_en)])
     return "\n".join([head, *lines, *each_day, *([known_for, *sights] if sights else []), end, *_straight_line([*pack.verified_records, *places], is_en)])
+
+
+def _render_plans_through_a_town(pack: EvidencePack, is_en: bool) -> str:
+    """ "I have no plan for Palmyra alone", the days on which the recorded plans stop there, and the places in the town."""
+    trip = pack.query_frame.hard_constraints["trip"]
+    town = trip["town"][is_en]
+    plans = [r for r in pack.verified_records if r.source_table == "multi_day_itineraries"]
+    sights = _record_lines(pack.model_copy(update={"verified_records": pack.verified_records[len(plans):]}), is_en, limit=len(pack.verified_records))
+    lines = [f"• {p.name_en if is_en else p.name_ar}: {_days_there(trip['days_there'][p.slug], town, is_en)}. {p.summary_en if is_en else p.summary_ar}" for p in plans]
+    if is_en:
+        head = f"I have no plan for {town} alone. " + ("These plans in my records stop there:" if plans else "I know no plan that stops there.")
+        known, end = "Places there:", "These are outlines, without prices, bookings or opening hours. For the places of each day of a plan, write its name."
+    else:
+        head = f"ليس عندي خطة في {town} وحدها. " + ("هذه خطط في سجلاتي تتوقّف فيها:" if plans else "ولا أعرف خطة تتوقّف فيها.")
+        known, end = "أماكن هناك:", "هذه خطوط عامة بلا أسعار ولا حجوزات ولا أوقات دوام. ولأماكن كل يوم في خطة اكتب اسمها."
+    return "\n".join([head, *lines, *([known, *sights] if sights else []), *([end] if plans else [])])
+
+
+def _days_there(days: Tuple[int, ...], town: str, is_en: bool) -> str:
+    """ "Palmyra on day 3", "Bosra on days 1 and 2"."""
+    *first, last = map(str, days)
+    if is_en:
+        return f"{town} on day{'s' if first else ''} " + (f"{', '.join(first)} and {last}" if first else last)
+    return f"{town} في " + (f"الأيام {'، '.join(first)} و{last}" if first else f"اليوم {last}")
 
 
 _PARTS_OF_A_DAY = {"morning": ("صباحاً", "Morning"), "afternoon": ("بعد الظهر", "Afternoon"), "evening": ("مساءً", "Evening"), "food": ("للطعام", "Food")}

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
-from typing import TYPE_CHECKING, Collection, Iterable, List, Sequence, Tuple
+from typing import TYPE_CHECKING, Callable, Collection, Iterable, List, Sequence, Tuple
 
 from core.governorates import GOVERNORATE_NAMES
 from core.nlu.only_asks import beside_places, words_left
@@ -76,6 +76,9 @@ def may_not_be_a_question(question: str) -> bool:
     return bool(_SAYS_OUTSIDE.search(text) and _GOES.search(text)) or not beside_places(_SAYS_BESIDE.sub(" ", text), _BETWEEN)
 
 
+_AT_ITS_EDGE_KM = 5.0
+
+
 def is_a_day_trip(km: float) -> bool:
     return _OUT_OF_THE_CITY_KM <= km <= _A_DAY_TRIP_KM
 
@@ -86,10 +89,19 @@ def is_in_one_of(towns: Iterable[Tuple[float, float]], lat: float, lon: float, *
 
 def sights_around(conn: sqlite3.Connection, city: Spot, governorates: Collection[str]) -> List[Sight]:
     """The best-known first: those in `governorates`, then those of the others. None near the ceasefire line."""
+    return _sights(conn, city, governorates, is_a_day_trip)
+
+
+def sights_in_town(conn: sqlite3.Connection, town: Spot) -> List[Sight]:
+    """ "2 days in Palmyra": what is in the town or at its edge."""
+    return _sights(conn, town, [town.governorate_id], lambda km: km <= _AT_ITS_EDGE_KM)
+
+
+def _sights(conn: sqlite3.Connection, city: Spot, governorates: Collection[str], fits: Callable[[float], bool]) -> List[Sight]:
     found = {
         s: (kind.name in NATURE, km)
         for kind in KINDS.values() for s in sights_of(conn, kind, [g for g in GOVERNORATE_NAMES if not is_reference_only(g)])
-        if s.lat is not None and s.lon is not None and not is_near_the_ceasefire_line(s.governorate_id, s.lon) and is_a_day_trip(km := city.km_to(s.lat, s.lon))
+        if s.lat is not None and s.lon is not None and not is_near_the_ceasefire_line(s.governorate_id, s.lon) and fits(km := city.km_to(s.lat, s.lon))
     }
     return sorted(found, key=lambda s: (s.governorate_id not in governorates, risk_at(s), s.is_imported, found[s][0], () if found[s][0] else s.order[2:], found[s][1]))
 
