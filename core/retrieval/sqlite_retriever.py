@@ -2004,7 +2004,8 @@ def _asks_for_nature(conn: sqlite3.Connection, turn: NormalizedTurn, frame: Quer
             return []
     asks_about_rules = not {"asks_for_unknown_rules", "asks_if_safe"}.isdisjoint(frame.hard_constraints)
     if frame.primary_intent in ("general_syria", "outdoor_activity"):  # not "castle in the sea"
-        frame.hard_constraints["tells_where_somebody_is"] = not asks_about_rules and says_where_somebody_is(text, asked)
+        where = "inside" if is_inside(text, asked) else "said_before" if says_where_somebody_is(text, asked) else ""
+        frame.hard_constraints["tells_where_somebody_is"] = "" if asks_about_rules else where
     if says_more and not asks_for_several and (frame.primary_intent != "outdoor_activity" or denies(text)):
         return []  # "ما عم اقدر اطلع من المغارة"
     frame.topic_recognised = False
