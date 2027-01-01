@@ -1,0 +1,105 @@
+# The places of each day of the travel plans in `multi_day_itineraries_v1.yaml`, as slugs of records in the pack.
+# Each list holds what the text of that part of the day names, and nothing else. A part that names no recorded place
+# ("return to Damascus before dusk") is left out. Names, conditions and dangers come from the records of the places.
+# Plans that lead to As-Suwayda have no days here: no answer shows them.
+version: 1
+plan_days:
+  itn_01_classic_spine_7d:
+    1: {morning: [umayyad_mosque_damascus, al_hamidiyah_souq], afternoon: [azm_palace_damascus, khan_asad_pasha], evening: [mount_qasioun], food: [bab_touma_bab_sharqi]}
+    2: {morning: [bab_sharqi_straight_street_damascus, chapel_of_saint_ananias], afternoon: [national_museum_damascus], food: [al_midan_sweets_quarter]}
+    3: {morning: [al_nouri_mosque_homs, khalid_ibn_al_walid_mosque], afternoon: [crac_des_chevaliers], evening: [hms_souq_al_masqouf]}
+    4: {morning: [norias_of_hama], afternoon: [mus-ham-002, ham_al_hader], evening: [HAM-EC-001]}
+    5: {morning: [ebla_tell_mardikh], afternoon: [citadel_of_aleppo], evening: [al_jdayde_quarter_aleppo]}
+    6: {morning: [great_mosque_of_aleppo, al_madina_souq_aleppo], afternoon: [alp_khan_al_wazir, aleppo_laurel_soap_khans], food: [alp_al_aziziyah]}
+    7: {morning: [aleppo_laurel_soap_khans], afternoon: [ALP-EC-003], evening: [ALP-EC-004]}
+  itn_02_spine_express_5d:
+    1: {morning: [umayyad_mosque_damascus, al_hamidiyah_souq, azm_palace_damascus], afternoon: [bab_sharqi_straight_street_damascus, bab_touma_bab_sharqi], evening: [mount_qasioun]}
+    2: {morning: [al_nouri_mosque_homs, hms_souq_al_masqouf], afternoon: [crac_des_chevaliers]}
+    3: {morning: [norias_of_hama], afternoon: [mus-ham-002]}
+    4: {morning: [citadel_of_aleppo], afternoon: [al_madina_souq_aleppo, great_mosque_of_aleppo, al_jdayde_quarter_aleppo], evening: [alp_al_aziziyah]}
+    5: {morning: [aleppo_laurel_soap_khans], afternoon: [aleppo_national_museum]}
+  itn_03_reverse_spine_6d:
+    1: {morning: [citadel_of_aleppo], afternoon: [al_jdayde_quarter_aleppo]}
+    2: {morning: [al_madina_covered_souqs_aleppo, aleppo_laurel_soap_khans], afternoon: [ALP-EC-003], evening: [alp_al_aziziyah]}
+    3: {morning: [norias_of_hama], afternoon: [fh-ham-002], evening: [HAM-EC-001]}
+    4: {morning: [crac_des_chevaliers]}
+    5: {morning: [sz_mishwar_216, al_hamidiyah_souq], afternoon: [umayyad_mosque_damascus], evening: [bab_touma_bab_sharqi]}
+    6: {morning: [sulaymaniyah_takiyya], afternoon: [workshop_damascus_brocade_mosaic], evening: [mount_qasioun], food: [al_midan_sweets_quarter, dam_abu_rummaneh]}
+  itn_04_unesco_six_inscribed_7d:
+    1: {morning: [umayyad_mosque_damascus, souq_midhat_pasha_straight_street, azm_palace_damascus], afternoon: [bab_touma_bab_sharqi, fh-dam-009], evening: [sy-arch-007]}
+    2: {morning: [ancient_city_of_bosra], afternoon: [al_omari_mosque_bosra, fh-dar-003], food: [dra_bosra_al_sham, bab_touma_bab_sharqi]}
+    3: {morning: [site_of_palmyra]}
+    4: {morning: [crac_des_chevaliers], evening: [ltk_western_corniche]}
+    5: {morning: [qalat_salah_el_din_latakia]}
+    6: {morning: [ancient_villages_northern_syria], afternoon: [citadel_of_aleppo], evening: [al_jdayde_quarter_aleppo]}
+    7: {morning: [citadel_of_aleppo, great_mosque_of_aleppo, al_madina_covered_souqs_aleppo], evening: [ALP-EC-004], food: [alp_al_aziziyah]}
+  itn_05_northern_unesco_compare_4d:
+    1: {morning: [citadel_of_aleppo], afternoon: [al_madina_covered_souqs_aleppo], food: [al_jdayde_quarter_aleppo]}
+    2: {morning: [ancient_villages_northern_syria], food: [alp_al_aziziyah]}
+    3: {morning: [ebla_tell_mardikh], afternoon: [apamea_colonnade], food: [HAM-EC-001]}
+    4: {morning: [norias_of_hama], food: [ham_al_hader]}
+  itn_06_tentative_coast_central_5d:
+    1: {morning: [ugarit_ras_shamra], afternoon: [latakia_national_museum], evening: [ltk_western_corniche]}
+    2: {morning: [tartus_historic_city_and_cathedral], evening: [trt_corniche]}
+    3: {morning: [arwad_island], food: [trt_arwad_island]}
+    4: {morning: [norias_of_hama], afternoon: [apamea_colonnade]}
+    5: {morning: [maaloula_aramaic_town], food: [RFD-EC-003]}
+  itn_07_culinary_damascus_homs_4d:
+    1: {morning: [dam_souq_al_buzuriyah], evening: [bab_touma_bab_sharqi]}
+    2: {morning: [al_midan_sweets_quarter], afternoon: [dam_al_shaalan, dam_al_malki], evening: [bakdash_booza_hamidiyah]}
+    3: {afternoon: [hms_souq_al_masqouf]}
+    4: {morning: [hms_al_hamra], food: [hms_al_inshaat]}
+  itn_08_culinary_aleppo_idlib_4d:
+    1: {morning: [alp_al_aziziyah], afternoon: [al_madina_souq_aleppo], evening: [al_jdayde_quarter_aleppo]}
+    2: {food: [alp_al_aziziyah]}
+    3: {morning: [mce-idl-004]}
+    4: {afternoon: [aleppo_laurel_soap_khans], evening: [ALP-EC-004]}
+  itn_09_faith_damascus_maaloula_4d:
+    1: {morning: [umayyad_mosque_damascus], afternoon: [mausoleum_of_saladin_damascus, fh-dam-003], evening: [bab_touma_bab_sharqi]}
+    2: {morning: [fh-dam-008, chapel_of_saint_ananias, bab_sharqi_straight_street_damascus], afternoon: [fh-dam-012]}
+    3: {morning: [maaloula_aramaic_town], afternoon: [convent_of_saidnaya], food: [rdm_saydnaya_maaloula]}
+    4: {afternoon: [sulaymaniyah_takiyya], food: [dam_abu_rummaneh]}
+  itn_11_latakia_pine_ridge_3d:
+    1: {morning: [slenfeh_mountain_resort]}
+    2: {morning: [qalat_salah_el_din_latakia], afternoon: [al_haffah_latakia], evening: [ltk_western_corniche]}
+    3: {morning: [kassab_and_furluq_forests], afternoon: [wadi_qandil_ras_al_bassit]}
+  itn_12_tartus_arwad_wadi_3d:
+    1: {morning: [arwad_island], afternoon: [crf-tar-001], evening: [tartus_historic_city_and_cathedral], food: [trt_corniche]}
+    2: {morning: [wadi_al_nadara_marmarita], afternoon: [fh-hom-006]}
+    3: {morning: [crac_des_chevaliers], afternoon: [chastel_blanc_safita], evening: [trt_corniche]}
+  itn_13_full_coastal_ridge_5d:
+    1: {morning: [wadi_qandil_ras_al_bassit], afternoon: [ugarit_ras_shamra], food: [ltk_western_corniche]}
+    2: {morning: [slenfeh_mountain_resort], afternoon: [qalat_salah_el_din_latakia]}
+    3: {morning: [roman_theatre_of_jableh], afternoon: [al_marqab_castle_baniyas], food: [TAR-EC-004]}
+    4: {morning: [chastel_blanc_safita], afternoon: [tartus_historic_city_and_cathedral], evening: [trt_corniche]}
+    5: {morning: [arwad_island], food: [trt_arwad_island]}
+  itn_14_family_damascus_ghouta_3d:
+    1: {morning: [azm_palace_damascus, umayyad_mosque_damascus], evening: [bakdash_booza_hamidiyah], food: [bab_touma_bab_sharqi]}
+    2: {morning: [DAM-EC-005], afternoon: [national_museum_damascus], food: [dam_abu_rummaneh, dam_al_malki]}
+    3: {morning: [bloudan_and_zabadani], food: [rdm_bloudan]}
+  itn_15_family_coast_orontes_4d:
+    1: {morning: [trt_corniche]}
+    2: {morning: [arwad_island], food: [trt_arwad_island]}
+    3: {morning: [norias_of_hama], afternoon: [HAM-EC-002]}
+    4: {morning: [mus-ham-002]}
+  itn_16_eastern_deir_mari_dura_4d:
+    1: {morning: [deir_ez_zor_suspension_bridge], evening: [DEZ-EC-001]}
+    2: {morning: [dura_europos_salihiyah]}
+    3: {morning: [mari_tell_hariri]}
+    4: {afternoon: [dez_al_souq_al_muqabbi]}
+  itn_17_eastern_raqqa_jazira_4d:
+    1: {morning: [qalat_jabar_lake_euphrates], afternoon: [raqqa_rafiqa_bab_baghdad], evening: [RAQ-EC-001]}
+    2: {morning: [great_mosque_of_raqqa], afternoon: [rqq_old_souq_quarter]}
+    3: {food: [hsk_city_center]}
+    4: {morning: [hsk_al_hasakah_central_souq]}
+  itn_18_southern_bosra_daraa_2d:
+    1: {afternoon: [ancient_city_of_bosra], food: [dra_bosra_al_sham]}
+    2: {morning: [al_omari_mosque_bosra, fh-dar-003]}
+  itn_20_ich_damascus_crafts_3d:
+    1: {morning: [workshop_damascus_brocade_mosaic], afternoon: [mce-dam-017], food: [bab_touma_bab_sharqi]}
+    2: {morning: [mce-dam-016], afternoon: [al_hamidiyah_souq], food: [dam_souq_al_buzuriyah, al_midan_sweets_quarter]}
+    3: {morning: [crf-rif-001]}
+  itn_21_ich_aleppo_soap_qudoud_3d:
+    1: {morning: [aleppo_laurel_soap_khans], evening: [al_jdayde_quarter_aleppo]}
+    2: {morning: [mce-alp-011], afternoon: [mce-alp-010], food: [alp_al_aziziyah]}
+    3: {morning: [al_madina_souq_aleppo], afternoon: [citadel_of_aleppo]}

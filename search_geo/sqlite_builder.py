@@ -4412,6 +4412,7 @@ def build_offline_sqlite_db(
         itn_path = REPO_ROOT / "data" / "content" / "multi_day_itineraries_v1.yaml"
         if itn_path.exists():
             itndata = _yaml.safe_load(itn_path.read_text(encoding="utf-8")) or {}
+            places_of = _yaml.safe_load((itn_path.parent / "plan_days_v1.yaml").read_text(encoding="utf-8"))["plan_days"]
             for r in itndata.get("itineraries", []):
                 conn.execute(
                     """
@@ -4431,7 +4432,7 @@ def build_offline_sqlite_db(
                         json.dumps(r.get("best_season_months", []), ensure_ascii=False),
                         json.dumps(r.get("persona_tags", []), ensure_ascii=False),
                         str(r.get("budget_tier") or ""),
-                        json.dumps(r.get("days", []), ensure_ascii=False),
+                        json.dumps([{**day, "places": places_of.get(r["id"], {}).get(day["day_number"], {})} for day in r.get("days", [])], ensure_ascii=False),
                         str(r.get("contextual_header_ar") or ""),
                         str(r.get("contextual_header_en") or ""),
                         str(r.get("verification_status", "needs_field_check")),

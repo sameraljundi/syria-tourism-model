@@ -21,10 +21,10 @@ _NUMBERS = {
     "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "fourteen": 14, "couple of": 2, "a couple of": 2,
 }
 _LENGTHS = {
-    "يوم": 1, "يومين": 2, "ايام": 1, "تيام": 1, "ليله": 1, "ليلتين": 2, "ليالي": 1, "اسبوع": 7, "اسبوعين": 14, "اسابيع": 7,
+    "يوم": 1, "يومين": 2, "يومان": 2, "ايام": 1, "تيام": 1, "ليله": 1, "ليلتين": 2, "ليالي": 1, "اسبوع": 7, "اسبوعين": 14, "اسابيع": 7,
     "day": 1, "days": 1, "night": 1, "nights": 1, "week": 7, "weeks": 7, "weekend": 2, "ويك اند": 2, "ويكند": 2, "fortnight": 14,
 }
-_SAYS_ITSELF = {"يوم", "يومين", "ليله", "ليلتين", "اسبوع", "اسبوعين", "week", "weekend", "ويك اند", "ويكند", "fortnight"}  # needs no number
+_SAYS_ITSELF = {"يوم", "يومين", "يومان", "ليله", "ليلتين", "اسبوع", "اسبوعين", "week", "weekend", "ويك اند", "ويكند", "fortnight"}  # needs no number
 # "الليلة", "هاليومين" and "هالأسبوع" are about now
 _DURATION = re.compile(
     r"(?<!\S)(?:و|ف)?(?:ب|ل|ع)?(?:(\d{1,2}|" + "|".join(sorted(_NUMBERS, key=len, reverse=True)) + r") )?(" + "|".join(sorted(_LENGTHS, key=len, reverse=True)) + r")(?: (?:واحد|وحده))?(?!\S)"
@@ -32,15 +32,19 @@ _DURATION = re.compile(
 _A_PLAN = _words(
     "برنامج(?:ي|نا)?", "برامج", "خط(?:ه|ط)", "جدول", "رحل(?:ه|تي|تنا)", "رحل(?:ه|ات) سياحيه", "itinerar(?:y|ies)", "plan(?:s|ning)?", "trip", "holidays?", "vacation", "schedule", "program(?:me)?",
 )
+_EACH_DAY = _words(
+    "يوم بيوم", "كل يوم(?: بيومه)?", "بالتفصيل", "مفصل(?:ه)?", "تفصيلي(?:ه)?", "(?:on )?(?:each|every) day", "day by day", "day to day", "per day", "daily", "detailed", "in (?:more |full )?detail",
+)
 _ASKS_FOR_IT = _words(
     "رتب(?:لي|لنا|يلي|ولي|ولنا)", "نظم(?:لي|لنا)", "خطط(?:لي|لنا)?", "عمل(?:لي|لنا|يلي|ولي)", "اعمل(?:لي|لنا|يلي|ولي)", "[بنا]?عمل", "اقترح(?:لي|ي|وا)?", "[اع]?عطيني", "ساعدني (?:ب|ع|اعمل|خطط)", "في", "شو", "هل",
     "بدي", "بدنا", "حابب(?:ه|ين)?", "حابين", "عندي", "عنا", "معي", "معنا", "[ابن]?شوف", "[ابن]?زور", "[ابن]?قضي", "[ابن]?مضي", "[ابن]?روح", "[ابن]?سافر", "بقدر", "فيني", "فينا", "لازم", "بدها", "بده",
     "[بت]?ي?كفي", "كافي(?:ه)?", "كيف", "وين (?:[ابن]?روح|[ابن]?زور|[ابن]?سافر)", "علي", "الي", "مع", "او", "لو سمحت(?:و|وا)?", "سياحي(?:ه)?", "زيار(?:ه|تي|تنا)", "سفر(?:ه|تي|تنا)?", "اجاز(?:ه|تي)", "عطل(?:ه|تي)", "حلو(?:ه)?", "منيح(?:ه)?",
     "كامل(?:ه)?", "قصير(?:ه)?", "طويل(?:ه)?", "سريع(?:ه)?", "مناسب(?:ه)?", "اول مره", "عيل(?:ه|تي|تنا)", "عائل(?:ه|تي|يه)", "ولاد(?:ي|نا)?", "اولاد(?:ي|نا)?", "اطفال", "صغار", "مده", "مدينه", "محافظه", "قلب",
-    "help (?:me|us) (?:to )?plan", "i", "we", "you", "me", "us", "my", "our", "a", "an", "the", "in", "to", "for", "of", "with", "and", "or", "at", "around", "do", "does", "can", "could", "should", "would", "will", "like", "want", "need", "have", "ve", "got",
+    "help (?:me|us) (?:to )?plan", "i", "we", "you", "me", "us", "my", "our", "a", "an", "the", "in", "on the", "to", "for", "of", "with", "and", "or", "at", "around", "do", "does", "can", "could", "should", "would", "will", "like", "want", "need", "have", "ve", "got",
     "is", "are", "it", "be", "there", "what", "which", "how", "short", "give", "make", "create", "build", "prepare", "organi[sz]e", "suggest", "recommend", "please", "good", "nice", "best", "perfect", "full", "whole", "quick", "first time",
     "see", "visit", "spend", "stay", "go", "going", "travel(?:l?ing|l?er)?", "explore", "enough", "days", "time", "only", "just", "kids?", "children", "family", "couple", "solo", "tourist", "tourism", "sightseeing", "city", "governorate", "any", "some", "about", "ideas?", "say",
 )
+_ASKS_TO_HEAR_OF_IT = _words("show", "tell", "describe", "explain", "details?", "[اح]*كي(?:لي|لنا)", "خبرني", "اشرح(?:لي|لنا)?", "[وف]?رجيني", "تفاصيل", "شو")
 _HOW_LONG = _words("كم (?:يوم|ليله)", "[اق]ديش (?:لازم|بدي|بدها|ضل|ابقي)", "how (?:long|many (?:days|nights|weeks))")
 # "how long is the trip to Aleppo?" asks for the road, and "how long can I stay?" for the visa
 _ON_THE_WAY = _words("go(?:ing)?", "travel(?:l?ing)?", "trip", "get", "can", "بقدر", "فيني", "سفر", "رحله", "[ابن]?روح", "[ابن]?سافر")
@@ -79,6 +83,8 @@ class TripQuestion(NamedTuple):
     kind: str
     days: Optional[int] = None
     months: Tuple[int, ...] = ()  # those of "in December" or "in winter"
+    day_by_day: bool = False
+    how_long: bool = False  # "how many days do I need?"
 
 
 def asks_about_a_trip(words: str, place_words: Collection[str], *, says_where: bool) -> Optional[TripQuestion]:
@@ -98,6 +104,8 @@ def asks_about_a_trip(words: str, place_words: Collection[str], *, says_where: b
     if _BEST_TIME.search(text) or says_where and asks_when:
         if says_no_more(_without(rest, _BEST_TIME, _WHEN, _TO_GO, _SAYS_NO_MORE_OF_TIME)):
             return TripQuestion(SEASON, months=months)
+    day_by_day = bool(_EACH_DAY.search(text))
+    text, rest = _EACH_DAY.sub(" ", text), _EACH_DAY.sub(" ", rest)
     how_long, a_plan = bool(_HOW_LONG.search(text)), bool(_A_PLAN.search(text))
     days = None if how_long else max((_days_in(found) or 0 for found in _DURATION.finditer(text)), default=0) or None  # "3 days and 2 nights"
     if not (a_plan or how_long or days) or _STAYS.search(text) and not how_long:
@@ -108,7 +116,17 @@ def asks_about_a_trip(words: str, place_words: Collection[str], *, says_where: b
         return None  # "how long do I have?", "I have one day only"
     if any(before in ("من", "from") and not places.isdisjoint(_forms(word)) for before, word in zip(text.split(), text.split()[1:])):
         return None  # "رحلة من الشام لحلب" asks for the road
-    return TripQuestion(PLAN, days=days, months=months) if says_no_more(_without(rest, _HOW_LONG, _DURATION, _A_PLAN, _ASKS_FOR_IT)) else None
+    return TripQuestion(PLAN, days=days, months=months, day_by_day=day_by_day, how_long=how_long) if says_no_more(_without(rest, _HOW_LONG, _DURATION, _A_PLAN, _ASKS_FOR_IT)) else None
+
+
+def without_plan_words(words: str) -> str:
+    """ "classic damascus spine" of "the classic damascus spine plan, day by day"."""
+    return _without(words.replace("ة", "ه"), _EACH_DAY, _DURATION, _A_PLAN)
+
+
+def only_asks_for_a_plan(word: str) -> bool:
+    """ "please", or "show" of "show me the express inland spine"."""
+    return not _without(word, _ASKS_FOR_IT, _ASKS_TO_HEAR_OF_IT).split()
 
 
 def _only_says_how_long(text: str) -> bool:

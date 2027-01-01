@@ -45,6 +45,16 @@ _DANGERS_OF_THE_GROUND = (
 )
 
 
+def add_dangers_around(conn: sqlite3.Connection, records: Iterable["RetrievedCandidate"]) -> None:
+    """What the walks and sites at each place say, when its own record does not: the border at Kassab, the fire ban at Slenfeh."""
+    sights = {s for kind in KINDS.values() for s in sights_of(conn, kind, list(GOVERNORATE_NAMES))}
+    around, known = DangersAround(conn, sights), {(s.table, s.slug): s.danger for s in sights if s.danger}
+    for record in records:
+        if record.lat is not None and record.lon is not None:
+            around.add_to(record, record.lat, record.lon)
+        record.safety_advisory = known.get((record.source_table, record.slug)) or record.safety_advisory
+
+
 def asks_what_is_around(conn: sqlite3.Connection, question: str, governorates: Sequence[str]) -> bool:
     """True when a message asks for what is near one city and says nothing else. "Nearby in Homs" is about the city itself, and Palmyra is a town of its own."""
     words = split_words(question)
