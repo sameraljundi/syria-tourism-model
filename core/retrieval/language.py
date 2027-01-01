@@ -48,6 +48,14 @@ def _index_words(db_path: str) -> FrozenSet[str]:
 
 
 @lru_cache(maxsize=4)
+def _names_of_towns(db_path: str) -> FrozenSet[str]:
+    """The words of their English names. "Hadar", a village in Quneitra, is no mistake for "Hader", a quarter of Hama."""
+    with closing(sqlite3.connect(db_path)) as conn:
+        names = conn.execute("SELECT canonical_en FROM syrian_lexicon WHERE target_table = 'places' AND category IN ('neighborhood_nickname', 'stt_orthographic');")
+        return frozenset(word for (name,) in names for word in plain_words(name or ""))
+
+
+@lru_cache(maxsize=4)
 def words_in_records(db_path: str) -> FrozenSet[str]:
     return _index_words(db_path) | _dictionary(db_path)[1]
 
@@ -85,7 +93,7 @@ def read_message(message: str, *, db_path: Path | str, **hints: Any) -> Tuple[No
     if turn.latin_text or not Path(db_path).exists():
         return turn, frame
     as_typed, dictionary = turn.clean_text, _dictionary(str(db_path))[1]
-    index = _index_words(str(db_path)) | _long_names(plain_words(as_typed), _dictionary(str(db_path))[0])
+    index = _index_words(str(db_path)) | _names_of_towns(str(db_path)) | _long_names(plain_words(as_typed), _dictionary(str(db_path))[0])
     best = turn, frame
     if corrected := correct_spelling(as_typed, index | dictionary):
         best = analyze_message(corrected, **hints)

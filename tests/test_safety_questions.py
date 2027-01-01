@@ -41,7 +41,7 @@ ABOUT_SYRIA = [
     "Is it safe to travel to Syria?", "is the war over in syria?", "any travel warnings for Syria?",
 ]
 # No governorate is said, or none that the guide knows
-SOMEWHERE = ["وين أأمن منطقة؟", "المنطقة آمنة بالليل؟", "جرمانا آمنة؟", "Is the area safe at night?", "What is the safest city?"]
+SOMEWHERE = ["وين أأمن منطقة؟", "المنطقة آمنة بالليل؟", "البلد آمنة؟", "Is the area safe at night?", "What is the safest city?"]
 PLACES = {"هل تدمر آمنة؟": "homs", "قلعة الحصن آمنة؟": "homs", "هل زيارة معلولا آمنة؟": "rif_dimashq", "في داعش بتدمر؟": "homs", "Is Palmyra safe to visit?": "homs"}
 SOMETHING_ELSE = [
     "السباحة آمنة هون؟", "المي آمنة للشرب؟", "Is the tap water safe?", "Is street food safe in Aleppo?", "في أمان الله", "بأمان الله", "حزام الأمان",

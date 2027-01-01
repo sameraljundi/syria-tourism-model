@@ -69,7 +69,7 @@ def place_asked_about(conn: sqlite3.Connection, text: str, subject_tokens: Colle
             others = {g for w in rest if w not in of_it for form in unjoined_forms(w) if (g := _GOVERNORATE_OF_WORD.get(form))}
             if not names <= set(of_it) or not others <= {e.governorate_id for e in known}:
                 return None  # "where is my son in Manbij?", "As-Suwayda and Jaramana"
-            if all(not _COMMON_NOUNS.isdisjoint(_bare_forms(w)) and _TOWNS_LIKE_A_THING.isdisjoint(_bare_forms(w)) for w in of_it):
+            if names_a_kind_of_place(of_it):
                 return None  # "what is in the citadel?" can mean each of them
             return AskedPlace(tuple(of_it), tuple(e for e in known if e.matched_words == entry.matched_words))
     is_a_deir = rest[:1] == ["deir"] and len(rest) > 1 and not _ZOR_RE.fullmatch(rest[1])
@@ -112,6 +112,11 @@ def recorded_in(conn: sqlite3.Connection, place: AskedPlace, governorates: Colle
     return list(dict.fromkeys(governorate for governorate, text in rows if _has_in_a_row(split_words(text), place.written)))
 
 
+def names_a_kind_of_place(words: Collection[str]) -> bool:
+    """True for "الجامعة" and "the castle", although quarters are called so. Al-Bab and Al-Tall are towns."""
+    return all(not _COMMON_NOUNS.isdisjoint(_bare_forms(w)) and _TOWNS_LIKE_A_THING.isdisjoint(_bare_forms(w)) for w in words)
+
+
 def _says_no_name(word: str) -> bool:
     """True for "nice", "today" and "Aleppo", which are no part of the name of another place."""
     return word.isascii() and is_plain_english(word) or not words_left(word)
@@ -129,10 +134,10 @@ def _is_spelled(name: str, word: str, *, loosely: bool, at_least: int = 3) -> bo
     """ "Mayadin" and "Mayadeen" are one name, "الحلبي" has "حلب" in it, and "تل" is no part of "تلفريك". "Qatna" is not "Qatana" near Damascus."""
     if name == word or len(word) >= 4 and name.startswith(word):
         return True
-    return loosely and name.isascii() and word.isascii() and len(_consonants(word)) >= at_least and _consonants(name) == _consonants(word)
+    return loosely and name.isascii() and word.isascii() and len(consonants(word)) >= at_least and consonants(name) == consonants(word)
 
 
-def _consonants(word: str) -> str:
+def consonants(word: str) -> str:
     return re.sub(r"[aeiouy]|h$", "", re.sub(r"(\w)\1", r"\1", word))
 
 

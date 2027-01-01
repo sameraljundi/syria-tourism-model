@@ -331,8 +331,9 @@ def compile_evidence_pack(
     if regions := frame.hard_constraints.get("regions"):
         asked = list(dict.fromkeys([*asked, *governorates_of(regions)]))
     advisories: List[AreaAdvisory] = []
-    if frame.entity_resolution_type != "ACTION_OR_SAFETY" and decision.verdict != "CLARIFICATION_NEEDED":
-        advisories = advisories_for([*asked, *frame.hard_constraints.get("areas", ()), *(g for c in shown for g in (c.governorate_id, *c.passes_through))])
+    if frame.entity_resolution_type != "ACTION_OR_SAFETY":
+        of_the_answer = [*asked, *(g for c in shown for g in (c.governorate_id, *c.passes_through))] if decision.verdict != "CLARIFICATION_NEEDED" else []
+        advisories = advisories_for([*of_the_answer, *frame.hard_constraints.get("areas", ())])
 
     if frame.primary_intent == "visiting_rules" and "photos" in frame.hard_constraints["visit_topics"]:
         places = frame.hard_constraints["places_to_visit"]
@@ -392,7 +393,12 @@ def compile_evidence_pack(
         and not tells_history
         and (_says_more_than_a_name(turn, frame, decision.accepted_candidates) or not _only_names_a_place(asked_words, frame, decision.accepted_candidates))
     ):
-        advisories.append(EMERGENCY_NUMBERS)
+        if frame.hard_constraints.get("warned_by_a_name") and not shown:
+            advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "تهت بأم باطنة": somebody who is lost there reads them before the warning
+        else:
+            advisories.append(EMERGENCY_NUMBERS)
+    if frame.primary_intent == "medical_wellness" and frame.hard_constraints.get("warned_by_a_name") and EMERGENCY_NUMBERS_FIRST not in advisories:
+        advisories.insert(0, EMERGENCY_NUMBERS_FIRST)  # "وين أقرب مشفى بحضر؟"
 
     first_plan = frame.hard_constraints.get("trip", {}).get("days_of")
     days_of_plan = retrieve_days_of_plan(first_plan, frame, db_path=db_path) if first_plan else []
@@ -926,6 +932,8 @@ def _render_safety(pack: EvidencePack, is_en: bool) -> str:
     places = [r for r in pack.verified_records if r not in facts]
     asked = places or [r for r in facts if r.extra["topic"] == "area_situation"]
     names = [(r.name_en or r.name_ar) if is_en else r.name_ar for r in asked]
+    if not places and (town := pack.query_frame.hard_constraints.get("town_that_may_be_unsafe")):
+        names = [town[1] if is_en else town[0]]
     if not names and pack.query_frame.hard_constraints["whole_country"]:
         names = ["Syria" if is_en else "سوريا"]
     where = f" {'in' if is_en else 'في'} {(' or ' if is_en else ' أو ').join(names)}" if names else ""
@@ -936,7 +944,7 @@ def _render_safety(pack: EvidencePack, is_en: bool) -> str:
     lines = [opening[is_en].format(where=where)]
     lines += [f"• {(r.name_en or r.name_ar) if is_en else r.name_ar}: {note}" for r in places if (note := _before_you_go(r, is_en=is_en))]
     lines += [f"• **{r.name_en if is_en else r.name_ar}:** {r.summary_en if is_en else r.summary_ar}" for r in facts]
-    lines.append(_last_checked(facts, is_en))
+    lines += [_last_checked(facts, is_en)] if facts else []
     if may_go and not places and len(asked) == 1:
         # The sights stay one question away, so that they do not read as a yes
         lines.append(f"To see what there is to visit, ask me: “What can I see in {names[0]}?”" if is_en else f"لتعرف ما يُزار هناك، اسألني: «شو في ب{names[0]}؟»")
