@@ -105,7 +105,7 @@ TOKEN_GOVERNORATE_ALIASES: Dict[str, str] = {
     "صلخد": "as_suwayda", "salkhad": "as_suwayda",
     # Quneitra
     "القنيطرة": "quneitra", "قنيطرة": "quneitra", "quneitra": "quneitra",
-    "الجولان": "quneitra", "جولان": "quneitra",
+    "الجولان": "quneitra", "جولان": "quneitra", "golan": "quneitra",
     # Deir ez-Zor
     "دير الزور": "deir_ez_zor", "ماري": "deir_ez_zor", "البوكمال": "deir_ez_zor",
     "deir": "deir_ez_zor",

@@ -37,6 +37,7 @@ _JOINED = ("لل", "ل", "عال", "ع", "بال", "ب")  # "لحلب", "عطر�
 TRAVEL_RE = re.compile(
     r"(?<!\w)(?:ال|لل|عال|بال|ل|ب|ع)?(?:مسافه|طريق|طرقات|درب|سفر|بولمان|بولمانات|باص|باصات|حافله|حافلات|سرفيس|سرافيس|ميكرو|ميكروباص|ميكروباصات|تكسي|تاكسي|"
     r"سياره|قطار|مواصلات|كراج|كراجات|كيلو|كيلومتر)(?!\w)"
+    r"|(?<!\w)مده (?:ال)?(?:رحله|طريق|سفر\w*)(?!\w)|(?<!\w)how long (?:is|does|will|would)(?!\w).*(?<!\w)(?:trip|journey|ride|way|take)(?!\w)"
     r"|(?<!\w)(?:[ابينتم]{1,3})?(?:روح|سافر|وصل|وصول|انتقل|تنقل)(?:و|وا|ه)?(?!\w)"
     r"|(?<!\w)(?:بعيد|بعيده|بعد(?= (?:\S+ ){1,2}عن )|بتبعد|تبعد|يبعد|ساعه|ساعات|بياخد|بتاخد|تستغرق|"
     r"distance|far|road|route|drive|driving|get|go|going|travel|travelling|traveling|bus|buses|microbus|minibus|servis|coach|pullman|train|taxi|car|roads|"
@@ -44,7 +45,7 @@ TRAVEL_RE = re.compile(
 )
 # With only one end named, the question must be about the way itself: "بدي روح على حلب" is about Aleppo
 ASKS_THE_WAY_RE = re.compile(
-    r"(?<!\w)(?:كيف|شلون|قديش|اديش|شقد|كم|طريق|الطريق|مسافه|المسافه|باص|باصات|بولمان|بولمانات|how|far|distance|road|route|bus|buses)(?!\w)"
+    r"(?<!\w)(?:كيف|شلون|قديش|اديش|شقد|كم|مده|طريق|الطريق|مسافه|المسافه|باص|باصات|بولمان|بولمانات|how|far|distance|road|route|bus|buses)(?!\w)"
 )
 # These do too when the message says nothing else: "سرفيس عحمص", but not "السرفيس عحمص عمل حادث"
 _A_RIDE_RE = re.compile(
@@ -64,6 +65,7 @@ _SAYS_NO_MORE = """باص باصات بولمان بولمانات سرفيس س
     book fare cost cheap cheapest fastest quickest fast quick direct daily public by via station garage much many time best"""
 
 
+_HOW_LONG_THERE_RE = re.compile(r"(?<!\w)مده (?:ال)?(?:رحله|طريق|سفر\w*)(?! (?:ال)?طيار)(?!\w)")  # "مدة رحلة اللاذقية"
 # Words about a road that the answer has a note for, or that change nothing
 _STATE_OF_THE_ROAD = """امن امنة امان خطر خطير خطيرة حواجز حاجز زحمة تلج ثلج ليل بالليل safe safety danger dangerous risky checkpoint checkpoints traffic snow snowy night paved good bad
     الصبح صباحا المسا مساء الضهر العصر الليلة بعدين باكر morning evening afternoon noon tonight early late without بدون بلا schedule timetable times جدول مواعيد رحلات رحلة طيارة طيران flight flights plane fly airport مطار""".split()
@@ -177,6 +179,10 @@ def find_road_question(conn: sqlite3.Connection, text: str) -> Optional[RoadQues
         return None
     mentions = _mentions(words, network)
     start, end = _ends(mentions)
+    if len(mentions) == 1 and START_WORDS.isdisjoint(words) and re.search(r"(?<!\w)مده(?!\w)", joined) and (says_more_than_the_way(text, [mentions[0].place], ("مدة",)) or not _HOW_LONG_THERE_RE.search(joined)):
+        return None  # "قديش مدة الرحلة المناسبة لحلب؟" asks how long to stay, and a flight takes another time
+    if not (start or end) and len(mentions) == 1 and _HOW_LONG_THERE_RE.search(joined):
+        end = mentions[0].place
     if start and end:
         says_both = {m.role for m in mentions} >= {"start", "end"} and "between" not in joined and "بين" not in words
         return RoadQuestion(start, end) if travels or says_both else None
@@ -215,6 +221,12 @@ def _region_at_the_other_end(text: str, words: List[str], network: _Network, men
     is_start = at > 0 and (words[at - 1] in START_WORDS or words[at - 1] in _ARTICLES and words[at - 2 : at - 1] and words[at - 2] in START_WORDS)
     place = mentions[0].place if mentions else None
     return RoadQuestion(None, place, region=cities) if is_start else RoadQuestion(place, None, region=cities)
+
+
+def governorates_of_the_towns(conn: sqlite3.Connection, text: str) -> List[str]:
+    """As-Suwayda for "شو البس عالسويدا"."""
+    network = _load(conn)
+    return [m.place.governorate_id for m in _mentions(split_words(text), network)] if network.places else []
 
 
 def says_more_than_the_way(text: str, places: Iterable[Place] = (), also_known: Iterable[str] = ()) -> bool:

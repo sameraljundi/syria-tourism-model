@@ -11,8 +11,8 @@ from __future__ import annotations
 import re
 from typing import Collection, FrozenSet, List, Literal, get_args
 
-FactTopic = Literal["swimwear", "clothes", "photos", "ramadan", "papers", "entry", "lost_papers"]  # a fact for the whole country answers these
-VisitTopic = Literal["swimwear", "clothes", "shoes", "photos", "behaviour", "ramadan", "papers", "entry", "lost_papers"]
+FactTopic = Literal["swimwear", "clothes", "paying_and_exchange", "photos", "ramadan", "papers", "entry", "lost_papers"]  # a fact for the whole country answers these
+VisitTopic = Literal["swimwear", "clothes", "shoes", "photos", "behaviour", "ramadan", "papers", "entry", "lost_papers", "packing", "who_may_enter"]
 PlaceToVisit = Literal["mosque", "church", "synagogue", "shrine", "hammam", "bridge", "checkpoint", "official"]  # the last three only for photos of them
 PHOTO_FORBIDDEN = frozenset({"bridge", "checkpoint"})
 
@@ -73,8 +73,10 @@ _VISA_ITSELF = re.compile(
     r"|(?:for|get|getting|extend|renew) (?:a |the |my |an )?(?:\w+ )?visas?(?! cards?)|visas? (?:fees?|costs?|prices?|applications?|extensions?|requirements?|on arrival|expired))(?!\S)"
 )
 _BANK_CARD = _words("كارد", "كا?رت", "كروت", "بطا[قا](?:ه|ات|تي)", "ماستر\\S*", rf"{_ME}دفع(?:و|وا)?", "(?:[بت]?[يت])?(?:قبل|مشي|شتغل)(?:و|وا)?", "cards?", "master\\w*", "atms?", "pay(?:ing|ment)?", "accept(?:ed|s)?")
-_ENTER = _words(rf"{_ME}(?:[اي]?دخل|فوت)(?:و|وا)?", "دخول", "(?:get|let|allowed|come) in(?:to)?", "enter(?:ing)?", "entry", "admitted")
-_ENTER_SYRIA = re.compile(rf"{_ENTER.pattern}\s(?:(?:على|علي|الى|الي|ع|to|into|for|in|requirements? for|rules for) )?(?:{_BEFORE}(?:سوري[اه]|بلد)|syria(?! s )|the country(?= (?:with|without|if|on)(?!\S)|$))(?!\S)")
+_ENTER = _words(rf"{_ME}(?:[اي]?دخل|فوت)(?:و|وا)?", "دخول", "(?:get|let|come) in(?:to)?", "allowed into", "enter(?:ing)?", "entry", "admitted")
+# "who is allowed in Syria?", but not "is alcohol allowed in Syria?"
+_LET_IN = _words(r"(?:i|we|am|are we|is he|who|not|people|tourists?|foreigners?|visitors?|citizens?|nationals?|(?:wo)?m[ae]n|\w+(?:ans?|ese|ish|is)) (?:(?:is|are|am) )?allowed in")
+_ENTER_SYRIA = re.compile(rf"(?:{_ENTER.pattern}|{_LET_IN.pattern})\s(?:(?:على|علي|الى|الي|ع|to|into|for|in|requirements? for|rules for) )?(?:{_BEFORE}(?:سوري[اه]|بلد)|syria(?! s )|the country(?= (?:with|without|if|on)(?!\S)|$))(?!\S)")
 _FROM_WHERE = _words("من", "عن طريق", "from", "by", "via", "through")
 _NEEDED = _words("شروط", "متطلبات", "مطلوب(?:ه)?", "وصول", "requirements?", "regulations", "rules", "nationalit(?:y|ies)", "arrival", "جنسي(?:ه|ات|تي)")
 _CAN_THEY = _words("can", "may", "do", "هل")
@@ -94,6 +96,27 @@ _BEHAVIOUR = _words(
 _ALLOWED_WORDS = (
     "لازم", "ضروري", "واجب", "مسموح", "مسموحه", "ممنوع", "يسمح", "بيسمحوا?", "يجوز", "بيجوز", "عادي", "ممكن", "فين[ايك]", "فيي", "بقدر", "منقدر", "بصير", "بيصير", "عيب", "مناسب", "مطلوب",
     "should", "must", "can (?:i|we|you|women|men|tourists|foreigners|visitors)", "could", "may (?:i|we)", "allowed", "permitted", "forbidden", "ok(?:ay)?", "fine", "need(?:ed)?", "have to", "required", "mandatory", "appropriate",
+)
+_PACK = _words(
+    "pack(?:ing)?(?: list)?(?! (?:the|this|his|her) (?!trip|journey))", "(?:put|be|have|go(?:es)?) in (?:my |the |our )?(?:suitcase|luggage|backpack|bags?)", "bring (?:with (?:me|us|you)|to syria|(?:for|on) (?:the |my |our |a )?trip)", "take (?:with (?:me|us|you)|to syria|on (?:the |my |our |a )trip)",
+    rf"{_ME}(?:اخد|اخذ|جيب|حط|حمل) (?:معي|معنا|بال?شنط\S*)", "(?:شنط|حقيب)(?:ه|ات) (?:ال)?سفر", "ضب (?:ال)?شنط\\S*",
+)
+_A_BATH = _words("حمام(?:ات)?")
+_SOMEBODY_DID = _words("they", "he", "she", "someone", "somebody", "حدا", "صار", "صاير", "صارت")  # "what did they put in my bag?"
+_GIFTS = _words("هدايا", "هديه", "تذكار(?:ات)?", "gifts?", "souvenirs?", "presents?")
+_NOT_MUSLIM = _words("(?:غير|مو|مش|ماني|لست|مالي) (?:ال)?مسلم(?:ين|ه|ات)?", "مسيحي(?:ه|ين|ات)?", "non ?muslims?", "not (?:a )?muslims?", "christians?")
+_VISITORS = _words("سياح", "اجانب", "اجنبي(?:ه|ات)?", "tourists?", "foreigners?", "visitors?")
+_GO_IN = _words(rf"{_ME}(?:[اي]?دخل|فوت|زور)(?:و|وا)?", "دخول", "زياره", "مفتوح(?:ه)?", "(?:go|get|let|allowed|come) in(?:to|side)?", "enter(?:ing)?", "entry", "visit(?:ing)?", "admitted", "open(?:ing)?(?: (?:hours|times?))?", "allowed")
+_GO_INSIDE = _words(rf"{_ME}(?:[اي]?دخل|فوت)(?:و|وا)?", "دخول", "(?:go|get|let|allowed|come) in(?:to|side)?", "enter(?:ing)?", "entry", "admitted")
+_OPENING_HOURS = _words("open(?:ing)?(?: (?:hours|times?))?", "مفتوح(?:ه)?", "دوام")
+_A_CHRISTIAN_CHURCH = _words("christian (?:church(?:es)?|monaster(?:y|ies)|sites?|places?|quarters?)", "(?:كنيسه|كنايس|كنائس|دير|اديره) (?:ال)?مسيحيه")
+_WANTS_A_LIST = re.compile(r"(?:mosques|churches|monasteries|(?:ال)?(?:جوامع|مساجد|كنايس|كنائس|اديره))(?!\S)")
+_SEASONS = _words("شتا", "شتاء", "شتي", "شتويه", "صيف", "صيفيه", "ربيع", "خريف", "مطر", "طقس", "شوب", "حر", "winter", "summer", "spring", "autumn", "rain(?:y)?", "weather", "hot")
+_COLD = _words("برد", "تلج", "ثلج", "cold", "snow")  # somebody can be out in it, so these words are not among `_ALL_OF_THESE`
+_FEELS_COLD_OR_HAS_NOTHING = _words("بردان(?:ه|ين)?", "(?:i|we|he|she) (?:am |are |is |m |re |feel )(?:so |very |really )?(?:cold|hot|freezing)", "بدون", "بلا", "without", "(?:ما|مافي) (?:معي|معنا|عندي|عنا|في)", "have no")
+# "what should I wear in winter?" asks, "we are cold without clothes" does not
+_WHAT_TO_WEAR = re.compile(
+    r"(?<!\S)(?:(?:what|how) (?:to|should|do|can|will)|what clothes)(?!\S).*(?<!\S)(?:wear|dress|clothes)(?!\S)|(?<!\S)(?:شو|كيف|ايش|شلون) .*(?<!\S)\S{0,3}(?:لبس|تياب|ثياب|اواعي|ملابس)(?!\S)|(?<!\S)what clothes(?!\S)"
 )
 _WHAT_IS_RIGHT = _words(
     *_ALLOWED_WORDS, "شو", "كيف", "شلون", "ايش", "هل", "ماذا", "بدون", "بحاجه",
@@ -135,12 +158,13 @@ _OTHER_PLACES = _words(
 
 # No record answers these yet. The guide says so, and whom to ask
 ABOUT_TRAVEL_PAPERS: FrozenSet[VisitTopic] = frozenset({"entry", "lost_papers"})
-HOLDS_EVERYWHERE = frozenset({"swimwear", "clothes", "ramadan", "papers"}) | ABOUT_TRAVEL_PAPERS  # in a restaurant and a hotel too
+HOLDS_EVERYWHERE = frozenset({"swimwear", "clothes", "ramadan", "papers", "packing"}) | ABOUT_TRAVEL_PAPERS  # in a restaurant and a hotel too
 
 
 _OTHER_SIGHTS = _words("متحف", "متاحف", "قلعه", "قلاع", "قصر", "museums?", "castles?", "citadels?", "palaces?")
 _EVENTS = _words("فعالي(?:ه|ات)", "حفل(?:ه|ات)", "مهرجان(?:ات)?", "سهر(?:ه|ات)", "events?", "concerts?", "festivals?", "activities", "اسم(?:ي|ه|ك)", "name")
 _ALL_OF_THESE = (
+    _PACK, _SEASONS, _NOT_MUSLIM, _VISITORS, _GO_IN, _words("put", "suitcase", "luggage", "backpack", "bags?", "list", rf"{_ME}حط", r"شنط\S*"),
     _CLOTHES, _SHOES, _PHOTOS, _BEHAVIOUR, _SWIMWEAR, _RAMADAN, _PAPERS, _CARRY, _CHECKPOINTS, _BRIDGES, _OFFICIAL, _BY_THE_WATER, _OTHER_PLACES, *_PLACES.values(),
     _VISA, _ENTER, _NEEDED, _VALID, _LOST, _WHAT_IS_RIGHT, _WHEN, _OPEN, _EAT, _TRAVEL, _words(
         "ناس", "نسوان", "نساء", "مراه", "بنت", "رجال", "سياح", "اجانب", "شارع", "سوق", "عام(?:ه)?", "مبن[اي]", "مباني", "نهار", "بحر", "قصير(?:ه)?", "اعرف", "جيت", "بسوريا", "سوريا",
@@ -168,6 +192,8 @@ def visit_topics(words: str) -> List[VisitTopic]:
 
 def fact_topics(topics: Collection[VisitTopic], *, has_own_rules: bool) -> List[FactTopic]:
     """The facts for the whole country that answer. A mosque or a church has its own rules on clothes and photos."""
+    if "packing" in topics:
+        topics = {*topics, "clothes", "paying_and_exchange", "papers"}
     return [t for t in get_args(FactTopic) if t in topics and not (has_own_rules and t in ("clothes", "photos"))]
 
 
@@ -209,6 +235,8 @@ def _topics(words: str) -> List[VisitTopic]:
         found = {"clothes": _CLOTHES, "shoes": _SHOES, "photos": _PHOTOS, "behaviour": _BEHAVIOUR}
         # "can I take photos of people in the souq?" is about neither shopping nor pictures of the souq
         without = {"photos": _PICTURES_OF_OR_MARKET.sub(" ", text) if _ALLOWED.search(text) else text}
+        if _WHAT_TO_WEAR.search(text) and not _FEELS_COLD_OR_HAS_NOTHING.search(text):
+            without["clothes"] = _COLD.sub(" ", _SEASONS.sub(" ", text))
         topics = [t for t, pattern in found.items() if pattern.search(text) and not _ANOTHER_QUESTION.search(without.get(t, text))]  # type: ignore[misc]
     if not _BUYS_OR_LOST.search(text) and (_SWIMWEAR.search(text) and asks or "clothes" in topics and _BY_THE_WATER.search(text)):
         topics = ["swimwear", *(t for t in topics if t != "clothes")]
@@ -216,7 +244,35 @@ def _topics(words: str) -> List[VisitTopic]:
         topics.append("ramadan")
     if _is_about_papers(text):
         topics.append("papers")
+    if _is_about_packing(text):
+        topics = ["packing"]
+    if _asks_who_may_enter(text):
+        topics.append("who_may_enter")
     return topics
+
+
+def _asks_who_may_enter(text: str) -> bool:
+    """ "can non-Muslims enter the mosque?", but not "Christian churches open in Aleppo", which wants the churches."""
+    if not (_PLACES["mosque"].search(text) or _PLACES["church"].search(text)) or _WANTS_A_LIST.match(text):
+        return False
+    who = _A_CHRISTIAN_CHURCH.sub(" ", text)
+    if _NOT_MUSLIM.search(who):
+        return bool(_GO_IN.search(text) and (_ALLOWED.search(text) or _CAN_THEY.search(text) or _OPENING_HOURS.search(text) or _MAY_I_RE.search(text)))
+    if not (_VISITORS.search(text) and _ALLOWED.search(text)):
+        return False
+    # "can tourists visit the churches of Maaloula?" is about those churches, and a record can say that they are open
+    return bool(_GO_INSIDE.search(text)) or bool(_GO_IN.search(text)) and not leaves_words_unread(text.split())
+
+
+def _is_about_packing(text: str) -> bool:
+    """ "what should I pack for Syria?", "packing list", "شو آخد معي على سوريا؟"."""
+    if not _PACK.search(text) or _SOMEBODY_DID.search(text) or _BUYS_OR_LOST.search(text) or _LOST.search(text) or _GIFTS.search(text) or _OTHER_PLACES.search(text) or _A_BATH.search(text) or any(p.search(text) for p in _PLACES.values()):
+        return False
+    return bool(_WHAT_IS_RIGHT.search(text)) or not _PACK.sub(" ", re.sub(r"(?<!\S)(?:for|my|a|the|trip|ل|لل|رحله|قائمه|\S{0,2}(?:سوري[اه]|syria))(?!\S)", " ", text)).strip()
+
+
+def mentions_the_weather(words: str) -> bool:
+    return bool(_SEASONS.search(_text(words)) or _COLD.search(_text(words)))
 
 
 def _is_about_ramadan(text: str) -> bool:

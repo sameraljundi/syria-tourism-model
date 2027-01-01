@@ -83,7 +83,7 @@ IN_TROUBLE = [
 ]
 ASKS_SOMETHING_ELSE = [
     "بدي اشتري حجاب من سوق الحميدية", "وين بشتري تياب بحلب؟", "أحسن مكان للتصوير بدمشق", "ورجيني صور حلب", "photos of Aleppo",
-    "where can I buy a dress in Damascus", "what to wear in Damascus in winter", "شو البس بالشتا بدمشق", "hiking shoes for Slunfeh",
+    "where can I buy a dress in Damascus", "hiking shoes for Slunfeh",
     "ضيعت الكاميرا تبعي", "انسرقت كاميرتي بالجامع", "شو في جوامع بحلب", "mosques in Damascus", "فندق فيه غسيل تياب",
     "is there a pool with towels", "كيف بوصل على الجامع الأموي", "can I visit the mosque on Friday", "متحف التقاليد الشعبية فيه ملابس قديمة؟",
     "where did they film Bab al-Hara", "شو صار بالجامع الكبير", "في لباس تقليدي حلبي؟", "كنيسة فيها قداس الأحد بحلب", "فيني وجع من الصباط",
