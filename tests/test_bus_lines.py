@@ -116,6 +116,7 @@ def test_no_line_is_listed_twice_under_two_cities(lines: List[sqlite3.Row]) -> N
     ("how do I get from Damascus airport to the city center", ["airport"]),
     ("كيف بوصل من مطار دمشق لمركز المدينة؟", ["مطار"]),
     ("bus from Douma to Damascus", ["Douma"]),
+    ("which buses leave from Harasta bus garage?", ["Harasta"]),
     ("سرفيس من جرمانا للشام", ["جرمانا"]),
     ("bus to Bab al-Hadid in Aleppo", ["Bab al-Hadid"]),
     ("bus to New Aleppo", ["New Aleppo"]),
@@ -226,6 +227,13 @@ def test_no_answer_shows_a_line_that_says_no_place(service: SyriaChatService) ->
     for city in CITIES:
         for question in (f"سرفيس {GOVERNORATE_NAMES[city][0]}", f"microbus in {GOVERNORATE_NAMES[city][1]}", f"taxi in {GOVERNORATE_NAMES[city][1]}"):
             assert not unclear.search(str(_ask(service, question)["reply"])), question
+
+
+@pytest.mark.parametrize("name", ["Jableh New Bus Garage", "Palmyra (Tadmur) Bus Garage", "Raqqa Pullman Bus Garage", "Harasta bus garage", "Safita Regional Bus Garage", "Daraa Panorama Main Bus Garage"])
+def test_a_bus_garage_is_a_place_and_no_bus(service: SyriaChatService, name: str) -> None:
+    result = service.reply(name, dialect="en")
+    assert result["sources"][0]["slug"].startswith("term_")
+    assert "Lines on record" not in result["reply"] and "I know no line" not in result["reply"]
 
 
 @pytest.mark.parametrize("name, governorate", [("Hasakah", "Al-Hasakah"), ("Hasaka", "Al-Hasakah"), ("Lattakia", "Latakia"), ("Tartous", "Tartus")])

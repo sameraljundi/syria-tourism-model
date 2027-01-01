@@ -76,6 +76,7 @@ _A_BUS = re.compile(
     r"(?<!\S)(?:[وبل]?(?:ال)?|عال)(?:باص(?:ات)?|سرفيس(?:ات)?|سرافيس|م[ي]?كرو(?:باص(?:ات)?)?|نقل داخلي|مواصلات(?: عامه)?)(?!\S)"
     r"|\b(?:bus(?:es)?|mini ?bus(?:es)?|micro ?bus(?:es)?|servi[sc]e? taxis?|servis|(?:public|local) transport(?:ation)?|get(?:ting)? around)\b"
 )
+_BUS_OF_A_STATION = re.compile(r"\b(?:mini ?|micro ?)?bus (?=(?:garage|station|terminal)\b)")  # "Raqqa bus garage" is a place
 _ALL_OF_THEM = re.compile(r"(?<!\S)(?:\S*(?:خطوط|باصات|سرافيس|مواصلات)|lines|routes|buses|transport(?:ation)?)(?!\S)")
 _THE_FARE = re.compile(r"(?<!\S)(?:[وبل]?(?:ال)?(?:اجر[هة]|اجرته|سعر|تعرف[هة])|بكم|ب?قديش(?! (?:بياخد|بدو|بعيد|وقت|مد[هة]))|fares?|costs?|prices?|how much)(?!\S)")
 _WHAT_TIME = re.compile(r"(?<!\S)(?:ال)?ساعه (?:كم|قديش)(?!\S)|(?<!\S)(?:كم|قديش|اي) (?:ال)?ساعه(?!\S)")  # no Clock Square
@@ -127,7 +128,7 @@ def find_lines(conn: sqlite3.Connection, question: str, governorates: Sequence[s
 
     `governorates` are those of the places in the question, `context` is where the conversation was before.
     """
-    text = _WHAT_TIME.sub(" ", " ".join(split_words(question)))
+    text = _text(question)
     said = text.split()
     a_bus = _A_BUS.search(text)
     if not a_bus and not _THE_WAY.search(text) or _A_HOSPITAL.search(text):  # a hospital comes with the number of the ambulance
@@ -165,6 +166,10 @@ def find_lines(conn: sqlite3.Connection, question: str, governorates: Sequence[s
     return LinesFound(lines, [_shortest_name(same, some) for same, some in zip(stops, by_stop)], bool(direct) and not elsewhere, elsewhere)
 
 
+def _text(question: str) -> str:
+    return _WHAT_TIME.sub(" ", _BUS_OF_A_STATION.sub("", " ".join(split_words(question))))
+
+
 def _buses(conn: sqlite3.Connection) -> List[Line]:
     return [line for line in lines_on_record(conn) if line.mode != "ride_hail_zone" and not is_reference_only(line.governorate_id)]
 
@@ -180,7 +185,7 @@ def _read(text: str, said: Sequence[str], buses: Sequence[Line]) -> Tuple[List[s
 
 def says_something_else(conn: sqlite3.Connection, question: str) -> bool:
     """True when a message about a bus or taxi says more than where it goes: "ضعت شو السرفيس اللي بيروح عالمزة"."""
-    text = _WHAT_TIME.sub(" ", " ".join(split_words(question)))
+    text = _text(question)
     return not _NOUNS.union(_OTHER_RIDES).issuperset(map(_noun, _read(text, text.split(), _buses(conn))[3]))
 
 
