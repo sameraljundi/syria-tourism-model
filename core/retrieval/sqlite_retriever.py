@@ -15,7 +15,7 @@ from datetime import date
 from functools import partial
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Collection, Dict, Iterable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 from pydantic import BaseModel, Field
 
@@ -43,9 +43,11 @@ from core.retrieval.kinds_of_sights import (
 )
 from core.retrieval.left_out import LeftOut, governorates_named_in, is_one_word, kind_or_governorate, place
 from core.retrieval.lexicon import (
+    BRACKETS_RE,
     GENERIC_WORDS,
     IMPORTED_TRUST_TIERS,
     VERIFIED_TRUST_TIER,
+    governorates_called,
     LexiconMatch,
     explain_word,
     find_name,
@@ -65,7 +67,7 @@ from core.retrieval.names import (
     name_key,
     stems,
 )
-from core.retrieval.bus_lines import Line, asks_for_all, asks_the_fare, asks_the_times, find_lines, lines_on_record, names_a_bus, says_something_else
+from core.retrieval.bus_lines import Line, area_of_the_lines, asks_for_all, asks_the_fare, asks_the_times, find_lines, lines_on_record, names_a_bus, says_something_else
 from core.retrieval.around_a_city import DangersAround, add_dangers_around, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around, sights_in_town
 from core.retrieval.food_places import IN_THE_QUARTER_KM, for_this, is_food_record, is_name_of_food, nearest_places, quarter_of
 from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
@@ -78,6 +80,7 @@ from core.retrieval.nearness import (
     cities_beside_another_stop,
     city_of,
     find_spots,
+    is_governorate,
     names_a_town,
     in_the_city_first,
     km_outside_the_city,
@@ -99,6 +102,7 @@ from core.retrieval.roads import (
     find_road_question,
     find_way,
     governorates_of_the_towns,
+    name_of_the_goal,
     name_of_the_other_end,
     names_two_towns,
     one_end_of_the_way,
@@ -108,6 +112,7 @@ from core.retrieval.roads import (
     says_more_than_the_way,
     says_something_else_too,
     town_beside,
+    town_nearest_to,
     towns_near,
     without_joined_letters,
 )
@@ -1681,6 +1686,21 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
             question, beside = _road_to_the_town_beside(conn, off_the_roads) or (question, None)
             if question is None:
                 return _place_without_a_road(conn, off_the_roads, frame)
+        elif question is None and (goal := name_of_the_goal(turn.clean_text)):
+            as_typed = name_of_the_goal(turn.misspelled_text or "")  # "Hadar" was read as "Hader"
+            homes = _governorates_with_a(conn, as_typed or goal, frame) or _closed_areas_with_a_village_like(conn, goal, frame)
+            if any(is_reference_only(g) for g in homes | set(frame.governorate_ids)):
+                return []  # Hadar is a village in Quneitra, not only Al-Hader in Hama
+            question, beside = _roads_to_the_town_nearest_to(conn, goal, frame, homes) or (None, None)
+            if question is None or beside:
+                lines, asked = _lines_to_the_goal(conn, turn, goal, frame, homes, beside, limit=limit)
+                if lines and (question is None or beside["is_in_town"] and question.end.id == beside["governorate_id"]):  # "how do I get to Mezzeh?"
+                    for field in type(frame).model_fields:
+                        setattr(frame, field, getattr(asked, field))
+                    return [*lines[: limit - 1], *_record_of_the_place(conn, split_words(asked.hard_constraints["bus_lines"]["ar"][0]) if beside is None else goal, beside, [line.governorate_id for line in lines], frame)[:1]]
+                if lines:  # the line from Al-Zabadani to Bloudan
+                    beside["lines"] = [(line.name_ar, line.name_en) for line in lines[:_MAX_LINES_NAMED]]
+                    beside["stop_ar"], beside["stop_en"] = (asked.hard_constraints["bus_lines"][key][0] for key in ("ar", "en"))  # not on Arwad, but at the ferry
         elif question and question.may_be_a_line and (buses := _retrieve_bus_lines(conn, turn, frame, limit=limit, only_to_a_stop=True)):
             return buses
     if question is None:
@@ -1722,11 +1742,13 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
         kind = "unrecorded" if question.start or question.names_a_start else "to"
         found = [_road_candidate(way) for way in roads_to(conn, question.end)]
         asked = [p.governorate_id for p in (question.start, question.end) if p]
+        if question.start:
+            frame.hard_constraints["straight_km"] = round(question.start.straight_km(question.end))
     if not found:
         return []
     if question.end:
         # Its closure, damage and dangers belong on the answer about the way there
-        found[1:1] = _place_candidates(conn, match_verified_places(conn, beside["name_ar"] if beside and not beside["is_start"] else question.end.name_ar)[:1], _without_governorates(frame) if beside else frame)
+        found[1:1] = _record_of_the_place(conn, beside["called"], beside, [beside["governorate_id"]], frame) if beside and not beside["is_start"] else _place_candidates(conn, match_verified_places(conn, question.end.name_ar)[:1], _without_governorates(frame) if beside else frame)
     frame.road = kind
     frame.primary_intent = "intercity_transit"
     frame.entity_resolution_type = "ROUTE_OR_PLAN"
@@ -1786,25 +1808,144 @@ def _without_governorates(frame: QueryFrame) -> QueryFrame:
 def _place_off_the_roads(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> Optional[_OffTheRoads]:
     one = one_end_of_the_way(conn, turn.clean_text)
     name = name_of_the_other_end(turn.clean_text, one.place) if one else []
-    if not name:
-        return None
-    other_end = f"{'in' if name[0].isascii() else 'في'} {' '.join(name)}"  # "from Homs to …" would read as a place in Homs
-    places = match_place_and_dish_names(conn, other_end)
+    if name:
+        _governorates_with_a(conn, name, frame)
     def is_far_enough(lat: float, lon: float) -> bool:
         return one.place.straight_km(one.place._replace(lat=lat, lon=lon)) > IN_THE_PLACE_KM  # "from Damascus to Mount Qasioun" stays in the city
 
+    spot = _spot_called(conn, frame, name, is_far_enough) if name else None
+    return _OffTheRoads(one.place, one.role == "start", spot, name) if spot else None
+
+
+def _governorates_with_a(conn: sqlite3.Connection, name: List[str], frame: QueryFrame) -> Set[str]:
+    """Where the dictionary knows a town or quarter of this name. An answer about Umm Batna begins with the warning for Quneitra."""
+    written = [["في", *name]] if not name[0].isascii() else [["in", *name], ["in", "al", *name]]  # "the way to Al-Nahda" left only "nahda"
+    places = [place for words in written for place in match_place_and_dish_names(conn, " ".join(words))]
+    others = set(name) - _STREET_OR_QUARTER - {"island", "town", "جزيره", "بلده"}
+    homes = {g for place in places if place.is_place and others <= set(place.matched_words) for g in governorates_called(conn, place, with_what_it_is_not=False)}
+    if homes and all(is_reference_only(g) for g in homes):
+        frame.hard_constraints["areas"] = sorted(homes.union(frame.hard_constraints.get("areas", ())))
+    return homes
+
+
+def _closed_areas_with_a_village_like(conn: sqlite3.Connection, name: List[str], frame: QueryFrame) -> Set[str]:
+    """Quneitra for "Hader" and "Hadr", which are also ways to write Hadar."""
+    called = _without_vowels(" ".join(name))
+    villages = conn.execute("SELECT canonical_en, governorate_id FROM syrian_lexicon WHERE target_table = 'places' AND category = 'neighborhood_nickname';")
+    areas = {g for name_en, g in villages if len(called.strip()) >= 3 and is_reference_only(g) and _without_vowels(name_en) == called}
+    if areas:
+        frame.hard_constraints["areas"] = sorted(areas.union(frame.hard_constraints.get("areas", ())))
+    return areas
+
+
+def _lines_to_the_goal(
+    conn: sqlite3.Connection, turn: NormalizedTurn, name: List[str], frame: QueryFrame, homes: Set[str], beside: Optional[Dict[str, Any]], *, limit: int
+) -> Tuple[List[RetrievedCandidate], QueryFrame]:
+    """The bus lines that stop there, but not those of Al-Karama in Hama for Akrama, which is in Homs.
+
+    The answer says in which other governorates the name exists.
+    """
+    a_ride = turn.model_copy(update={"clean_text": f"{'bus to' if name[0].isascii() else 'باص على'} {' '.join(name)}"})
+    asked = frame.model_copy(deep=True)
+    lines = _retrieve_bus_lines(conn, a_ride, asked, limit=limit, only_to_a_stop=True, only_all_the_way=True)
+    cities, areas = {area_of_the_lines(line.governorate_id) for line in lines}, {area_of_the_lines(g) for g in homes}
+    is_elsewhere = areas and len(cities) == 1 and not cities & areas  # with lines in several cities the answer asks for the city
+    if not lines or is_elsewhere or beside and _is_the_city_itself(name, asked.hard_constraints["bus_lines"]["ar"][0]):
+        return [], asked
+    if not beside:
+        same = find_named_records(conn, " ".join(name), match_place_and_dish_names(conn, " ".join(name)), name, stays=False)
+        stop = [w for w in split_words(asked.hard_constraints["bus_lines"]["ar"][0]) if w not in _STREET_OR_QUARTER]
+        also = {*homes, *_governorates_with_a(conn, stop, frame.model_copy(deep=True)), *(same.governorates if same else ()), *(g for _, (_, _, g) in _sights_called(conn, [stop], GOVERNORATE_NAMES))} if stop else homes
+        asked.same_name_governorates = list(dict.fromkeys([*(line.governorate_id for line in lines), *(g for g in GOVERNORATE_NAMES if g in also)]))
+    return lines, asked
+
+
+def _is_the_city_itself(name: List[str], stop: str) -> bool:
+    """True when the stop is "حلب الجديدة", the new part of the city, for the quarter "الجديدة بحلب"."""
+    said = [w[1:] for w in name[1:] if w.startswith("ب") and is_governorate([w[1:]])]
+    return any(w in split_words(stop) and w not in split_words(" ".join(name)) for w in said)
+
+
+def _record_of_the_place(conn: sqlite3.Connection, name: List[str], beside: Optional[Dict[str, Any]], governorates: Collection[str], frame: QueryFrame) -> List[RetrievedCandidate]:
+    """What is known about the sight itself, best record first: that the temple of Ain Dara was destroyed, that a castle is closed."""
+    around = {g for g in GOVERNORATE_NAMES if area_of_the_lines(g) in {area_of_the_lines(x) for x in governorates}}
+    frame = _without_governorates(frame)
+    verified = [r for r in _place_candidates(conn, match_verified_places(conn, beside["name_ar"]), frame) if r.governorate_id in around] if beside else []
+    for record in verified:
+        record.named_in_question = True
+    names = [split_words(BRACKETS_RE.sub("", beside[key])) for key in ("name_ar", "name_en")] if beside else []
+    exact, others = ([_named_candidate(conn, table, slug, frame) for is_exact, (table, slug, _) in _sights_called(conn, called, around) if is_exact == wanted] for called, wanted in (([name], True), ([name, *names], False)))
+    shared = [r for r in verified if _is_one_of_its_places(name, r)]  # "Tell Mozan & Tell Brak"
+    found = {r.slug: r for r in (*exact[:1], *(r for r in verified if r not in shared), *exact, *others, *shared)}
+    return list(found.values())[:_MAX_RECORDS_OF_A_PLACE]
+
+
+def _sights_called(conn: sqlite3.Connection, names: List[List[str]], governorates: Collection[str]) -> List[Tuple[bool, Tuple[str, str, str]]]:
+    """Table, slug and governorate of the sights with one of these names, and if it is the whole name: "the citadel" is the one of Aleppo, of Damascus, of Homs and of Hama."""
+    marks, tables = ",".join("?" * len(governorates)), ",".join("?" * len(SIGHT_TABLES))
+    rows = conn.execute(f"SELECT source_table, slug, governorate_id, name_ar, name_en FROM catalog_index WHERE governorate_id IN ({marks}) AND source_table IN ({tables}) ORDER BY source_table != 'places', slug;", [*governorates, *SIGHT_TABLES]).fetchall()
+    called = [{w.removeprefix("ال") for w in name} for name in names if name]
+    found: List[Tuple[bool, Tuple[str, str, str]]] = []
+    for table, slug, governorate, *its_names in rows:
+        city = {w.removeprefix("ال") for w in split_words(" ".join(GOVERNORATE_NAMES[governorate]))} | {"of"}
+        for own in ({w.removeprefix("ال") for w in split_words(BRACKETS_RE.sub("", text or ""))} for text in its_names):
+            if any(words <= own and (len(words) > 1 and len(own) <= len(words) + 1 or city >= own - words) for words in called):
+                found.append((own in called, (table, slug, governorate)))
+                break
+    return found
+
+
+def _roads_to_the_town_nearest_to(conn: sqlite3.Connection, name: List[str], frame: QueryFrame, homes: Set[str]) -> Optional[Tuple[RoadQuestion, Optional[Dict[str, Any]]]]:
+    """The roads to Al-Zabadani, for "how do I get to Bloudan?"."""
+    readings = [name, *([rest, *name[1:]] for _, rest in without_joined_letters(name[0]))]  # "عالمزة"
+    name, spot = next(((words, found) for words in readings if (found := _spot_called(conn, frame, words, lambda lat, lon: True))), (name, None))
+    if spot is None or homes and {area_of_the_lines(g) for g in homes} != {area_of_the_lines(spot.governorate_id)}:
+        return None  # Al-Jdeideh is a quarter of Aleppo and a town near Damascus
+    same = find_named_records(conn, " ".join(name), match_place_and_dish_names(conn, " ".join(name)), name, stays=False)
+    if same and len({area_of_the_lines(g) for g in same.governorates}) > 1 and spot.governorate_id not in (*same.named_governorates, frame.context_governorate):
+        return None  # Azm Palace is in Damascus and in Hama
+    if (town := town_nearest_to(conn, spot.lat, spot.lon, spot.governorate_id)) is None:
+        return None
+    if spot.is_town and town[1] < 1.0:
+        return RoadQuestion(None, town[0]), None  # "directions to Maaloula"
+    return RoadQuestion(None, town[0]), _beside_the_town(spot, *town, is_start=False, called=name)
+
+
+def _spot_called(conn: sqlite3.Connection, frame: QueryFrame, name: List[str], is_far_enough: Callable[[float, float], bool]) -> Optional[Spot]:
+    """The town or sight with this whole name, when only one place has it and the guide may send travelers there."""
+    other_end = f"{'in' if name[0].isascii() else 'في'} {' '.join(name)}"  # "from Homs to …" would read as a place in Homs
+    places = match_place_and_dish_names(conn, other_end)
     for found in find_spots(conn, other_end, places, (), None, []):
-        if not is_far_enough(found.spot.lat, found.spot.lon):
-            return None
+        if not is_far_enough(found.spot.lat, found.spot.lon) or found.spot.is_town and not _STREET_OR_QUARTER.isdisjoint(name):
+            return None  # "شارع تل أبيض" is in Raqqa
         if set(name) <= set(found.name) and not found.governorates[1:] and not is_reference_only(found.spot.governorate_id) and not _is_elsewhere_too(conn, found.spot):
-            return _OffTheRoads(one.place, one.role == "start", found.spot, name)
+            return found.spot
     records = [r for r in _place_candidates(conn, match_verified_places(conn, " ".join(name)), _without_governorates(frame)) if r.lat is not None and r.lon is not None]
-    if records and not _are_all_of_its_name(conn, name, records[0]):
+    if records and (not _are_all_of_its_name(conn, name, records[0]) or _is_one_of_its_places(name, records[0])):
         return None
     if records and not is_reference_only(records[0].governorate_id) and is_far_enough(records[0].lat, records[0].lon):  # "صيدنايا" is the convent, and stands for its governorate too
         r = records[0]
-        return _OffTheRoads(one.place, one.role == "start", Spot(r.name_ar, r.name_en, r.governorate_id, r.lat, r.lon), name)
+        return Spot(r.name_ar, r.name_en, r.governorate_id, r.lat, r.lon)
     return None
+
+
+def _groups_of_places(name: str) -> List[List[str]]:
+    """[["Dead Cities"], ["Serjilla", "Al-Bara"]] for "Dead Cities (Serjilla & Al-Bara)", but "Al-Malikiyah (Derik)" is one place."""
+    groups: List[List[str]] = []
+    for i, text in enumerate(re.split(r"[()]", name)):
+        parts = [part for side in re.split(r"\s[–—-]\s", text) for part in [_AND_ANOTHER_PLACE_RE.split(side)]]
+        if i % 2 and len(parts) == len(parts[0]) == 1:
+            groups[-1][-1] += f" {text}"
+        else:
+            groups += parts
+    return groups
+
+
+def _is_one_of_its_places(words: List[str], record: RetrievedCandidate) -> bool:
+    """Al-Malikiyah in "Qamishli, Khabur Basin & Al-Malikiyah": the position of the record is that of Qamishli."""
+    readings = [{w.removeprefix("ال") for w in (first, *words[1:])} for first in (words[0], *(rest for _, rest in without_joined_letters(words[0])))]  # "للمالكية"
+    places = [[{w.removeprefix("ال") for w in split_words(part)} for part in parts] for name in (record.name_ar, record.name_en) for parts in _groups_of_places(name)]
+    return any(asked <= part for asked in readings for _, *others in places for part in others) and not any(asked <= first for asked in readings for first, *_ in places)
 
 
 def _are_all_of_its_name(conn: sqlite3.Connection, words: List[str], record: RetrievedCandidate) -> bool:
@@ -1828,6 +1969,10 @@ def _without_vowels(name: str) -> str:
 
 
 _IN_TOWN_KM = 4.0
+_MAX_LINES_NAMED = 3
+_MAX_RECORDS_OF_A_PLACE = 3
+_STREET_OR_QUARTER = set(split_words("شارع حي ساحة دوار street quarter square roundabout neighborhood neighbourhood"))
+_AND_ANOTHER_PLACE_RE = re.compile(r"\s*[,،&/]\s*|\s+and\s+|\s+و(?=\w)")
 
 
 def _road_to_the_town_beside(conn: sqlite3.Connection, off_the_roads: _OffTheRoads) -> Optional[Tuple[RoadQuestion, Dict[str, Any]]]:
@@ -1836,9 +1981,13 @@ def _road_to_the_town_beside(conn: sqlite3.Connection, off_the_roads: _OffTheRoa
     if (town := town_beside(conn, spot.lat, spot.lon, other_end=city)) is None:
         return None
     place, km = town
-    return RoadQuestion(city, place) if is_start else RoadQuestion(place, city), {
-        "name_ar": spot.name_ar, "name_en": spot.name_en, "governorate_id": spot.governorate_id, "town_ar": place.name_ar, "town_en": place.name_en, "km": round(km), "is_start": not is_start, "called": called,
-        "is_in_town": km < _IN_TOWN_KM and spot.governorate_id == place.id,
+    return RoadQuestion(city, place) if is_start else RoadQuestion(place, city), _beside_the_town(spot, place, km, is_start=not is_start, called=called)
+
+
+def _beside_the_town(spot: Spot, town: Place, km: float, *, is_start: bool, called: List[str]) -> Dict[str, Any]:
+    return {
+        "name_ar": spot.name_ar, "name_en": spot.name_en, "governorate_id": spot.governorate_id, "town_ar": town.name_ar, "town_en": town.name_en, "km": round(km), "is_start": is_start, "called": called,
+        "is_in_town": km < (_IN_TOWN_KM if spot.governorate_id == town.id else 1.0),
     }
 
 

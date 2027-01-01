@@ -7,10 +7,10 @@
   "sqlite_filename": "syria_tourism_offline.sqlite",
   "compressed_filename": "syria_pack_v1.sqlite.zst",
   "uncompressed_bytes": 10178560,
-  "compressed_bytes": 1477613,
+  "compressed_bytes": 1477571,
   "compression_ratio": 6.889,
-  "sha256_uncompressed": "5a19a8850667dda522bff32708f0209493c471443078f246abafa9dc525ca84b",
-  "sha256_compressed": "9ae8b8ec2be99afc97b5606c4c1771e0678d5bbdf1dffd901fcd5525e1a2588e",
+  "sha256_uncompressed": "d7ff3ab01ae79e348802351e004d8c2209ba648f957da41840efd0ae13e42e83",
+  "sha256_compressed": "9f91e514144e4d94037ab0111c1c6ccd612353bee189f36f051dcdb5c8faebd0",
   "row_counts": {
     "governorates": 14,
     "unesco_registry": 18,
