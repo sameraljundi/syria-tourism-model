@@ -36,7 +36,7 @@ Pipeline for every user turn (text or voice):
 | `syrian_street_slang` | **542** | Batch P6 (`Folder 45`): **`3,291`** variants (`register` + `generation_cohort`) |
 | `social_directory_v4` | **463** | Demographic-tagged social accounts (holds & medical/children flags preserved) |
 | `places` | **398** | Canonical landmarks, governorate hubs, UNESCO sites |
-| `city_transit_routes` | **213** | Intra-city routes (`14/14` govs) |
+| `city_transit_routes` | **212** | Intra-city routes (`14/14` govs) |
 | `dishes` | **186** | Regional & coastal dishes + Wasfatna MIT recipes |
 | `stays_v2` | **177** | Stays with solar/cash/family tags (`14/14` govs) |
 | `crowd_overlays` | **143** | Fri–Sat weekend + `sunday_liturgy` temporal crowd estimates |

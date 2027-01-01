@@ -2462,6 +2462,8 @@ def build_offline_sqlite_db(
                 governorate_id TEXT NOT NULL,
                 name_ar TEXT NOT NULL,
                 name_en TEXT NOT NULL,
+                mode TEXT NOT NULL,
+                stops_json TEXT NOT NULL,
                 stops_count INTEGER NOT NULL,
                 fare_syp_note TEXT,
                 source TEXT NOT NULL,
@@ -3677,27 +3679,32 @@ def build_offline_sqlite_db(
         }
 
         # 11. Insert city_transit_routes (syrian.zone/transit — 14 cities, 138 routes)
+        from search_geo.bus_lines import BusLineNames
+
+        bus_lines = BusLineNames.read(REPO_ROOT)
         ct_path = REPO_ROOT / "data" / "registry" / "syrian_zone_city_transit.json"
         if ct_path.exists():
             tdata = json.loads(ct_path.read_text(encoding="utf-8"))
             seen_rt = set()
             for rt in tdata.get("routes", []):
                 rid = str(rt.get("route_id") or "")
-                if not rid or rid in seen_rt:
+                if not rid or rid in seen_rt or bus_lines.is_of_another_city(rt):
                     continue
+                name_ar, name_en, stops_json = bus_lines.of(str(rt.get("name_ar") or ""), str(rt.get("name_en") or ""))
                 conn.execute(
                     """
                     INSERT INTO city_transit_routes (
-                        route_id, city_id, governorate_id, name_ar, name_en,
+                        route_id, city_id, governorate_id, name_ar, name_en, mode, stops_json,
                         stops_count, fare_syp_note, source, verification_status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'syrian.zone', 'needs_field_check');
+                    ) VALUES (?, ?, ?, ?, ?, 'microbus', ?, ?, ?, 'syrian.zone', 'needs_field_check');
                     """,
                     (
                         rid,
                         str(rt.get("city_id") or ""),
                         _gov_to_id.get(str(rt.get("governorate_id") or ""), str(rt.get("governorate_id") or "")),
-                        str(rt.get("name_ar") or ""),
-                        str(rt.get("name_en") or ""),
+                        name_ar,
+                        name_en,
+                        stops_json,
                         int(rt.get("stops_count") or 0),
                         None if rt.get("fare_syp_note") is None else str(rt.get("fare_syp_note")),
                     ),
@@ -3902,8 +3909,8 @@ def build_offline_sqlite_db(
             cc_data = _yaml.safe_load(cc_path.read_text(encoding="utf-8")) or {}
             for r in cc_data.get("intra_city_routes", []):
                 rid = str(r.get("id") or "")
-                if not rid:
-                    continue
+                if not rid or r.get("source_attribution") == "syrian.zone":
+                    continue  # the lines of the other list, which are in the table
                 gid = _gov_to_id.get(str(r.get("governorate", "")), str(r.get("governorate", "")).lower())
                 name_ar = f"{r.get('origin_hub_ar','')} ← {r.get('dest_hub_ar','')}"
                 name_en = f"{r.get('origin_hub_en','')} -> {r.get('dest_hub_en','')}"
@@ -3911,9 +3918,9 @@ def build_offline_sqlite_db(
                 conn.execute(
                     """
                     INSERT OR IGNORE INTO city_transit_routes (
-                        route_id, city_id, governorate_id, name_ar, name_en,
+                        route_id, city_id, governorate_id, name_ar, name_en, mode, stops_json,
                         stops_count, fare_syp_note, source, verification_status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'syrian.zone/p1', 'needs_field_check');
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'syrian.zone/p1', 'needs_field_check');
                     """,
                     (
                         rid,
@@ -3921,6 +3928,8 @@ def build_offline_sqlite_db(
                         gid,
                         name_ar,
                         name_en,
+                        str(r.get("transport_mode") or "microbus"),
+                        bus_lines.in_both_languages(stops),
                         len(stops),
                         None,
                     ),
@@ -4868,15 +4877,15 @@ def build_offline_sqlite_db(
                 summary_ar=str(rd.get("contextual_header_ar") or rd.get("notes") or ""),
                 summary_en=str(rd.get("contextual_header_en") or ""),
             )
-        for r in conn.execute("SELECT * FROM city_transit_routes;").fetchall():
+        for r in conn.execute("SELECT * FROM city_transit_routes WHERE stops_json <> '[]';").fetchall():
             rd = dict(r)
             _index_catalog_row(
                 "transit", "city_transit_routes", str(rd["route_id"]), str(rd["governorate_id"]),
                 str(rd["name_ar"]), str(rd["name_en"]), "city_transit_route",
                 "none", None, None, None,
                 aliases=f"سرفيس نقل داخلي باص {rd.get('city_id','')}",
-                summary_ar=f"خط نقل داخلي ({rd.get('stops_count', 0)} موقف)",
-                summary_en=f"Intra-city transit route ({rd.get('stops_count', 0)} stops)",
+                summary_ar=bus_lines.stops_of(rd, is_en=False),
+                summary_en=bus_lines.stops_of(rd, is_en=True),
             )
         for r in conn.execute(
             "SELECT c.*, a.name_ar AS origin_ar, b.name_ar AS destination_ar FROM inter_city_corridors c "

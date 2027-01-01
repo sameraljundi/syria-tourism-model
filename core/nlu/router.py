@@ -74,6 +74,7 @@ _FOOD_WORDS_SET: Set[str] = set(FOOD_CATEGORY_MAP.keys()) | {
     "مطاعم", "مطعم", "محل", "محلات", "مقاهي", "مقهى", "مقهي", "كافيه", "كافيهات",
     "قهوة", "قهوه", "اسمه", "باسم", "شبابي", "شباب",
 }
+_THE_COUNTRYSIDE = re.compile("|".join(name for name, governorate in MULTIWORD_GOVERNORATE_ALIASES if governorate == "rif_dimashq" and re.search("دمشق|dimashq|damascus", name)))
 _TWO_WORD_GOVERNORATES = {name for name, _ in MULTIWORD_GOVERNORATE_ALIASES}
 # "فندق جنب سوق الحميدية": what follows says where, it is not the name of the hotel
 _NEARNESS = {"قريب", "قريبة", "قريبه", "قريبين", "قرب", "بقرب", "جنب", "بجنب", "بجانب", "جانب", "مقابل", "قبال", "حوالي", "حوالين", "حول", "قدام"}
@@ -162,7 +163,7 @@ def extract_locations(norm_text: str, stripped_text: str) -> Tuple[List[str], Li
         stripped_text = stripped_text.replace(" حمص", " ", 1)
     masked = norm_text
     # "ريف دمشق" is not Damascus, "دمشق وريف دمشق" is both
-    stripped_text = stripped_text.replace("ريف دمشق", " ")
+    stripped_text = _THE_COUNTRYSIDE.sub(" ", stripped_text)
     weak = usual_city = ""
 
     # 1. Multi-word governorate/landmark aliases first (prevents Bosra->Damascus or Deir ez-Zor mis-parses)

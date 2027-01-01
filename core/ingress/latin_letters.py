@@ -169,10 +169,17 @@ def _distance(sounds: List[str], word: str) -> float:
     return row[-1]
 
 
+SOUNDS_LIKE = 0.8
+
+
+def sound_distance(latin: str, arabic: str) -> float:
+    sounds = _sounds(latin.lower())
+    return min(_distance(sounds, arabic), _distance(sounds, arabic.removeprefix("ال")))
+
+
 def sounds_like(latin: str, arabic: str) -> bool:
     """True for "Jaramana" and "جرمانا", so for a name. "Bridge" and "الجسر" is a translation."""
-    sounds = _sounds(latin.lower())
-    return min(_distance(sounds, arabic), _distance(sounds, arabic.removeprefix("ال"))) < 0.8
+    return sound_distance(latin, arabic) < SOUNDS_LIKE
 
 
 @lru_cache(maxsize=2048)

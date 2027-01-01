@@ -92,6 +92,10 @@ _FOOD_NOT_CHECKED = (
     "ℹ️ لم نتحقّق من هذه الأماكن حديثاً. اسأل عن الدوام والأسعار قبل أن تذهب. قوائم أحدث: **syrian.zone/mishwar**.",
     "ℹ️ These places were not checked recently. Ask about opening hours and prices before you go. For newer lists, see **syrian.zone/mishwar**.",
 )
+_LINES_NOT_CHECKED = (
+    "ℹ️ خطوط الباص والسرفيس من قوائم عامة ولم نتحقّق منها في المكان، وقد تكون تغيّرت. اسأل السائق قبل أن تركب. لا أعرف الأجرة الحالية ولا المواعيد.",
+    "ℹ️ The lines come from public lists and were not checked on site, and they may have changed. Ask the driver before you get in. I do not know the current fare or the times.",
+)
 _STAYS_NOT_CHECKED = (
     "ℹ️ معلومات أماكن الإقامة من قوائم عامة ولم نتحقّق منها في المكان. تأكّد قبل الحجز من أن المكان يعمل ومن السعر.",
     "ℹ️ Details of places to stay come from public lists and were not checked on site. "
@@ -465,11 +469,11 @@ def render_deterministic_answer(pack: EvidencePack, dialect: Optional[str] = Non
     d = dialect or pack.turn.dialect
     beside_places = _advisories_beside_places(pack).values()
     around = [a for a in pack.area_advisories if a not in beside_places]
-    if pack.top_places_instead and EMERGENCY_NUMBERS in around:
-        around.remove(EMERGENCY_NUMBERS)  # It stands above the places, see `_render_top_places_instead`
     if not PHOTO_FORBIDDEN.isdisjoint(pack.query_frame.hard_constraints.get("places_to_visit", ())):
         around = [a for a in around if a != no_bridge_photos()]  # it is the answer, see `_render_visiting_rules`
-    parts = [*_region_lines(pack, is_en=d == "en"), _render_answer_body(pack, d), also_in_line(pack, is_en=d == "en")]
+    body = _render_answer_body(pack, d)
+    around = [a for a in around if a != EMERGENCY_NUMBERS or not {a.ar, a.en} & set(body.splitlines())]  # above the best-known places or the note on bus lines
+    parts = [*_region_lines(pack, is_en=d == "en"), body, also_in_line(pack, is_en=d == "en")]
     return add_advisories("\n".join(filter(None, parts)), around, is_en=d == "en")
 
 
@@ -530,7 +534,8 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
     is_en = d == "en"
     shown = pack.verified_records[:MAX_SHOWN_RECORDS]
     has_stays = any(rec.source_table in _STAY_TABLES for rec in shown)
-    intro = _DIALECT_GREETINGS.get(d, _DIALECT_GREETINGS["msa"])[1 if has_stays else 0]
+    has_lines = any(r.source_table == "city_transit_routes" for r in shown)
+    intro = _DIALECT_GREETINGS.get(d, _DIALECT_GREETINGS["msa"])[1 if has_stays or has_lines else 0]
     verdict = pack.crag_verdict
     intent = pack.query_frame.primary_intent
 
@@ -662,11 +667,44 @@ def _render_answer_body(pack: EvidencePack, d: str) -> str:
             else "ℹ️ لا أملك بعد سجلاً مؤرّخاً لما جرى في هذا المكان."
         )
     lines += _straight_line(shown, is_en)
+    if has_lines:
+        lines[0] = _which_bus_lines(pack, is_en) or lines[0]
+        if EMERGENCY_NUMBERS in pack.area_advisories:
+            lines.append(EMERGENCY_NUMBERS.en if is_en else EMERGENCY_NUMBERS.ar)  # before the note, see `render_deterministic_answer`
+        lines.append(_LINES_NOT_CHECKED[is_en])
     if has_stays:
         notes = [note for note in (_no_hotel_there(pack, is_en), _what_the_hotels_have(pack, is_en)) if note]
         lines[0] = f"{'. '.join(notes)}:" if notes else intro
         lines.append(_STAYS_NOT_CHECKED[1 if is_en else 0])
     return "\n".join(lines)
+
+
+def _which_bus_lines(pack: EvidencePack, is_en: bool) -> str:
+    """Says whether a line goes all the way, above the lines that stop where the question says."""
+    found = pack.query_frame.hard_constraints.get("bus_lines")
+    if not found:
+        return ""
+    fare = ("لا أعرف الأجرة الحالية. ", "I do not know the current fare. ")[is_en] if found["asks_the_fare"] else ""
+    times = ("لا أعرف المواعيد. ", "I do not know when the buses run. ")[is_en] if found["asks_the_times"] else ""
+    cities = [GOVERNORATE_NAMES[g][is_en] for g in found["governorates"]]
+    names = (" and " if is_en else " و").join(found["en" if is_en else "ar"])
+    place = (" and " if is_en else " و").join(cities)
+    if not names and found["names_another_place"]:
+        said = (f"لا أعرف خطاً يمر هناك. هذه خطوط أخرى مسجّلة في {place}:", f"I know no line that stops there. Other lines on record in {place}:")
+    elif not names:
+        said = (
+            f"خطوط الباص والسرفيس المسجّلة في {place}: {found['on_record']}. اكتب إلى أين تريد الذهاب لأبحث عن الخطوط التي تمر هناك، أو اكتب المدينتين إن كنت مسافراً إلى مدينة أخرى. بعضها:",
+            f"Bus and microbus lines on record in {place}: {found['on_record']}. Tell me where you want to go, and I look for the lines that stop there, or name both cities for a trip to another city. Some of them:",
+        )
+    elif found["names_another_place"]:
+        said = (f"لا أعرف خطاً يصل إلى كل مكان ذكرته. هذه الخطوط تمر عند {names}:", f"I know no line that goes all the way. These stop at {names}:")
+    elif len(found["ar"]) > 1 and not found["is_direct"]:
+        said = (f"لا أعرف خطاً يمر عند {names} معاً. هذه الخطوط تمر عند واحد منهما:", f"I know no line that stops at both {names}. These stop at one of them:")
+    elif len(cities) > 1 and set(found["governorates"]) != {"damascus", "rif_dimashq"}:
+        said = (f"في أي مدينة أنت؟ هناك خطوط تمر عند {names} في {'، '.join(cities)}:", f"Which city are you in? Lines on record stop at {names} in {', '.join(cities)}:")
+    else:
+        said = (f"خطوط مسجّلة في {place} تمر عند {names}:", f"Lines on record in {place} that stop at {names}:")
+    return fare + times + said[is_en]
 
 
 def _places_to_eat_near(pack: EvidencePack, is_en: bool) -> str:

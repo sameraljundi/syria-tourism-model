@@ -63,6 +63,7 @@ from core.retrieval.names import (
     name_key,
     stems,
 )
+from core.retrieval.bus_lines import Line, asks_for_all, asks_the_fare, asks_the_times, find_lines, lines_on_record, names_a_bus, says_something_else
 from core.retrieval.around_a_city import DangersAround, asks_what_is_around, is_a_day_trip, is_in_one_of, may_not_be_a_question, sights_around
 from core.retrieval.food_places import IN_THE_QUARTER_KM, for_this, is_food_record, is_name_of_food, nearest_places, quarter_of
 from core.retrieval.hotel_names import find_hotels, find_unknown_hotel
@@ -153,6 +154,7 @@ _RANKING_LISTS_BY_FOOD: Dict[str, tuple[str, ...]] = {
 _WHOLE_GOVERNORATE_NAMES: Dict[str, str] = {ar: gid for gid, (ar, _) in GOVERNORATE_NAMES.items()} | {"الشام": "damascus"}
 _GOVERNORATE_NAME_KEYS = {normalize_arabic(name, unify_teh_marbuta=True) for name in _WHOLE_GOVERNORATE_NAMES}
 _NO_NAME_MATCH = (0, 0, 0, 0)
+_A_STREET_RE = re.compile(r"(?<!\S)(?:[وبلع]?(?:ال)?|عال)(?:شارع|شوارع|ساح[هة]|ساحات|دوار|حار[هة]|طريق)(?!\S)|\b(?:streets?|squares?|roundabouts?|roads?|avenues?|alleys?)\b", re.IGNORECASE)
 _KINDS_OF_PLACES = {word for kind in PLACE_KINDS for word in split_words(kind)}
 # Questions about a place itself; the others ask for food, a room, a bus or a contact near it
 _ABOUT_A_PLACE_INTENTS = frozenset({
@@ -307,6 +309,8 @@ def _search_catalog_fts(
         ph = ", ".join("?" for _ in allowed_domains)
         clauses.append(f"c.domain_group IN ({ph})")
         params.extend(allowed_domains)
+    if _A_STREET_RE.search(question or query_text):
+        exclude_tables += ("dishes",)  # "شارع أرواد" is not the shrimps of Arwad
     if exclude_tables:
         ph = ", ".join("?" for _ in exclude_tables)
         clauses.append(f"c.source_table NOT IN ({ph})")
@@ -317,10 +321,10 @@ def _search_catalog_fts(
         JOIN catalog_index c ON c.id = catalog_fts.rowid
         LEFT JOIN places p ON c.source_table = 'places' AND p.slug = c.slug
         WHERE {' AND '.join(clauses)}
-        ORDER BY bm25_score DESC
+        ORDER BY c.source_table = 'city_transit_routes' AND NOT ?, bm25_score DESC
         LIMIT ?;
     """
-    params.append(max(limit * 3, 20))
+    params += [_is_about_transport(query_text, frame), max(limit * 3, 20)]
     try:
         rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
     except sqlite3.OperationalError:
@@ -398,7 +402,7 @@ def _attach_directions_if_asked(
     if top.governorate_id and top.governorate_id not in ("nationwide", "national"):
         try:
             routes = conn.execute(
-                "SELECT name_ar FROM city_transit_routes WHERE governorate_id = ? LIMIT 2;",
+                "SELECT name_ar FROM city_transit_routes WHERE governorate_id = ? AND stops_json <> '[]' LIMIT 2;",
                 (top.governorate_id,),
             ).fetchall()
             if routes:
@@ -1190,40 +1194,39 @@ def _retrieve_transit_routes(
     frame: QueryFrame,
     limit: int = 6,
 ) -> List[RetrievedCandidate]:
-    if frame.governorate_ids:
-        placeholders = ", ".join("?" for _ in frame.governorate_ids)
-        rows = [
-            dict(r)
-            for r in conn.execute(
-                f"SELECT * FROM city_transit_routes WHERE governorate_id IN ({placeholders});",
-                frame.governorate_ids,
-            ).fetchall()
-        ]
-    else:
-        rows = [dict(r) for r in conn.execute("SELECT * FROM city_transit_routes LIMIT 40;").fetchall()]
-
     scored: List[RetrievedCandidate] = []
-    for r in rows:
-        blob = f"{r.get('name_ar','')} {r.get('name_en','')} {r.get('city_id','')}"
-        matched = match_tokens(blob, frame.subject_tokens + frame.neighborhoods)
-        score = 3.0 + (5.0 * len(matched))
-        scored.append(
-            RetrievedCandidate(
-                source_table="city_transit_routes",
-                slug=str(r.get("route_id", r.get("id", ""))),
-                name_ar=str(r.get("name_ar", "")),
-                name_en=str(r.get("name_en", "")),
-                governorate_id=str(r.get("governorate_id", "")),
-                category="city_transit_route",
-                summary_ar=f"خط نقل داخلي ({r.get('stops_count', 0)} موقف) — المصدر: {r.get('source', 'syrian.zone')}",
-                summary_en=f"Intra-city transit route ({r.get('stops_count', 0)} stops) — Source: {r.get('source', 'syrian.zone')}",
-                score=round(score, 3),
-                matched_subject_tokens=matched,
-                extra={"stops_count": r.get("stops_count", 0), "fare_syp_note": r.get("fare_syp_note", "")},
-            )
-        )
-    scored.sort(key=lambda c: (-c.score, c.slug))
+    for line in lines_on_record(conn, frame.governorate_ids):
+        found = _line_candidate(conn, line, frame)
+        found.matched_subject_tokens = match_tokens(f"{line.name_ar} {line.name_en} {found.summary_ar}", frame.subject_tokens + frame.neighborhoods)
+        found.score = 3.0 + 5.0 * len(found.matched_subject_tokens)
+        scored.append(found)
+    scored.sort(key=lambda c: -c.score)
     return scored[:limit]
+
+
+def _line_candidate(conn: sqlite3.Connection, line: Line, frame: QueryFrame) -> RetrievedCandidate:
+    said = {"summary_ar": line.summary(is_en=False), "summary_en": line.summary(is_en=True)}
+    return _named_candidate(conn, "city_transit_routes", line.slug, frame).model_copy(update={"named_in_question": False, **said})
+
+
+def _retrieve_bus_lines(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, *, limit: int, only_to_a_stop: bool = False, only_all_the_way: bool = False) -> List[RetrievedCandidate]:
+    """The lines that stop where the question says, or those of the city."""
+    found = find_lines(conn, turn.clean_text, frame.governorate_ids, frame.context_governorate)
+    if found is None or not found.lines or only_to_a_stop and not found.asked_for or only_all_the_way and not found.is_direct:
+        return []
+    asks_for_a_line = bool(found.asked_for) or asks_for_all(turn.clean_text)
+    frame.topic_recognised = frame.primary_intent == "city_commute" or asks_for_a_line or asks_something(turn.clean_text)
+    frame.primary_intent, frame.entity_resolution_type, frame.needs_clarification = "city_commute", "CATEGORY_QUERY", False
+    frame.missing_required_slots, frame.named_entity_candidate = [], None
+    frame.hard_constraints["bus_lines"] = {
+        "ar": [stop.name_ar for stop in found.asked_for], "en": [stop.name_en for stop in found.asked_for],
+        "is_direct": found.is_direct, "on_record": len(found.lines), "names_another_place": found.names_another_place, "asks_the_fare": asks_the_fare(turn.clean_text), "asks_the_times": asks_the_times(turn.clean_text),
+        "governorates": list(dict.fromkeys(line.governorate_id for line in found.lines)),
+    }
+    lines = [_line_candidate(conn, line, frame) for line in found.lines[:limit]]
+    for line in lines:
+        line.matched_subject_tokens = ["bus"]
+    return lines
 
 
 def _retrieve_contacts(
@@ -1487,13 +1490,19 @@ def _name_rank(cand: RetrievedCandidate, frame: QueryFrame, query_text: str) -> 
     return min(ranks, default=_NO_NAME_MATCH)
 
 
+def _is_about_transport(question: str, frame: QueryFrame) -> bool:
+    """Otherwise the bus lines come after every other record: "is the museum open?" is not about the line to a museum."""
+    return frame.primary_intent in ("city_commute", "intercity_transit") or names_a_bus(question)
+
+
 def _relevance_order(frame: QueryFrame, query_text: str):
     """Sort key: the exact name asked for (sights before other records), then matched words, then score."""
 
     def key(c: RetrievedCandidate) -> tuple[Any, ...]:
         name_rank = _name_rank(c, frame, query_text)
         kind = _RECORD_KIND_ORDER.get(c.source_table, 2) if name_rank != _NO_NAME_MATCH else 0
-        return (name_rank, kind, -len(c.matched_subject_tokens), c.is_imported, -c.score, c.slug)
+        is_beside_the_point = c.source_table == "city_transit_routes" and not _is_about_transport(query_text, frame)
+        return (is_beside_the_point, name_rank, kind, -len(c.matched_subject_tokens), c.is_imported, -c.score, c.slug)
 
     return key
 
@@ -1584,7 +1593,7 @@ _NOT_ABOUT_A_ROAD = (
 )
 
 
-def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame) -> List[RetrievedCandidate]:
+def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryFrame, *, limit: int) -> List[RetrievedCandidate]:
     """The recorded road between the two places of the question, and the bus stations where it begins."""
     if frame.primary_intent in _NOT_ABOUT_A_ROAD or frame.entity_resolution_type == "ACTION_OR_SAFETY":
         return []
@@ -1612,6 +1621,8 @@ def _retrieve_road(conn: sqlite3.Connection, turn: NormalizedTurn, frame: QueryF
         kind = "between"
         found = [_road_candidate(way), *(_station_candidate(conn, t["slug"]) for t in departure_terminals(conn, way))]
         asked = way.governorates
+    elif (question.start or question.names_a_start) and (buses := _retrieve_bus_lines(conn, turn, frame, limit=limit, only_to_a_stop=True, only_all_the_way=True)):
+        return buses  # "from Jaramana to Damascus" is no road between two cities
     else:
         kind = "unrecorded" if question.start or question.names_a_start else "to"
         found = [_road_candidate(way) for way in roads_to(conn, question.end)]
@@ -1816,6 +1827,9 @@ def _retrieve_by_name_and_intent(
             return others
         if frame.hard_constraints.get("service_not_on_record") == FLIGHT and names_two_towns(conn, turn.clean_text):
             del frame.hard_constraints["service_not_on_record"]  # "طيارة من حلب للشام": there is a road
+        elif frame.hard_constraints.get("service_not_on_record") == FLIGHT and (buses := _retrieve_bus_lines(conn, turn, frame, limit=limit, only_to_a_stop=True)):
+            del frame.hard_constraints["service_not_on_record"]  # "كيف بروح من المطار عالشام": there is a bus line
+            return buses
         if "service_not_on_record" in frame.hard_constraints:
             frame.topic_recognised = frame.hard_constraints["service_not_on_record"] not in MAY_BE_IN_TROUBLE
             return []
@@ -1842,8 +1856,12 @@ def _retrieve_by_name_and_intent(
         elif "sights_of_syria" in frame.hard_constraints:
             frame.governorate_ids, frame.topic_recognised = [], True  # not only where the conversation was before
             return [_named_candidate(conn, "places", slug, frame) for slug in _WORLD_HERITAGE]
-        if road := _retrieve_road(conn, turn, frame):
+        if road := _retrieve_road(conn, turn, frame, limit=limit):
             return road
+        if buses := _retrieve_bus_lines(conn, turn, frame, limit=limit):
+            return buses
+        if frame.topic_recognised and frame.primary_intent in ("city_commute", "intercity_transit") and says_something_else(conn, turn.clean_text):
+            frame.topic_recognised = False  # "السرفيس عالمزة عمل حادث": the emergency numbers go with the answer
         if frame.hard_constraints.get("asks_for_dishes"):
             _apply_governorate_spellings(conn, turn, frame)
             if dishes := _retrieve_known_dishes(conn, frame, limit=limit):
