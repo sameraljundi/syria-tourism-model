@@ -50,6 +50,7 @@ from core.nlu.lexicons import (
 from core.nlu.money_questions import asks_for_cards, money_topics
 from core.nlu.quarters import find_quarters, said_elsewhere
 from core.nlu.plans import asks_about_a_trip
+from core.nlu.official_numbers import offices_asked_for
 from core.nlu.where_here import EMBASSY, FLIGHT, asks_what_is_near, asks_where_to_pray, service_not_on_record
 from core.nlu.whole_country import asks_for_world_heritage, asks_what_to_see_in_syria, is_first_visit, names_no_place, without_first_visit
 from core.nlu.dishes import asks_for_dishes, asks_what_to_eat, whose_dishes
@@ -494,7 +495,8 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
 
     if _contains_any_phrase(norm, COMPLAINT_TERMS):
         intents.append(("complaints_audit", 0.96, "complaint_or_receipt_audit_terms"))
-    if _contains_any_phrase(norm, OFFICIAL_CONTACT_TERMS):
+    offices, asks_for_a_number = offices_asked_for(all_words, loc_tokens)
+    if offices or _contains_any_phrase(norm, OFFICIAL_CONTACT_TERMS):
         intents.append(("official_contacts", 0.94, "emergency_or_official_hotline_terms"))
     if _contains_any_phrase(norm, MEDICAL_WELLNESS_TERMS):
         intents.append(("medical_wellness", 0.92, "medical_or_thermal_wellness_terms"))
@@ -622,6 +624,9 @@ def parse_query_frame(turn: NormalizedTurn, *, may_ask_for_dishes: bool = True) 
 
     # 6. Build hard constraints dict (kept separate from soft persona deltas)
     hard_constraints: Dict[str, Any] = {}
+    if offices and primary_intent == "official_contacts":
+        hard_constraints["offices"] = offices
+        topic_recognised = asks_for_a_number or offices[0] in ("consumer_protection", "ministry_portal")  # all the numbers stay below "الشرطة!"
     says_where = bool(govs or neighborhoods or regions)
     if primary_intent in _MAY_BE_A_TRIP and not neighborhoods and (trip := asks_about_a_trip(all_words, loc_tokens, says_where=says_where or _contains_any_phrase(norm, _SYRIA))):
         hard_constraints["trip"] = trip._asdict()

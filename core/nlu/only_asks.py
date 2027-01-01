@@ -9,7 +9,7 @@ fit a question: boat, snow, high, please, he and she ("وينو").
 from __future__ import annotations
 
 import re
-from typing import FrozenSet, Iterable, List
+from typing import Collection, FrozenSet, Iterable, List
 
 from core.governorates import GOVERNORATE_NAMES
 from core.nlu.lexicons import TOKEN_GOVERNORATE_ALIASES
@@ -31,28 +31,42 @@ _WISHES = re.compile(
     r"|(?:(?:i m|i am|we re|we are) )?(?:looking for|dying to see)|hang(?:ing)? out|take (?:me|us) to|(?:end|spend|finish) (?:my|our|the) (?:trip|holiday|vacation|day|tour)|(?:get|drive|travel) to|(?:show|tell|give) (?:me|us)|for (?:the |my |our )?(?:kids|children|family|families|us|me|tourists|visitors)|with (?:(?:the |my |our )?(?:kids|children|family)|snow))\b"
     r"|(?<!\S)(?:فيها|عليها) (?:تلج|ثلج)(?!\S)"
 )
-_KNOWN = _bare([
+_ASKS_WHERE = _bare([
     """شو ايش شنو اي اين وين فين كم هل في فيه فيها شي شيء عندكم عندك يوجد توجد موجود موجودة عن على ع ل من الى الي او و
     بدي بدنا حابب حابة حابين ممكن فيني فينا بقدر منقدر بحب منحب اريد ابغى نريد روح اروح بروح نروح منروح شوف اشوف بشوف نشوف منشوف زور ازور بزور نزور منزور اعرف نعرف
-    اسبح نسبح احلى اجمل افضل احسن اشهر اكبر اهم اعلى اطول اقرب انظف ابرز اكثر اكتر كل جميع بعض اسماء اسم قائمة لائحة لستة دلني دلوني احكيلي خبرني قلي كيف قديش بوصل اوصل نوصل منوصل عطيني اعطيني ورجيني اذكر
-    بتنصحني بتنصحونا بتنصحنا تنصحني تنصحوني انصحني انصحوني بتنصح اماكن مكان مناطق منطقة موقع مواقع معالم سياحية سياحي للزيارة للسباحة للعائلات للعيلة للاطفال للولاد مدينة محافظة ريف بلد البلد بلاقي لاقي الاقي نلاقي منلاقي
-    سوريا سورية السوري السورية هنيك هناك قرب قريب قريبة جنب حوالين حوالي حول بجانب حلو حلوة حلوين نضيف نظيف نظيفة خاص خاصة عام عامة صناعي صناعية اصطناعية كبير كبيرة صغير صغيرة جبلية ساحلية بحرية رملي رملية هادي هادئ هادئة طبيعي طبيعية طبيعة
+    احلى اجمل افضل احسن اشهر اكبر اهم اعلى اطول اقرب انظف ابرز اكثر اكتر كل جميع بعض اسماء اسم قائمة لائحة لستة دلني دلوني احكيلي خبرني قلي كيف قديش بوصل اوصل نوصل منوصل عطيني اعطيني ورجيني اذكر
+    بتنصحني بتنصحونا بتنصحنا تنصحني تنصحوني انصحني انصحوني بتنصح اماكن مكان مناطق منطقة موقع مواقع معالم سياحية سياحي للزيارة للعائلات للعيلة للاطفال للولاد مدينة محافظة ريف بلد البلد بلاقي لاقي الاقي نلاقي منلاقي
+    سوريا سورية السوري السورية هنيك هناك قرب قريب قريبة جنب حوالين حوالي حول بجانب حلو حلوة حلوين كبير كبيرة صغير صغيرة
     لو سمحت سمحتو مرحبا السلام عليكم شكرا تبع كمان غير اول مرة
     how what where which whats wheres is are was there any the a an in at of on to by near nearby nearest closest around close and or best nicest prettiest top good great most more beautiful popular
-    famous known nice pretty lovely amazing big biggest large largest small highest clean quiet sandy sand white private public free hidden artificial salt scenic wild green natural nature old place places spot spots
-    location locations area areas region regions list name names all some other see visit visiting go swim swimming know about have find explore syria syrian country governorate province city town
-    thanks thank hi hello hey recommend recommended recommendations suggest suggestions s first time s re
-    sunset sunrise picnic picnics barbecue bbq boating fishing birds birdwatching wildlife camping hiking amusement photos photography view views ruins villages ancient historic with month months season summer winter autumn weather when for national hot mineral desert
-    غروب شروق رحلة رحلات شواء مشاوي صيد قوارب تخييم هايكنغ تصوير مناظر منظر اثار شهر موسم فصل وقت طقس صيف شتاء صيفا شتي امتى ايمتى متى مع سعر اسعار دخول رسم""",
-    *TOKEN_GOVERNORATE_ALIASES, *(name for names in GOVERNORATE_NAMES.values() for name in names),
+    famous known nice pretty lovely amazing big biggest large largest small place places spot spots
+    location locations area areas region regions list name names all some other see visit visiting go know about have find explore syria syrian country governorate province city town
+    thanks thank hi hello hey recommend recommended recommendations suggest suggestions s first time s re with for al el as ez zor rif رحلة رحلات مع""",
 ])
+# What somebody wants to do or to know there. "Where can I swim near Latakia?" asks for more than what is near Latakia
+_ASKS_ALSO = _bare([
+    """اسبح نسبح للسباحة نضيف نظيف نظيفة خاص خاصة عام عامة صناعي صناعية اصطناعية جبلية ساحلية بحرية رملي رملية هادي هادئ هادئة طبيعي طبيعية طبيعة
+    highest clean quiet sandy sand white private public free hidden artificial salt scenic wild green natural nature old swim swimming
+    sunset sunrise picnic picnics barbecue bbq boating fishing birds birdwatching wildlife camping hiking amusement photos photography view views ruins villages ancient historic month months season summer winter autumn weather when national hot mineral desert
+    غروب شروق شواء مشاوي صيد قوارب تخييم هايكنغ تصوير مناظر منظر اثار شهر موسم فصل وقت طقس صيف شتاء صيفا شتي امتى ايمتى متى سعر اسعار دخول رسم""",
+])
+_PLACES = [" ".join(_split(name)) for name in (*TOKEN_GOVERNORATE_ALIASES, *(name for names in GOVERNORATE_NAMES.values() for name in names))]
+_ONE_WORD_PLACES = _bare(name for name in _PLACES if " " not in name)
+# As a whole: "دير" alone is a monastery, and no part of "دير الزور"
+_LONGER_PLACES = re.compile(r"(?<!\S)(?:[وفبل]|عال?)?(?:%s)(?!\S)" % "|".join(sorted({re.escape(name) for name in _PLACES if " " in name}, key=len, reverse=True)))
 
 
-def words_left(text: str, also_known: Iterable[str] = ()) -> List[str]:
-    """The words of a message that neither ask, nor name a part of Syria, nor are in `also_known`."""
-    words = _split(text)
-    known = _KNOWN | _bare(also_known) | _bare(find_regions(" ".join(words))[1])
-    return [w for w in _split(_WISHES.sub(" ", " ".join(words))) if known.isdisjoint(_forms(w))]
+def words_left(text: str, also_known: Iterable[str] = (), *, asks_only_where: bool = False) -> List[str]:
+    """The words of a message that neither ask, nor name a part of Syria, nor are in `also_known`. With `asks_only_where` a wish to swim or a price is left too."""
+    asks = _ASKS_WHERE if asks_only_where else _ASKS_WHERE | _ASKS_ALSO
+    return beside_places(_WISHES.sub(" ", " ".join(_split(text))), asks | _bare(also_known))
+
+
+def beside_places(text: str, also_known: Collection[str] = ()) -> List[str]:
+    """The words that do not name a part of Syria."""
+    message = " ".join(_split(text))
+    known = {*also_known, *_ONE_WORD_PLACES, *_bare(find_regions(message)[1])}
+    return [w for w in _split(_LONGER_PLACES.sub(" ", message)) if known.isdisjoint(_forms(w))]
 
 
 def _forms(word: str) -> List[str]:

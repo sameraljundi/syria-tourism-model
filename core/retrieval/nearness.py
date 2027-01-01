@@ -211,7 +211,7 @@ def find_spots(
         canonical = split_words(match.canonical_ar)
         spots = [s for find in (_town_or_area, _sight, _verified_place) for s in find(conn, canonical)[1]]
         readings.append((list(match.matched_words), spots))
-    readings = [(name, spots) for name, spots in readings if spots and not _is_governorate(name) and not _is_everyday_word(name)]
+    readings = [(name, spots) for name, spots in readings if spots and not is_governorate(name) and not _is_everyday_word(name)]
     if shared := find_shared_word(conn, question, ()):  # "Shahba" is a town, and a name for Aleppo
         spelled = [w for w in words if not {w.removeprefix("ال") for w in shared.words}.isdisjoint(stems(w))]
         readings.insert(0, (spelled[:1] or list(shared.words), _spots(conn, shared.records)))
@@ -237,7 +237,7 @@ def find_spots(
     if is_another_stop and chosen and cities and all(_from_the_center(conn, s) > _FROM_THE_CENTER_KM for s in chosen):
         return []  # "فندق بحمص قبل ما روح على تدمر", but not "فندق بالشام لزيارة الجامع الأموي"
     if not said:  # The dictionary has "الجامع الأموي بحلب" as one name
-        in_the_name = said_governorates(" ".join(w for w in name if _is_governorate([w])), set())
+        in_the_name = said_governorates(" ".join(w for w in name if is_governorate([w])), set())
         chosen = [s for s in found if s.governorate_id in in_the_name]
     order = [context_governorate, *suggested]
     found.sort(key=lambda s: (
@@ -251,7 +251,7 @@ def find_spots(
 def names_a_town(conn: sqlite3.Connection, question: str) -> bool:
     """ "5 days in Damascus and Palmyra": Palmyra is no name for its governorate."""
     found = (_town_or_area(conn, [word]) for word in split_words(question))
-    return any(spots and not _is_governorate(name) and not _is_everyday_word(name) for name, spots in found)
+    return any(spots and not is_governorate(name) and not _is_everyday_word(name) for name, spots in found)
 
 
 def cities_beside_another_stop(conn: sqlite3.Connection, question: str) -> List[str]:
@@ -269,7 +269,7 @@ def _cities(words: List[str]) -> Tuple[List[str], Set[str]]:
     others: Set[str] = set()
     start = 0
     while start < len(words):
-        size = next((n for n in (3, 2, 1) if start + n <= len(words) and _is_governorate(words[start : start + n])), 0)
+        size = next((n for n in (3, 2, 1) if start + n <= len(words) and is_governorate(words[start : start + n])), 0)
         name = words[start : start + size]
         for governorate in said_governorates(" ".join(name), set()) if name else ():
             if _is_another_stop(words, name):
@@ -341,9 +341,9 @@ def asks_for_something_near(question: str) -> bool:
     words = [w for w in split_words(question) if w not in _BESIDE_THE_NAME]
     start = next((i for i, w in enumerate(words) if not _NEAR_WORDS.isdisjoint(_first_words(w))), len(words))
     after = words[start + 1 : start + 3]
-    if len(after) == 2 and after[0].isascii() and _is_governorate(after[:1]):  # "Damascus airport"
+    if len(after) == 2 and after[0].isascii() and is_governorate(after[:1]):  # "Damascus airport"
         after = after[1:]
-    return bool(after) and after[0] not in _NOT_A_PLACE and not _is_governorate(after[:1])
+    return bool(after) and after[0] not in _NOT_A_PLACE and not is_governorate(after[:1])
 
 
 def names_without_position(question: str, quarters: Sequence[str]) -> List[str]:
@@ -362,7 +362,7 @@ def _is_everyday_word(name: List[str]) -> bool:
     """ "الجديدة بحلب" in "الفنادق الجديدة بحلب", and "البلد" without a city: "درعا البلد" is a place."""
     if len(name) == 1 and any(first.removeprefix("ال") in _ORDINARY for first in _first_words(name[0])):
         return True
-    rest = [w for w in name if not _is_governorate([w])]
+    rest = [w for w in name if not is_governorate([w])]
     return len(rest) == 1 and not EVERYDAY_WORDS.isdisjoint(_first_words(rest[0]))
 
 
@@ -404,7 +404,7 @@ def _the_one_in_town(conn: sqlite3.Connection, words: List[str], governorates: S
     return [], []
 
 
-def _is_governorate(name: List[str]) -> bool:
+def is_governorate(name: List[str]) -> bool:
     """ "بدير الزور" and "rural Damascus" are no places in a governorate."""
     return any(_is_whole_city(" ".join([first, *name[1:]])) for first in _first_words(name[0]))
 
